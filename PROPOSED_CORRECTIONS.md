@@ -24,7 +24,9 @@ This initial readable selection contains **13 correction proposals**, plus
 **three historical findings that need no new edit**. It is not an exhaustive
 review of Stacks or of the translation findings. Eleven proposals were recovered
 while reviewing this project's history; two came from French translation work.
-The fuller recorded comparison linked above covers earlier integrated batches.
+The fuller recorded comparison linked above covers earlier integrated batches. Six further proposals, found while writing
+extension chapters on 27 November 2026, are listed [at the end](#found-while-writing-extension-chapters-27-november-2026)
+and are not integrated.
 **All thirteen are now integrated in this draft: two in R50 and eleven in R51.**
 Upstream acceptance is not claimed. The original evidence remains
 unchanged; [the separate status record](ai-integrated/review-notes/proposal-integration-status.json)
@@ -272,3 +274,43 @@ Future additions to this log will preserve withdrawn, rejected, duplicated and
 superseded suggestions outside the active proposal list, with the reason for
 their disposition. The goal is a useful, inspectable record—not a claim that
 every AI suggestion is right.
+
+## Found while writing extension chapters (27 November 2026)
+
+These came up while the first [extension chapter](extensions/stratifications/) was written (run STACKS_EXT_01), and one
+of them, Tag 07LJ, in a research run on Grothendieck's notes on crystals. Each was found by an AI run (GPT-6 Astra,
+ChatGPT Pro mode) and then read against the Stacks source at `a04446e` by Claude (Claude Opus 5.5 at effort max); the
+official master was still at `a04446e` on 27 November 2026. They are proposals, not integrated in this draft. One patch
+per tag, each checked with `git apply --check`: [possible-fixes/stacks-ext-01/](possible-fixes/stacks-ext-01/).
+
+1. **Tag 07KQ, Lemma 60.16.1 (Crystalline Cohomology).** Item (4) reads "If $I_* \subset A_*$ is a cosimplicial
+   ideal, then the induced maps $\varphi^\wedge_*, \psi^\wedge_*$ between completions are homotopic", without the
+   hypothesis "if $\varphi_*$ and $\psi_*$ are homotopic" that items (1)-(3) carry and that the proof uses ("the given
+   homotopy"). As printed it is false: for the constant cosimplicial ring $\mathbf{F}_2$, $K_* = M_* = A_*$, $I_* = 0$
+   (so that completion is the identity), $\varphi_* = 0$ and $\psi_* = \text{id}$ would be homotopic, but homotopic
+   maps induce the same map on the cohomology of the associated complexes, which is $\mathbf{F}_2$ in degree $0$.
+   Proposed: add the hypothesis. The same patch corrects the proof's notation, which uses the names of the paragraph
+   before the lemma: $h : K_* \to \Hom(\Delta[1], M_*)$, the product of the $M_n$, $K_*(f)$ and $M_*(f)$ in the
+   homotopy equation, and $\wedge^i_{A_n}(K_n)$; three of these the edition already records as candidates P08-E445 and
+   P08-E446.
+2. **Tag 07LJ, Example 60.22.1.** The displayed $\delta_p(ax^2 + bxy + cy^2 + du + ev + fuv) = a^pu + c^pv$ fails at
+   $p = 2$: every product of two elements of $K$ is $kk' = (de' + d'e)uv$, so the divided power condition needs
+   $\delta(u + v) = \delta(u) + \delta(v) + uv = uv$, while the display gives $0$. Proposed: add $\epsilon\,de\,uv$ with
+   $\epsilon = 1$ if $p = 2$ and $\epsilon = 0$ if $p$ is odd (for odd $p$ every product of three elements of $K$ is
+   zero and the display is right). The example's conclusion stands: $\tau$ still maps to $uv \neq 0$.
+3. **Tag 0A6W, Lemma 47.12.1 (Dualizing Complexes).** The proof's two filtrations have successive quotients indexed
+   by "$p > 0$", but the Čech complexes have the terms $A_{f_{i_0}}$, with $p = 0$. With one generator $f$ the printed
+   range is empty, while for $K = A_f$ the cone $R\Hom_A(A_f, A_f)$ is not zero. Proposed: $p \geq 0$, twice. The lemma
+   stands, since the $p = 0$ terms also vanish under $R\Gamma_Z$ and under derived completion.
+4. **Tag 0H82, Lemma 15.90.7 (More on Algebra).** (a) "any product of $n$ elements in the kernel is zero": the kernel
+   $J = I/I^n \oplus N$ has $J^n \supset I^{n-1}N$, which need not vanish (for $n = 1$, $I = 0$ and $N \neq 0$ one has
+   $J = N$), while $J^{n + 1} = 0$. Proposed: $n + 1$. (b) The proof applies Lemma 15.68.20 (Tag 0H75), which is stated
+   for integers $a, b$, to the range $[-\infty, 0]$; that lemma's proof works unchanged there, and the patch says so.
+   The lemma stands.
+5. **Tag 0EUI, Lemma 29.47.10 (Morphisms).** In case (1), $B = k[t]/(t^2 - \lambda^2, t^3 - \lambda^2)$: with
+   $\lambda = y/x$ and $x^3 = y^2$ one has $x = \lambda^2$ and $y = \lambda^3$, so the second generator is
+   $t^3 - \lambda^3$. Proposed accordingly.
+6. **Tag 023T, Proposition 35.5.2 (Descent).** "on $U_i \times_U U_j$": the base is $S$ and no $U$ is defined there.
+   Proposed: $U_i \times_S U_j$.
+
+A seventh finding, in Tag 0H90 (a missing verb), is already corrected in this draft.

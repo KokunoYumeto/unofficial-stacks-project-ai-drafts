@@ -12,6 +12,7 @@ corrections to the Stacks text, and comparisons of each source with Stacks. It i
 [Browse the source](chapters.tex) ·
 [Possible fixes](PROPOSED_CORRECTIONS.md) ·
 [Possible new additions](POSSIBLE_ADDITIONS.md) ·
+[Our results in Stacks format](extensions/) ·
 [Compare with Stacks](CHANGES_FROM_UPSTREAM.md) ·
 [Detailed status](STATUS.md) ·
 [Development program](ROADMAP.md) ·
@@ -38,6 +39,16 @@ draft outside the human-maintained Stacks Project. FAC, GAGA and FGA are integra
 reviewed comparison reaches EGA I §7.4.7); one proposition of Verdier and the opening of Illusie I are integrated; the
 Tôhoku paper has a comparison dossier and draft proofs but is not integrated as a whole. The drafts are kept so that Stacks contributors and other mathematicians can inspect,
 correct, reuse or mine them.
+
+## Our own results, in the Stacks format (since 27 November 2026)
+
+Beyond the classical sources, the edition now takes in mathematics of our own: results proved and checked in AI
+research runs, many of them answering questions from Grothendieck's unpublished notes. They were spread over run
+folders and papers, where they help no one; they are written up as [extension chapters](extensions/) beside the
+Stacks chapters they extend, so that they can be found, traced to what they rest on and used like the rest of the
+Stacks project, for free. The first is [Stratifications and Infinitesimal Crystals](extensions/stratifications/),
+beside Crystalline Cohomology. Errors in the Stacks text found on the way are proposed in
+[Possible fixes](PROPOSED_CORRECTIONS.md#found-while-writing-extension-chapters-27-november-2026).
 
 ## What is actually in the draft?
 
