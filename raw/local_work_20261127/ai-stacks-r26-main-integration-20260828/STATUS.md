@@ -1,0 +1,121 @@
+# Integration status
+
+Status date: **2026-08-28**
+
+Pinned official upstream: `a04446e57ec1fbc252a871afcec7752fb2807b14`
+
+This dashboard summarizes the live integrated tree. Detailed evidence remains
+in each corpus dossier and in the machine-readable registry.
+
+## Source integrations
+
+| Workstream | Current state | Bounded claim |
+| --- | --- | --- |
+| FAC | Root source composed; corpus review closed | The full 661-target review is dispositioned. The dossier records 37 independently written theorem or lemma additions, bounded source corrections, successful validators, builds, and targeted visual inspection. |
+| Tôhoku | Dossier-only closure through r71 | The sealed successor records 1,066 decisions, 679 decided units, 33 resolved source issues, and zero remaining gap-class dispositions. It explicitly changed no live TeX, PDF, canonical source, or cursor. |
+| GAGA | Root chapter composed through r3; corpus review closed | All 126 source units are classified and all 79 substantive units have reviewed decisions. The live 23-page English chapter and deterministic mapping replay pass. |
+| FGA | Root additions composed and notation-normalized; corpus review closed | The combined source contains the normalized FGA additions and post-merge dossier. The closure covers 1,253 units, 1,612 term links, and 579 append-only decisions; the recorded fixed-point Moduli build is 83 pages. |
+| EGA | Partial root-source composition; direct-source review active | Selected local additions are present in root TeX. Complete English discovery and diplomatic French edition trees remain separate read-only inputs. Review reaches EGA I 6.3.10 and continues at 6.4.1. |
+
+## Errata state
+
+- Current integrated registry: **27 overlays / 846 stable IDs**, frozen at R26
+  admission commit `a7c4a3c52b9a32e96e0f4b98f9579369026d9e1b`, tree
+  `93af84d65d7b250fe0f4d660782ccf330b9e4743`.
+- The Stacks errata component is **R1–R26**: 26 batches, 834 stable correction
+  IDs, and 947 exact v2 operations. `MC-STK-ERR-1201` is the highest identifier
+  through R26; intentional gaps mean it is not a count of corrections. R26
+  adds 25 IDs and 39 operations affecting only `smoothing.tex`.
+- The 22nd overlay is the separately admitted historical-source contribution
+  `stacks-verdier-a04446e-1-2-13-r1`, containing 12 non-official stable units.
+  It inserts the manifest-bound Lemma 4.15 into cumulative `derived.tex` through
+  a unique unchanged context. No official Stacks tag or upstream endorsement is
+  claimed.
+- The prior Stacks-only external registry cutoff is
+  `13ca6aaaca454f5930c4885c93f427e30cf21959`; the integrated history preserves
+  its byte-for-byte registry import and R1–R21 composition as historical state.
+- R20 is composed into `derived.tex`. R21 is operation-replayed onto the
+  verified cumulative `simplicial.tex`, preserving earlier AI-integrated
+  additions outside its manifest-bound operations.
+- The independent `injectives.tex` parenthesis correction is included in the
+  live source and retained in Git history.
+- R22 and R23 are composed in registry order by replaying their manifest-bound
+  operations onto cumulative `more-algebra.tex`; neither isolated payload
+  replaces the integrated source. The rejected producer `MORE-ALGEBRA-J-006`
+  remains excluded.
+- R24 is composed by replaying only its 57 manifest-bound operations onto
+  cumulative `spaces-duality.tex`; its isolated payload does not replace the
+  integrated source. The committed 80,995-byte postimage has SHA-256
+  `3CFCEF73EB9172CF69082FF07B9D84442DD5E545D8AD22917D5A694BAA57298E`.
+- R25 is composed by replaying only its 154 manifest-bound operations onto
+  cumulative `artin.tex`; its isolated payload does not replace the integrated
+  source. The committed 254,488-byte postimage has SHA-256
+  `F196752E6D872B3B888E57C7183B326287F1A241286991C075E4896996FD185B`.
+  The composition is commit `63dfd5f1499bea1916f64256056a5a37bcfb8f9a`,
+  tree `7ab863452c932dd5ef230f65abdfa5bdcd6b5771`.
+- R26 is composed by replaying only its 39 manifest-bound operations onto
+  cumulative `smoothing.tex`; its isolated payload does not replace the
+  integrated source. The committed 134,830-byte postimage has SHA-256
+  `85251479BB7D35D73CD5691C194D33B3ADC1BF245BCC248643D969DBBA0E7928`.
+  Candidate commit `d1f8c1b4654e8d63ea6380dfb5d2e256a6982121` has tree
+  `aca634a2dc857f97f6deb52cf4da5ba0792d6d23` and candidate subtree
+  `cc94b817fabf54d21c4914e5b7ebf8f168bac807`; registry import
+  `4d45b03ee1eb58d93ffdcfb22637417b9753eabc` precedes composition commit
+  `2b41b6aff98418f836db064eee776c31706230cd`, tree
+  `6317400297f8d18afff1d20fbacee7683c5adc62`.
+- R26 adjudication accepted 31 producer identities, aliased
+  `SMOOTHING-002/003/004` to their existing R1 corrections, rejected
+  `SMOOTHING-010`, and merged four repeated semantic groups before
+  materializing 25 new stable units.
+- R25 is the latest published errata composition. Its public receipt binds
+  exact-head CI and anonymous readback at
+  `fb3e4cb4d834c4e28d84b6df41466ad8aaa71b42`; public `main` is the later
+  linear descendant `5cc39c1f2ce585f5d41c026ab14b025404fcba69`.
+- The preceding R22/R23 content release remains public at
+  `3c2b49fe0d20519de4ab06951ac2cb5151b68782`; exact-head CI passed and
+  anonymous readback matched 138 checked files totaling 25,024,008 bytes.
+
+The authoritative registry is
+[`ai-integrated/registry/overlays.json`](ai-integrated/registry/overlays.json).
+Candidate manifests, source maps, adjudication, replay evidence, and rejected
+proposals remain under
+[`ai-integrated/candidates/commons/stacks/errata/`](ai-integrated/candidates/commons/stacks/errata/).
+
+## Validation state
+
+The repository integrity gate checks the pinned authority, protected linear
+ancestry, all 27 registry entries and 846 stable IDs, the immutable Verdier and
+R22–R26 candidates, the retained Verdier insertion, all 947 exact v2
+operations, exact manifest/source-map/payload/review joins, the independent
+source correction, public-document links, JSON registries, and unresolved merge
+markers. See [VALIDATION.md](VALIDATION.md).
+
+Per-corpus build and visual receipts remain linked from the detailed dossiers;
+they are not silently generalized beyond their recorded source identity.
+
+The current R26 gate built all 24 required chapters (2,437 pages and
+25,862,999 PDF bytes) to a global PDF fixed point on sweep four. It is bound to
+source `c2a16658380b26469f594a399fe16d98b7acce51`, tree
+`b541f9a9c9744371ab9f5a93d857cca0528bf700`, and records zero fatal,
+missing-glyph, undefined-reference, undefined-citation, multiply-defined,
+rerun-required, or destination-warning diagnostics. Visual QA passed for all 37
+affected `smoothing.pdf` pages, including individual high-resolution review of
+15 correction-locus pages. The exact artifact inventory is in the
+[current fixed-point build receipt](validation/stacks-errata-a04446e-r26-build-2026-08-28.json).
+
+The [parallel linked-worktree reproducibility gate](validation/stacks-errata-a04446e-r26-reproducibility-2026-08-28.json)
+is **PASS**. Both builds use the same commit, tree, builder, environment, and
+fixed-point sweep; all 24 `{stem, pages, bytes, sha256}` artifact tuples are
+exactly equal. Earlier R24, R22/R23, Verdier, and R21 receipts remain preserved
+as historical evidence for their exact source identities and scopes.
+
+The [latest public errata publication receipt](validation/stacks-errata-a04446e-r25-release-2026-08-28.json)
+binds the R25 public content head, exact-head workflow, and anonymous
+byte/hash/blob readback inventory. R24 remains the latest cross-host GitHub and
+Zenodo preservation package.
+
+The preceding Verdier content release remains public at
+`4947e4a6d22971ea793e4b4bc2b09d8ab8cc04d0`. Exact anonymous readback of 62
+source, registry, candidate, receipt, documentation, tool, and candidate-build
+artifact files is recorded in the
+[historical Verdier publication receipt](validation/stacks-verdier-a04446e-1-2-13-r1-release-2026-08-26.json).

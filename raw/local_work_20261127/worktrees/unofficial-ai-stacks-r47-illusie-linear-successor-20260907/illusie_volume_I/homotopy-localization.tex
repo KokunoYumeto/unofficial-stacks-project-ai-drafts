@@ -1,0 +1,71 @@
+% Independently written from Illusie I, 2.3.3, printed pp.43--44.
+% Local labels only. Source snippet for bounded root-chapter composition.
+
+\section{The homotopy category as a localization}
+\label{section-illusie-I-homotopy-localization}
+
+\begin{lemma}
+\label{lemma-illusie-I-homotopy-category-localization}
+Let $\mathcal C$ be a category with finite coproducts.  Let $H$ be the
+class of homotopy equivalences in $\text{Simp}(\mathcal C)$.  Then the
+canonical functor
+$$
+Q : \text{Simp}(\mathcal C) \longrightarrow \text{hSimp}(\mathcal C)
+$$
+identifies $\text{hSimp}(\mathcal C)$ with the localization
+$\text{Simp}(\mathcal C)[H^{-1}]$.
+\end{lemma}
+
+\begin{proof}
+The functor $Q$ sends every member of $H$ to an isomorphism.  Indeed, if
+$f : U \to V$ has a homotopy inverse $g$, then $Q(f)Q(g)$ and $Q(g)Q(f)$
+are the corresponding identity maps by the definition of the homotopy
+category.
+
+Let $F : \text{Simp}(\mathcal C) \to \mathcal D$ be a functor which sends
+every member of $H$ to an isomorphism.  Suppose that
+$a,b : U \to V$ are joined by a homotopy
+$$
+h : U \times \Delta[1] \longrightarrow V.
+$$
+Write $e_0,e_1 : U \to U \times \Delta[1]$ for the endpoint maps and
+$\pi : U \times \Delta[1] \to U$ for the projection.  We have
+$a=he_0$, $b=he_1$, and $\pi e_0=\pi e_1=\operatorname{id}_U$.
+The projection $\pi$ is a homotopy equivalence by Lemma
+\ref{lemma-contractible}.  Hence $F(\pi)$ is invertible and
+$$
+F(e_0)=F(\pi)^{-1}=F(e_1).
+$$
+It follows that $F(a)=F(b)$.  Thus $F$ identifies elementary homotopies in
+either direction, and consequently identifies every pair of homotopic maps.
+It therefore factors uniquely through $Q$.
+
+Conversely, a functor out of $\text{hSimp}(\mathcal C)$ composed with $Q$
+inverts $H$.  Since $Q$ is the identity on objects and surjective on every
+set of morphisms, the same argument shows that natural transformations
+between functors which invert $H$ factor uniquely as well.  This is the
+universal property of the asserted localization.
+\end{proof}
+
+\begin{corollary}
+\label{corollary-illusie-I-localization-in-stages}
+In the situation of the lemma, let $W$ be a class of morphisms of
+$\text{Simp}(\mathcal C)$ which contains $H$.  If $\overline W$ denotes
+the image of $W$ in $\text{hSimp}(\mathcal C)$, then there is a canonical
+equivalence
+$$
+\text{Simp}(\mathcal C)[W^{-1}]
+\longrightarrow
+\text{hSimp}(\mathcal C)[\overline W^{-1}].
+$$
+\end{corollary}
+
+\begin{proof}
+For every category $\mathcal D$, functors from the left-hand side to
+$\mathcal D$ are the same as functors from $\text{Simp}(\mathcal C)$ which
+invert $W$.  Since $H\subset W$, the lemma identifies these with functors
+from $\text{hSimp}(\mathcal C)$ which invert $\overline W$.  These in turn
+are the functors from the right-hand side to $\mathcal D$.  The same
+identifications hold for natural transformations.  The two localizations
+therefore have the same universal property.
+\end{proof}

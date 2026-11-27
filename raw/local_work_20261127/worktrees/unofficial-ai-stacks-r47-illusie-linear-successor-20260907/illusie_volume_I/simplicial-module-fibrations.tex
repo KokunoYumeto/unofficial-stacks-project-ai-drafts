@@ -1,0 +1,113 @@
+% Independently written from Illusie I, 3.1.6--3.1.6.1, printed p.61.
+% Local labels only. Source snippet for bounded root-chapter composition.
+
+\section{Fibrations of simplicial modules and algebras}
+\label{section-illusie-I-simplicial-module-fibrations}
+
+\begin{definition}
+\label{definition-illusie-I-simplicial-module-fibration}
+Let $\mathcal T$ be a topos and let $A$ be a simplicial ring on
+$\mathcal T$.  A morphism of simplicial $A$-modules or simplicial
+$A$-algebras is called a \textit{fibration} if its underlying morphism of
+simplicial objects of $\mathcal T$ is a local Kan fibration.  The same
+terminology is used for morphisms of simplicial $A$-algebras over a fixed
+$A$-algebra $B$.
+\end{definition}
+
+\begin{proposition}[Moore criterion for simplicial modules]
+\label{proposition-illusie-I-simplicial-module-fibration-criterion}
+Let $f:X\to Y$ be a morphism of simplicial $A$-modules.  The following are
+equivalent:
+\begin{enumerate}
+\item $f$ is a fibration;
+\item $N_nf:N_nX\to N_nY$ is an epimorphism for every $n>0$;
+\item the sequence of simplicial $A$-modules
+$$
+X\xrightarrow{f}Y\longrightarrow
+K(\Coker(\pi_0(f)),0)\longrightarrow0
+$$
+is exact.
+\end{enumerate}
+Here the last term is made an $A$-module through the augmentation
+$A\to K(\pi_0(A),0)$.  The same criterion applies to a morphism of
+simplicial $A$-algebras after forgetting to simplicial $A$-modules.
+\end{proposition}
+
+\begin{proof}
+The underlying additive groups of $X$ and $Y$ are simplicial group objects.
+The equivalence of (1) and (2) is therefore Proposition
+\ref{proposition-illusie-I-simplicial-group-fibration-criterion}.
+
+We compare (2) and (3).  Normalization is exact by the Dold--Kan theorem,
+and the normal--degenerate decomposition identifies the normal complex of
+the degreewise cokernel of $f$ with the cokernel of $N(f)$.  Under (2), this
+cokernel complex vanishes in positive degrees.  Moreover, every boundary in
+$N_0Y=Y_0$ is in the image of $f_0$: lift its degree-one primitive along the
+epimorphism $N_1X\to N_1Y$ and then take the boundary.  Hence its degree-zero
+term is canonically $\Coker(\pi_0(f))$.  Dold--Kan now identifies the
+degreewise cokernel of $f$ with the constant simplicial module
+$K(\Coker(\pi_0(f)),0)$, which is exactly the asserted exact sequence.
+
+Conversely, (3) says that the degreewise cokernel of $f$ is constant.  Its
+normal complex therefore vanishes in every positive degree.  Exactness of
+normalization makes every $N_nf$, $n>0$, an epimorphism, proving (2).  All
+maps used in this argument respect the $A$-action.  The algebra assertion
+follows because a morphism of simplicial $A$-algebras is a fibration exactly
+when its underlying additive simplicial group map is one.
+\end{proof}
+
+\begin{proposition}[Mapping-path factorization]
+\label{proposition-illusie-I-simplicial-module-fibration-factorization}
+Let $f:E\to F$ be a morphism of simplicial $A$-modules or of simplicial
+$A$-algebras.  There is a functorial factorization in the same category
+$$
+E\xrightarrow{i}P_f\xrightarrow{p}F
+$$
+such that $i$ is a homotopy equivalence and $p$ is a fibration.
+
+The same holds for a morphism of simplicial $A$-algebras over $B$ when the
+structure maps $E\to B$ and $F\to B$ are fibrations: the factorization is
+over $B$, $i$ is a homotopy equivalence over $B$, and $p$ is a fibration.
+\end{proposition}
+
+\begin{proof}
+In the absolute cases put
+$$
+\operatorname{Path}(F)=\SheafHom(\Delta[1],F),
+\qquad
+P_f=E\mathbin{\mathop{\times}_{F,\epsilon_0}}
+\operatorname{Path}(F).
+$$
+The module or algebra structure on the path object is the one constructed in
+Lemmas \ref{lemma-illusie-I-simplicial-module-closed} and
+\ref{lemma-illusie-I-simplicial-algebra-mapping-objects}; hence the fibre
+product is taken in the stated category.  Let $i$ be induced by constant
+paths and let $p$ be evaluation at the other endpoint.  Then $pi=f$.
+
+The minimum map on $\Delta[1]\times\Delta[1]$ contracts a path to its
+initial vertex.  Precomposition gives a homotopy from $iq$ to
+$\operatorname{id}_{P_f}$, while $qi=\operatorname{id}_E$.  Every operation
+is additive and commutes with the $A$-action and multiplication, so this is a
+homotopy in the module or algebra category.  Thus $i$ is a homotopy
+equivalence.
+
+The underlying simplicial objects of $E$ and $F$ are simplicial abelian
+group objects and hence are locally Kan by Lemma
+\ref{lemma-simplicial-group-kan}.  The endpoint map
+$$
+(\epsilon_0,\epsilon_1):
+\operatorname{Path}(F)\longrightarrow F\times F
+$$
+is a local Kan fibration by Corollary
+\ref{corollary-illusie-I-internal-hom-restriction-fibration}.  Its base
+change is $(q,p):P_f\to E\times F$, and the projection $E\times F\to F$ is
+a local Kan fibration because $E$ is locally Kan.  Stability under base
+change and composition makes $p$ a fibration.
+
+For algebras over $B$, replace the path object by
+$\SheafHom(\Delta[1],F/B)$.  It has the required $A$-algebra structure and
+the minimum contraction preserves the constant image in $B$.  Proposition
+\ref{proposition-illusie-I-relative-mapping-path-factorization} gives the
+homotopy equivalence over $B$ and the fibration assertion.  All constructions
+are functorial in $f$.
+\end{proof}

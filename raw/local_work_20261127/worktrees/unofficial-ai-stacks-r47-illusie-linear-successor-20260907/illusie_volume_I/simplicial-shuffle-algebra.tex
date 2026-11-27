@@ -1,0 +1,203 @@
+% Independently written from Illusie I, 3.1.3, printed p.59.
+% Local labels only. Source snippet for bounded root-chapter composition.
+
+\section{Shuffle differential graded algebras}
+\label{section-illusie-I-simplicial-shuffle-algebra}
+
+\begin{definition}
+\label{definition-illusie-I-shuffle-tensor-map}
+Let $\mathcal T$ be a topos and let $E_1,\ldots,E_r$ be simplicial
+abelian objects of $\mathcal T$.  Write $s(E_i)$ for the associated
+alternating-face chain complex.  For nonnegative integers
+$q_1,\ldots,q_r$, a $(q_1,\ldots,q_r)$-shuffle is a word $w$ containing
+$q_i$ occurrences of the letter $i$.  Put $q=\sum q_i$, let
+$\epsilon(w)$ be the sign of the permutation which changes the word
+$1^{q_1}\cdots r^{q_r}$ into $w$, and let
+$$
+\alpha_{w,i}:[q]\longrightarrow[q_i]
+$$
+send $k$ to the number of occurrences of $i$ among the first $k$ letters
+of $w$.  Define
+$$
+\operatorname{Sh}(x_1,\ldots,x_r)=
+\sum_w\epsilon(w)
+ E_1(\alpha_{w,1})(x_1)\otimes\cdots\otimes
+ E_r(\alpha_{w,r})(x_r).
+$$
+For $r=2$ this gives the natural shuffle chain map
+$$
+\operatorname{Sh}_{E,F}:s(E)\otimes s(F)
+\longrightarrow s(E\otimes F)
+$$
+of Definition \ref{definition-illusie-I-shuffle-aw}.  The formula for
+arbitrary $r$ is the iterated shuffle; by Theorem
+\ref{theorem-illusie-I-eilenberg-zilber} it is independent of
+parenthesization.
+\end{definition}
+
+\begin{theorem}
+\label{theorem-illusie-I-simplicial-shuffle-algebra}
+Let $A$ be a simplicial commutative ring object of $\mathcal T$.  The
+composite
+$$
+s(A)\otimes_{\mathbf Z}s(A)
+\xrightarrow{\operatorname{Sh}_{A,A}}s(A\otimes_{\mathbf Z}A)
+\xrightarrow{s(\mu)}s(A)
+$$
+makes $s(A)$ a strictly commutative differential graded
+$\mathbf Z$-algebra.  The construction is functorial in $A$.
+\end{theorem}
+
+\begin{proof}
+The shuffle is a chain map, so the displayed multiplication is a chain
+map from the tensor-product complex.  This is exactly the Leibniz rule in
+Differential Graded Algebra, Definition \ref{dga-definition-dga}.  The
+degree-zero unit of $A$ is a unit for the shuffle product.  Associativity
+follows from strict associativity of the iterated shuffle in Theorem
+\ref{theorem-illusie-I-eilenberg-zilber} and associativity of $\mu$.
+
+We check commutativity on generalized homogeneous sections.  If $x$ has
+degree $p$ and $y$ has degree $q$, exchanging the two letters in every
+$(p,q)$-shuffle changes its inversion sign by $(-1)^{pq}$.  Degreewise
+commutativity of $A$ leaves the product of the two resulting degeneracies
+unchanged.  Hence
+$$
+x y=(-1)^{pq}y x.
+$$
+If $p$ is odd, the shuffles in the formula for $x^2$ occur in pairs under
+exchange of the two letters.  This involution has no fixed word and the two
+terms have opposite signs, while their products in $A_{2p}$ agree.  Thus
+$x^2=0$.  This is strict commutativity in Differential Graded Algebra,
+Definition \ref{dga-definition-cdga}.  A map of simplicial rings commutes
+with every simplex operator, tensor product, and multiplication appearing
+in the formula, proving functoriality.
+\end{proof}
+
+\begin{lemma}[Shuffle divided powers]
+\label{lemma-illusie-I-simplicial-shuffle-divided-powers}
+The positive even-degree part of $s(A)$ has a canonical divided power
+structure compatible with its differential.  More explicitly, let $q>0$
+be even and let $x$ be a generalized section of $A_q$.  The symmetric group
+$\mathfrak S_r$ acts freely on the set of $(q,\ldots,q)$-shuffles by
+permuting its $r$ letters, and
+$$
+\gamma_r(x)=
+\sum_{[w]\in
+ \operatorname{Sh}(q,\ldots,q)/\mathfrak S_r}
+ \epsilon(w)\prod_{i=1}^r A(\alpha_{w,i})(x).
+\tag{\ast}
+$$
+This is independent of the representatives.  Together with
+$\gamma_0(x)=1$, $\gamma_1(x)=x$, and the divided-power addition formula,
+these operations satisfy Divided Power Algebra, Definitions
+\ref{dpa-definition-divided-powers-graded} and
+\ref{dpa-definition-divided-powers-dga}.  They are natural in $A$.
+\end{lemma}
+
+\begin{proof}
+Permuting two letters in a $(q,\ldots,q)$-shuffle moves two blocks of
+length $q$ past one another.  Its sign therefore changes by
+$(-1)^{q^2}=1$.  The corresponding factors in $A_{rq}$ are merely
+permuted, so their product is unchanged.  Thus $(\ast)$ is independent of
+the orbit representatives.  The action is free because a nontrivial
+permutation changes at least one letter of every word.
+
+We verify the divided-power identities by partitioning finite sets of
+shuffle words.  Multiplying $\gamma_r(x)$ and $\gamma_s(x)$ first chooses
+an $r$-orbit and an $s$-orbit and then shuffles the two resulting blocks.
+Forgetting which $r$ of the $r+s$ letters came first gives every
+$(r+s)$-orbit exactly
+$$
+\binom{r+s}{r}
+$$
+times.  Hence
+$\gamma_r(x)\gamma_s(x)=\binom{r+s}{r}\gamma_{r+s}(x)$.
+If the inputs are $x$ and $y$, sorting the $r$ letters according to which
+input they carry gives, without repetition,
+$$
+\gamma_r(x+y)=\sum_{a+b=r}\gamma_a(x)\gamma_b(y).
+$$
+The same refinement of a shuffle, now replacing each occurrence of $y$ by
+the two factors in a homogeneous product $z y$, gives
+$\gamma_r(zy)=z^r\gamma_r(y)$ for $z$ even.  If $z$ and $y$ are both odd
+and $r>1$, exchange two of the odd $z$-blocks.  This is a fixed-point-free
+involution on the expanded terms, reverses their signs, and leaves their
+degreewise products unchanged; hence $\gamma_r(zy)=0$.  Finally, expanding
+$\gamma_r(\gamma_s(x))$ amounts to partitioning $rs$ letters into $r$
+unlabelled groups of $s$ unlabelled letters.  Each ungrouped orbit has
+$$
+\frac{(rs)!}{r!(s!)^r}
+$$
+such groupings.  This proves the iteration identity.  Degree and
+$\gamma_1$ are immediate from the formula.  These are all the graded
+divided-power axioms.
+
+It remains to check the differential.  Apply the alternating-face
+differential to $(\ast)$.  A face at which two different letters meet is
+obtained twice, by interchanging those adjacent letters; the two shuffle
+signs are opposite, so these terms cancel.  The remaining faces delete an
+internal vertex of one of the $r$ copies of $x$.  After forgetting which
+copy supplied that face, the terms are exactly the shuffle expansion of
+$$
+\mathrm d(x)\gamma_{r-1}(x),
+$$
+with the alternating sign already carried by $\mathrm d(x)$.  Therefore
+$\mathrm d(\gamma_r(x))=\mathrm d(x)\gamma_{r-1}(x)$.  The addition
+formula extends the operations uniquely from homogeneous positive even
+degrees to the positive even-degree ideal, and the displayed differential
+identity extends with it.  Every construction uses only simplex operators
+and multiplication, so it is natural in $A$.
+\end{proof}
+
+\begin{corollary}
+\label{corollary-illusie-I-simplicial-homology-algebra}
+There is a functorial strictly graded-commutative algebra structure on
+$$
+H_*(A)=\bigoplus_{n\geq0}H_n(s(A))
+=\bigoplus_{n\geq0}\pi_n(A).
+$$
+A morphism of simplicial commutative rings induces a morphism of these
+graded rings.
+\end{corollary}
+
+\begin{proof}
+Homology of a differential graded algebra inherits its product, unit, and
+graded commutativity.  Odd squares remain zero.  The equality with the
+homotopy groups of the underlying simplicial abelian object is the
+Dold--Kan identification, Theorem \ref{theorem-dold-kan}, together with
+the quasi-isomorphism from the normal complex to the associated complex,
+Lemma \ref{lemma-quasi-isomorphism}.  Functoriality follows from the last
+assertion of Theorem \ref{theorem-illusie-I-simplicial-shuffle-algebra}.
+\end{proof}
+
+\begin{lemma}
+\label{lemma-illusie-I-simplicial-shuffle-module}
+Let $M$ be a simplicial $A$-module.  The composite
+$$
+s(A)\otimes s(M)\xrightarrow{\operatorname{Sh}_{A,M}}
+s(A\otimes M)\longrightarrow s(M)
+$$
+makes $s(M)$ a differential graded $s(A)$-module.  Consequently
+$H_*(M)$ is functorially a graded $H_*(A)$-module.
+
+Moreover, the Moore normal subcomplex $N(A)\subset s(A)$ is a differential
+graded subalgebra and $N(M)\subset s(M)$ is a differential graded
+$N(A)$-submodule.
+\end{lemma}
+
+\begin{proof}
+The shuffle is a chain map, hence the displayed action satisfies the
+differential graded Leibniz rule.  Its unit and associativity follow from
+the unit and associativity of the simplicial action and from associativity
+of iterated shuffles.  Passing to homology gives the stated graded module
+and its functoriality.
+
+Apply Lemma \ref{lemma-illusie-I-normalized-eilenberg-zilber} to the
+bisimplicial abelian objects with bidegrees $A_p\otimes A_q$ and
+$A_p\otimes M_q$.  Its normalized shuffle is the restriction of the raw
+shuffle and lands in the diagonal Moore normal complex.  Composing with
+multiplication or the module action shows respectively that
+$N(A)N(A)\subset N(A)$ and $N(A)N(M)\subset N(M)$.  The unit lies in
+$N(A)_0$, and the differentials are already the restrictions from the
+associated complexes.  This proves both final assertions.
+\end{proof}

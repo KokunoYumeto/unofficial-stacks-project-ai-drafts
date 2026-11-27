@@ -1,0 +1,65 @@
+% Independently written from Illusie I, 2.3.4, printed p.44.
+% Local labels only. Source snippet for bounded root-chapter composition.
+
+\section{Mapping cylinders of simplicial sheaves}
+\label{section-illusie-I-mapping-cylinder}
+
+\begin{lemma}
+\label{lemma-illusie-I-mapping-cylinder-factorization}
+Let $\mathcal T$ be a topos and let
+$f : X \to Y$ be a morphism of simplicial objects of $\mathcal T$.
+There is a factorization
+$$
+X \xrightarrow{i} M(f) \xrightarrow{p} Y
+$$
+such that $i$ is a monomorphism and $p$ is a homotopy equivalence.
+\end{lemma}
+
+\begin{proof}
+Let $e_0,e_1 : X \to X \times \Delta[1]$ be the endpoint maps and form
+the pushout
+$$
+\xymatrix{
+X \ar[r]^{e_0} \ar[d]_f & X \times \Delta[1] \ar[d]^q \\
+Y \ar[r]_j & M(f).
+}
+$$
+Put $i=qe_1$.  The projection
+$\pi : X \times \Delta[1] \to X$ and the identity of $Y$ agree after
+composition with the two maps out of $X$.  They therefore induce a map
+$p : M(f) \to Y$ satisfying
+$$
+pq=f\pi,\qquad pj=\operatorname{id}_Y,\qquad pi=f.
+$$
+
+We first check that $i$ is a monomorphism.  In degree $n$ we have
+$$
+(X \times \Delta[1])_n
+=
+\coprod_{\alpha\in\Delta[1]_n}X_n.
+$$
+The map $(e_0)_n$ is the inclusion of the summand indexed by the constant
+zero simplex.  Hence the pushout has the canonical description
+$$
+M(f)_n
+=
+Y_n\amalg
+\coprod_{\substack{\alpha\in\Delta[1]_n\\
+                    \alpha\ne 0}}X_n.
+$$
+The map $i_n$ is the inclusion of the summand indexed by the constant one
+simplex.  Coproduct inclusions are monomorphisms in a topos, so every $i_n$
+is a monomorphism.  Monomorphisms of simplicial objects are detected
+degreewise, and consequently $i$ is a monomorphism.
+
+Choose the contraction used in the proof of Lemma
+\ref{lemma-contractible} which contracts $\Delta[1]$ to its zero endpoint
+and fixes that endpoint.  After taking the product with $X$, it is a
+homotopy under $X$ from the identity of $X\times\Delta[1]$ to
+$e_0\pi$.  The cylinder functor is a left adjoint by Definition
+\ref{definition-hom-from-simplicial-set}, and hence preserves the displayed
+pushout.  Pushing this homotopy out along $f$, together with the constant
+homotopy on $Y$, gives a homotopy from
+$\operatorname{id}_{M(f)}$ to $jp$.  Since $pj=\operatorname{id}_Y$, the
+maps $p$ and $j$ are homotopy inverses.  Thus $p$ is a homotopy equivalence.
+\end{proof}

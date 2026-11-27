@@ -1,0 +1,200 @@
+% Independently written from Illusie I, 2.3.9, printed pp.48--49.
+% Local labels only. Source snippet for bounded root-chapter composition.
+
+\section{Fibrations of simplicial group objects}
+\label{section-illusie-I-simplicial-group-fibrations}
+
+\noindent
+Let $\mathcal T$ be a topos and let $G$ be a simplicial group object of
+$\mathcal T$.  We use the Moore convention
+$$
+N_nG=\bigcap_{i=1}^n\Ker(d_i:G_n\longrightarrow G_{n-1}),
+\qquad \partial=d_0:N_nG\longrightarrow N_{n-1}G,
+$$
+with $N_0G=G_0$.  Thus $\pi_0(G)$ is the quotient of $G_0$ by the image
+of $\partial:N_1G\to G_0$, and the higher homotopy group objects are the
+homology objects of this Moore complex.  If $A$ is a group object, then
+$K(A,0)$ denotes the constant simplicial group object with value $A$.
+There is a canonical augmentation
+$$
+\epsilon_G:G\longrightarrow K(\pi_0(G),0).
+$$
+
+\begin{lemma}[Moore epimorphisms]
+\label{lemma-illusie-I-moore-epimorphisms}
+Let $u:G\to H$ be a map of simplicial group objects of $\mathcal T$.
+The following are equivalent:
+\begin{enumerate}
+\item $u_n:G_n\to H_n$ is an epimorphism for every $n\geq0$;
+\item $N_nu:N_nG\to N_nH$ is an epimorphism for every $n\geq0$.
+\end{enumerate}
+Moreover, the Moore construction preserves finite limits.
+\end{lemma}
+
+\begin{proof}
+All assertions may be checked in the internal language of the topos.  The
+usual Moore normalization of a simplicial group is finite in every degree.
+Successively removing the faces $d_n,d_{n-1},\ldots,d_1$ with degeneracies
+expresses the underlying object $G_n$, functorially in $G$, as an ordered
+finite product of $N_nG$ and copies of $N_qG$, $q<n$, indexed by the
+surjections $[n]\to[q]$.  Multiplication between the factors is triangular;
+the same ordered decomposition is carried to that of $H$ by $u$.
+
+Induction on $n$ now gives the equivalence.  If every $N_qu$ is epic, take
+local lifts of the finitely many Moore coordinates.  Conversely, if $u_n$
+is epic and the assertion is known below $n$, lift an element whose only
+nonidentity Moore coordinate is its $N_nH$ coordinate and read the top
+coordinate of the lift.  This locally lifts every section of $N_nH$.
+Finally, $N_nG$ is a finite intersection of kernels, so $N_n$ preserves
+finite limits.
+\end{proof}
+
+\begin{proposition}[Relative Moore criterion]
+\label{proposition-illusie-I-simplicial-group-fibration-criterion}
+Let $f:G\to H$ be a map of simplicial group objects of $\mathcal T$.  The
+following are equivalent:
+\begin{enumerate}
+\item the underlying map is a local Kan fibration;
+\item $N_nf:N_nG\to N_nH$ is an epimorphism for every $n>0$;
+\item the canonical map
+$$
+(f,\epsilon_G):G\longrightarrow
+H\mathbin{\mathop{\times}_{K(\pi_0(H),0)}}K(\pi_0(G),0)
+$$
+is an epimorphism in every degree.
+\end{enumerate}
+Consequently, $f$ is degreewise epic if and only if it is a local Kan
+fibration and $\pi_0(f)$ is an epimorphism.
+\end{proposition}
+
+\begin{proof}
+Suppose first that $f$ is a local Kan fibration.  A local section of $N_nH$
+is an $n$-simplex of $H$ all of whose faces except possibly the zeroth are
+the identity.  Use it as the bottom of the lifting square for the zeroth
+horn and use the identity on every face of the upper horn.  A local filler
+is precisely a local lift in $N_nG$.  Hence $N_nf$ is epic for $n>0$.
+
+Put
+$$
+P=H\mathbin{\mathop{\times}_{K(\pi_0(H),0)}}K(\pi_0(G),0).
+$$
+Since the Moore construction preserves finite limits and
+$N_nK(A,0)=1$ for $n>0$, we have $N_nP=N_nH$ in positive degrees.  Thus
+(2) says that $N_n(f,\epsilon_G)$ is epic for $n>0$.  In degree zero use
+the exact rows
+$$
+N_1G\xrightarrow{d_0}G_0\longrightarrow\pi_0(G)\longrightarrow1,
+\qquad
+N_1H\xrightarrow{d_0}H_0\longrightarrow\pi_0(H)\longrightarrow1.
+$$
+Indeed, given locally $(h,\overline g)\in P_0$, first choose a representative
+$g\in G_0$ of $\overline g$.  The element $h f(g)^{-1}$ is locally
+$d_0b$ for some $b\in N_1H$.  Lift $b$ locally to $a\in N_1G$ and replace
+$g$ by $d_0(a)g$.  It maps to $h$ without changing its component.  Hence
+$G_0\to P_0$ is epic.  Lemma
+\ref{lemma-illusie-I-moore-epimorphisms} proves (3).
+
+We record two internal horn facts.  First, a degreewise epimorphism of
+simplicial group objects is a local Kan fibration.  Locally lift the bottom
+$n$-simplex; the discrepancy on its horn takes values in the kernel, and
+the explicit Moore horn-filling formula for a simplicial group extends
+that discrepancy.  Multiplying by the inverse of this kernel filler gives
+the required local lift.  Second, every map $K(A,0)\to K(B,0)$ is a local
+Kan fibration: every nonempty horn is connected and its unique constant
+value supplies the filler.
+
+Under (3), factor $f$ as
+$$
+G\longrightarrow P\longrightarrow H.
+$$
+The first map is a local Kan fibration by the first fact, while the second
+is a base change of $K(\pi_0(G),0)\to K(\pi_0(H),0)$ and is one by the
+second fact and Lemma \ref{lemma-illusie-I-local-kan-stability}.  Their
+composite is a local Kan fibration, proving (1).
+
+Finally, if $f$ is degreewise epic, then it is a local Kan fibration and
+$\pi_0(f)$ is epic.  Conversely, (2) gives epimorphisms on the positive
+Moore objects.  The same degree-zero diagram chase, now using the assumed
+epimorphism on $\pi_0$, makes $G_0\to H_0$ epic.  Lemma
+\ref{lemma-illusie-I-moore-epimorphisms} finishes the proof.
+\end{proof}
+
+\begin{proposition}[Fibrant equivalences of simplicial group objects]
+\label{proposition-illusie-I-simplicial-group-fibrant-equivalence}
+Let $f:G\to H$ be a map of simplicial group objects of $\mathcal T$, and
+let $K=\Ker(f)$.  The following are equivalent:
+\begin{enumerate}
+\item $f$ is a local Kan fibration and induces isomorphisms on all homotopy
+group objects;
+\item $f$ is degreewise epic and $\pi_q(K)=0$ for every $q\geq0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For a degreewise epimorphism, Lemma
+\ref{lemma-illusie-I-moore-epimorphisms} and left exactness of $N$ give a
+degreewise exact sequence of Moore group objects
+$$
+1\longrightarrow N(K)\longrightarrow N(G)\longrightarrow N(H)
+\longrightarrow1.
+$$
+The usual Moore diagram chase, performed locally, gives the exact homotopy
+sequence
+$$
+\cdots\longrightarrow\pi_q(K)\longrightarrow\pi_q(G)
+\longrightarrow\pi_q(H)\longrightarrow\pi_{q-1}(K)
+\longrightarrow\cdots\longrightarrow\pi_0(H)\longrightarrow1.
+$$
+Thus a degreewise epimorphism induces isomorphisms on every homotopy group
+object if and only if all homotopy group objects of its kernel vanish.
+
+Condition (2) makes $f$ a local Kan fibration by Proposition
+\ref{proposition-illusie-I-simplicial-group-fibration-criterion}, so the
+exact sequence proves (1).  Conversely, (1) includes an isomorphism on
+$\pi_0$.  The final assertion of that proposition makes $f$ degreewise
+epic, and the exact sequence then makes every $\pi_q(K)$ trivial.
+\end{proof}
+
+\begin{proposition}[Pullback of fibrant equivalences]
+\label{proposition-illusie-I-fibrant-equivalence-base-change}
+Consider a cartesian square of simplicial group objects of a topos
+$\mathcal T$
+$$
+\xymatrix{
+G' \ar[r] \ar[d]_{f'} & G \ar[d]^f \\
+H' \ar[r] & H.
+}
+$$
+If $f$ is a local Kan fibration inducing isomorphisms on all homotopy group
+objects, then the same is true of $f'$.
+
+More generally, let the square be a cartesian square of arbitrary
+simplicial objects of a topos with enough points.  If $f$ is a local Kan
+fibration and a quasi-isomorphism, then $f'$ is a local Kan fibration and a
+quasi-isomorphism.
+\end{proposition}
+
+\begin{proof}
+In the group case Proposition
+\ref{proposition-illusie-I-simplicial-group-fibrant-equivalence} says that
+$f$ is degreewise epic and that $\pi_*(\Ker(f))=0$.  Epimorphisms in a
+topos are stable under pullback, and the cartesian square gives
+$$
+\Ker(f')\longrightarrow\Ker(f)
+$$
+as an isomorphism.  Apply the proposition again to $f'$.
+
+For the last assertion, take a point $x$ of $\mathcal T$.  Inverse image
+preserves the cartesian square, and Lemmas
+\ref{lemma-illusie-I-local-kan-stability} and
+\ref{lemma-illusie-I-homotopy-sheaves-colimits-pullback} show that $f_x$
+is a Kan fibration and a weak equivalence of simplicial sets.  The relative
+homotopy lifting argument makes such a map a trivial Kan fibration: the
+obstruction to lifting a boundary is a relative homotopy class, and all
+these classes vanish.  Its pullback $f'_x$ is a trivial Kan fibration by
+Lemma \ref{lemma-trivial-kan-base-change}, and hence a homotopy equivalence
+by Lemma \ref{lemma-trivial-kan-homotopy}.  Therefore $f'_x$ is a weak
+equivalence.  The cited two Illusie lemmas detect both the local Kan
+condition and the homotopy-sheaf isomorphisms on a conservative family of
+points, which proves the assertion.
+\end{proof}

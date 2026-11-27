@@ -1,0 +1,202 @@
+% Independently written from Illusie I, 3.1.7--3.1.8.1, printed pp.62--63.
+% Local labels only. Source snippet for bounded root-chapter composition.
+
+\section{Fractions for simplicial modules and algebras}
+\label{section-illusie-I-simplicial-module-fractions}
+
+Let $\mathcal T$ be a topos and let $A$ be a simplicial ring on
+$\mathcal T$.  In this section a quasi-isomorphism of simplicial
+$A$-modules or $A$-algebras means a map whose underlying simplicial object
+is a quasi-isomorphism.  The same convention is used over a fixed
+$A$-algebra $B$.  Corollary
+\ref{corollary-illusie-I-localization-in-stages}, together with Lemmas
+\ref{lemma-illusie-I-module-homotopy-localization} and
+\ref{lemma-illusie-I-algebra-homotopy-localization}, identifies the
+localizations before and after passage to the corresponding homotopy
+categories.
+
+For a finite simplicial set $K$ and a simplicial $A$-module $M$, write
+$K\odot M=A^{(K)}\otimes_A M$.
+
+\begin{lemma}[Additive gluing]
+\label{lemma-illusie-I-simplicial-module-quasi-isomorphism-pushout}
+Let $u:M\to N$ be a monomorphic quasi-isomorphism of simplicial
+$A$-modules.
+\begin{enumerate}
+\item Every pushout of $u$ in simplicial $A$-modules is again a
+monomorphic quasi-isomorphism.
+\item If $j:K\to L$ is a monomorphism of finite simplicial sets, then the
+pushout product
+$$
+(K\odot N)\amalg_{K\odot M}(L\odot M)
+\longrightarrow L\odot N
+$$
+is a monomorphic quasi-isomorphism.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Put $C=\Coker(u)$.  Exactness of normalization and the long exact homology
+sequence show that $C$ is acyclic.  A pushout of $u$ is a monomorphism with
+the same cokernel $C$, which proves the first assertion.
+
+The second map is a monomorphism and its cokernel is
+$$
+\bigl(A^{(L)}/A^{(K)}\bigr)\otimes_A C.
+$$
+Filter the relative free module by the finitely many nondegenerate simplices
+of the pair $(L,K)$.  The associated normalized complex of the displayed
+tensor product has a finite filtration whose graded pieces are finite direct
+sums of shifts of $N(C)$.  This is the relative skeletal filtration together
+with the normalized Eilenberg--Zilber map of Theorem
+\ref{theorem-illusie-I-eilenberg-zilber}.  Every graded piece is acyclic,
+hence so is the cokernel.  The long exact homology sequence proves that the
+pushout product is a quasi-isomorphism.
+\end{proof}
+
+\begin{lemma}[Additive base change and finite cotensors]
+\label{lemma-illusie-I-simplicial-module-quasi-isomorphism-pullback}
+Let $p:E\to F$ be a fibration and a quasi-isomorphism of simplicial
+$A$-modules, simplicial $A$-algebras, or simplicial $A$-algebras over $B$.
+\begin{enumerate}
+\item Every base change of $p$ in the same category is again a fibration
+and a quasi-isomorphism.
+\item For every monomorphism $j:K\to L$ of finite simplicial sets, the
+relative mapping-object map
+$$
+\SheafHom(L,E)\longrightarrow
+\SheafHom(K,E)
+\mathbin{\mathop{\times}_{\SheafHom(K,F)}}
+\SheafHom(L,F)
+$$
+is a fibration and a quasi-isomorphism.  In the category over $B$, all
+mapping objects and fibre products are relative to $B$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+After forgetting algebra structure, put $C=\Ker(p)$.  The Moore criterion
+of Proposition
+\ref{proposition-illusie-I-simplicial-module-fibration-criterion} says
+that the degreewise cokernel of $p$ is the constant object associated to
+$\Coker(\pi_0(p))$.  Since $p$ is a quasi-isomorphism this cokernel is zero.
+Thus $p$ is degreewise epimorphic, and exactness of normalization and the
+long exact homology sequence show that $C$ is acyclic.  The forgetful
+functors from $A$-algebras, also over $B$, create limits.  A base change
+therefore has the same underlying kernel $C$; it is a fibration by base
+change stability and a quasi-isomorphism by the same long exact sequence.
+
+The second displayed map is a fibration by Proposition
+\ref{proposition-illusie-I-relative-internal-hom-fibration}.  Its underlying
+kernel is the based mapping module
+$$
+\SheafHom_*(L/K,C)
+=
+\SheafHom_A\bigl(A^{(L)}/A^{(K)},C\bigr).
+$$
+After forgetting the $A$-action, this is equally
+$$
+\SheafHom_{\mathbf Z_{\mathcal T}}
+\bigl(\mathbf Z_{\mathcal T}^{(L)}/
+      \mathbf Z_{\mathcal T}^{(K)},C\bigr).
+$$
+Apply Theorem \ref{theorem-illusie-I-simplicial-hom-comparison} with the
+constant ring $\mathbf Z_{\mathcal T}$.  It compares the associated complex,
+up to chain homotopy, with the good truncation of the corresponding chain Hom
+complex.  The normal--degenerate deformation retract replaces its first
+argument by the finite normalized relative chain object
+$N(\mathbf Z_{\mathcal T}^{(L)}/\mathbf Z_{\mathcal T}^{(K)})$.
+Its relative skeletal filtration gives the chain Hom complex a finite
+filtration whose graded pieces are finite products of shifts of $N(C)$.
+Finite products of modules are finite direct sums, so these pieces are
+acyclic.  The chain Hom complex and its good nonnegative truncation are
+therefore acyclic.  Thus the kernel is acyclic, and Proposition
+\ref{proposition-illusie-I-simplicial-group-fibrant-equivalence} makes the
+relative mapping-object map a quasi-isomorphism.  The argument is unchanged
+after forgetting an absolute or relative algebra structure.
+\end{proof}
+
+\begin{theorem}[Fraction calculi for modules and algebras]
+\label{theorem-illusie-I-simplicial-module-algebra-fractions}
+With the conventions above, the following hold without an enough-points
+hypothesis on $\mathcal T$.
+\begin{enumerate}
+\item Quasi-isomorphisms in the homotopy category of simplicial
+$A$-modules admit both a left and a right calculus of fractions.
+\item Quasi-isomorphisms in the homotopy category of simplicial
+$A$-algebras admit a right calculus of fractions.
+\item Let $B$ be a simplicial $A$-algebra, and let
+$\mathrm{hFib}(A\text{-}\mathrm{Alg}/B)$ be the full homotopy subcategory
+on the algebras whose structure map to $B$ is a fibration.  Its
+quasi-isomorphisms admit a right calculus of fractions, and the natural
+functor
+$$
+\mathrm{hFib}(A\text{-}\mathrm{Alg}/B)[W^{-1}]
+\longrightarrow (A\text{-}\mathrm{Alg}/B)[W^{-1}]
+$$
+is an equivalence.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The class $W$ of quasi-isomorphisms contains identities, satisfies
+two-out-of-three, and is invariant under the appropriate homotopies.
+
+We first prove the left fraction axioms for modules.  In a left Ore square,
+factor its denominator by Lemma
+\ref{lemma-illusie-I-simplicial-module-mapping-cylinder}.  The homotopy
+equivalence factor is invertible in the homotopy category, and the other
+factor is a monomorphic quasi-isomorphism.  Push it out along the remaining
+map.  Lemma
+\ref{lemma-illusie-I-simplicial-module-quasi-isomorphism-pushout} shows that
+the new denominator is a quasi-isomorphism, giving the left Ore axiom.
+
+For left cancellation, represent a finite chain of $A$-linear homotopies by
+$I_r\odot X'\to Y$, where $I_r$ is the interval obtained by gluing finitely
+many copies of $\Delta[1]$, and put $D=\{0,r\}\subset I_r$.  After the same
+mapping-cylinder replacement, the denominator $X'\to X$ is monomorphic.
+Form
+$$
+M=(I_r\odot X')\amalg_{D\odot X'}(D\odot X),
+\qquad
+Y'=Y\amalg_M(I_r\odot X).
+$$
+The map $M\to I_r\odot X$ is the pushout product in the preceding lemma,
+so $Y\to Y'$ is a quasi-isomorphism.  The last tensor factor supplies a
+chain of homotopies between the two composites to $Y'$.  This is left
+cancellation.
+
+For the right fraction axioms, use Proposition
+\ref{proposition-illusie-I-simplicial-module-fibration-factorization} to
+replace a denominator by a fibrant quasi-isomorphism.  Its pullback along
+the other map is a quasi-isomorphism by Lemma
+\ref{lemma-illusie-I-simplicial-module-quasi-isomorphism-pullback}, proving
+the right Ore axiom.  If two maps become homotopic after composition with a
+denominator, encode a finite chain of homotopies by the adjoint map to the
+finite path object $\SheafHom(I_r,-)$.  Pull back the relative
+mapping-object map of the same lemma along the two endpoint maps and this
+adjoint.  The resulting source maps quasi-isomorphically to the old source,
+and on it the two maps are homotopic.  This proves right cancellation.
+The construction takes place in modules, in algebras, and in algebras over
+$B$, because the path objects and all the displayed maps preserve the
+corresponding structures.  It proves (1), (2), and the first assertion of
+(3).
+
+Finally apply the absolute algebra factorization of Proposition
+\ref{proposition-illusie-I-simplicial-module-fibration-factorization} to
+the structure map $Q\to B$.  It gives, functorially in $Q$, a homotopy
+equivalence $Q\to R_B(Q)$ followed by a fibration $R_B(Q)\to B$.  The first
+map belongs to $W$, so $R_B$ becomes a quasi-inverse to the inclusion of the
+fibrant subcategory after localization.  Lemma
+\ref{lemma-illusie-I-algebra-homotopy-localization} identifies the same
+localization after passage to relative homotopy classes.  This proves the
+equivalence in (3).
+\end{proof}
+
+\begin{remark}
+When $A=K(\Lambda,0)$ is constant, Theorem
+\ref{theorem-illusie-I-simplicial-module-algebra-fractions}(1) agrees under
+normalization with the bilateral fraction calculus for nonnegative complexes
+of $\Lambda$-modules in Lemma
+\ref{lemma-illusie-I-localized-dold-kan}.
+\end{remark}

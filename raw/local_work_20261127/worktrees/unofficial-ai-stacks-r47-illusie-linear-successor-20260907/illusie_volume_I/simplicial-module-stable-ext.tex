@@ -1,0 +1,293 @@
+% Independently written from Illusie I, 3.2.1.11--3.2.1.20,
+% printed pp.67--69.  Local labels only.
+%
+% Editorial correction used below: the exponent n-p printed in (3.2.1.12)
+% is incompatible with (3.2.1.13)--(3.2.1.15).  The stable definition has
+% exponent n+p.  The unrestricted omega clause in (3.2.1.13) is false; its
+% valid i-connected form is Lemma
+% \ref{lemma-illusie-I-stable-ext-suspension-loop-shifts}(3).
+
+\section{Stable extensions of simplicial modules}
+\label{section-illusie-I-simplicial-module-stable-ext}
+
+Let $\mathcal T$ be a topos, let $A$ be a simplicial ring on
+$\mathcal T$, and let
+\[
+ \mathrm D_\Delta(A)=
+ \operatorname{Hot}(A\text{-}\mathrm{Mod})[W^{-1}]
+\]
+be the localization at the quasi-isomorphisms.  We use $S$ and $\Omega$
+for the functors induced by $\sigma$ and $\omega$.  We similarly write
+$\mathrm D_\Delta(\mathcal T)$ for the localization of
+$\operatorname{Hot}(\operatorname{Simp}(\mathcal T))$ at the
+quasi-isomorphisms.
+
+\begin{lemma}[The derived suspension--loop adjunction]
+\label{lemma-illusie-I-derived-suspension-loop}
+The functors $\sigma$ and $\omega$ preserve simplicial homotopies and
+quasi-isomorphisms.  They consequently induce an adjoint pair
+\[
+ S:\mathrm D_\Delta(A)\longleftrightarrow
+ \mathrm D_\Delta(A):\Omega .                            \tag{1}
+\]
+The unit $1\to\Omega S$ is an isomorphism.  In particular, $S$ is fully
+faithful.
+\end{lemma}
+
+\begin{proof}
+The tensor and internal-Hom descriptions in Lemma
+\ref{lemma-illusie-I-cone-path-adjunctions} are simplicially enriched.
+They therefore carry a simplicial homotopy to a simplicial homotopy.
+
+The exact sequences in Lemmas
+\ref{lemma-illusie-I-simplicial-module-cone-suspension} and
+\ref{lemma-illusie-I-simplicial-module-path-loop}, together with the
+contractibility of the middle terms, give natural isomorphisms
+\[
+ \pi_{q+1}(\sigma E)=\pi_q(E),\qquad
+ \pi_q(\omega F)=\pi_{q+1}(F)\quad(q\geq0).               \tag{2}
+\]
+Thus both functors preserve quasi-isomorphisms.  The adjunction descends
+first to the homotopy categories and then to their localizations, proving
+(1).  Corollary
+\ref{corollary-illusie-I-suspension-loop-quasi-isomorphisms} says that the
+unit is a quasi-isomorphism before localization, hence an isomorphism in
+$\mathrm D_\Delta(A)$.  A left adjoint is fully faithful when its unit is
+an isomorphism.
+\end{proof}
+
+\begin{definition}[Stable extension groups]
+\label{definition-illusie-I-stable-ext}
+For $E,F\in\mathrm D_\Delta(A)$ and $p\in\mathbf Z$, put
+\[
+ \operatorname{Ext}^{p,\mathrm{st}}_A(E,F)=
+ \underset{n\geq\max(0,-p)}{\varinjlim}
+ \operatorname{Hom}_{\mathrm D_\Delta(A)}
+ \bigl(S^nE,S^{n+p}F\bigr),                              \tag{3}
+\]
+where the transition map is obtained by applying $S$.  Every transition
+map in (3) is an isomorphism by Lemma
+\ref{lemma-illusie-I-derived-suspension-loop}.
+\end{definition}
+
+\begin{lemma}[Suspension and loop shifts]
+\label{lemma-illusie-I-stable-ext-suspension-loop-shifts}
+Let $i\geq0$ and $p\in\mathbf Z$.
+\begin{enumerate}
+\item There are functorial isomorphisms
+\[
+ \operatorname{Ext}^{p,\mathrm{st}}_A(S^iE,F)
+ \cong \operatorname{Ext}^{p-i,\mathrm{st}}_A(E,F).
+                                                               \tag{4}
+\]
+\item There are functorial isomorphisms
+\[
+ \operatorname{Ext}^{p,\mathrm{st}}_A(E,S^iF)
+ \cong \operatorname{Ext}^{p+i,\mathrm{st}}_A(E,F).
+                                                               \tag{5}
+\]
+\item If $F$ is $i$-connected, meaning that
+$\pi_q(F)=0$ for $0\leq q<i$, then
+\[
+ \operatorname{Ext}^{p-i,\mathrm{st}}_A(E,F)
+ \cong \operatorname{Ext}^{p,\mathrm{st}}_A(E,\Omega^iF).
+                                                               \tag{6}
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (4), the $n$th term on the left is
+\[
+ \operatorname{Hom}(S^{n+i}E,S^{n+p}F).
+\]
+Putting $m=n+i$ identifies this, compatibly with transition maps, with the
+$m$th term defining
+$\operatorname{Ext}^{p-i,\mathrm{st}}_A(E,F)$.  Discarding finitely many
+initial objects does not change the colimit.  Formula (5) follows directly
+from $S^{n+p}S^iF=S^{n+p+i}F$.
+
+Iterating (2) shows that the counit
+\[
+ S^i\Omega^iF\longrightarrow F                              \tag{7}
+\]
+induces an isomorphism on $\pi_q$ for $q\geq i$, while its source has zero
+homotopy sheaves in degrees below $i$.  Hence (7) is a quasi-isomorphism
+when $F$ is $i$-connected.  Apply (5) to $\Omega^iF$ and replace
+$S^i\Omega^iF$ by $F$ to obtain (6).
+\end{proof}
+
+\begin{proposition}[Comparison with ordinary Ext]
+\label{proposition-illusie-I-stable-ext-derived-comparison}
+Let $\Lambda$ be a ring object of $\mathcal T$, regard it as a constant
+simplicial ring, and let $E,F$ be simplicial $\Lambda$-modules.  Write
+$N(E)^q=N(E)_{-q}$ for cohomologically indexed normalization.  There are
+canonical functorial isomorphisms
+\[
+ \operatorname{Ext}^{p,\mathrm{st}}_\Lambda(E,F)
+ \cong
+ \operatorname{Hom}_{D(\operatorname{Mod}_\Lambda(\mathcal T))}
+       \bigl(N(E),N(F)[p]\bigr)
+ =\operatorname{Ext}^p_\Lambda(N(E),N(F))                 \tag{8}
+\]
+for every $p\in\mathbf Z$, where the last group is the Ext group of
+Derived Categories, Definition \ref{derived-definition-ext}.
+\end{proposition}
+
+\begin{proof}
+Lemma \ref{lemma-illusie-I-localized-dold-kan} identifies
+$\mathrm D_\Delta(\Lambda)$ with the full subcategory
+$D^{\leq0}(\operatorname{Mod}_\Lambda(\mathcal T))$.
+The Eilenberg--Zilber map, the normal--degenerate contraction, and
+$N(\sigma)=\mathbf Z[1]$ identify $N(SE)$ with $N(E)[1]$ in the derived
+category.  Hence, for every $n\geq\max(0,-p)$,
+\begin{align*}
+ \operatorname{Hom}_{\mathrm D_\Delta(\Lambda)}
+       (S^nE,S^{n+p}F)
+ &\cong
+ \operatorname{Hom}_{D(\operatorname{Mod}_\Lambda(\mathcal T))}
+       (N(E)[n],N(F)[n+p])\\
+ &\cong
+ \operatorname{Hom}_{D(\operatorname{Mod}_\Lambda(\mathcal T))}
+       (N(E),N(F)[p]).
+\end{align*}
+These identifications carry every transition map in (3) to the identity.
+Taking the colimit proves (8).
+\end{proof}
+
+\begin{lemma}[The derived free-module adjunction]
+\label{lemma-illusie-I-derived-free-module-adjunction}
+Assume that $\mathcal T$ has a conservative family of points, and let
+$\Lambda$ be a ring object of $\mathcal T$.  The free-module and
+forgetful adjunction descends to the localizations and gives
+\[
+ \operatorname{Hom}_{\mathrm D_\Delta(\Lambda)}
+       (\Lambda^{(X)},F)
+ \cong
+ \operatorname{Hom}_{\mathrm D_\Delta(\mathcal T)}(X,F). \tag{9}
+\]
+Consequently, for $p\geq0$,
+\[
+ \operatorname{Ext}^{p,\mathrm{st}}_\Lambda
+       (\Lambda^{(X)},F)
+ \cong
+ \operatorname{Hom}_{\mathrm D_\Delta(\mathcal T)}(X,S^pF).
+                                                               \tag{10}
+\]
+\end{lemma}
+
+\begin{proof}
+The forgetful functor preserves quasi-isomorphisms.  By Corollary
+\ref{corollary-illusie-I-free-abelian-equivalence}, stalkwise Whitehead,
+and the K\"unneth formula for the constant coefficient object $\Lambda$, the
+functor $X\mapsto\Lambda^{(X)}$ preserves quasi-isomorphisms as well.
+The ordinary adjunction of Lemma
+\ref{lemma-illusie-I-simplicial-module-closed} therefore descends through
+the homotopy categories and their localizations, proving (9).
+
+For $p\geq0$, the zeroth term of (3) is
+$\operatorname{Hom}(\Lambda^{(X)},S^pF)$, and every transition map is an
+isomorphism.  Formula (10) now follows from (9).
+\end{proof}
+
+\begin{definition}[The mixed Hom complex]
+\label{definition-illusie-I-mixed-hom-complex}
+Let $Y$ be a simplicial object of $\mathcal T$ and let $M$ be a simplicial
+$\Lambda$-module.  Define the cochain complex
+$\operatorname{Hom}_{\mathrm{mix}}^\bullet(Y,M)$ by
+\[
+ \operatorname{Hom}_{\mathrm{mix}}^p(Y,M)=
+ \Gamma\left(\mathcal T,
+   \SheafHom_\Lambda^{\mathrm h}
+     \bigl(s(\Lambda^{(Y)}),s(M)\bigr)_{-p}\right),       \tag{11}
+\]
+with differential induced by the homological Hom differential.  Thus its
+bidegree $(i,j)$ carrier is
+$\operatorname{Hom}_{\mathcal T}(Y_j,M_i)$; (11) is the simple complex of
+this mixed simplicial abelian group.
+\end{definition}
+
+\begin{lemma}[Mixed Hom computes suspended homotopy classes]
+\label{lemma-illusie-I-mixed-hom-suspension}
+For $p\geq0$ there is a canonical functorial isomorphism
+\[
+ H^p\operatorname{Hom}_{\mathrm{mix}}^\bullet(Y,M)
+ \cong \operatorname{Hom}_{\operatorname{Hot}(\mathcal T)}(Y,S^pM).
+                                                               \tag{12}
+\]
+\end{lemma}
+
+\begin{proof}
+For homological complexes $K,L$, a degree $-p$ cycle in
+$\operatorname{Hom}^{\mathrm h}(K,L)$ is a chain map
+$K\to L[p]$, and boundaries are precisely chain homotopies.  Consequently
+the left side of (12) is
+\[
+ \operatorname{Hom}_{\operatorname{Hot}(\Lambda)}
+ \bigl(s(\Lambda^{(Y)}),s(M)[p]\bigr).                   \tag{13}
+\]
+The shuffle map and the normal--degenerate contraction give a functorial
+chain homotopy equivalence
+\[
+ s(M)[p]\longrightarrow s(\sigma^pM).
+\]
+Theorem \ref{theorem-illusie-I-simplicial-hom-comparison}, followed by
+global sections as in Corollary
+\ref{corollary-illusie-I-global-simplicial-hom-comparison}, identifies
+(13) with
+\[
+ \operatorname{Hom}_{\operatorname{Hot}(\Lambda)}
+       (\Lambda^{(Y)},\sigma^pM).
+\]
+Finally the free-module adjunction respects simplicial homotopies, so this
+last group is
+$\operatorname{Hom}_{\operatorname{Hot}(\mathcal T)}(Y,S^pM)$.
+\end{proof}
+
+\begin{theorem}[The hypercover formula for stable Ext]
+\label{theorem-illusie-I-hypercover-stable-ext}
+Assume that $\mathcal T$ has a conservative family of points.  Let
+$\Lambda$ be a ring object of $\mathcal T$, let $X$ be a locally Kan
+simplicial object, let $F$ be a simplicial $\Lambda$-module, and let
+$p\geq0$.  There is a canonical isomorphism
+\[
+ \operatorname{Ext}^{p,\mathrm{st}}_\Lambda
+       (\Lambda^{(X)},F)
+ \cong
+ \underset{X'\longrightarrow X}{\varinjlim}
+ H^p\operatorname{Hom}_{\mathrm{mix}}^\bullet(X',F),     \tag{14}
+\]
+where the colimit is over homotopy classes of local Kan fibrations
+$X'\to X$ which are quasi-isomorphisms.  Refinement acts by
+precomposition.
+\end{theorem}
+
+\begin{proof}
+By Lemma \ref{lemma-illusie-I-derived-free-module-adjunction}, the left
+side of (14) is
+\[
+ \operatorname{Hom}_{\mathrm D_\Delta(\mathcal T)}(X,S^pF).
+                                                               \tag{15}
+\]
+The underlying simplicial abelian object of $S^pF$ is locally Kan.
+The right fraction calculus of Theorem
+\ref{theorem-illusie-I-right-fractions-kan}, together with Corollary
+\ref{corollary-illusie-I-kan-localization-equivalence}, computes (15) as
+\[
+ \underset{X'\longrightarrow X}{\varinjlim}
+ \operatorname{Hom}_{\operatorname{Hot}(\mathcal T)}(X',S^pF).
+\]
+The mapping-path factorization of Proposition
+\ref{proposition-illusie-I-mapping-path-factorization} shows that the
+fibrant quasi-isomorphisms form a cofinal subsystem.  Apply Lemma
+\ref{lemma-illusie-I-mixed-hom-suspension} term by term to obtain (14).
+\end{proof}
+
+\begin{remark}
+When $X$ is final and $F$ is constant, the objects indexing (14) are
+Verdier hypercoverings and the terms on the right are ordinary {\v C}ech
+cohomology groups.  In this case (14) recovers the hypercovering theorem,
+which already appears as Hypercoverings, Theorem
+\ref{hypercovering-theorem-cohomology-hypercoverings} and Proposition
+\ref{hypercovering-proposition-cohomology-hypercoverings}.
+\end{remark}

@@ -1,0 +1,190 @@
+% BEGIN ILLUSIE VOLUME I III 1.1.7--1.1.9
+% Independently written from Illusie I, III 1.1.7--1.1.9,
+% printed pp.158--161.
+\begin{lemma}
+\label{lemma-conormal-exactness-cotangent-homology}
+Let $A \to B$ be a ring map. The following are equivalent.
+\begin{enumerate}
+\item We have $H_1(L_{B/A}) = 0$.
+\item For every extension of $A$-algebras
+\[
+0 \to M \to E \to B \to 0
+\]
+with square zero kernel, the conormal sequence
+\[
+0 \to M \longrightarrow \Omega_{E/A} \otimes_E B
+\longrightarrow \Omega_{B/A} \to 0
+\]
+is exact.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Apply Algebra, Lemma \ref{algebra-lemma-exact-sequence-NL} to
+$A \to E \to B$. Since $E \to B$ is surjective with square zero
+kernel $M$, Algebra, Lemma \ref{algebra-lemma-NL-surjection} identifies
+$H_1(L_{B/E})$ with $M$. Thus the exact sequence of that lemma contains
+\[
+H_1(L_{B/A}) \longrightarrow M \longrightarrow
+\Omega_{E/A} \otimes_E B \longrightarrow \Omega_{B/A} \to 0.
+\]
+This proves that (1) implies (2).
+
+Conversely, let $P = A[B] \to B$ be the canonical presentation and
+write $J$ for its kernel. The map $P/J^2 \to B$ is a square zero
+extension with kernel $J/J^2$. Moreover,
+\[
+\Omega_{(P/J^2)/A} \otimes_{P/J^2} B
+\cong \Omega_{P/A} \otimes_P B.
+\]
+This is Algebra, Lemma
+\ref{algebra-lemma-differential-mod-power-ideal} with $n = 1$.
+Hence the left hand map in the conormal sequence of this extension is
+the differential
+\[
+J/J^2 \longrightarrow \Omega_{P/A} \otimes_P B
+\]
+of the naive cotangent complex. Its kernel is $H_1(L_{B/A})$ by
+Algebra, Definition \ref{algebra-definition-naive-cotangent-complex}.
+Thus (2) implies (1).
+\end{proof}
+
+\begin{lemma}
+\label{lemma-flat-symmetric-algebra-conormal-exact}
+Let $A$ be a ring, let $N$ be a flat $A$-module, and set
+$B = \operatorname{Sym}_A(N)$. Then $B$ satisfies the equivalent
+conditions of Lemma \ref{lemma-conormal-exactness-cotangent-homology}.
+\end{lemma}
+
+\begin{proof}
+Simplicial, Proposition
+\ref{simplicial-proposition-illusie-I-flat-symmetric-algebra-cotangent}
+identifies $L_{B/A}$ with $(B \otimes_A N)[0]$. In particular,
+$H_1(L_{B/A}) = 0$, and the result follows from
+Lemma \ref{lemma-conormal-exactness-cotangent-homology}.
+\end{proof}
+
+\begin{proposition}
+\label{proposition-conormal-extension-equivalence}
+Let $A \to B$ be a ring map such that $H_1(L_{B/A}) = 0$, and let
+$M$ be a $B$-module. Let $\mathcal E_A(B, M)$ be the groupoid of
+square zero extensions of $B$ by $M$ as $A$-algebras, and let
+$\mathcal M_B(\Omega_{B/A}, M)$ be the groupoid of short exact
+sequences of $B$-modules
+\[
+0 \to M \to J \to \Omega_{B/A} \to 0,
+\]
+with morphisms inducing the identity on the end terms. Then conormal
+differentials define an equivalence
+\[
+\operatorname{diff} : \mathcal E_A(B, M)
+\longrightarrow \mathcal M_B(\Omega_{B/A}, M).
+\]
+A quasi-inverse is given as follows. For an extension
+\[
+\mathcal Y = (0 \to M \to J \xrightarrow{q}
+\Omega_{B/A} \to 0)
+\]
+give $B \oplus J$ and $B \oplus \Omega_{B/A}$ their square zero
+algebra structures and set
+\[
+\operatorname{alg}(\mathcal Y) =
+(B \oplus J) \times_{B \oplus \Omega_{B/A}} B,
+\]
+where the two maps to $B \oplus \Omega_{B/A}$ are
+$\operatorname{id}_B \oplus q$ and
+\[
+B \longrightarrow B \oplus \Omega_{B/A},
+\qquad b \longmapsto (b, \text{d}b).
+\]
+The equivalence is natural in $M$ and compatible with Baer sums.
+Writing $\operatorname{Exal}_A(B, M)$ for the group of isomorphism
+classes of $\mathcal E_A(B, M)$, it induces mutually inverse group
+isomorphisms
+\[
+\xymatrix{
+\operatorname{Exal}_A(B, M)
+\ar@<0.7ex>[r]^{\operatorname{diff}} &
+\Ext^1_B(\Omega_{B/A}, M)
+\ar@<0.7ex>[l]^{\operatorname{alg}}
+}
+.
+\]
+\end{proposition}
+
+\begin{proof}
+By Lemma \ref{lemma-conormal-exactness-cotangent-homology}, an object
+\[
+\mathcal X = (0 \to M \to E \xrightarrow{p} B \to 0)
+\]
+of $\mathcal E_A(B, M)$ has an exact conormal sequence
+\[
+\operatorname{diff}(\mathcal X) =
+(0 \to M \to \Omega_{E/A} \otimes_E B
+\to \Omega_{B/A} \to 0).
+\]
+Functoriality of differentials makes this construction a functor.
+
+For $\mathcal Y$ as in the statement, the displayed fibre product can
+be written
+\[
+E_{\mathcal Y} =
+\{(b, j) \in B \oplus J \mid q(j) = \text{d}b\}.
+\]
+Projection onto $b$ is a surjective $A$-algebra map to $B$ whose
+kernel is $M$ and has square zero. This defines
+$\operatorname{alg}$ on objects, and a morphism of module extensions
+induces the evident morphism between the fibre products. Thus
+$\operatorname{alg}$ is a functor.
+
+For $\mathcal X$ there is a natural morphism of algebra extensions
+\[
+E \longrightarrow E_{\operatorname{diff}(\mathcal X)},
+\qquad
+e \longmapsto (p(e), \text{d}e \otimes 1).
+\]
+The conormal map identifies its map on the kernel with the identity
+of $M$, and its map on the quotient is the identity of $B$. It is
+therefore an isomorphism by
+Lemma \ref{lemma-algebra-extensions-additive}, part (1). This gives a
+natural isomorphism
+$\mathcal X \cong \operatorname{alg}(\operatorname{diff}(\mathcal X))$.
+
+Conversely, put $E = E_{\mathcal Y}$. The rule
+\[
+D : E \longrightarrow J, \qquad (b, j) \longmapsto j
+\]
+is an $A$-derivation, where $J$ is viewed as an $E$-module through
+$E \to B$. Indeed, multiplication in $B \oplus J$ gives
+\[
+D((b, j)(b', j')) = bj' + b'j.
+\]
+The universal property of differentials therefore gives a map
+\[
+u : \Omega_{E/A} \otimes_E B \longrightarrow J.
+\]
+It fits into a commutative diagram of short exact sequences
+\[
+\xymatrix{
+0 \ar[r] & M \ar[r] \ar[d]^{\mathrm{id}} &
+\Omega_{E/A} \otimes_E B \ar[r] \ar[d]^u &
+\Omega_{B/A} \ar[r] \ar[d]^{\mathrm{id}} & 0 \\
+0 \ar[r] & M \ar[r] & J \ar[r]^q &
+\Omega_{B/A} \ar[r] & 0.
+}
+\]
+Hence $u$ is an isomorphism. These isomorphisms are natural in
+$\mathcal Y$ and give
+$\operatorname{diff}(\operatorname{alg}(\mathcal Y)) \cong \mathcal Y$.
+
+The two constructions commute with direct sums, pushout in the kernel,
+and pullback in the quotient. They therefore preserve the Baer sums
+of Lemma \ref{lemma-algebra-extensions-additive} and Homology, Lemma
+\ref{homology-lemma-baer-sum}. More on Algebra, Lemma
+\ref{more-algebra-lemma-relation-ext-ext} identifies the group of
+isomorphism classes of module extensions with
+$\Ext^1_B(\Omega_{B/A}, M)$. Passing to isomorphism classes therefore
+gives the asserted mutually inverse group homomorphisms, naturally in
+$M$.
+\end{proof}
+% END ILLUSIE VOLUME I III 1.1.7--1.1.9

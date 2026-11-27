@@ -1,0 +1,240 @@
+% Independently written from Illusie I, III 1.3.1--1.3.4.1,
+% printed pp.178--182.
+\subsection{Almost free algebras}
+
+Let $\mathcal T$ be a topos and let $A$ be a ring object of
+$\mathcal T$.
+
+\begin{definition}
+\label{definition-illusie-I-almost-free-algebra}
+An $A$-algebra $B$ is \emph{almost free} if there is an isomorphism
+\[
+ B \cong \operatorname{Sym}_A(M)
+\]
+for some flat $A$-module $M$.
+\end{definition}
+
+\begin{lemma}[Permanence of almost free algebras]
+\label{lemma-illusie-I-almost-free-algebra-permanence}
+Let $M$, $M'$, and $M''$ be flat $A$-modules.
+\begin{enumerate}
+\item The almost free algebra $\operatorname{Sym}_A(M)$ is locally a
+filtered colimit of finite polynomial $A$-algebras.
+\item There is a canonical isomorphism
+\[
+ \operatorname{Sym}_A(M')\otimes_A\operatorname{Sym}_A(M'')
+ \cong \operatorname{Sym}_A(M'\oplus M''),
+\]
+so the tensor product of two almost free $A$-algebras is almost free.
+\item If $C$ is an $\operatorname{Sym}_A(M)$-algebra, then there is a
+canonical isomorphism of $C$-algebras
+\[
+ \operatorname{Sym}_A(M)\otimes_A C
+ \cong \operatorname{Sym}_C(C\otimes_A M),
+\]
+so $\operatorname{Sym}_A(M)\otimes_A C$ is almost free over $C$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+By Theorem \ref{theorem-illusie-I-local-lazard}, locally write $M$ as a
+filtered colimit of finite-type free $A$-modules $F_i$. The symmetric
+algebra functor is a left adjoint and hence commutes with these colimits.
+Thus
+\[
+ \operatorname{Sym}_A(M)=\mathop{\rm colim}_i
+ \operatorname{Sym}_A(F_i),
+\]
+and locally each algebra on the right is a polynomial algebra in finitely
+many variables. This proves (1).
+
+The universal property of the symmetric algebra gives the two displayed
+isomorphisms in (2) and (3). The module $M'\oplus M''$ is flat because its
+tensor functor is the direct sum of the two exact tensor functors. The
+$C$-module $C\otimes_A M$ is flat because, for every $C$-module $N$, there
+is a natural isomorphism
+\[
+ N\otimes_C(C\otimes_A M)\cong N\otimes_A M,
+\]
+and restriction of scalars preserves exact sequences. The last assertions
+now follow from Definition
+\ref{definition-illusie-I-almost-free-algebra}.
+\end{proof}
+
+Let $A \to P \xrightarrow{p} B$ be a factorization in which $p$ is
+surjective, and put $I = \Ker(p)$. We use the notation
+\[
+ D_{B/P/A}=\left(
+ I/I^2\xrightarrow{\mathrm d_{P/A}}
+ \Omega^1_{P/A}\otimes_PB\right),
+\]
+where the terms displayed from left to right are placed in degrees $1$
+and $0$. A compatible map between two such factorizations induces the
+corresponding map between these complexes.
+
+\begin{proposition}[Comparison of almost free presentations]
+\label{proposition-illusie-I-almost-free-presentation-comparison}
+Suppose given a commutative triangle of $A$-algebras
+\[
+\xymatrix{
+P\ar[rr]^f\ar[dr]_p && Q\ar[dl]^q\\
+& B
+}
+\]
+such that $P$ and $Q$ are almost free over $A$ and $p$ and $q$ are
+surjective. Then the induced map
+\[
+ D_{B/P/A}\longrightarrow D_{B/Q/A}
+\]
+is a quasi-isomorphism.
+\end{proposition}
+
+\begin{proof}
+We first treat the case where $Q$ is almost free over $P$. Write
+$I=\Ker(p)$ and $J=\Ker(q)$. Lemma
+\ref{lemma-illusie-I-almost-free-conormal-sequence}, applied over $P$,
+gives an exact sequence
+\[
+0\longrightarrow I/I^2\longrightarrow J/J^2\longrightarrow
+\Omega^1_{Q/P}\otimes_QB\longrightarrow0.                 \tag{1}
+\]
+We also have an exact sequence
+\[
+0\longrightarrow \Omega^1_{P/A}\otimes_PQ\longrightarrow
+\Omega^1_{Q/A}\longrightarrow\Omega^1_{Q/P}\longrightarrow0. \tag{2}
+\]
+Indeed, locally write $Q=\operatorname{Sym}_P(N)$ with $N$ flat over
+$P$. By the local Lazard theorem, $N$ is locally a filtered colimit of
+finite free modules. Sequence (2) is split exact at every resulting
+finite polynomial stage, and passage to the filtered colimit proves
+the assertion. Moreover,
+\[
+ \Omega^1_{Q/P}\cong Q\otimes_PN,
+\]
+which is flat over $Q$. Tensoring (2) with $B$ over $Q$ therefore gives
+an exact sequence
+\[
+0\longrightarrow \Omega^1_{P/A}\otimes_PB\longrightarrow
+\Omega^1_{Q/A}\otimes_QB\longrightarrow
+\Omega^1_{Q/P}\otimes_QB\longrightarrow0.                 \tag{3}
+\]
+The conormal differentials give a morphism from (1) to (3), whose map
+on the last terms is the identity. Consequently there is a short exact
+sequence of complexes
+\[
+0\longrightarrow D_{B/P/A}\longrightarrow D_{B/Q/A}\longrightarrow
+\left(\Omega^1_{Q/P}\otimes_QB\xrightarrow{\mathrm{id}}
+\Omega^1_{Q/P}\otimes_QB\right)\longrightarrow0.
+\]
+The last complex is acyclic, proving the assertion in this case.
+
+For the general case, put $R=P\otimes_AQ$, with its canonical
+surjection to $B$. The algebra $R$ is almost free over both $P$ and
+$Q$ by Lemma \ref{lemma-illusie-I-almost-free-algebra-permanence}.
+Thus the special case gives quasi-isomorphisms
+\[
+D_{B/P/A}\longrightarrow D_{B/R/A}
+\quad\hbox{and}\quad
+D_{B/Q/A}\longrightarrow D_{B/R/A}.
+\]
+The map $f:P\to Q$ defines a retraction
+\[
+m:R\longrightarrow Q,\qquad x\otimes y\longmapsto f(x)y,
+\]
+of the canonical map $Q\to R$. Functoriality shows that
+$D_{B/R/A}\to D_{B/Q/A}$ is a left inverse to the second displayed
+quasi-isomorphism, and hence is itself a quasi-isomorphism. The
+composite
+\[
+D_{B/P/A}\longrightarrow D_{B/R/A}\longrightarrow D_{B/Q/A}
+\]
+is the map induced by $f$, which proves the proposition.
+\end{proof}
+
+\begin{corollary}[Independence of an almost free presentation]
+\label{corollary-illusie-I-almost-free-presentation-independence}
+Let $P\to B$ and $Q\to B$ be surjective maps of $A$-algebras, with
+$P$ and $Q$ almost free over $A$. There is a canonical isomorphism
+\[
+ D_{B/P/A}\cong D_{B/Q/A}
+\]
+in the derived category of $B$-modules.
+\end{corollary}
+
+\begin{proof}
+The $A$-algebra $R=P\otimes_AQ$ is almost free and has its canonical
+surjection to $B$. Proposition
+\ref{proposition-illusie-I-almost-free-presentation-comparison} applied
+to the canonical maps $P\to R$ and $Q\to R$ gives quasi-isomorphisms
+\[
+D_{B/P/A}\longrightarrow D_{B/R/A}
+\longleftarrow D_{B/Q/A}.
+\]
+This canonical roof gives the asserted isomorphism in the derived
+category.
+\end{proof}
+
+\begin{lemma}[Conormal sequence for an almost free algebra]
+\label{lemma-illusie-I-almost-free-conormal-sequence}
+Let $P$ be an almost free $A$-algebra. Suppose given a commutative
+triangle of ring objects
+\[
+\xymatrix{
+A\ar[r]\ar[dr]_i & P\ar[d]^j\\
+& B
+}
+\]
+in which $i$ and $j$ are surjective. If $I=\Ker(i)$ and
+$J=\Ker(j)$, then the canonical sequence of $B$-modules
+\[
+0\longrightarrow I/I^2\longrightarrow J/J^2\longrightarrow
+\Omega^1_{P/A}\otimes_PB\longrightarrow0
+\]
+is exact.
+\end{lemma}
+
+\begin{proof}
+The assertion is local on $\mathcal T$. By Lemma
+\ref{lemma-illusie-I-almost-free-algebra-permanence}, locally there is
+a filtered system of finite polynomial $A$-algebras $P_\lambda$ and an
+isomorphism
+\[
+P\cong\mathop{\rm colim}_\lambda P_\lambda .
+\]
+The map $j$ restricts to a surjection $j_\lambda:P_\lambda\to B$:
+indeed, its restriction to $A$ is the surjection $i$. Put
+$J_\lambda=\Ker(j_\lambda)$. Exactness of local filtered colimits and
+compatibility of tensor products and differentials with these colimits
+give canonical identifications
+\[
+ J/J^2\cong\mathop{\rm colim}_\lambda J_\lambda/J_\lambda^2,
+ \qquad
+ \Omega^1_{P/A}\otimes_PB\cong
+ \mathop{\rm colim}_\lambda
+ \bigl(\Omega^1_{P_\lambda/A}\otimes_{P_\lambda}B\bigr).
+\]
+It is therefore enough to prove the assertion after replacing $P$ by
+a finite polynomial algebra.
+
+Write $P=A[t_1,\ldots,t_n]$. After passing to a cover, choose
+$a_r\in A$ with $i(a_r)=j(t_r)$ for $1\leq r\leq n$, and put
+$x_r=t_r-a_r$. Then
+\[
+ P=A[x_1,\ldots,x_n],\qquad j(x_r)=0,
+ \qquad J=IP+(x_1,\ldots,x_n).
+\]
+Taking constant and linear coefficients modulo $J^2$ gives a
+decomposition
+\[
+ J/J^2\cong I/I^2\oplus B\overline{x}_1\oplus\cdots\oplus
+ B\overline{x}_n.
+\]
+On the other hand,
+$\Omega^1_{P/A}\otimes_PB$ is free on
+$\mathrm{d}x_1,\ldots,\mathrm{d}x_n$. Under these identifications the
+two maps in the sequence are the inclusion of the first summand and
+the map which kills that summand and sends
+$\overline{x}_r$ to $\mathrm{d}x_r$. Thus the sequence is split exact
+locally. Exactness is local, and filtered colimits of $B$-modules are
+exact, so the original sequence is exact.
+\end{proof}

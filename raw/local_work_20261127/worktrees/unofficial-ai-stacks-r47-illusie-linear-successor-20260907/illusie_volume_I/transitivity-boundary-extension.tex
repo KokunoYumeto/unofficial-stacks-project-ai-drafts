@@ -1,0 +1,75 @@
+\begin{lemma}
+\label{lemma-transitivity-boundary-square-zero-extension-sheaves-rings}
+Let $\mathcal{D}$ be a site, let
+$$
+\mathcal{A} \xrightarrow{f} \mathcal{B}
+\xrightarrow{g} \mathcal{C}
+$$
+be homomorphisms of sheaves of rings on $\mathcal{D}$, and let
+$\mathcal{M}$ be a $\mathcal{C}$-module. If
+$\theta : \mathcal{B} \to \mathcal{M}$ is an
+$\mathcal{A}$-derivation, then
+$$
+g_\theta : \mathcal{B} \longrightarrow
+\mathcal{C} \oplus \mathcal{M}, \qquad
+b \longmapsto (g(b), -\theta(b))
+$$
+is a homomorphism of sheaves of $\mathcal{A}$-algebras. In particular,
+the usual square zero extension
+$$
+0 \longrightarrow \mathcal{M} \longrightarrow
+\mathcal{C} \oplus \mathcal{M} \longrightarrow
+\mathcal{C} \longrightarrow 0
+$$
+with $\mathcal{B}$-algebra structure given by $g_\theta$ is an extension
+of $\mathcal{B}$-algebras.
+
+Via the canonical identifications of derivations and square zero
+extensions with cotangent Ext groups, the connecting homomorphism
+associated to the distinguished triangle of
+Lemma \ref{lemma-triangle-sheaves-rings}
+$$
+\operatorname{Der}_{\mathcal{A}}(\mathcal{B}, \mathcal{M})
+\longrightarrow
+\Ext^1_{\mathcal{C}}(L_{\mathcal{C}/\mathcal{B}}, \mathcal{M})
+$$
+sends $\theta$ to the class of this extension.
+\end{lemma}
+
+\begin{proof}
+The derivation rule for $\theta$ shows directly that $g_\theta$ is a
+homomorphism of sheaves of rings. Since $\theta$ vanishes on
+$\mathcal{A}$, it is a homomorphism of sheaves of $\mathcal{A}$-algebras.
+
+We compute the connecting homomorphism using the standard resolutions
+in the proof of Lemma \ref{lemma-triangle-sheaves-rings}. The triangle is
+represented by the short exact sequence obtained from
+$$
+0 \longrightarrow
+\Omega_{\mathcal{P}_\bullet/\mathcal{A}}
+ \otimes_{\mathcal{P}_\bullet} \mathcal{Q}_\bullet
+\longrightarrow
+\Omega_{\mathcal{Q}_\bullet/\mathcal{A}}
+\longrightarrow
+\Omega_{\mathcal{Q}_\bullet/\mathcal{P}_\bullet}
+\longrightarrow 0,
+$$
+after tensoring with $\mathcal{C}$. Pulling $\theta$ back to
+$\mathcal{P}_\bullet$ and applying the usual boundary construction
+therefore gives the square zero algebra $\mathcal{C} \oplus \mathcal{M}$.
+A direct calculation on the polynomial generators shows that its
+$\mathcal{B}$-algebra structure is
+$b \mapsto (g(b), -\theta(b))$; the minus sign is the sign in the
+boundary morphism of the displayed short exact sequence.
+
+By the direct description of the extension--Ext correspondence in
+Deformation Theory, Remark
+\ref{defos-remark-extensions-of-relative-ringed-topoi}, this calculation
+identifies the resulting Ext class with the class of the displayed
+square zero extension. Finally, Lemma
+\ref{lemma-compare-cotangent-complex-with-naive} identifies the
+$\Ext^1$ computed from the naive cotangent complex in Deformation Theory,
+Lemma \ref{defos-lemma-extensions-of-relative-ringed-topoi}, with the
+$\Ext^1$ computed from $L_{\mathcal{C}/\mathcal{B}}$. This proves the
+assertion.
+\end{proof}

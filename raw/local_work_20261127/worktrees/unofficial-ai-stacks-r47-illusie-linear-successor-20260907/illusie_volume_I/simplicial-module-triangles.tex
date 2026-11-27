@@ -1,0 +1,676 @@
+% Independently written from Illusie I, 3.2.2--3.2.4,
+% printed pp.70--82.  Local labels only.
+
+\section{Mapping cones, mapping fibres, and cone triangles}
+\label{section-illusie-I-simplicial-module-triangles}
+
+Let $\mathcal T$ be a topos, let $A$ be a simplicial ring on
+$\mathcal T$, and let $u:E\to F$ be a morphism of simplicial
+$A$-modules.  We use the cone, suspension, path, and loop objects of
+Section \ref{section-illusie-I-simplicial-module-suspension}.
+
+\begin{lemma}[The functorial mapping cone]
+\label{lemma-illusie-I-simplicial-module-mapping-cone}
+Define $C(u)$ by the pushout square
+\[
+\xymatrix{
+E\ar[r]^{i_E}\ar[d]_u&\gamma E\ar[d]\\
+F\ar[r]&C(u).
+}
+\]
+Then there is a functorial degreewise split exact sequence
+\[
+0\longrightarrow E\xrightarrow{(-i_E,u)}
+\gamma E\oplus F\longrightarrow C(u)\longrightarrow0.       \tag{1}
+\]
+The specializations $C(E\to0)=\sigma E$ and
+$C(\mathrm{id}_E)=\gamma E$ are canonical.  Projection onto the quotient
+of $\gamma E$ by $E$ gives a functorial four-term sequence
+\[
+E\xrightarrow{u}F\longrightarrow C(u)\longrightarrow\sigma E.
+                                                               \tag{2}
+\]
+Every commutative square from $u$ to a second module map $u'$ induces a
+commutative morphism from (1) and (2) to the corresponding sequences for
+$u'$.
+\end{lemma}
+
+\begin{proof}
+Pushouts in simplicial $A$-modules are computed degree by degree.  In an
+additive category the pushout of $i_E:E\to\gamma E$ and $u:E\to F$ is the
+cokernel of $(-i_E,u)$.  The map $i_E$ is degreewise split by Lemma
+\ref{lemma-illusie-I-simplicial-module-cone-suspension}; hence
+$(-i_E,u)$ is a degreewise split monomorphism and (1) follows.  The
+construction by a pushout proves functoriality.
+
+For $F=0$, sequence (1) is the defining quotient sequence for $\sigma E$.
+For $u=\mathrm{id}_E$, the morphism
+\[
+\gamma E\oplus E\longrightarrow\gamma E,
+\qquad (x,e)\longmapsto x+i_E(e)
+\]
+has kernel the image of $(-i_E,\mathrm{id}_E)$, proving the second
+specialization.  The pair consisting of the zero map on $F$ and the quotient
+$\gamma E\to\sigma E$ kills $(-i_E,u)$ and therefore descends to the last
+arrow in (2).  The remaining assertions follow directly from the universal
+properties.
+\end{proof}
+
+\begin{lemma}[The functorial mapping fibre]
+\label{lemma-illusie-I-simplicial-module-mapping-fibre}
+Define the mapping fibre by
+\[
+F(u)=E\mathbin{\mathop{\times}_{F,p_F}}\varphi F.
+\]
+It is functorial in $u$, and there is a functorial exact sequence
+\[
+0\longrightarrow F(u)\longrightarrow E\oplus\varphi F
+\xrightarrow{(u,-p_F)}F\longrightarrow
+K(\operatorname{Coker}\pi_0(u),0)\longrightarrow0.          \tag{3}
+\]
+There are canonical identifications
+$F(0\to F)=\omega F$ and $F(\mathrm{id}_F)=\varphi F$.
+The pullback projections give a functorial four-term sequence
+\[
+\omega F\longrightarrow F(u)\longrightarrow E
+\xrightarrow{u}F.                                           \tag{4}
+\]
+\end{lemma}
+
+\begin{proof}
+The kernel of $(u,-p_F)$ is the displayed pullback, so it is $F(u)$.
+The endpoint map $p_F:\varphi F\to F$ is a fibration by Lemma
+\ref{lemma-illusie-I-simplicial-module-path-loop}.  Consequently
+$(u,-p_F)$ is a fibration: a lifting problem can be solved in the
+$\varphi F$ coordinate while leaving the $E$ coordinate fixed.  Since
+$\varphi F$ is contractible,
+\[
+\pi_0(u,-p_F)=\pi_0(u):\pi_0(E)\longrightarrow\pi_0(F).
+\]
+The constant-cokernel form of Proposition
+\ref{proposition-illusie-I-simplicial-module-fibration-criterion} now gives
+(3).
+
+The first special case is the kernel of $p_F$, hence $\omega F$.  The map
+$\varphi F\to F\times_F\varphi F$, $x\mapsto(p_F(x),x)$, gives the second.
+Finally, $\omega F=\ker(p_F)$ acts on the second coordinate of the pullback;
+its inclusion, followed by the projection $F(u)\to E$, gives (4).
+Functoriality follows from the functorial path construction and from
+functoriality of pullbacks.
+\end{proof}
+
+\begin{proposition}[Normalization of cone triangles]
+\label{proposition-illusie-I-normalization-cone-triangle}
+Let $\Lambda$ be a ring object of $\mathcal T$, regarded as a constant
+simplicial ring.  Under Dold--Kan normalization, sequence (2) determines a
+triangle naturally isomorphic in
+$D(\operatorname{Mod}_\Lambda(\mathcal T))$ to the usual cone triangle
+\[
+N(E)\xrightarrow{N(u)}N(F)\longrightarrow
+\operatorname{Cone}(N(u))\longrightarrow N(E)[1].          \tag{5}
+\]
+Here the comparison $N(\sigma E)\simeq N(E)[1]$ is the connecting
+isomorphism defined by the normalized exact sequence
+$0\to E\to\gamma E\to\sigma E\to0$.  Thus the image under normalization
+of every simplicial cone triangle is distinguished in the ordinary derived
+category.
+\end{proposition}
+
+\begin{proof}
+Normalization is an exact equivalence by Theorem
+\ref{theorem-dold-kan}.  Applied to (1), it gives a termwise split short
+exact sequence
+\[
+0\longrightarrow N(E)\xrightarrow{a}
+N(\gamma E)\oplus N(F)\longrightarrow N(C(u))
+\longrightarrow0,                                         \tag{6}
+\]
+where $a=(-N(i_E),N(u))$.  The complex $N(\gamma E)$ is contractible by
+Lemma \ref{lemma-illusie-I-simplicial-module-cone-suspension}.  Hence the
+projection
+\[
+r:N(\gamma E)\oplus N(F)\longrightarrow N(F)
+\]
+is a quasi-isomorphism and satisfies $r a=N(u)$.
+
+The distinguished triangle associated to (6), in the sense of Derived
+Categories, Definition \ref{derived-definition-split-ses}, is naturally
+isomorphic to the cone triangle of $a$: the canonical map from
+$\operatorname{Cone}(a)$ to the quotient $N(C(u))$ has contractible kernel
+$\operatorname{Cone}(\mathrm{id}_{N(E)})$.  The morphism of arrows
+$(\mathrm{id}_{N(E)},r):a\to N(u)$ induces a morphism of cone triangles.
+Its first two components are quasi-isomorphisms, and therefore so is its
+third component by the long exact homology sequences.  After localization
+we obtain the isomorphism with (5).
+
+For $u:E\to0$, the same construction identifies the connecting morphism
+of $0\to N(E)\to N(\gamma E)\to N(\sigma E)\to0$ with the shift
+comparison $N(\sigma E)\simeq N(E)[1]$.  Naturality then shows that the
+last arrow in (2) maps to the last arrow in (5), including its sign.
+\end{proof}
+
+\begin{proposition}[Normalization detects distinguished cone triangles]
+\label{proposition-illusie-I-normalization-detects-distinguished-triangles}
+Let $\Lambda$ be a ring object of $\mathcal T$, regarded as a constant
+simplicial ring.  A triangle
+\[
+ X=(E\longrightarrow F\longrightarrow G\longrightarrow\sigma E)
+                                                               \tag{7}
+\]
+in $\mathrm D_\Delta(\Lambda)$ is isomorphic to a simplicial cone triangle
+if and only if, after identifying $N(\sigma E)$ with $N(E)[1]$, its
+normalization
+\[
+ N(E)\longrightarrow N(F)\longrightarrow N(G)\longrightarrow N(E)[1]
+                                                               \tag{8}
+\]
+is a distinguished triangle in
+$D(\operatorname{Mod}_\Lambda(\mathcal T))$.
+\end{proposition}
+
+\begin{proof}
+The forward implication is Proposition
+\ref{proposition-illusie-I-normalization-cone-triangle} and invariance of
+distinguished triangles under isomorphism.
+
+Conversely, write $u:E\to F$ for the first arrow of $X$, and let $T(u)$ be
+its simplicial cone triangle.  Proposition
+\ref{proposition-illusie-I-normalization-cone-triangle} says that $N(T(u))$
+is distinguished.  If (8) is distinguished as well, then the uniqueness of
+cone triangles, Lemma
+\ref{derived-lemma-cone-triangle-unique-isomorphism}, gives an
+isomorphism of triangles
+\[
+ (1_{N(E)},1_{N(F)},c):N(X)\longrightarrow N(T(u)).
+\]
+Here $N(X)$ denotes (8), with its last arrow transported through
+$N(\sigma E)\simeq N(E)[1]$.
+
+By Lemma \ref{lemma-illusie-I-localized-dold-kan}, normalization is fully
+faithful on the localized simplicial-module category.  Hence $c$ lifts
+uniquely to a morphism $\bar c:G\to C(u)$.  It is an isomorphism because
+normalization is an equivalence onto its essential image.  Faithfulness
+reflects the three commutative triangle-map squares, so
+$(1_E,1_F,\bar c)$ is an isomorphism from $X$ to $T(u)$.  Thus $X$ is a
+simplicial cone triangle up to isomorphism, as required.
+\end{proof}
+
+\begin{corollary}[Homotopy sequence of a distinguished triangle]
+\label{corollary-illusie-I-distinguished-triangle-homotopy-sequence}
+Let $A$ be an arbitrary simplicial ring and let
+\[
+ E\longrightarrow F\longrightarrow G\longrightarrow\sigma E       \tag{9}
+\]
+be a distinguished cone triangle in $\mathrm D_\Delta(A)$.  There is a
+functorial exact sequence of $\pi_0(A)$-modules
+\[
+ \cdots\longrightarrow\pi_n(E)\longrightarrow\pi_n(F)
+ \longrightarrow\pi_n(G)\xrightarrow{\partial}\pi_{n-1}(E)
+ \longrightarrow\cdots\longrightarrow\pi_0(G)\longrightarrow0.    \tag{10}
+\]
+The boundary is the composite of the last arrow of (9) with the canonical
+isomorphism $\pi_n(\sigma E)\simeq\pi_{n-1}(E)$.
+\end{corollary}
+
+\begin{proof}
+Restriction of scalars along the canonical map $\mathbf Z\to A$ preserves
+the cone construction and quasi-isomorphisms.  Thus (9) remains a
+distinguished cone triangle of simplicial abelian sheaves.  Proposition
+\ref{proposition-illusie-I-normalization-detects-distinguished-triangles}
+identifies its normalization with a distinguished cone triangle of
+complexes.  The long exact homology sequence of that cone triangle is (10),
+because Dold--Kan identifies $H_nN(-)$ with $\pi_n(-)$.  Naturality and
+$\pi_0(A)$-linearity follow from the construction.
+\end{proof}
+
+\begin{lemma}[Functorial rotation of a simplicial cone]
+\label{lemma-illusie-I-simplicial-module-cone-rotation}
+Let $u:E\to F$, write $j:F\to C(u)$ for the cone injection, and write
+$k:C(u)\to C(j)$, $p:C(u)\to\sigma E$, and
+$q:C(j)\to\sigma F$ for the canonical cone maps.  There is a canonical
+functorial quasi-isomorphism
+\[
+ \lambda:C(j)\longrightarrow\sigma E                         \tag{11}
+\]
+such that $\lambda k=p$ and
+\[
+ q\simeq-(\sigma u)\lambda.                                  \tag{12}
+\]
+\end{lemma}
+
+\begin{proof}
+The two degreewise split exact rows in the diagram
+\[
+\xymatrix{
+0\ar[r]&F\ar[r]^{(-i_F,j)}\ar[d]^1&
+\gamma F\oplus C(u)\ar[r]\ar[d]^{(0,1)}&
+C(j)\ar[r]\ar@{-->}[d]^{\lambda}&0\\
+0\ar[r]&F\ar[r]^j&C(u)\ar[r]^p&\sigma E\ar[r]&0
+}
+\]
+define the dotted arrow.  The middle vertical map is a quasi-isomorphism
+because $\gamma F$ is contractible; the associated long exact homotopy
+sequences therefore show that $\lambda$ is a quasi-isomorphism.  The same
+diagram gives $\lambda k=p$, and all constructions are functorial in $u$.
+
+For (12), functoriality reduces the assertion to $u=\mathrm{id}_F$.  In
+that case $C(i_F)$ is the cokernel in
+\[
+0\longrightarrow F\xrightarrow{(-i_F,i_F)}
+\gamma F\oplus\gamma F\longrightarrow C(i_F)\longrightarrow0,
+\]
+while $\lambda$ and $q$ are induced by the second and first projections.
+After normalization the complex $N(C(i_{\mathbf Z}))$ is
+\[
+0\longrightarrow\mathbf Z\oplus\mathbf Z
+\xrightarrow{(1,1)}\mathbf Z\longrightarrow0.
+\]
+The two projections induce opposite maps on its only nonzero homology and
+are therefore opposite in the homotopy category.  Tensoring this universal
+calculation with $F$ proves (12).
+\end{proof}
+
+\begin{corollary}[Rotation]
+\label{corollary-illusie-I-simplicial-module-distinguished-rotation}
+If
+\[
+ E\xrightarrow{f}F\xrightarrow{g}G\xrightarrow{h}\sigma E
+\]
+is a distinguished cone triangle in $\mathrm D_\Delta(A)$, then
+\[
+ F\xrightarrow{g}G\xrightarrow{h}\sigma E
+ \xrightarrow{-\sigma f}\sigma F
+\]
+is distinguished as well.
+\end{corollary}
+
+\begin{proof}
+It is enough to treat the standard cone triangle of $f$.  The cone triangle
+of its second arrow is distinguished by definition.  Lemma
+\ref{lemma-illusie-I-simplicial-module-cone-rotation} identifies its third
+object quasi-isomorphically with $\sigma E$, carries the second arrow to
+$h$, and carries the last arrow to $-\sigma f$ in the homotopy category.
+Thus the displayed rotation is isomorphic to that cone triangle.
+\end{proof}
+
+\begin{lemma}[Nullhomotopies, cones, and fibres]
+\label{lemma-illusie-I-nullhomotopy-cone-fibre-factorization}
+For maps of simplicial $A$-modules
+$E\xrightarrow{f}F\xrightarrow{g}G$, the following are equivalent:
+\begin{enumerate}
+\item $gf$ is simplicially homotopic to zero;
+\item $g$ factors through the cone injection $F\to C(f)$;
+\item $f$ factors through the fibre projection $F(g)\to F$.
+\end{enumerate}
+The equivalence is functorial in the composable pair $(f,g)$.
+\end{lemma}
+
+\begin{proof}
+A map $C(f)=\gamma E\amalg_EF\to G$ extending $g$ is, by the pushout
+property, exactly an extension $\gamma E\to G$ of $gf$; such an extension
+is a nullhomotopy of $gf$.  Dually, a lift
+$E\to F(g)=F\times_G\varphi G$ of $f$ is exactly a map
+$E\to\varphi G$ whose endpoint is $gf$, again a nullhomotopy.  These two
+universal-property bijections prove all three equivalences and their
+functoriality.
+\end{proof}
+
+\begin{proposition}[Stable Ext sequences of a distinguished triangle]
+\label{proposition-illusie-I-distinguished-triangle-stable-ext-sequences}
+Let $X=(E\to F\to G\to\sigma E)$ be a distinguished cone triangle in
+$\mathrm D_\Delta(A)$ and let $M$ be any object.  The two sequences
+\begin{align*}
+\cdots&\longrightarrow\operatorname{Ext}^{i,\mathrm{st}}_A(G,M)
+\longrightarrow\operatorname{Ext}^{i,\mathrm{st}}_A(F,M)
+\longrightarrow\operatorname{Ext}^{i,\mathrm{st}}_A(E,M)
+\longrightarrow\operatorname{Ext}^{i+1,\mathrm{st}}_A(G,M)
+\longrightarrow\cdots,\\
+\cdots&\longrightarrow\operatorname{Ext}^{i,\mathrm{st}}_A(M,E)
+\longrightarrow\operatorname{Ext}^{i,\mathrm{st}}_A(M,F)
+\longrightarrow\operatorname{Ext}^{i,\mathrm{st}}_A(M,G)
+\longrightarrow\operatorname{Ext}^{i+1,\mathrm{st}}_A(M,E)
+\longrightarrow\cdots
+\end{align*}
+obtained from $X$, its rotations, and the suspension-shift isomorphisms are
+exact.
+\end{proposition}
+
+\begin{proof}
+By rotation and Definition \ref{definition-illusie-I-stable-ext}, it is
+enough to prove exactness at the middle term of
+\[
+\operatorname{Hom}(G,M)\longrightarrow\operatorname{Hom}(F,M)
+\longrightarrow\operatorname{Hom}(E,M)                       \tag{13}
+\]
+and of
+\[
+\operatorname{Hom}(M,E)\longrightarrow\operatorname{Hom}(M,F)
+\longrightarrow\operatorname{Hom}(M,G)                       \tag{14}
+\]
+in $\mathrm D_\Delta(A)$.  Replace $X$ by the standard cone triangle of
+$f:E\to F$.
+
+The left calculus of fractions in Theorem
+\ref{theorem-illusie-I-simplicial-module-algebra-fractions} reduces a
+kernel element in (13), after a common quasi-isomorphic denominator, to a
+map whose composite with $f$ is nullhomotopic.  Lemma
+\ref{lemma-illusie-I-nullhomotopy-cone-fibre-factorization} factors that
+map through $C(f)=G$, giving the required preimage.  Conversely every such
+preimage lies in the kernel because the two consecutive cone maps compose
+to zero.
+
+For (14), first replace the standard cone presentation by the isomorphic
+degreewise split exact presentation
+\[
+ 0\longrightarrow E\longrightarrow\gamma E\oplus F
+ \xrightarrow{g}G\longrightarrow0.
+\]
+Compare it with the mapping-fibre exact sequence for $g$.  The middle map
+$\gamma E\oplus F\to(\gamma E\oplus F)\oplus\varphi G$ is a homotopy
+equivalence, so the induced map $E\to F(g)$ is a quasi-isomorphism by the
+long exact homotopy sequences.  The right calculus of fractions from the
+same theorem and the fibre half of the nullhomotopy lemma now give the
+identical kernel--image argument.  This proves (13) and (14).  Applying
+suspensions, using
+Corollary \ref{corollary-illusie-I-simplicial-module-distinguished-rotation},
+and passing through the isomorphic transition maps in the stable-Ext
+colimits produces the two asserted long exact sequences.
+\end{proof}
+
+\section{Degree-one extension classes of simplicial modules}
+\label{section-illusie-I-simplicial-module-extension-classes}
+
+Write
+$\operatorname{YExt}^1_{A\text{-}\mathrm{Mod}}(G,E)$ for the Baer group of
+short exact sequences of $G$ by $E$ in the abelian category of simplicial
+$A$-modules; compare Homology, Definition
+\ref{homology-definition-ext-group}.  Pushout in the kernel and pullback in
+the quotient will be denoted by $a_*X$ and $b^*X$, respectively.
+
+\begin{proposition}[The triangle and class of a short exact sequence]
+\label{proposition-illusie-I-simplicial-extension-triangle-class}
+Let
+\[
+ X=(0\longrightarrow E\xrightarrow{i}M\xrightarrow{q}G
+       \longrightarrow0)                                  \tag{15}
+\]
+be a short exact sequence of simplicial $A$-modules.  The map
+$\gamma E\oplus M\to G$, $(x,m)\mapsto q(m)$, induces a canonical
+quasi-isomorphism
+\[
+ s_X:C(i)\longrightarrow G.
+\]
+If $p_i:C(i)\to SE$ is the cone projection, put
+\[
+ \chi(X)=p_i s_X^{-1}:G\longrightarrow SE.                 \tag{16}
+\]
+Then
+\[
+ E\xrightarrow{i}M\xrightarrow{q}G\xrightarrow{\chi(X)}SE \tag{17}
+\]
+is a distinguished cone triangle.  The construction is functorial and
+satisfies
+\[
+ \chi(a_*X)=S(a)\chi(X),\qquad
+ \chi(b^*X)=\chi(X)b.                                      \tag{18}
+\]
+It induces a functorial homomorphism
+\[
+ \chi:\operatorname{YExt}^1_{A\text{-}\mathrm{Mod}}(G,E)
+ \longrightarrow \operatorname{Ext}^{1,\mathrm{st}}_A(G,E).\tag{19}
+\]
+Every distinguished cone triangle in $\mathrm D_\Delta(A)$ is isomorphic
+to a triangle of the form (17).
+\end{proposition}
+
+\begin{proof}
+The kernel of $s_X$ is the image of $\gamma E$ in $C(i)$.  Thus there is
+a short exact sequence
+\[
+ 0\longrightarrow\gamma E\longrightarrow C(i)
+ \xrightarrow{s_X}G\longrightarrow0.
+\]
+Since $\gamma E$ is contractible, $s_X$ is a quasi-isomorphism.  Transporting
+the standard cone triangle of $i$ along $s_X$ gives (17).
+
+A morphism of short exact sequences induces a morphism of the corresponding
+cone triangles.  Apply this first to the pushout square defining $a_*X$ and
+then to the pullback square defining $b^*X$ to obtain (18).  Split extensions
+map to zero.  Moreover, $\chi$ carries direct sums to direct sums.  Since the
+Baer sum is obtained from a direct sum by pushout along addition and pullback
+along the diagonal, (18) shows that (19) is a homomorphism.
+
+Finally let $E\xrightarrow{u}F\to C(u)\to SE$ be a standard cone triangle.
+The degreewise split exact sequence
+\[
+ 0\longrightarrow E\xrightarrow{(-i_E,u)}
+ \gamma E\oplus F\longrightarrow C(u)\longrightarrow0
+\]
+has middle term quasi-isomorphic to $F$.  The cone comparison induced by
+the projection $\gamma E\oplus F\to F$ identifies its triangle (17) with
+the standard cone triangle in $\mathrm D_\Delta(A)$.  This proves the last
+assertion.
+\end{proof}
+
+\begin{lemma}[The suspension and loop extension signs]
+\label{lemma-illusie-I-suspension-loop-extension-signs}
+For a simplicial $A$-module $M$, let
+\[
+ c_M=(0\longrightarrow M\xrightarrow{i_M}\gamma M
+       \longrightarrow SM\longrightarrow0).
+\]
+Then
+\[
+ \chi(c_M)=-\mathrm{id}_{SM}.                              \tag{20}
+\]
+If $\pi_0(M)=0$, let
+\[
+ f_M=(0\longrightarrow\Omega M\longrightarrow\varphi M
+       \xrightarrow{p_M}M\longrightarrow0).
+\]
+For the counit $\varepsilon_M:S\Omega M\to M$ one has
+\[
+ \chi(f_M)=-\varepsilon_M^{-1}.                            \tag{21}
+\]
+\end{lemma}
+
+\begin{proof}
+For $c_M$, the quasi-isomorphism $C(i_M)\to SM$ and the cone projection
+$C(i_M)\to SM$ are induced by the two projections
+$\gamma M\oplus\gamma M\rightrightarrows\gamma M$.  The calculation in
+Lemma \ref{lemma-illusie-I-simplicial-module-cone-rotation} shows that these
+maps are opposite in the homotopy category.  This gives (20).
+
+When $M$ is connected, the second comparison diagram of Lemma
+\ref{lemma-illusie-I-suspension-loop-comparison} identifies the extension
+class of $c_{\Omega M}$ with the pullback of $f_M$ along $\varepsilon_M$.
+Formula (18) therefore gives
+\[
+ -\mathrm{id}_{S\Omega M}=\chi(c_{\Omega M})
+   =\chi(f_M)\varepsilon_M.
+\]
+The counit is a quasi-isomorphism by Corollary
+\ref{corollary-illusie-I-suspension-loop-quasi-isomorphisms}, and (21)
+follows.
+\end{proof}
+
+\begin{lemma}[Vanishing after quasi-isomorphic replacement]
+\label{lemma-illusie-I-extension-class-vanishing-after-replacement}
+Let
+\[
+ X=(0\longrightarrow F\xrightarrow{i}M\longrightarrow E
+       \longrightarrow0)
+\]
+be a short exact sequence of simplicial $A$-modules.  The following are
+equivalent:
+\begin{enumerate}
+\item $\chi(X)=0$ in $\operatorname{Ext}^{1,\mathrm{st}}_A(E,F)$;
+\item there is a quasi-isomorphism $s:E'\to E$ such that $s^*X$ splits;
+\item there is a quasi-isomorphism $t:F\to F'$ such that $t_*X$ splits.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+If $s^*X$ or $t_*X$ splits, functoriality (18) and invertibility of $s$ or
+$S(t)$ in $\mathrm D_\Delta(A)$ give $\chi(X)=0$.
+
+Conversely suppose that $\chi(X)=0$.  Apply the first stable-Ext exact
+sequence of Proposition
+\ref{proposition-illusie-I-distinguished-triangle-stable-ext-sequences} to
+the triangle of $X$, with target $F$.  Exactness at
+$\operatorname{Hom}(F,F)$ gives a morphism $r:M\to F$ in
+$\mathrm D_\Delta(A)$ such that $ri=\mathrm{id}_F$.  The left fraction
+calculus in Theorem
+\ref{theorem-illusie-I-simplicial-module-algebra-fractions} represents $r$
+by a map $q:M\to F'$ and a quasi-isomorphism $t:F\to F'$ satisfying
+$qi\simeq t$.  The left-cancellation construction replaces this data by a
+common representative with $qi=t$.  The map induced by
+$\mathrm{id}_{F'}$ and $q$ retracts the kernel inclusion in $t_*X$, so that
+extension splits.  The right fraction calculus and the second stable-Ext
+exact sequence give (2) by the dual argument.
+\end{proof}
+
+\begin{theorem}[Presentations of stable degree-one extension classes]
+\label{theorem-illusie-I-stable-ext-one-extension-presentations}
+Let $E,F$ be simplicial $A$-modules.
+\begin{enumerate}
+\item Every $u\in\operatorname{Ext}^{1,\mathrm{st}}_A(E,F)$ has both
+presentations
+\[
+ u=(S t)^{-1}\chi(X)=\chi(Y)s^{-1},                         \tag{22}
+\]
+where $t:F\to F'$ and $s:E'\to E$ are quasi-isomorphisms, $X$ is a short
+exact extension of $E$ by $F'$, and $Y$ is a short exact extension of $E'$
+by $F$.
+\item Let $t_i:F\to F_i$ be quasi-isomorphisms and let $X_i$ be extensions
+of $E$ by $F_i$, for $i=1,2$.  Then
+\[
+ (S t_1)^{-1}\chi(X_1)=(S t_2)^{-1}\chi(X_2)               \tag{23}
+\]
+if and only if there are quasi-isomorphisms $r_i:F_i\to H$ such that
+$r_1t_1\simeq r_2t_2$ and
+\[
+ (r_1)_*X_1=(r_2)_*X_2
+ \quad\hbox{in }\operatorname{YExt}^1_{A\text{-}\mathrm{Mod}}(E,H).
+                                                                    \tag{24}
+\]
+\item Let $s_i:E_i\to E$ be quasi-isomorphisms and let $Y_i$ be extensions
+of $E_i$ by $F$, for $i=1,2$.  Then
+\[
+ \chi(Y_1)s_1^{-1}=\chi(Y_2)s_2^{-1}                        \tag{25}
+\]
+if and only if there are quasi-isomorphisms $r_i:D\to E_i$ such that
+$s_1r_1\simeq s_2r_2$ and
+\[
+ r_1^*Y_1=r_2^*Y_2
+ \quad\hbox{in }\operatorname{YExt}^1_{A\text{-}\mathrm{Mod}}(D,F).
+                                                                    \tag{26}
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The transition maps in stable Ext are isomorphisms, so regard $u$ as a
+morphism $E\to SF$ in $\mathrm D_\Delta(A)$.  By the left fraction
+calculus, write
+\[
+ u=s_0^{-1}f,\qquad E\xrightarrow{f}G\xleftarrow{s_0}SF,
+\]
+with $s_0$ a quasi-isomorphism.  The module $G$ is connected.  Pull back
+$f_G$ along $f$, take its Baer inverse, and call the resulting extension
+$X$ of $E$ by $\Omega G$.  Put
+\[
+ t=(\Omega s_0)\eta_F:F\longrightarrow\Omega G,
+\]
+where $\eta$ is the suspension--loop unit.  Both factors are
+quasi-isomorphisms.  By (18), (21), naturality of the counit, and the
+triangle identity,
+\[
+ \chi(X)=\varepsilon_G^{-1}f,\qquad
+ \varepsilon_G S(t)=s_0,
+\]
+and hence $(S t)^{-1}\chi(X)=s_0^{-1}f=u$.
+
+For the second presentation use the right fraction calculus to write
+$u=f's^{-1}$ with a quasi-isomorphism $s:E'\to E$ and an actual map
+$f':E'\to SF$.  Pull $c_F$ back along $-f'$.  Equations (18) and (20) say
+that the resulting extension $Y$ has $\chi(Y)=f'$, proving (22).
+
+Suppose the data in (24) exist.  Applying (18) and using
+$r_1t_1=r_2t_2$ in the homotopy category immediately gives (23).
+Conversely, the left Ore and cancellation axioms first give
+quasi-isomorphisms $r_i^0:F_i\to H_0$ with
+$r_1^0t_1\simeq r_2^0t_2$.  Set $X_i^0=(r_i^0)_*X_i$.  Equality (23) and
+(18) imply $\chi(X_1^0)=\chi(X_2^0)$.  The Baer difference
+$X_1^0-X_2^0$ therefore has zero $\chi$-class.  Lemma
+\ref{lemma-illusie-I-extension-class-vanishing-after-replacement} supplies
+a quasi-isomorphism $q:H_0\to H$ for which its pushout splits.  Thus
+$q_*X_1^0=q_*X_2^0$; take $r_i=qr_i^0$.  This proves (2).  The right Ore
+and cancellation axioms, followed by the pullback half of the same
+vanishing lemma, prove (3).
+\end{proof}
+
+\section{True triangles}
+\label{section-illusie-I-true-triangles}
+
+\begin{definition}[The category of true triangles]
+\label{definition-illusie-I-true-triangle-category}
+Let $\operatorname{SES}_\Delta(A)$ be the category of short exact sequences
+of simplicial $A$-modules.  A morphism
+\[
+\xymatrix{
+0\ar[r]&E'\ar[r]\ar[d]^{a'}&E\ar[r]\ar[d]^a&E''\ar[r]\ar[d]^{a''}&0\\
+0\ar[r]&F'\ar[r]&F\ar[r]&F''\ar[r]&0
+}
+\]
+is a \emph{quasi-isomorphism of short exact sequences} if $a'$ and $a''$
+are quasi-isomorphisms.  Put
+\[
+ \operatorname{VT}_\Delta(A)=
+ \operatorname{SES}_\Delta(A)[W^{-1}],                     \tag{27}
+\]
+where $W$ is this class of morphisms.  We call (27) the category of true
+triangles.  Let $\operatorname{Tri}_\Delta(A)$ denote the category whose
+objects are distinguished cone triangles in $\mathrm D_\Delta(A)$ and whose
+morphisms are commuting triples of maps of triangles.
+\end{definition}
+
+\begin{proposition}[From true triangles to distinguished triangles]
+\label{proposition-illusie-I-true-triangle-functor}
+In the definition above, $a$ is automatically a quasi-isomorphism whenever
+$a'$ and $a''$ are.  The construction of Proposition
+\ref{proposition-illusie-I-simplicial-extension-triangle-class} descends to
+a functor
+\[
+ \underline\chi:\operatorname{VT}_\Delta(A)longrightarrow
+ \operatorname{Tri}_\Delta(A).                             \tag{28}
+\]
+This functor is essentially surjective and conservative.
+\end{proposition}
+
+\begin{proof}
+The two short exact rows give a morphism of long exact homotopy-module
+sequences.  If $a'$ and $a''$ are quasi-isomorphisms, the five lemma shows
+that $a$ is a quasi-isomorphism.  Functoriality (18) gives a morphism of
+the associated triangles.  Thus every member of $W$ is sent to an
+isomorphism, and the universal property of localization gives (28).
+Essential surjectivity is the last assertion of Proposition
+\ref{proposition-illusie-I-simplicial-extension-triangle-class}.
+
+For conservativity, represent a morphism in (27), using the two-sided
+fraction calculus, by a roof of morphisms of short exact sequences.  If its
+image under (28) is invertible, its two endpoint components are invertible
+in $\mathrm D_\Delta(A)$.  Common Ore refinements represent their inverses
+by endpoint quasi-isomorphisms.  The cancellation axiom makes the resulting
+endpoint composites identities in a single refinement, and exactness then
+does the same for the middle component.  The refined roof is therefore an
+inverse in (27).
+\end{proof}
+
+\begin{remark}
+There is no general strictification theorem making (28) full or faithful:
+a morphism of distinguished triangles contains commuting data only after
+localization, whereas a morphism in (27) must admit a common coherent
+short-exact-sequence refinement.  Consequently (28) is not, in general, an
+equivalence of categories.
+\end{remark}

@@ -1,0 +1,70 @@
+% Independently written from Illusie I, 2.3.11, printed pp.50--51.
+% Local labels only. Source snippet for bounded root-chapter composition.
+
+\section{Mapping-path factorization}
+\label{section-illusie-I-mapping-path-factorization}
+
+\begin{proposition}
+\label{proposition-illusie-I-mapping-path-factorization}
+Let $\mathcal T$ be a topos, let $E$ and $F$ be locally Kan simplicial
+objects of $\mathcal T$, and let $f:E\to F$ be a map.  There is a
+factorization
+$$
+E\xrightarrow{i}P_f\xrightarrow{p}F
+$$
+such that $i$ is a homotopy equivalence and $p$ is a local Kan fibration.
+\end{proposition}
+
+\begin{proof}
+Write
+$$
+\epsilon_0,\epsilon_1:
+\SheafHom(\Delta[1],F)\longrightarrow F
+$$
+for evaluation at the two vertices, and let
+$c:F\to\SheafHom(\Delta[1],F)$ be the constant-path map.  Thus
+$\epsilon_0c=\epsilon_1c=\mathrm{id}_F$.  Define $P_f$ by the cartesian
+square
+$$
+\xymatrix{
+P_f \ar[r]^g \ar[d]_q & \SheafHom(\Delta[1],F) \ar[d]^{\epsilon_0} \\
+E \ar[r]^f & F.
+}
+$$
+The pair $(\mathrm{id}_E,cf)$ defines a section $i:E\to P_f$ of $q$.
+Put $p=\epsilon_1g$.  Then $pi=f$.
+
+We first show that $i$ is a homotopy equivalence.  The simplicial map
+$$
+\Delta[1]\times\Delta[1]\longrightarrow\Delta[1],
+\qquad (a,b)\longmapsto\min(a,b),
+$$
+is the identity on the first factor at the vertex $1$, is constant at the
+vertex $0$ at the vertex $0$, and fixes the vertex $0$ throughout.  By the
+internal-Hom adjunction of Lemma
+\ref{lemma-illusie-I-simplicial-sheaves-topos}, precomposition with this map
+gives a homotopy from $c\epsilon_0$ to the identity on
+$\SheafHom(\Delta[1],F)$ which is constant after applying $\epsilon_0$.
+Pulling this homotopy back along the displayed square gives a homotopy
+from $iq$ to $\mathrm{id}_{P_f}$.  Since $qi=\mathrm{id}_E$, the maps $i$
+and $q$ are homotopy inverses.
+
+It remains to prove that $p$ is a local Kan fibration.  The map
+$$
+(\epsilon_0,\epsilon_1):
+\SheafHom(\Delta[1],F)\longrightarrow F\times F
+$$
+is the restriction map associated to
+$\Delta[0]\amalg\Delta[0]\to\Delta[1]$.  It is a local Kan fibration by
+Corollary \ref{corollary-illusie-I-internal-hom-restriction-fibration}.
+The cartesian square defining $P_f$ also identifies
+$$
+(q,p):P_f\longrightarrow E\times F
+$$
+with its base change by $f\times\mathrm{id}_F:E\times F\to F\times F$.
+Hence $(q,p)$ is a local Kan fibration.  Since $E$ is locally Kan, the
+projection $E\times F\to F$ is the base change of $E\to *$ and is a local
+Kan fibration.  Lemma \ref{lemma-illusie-I-local-kan-stability} now shows
+that their composite $p$ is a local Kan fibration.
+
+\end{proof}

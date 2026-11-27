@@ -1,0 +1,92 @@
+% Independently written from Illusie I, 2.3.10, printed p.49.
+% Local labels only. Source snippet for bounded root-chapter composition.
+
+\section{Local fibrations of internal mapping objects}
+\label{section-illusie-I-internal-hom-fibrations}
+
+\begin{proposition}
+\label{proposition-illusie-I-relative-internal-hom-fibration}
+Let $\mathcal T$ be a topos, let $j:Y\to X$ be a monomorphism of
+simplicial sets, and assume that $X$ has finitely many nondegenerate
+simplices.  Let $p:E\to F$ be a local Kan fibration of simplicial objects
+of $\mathcal T$.  Then the canonical map
+$$
+\SheafHom(X,E)\longrightarrow
+\SheafHom(Y,E)
+\mathbin{\mathop{\times}_{\SheafHom(Y,F)}}
+\SheafHom(X,F)
+$$
+is a local Kan fibration.
+\end{proposition}
+
+\begin{proof}
+Let $h:K\to L$ be a horn inclusion.  We show that the displayed map has
+the local lifting property relative to $h$.  Fix a test object $U$ of
+$\mathcal T$.  By the internal-Hom adjunction of Lemma
+\ref{lemma-illusie-I-simplicial-sheaves-topos}, a lifting square
+$$
+\xymatrix{
+U\times K \ar[r] \ar[d]_{U\times h} & \SheafHom(X,E) \ar[d] \\
+U\times L \ar[r] &
+\SheafHom(Y,E)
+\mathbin{\mathop{\times}_{\SheafHom(Y,F)}}
+\SheafHom(X,F)
+}
+$$
+is equivalent to a lifting square for $p$
+$$
+\xymatrix{
+U\times\big((L\times Y)\mathbin{\mathop{\amalg}_{K\times Y}}
+(K\times X)\big) \ar[r] \ar[d]_{U\times(h\mathbin\square j)}
+& E \ar[d]^p \\
+U\times L\times X \ar[r] & F.
+}
+$$
+Here $h\mathbin\square j$ is the pushout product of $h$ and $j$.
+
+The horn $h$ is a strict anodyne extension.  Since $X$ is finite, Lemma
+\ref{lemma-illusie-I-strict-anodyne-pushout-product} says that
+$h\mathbin\square j$ is again strict anodyne.  Definition
+\ref{definition-illusie-I-local-kan-fibration} and Lemma
+\ref{lemma-illusie-I-local-lifting-saturation} therefore give a jointly
+epimorphic family over $U$ on which the second square has a lift.  Under
+the same adjunction these local lifts are precisely local lifts in the
+first square.  Thus the displayed internal-Hom map lifts locally against
+every horn and is a local Kan fibration.
+\end{proof}
+
+\begin{corollary}
+\label{corollary-illusie-I-internal-hom-preserves-fibrations}
+Let $X$ be a finite simplicial set and let $p:E\to F$ be a local Kan
+fibration of simplicial objects of a topos.  Then
+$$
+\SheafHom(X,E)\longrightarrow\SheafHom(X,F)
+$$
+is a local Kan fibration.
+\end{corollary}
+
+\begin{proof}
+Apply Proposition
+\ref{proposition-illusie-I-relative-internal-hom-fibration} to the
+monomorphism $\emptyset\to X$.  The internal Hom from the empty simplicial
+set is terminal, so the fibre product in that proposition is
+$\SheafHom(X,F)$.
+\end{proof}
+
+\begin{corollary}
+\label{corollary-illusie-I-internal-hom-restriction-fibration}
+Let $j:Y\to X$ be a monomorphism of simplicial sets with $X$ finite, and
+let $E$ be a locally Kan simplicial object of a topos.  Then the restriction
+map
+$$
+\SheafHom(X,E)\longrightarrow\SheafHom(Y,E)
+$$
+is a local Kan fibration.
+\end{corollary}
+
+\begin{proof}
+Apply Proposition
+\ref{proposition-illusie-I-relative-internal-hom-fibration} to
+$E\to *$.  Both $\SheafHom(Y,*)$ and $\SheafHom(X,*)$ are terminal, so
+the target fibre product is $\SheafHom(Y,E)$.
+\end{proof}

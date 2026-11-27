@@ -1,0 +1,250 @@
+% Independently written from Illusie I, 3.1.2, printed pp.57--58.
+% Local labels only. Source snippet for bounded root-chapter composition.
+
+\section{Modules over variable simplicial rings and their homotopies}
+\label{section-illusie-I-simplicial-module-homotopy}
+
+\begin{lemma}
+\label{lemma-illusie-I-variable-ring-modules}
+Let $\mathcal T$ be a topos.  Let $\mathrm{RingMod}(\mathcal T)$ be the
+category whose objects are pairs $(A,M)$ consisting of a ring object $A$
+of $\mathcal T$ and an $A$-module $M$.  A morphism
+$$
+(A,M)\longrightarrow (B,N)
+$$
+is a pair $(f,u)$, where $f:A\to B$ is a ring map and $u:M\to N$ is
+$A$-linear after restriction of scalars along $f$.  Equivalently, $u$ is
+given by a $B$-linear map
+$$
+B\otimes_A M\longrightarrow N.
+$$
+Then the projection
+$$
+\mathrm{RingMod}(\mathcal T)\longrightarrow\mathrm{Ring}(\mathcal T),
+\qquad (A,M)\longmapsto A,
+$$
+is both fibred and cofibred.  For $f:A\to B$, cartesian and cocartesian
+lifts may be chosen to be restriction of scalars and extension of scalars:
+$$
+(A,f_{\mathrm{res}}N)\longrightarrow(B,N),
+\qquad
+(A,M)\longrightarrow(B,B\otimes_A M).
+$$
+These displayed lifts give a cleavage and a cocleavage.  Equivalently, after
+the standard strictification of the associated restriction and extension
+pseudofunctors, the projection is split fibred and split cofibred.
+
+The category of simplicial objects in $\mathrm{RingMod}(\mathcal T)$ is
+fibred and cofibred over the category of simplicial ring objects.  Its fibre
+over a simplicial ring $A$ is canonically $A\text{-}\mathrm{Mod}$ as in
+Definition \ref{definition-illusie-I-simplicial-rings-modules}.
+
+The same statements hold for pairs $(A,P)$ with $P$ an $A$-algebra, with
+base change $P\mapsto B\otimes_A P$.  Moreover, the category
+$A\text{-}\mathrm{Alg}/B$ is the fibre over $(A,B)$ of the corresponding
+source--target category of simplicial algebra maps.
+\end{lemma}
+
+\begin{proof}
+For $f:A\to B$, restriction and extension of scalars are adjoint; in the
+ringed-topos setting this is Sites Modules, Lemma
+\ref{sites-modules-lemma-adjointness-tensor-restrict}.  Thus a map from
+$(C,L)$ to $(B,N)$ above $f\circ g:C\to B$ factors uniquely through
+$(A,f_{\mathrm{res}}N)\to(B,N)$ above $g$.  This is the strongly cartesian
+universal property of Categories, Definition
+\ref{categories-definition-cartesian-over-C}.  Dually, the adjunction says
+that maps from $(B,B\otimes_A M)$ above a map $B\to C$ are the same as maps
+from $(A,M)$ above the composite $A\to C$.  Hence the second displayed map
+is strongly cocartesian.  Composition of restrictions is strict, while the
+canonical isomorphisms
+$$
+C\otimes_B(B\otimes_A M)\longrightarrow C\otimes_A M
+$$
+supply the coherent composition maps for extension of scalars.  This proves
+the fibred and cofibred assertions and the statement about chosen
+cleavages.
+
+A simplicial object above $A$ consists in degree $n$ of an $A_n$-module
+$M_n$.  For every $\theta:[m]\to[n]$, its structure map is semilinear for
+$A_n\to A_m$, and the simplicial identities are exactly the compatibility
+conditions for the action map $A\times M\to M$ in
+$\operatorname{Simp}(\mathcal T)$.  This identifies the fibre with the
+category of module objects over $A$ in the simplicial-sheaf topos.
+Restriction and extension of scalars are taken degreewise, so their
+cartesian and cocartesian universal properties persist for simplicial
+objects.
+
+For algebras, restriction of scalars and the pushout
+$B\otimes_A P$ have the same two universal properties.  Finally, fixing
+both the source ring $A$ and the target algebra $B$ in the category of
+algebra maps gives precisely an $A$-algebra equipped with a map to $B$.
+\end{proof}
+
+\begin{definition}
+\label{definition-illusie-I-module-homotopy}
+Let $A$ be a simplicial ring on $\mathcal T$, and let $E,F$ be
+$A$-modules.  Put
+$$
+\operatorname{Map}_A(E,F)_n=
+\Mor_{A\text{-}\mathrm{Mod}}
+\left(A^{(\Delta[n])}\otimes_AE,F\right).
+$$
+This is the simplicial abelian group of global sections of the internal
+mapping object $\SheafHom_A(E,F)$.
+
+An \textit{$A$-linear homotopy} from $u_0:E\to F$ to $u_1:E\to F$ is an
+$A$-linear map
+$$
+h:E\longrightarrow\SheafHom(\Delta[1],F)
+$$
+whose endpoint evaluations are $u_0$ and $u_1$.  By Lemma
+\ref{lemma-illusie-I-simplicial-module-closed}, this is equivalently an
+$A$-linear cylinder map
+$$
+\widetilde h:E\otimes_AA^{(\Delta[1])}\longrightarrow F
+$$
+with the same endpoints.  Write $\mathrm{h}_A\mathrm{Mod}$ for the category
+with the same objects as $A\text{-}\mathrm{Mod}$ and morphisms modulo
+$A$-linear homotopy.  An $A$-linear map is an \textit{$A$-linear homotopy
+equivalence} if it admits an inverse up to $A$-linear homotopy.
+\end{definition}
+
+\begin{lemma}
+\label{lemma-illusie-I-module-homotopy-classes}
+For $A$-modules $E,F$, the existence of an $A$-linear homotopy between two
+maps is an equivalence relation.  There is a functorial isomorphism of
+abelian groups
+$$
+\Mor_{\mathrm{h}_A\mathrm{Mod}}(E,F)
+=\pi_0\operatorname{Map}_A(E,F).
+$$
+Equivalently, the right hand side is
+$\pi_0\Gamma(\mathcal T,\SheafHom_A(E,F))$; here $\pi_0$ is taken after
+forming the global simplicial abelian group.
+\end{lemma}
+
+\begin{proof}
+Vertices of $\operatorname{Map}_A(E,F)$ are precisely the $A$-linear maps
+$E\to F$, and its $1$-simplices are precisely the homotopies of Definition
+\ref{definition-illusie-I-module-homotopy}.  A simplicial abelian group is
+a simplicial group, hence is Kan by Lemma
+\ref{lemma-simplicial-group-kan}.  Consequently its edge relation on
+vertices is already an equivalence relation: inverses and composites of
+edges are obtained by filling the corresponding $2$-horns.  Its quotient
+is its set of connected components.  The simplicial addition descends to
+that quotient and makes it an abelian group.  Composition of module maps
+gives simplicial pairings
+$$
+\operatorname{Map}_A(F,G)\times\operatorname{Map}_A(E,F)
+\longrightarrow\operatorname{Map}_A(E,G),
+$$
+so the component relation is compatible with composition.  This gives the
+displayed formula, its functoriality, and the asserted quotient category.
+\end{proof}
+
+\begin{lemma}
+\label{lemma-illusie-I-module-homotopy-localization}
+The canonical functor
+$$
+A\text{-}\mathrm{Mod}\longrightarrow\mathrm{h}_A\mathrm{Mod}
+$$
+identifies $\mathrm{h}_A\mathrm{Mod}$ with the localization of
+$A\text{-}\mathrm{Mod}$ at the $A$-linear homotopy equivalences.
+\end{lemma}
+
+\begin{proof}
+An $A$-linear homotopy equivalence becomes an isomorphism in the quotient by
+definition.  Conversely, let $G:A\text{-}\mathrm{Mod}\to\mathcal D$ be a
+functor which inverts these equivalences.  For an $A$-module $E$, set
+$$
+C_A(E)=E\otimes_AA^{(\Delta[1])}.
+$$
+The collapse $\Delta[1]\to\Delta[0]$ induces
+$p:C_A(E)\to E$, and the two vertices induce sections
+$e_0,e_1:E\to C_A(E)$.  The standard contractions of $\Delta[1]$ show that
+$p$ is an $A$-linear homotopy equivalence; compare Lemma
+\ref{lemma-contractible}.  Since $pe_0=pe_1=\operatorname{id}_E$, we have
+$$
+G(e_0)=G(p)^{-1}=G(e_1).
+$$
+If $h:C_A(E)\to F$ is an $A$-linear homotopy from $u_0$ to $u_1$, then
+$G(u_0)=G(h)G(e_0)=G(h)G(e_1)=G(u_1)$.  Thus $G$ factors uniquely through
+$\mathrm{h}_A\mathrm{Mod}$.  The same calculation makes natural
+transformations factor uniquely.  This is the universal property of the
+localization.
+\end{proof}
+
+\begin{definition}
+\label{definition-illusie-I-algebra-homotopy}
+Let $A$ be a simplicial ring.  For $A$-algebra maps
+$u_0,u_1:P\to Q$, an \textit{$A$-algebra homotopy} from $u_0$ to $u_1$ is
+an $A$-algebra map
+$$
+h:P\longrightarrow\SheafHom(\Delta[1],Q)
+$$
+with endpoint evaluations $u_0,u_1$.  If $P,Q$ are $A$-algebras over a
+fixed $A$-algebra $B$, an \textit{$A$-algebra homotopy over $B$} is instead
+an $A$-algebra map over $B$
+$$
+h:P\longrightarrow\SheafHom(\Delta[1],Q/B).
+$$
+In either case, take the equivalence relation generated by elementary
+homotopies in both directions.  Denote the resulting quotient categories by
+$\mathrm{h}(A\text{-}\mathrm{Alg})$ and
+$\mathrm{h}(A\text{-}\mathrm{Alg}/B)$.  A map is a homotopy equivalence
+(respectively, a homotopy equivalence over $B$) if it admits an inverse in
+the corresponding quotient category.
+\end{definition}
+
+\begin{lemma}
+\label{lemma-illusie-I-algebra-homotopy-localization}
+The canonical functors
+$$
+A\text{-}\mathrm{Alg}\longrightarrow
+\mathrm{h}(A\text{-}\mathrm{Alg})
+\quad\text{and}\quad
+A\text{-}\mathrm{Alg}/B\longrightarrow
+\mathrm{h}(A\text{-}\mathrm{Alg}/B)
+$$
+are the localizations at the $A$-algebra homotopy equivalences and at the
+$A$-algebra homotopy equivalences over $B$, respectively.
+\end{lemma}
+
+\begin{proof}
+Lemma \ref{lemma-illusie-I-simplicial-algebra-mapping-objects} gives the
+path objects in Definition \ref{definition-illusie-I-algebra-homotopy} their
+stated algebra structures.  For an $A$-algebra $Q$, let
+$$
+c:Q\longrightarrow\SheafHom(\Delta[1],Q)
+$$
+be the constant-path map and let $d_0,d_1$ be endpoint evaluation.  We have
+$d_0c=d_1c=\operatorname{id}_Q$.  Precomposition with the minimum map
+$$
+\Delta[1]\times\Delta[1]\longrightarrow\Delta[1]
+$$
+gives, by the exponential law, an $A$-algebra homotopy from $cd_0$ to the
+identity of $\SheafHom(\Delta[1],Q)$.  Hence $c$ is an $A$-algebra homotopy
+equivalence.
+
+If a functor $G$ inverts all $A$-algebra homotopy equivalences, then
+$$
+G(d_0)=G(c)^{-1}=G(d_1).
+$$
+For an elementary homotopy $h:P\to\SheafHom(\Delta[1],Q)$ this equality
+implies $G(d_0h)=G(d_1h)$.  Thus $G$ identifies the equivalence relation
+generated by elementary homotopies and factors uniquely through the first
+quotient category.  Conversely, that quotient makes every homotopy
+equivalence invertible.  The same argument for natural transformations
+proves the localization universal property.
+
+For an algebra $Q\to B$, replace the path object by
+$$
+\SheafHom(\Delta[1],Q/B)
+=\SheafHom(\Delta[1],Q)
+\mathbin{\mathop{\times}_{\SheafHom(\Delta[1],B)}}B.
+$$
+The minimum contraction preserves paths whose image in $B$ is constant.
+It therefore supplies the same homotopy from constant relative paths to the
+identity over $B$.  Repeating the preceding universal-property argument
+proves the relative assertion.
+\end{proof}

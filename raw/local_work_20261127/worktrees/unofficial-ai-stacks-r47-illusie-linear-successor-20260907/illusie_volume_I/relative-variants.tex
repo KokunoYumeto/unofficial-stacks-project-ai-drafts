@@ -1,0 +1,303 @@
+% Independently written from Illusie I, 2.3.13, printed pp.53--55.
+% Local labels only. Source snippet for bounded root-chapter composition.
+
+\section{Relative homotopy theory over a simplicial base}
+\label{section-illusie-I-relative-variants}
+
+\noindent
+Let $\mathcal T$ be a topos and let $B$ be a simplicial object of
+$\mathcal T$.  We write $\text{Simp}(\mathcal T)_{/B}$ for the category
+of simplicial objects over $B$.  A map in this category is a
+\emph{quasi-isomorphism} if its underlying map of simplicial objects is an
+equivalence in the sense of Definition
+\ref{definition-illusie-I-n-equivalence}.  Two maps over $B$ are
+$B$-homotopic if they are joined by a simplicial homotopy whose composite
+with the map to $B$ is the constant homotopy.  Denote the resulting
+homotopy category by $\text{hSimp}(\mathcal T,B)$.
+
+\begin{lemma}
+\label{lemma-illusie-I-relative-homotopy-localization}
+The canonical functor
+$$
+\text{Simp}(\mathcal T)_{/B}
+\longrightarrow \text{hSimp}(\mathcal T,B)
+$$
+is the localization at the $B$-homotopy equivalences.  Consequently, if
+$W$ is the class of quasi-isomorphisms, then there is a canonical
+equivalence
+$$
+\text{Simp}(\mathcal T)_{/B}[W^{-1}]
+\longrightarrow
+\text{hSimp}(\mathcal T,B)[\overline W^{-1}],
+$$
+where $\overline W$ is the image of $W$ in the relative homotopy category.
+\end{lemma}
+
+\begin{proof}
+The proof of Lemma
+\ref{lemma-illusie-I-homotopy-category-localization} works in the slice.
+Indeed, the cylinder of $X\to B$ is
+$X\times\Delta[1]\to X\to B$.  Its projection to $X$ is a
+$B$-homotopy equivalence, and its two endpoint maps become equal under
+every functor which inverts $B$-homotopy equivalences.  Thus such a
+functor identifies $B$-homotopic maps and factors uniquely through
+$\text{hSimp}(\mathcal T,B)$.  The same argument for natural
+transformations gives the asserted universal property.
+
+A $B$-homotopy equivalence is a quasi-isomorphism.  Localization in
+stages now follows from the first assertion exactly as in Corollary
+\ref{corollary-illusie-I-localization-in-stages}.
+\end{proof}
+
+\begin{lemma}
+\label{lemma-illusie-I-relative-mapping-cylinder-factorization}
+Every map $f:X\to Y$ in $\text{Simp}(\mathcal T)_{/B}$ admits a
+factorization over $B$
+$$
+X\xrightarrow{i}M_B(f)\xrightarrow{p}Y
+$$
+in which $i$ is a monomorphism and $p$ is a $B$-homotopy equivalence.
+\end{lemma}
+
+\begin{proof}
+Use the mapping cylinder $M(f)$ of Lemma
+\ref{lemma-illusie-I-mapping-cylinder-factorization}.  The two maps
+$X\to B$, one through $Y$ and one through the projection
+$X\times\Delta[1]\to X$, agree on the copy of $X$ used in the pushout.
+They therefore induce a map $M(f)\to B$.  The factorization in that lemma
+is a factorization over $B$.  Its proof makes $i$ a monomorphism
+degreewise.  The contraction of the cylinder changes only the interval
+coordinate, so its composite with $M(f)\to B$ is constant throughout.
+Thus $p$ is a $B$-homotopy equivalence.
+\end{proof}
+
+\begin{theorem}
+\label{theorem-illusie-I-relative-left-fractions}
+Assume that $\mathcal T$ has a conservative family of points.  In
+$\text{hSimp}(\mathcal T,B)$ the quasi-isomorphisms form a left
+multiplicative system.  Equivalently, they admit a left calculus of
+fractions.
+\end{theorem}
+
+\begin{proof}
+The proof of Theorem \ref{theorem-illusie-I-left-fractions} takes place
+unchanged over $B$.  We give the precise reduction.  Quasi-isomorphisms
+are detected after applying the chosen points, and colimits in the slice
+are computed on the underlying simplicial objects.  Lemma
+\ref{lemma-illusie-I-relative-mapping-cylinder-factorization} replaces a
+denominator by a monomorphic denominator.  Its pushout in the slice is
+still its underlying pushout, so Lemma
+\ref{lemma-illusie-I-simplicial-gluing} proves the left Ore condition.
+
+For cancellation, a finite chain of $B$-homotopies is a map
+$I_r\times X'\to Y$ over $B$.  The two pushouts used in the proof of
+Theorem \ref{theorem-illusie-I-left-fractions} inherit unique maps to
+$B$.  Pointwise, their comparison maps are the same pushout products and
+pushouts as in that proof, hence are weak equivalences.  The resulting
+homotopy between the two postcomposites is still over $B$.  This proves
+the left cancellation axiom and hence the theorem.
+\end{proof}
+
+\begin{definition}
+\label{definition-illusie-I-relative-diagram-mapping-object}
+For maps of simplicial sets $Y\to X\to Z$ and maps of simplicial objects
+$E\to F\to B$, put
+$$
+\begin{split}
+\SheafHom(Y/X/Z,E/F/B)={}&
+\SheafHom(Y,E)
+\mathbin{\mathop{\times}_{\SheafHom(Y,F)}}
+\SheafHom(X,F)\\
+&\mathbin{\mathop{\times}_{\SheafHom(X,B)}}
+\SheafHom(Z,B).
+\end{split}
+$$
+The last map to $\SheafHom(X,B)$ is induced by $X\to Z$.  When $Z=*$,
+write this object as $\SheafHom_B(Y/X,E/F)$; here
+$\SheafHom(*,B)=B$, and $B\to\SheafHom(X,B)$ is the constant-map
+morphism.  In particular,
+$$
+\SheafHom_B(X,E)=
+\SheafHom(X,E)
+\mathbin{\mathop{\times}_{\SheafHom(X,B)}}B.
+$$
+A map in $\text{Simp}(\mathcal T)_{/B}$ is called fibrant if its
+underlying map of simplicial objects is a local Kan fibration.
+\end{definition}
+
+\begin{proposition}
+\label{proposition-illusie-I-relative-diagram-fibration}
+Let $j:Y\to X$ be a monomorphism of finite simplicial sets and let
+$E\to F$ be a fibrant map over $B$.  Then the canonical map over $B$
+$$
+\SheafHom_B(X,E)
+\longrightarrow
+\SheafHom_B(Y/X,E/F)
+$$
+is a local Kan fibration.
+\end{proposition}
+
+\begin{proof}
+Put
+$$
+A=
+\SheafHom(Y,E)
+\mathbin{\mathop{\times}_{\SheafHom(Y,F)}}
+\SheafHom(X,F),
+\qquad C=\SheafHom(X,B).
+$$
+The map in the statement is the base change by
+$A\times_C B\to A$ of
+$$
+\SheafHom(X,E)\longrightarrow A.
+$$
+The latter is a local Kan fibration by Proposition
+\ref{proposition-illusie-I-relative-internal-hom-fibration}.  Local Kan
+fibrations are stable under base change by Lemma
+\ref{lemma-illusie-I-local-kan-stability}, which proves the assertion.
+\end{proof}
+
+\begin{proposition}
+\label{proposition-illusie-I-relative-mapping-path-factorization}
+Let $f:E\to F$ be a map over $B$, and assume that $E\to B$ and
+$F\to B$ are local Kan fibrations.  There is a factorization over $B$
+$$
+E\xrightarrow{i}P_{B,f}\xrightarrow{p}F
+$$
+such that $i$ is a $B$-homotopy equivalence and $p$ is a local Kan
+fibration.
+\end{proposition}
+
+\begin{proof}
+Let
+$$
+\operatorname{Path}_B(F)=\SheafHom_B(\Delta[1],F).
+$$
+Evaluation at the two endpoints gives a map
+$\operatorname{Path}_B(F)\to F\times_BF$.  Proposition
+\ref{proposition-illusie-I-relative-diagram-fibration}, applied to
+$\partial\Delta[1]\to\Delta[1]$ and $F\to B$, says that this is a local
+Kan fibration.  Define
+$$
+P_{B,f}=E\mathbin{\mathop{\times}_{F,\epsilon_0}}
+\operatorname{Path}_B(F),
+$$
+let $i$ be induced by constant paths, and let $p$ be evaluation at the
+other endpoint.
+
+The minimum map on $\Delta[1]\times\Delta[1]$ used in Proposition
+\ref{proposition-illusie-I-mapping-path-factorization} contracts every
+path to its initial vertex and preserves the constant image in $B$.
+It therefore gives a $B$-homotopy from $iq$ to the identity, where
+$q:P_{B,f}\to E$, while $qi=\operatorname{id}_E$.  Thus $i$ is a
+$B$-homotopy equivalence.
+
+The map
+$$
+(q,p):P_{B,f}\longrightarrow E\times_BF
+$$
+is a base change of the endpoint-evaluation fibration.  The projection
+$E\times_BF\to F$ is a base change of the local Kan fibration $E\to B$.
+Base-change and composition stability now show that $p$ is a local Kan
+fibration.
+\end{proof}
+
+\begin{proposition}
+\label{proposition-illusie-I-relative-fibrant-replacement}
+Assume that $\mathcal T$ has a conservative family of points.  There is
+a functor $R_B$ on $\text{Simp}(\mathcal T)_{/B}$ and a natural
+factorization
+$$
+X\xrightarrow{\eta_X}R_B(X)\longrightarrow B
+$$
+such that $\eta_X$ is a monomorphic quasi-isomorphism and
+$R_B(X)\to B$ is a local Kan fibration.
+\end{proposition}
+
+\begin{proof}
+Choose a site $\mathcal C$ presenting $\mathcal T$.  In simplicial
+presheaves on $\mathcal C$, apply the functorial small-object construction
+to $X\to B$ with the set of maps
+$$
+h_U\times\Lambda^k[n]\longrightarrow h_U\times\Delta[n],
+\qquad U\in\mathcal C,quad 0\leq k\leq n.
+$$
+At every successor stage one attaches, simultaneously, a copy of the
+corresponding simplex for every lifting square; at limit stages one takes
+the colimit.  The usual cardinal bound makes every lifting problem occur
+at a stage.  Hence the right factor has the sectionwise right lifting
+property against all horns, and the left factor is a transfinite
+composition of pushouts of coproducts of representable horn inclusions.
+
+Sheafify the factorization degreewise.  Horns and simplices are finite, so
+any map from a horn into the sheafification is locally represented before
+sheafification, and the sectionwise filler supplies a local filler.  The
+right factor is therefore a local Kan fibration.  At a point of
+$\mathcal T$, the left factor is a transfinite composite of pushouts of
+coproducts of horn inclusions, because the inverse image of $h_U$ is a
+set.  It is consequently an anodyne monomorphism and a weak equivalence of
+simplicial sets.  The conservative family of points detects that its
+sheafification is a monomorphic quasi-isomorphism.  Attaching all lifting
+squares makes the construction functorial, giving $R_B$ and $\eta$.
+\end{proof}
+
+\begin{theorem}
+\label{theorem-illusie-I-relative-right-fractions}
+Assume that $\mathcal T$ has a conservative family of points.  Let
+$\text{hSimp}(\mathcal T,B)_{\mathrm{fib}}$ be the full subcategory on
+the objects $E\to B$ which are local Kan fibrations.
+\begin{enumerate}
+\item The quasi-isomorphisms in this subcategory form a right
+multiplicative system.
+\item The natural functor
+$$
+\text{hSimp}(\mathcal T,B)_{\mathrm{fib}}[W^{-1}]
+\longrightarrow
+\text{Simp}(\mathcal T)_{/B}[W^{-1}]
+$$
+is an equivalence of categories.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For the right Ore condition, factor a denominator between fibrant objects
+by Proposition
+\ref{proposition-illusie-I-relative-mapping-path-factorization}.  Its
+second factor is a fibrant quasi-isomorphism.  Pull it back along the
+other map.  Proposition
+\ref{proposition-illusie-I-fibrant-equivalence-base-change} shows that the
+new denominator is again a quasi-isomorphism, and its composite with the
+fibrant structure map remains a local Kan fibration.
+
+For right cancellation, repeat the proof of Theorem
+\ref{theorem-illusie-I-right-fractions-kan} with relative mapping objects.
+For a finite zigzag interval $I_r$ with end set $A$, Proposition
+\ref{proposition-illusie-I-relative-diagram-fibration} gives the required
+local Kan fibration
+$$
+\SheafHom_B(I_r,Y)longrightarrow
+\SheafHom_B(A/I_r,Y/Y').
+$$
+At every point it is a trivial Kan fibration by the same pushout-product
+lifting argument as in that theorem.  Its pullback supplies a fibrant
+quasi-isomorphic source on which the two maps are $B$-homotopic.  This is
+right cancellation and proves (1).
+
+For (2), apply Proposition
+\ref{proposition-illusie-I-relative-fibrant-replacement}.  Naturality of
+$\eta$ and two-out-of-three show that $R_B$ carries quasi-isomorphisms to
+quasi-isomorphisms.  It therefore induces a functor between the
+localizations of $\text{Simp}(\mathcal T)_{/B}$ and its full fibrant
+subcategory.  The maps $\eta_X$ become natural isomorphisms after
+localization, so this functor is a quasi-inverse to inclusion.  Finally,
+Lemma \ref{lemma-illusie-I-relative-homotopy-localization} identifies the
+localization of the fibrant subcategory before and after passage to
+$B$-homotopy classes.  This gives the displayed equivalence.
+\end{proof}
+
+\begin{remark}
+The conservative family of points is used to recognize the gluing maps,
+relative mapping-object pullbacks, and the left maps of the functorial
+fibrant replacement as quasi-isomorphisms.  No theorem without that
+hypothesis is asserted here.
+\end{remark}

@@ -1,0 +1,148 @@
+% Independently written from Illusie I, 2.3.12, printed pp.51--53.
+% Local labels only. Source snippet for bounded root-chapter composition.
+
+\section{Right fractions among locally Kan simplicial sheaves}
+\label{section-illusie-I-right-fractions-kan}
+
+\begin{theorem}
+\label{theorem-illusie-I-right-fractions-kan}
+Let $\mathcal T$ be a topos with a conservative family of points.  Let
+$\text{hSimp}(\mathcal T)_{\mathrm{Kan}}$ be the full subcategory of
+$\text{hSimp}(\mathcal T)$ on the locally Kan simplicial objects.  The
+quasi-isomorphisms in this subcategory form a right multiplicative system.
+Equivalently, they admit a right calculus of fractions.
+\end{theorem}
+
+\begin{proof}
+Write $W$ for the quasi-isomorphisms.  Identities and composites belong to
+$W$, and $W$ is invariant under homotopy.  This proves RMS1 in Categories,
+Definition \ref{categories-definition-multiplicative-system}.
+
+For RMS2, consider maps $f:X\to Y$ and $s:Y'\to Y$ in the homotopy
+category, where all three objects are locally Kan and $s$ belongs to $W$.
+Apply Proposition
+\ref{proposition-illusie-I-mapping-path-factorization} to a representative
+of $s$ and write
+$$
+Y'\xrightarrow{i}P_s\xrightarrow{p}Y.
+$$
+Here $i$ is a homotopy equivalence and $p$ is a local Kan fibration.  The
+object $P_s$ is locally Kan, $i$ is invertible in the homotopy category,
+and two-out-of-three gives $p\in W$.  We may therefore replace $s$ by $p$.
+Form the cartesian square
+$$
+\xymatrix{
+Z \ar[r] \ar[d]_t & P_s \ar[d]^p \\
+X \ar[r]^f & Y.
+}
+$$
+The map $t$ is a local Kan fibration and a quasi-isomorphism by Proposition
+\ref{proposition-illusie-I-fibrant-equivalence-base-change}.  Hence $Z$ is
+locally Kan.  Composing the upper arrow with the inverse of $i$ in the
+homotopy category gives the required dotted arrow for RMS2.
+
+For RMS3, let $f,g:X\to Y$ and $s:Y\to Y'$ represent maps between locally
+Kan objects, with $s\in W$ and $sf=sg$ in the homotopy category.  Applying
+the same mapping-path factorization to $s$, and replacing $f,g$ by their
+composites with its homotopy-equivalence factor, allows us to assume that
+$s$ is a local Kan fibration.
+
+Choose a finite chain of elementary homotopies from $sf$ to $sg$.  It is
+represented by a map
+$$
+H:X\times I_r\longrightarrow Y',
+$$
+where $I_r$ is the finite simplicial interval obtained by gluing the $r$
+copies of $\Delta[1]$ in the chain, attaching the two endpoints of each copy
+to the adjacent maps in the order supplied by that elementary homotopy.  Put
+$A=\{0,r\}\subset I_r$.  Consider the relative mapping-object map
+$$
+u:\SheafHom(I_r,Y)\longrightarrow Q,
+\qquad
+Q=\SheafHom(A,Y)
+\mathbin{\mathop{\times}_{\SheafHom(A,Y')}}
+\SheafHom(I_r,Y').
+$$
+It is a local Kan fibration by Proposition
+\ref{proposition-illusie-I-relative-internal-hom-fibration}.
+
+We claim that $u$ is also a quasi-isomorphism.  At a point $x$ of
+$\mathcal T$, the map $s_x$ is a Kan fibration and a weak equivalence.
+The relative homotopy lifting argument therefore makes $s_x$ a trivial Kan
+fibration, as in the proof of Proposition
+\ref{proposition-illusie-I-fibrant-equivalence-base-change}.  A lifting
+problem for $u_x$ against a boundary inclusion is adjoint to a lifting
+problem for $s_x$ against its pushout product with $A\to I_r$.  That
+pushout product is a monomorphism of simplicial sets.  A trivial Kan
+fibration lifts against every monomorphism, so $u_x$ is a trivial Kan
+fibration.  Since $A$ and $I_r$ are finite, Lemma
+\ref{lemma-illusie-I-simplicial-topos-morphism} identifies these pointwise
+mapping objects with the inverse images of the displayed ones.  The
+conservative family of points therefore detects that $u$ is a
+quasi-isomorphism.
+
+The maps $(f,g):X\to\SheafHom(A,Y)$ and the adjoint of $H$ define a map
+from $X$ to the target of $u$.  Let
+$$
+X'=X\mathbin{\mathop{\times}_Q}\SheafHom(I_r,Y),
+\qquad t:X'\longrightarrow X.
+$$
+By Proposition \ref{proposition-illusie-I-fibrant-equivalence-base-change},
+$t$ is a local Kan fibration and a quasi-isomorphism; consequently $X'$ is
+locally Kan.  The other projection, transposed across the internal-Hom
+adjunction, is a chain of homotopies from $ft$ to $gt$.  Thus $ft=gt$ in
+$\text{hSimp}(\mathcal T)_{\mathrm{Kan}}$, which is RMS3.
+\end{proof}
+
+\begin{corollary}
+\label{corollary-illusie-I-kan-localization-equivalence}
+Under the hypotheses of the theorem, localizing the locally Kan subcategory
+does not change the simplicial derived category.  More precisely, the
+natural functor
+$$
+W^{-1}\text{hSimp}(\mathcal T)_{\mathrm{Kan}}
+\longrightarrow
+W^{-1}\text{hSimp}(\mathcal T)
+$$
+is an equivalence of categories.
+\end{corollary}
+
+\begin{proof}
+Let $R=\underline{\operatorname{Ex}}^\infty$.  Proposition
+\ref{proposition-illusie-I-ex-infinity-sheaves} gives a natural
+quasi-isomorphism
+$$
+\eta_X:X\longrightarrow R(X)
+$$
+with $R(X)$ locally Kan.  The finite-limit formula for each finite iterate,
+together with commutation of filtered colimits with finite limits in a
+topos, shows that $R$ preserves finite products.  Hence $R$ preserves
+simplicial homotopies: apply $R$ to a homotopy
+$X\times\Delta[1]\to Y$ and precompose with
+$$
+R(X)\times\Delta[1]
+\xrightarrow{\mathrm{id}\times\eta_{\Delta[1]}}
+R(X)\times R(\Delta[1])
+=R(X\times\Delta[1]).
+$$
+Thus $R$ induces a functor on the homotopy categories.
+
+If $a:X\to Y$ belongs to $W$, naturality gives
+$R(a)\eta_X=\eta_Ya$.  Since both unit maps and $a$ belong to $W$,
+two-out-of-three gives $R(a)\in W$.  The functor therefore descends to a
+functor from the full localization to the localization of the locally Kan
+subcategory.  In the two localized categories the maps $\eta_X$ are
+isomorphisms.  Their naturality identifies the two composites with the
+respective identity functors, so this descended functor is a quasi-inverse
+to the natural functor in the statement.
+\end{proof}
+
+\begin{remark}
+The conservative family of points is used above to recognize the pullbacks
+and relative mapping-object maps as quasi-isomorphisms.  No theorem without
+that hypothesis is asserted here.  Nor does the corollary say that the
+unlocalized functor
+$\text{hSimp}(\mathcal T)_{\mathrm{Kan}}\to
+W^{-1}\text{hSimp}(\mathcal T)$ is an equivalence; Illusie's cited
+counterexample is source-later and is to be assessed at its own locus.
+\end{remark}

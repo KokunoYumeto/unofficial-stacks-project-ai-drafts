@@ -1,0 +1,240 @@
+% Independently written from Illusie I, 2.3.8, printed p.48.
+% Local labels only. Source snippet for bounded root-chapter composition.
+
+\section{Local Kan fibrations and fibrant replacement}
+\label{section-illusie-I-local-fibrations}
+
+\begin{definition}
+\label{definition-illusie-I-local-kan-fibration}
+Let $\mathcal T$ be a topos.  A map $p:E\to B$ of simplicial objects of
+$\mathcal T$ is a \emph{local Kan fibration} if it has the local lifting
+property of Definition \ref{definition-illusie-I-local-lifting} relative to
+every horn inclusion $\Lambda^k[n]\to\Delta[n]$.  Equivalently, by Lemma
+\ref{lemma-illusie-I-local-lifting-saturation}, it has the local lifting
+property relative to every strict anodyne extension.  A simplicial object
+$E$ is \emph{locally Kan} if $E\to *$ is a local Kan fibration.
+\end{definition}
+
+\begin{lemma}
+\label{lemma-illusie-I-local-kan-stability}
+Local Kan fibrations are stable under base change, retracts, finite
+composition, and finite products.  If
+$f:\mathcal T'\to\mathcal T$ is a morphism of topoi and $p$ is a local
+Kan fibration in $\mathcal T$, then $f^{-1}p$ is a local Kan fibration in
+$\mathcal T'$.
+
+If $\mathcal T$ has enough points, then a map $p$ is a local Kan fibration
+if and only if $p_x$ is a Kan fibration of simplicial sets for every point
+$x$ of $\mathcal T$.  It is enough to test the points in any one
+conservative family.
+\end{lemma}
+
+\begin{proof}
+We first record the lifting-object criterion.  If $i:K\to L$ is a map of
+finite simplicial sets, form in $\mathcal T$ the map
+$$
+q_i(p):
+\SheafHom(L,E)_0\longrightarrow
+\SheafHom(K,E)_0
+\mathbin{\mathop{\times}_{\SheafHom(K,B)_0}}
+\SheafHom(L,B)_0.
+$$
+For an object $U$ of $\mathcal T$, a map from $U$ to the target of
+$q_i(p)$ is exactly a lifting square with left side $U\times i$.  Such a
+section lifts after a jointly epimorphic family over $U$ if and only if
+$q_i(p)$ is an epimorphism.  Thus $p$ has the local lifting property
+relative to $i$ if and only if $q_i(p)$ is an epimorphism.
+
+Stability under base change and retracts follows either directly from
+lifting squares or from this criterion.  For a composite
+$E\xrightarrow p B\xrightarrow r C$, first lift a horn locally through
+$r$ and then, after refining that covering family, lift through $p$.
+For a finite product, solve the finitely many coordinate lifting problems
+and pass to a common finite refinement.  This proves the first sentence.
+
+The simplicial sets $\Lambda^k[n]$ and $\Delta[n]$ are finite.  Lemma
+\ref{lemma-illusie-I-simplicial-topos-morphism} therefore identifies
+$f^{-1}q_i(p)$ with $q_i(f^{-1}p)$.  The inverse-image functor preserves
+epimorphisms and finite limits, so the lifting-object criterion proves the
+inverse-image assertion.
+
+In particular, if $p$ is a local Kan fibration, then every $p_x$ is a Kan
+fibration.  Conversely, suppose all $p_x$ are Kan fibrations.  For every
+horn $i$, the inverse image of $q_i(p)$ at every chosen point is the
+surjection $q_i(p_x)$.  The image of $q_i(p)$ is a subobject of its target;
+its inverse image at every point is the whole target.  Conservativity of
+the family of points forces that subobject to be the whole target.  Hence
+$q_i(p)$ is an epimorphism for every horn, and $p$ is a local Kan
+fibration.
+\end{proof}
+
+\begin{lemma}[Kan subdivision]
+\label{lemma-illusie-I-ex-infinity-simplicial-sets}
+For a simplicial set $X$, let $\operatorname{Sd}\Delta[n]$ be the nerve of
+the poset of nonempty subsets of $[n]$, ordered by inclusion, and put
+$$
+\operatorname{Ex}(X)_n=Mor(\operatorname{Sd}\Delta[n],X).
+$$
+The last-vertex maps
+$\operatorname{Sd}\Delta[n]\to\Delta[n]$ induce a natural
+monomorphism $e_X:X\to\operatorname{Ex}(X)$.  With
+$$
+\operatorname{Ex}^{\infty}(X)=colim_{r\geq0}\operatorname{Ex}^r(X),
+$$
+the map $e_X^\infty:X\to\operatorname{Ex}^{\infty}(X)$ is a weak
+equivalence and $\operatorname{Ex}^{\infty}(X)$ is a Kan complex.  For
+fixed $r$ and $n$, the set $\operatorname{Ex}^r(X)_n$ is obtained from
+finitely many degrees of $X$ by finite limits.
+\end{lemma}
+
+\begin{proof}
+The nerve $\operatorname{Sd}\Delta[n]$ is finite, which proves the last
+assertion.  The last-vertex map is degreewise surjective: a simplex
+$a:[m]\to[n]$ lifts to the chain of initial segments
+$$
+\{0,\ldots,a(0)\}\subseteq\{0,\ldots,a(1)\}\subseteq\cdots\subseteq
+\{0,\ldots,a(m)\}.
+$$
+Precomposition with it is consequently injective in every degree, so
+$e_X$ is a monomorphism.
+
+We use the following explicit subdivision lifting observation.  For every
+map $\lambda:\Lambda^k[n]\to\operatorname{Ex}(Y)$, the composite with
+$e_{\operatorname{Ex}(Y)}$ extends to a map
+$$
+\Delta[n]\longrightarrow\operatorname{Ex}^2(Y).
+$$
+Let
+$\widetilde\lambda:\operatorname{Sd}\Lambda^k[n]\to Y$ be adjoint to
+$\lambda$.  By the triangle identity it factors as
+$$
+\Lambda^k[n]\longrightarrow
+\operatorname{Ex}(\operatorname{Sd}\Lambda^k[n])
+\longrightarrow\operatorname{Ex}(Y),
+$$
+where the second arrow is $\operatorname{Ex}(\widetilde\lambda)$.  It is
+therefore enough, by adjunction and naturality of the unit, to construct a
+map
+$$
+\operatorname{Sd}\Delta[n]\longrightarrow
+\operatorname{Ex}(\operatorname{Sd}\Lambda^k[n]).
+$$
+Its restriction to $\operatorname{Sd}\Lambda^k[n]$ must be the adjoint of
+the unit followed by the last-vertex map.
+
+Here is the required map.  A $q$-simplex $\sigma$ of
+$\operatorname{Sd}\Delta[n]$ is a chain
+$\sigma_0\subseteq\cdots\subseteq\sigma_q$ of nonempty subsets of
+$[n]$.  Define a function $a_\sigma:[q]\to[n]$ by
+$$
+a_\sigma(i)=
+\begin{cases}
+\max(\sigma_i),&
+\sigma_i\ne[n]\text{ and }\sigma_i\ne[n]\setminus\{k\},\\
+k,&
+\sigma_i=[n]\text{ or }\sigma_i=[n]\setminus\{k\}.
+\end{cases}
+$$
+Although $a_\sigma$ need not be monotone, direct image of nonempty subsets
+defines an order-preserving map from the subdivision of $\Delta[q]$ to
+the subdivision of $\Delta[n]$.  Recall that the only nonempty subsets of
+$[n]$ which are not simplices of $\Lambda^k[n]$ are $[n]$ and
+$[n]\setminus\{k\}$.  Neither can be the direct image of a subset of
+$[q]$ under $a_\sigma$.  Indeed, if the chain meets either exceptional
+subset, the corresponding value is $k$; before that point the chain omits
+some vertex other than $k$.  If the chain meets neither exceptional
+subset, its largest member omits some vertex other than $k$, and every
+value of $a_\sigma$ lies in that member.  Thus the direct-image map lands
+in $\operatorname{Sd}\Lambda^k[n]$.
+
+For a simplicial operator $\alpha:[p]\to[q]$ one has
+$a_{\sigma\alpha}=a_\sigma\alpha$.  The resulting maps out of
+$\operatorname{Sd}\Delta[q]$ therefore assemble, by the colimit
+description of subdivision, to a map
+$$
+\operatorname{Sd}^2\Delta[n]\longrightarrow
+\operatorname{Sd}\Lambda^k[n].
+$$
+On $\operatorname{Sd}^2\Lambda^k[n]$ this is the map adjoint to the
+prescribed restriction above.  A second use of
+$\operatorname{Sd}\dashv\operatorname{Ex}$ gives the desired extension
+and proves the subdivision lifting observation.
+
+Now a horn in $\operatorname{Ex}^{\infty}(X)$ factors through some finite
+stage because the horn is finite.  Move it one stage forward and apply the
+subdivision lifting observation; a filler exists two stages later.  Hence
+$\operatorname{Ex}^{\infty}(X)$ is Kan.
+
+It remains to check the weak equivalence assertion.  For a finite pointed
+simplicial pair $(A,C)$, the relative simplicial approximation theorem
+identifies homotopy classes of continuous maps of realizations into
+$|X|$, relative to $|C|$, with the filtered colimit over iterated
+subdivisions of simplicial maps
+$$
+(\operatorname{Sd}^rA,\operatorname{Sd}^rC)\longrightarrow(X,x)
+$$
+modulo eventual simplicial homotopy relative to $C$.  Existence follows
+from a Lebesgue number after finitely many subdivisions; applying the same
+argument to a continuous homotopy gives uniqueness after a further
+subdivision.  Under the adjunction
+$\operatorname{Sd}\dashv\operatorname{Ex}$, the map induced by $e_X$
+is the cofinal shift of this directed system.  It is therefore a bijection
+on its colimit.  Taking finite simplicial sphere pairs shows that
+$X\to\operatorname{Ex}(X)$ induces isomorphisms on components and all
+homotopy groups.  The same finite-pair argument commutes with the filtered
+union of the monomorphisms
+$X\to\operatorname{Ex}(X)\to\operatorname{Ex}^2(X)\to\cdots$.
+Consequently $e_X^\infty$ is a weak equivalence.
+\end{proof}
+
+\begin{proposition}
+\label{proposition-illusie-I-ex-infinity-sheaves}
+Let $\mathcal C$ be a site and let $X$ be a simplicial sheaf on
+$\mathcal C$.  For $r\geq0$ define the simplicial sheaf
+$\underline{\operatorname{Ex}}^r(X)$ by the finite-limit formula
+$$
+\underline{\operatorname{Ex}}(X)_n
+=\SheafHom(\operatorname{Sd}\Delta[n],X)_0,
+$$
+and let $\underline{\operatorname{Ex}}^\infty(X)$ be the filtered colimit
+in sheaves of the iterates.  Then
+$\underline{\operatorname{Ex}}^\infty(X)$ is locally Kan and the natural
+map
+$$
+\underline e_X^\infty:X\longrightarrow
+\underline{\operatorname{Ex}}^\infty(X)
+$$
+is a monomorphism inducing isomorphisms on all homotopy sheaves.
+\end{proposition}
+
+\begin{proof}
+Because $\operatorname{Sd}\Delta[n]$ is finite, the displayed formula is
+a finite limit of degrees of $X$.  Hence the presheaf
+$U\mapsto\operatorname{Ex}(X(U))_n$ is already a sheaf and is represented
+by that formula.  Iteration gives the same statement for every finite
+$r$, and the filtered colimit is the sheaf associated to
+$U\mapsto\operatorname{Ex}^{\infty}(X(U))$.
+
+The maps at every finite stage are monomorphisms by Lemma
+\ref{lemma-illusie-I-ex-infinity-simplicial-sets}.  Filtered colimits of
+sheaves commute with finite limits, so the colimit map
+$\underline e_X^\infty$ is a monomorphism.
+
+Consider a horn lifting problem over an object $U$.  Its data involve only
+finitely many sections.  After passing to a covering of $U$, those sections
+are represented in a common finite stage
+$\underline{\operatorname{Ex}}^r(X)$.  Lemma
+\ref{lemma-illusie-I-ex-infinity-simplicial-sets} supplies a filler at a
+later finite stage, and hence a local filler in the colimit sheaf.  Thus the
+colimit is locally Kan.
+
+Finally, before degreewise sheafification the map on every $U$ is
+$X(U)\to\operatorname{Ex}^{\infty}(X(U))$, which induces isomorphisms on
+all homotopy groups by the same lemma.  The construction of homotopy
+sheaves uses only finite limits, finite colimits, one filtered colimit, and
+sheafification, as recorded in Lemma
+\ref{lemma-illusie-I-homotopy-sheaves-colimits-pullback}.  Sheafification
+commutes with the finite limits occurring there.  Sheafifying the
+sectionwise isomorphisms therefore proves that $\underline e_X^\infty$
+induces isomorphisms on every homotopy sheaf.
+\end{proof}

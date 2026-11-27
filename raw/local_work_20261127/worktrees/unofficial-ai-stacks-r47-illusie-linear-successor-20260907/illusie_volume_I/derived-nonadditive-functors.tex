@@ -1,0 +1,1904 @@
+% Independently written from Illusie I, 4--4.3.1.7, printed pp.93--110.
+% Local labels only. Source snippet for bounded root-chapter composition.
+
+\section{Second-quadrant models and nonadditive functors}
+\label{section-illusie-I-derived-nonadditive-functors}
+
+Let $\mathcal A$ be an abelian category. In this section all countable
+coproducts used to totalize a second-quadrant double complex are assumed to
+exist and to be exact. This holds, in particular, when $\mathcal A$ is a
+Grothendieck abelian category. Write
+$\operatorname{DC}_{\rm sq}(\mathcal A)$ for the category of double
+complexes $M^{p,q}$ such that
+\[
+ M^{p,q}=0\quad\text{if }p>0\text{ or }q<0.                 \tag{54}
+\]
+We use the associated direct-sum total complex, with the usual sign on the
+vertical differential.
+
+\begin{definition}[The boundary embedding]
+\label{definition-illusie-I-second-quadrant-boundary-embedding}
+For a cochain complex $X$ in $\mathcal A$, define $iX$ on the boundary of
+the second quadrant by
+\[
+ (iX)^{p,q}=
+ \begin{cases}
+ X^p & q=0,\ p<0,\\
+ X^q & p=0,\ q\geq0,\\
+ 0   & \text{otherwise}.
+ \end{cases}                                                \tag{55}
+\]
+The nonzero horizontal and vertical arrows are the corresponding
+differentials of $X$. This gives a fully faithful functor
+\[
+ i:\operatorname{Comp}(\mathcal A)longrightarrow
+   \operatorname{DC}_{\rm sq}(\mathcal A).                 \tag{56}
+\]
+\end{definition}
+
+\begin{lemma}[Cohomology of the boundary embedding]
+\label{lemma-illusie-I-second-quadrant-boundary-cohomology}
+There is a functorial identity
+\[
+ \operatorname{Tot}(iX)=X.                                 \tag{57}
+\]
+If horizontal cohomology is regarded as a complex in the vertical
+coordinate and vertical cohomology as a complex in the horizontal
+coordinate, then
+\[
+ H^p_{m h}(iX)=
+ \begin{cases}
+ H^p(X)[-p] & p<0,\\
+ \tau_{\geq0}X & p=0,\\
+ 0 & p>0,
+ \end{cases}
+ \qquad
+ H^q_{\rm v}(iX)=
+ \begin{cases}
+ 0 & q<0,\\
+ \tau_{\leq0}X & q=0,\\
+ H^q(X)[-q] & q>0.
+ \end{cases}                                                \tag{58}
+\]
+Here the displayed shifts mean that the cohomology object is concentrated
+at the indicated boundary point.
+\end{lemma}
+
+\begin{proof}
+Every diagonal of $iX$ has exactly one nonzero term, so its signed total is
+$X$, including its differential. Horizontally, a negative row is the
+negative tail of $X$ ending at the origin, while the row at the origin is
+the good nonnegative truncation. The vertical computation is the dual one.
+This gives (58).
+\end{proof}
+
+Call a map of second-quadrant double complexes a \emph{vertical derived
+equivalence} if it induces a quasi-isomorphism on every vertical
+cohomology complex. Let
+$\mathrm D_{\rm v,sq}(\mathcal A)$ be the resulting localization, and let
+$\mathrm D^b_{\rm v,sq}(\mathcal A)$ be its full subcategory on objects
+whose vertical cohomology complexes are acyclic for all sufficiently large
+vertical degrees.
+
+\begin{proposition}[The second-quadrant retraction]
+\label{proposition-illusie-I-second-quadrant-derived-retraction}
+The boundary embedding and totalization induce functors
+\[
+ \mathrm D^-(\mathcal A)
+ \xrightarrow{ i }
+ \mathrm D^b_{\rm v,sq}(\mathcal A)
+ \xrightarrow{\ \operatorname{Tot}\ }
+ \mathrm D^-(\mathcal A),                                  \tag{59}
+\]
+and their composite is the identity. More generally, totalization sends a
+vertical derived equivalence between objects of
+$\mathrm D^b_{\rm v,sq}(\mathcal A)$ to a quasi-isomorphism.
+\end{proposition}
+
+\begin{proof}
+For an integer $r$, truncate a second-quadrant double complex in vertical
+cohomological degrees above $r$. On such a finite horizontal strip, the
+spectral sequence
+\[
+ H_{m h}^pH_{m v}^q(M)\Longrightarrow
+ H^{p+q}(\operatorname{Tot}M)                              \tag{60}
+\]
+converges. A vertical derived equivalence therefore becomes a
+quasi-isomorphism after every such truncation. Exact filtered colimits and
+exact countable coproducts identify the total complex with the filtered
+colimit of these truncated totals, so the original total map is a
+quasi-isomorphism. Thus totalization descends to the stated localization.
+
+Formula (58) shows that $i$ carries a bounded-above complex to
+$\mathrm D^b_{\rm v,sq}(\mathcal A)$, and the same spectral sequence shows
+that totalization stays bounded above there. Finally (57) is an identity of
+complexes, hence remains an identity after localization.
+\end{proof}
+
+Let
+\[
+ \operatorname{Mix}(\mathcal A)
+ =\operatorname{Fun}(\Delta\times\Delta^{\mathrm{opp}},\mathcal A)
+                                                               \tag{61}
+\]
+be the category of objects which are cosimplicial in the first variable and
+simplicial in the second. Normalizing in both directions, and changing the
+homological index in the simplicial direction to a nonpositive
+cohomological index, gives
+\[
+ N_{\rm mix}:\operatorname{Mix}(\mathcal A)longrightarrow
+ \operatorname{DC}_{\rm sq}(\mathcal A).                   \tag{62}
+\]
+
+\begin{proposition}[Mixed Dold--Kan localization]
+\label{proposition-illusie-I-mixed-dold-kan-localization}
+The functor $N_{\rm mix}$ is an equivalence, with quasi-inverse obtained by
+applying the two Dold--Kan inverse functors in the opposite order. It
+identifies maps inducing quasi-isomorphisms on all vertical cohomology
+complexes. Consequently it induces an equivalence
+\[
+ \operatorname{Mix}(\mathcal A)[W_{\rm v}^{-1}]
+ \longrightarrow \mathrm D_{\rm v,sq}(\mathcal A).         \tag{63}
+\]
+\end{proposition}
+
+\begin{proof}
+Apply the cosimplicial Dold--Kan equivalence in the first variable and the
+simplicial Dold--Kan equivalence in the second. The two normalizations
+commute because all face and degeneracy maps in different variables
+commute. Their units and counits therefore give quasi-inverse functors;
+this is the mixed-sign instance of Theorem
+\ref{theorem-illusie-I-iterated-dold-kan}. Normalization is exact in each
+variable, so it commutes with vertical cohomology and detects the specified
+weak equivalences. Localization gives (63).
+\end{proof}
+
+Now let $F:\mathcal A\to\mathcal B$ be a functor between abelian
+categories. No additivity is assumed. Apply $F$ degreewise to mixed
+objects.
+
+\begin{definition}[Dold--Puppe extension to complexes]
+\label{definition-illusie-I-nonadditive-complex-extension}
+The Dold--Puppe extension of $F$ is the functor
+\[
+ F_\Delta=
+ \operatorname{Tot}\,N_{\rm mix}F K_{\rm mix}i:
+ \operatorname{Comp}(\mathcal A)longrightarrow
+ \operatorname{Comp}(\mathcal B),                          \tag{64}
+\]
+where $K_{\rm mix}$ is the quasi-inverse in Proposition
+\ref{proposition-illusie-I-mixed-dold-kan-localization}. If $F$ is
+additive, (64) is canonically isomorphic to the ordinary termwise extension
+of $F$ to complexes.
+\end{definition}
+
+\begin{proof}
+The Moore projector defining normalized chains is a split idempotent.
+An additive functor preserves finite biproducts and split idempotents, so it
+commutes with the Dold--Kan normalization and inverse constructions even
+when it is not exact. The unit and counit maps therefore reduce (64) to the
+termwise double-complex functor. Totalization and (57) then give the ordinary
+extension. The construction is natural in the complex and in additive
+natural transformations.
+\end{proof}
+
+For the next assertion, ``degree at most $k$'' has its Dold--Puppe meaning:
+the $(k+1)$-st cross-effect vanishes. We assume $F(0)=0$, as for the positive
+symmetric and exterior powers.
+
+\begin{lemma}[Amplitude of a nonadditive extension]
+\label{lemma-illusie-I-nonadditive-extension-amplitude}
+Let $[a,b]$ be an interval of extended integers containing $0$, and suppose
+$X^n=0$ outside $[a,b]$. If $F$ has degree at most $k$, then
+\[
+ (F_\Delta X)^n=0\quad\text{outside }[ka,kb].               \tag{65}
+\]
+Without a degree bound, $F_\Delta$ still preserves an upper bound $a\geq0$
+and a lower bound $b\leq0$ separately.
+\end{lemma}
+
+\begin{proof}
+The boundary bicomplex $iX$ is supported on horizontal degrees
+$a\leq p\leq0$ and vertical degrees $0\leq q\leq b$, with the evident
+one-sided interpretation for infinite endpoints. The cross-effect
+decomposition for a degree-$k$ functor says that normalized Dold--Kan
+chains vanish above $k$ times the length of the original normalized
+object. Applied first in one direction and then in the other, it confines
+$N_{\rm mix}FK_{\rm mix}iX$ to
+\[
+ ka\leq p\leq0,
+ \qquad 0\leq q\leq kb.
+\]
+Totalization gives (65). Without the cross-effect bound, neither
+normalization crosses the boundary axis from which it starts, which proves
+the two one-sided statements.
+\end{proof}
+
+\begin{proposition}[Homotopy invariance of nonadditive extensions]
+\label{proposition-illusie-I-nonadditive-extension-homotopy}
+If two maps $u,v:X\to Y$ of complexes are chain homotopic, then
+$F_\Delta(u)$ and $F_\Delta(v)$ are chain homotopic. Thus $F_\Delta$
+induces a functor on homotopy categories.
+\end{proposition}
+
+\begin{proof}
+Choose $h$ with $v-u=dh+hd$, and split it at degree zero as
+$h=h^++h^-$, where $(h^+)^n=0$ for $n\leq0$ and $(h^-)^n=0$ for $n>0$.
+Put
+\[
+ w-u=dh^++h^+d;
+ \qquad v-w=dh^-+h^-d.                                    \tag{66}
+\]
+After the boundary embedding, $h^+$ is a homotopy in the vertical
+direction between $iu$ and $iw$, while $h^-$ is a homotopy in the
+horizontal direction between $iw$ and $iv$. Dold--Kan inverse functors
+carry these to cosimplicial and simplicial homotopies. Every functor
+preserves such homotopies, and normalization carries them back to chain
+homotopies. Totalizing the two homotopies and composing them proves the
+claim.
+\end{proof}
+
+\begin{proposition}[Composition comparison]
+\label{proposition-illusie-I-nonadditive-extension-composition}
+Let $G:\mathcal B\to\mathcal C$ be another functor between abelian
+categories. There is a functorial isomorphism
+\[
+ (G\circ F)_\Delta(X)\xrightarrow{\sim}
+ G_\Delta(F_\Delta(X))                                    \tag{67}
+\]
+when $X$ is nonpositive or nonnegative. The same conclusion holds for an
+arbitrary complex $X$ if either $F$ or $G$ is additive.
+\end{proposition}
+
+\begin{proof}
+For a one-sided complex, the boundary embedding is supported on one axis.
+Only one Dold--Kan inverse and one normalization are then nonconstant, so
+the unit and counit isomorphisms identify the two sides of (67). If $F$ is
+additive, it commutes with the boundary embedding, the Dold--Kan comparison
+maps, and totalization; if $G$ is additive, it commutes with normalization
+and totalization on the other side. In either case the same unit--counit
+calculation gives (67), functorially in $X$.
+\end{proof}
+
+\begin{remark}
+\label{remark-illusie-I-nonadditive-extension-composition-failure}
+The hypotheses in Proposition
+\ref{proposition-illusie-I-nonadditive-extension-composition} cannot simply
+be omitted. For modules over a ring, take $F=G=\bigwedge^2$ and a two-sided
+complex $L[1]\oplus M[-1]$. Mixed cross-effects couple the two boundary
+axes, so extending the composite and composing the two extensions need not
+agree. This also explains why the particular boundary embedding (55) is
+part of the construction for a nonadditive functor.
+\end{remark}
+
+\subsection{Local flat modules and acyclic flat complexes}
+
+Let $\mathcal T$ be a topos, let $A$ be a ring object of $\mathcal T$, and
+write $A\text{-}\mathrm{Mod}$ for its category of modules. A local filtered
+system is indexed by a category which becomes filtered after passage to a
+cover of every object of $\mathcal T$. Its local colimit is the left adjoint
+to the constant-system functor. Local filtered colimits of modules are exact
+and commute with finite limits and tensor products.
+
+\begin{theorem}[Local Lazard theorem]
+\label{theorem-illusie-I-local-lazard}
+An $A$-module $M$ is flat if and only if it is a local filtered colimit of
+finite-type free $A$-modules.
+\end{theorem}
+
+\begin{proof}
+A local filtered colimit of finite free modules is flat because tensor
+product commutes with these colimits and the colimit functor is exact.
+
+Conversely, consider locally all maps $A^n\to M$ with $n$ finite. Finite
+families of such maps have a common successor by taking their direct sum.
+The equational criterion for flatness says that every finite relation among
+sections of $M$ is, after passing to a cover, induced by a finite relation in
+a finite free module. It follows that the category of these maps is locally
+filtered. Every local section of $M$ lies in the image of one of them, and
+the same relation criterion identifies two sections precisely after passage
+to a common successor. The resulting local filtered colimit is therefore
+$M$.
+\end{proof}
+
+\begin{lemma}[Local finite-free factorization]
+\label{lemma-illusie-I-flat-local-factorization-finite-free}
+Let $M$ be a flat $A$-module, let $E$ be a finitely presented $A$-module,
+and let $f:E\to M$. Locally on $\mathcal T$, the map $f$ factors through a
+finite-type free $A$-module.
+\end{lemma}
+
+\begin{proof}
+Choose locally a finite presentation
+\[
+ A^m\longrightarrow A^n\longrightarrow E\longrightarrow0. \tag{68}
+\]
+The map $f$ is represented by a finite tuple of sections of $M$ satisfying
+the finitely many relations in (68). By the equational criterion for
+flatness, after refining the cover this tuple and all of its relations lift
+to a finite free module. The induced map from the cokernel in (68) gives
+the required factorization.
+\end{proof}
+
+Call a complex homotopically trivial if its identity is null-homotopic.
+For a finite free module $P$, the elementary disk
+$D^n(P)=[P\xrightarrow{1}P]$ in degrees $n,n+1$ is homotopically trivial.
+
+\begin{proposition}[Local finite-free contraction of an acyclic flat complex]
+\label{proposition-illusie-I-acyclic-flat-complex-local-colimit}
+Let $X$ be a bounded-above acyclic complex of flat $A$-modules. Then $X$ is
+the local filtered colimit of a local system of bounded homotopically
+trivial complexes of finite-type free $A$-modules.
+\end{proposition}
+
+\begin{proof}
+Let $I$ be the local category whose objects are maps $E\to X$, with $E$
+bounded and termwise finitely presented, and whose arrows are the evident
+commutative triangles after restriction. Finite direct sums and local
+finite-presentation factorizations show that $I$ is locally filtered, and
+the canonical map
+\[
+ \mathop{\rm colim}_{(E\to X)\in I}E\longrightarrow X       \tag{69}
+\]
+is an isomorphism degree by degree. It is enough to prove that the full
+subcategory on bounded contractible finite-free complexes is locally
+cofinal.
+
+Fix $f:E\to X$ in $I$. First suppose that the part of $X$ met by $E$ is
+contained in a finite interval $[a,b]$. At the largest degree $b$, Lemma
+\ref{lemma-illusie-I-flat-local-factorization-finite-free} factors the
+finite map into $X^b$ through a finite free module $P$. Acyclicity of $X$
+and local projectivity of $P$ lift this factorization one degree down.
+Attaching the disk $D^{b-1}(P)$ therefore factors the top component of $f$
+through a contractible finite-free complex. Subtract that factorization.
+The remainder is zero in degree $b$, so downward induction on $b-a$
+factors it through a finite direct sum of such disks. This proves the
+claim in the bounded case.
+
+In general, choose $n$ below every nonzero degree of $E$. Apply the bounded
+argument to the good truncation of $X$ in degrees at least $n-1$. The
+result is a bounded contractible finite-free complex $L$ and a
+factorization of $E\to X$ through the truncation. Its only missing lift to
+$X$ is in degree $n-1$; since $L^{n-1}$ is finite free, that lift exists
+locally. The chain relation then supplies a map $L\to X$, and because the
+truncation map is the identity in all degrees where $E$ is nonzero, the
+original map $E\to X$ factors through $L$. Thus the stated full
+subcategory is locally cofinal in $I$, and (69) proves the proposition.
+\end{proof}
+
+\subsection{Derived nonadditive functors over a topos}
+
+Let $A$ and $B$ be ring objects of $\mathcal T$, and let
+\[
+ F:A\text{-}\mathrm{Mod}\longrightarrow B\text{-}\mathrm{Mod}       \tag{70}
+\]
+be a local functor which commutes with local filtered colimits. We continue
+to write $F_\Delta$ for its extension to complexes from Definition
+\ref{definition-illusie-I-nonadditive-complex-extension}.
+
+\begin{lemma}[Flat quasi-isomorphisms and a nonadditive functor]
+\label{lemma-illusie-I-nonadditive-flat-quasi-isomorphism}
+If $u:X\to Y$ is a quasi-isomorphism between bounded-above complexes of
+flat $A$-modules, then
+\[
+ F_\Delta(u):F_\Delta(X)\longrightarrow F_\Delta(Y)         \tag{71}
+\]
+is a quasi-isomorphism.
+\end{lemma}
+
+\begin{proof}
+Replace $u$, using its mapping cylinder, by a degreewise split
+monomorphism without changing its homotopy class. Its cokernel $Z$ is then
+bounded above, acyclic, and termwise flat. Proposition
+\ref{proposition-illusie-I-acyclic-flat-complex-local-colimit} writes $Z$
+as a local filtered colimit of bounded contractible finite-free complexes
+$Z_i$. Pulling back the split sequence along $Z_i\to Z$ gives maps
+$u_i:X_i\to Y_i$ with contractible cokernel. Hence every $u_i$ is a chain
+homotopy equivalence. Proposition
+\ref{proposition-illusie-I-nonadditive-extension-homotopy} shows that
+$F_\Delta(u_i)$ is a homotopy equivalence.
+
+The original map is the local filtered colimit of the $u_i$. The
+construction of $F_\Delta$ uses finite Dold--Kan sums, split normal
+summands, and totalization, so it commutes with this local filtered colimit.
+Exactness of the colimit and commutation of cohomology with it now show
+that (71) is a quasi-isomorphism.
+\end{proof}
+
+\begin{theorem}[Left-derived nonadditive functor]
+\label{theorem-illusie-I-nonadditive-left-derived-functor}
+The functor $F_\Delta$ has a left derived functor
+\[
+ LF:\mathrm D^-(A)\longrightarrow\mathrm D(B).             \tag{72}
+\]
+For $X\in\mathrm D^-(A)$ it is computed by any quasi-isomorphism
+$P\to X$ with $P$ bounded above and termwise flat:
+\[
+ LF(X)=F_\Delta(P).                                         \tag{73}
+\]
+Equivalently, the pro-object of all $F_\Delta(X')$ over
+quasi-isomorphisms $X'\to X$ is essentially constant. The construction
+commutes with restriction to every object of $\mathcal T$.
+\end{theorem}
+
+\begin{proof}
+Every object of $\mathrm D^-(A)$ has a bounded-above termwise-flat
+resolution. Such resolutions are cofinal under common refinements. Lemma
+\ref{lemma-illusie-I-nonadditive-flat-quasi-isomorphism} identifies the
+values on every two refinements, and Proposition
+\ref{proposition-illusie-I-nonadditive-extension-homotopy} makes those
+identifications independent of homotopy. Lemma
+\ref{lemma-illusie-I-localization-derived} gives (72) and its universal
+property. All constructions used here are local on $\mathcal T$, which
+proves the final assertion.
+\end{proof}
+
+\begin{proposition}[Local filtered colimits and derived cohomology]
+\label{proposition-illusie-I-derived-nonadditive-local-colimits}
+Let $(X_i)_{i\in I}$ be a local filtered system of complexes of
+$A$-modules, put $X=\mathop{\rm colim}_iX_i$, and suppose that all $X_i$
+and $X$ have bounded-above cohomology. Then for every integer $m$ the
+canonical map
+\[
+ \mathop{\rm colim}_i H^mLF(X_i)\longrightarrow H^mLF(X)    \tag{74}
+\]
+is an isomorphism.
+\end{proposition}
+
+\begin{proof}
+Good truncation commutes with local filtered colimits, so for the fixed
+degree $m$ we may replace the system by one which is uniformly bounded
+above. There is a functorial resolution
+\[
+ L(Y)\longrightarrow Y                                      \tag{75}
+\]
+with $L(Y)$ bounded above and termwise free: apply the standard free
+resolution in the mixed Dold--Kan model and take its simple complex. The
+boundary embedding, Dold--Kan inverse, free-module functor, and
+totalization all commute with local filtered colimits. Consequently
+\[
+ L(X)=\mathop{\rm colim}_iL(X_i).
+\]
+Using (73), the colimit hypothesis on $F$, and exactness of local filtered
+colimits gives
+\[
+ H^mLF(X)=H^mF_\Delta(L(X))
+ =\mathop{\rm colim}_iH^mF_\Delta(L(X_i)),
+\]
+which is (74).
+\end{proof}
+
+For an object $X$ of $\mathrm D^-(A)$, write
+$\operatorname{TorAmp}_A(X)\subset[a,b]$ if derived tensoring $X$ with
+every $A$-module has cohomology only in $[a,b]$. Write
+$\operatorname{PerfAmp}_A(X)\subset[a,b]$ if locally $X$ is represented
+by a finite complex of finite-type free modules supported in that interval.
+
+\begin{proposition}[Degree and amplitude]
+\label{proposition-illusie-I-derived-nonadditive-amplitude}
+Assume $F(0)=0$ and that $F$ has Dold--Puppe degree at most $n$. Let
+$[a,b]$ contain $0$. Then
+\[
+ \operatorname{TorAmp}_A(X)\subset[a,b]
+ \quad\Longrightarrow\quad
+ H^mLF(X)=0\quad(m\notin[na,nb]).                           \tag{76}
+\]
+If $F$ sends flat modules to flat modules, then
+\[
+ \operatorname{TorAmp}_B(LF(X))\subset[na,nb].             \tag{77}
+\]
+If $F$ sends finite-type free modules to finite-type free modules, then
+\[
+ \operatorname{PerfAmp}_A(X)\subset[a,b]
+ \quad\Longrightarrow\quad
+ \operatorname{PerfAmp}_B(LF(X))\subset[na,nb].            \tag{78}
+\]
+For a negative integer $c$, the one-sided implication
+$H^m(X)=0$ for $m>c$ implies $H^mLF(X)=0$ for $m>c$, without a degree
+hypothesis.
+\end{proposition}
+
+\begin{proof}
+The Tor-amplitude hypothesis permits a bounded flat representative of $X$
+supported in $[a,b]$. Lemma
+\ref{lemma-illusie-I-nonadditive-extension-amplitude} gives (76). If $F$
+preserves flatness, every term produced by the mixed normalization is a
+direct summand of a finite sum of flat modules, hence is flat; applying the
+same argument after derived tensor product gives (77). A perfect-amplitude
+representative is finite and finite free. If $F$ preserves finite free
+modules, the identical construction remains finite free and has support
+in $[na,nb]$, proving (78). The last assertion is the one-sided part of the
+same amplitude lemma.
+\end{proof}
+
+\begin{corollary}[Derived symmetric, exterior, and divided powers]
+\label{corollary-illusie-I-derived-homogeneous-powers-amplitude}
+For every $n\geq1$, the functors
+\[
+ \operatorname{Sym}^n_A,qquad \bigwedge_A^n,qquad\Gamma_A^n
+                                                               \tag{79}
+\]
+commute with localization and local filtered colimits, have
+Dold--Puppe degree $n$, and carry flat modules and finite-type free modules
+to modules of the same respective kind. Their left-derived functors on
+$\mathrm D^-(A)$ therefore satisfy (76)--(78) with this value of $n$.
+The same holds for tensor products of homogeneous components of the three
+graded algebras.
+\end{corollary}
+
+\begin{proof}
+The universal properties of the symmetric, exterior, and divided-power
+algebras show locality and commutation with local filtered colimits. Their
+direct-sum formulas, for example
+\[
+ \operatorname{Sym}_A(E\oplus G)
+ \cong\operatorname{Sym}_A(E)\otimes_A\operatorname{Sym}_A(G),
+                                                               \tag{80}
+\]
+and the analogous graded-sign and divided-power formulas, identify the
+$n$th cross-effect and show that the degree is $n$. On a finite free module,
+each homogeneous component has its usual finite monomial basis. Local
+Lazard, together with commutation with filtered colimits, then gives the
+flat assertion. Proposition
+\ref{proposition-illusie-I-derived-nonadditive-amplitude} finishes the
+proof.
+\end{proof}
+
+\subsection{Products in mixed normalization}
+
+Let $A$ be a commutative ring object of $\mathcal T$. Tensor products in
+this subsection are over $A$. For two mixed simplicial $A$-modules, the
+tensor product of their normalized double complexes is formed with the
+usual Koszul sign in the total differential.
+
+\begin{proposition}[The mixed normalization product]
+\label{proposition-illusie-I-mixed-normalization-product}
+For $P,Q\in\operatorname{Mix}(A\text{-}\mathrm{Mod})$, simplicial shuffle
+in the second variable followed by the cosimplicial Alexander--Whitney map
+in the first variable defines a natural morphism of double complexes
+\[
+ \beta_{P,Q}:N_{\rm mix}(P)\otimes_A N_{\rm mix}(Q)
+ \longrightarrow N_{\rm mix}(P\otimes_AQ).                \tag{81}
+\]
+The two operations may be performed in either order. After totalization,
+(81) gives a natural chain homotopy equivalence
+\[
+ \operatorname{Tot}N_{\rm mix}(P)\otimes_A
+ \operatorname{Tot}N_{\rm mix}(Q)
+ \longrightarrow
+ \operatorname{Tot}N_{\rm mix}(P\otimes_AQ).              \tag{82}
+\]
+These maps are unital and associative: for three mixed objects the two
+maps obtained from (82), with either parenthesization, are equal.
+\end{proposition}
+
+\begin{proof}
+In a fixed cosimplicial degree, use the normalized shuffle map in the
+simplicial direction. In a fixed normalized simplicial degree, use the
+dual Alexander--Whitney map in the cosimplicial direction. All face and
+degeneracy operators belonging to different variables commute. Hence the
+two maps commute with one another, their composite respects both
+differentials, and it is the morphism (81).
+
+Theorem \ref{theorem-illusie-I-eilenberg-zilber} supplies natural inverse
+maps up to chain homotopy for shuffle and Alexander--Whitney. The inverse
+maps and homotopies in either direction commute with the operators in the
+other direction. Tensoring and then totalizing them therefore gives a
+chain-homotopy inverse for (82). The unit assertion is immediate from the
+zero-simplex formulas. For three factors, strict associativity of iterated
+shuffle and strict coassociativity of Alexander--Whitney identify both
+composites with the same three-fold formula. Their interchange proves the
+last assertion.
+\end{proof}
+
+\begin{proposition}[Mixed algebras and derived homogeneous products]
+\label{proposition-illusie-I-derived-homogeneous-power-products}
+Let $B$ be an associative algebra object of
+$\operatorname{Mix}(A\text{-}\mathrm{Mod})$. The composite
+\[
+ \operatorname{Tot}N_{\rm mix}(B)\otimes_A
+ \operatorname{Tot}N_{\rm mix}(B)
+ \xrightarrow{\ \beta_{B,B}\ }
+ \operatorname{Tot}N_{\rm mix}(B\otimes_AB)
+ \xrightarrow{\ \operatorname{Tot}N_{\rm mix}(\mu)\ }
+ \operatorname{Tot}N_{\rm mix}(B)                         \tag{83}
+\]
+makes $\operatorname{Tot}N_{\rm mix}(B)$ an associative differential
+graded $A$-algebra. If $B=\bigoplus_{n\geq0}B^n$ is graded and its product
+preserves the grading, (83) is an associative bigraded product.
+
+Let $T=\bigoplus_{n\geq0}T^n$ be the symmetric, exterior, or divided-power
+algebra functor. For a complex $E$, put
+\[
+ T^n_\Delta(E)=
+ \operatorname{Tot}N_{\rm mix}
+ \bigl(T^n(K_{\rm mix}iE)\bigr).
+\]
+There are natural associative products
+\[
+ T^m_\Delta(E)\otimes_AT^n_\Delta(E)
+ \longrightarrow T^{m+n}_\Delta(E).                       \tag{84}
+\]
+For $E\in\mathrm D^-(A)$ these descend to natural associative morphisms
+\[
+ LT^m(E)\mathbin{\otimes_A^{\mathbf L}}LT^n(E)
+ \longrightarrow LT^{m+n}(E).                             \tag{85}
+\]
+Consequently
+\[
+ \bigoplus_{n\geq0}H^\bullet(LT^n(E))
+\]
+is functorially a bigraded $A$-algebra, with the two gradings given by
+cohomological degree and homogeneous degree.
+\end{proposition}
+
+\begin{proof}
+Compose the product (82) with the normalized multiplication of $B$.
+Associativity in Proposition
+\ref{proposition-illusie-I-mixed-normalization-product} and associativity
+of the multiplication of $B$ prove the first assertion. Every map used in
+the construction preserves an additional grading, which proves the
+bigraded assertion.
+
+Apply this to the graded mixed algebra
+$T(K_{\rm mix}iE)=\bigoplus_nT^n(K_{\rm mix}iE)$. Its multiplication in
+homogeneous degrees $m,n$ gives (84). Now choose a bounded-above termwise
+flat resolution $P\to E$. Theorem
+\ref{theorem-illusie-I-nonadditive-left-derived-functor} identifies
+$T^r_\Delta(P)$ with $LT^r(E)$ for every $r$. By Corollary
+\ref{corollary-illusie-I-derived-homogeneous-powers-amplitude}, these
+complexes are termwise flat, so their ordinary tensor product computes the
+derived tensor product. Thus (84) gives (85).
+
+Lemma \ref{lemma-illusie-I-nonadditive-flat-quasi-isomorphism} shows that
+the construction is unchanged under a common refinement of flat
+resolutions. It therefore descends functorially to $\mathrm D^-(A)$.
+Associativity already holds before localization and hence holds for (85).
+Passing to cohomology gives the asserted bigraded algebra.
+\end{proof}
+
+\subsection{Relative Koszul complexes}
+
+Let $A$ be a commutative ring object of $\mathcal T$. A bigraded
+$A$-algebra $C=\bigoplus C^{m,n}$ is
+\emph{anticommutative in the second degree} if
+$yx=(-1)^{nn'}xy$ for elements $x,y$ of respective bidegrees $(m,n)$
+and $(m',n')$. An $A$-derivation of bidegree $(p,q)$ then satisfies
+\[
+ d(xy)=d(x)y+(-1)^{qn'}x d(y).                             \tag{86}
+\]
+There is an analogous convention using the first degree and the sign
+$(-1)^{pm'}$.
+
+\begin{definition}[Relative Koszul complexes]
+\label{definition-illusie-I-relative-koszul-complexes}
+Let $u:E\to F$ be a morphism of $A$-modules. Put
+\[
+ \operatorname{Kos}_{\bullet}(u)=
+ \bigwedge_AE\otimes_A\operatorname{Sym}_AF,
+ \qquad
+ \operatorname{Kos}^{\bullet}(u)=
+ \Gamma_AE\otimes_A\bigwedge_AF.                         \tag{87}
+\]
+Give the first algebra the exterior degree as first degree and the
+symmetric degree as second degree. It has the unique $A$-derivation of
+bidegree $(-1,1)$ satisfying
+\[
+ d(e\otimes1)=1\otimes u(e),\qquad d(1\otimes f)=0.        \tag{88}
+\]
+Give the second algebra the divided-power and exterior degrees. It has the
+unique divided-power-compatible $A$-derivation of bidegree $(-1,1)$
+satisfying
+\[
+ d(\gamma_k(e)\otimes1)=
+ \gamma_{k-1}(e)\otimes u(e),\qquad d(1\otimes f)=0.       \tag{89}
+\]
+Both differentials square to zero. We regard the first object as a chain
+complex in exterior degree and the second as a cochain complex in exterior
+degree; in either case the sum of the two displayed degrees is an
+additional homogeneous grading.
+\end{definition}
+
+\begin{proof}
+The universal properties of the exterior, symmetric, and divided-power
+algebras give existence and uniqueness. In (88), applying $d$ twice to
+the algebra generators gives zero. In (89), a second application gives a
+multiple of $u(e)\wedge u(e)$, hence zero; polarization gives the same
+conclusion on divided powers of sums. The derivation rule then proves
+$d^2=0$ on the whole algebra.
+\end{proof}
+
+\begin{lemma}[Functoriality]
+\label{lemma-illusie-I-relative-koszul-functoriality}
+A commutative square of $A$-modules
+\[
+\xymatrix{
+ E \ar[r]^u \ar[d]_a & F \ar[d]^b \\
+ E' \ar[r]^{u'} & F'
+}
+\]
+induces functorial morphisms of differential bigraded algebras
+\[
+ \operatorname{Kos}_{\bullet}(u)\longrightarrow
+ \operatorname{Kos}_{\bullet}(u'),
+ \qquad
+ \operatorname{Kos}^{\bullet}(u)\longrightarrow
+ \operatorname{Kos}^{\bullet}(u').                         \tag{90}
+\]
+If $E\xrightarrow{u}F\xrightarrow{v}G$ has $vu=0$, there are canonical
+augmentation morphisms
+\[
+ \epsilon:\operatorname{Kos}_{\bullet}(u)\longrightarrow
+ \operatorname{Sym}_AG,
+ \qquad
+ \eta:\Gamma_AE\longrightarrow\operatorname{Kos}^{\bullet}(v).
+                                                               \tag{91}
+\]
+Here $\epsilon$ is induced by $v$ on the symmetric factor and kills
+positive exterior degree, while $\eta$ is induced by $u$ on the
+divided-power factor.
+\end{lemma}
+
+\begin{proof}
+The maps in (90) are $\bigwedge a\otimes\operatorname{Sym}b$ and
+$\Gamma a\otimes\bigwedge b$. The equality $bu=u'a$ makes them commute
+with (88) and (89). For (91), the condition $vu=0$ says exactly that the
+two indicated graded-algebra maps commute with their differentials.
+\end{proof}
+
+
+% Independently written from Illusie I, III 3.2.1, printed pp.205--206.
+
+\begin{definition}[Koszul complex of a map to the ring]
+\label{definition-illusie-I-koszul-complex-to-ring}
+Let $A$ be a commutative ring object of $\mathcal T$ and let
+$u:E\to A$ be a morphism of $A$-modules. The \emph{Koszul complex}
+$K_\bullet^A(u)$ is the commutative differential graded $A$-algebra
+whose underlying graded algebra is $\bigwedge_AE$ and whose differential
+is the unique $A$-antiderivation of degree $-1$ satisfying
+\[
+ d(e)=u(e)\qquad(e\in E=K_1^A(u)).
+\]
+Thus, on local sections,
+\[
+ d(e_1\wedge\cdots\wedge e_n)=
+ \sum_{i=1}^n(-1)^{i-1}u(e_i)
+ e_1\wedge\cdots\wedge\widehat e_i\wedge\cdots\wedge e_n.
+\]
+\end{definition}
+
+\begin{lemma}[Base change and the universal Koszul complex]
+\label{lemma-illusie-I-koszul-complex-base-change}
+Let $A\to A'$ be a morphism of commutative ring objects, put
+$E'=E\otimes_AA'$, and let $u':E'\to A'$ be induced by $u$. There is
+a canonical functorial isomorphism of differential graded $A'$-algebras
+\[
+ K_\bullet^A(u)\otimes_AA'\cong K_\bullet^{A'}(u').
+\]
+More generally, for an $A$-linear map $v:L\to M$, put
+$S=\operatorname{Sym}_A(M)$ and let
+$\overline v:L\otimes_AS\to S$ be its $S$-linear extension. Then
+\[
+ K_\bullet^S(\overline v)\cong
+ \operatorname{Kos}_\bullet(v).
+\]
+In particular, if $\overline u:\operatorname{Sym}_A(E)\to A$ is the
+$A$-algebra map induced by $u$, then
+\[
+ K_\bullet^A(u)\cong
+ \operatorname{Kos}_\bullet(\operatorname{id}_E)
+ \otimes_{\operatorname{Sym}_A(E),\overline u}A.
+\]
+\end{lemma}
+
+\begin{proof}
+Extension of scalars is a symmetric monoidal left adjoint. Hence it
+commutes with tensor algebras and with their alternating quotients, giving
+\[
+ (\bigwedge_AE)\otimes_AA'\cong
+ \bigwedge_{A'}(E\otimes_AA').
+\]
+Under this isomorphism the two differentials agree on the algebra
+generators, so uniqueness of the antiderivation proves the first claim.
+The same exterior-algebra comparison gives
+\[
+ \bigwedge_S(L\otimes_AS)\cong
+ (\bigwedge_AL)\otimes_A\operatorname{Sym}_A(M).
+\]
+The differential on the left sends $l\otimes1$ to $v(l)$ in the
+symmetric factor, which is exactly the differential (88) on the right.
+This proves the second claim. Apply it to $v=\operatorname{id}_E$ and
+then use the first claim for
+$\operatorname{Sym}_A(E)\xrightarrow{\overline u}A$ to obtain the
+last isomorphism. The formula in the definition also shows directly that
+$d^2=0$: it vanishes on $A$ and on the degree-one algebra generators.
+\end{proof}
+
+\begin{definition}[Koszul morphisms and ideals]
+\label{definition-illusie-I-koszul-morphisms-ideals}
+Let $A$ be a commutative ring object of $\mathcal T$.
+\begin{enumerate}
+\item An $A$-linear map $u:E\to A$ is a \emph{Koszul morphism} if
+$E$ is flat and the canonical augmentation
+\[
+ K_\bullet^A(u)\longrightarrow A/u(E)
+\]
+is a quasi-isomorphism.
+\item It is a \emph{regular morphism} if $E$ is locally a direct
+summand of a finite free $A$-module and the same augmentation is a
+quasi-isomorphism.
+\item An ideal $I\subset A$ is \emph{Koszul}, respectively
+\emph{regular}, if locally on $\mathcal T$ there is a Koszul, respectively
+regular, morphism $u:E\to A$ with $u(E)=I$. In this case
+$A\to A/I$ is called a Koszul, respectively regular, epimorphism.
+\end{enumerate}
+\end{definition}
+
+\begin{lemma}[Symmetric-algebra Koszul epimorphism]
+\label{lemma-illusie-I-symmetric-algebra-koszul-epimorphism}
+Let
+\[
+ 0\longrightarrow L\xrightarrow{v}M\longrightarrow N\longrightarrow0
+\]
+be an exact sequence of flat modules over a commutative ring object $R$.
+Then
+\[
+ \operatorname{Sym}_R(M)\longrightarrow\operatorname{Sym}_R(N)
+\]
+is a Koszul epimorphism. If $L$ is locally a direct summand of a finite
+free $R$-module, it is a regular epimorphism.
+\end{lemma}
+
+\begin{proof}
+Put $S=\operatorname{Sym}_R(M)$ and let
+$\overline v:L\otimes_RS\to S$ be the $S$-linear extension of $v$.
+The module $L\otimes_RS$ is flat over $S$, and its image is the ideal
+generated by $L$; hence its quotient is $\operatorname{Sym}_R(N)$.
+By Lemma \ref{lemma-illusie-I-koszul-complex-base-change},
+\[
+ K_\bullet^S(\overline v)\cong\operatorname{Kos}_\bullet(v).
+\]
+Theorem \ref{theorem-illusie-I-flat-koszul-resolutions} says that the
+augmentation of the right hand side to $\operatorname{Sym}_R(N)$ is a
+quasi-isomorphism. Thus $\overline v$ is a Koszul morphism. If $L$ is
+locally a direct summand of a finite free $R$-module, the same is true of
+$L\otimes_RS$ over $S$, proving the regular assertion.
+\end{proof}
+
+% Independently written from Illusie I, III 3.2.4, printed pp.207--209.
+
+\begin{proposition}[Structure of a Koszul ideal]
+\label{proposition-illusie-I-koszul-ideal-structure}
+Let $A$ be a commutative ring object of $\mathcal T$, let $I\subset A$
+be a Koszul ideal, and put $B=A/I$. Then
+\begin{enumerate}
+\item $I/I^2$ is a flat $B$-module; if $I$ is regular, it is locally a
+direct summand of a finite free $B$-module;
+\item the canonical map of graded $B$-algebras
+\[
+ \operatorname{Sym}_B(I/I^2)\longrightarrow
+ \operatorname{gr}_I(A)=\bigoplus_{n\geq0}I^n/I^{n+1}
+\]
+is an isomorphism; and
+\item the canonical conormal morphism
+\[
+ L_{B/A}\longrightarrow (I/I^2)[1]
+\]
+is an isomorphism in $\mathrm D(B)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+The assertions are local on $\mathcal T$. Choose a Koszul morphism
+$u:E\to A$ with image $I$. Put $P=\operatorname{Sym}_A(E)$, let
+$q:P\to A$ be the augmentation which kills $E$, let
+$\overline u:P\to A$ be induced by $u$, and put $J=\ker(q)$. There is
+a cocartesian square
+\[
+\xymatrix{
+P\ar[r]^{\overline u}\ar[d]_q&A\ar[d]\\
+A\ar[r]&B.
+}
+\]
+Here the two copies of $A$ carry the $P$-algebra structures specified
+by the labels.
+
+Lemma \ref{lemma-illusie-I-symmetric-algebra-koszul-epimorphism}
+applied to $0\to E\xrightarrow{1}E\to0$ says that the universal
+Koszul complex resolves the lower copy $A_q$, and Lemma
+\ref{lemma-illusie-I-koszul-complex-base-change} identifies its tensor
+product along $\overline u$ with $K_\bullet^A(u)$. The latter resolves
+$B$ by the choice of $u$. Consequently
+\[
+ A_q\otimes_P^{\mathbf L}A_{\overline u}\longrightarrow B
+\]
+is an isomorphism. In particular the square is Tor independent. The
+Tor-independent conormal base-change map therefore gives
+\[
+ (J/J^2)\otimes_AB\xrightarrow{\ \sim\ }I/I^2.
+\]
+Since $J/J^2\cong E$, this identifies $I/I^2$ with $E\otimes_AB$.
+Flatness follows, and in the regular case extension of scalars preserves
+the local direct-summand presentation. This proves (1).
+
+We next prove (2). The grading on $P$ identifies
+\[
+ \operatorname{gr}_J(P)\cong\operatorname{Sym}_A(E).
+\]
+Every homogeneous piece is flat over $A$: locally this follows first
+for finite free $E$, and then for flat $E$ from the local filtered-free
+approximation used in Theorem
+\ref{theorem-illusie-I-flat-koszul-resolutions}. Hence the
+change-of-rings spectral sequence and the derived-tensor isomorphism give
+\[
+ \operatorname{Tor}_i^P(\operatorname{gr}_J(P),A_{\overline u})=0
+ \qquad(i>0).
+\]
+Applying this degree by degree, the exact sequences
+\[
+ 0\longrightarrow J^n/J^{n+1}\longrightarrow P/J^{n+1}
+ \longrightarrow P/J^n\longrightarrow0
+\]
+show inductively that base change identifies the $J$-adic and
+$I$-adic associated gradeds. Thus
+\[
+ \operatorname{gr}_J(P)\otimes_AB
+ \xrightarrow{\ \sim\ }\operatorname{gr}_I(A).
+\]
+Under the conormal isomorphism, the source is
+$\operatorname{Sym}_B(I/I^2)$, and the displayed isomorphism is the
+canonical map in (2).
+
+Finally, Proposition
+\ref{proposition-illusie-I-flat-symmetric-algebra-cotangent} and the
+transitivity triangle for $A\to P\xrightarrow q A$ identify the
+canonical conormal morphism with an isomorphism
+\[
+ L_{A_q/P}\xrightarrow{\ \sim\ }E[1].
+\]
+By the derived-tensor isomorphism, Theorem
+\ref{theorem-illusie-I-simplicial-cotangent-homotopy-pushout-base-change}
+applied to the transpose of the displayed square gives
+\[
+ L_{A_q/P}\otimes_A^{\mathbf L}B
+ \xrightarrow{\ \sim\ }L_{B/A_{\overline u}}.
+\]
+Combining the last two displays with the conormal isomorphism identifies
+the canonical map $L_{B/A}\to(I/I^2)[1]$ with an isomorphism, proving (3).
+\end{proof}
+
+% Independently written from Illusie I, III 3.2.5, printed p.209.
+
+\begin{lemma}[Base change of a Koszul ideal]
+\label{lemma-illusie-I-koszul-ideal-base-change}
+Let $A\to A'$ be a morphism of commutative ring objects, let $I\subset A$
+be a Koszul ideal, and put
+\[
+ B=A/I,\qquad I'=IA',\qquad B'=A'/I'.
+\]
+\begin{enumerate}
+\item If $\operatorname{Tor}_i^A(B,A')=0$ for every $i>0$, then $I'$ is
+a Koszul ideal. If $I$ is regular, then $I'$ is regular.
+\item Suppose that $u:E\to A$ is a Koszul morphism with image $I$ and
+that its scalar extension $u':E\otimes_AA'\to A'$ is a Koszul morphism
+with image $I'$. Then the canonical morphism
+\[
+ \operatorname{gr}_I(A)\otimes_A^{\mathbf L}A'
+ \longrightarrow\operatorname{gr}_{I'}(A')
+\]
+is an isomorphism in the derived category of graded $A'$-modules.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The first assertion is local, so choose a Koszul presentation
+$u:E\to A$ of $I$. Its Koszul complex is a flat resolution of $B$.
+Lemma \ref{lemma-illusie-I-koszul-complex-base-change} identifies its
+scalar extension to $A'$ with $K_\bullet^{A'}(u')$. The Tor hypothesis
+therefore says exactly that this augmented complex resolves $B'$. Thus
+$u'$ is a Koszul morphism. If $u$ is regular, then
+$E\otimes_AA'$ is locally a direct summand of a finite free $A'$-module,
+which proves the regular assertion.
+
+Under the hypotheses of (2), the same comparison of the two Koszul
+resolutions gives
+\[
+ B\otimes_A^{\mathbf L}A'\xrightarrow{\ \sim\ }B'.
+\]
+Proposition \ref{proposition-illusie-I-koszul-ideal-structure} gives
+functorial isomorphisms
+\[
+ \operatorname{gr}_I(A)\cong\operatorname{Sym}_B(I/I^2),
+ \qquad
+ \operatorname{gr}_{I'}(A')\cong
+ \operatorname{Sym}_{B'}(I'/I'^2),
+\]
+and identifies
+\[
+ (I/I^2)\otimes_BB'\xrightarrow{\ \sim\ }I'/I'^2.
+\]
+The homogeneous pieces of $\operatorname{Sym}_B(I/I^2)$ are flat over
+$B$, by the same local filtered-free argument used in that proposition.
+Associativity of derived tensor products consequently gives
+\[
+\begin{aligned}
+ \operatorname{gr}_I(A)\otimes_A^{\mathbf L}A'
+ &\cong \operatorname{gr}_I(A)\otimes_B^{\mathbf L}
+          (B\otimes_A^{\mathbf L}A')\\
+ &\cong \operatorname{Sym}_B(I/I^2)\otimes_BB'\\
+ &\cong \operatorname{Sym}_{B'}(I'/I'^2)\\
+ &\cong \operatorname{gr}_{I'}(A').
+\end{aligned}
+\]
+Functoriality of the symmetric-algebra and associated-graded maps shows
+that this composite is the canonical morphism in the statement.
+\end{proof}
+
+
+\begin{proposition}[Duality and direct sums]
+\label{proposition-illusie-I-relative-koszul-duality-tensor}
+Writing $M^\vee=\underline{\operatorname{Hom}}_A(M,A)$, the canonical
+exterior and symmetric--divided-power pairings give a morphism of
+complexes
+\[
+ \operatorname{Kos}_{\bullet}(u)\otimes_A
+ \operatorname{Kos}^{\bullet}(u^\vee)\longrightarrow A.   \tag{92}
+\]
+If $E$ and $F$ are finite locally free, this pairing is perfect in every
+homogeneous degree. For a zero composite
+$E\xrightarrow{u}F\xrightarrow{v}G$ of finite locally free modules, the
+two augmentations in (91), applied also to the dual sequence, are dual
+under (92).
+
+For another morphism $u':E'\to F'$, there are canonical functorial
+isomorphisms of differential bigraded algebras
+\[
+\begin{aligned}
+ \operatorname{Kos}_{\bullet}(u\oplus u')&\cong
+ \operatorname{Kos}_{\bullet}(u)\otimes_A
+ \operatorname{Kos}_{\bullet}(u'),\\
+ \operatorname{Kos}^{\bullet}(u\oplus u')&\cong
+ \operatorname{Kos}^{\bullet}(u)\otimes_A
+ \operatorname{Kos}^{\bullet}(u').                         \tag{93}
+\end{aligned}
+\]
+\end{proposition}
+
+\begin{proof}
+In bidegree $(i,j)$, (92) is the tensor product of the evaluation
+pairings
+\[
+ \bigwedge_A^iE\otimes_A\bigwedge_A^i(E^\vee)\to A,
+ \qquad
+ \operatorname{Sym}_A^jF\otimes_A\Gamma_A^j(F^\vee)\to A.
+\]
+The formulas (88) and (89) show directly that the two differentials are
+adjoint, with the Koszul sign from the chain--cochain pairing. These
+pairings are perfect for finite locally free modules, locally by the
+dual monomial bases. The assertion about (91) follows from the same
+generator calculation.
+
+The exponential decompositions of exterior, symmetric, and divided-power
+algebras on a direct sum give (93) as bigraded algebras. Their tensor-product
+differentials agree with (88) and (89) on every generator, so uniqueness
+of the Koszul differentials makes (93) an isomorphism of differential
+algebras.
+\end{proof}
+
+\begin{theorem}[Koszul resolutions for a flat exact sequence]
+\label{theorem-illusie-I-flat-koszul-resolutions}
+Let
+\[
+ 0\longrightarrow E\xrightarrow{u}F\xrightarrow{v}G
+ \longrightarrow0                                          \tag{94}
+\]
+be an exact sequence of flat $A$-modules. The augmentation morphisms
+\[
+ \operatorname{Kos}_{\bullet}(u)\xrightarrow{\ \epsilon\ }
+ \operatorname{Sym}_AG,
+ \qquad
+ \Gamma_AE\xrightarrow{\ \eta\ }
+ \operatorname{Kos}^{\bullet}(v)                           \tag{95}
+\]
+are quasi-isomorphisms in every homogeneous degree.
+\end{theorem}
+
+\begin{proof}
+Exactness is local and local filtered colimits are exact. The local
+finite-free approximation used in Proposition
+\ref{proposition-illusie-I-acyclic-flat-complex-local-colimit}, applied to
+the three-term acyclic flat complex (94), presents it locally as a filtered
+colimit of split exact sequences of finite-type free modules. All functors
+and homogeneous pieces in (95) commute with those colimits by Corollary
+\ref{corollary-illusie-I-derived-homogeneous-powers-amplitude}. It is
+therefore enough to treat a split finite-free sequence.
+
+Write $F=E\oplus G$, with $u$ the inclusion and $v$ the projection.
+Proposition \ref{proposition-illusie-I-relative-koszul-duality-tensor}
+gives
+\[
+ \operatorname{Kos}_{\bullet}(u)\cong
+ \operatorname{Kos}_{\bullet}(\operatorname{id}_E)
+ \otimes_A\operatorname{Sym}_AG.                           \tag{96}
+\]
+For a free module of rank one, every positive homogeneous piece of
+$\operatorname{Kos}_{\bullet}(\operatorname{id}_A)$ is the two-term
+complex $A\xrightarrow{1}A$. Formula (93), induction on the rank, and
+Kunneth therefore show that the positive homogeneous pieces of
+$\operatorname{Kos}_{\bullet}(\operatorname{id}_E)$ are acyclic and its
+degree-zero piece is $A$. Thus the first map in (95) is a
+quasi-isomorphism. The second follows either by the identical rank-one
+argument applied to
+$\Gamma_AE\otimes_A\operatorname{Kos}^{\bullet}
+(\operatorname{id}_G)$ or by the perfect duality (92). Passing through
+the local filtered colimit proves the theorem.
+\end{proof}
+
+\begin{corollary}[The two exact Koszul sequences]
+\label{corollary-illusie-I-flat-koszul-exact-sequences}
+Under the hypotheses of Theorem
+\ref{theorem-illusie-I-flat-koszul-resolutions}, for every $n\geq1$ the
+homogeneous pieces of (95) give exact sequences
+\[
+\begin{aligned}
+0\longrightarrow{}&\bigwedge_A^nE
+ \longrightarrow\bigwedge_A^{n-1}E\otimes_AF
+ \longrightarrow\cdots\longrightarrow
+ E\otimes_A\operatorname{Sym}_A^{n-1}F\\
+ &\longrightarrow\operatorname{Sym}_A^nF
+ \longrightarrow\operatorname{Sym}_A^nG\longrightarrow0,
+                                                               \tag{97}\\
+0\longrightarrow{}&\Gamma_A^nE
+ \longrightarrow\Gamma_A^nF
+ \longrightarrow\Gamma_A^{n-1}F\otimes_AG
+ \longrightarrow\cdots\longrightarrow
+ F\otimes_A\bigwedge_A^{n-1}G\\
+ &\longrightarrow\bigwedge_A^nG\longrightarrow0.           \tag{98}
+\end{aligned}
+\]
+The arrows are functorial in morphisms of flat exact sequences.
+\end{corollary}
+
+\begin{proof}
+The fixed total homogeneous degree-$n$ part of the first complex in (95)
+is the augmented complex displayed in (97); the corresponding part of the
+second is (98). Theorem
+\ref{theorem-illusie-I-flat-koszul-resolutions} says precisely that both
+augmented complexes are acyclic. Functoriality follows from Lemma
+\ref{lemma-illusie-I-relative-koszul-functoriality}.
+\end{proof}
+
+\subsection{D\'ecalage for homogeneous powers}
+
+For $r\geq1$, write $L\operatorname{Sym}_A^r$,
+$L\bigwedge_A^r$, and $L\Gamma_A^r$ for the left-derived functors
+constructed in Theorem
+\ref{theorem-illusie-I-nonadditive-left-derived-functor}.
+
+\begin{theorem}[D\'ecalage]
+\label{theorem-illusie-I-derived-homogeneous-power-decalage}
+Let $E\in\mathrm D^-(A)$ and let $r\geq1$. There are canonical
+functorial isomorphisms
+\[
+ \delta_S^r:
+ L\operatorname{Sym}_A^r(E[1])
+ \xrightarrow{\ \sim\ }
+ (L\bigwedge_A^rE)[r],
+ \qquad
+ \delta_\Lambda^r:
+ L\bigwedge_A^r(E[1])
+ \xrightarrow{\ \sim\ }
+ (L\Gamma_A^rE)[r].                                      \tag{99}
+\]
+They are compatible with the homogeneous products of Proposition
+\ref{proposition-illusie-I-derived-homogeneous-power-products}. More
+precisely, after the canonical identification
+\[
+ X[m]\mathbin{\otimes_A^{\mathbf L}}Y[n]
+ \cong (X\mathbin{\otimes_A^{\mathbf L}}Y)[m+n],          \tag{100}
+\]
+one has, for $m,n\geq1$,
+\[
+\begin{aligned}
+ \delta_S^{m+n}\circ\mu_S
+ &=(-1)^{mn}\mu_\Lambda[m+n]\circ
+   (\delta_S^m\mathbin{\otimes_A^{\mathbf L}}\delta_S^n),\\
+ \delta_\Lambda^{m+n}\circ\mu_\Lambda
+ &=(-1)^{mn}\mu_\Gamma[m+n]\circ
+   (\delta_\Lambda^m\mathbin{\otimes_A^{\mathbf L}}
+    \delta_\Lambda^n).
+\end{aligned}                                                \tag{101}
+\]
+Here the symbols $\mu$ denote the symmetric, exterior, and
+divided-power products in the indicated homogeneous degrees.
+\end{theorem}
+
+\begin{proof}
+Choose a bounded-above termwise flat representative $P$ of $E$, and let
+$C(P)$ be the cone of its identity. The canonical sequence
+\[
+ 0\longrightarrow P\longrightarrow C(P)\longrightarrow P[1]
+ \longrightarrow0                                           \tag{102}
+\]
+is termwise split and all its terms are flat. Apply the mixed Dold--Kan
+inverse and then, degreewise, the two exact Koszul sequences of Corollary
+\ref{corollary-illusie-I-flat-koszul-exact-sequences}. In homogeneous
+degree $r$ this gives augmented resolutions whose leftmost and rightmost
+terms are respectively
+\[
+ \bigwedge_A^rP,\quad \operatorname{Sym}_A^r(P[1]),
+ \qquad\text{and}\qquad
+ \Gamma_A^rP,\quad \bigwedge_A^r(P[1]).                    \tag{103}
+\]
+Every intermediate term has a positive homogeneous factor formed from
+$C(P)$. Since $C(P)$ is contractible, Proposition
+\ref{proposition-illusie-I-nonadditive-extension-homotopy} makes each of
+those intermediate terms contractible after mixed normalization and
+totalization. The iterated boundary morphisms of the two resolutions are
+therefore the isomorphisms (99).
+
+All maps in (102) and in the Koszul sequences are natural. A common flat
+refinement and Lemma
+\ref{lemma-illusie-I-nonadditive-flat-quasi-isomorphism} consequently
+show that (99) is independent of $P$ and functorial in $E$.
+
+Multiplication in the relative Koszul algebras commutes with their
+augmentations; hence the product square commutes before passing to its
+iterated boundary maps. Lemma
+\ref{lemma-illusie-I-tensor-resolution-boundary-sign} contributes exactly
+the sign $(-1)^{mn}$ when the two length-$m$ and length-$n$ boundaries are
+tensored. With the shift convention (100), the resulting two identities
+are (101).
+\end{proof}
+
+\begin{lemma}[Tensor products of resolution boundaries]
+\label{lemma-illusie-I-tensor-resolution-boundary-sign}
+Let $P,Q$ be bounded-above complexes of flat $A$-modules, and let
+\[
+ 0\longrightarrow X^{-m}\longrightarrow\cdots\longrightarrow X^0
+ \longrightarrow P\longrightarrow0,
+ \qquad
+ 0\longrightarrow Y^{-n}\longrightarrow\cdots\longrightarrow Y^0
+ \longrightarrow Q\longrightarrow0                       \tag{104}
+\]
+be exact augmented resolutions by bounded-above complexes of flat
+$A$-modules. Denote their iterated boundary morphisms by
+\[
+ u:P\longrightarrow X^{-m}[m],
+ \qquad v:Q\longrightarrow Y^{-n}[n].
+\]
+The total tensor-product resolution has an iterated boundary morphism
+\[
+ w:P\mathbin{\otimes_A^{\mathbf L}}Q
+ \longrightarrow (X^{-m}\otimes_A Y^{-n})[m+n].
+\]
+Under (100),
+\[
+ w=(-1)^{mn}
+ (u\mathbin{\otimes_A^{\mathbf L}}v).                     \tag{105}
+\]
+\end{lemma}
+
+\begin{proof}
+Use the ordinary tensor product in (104), since every term is flat. The
+map $u$ is represented by the staircase through the $m$ successive
+boundary morphisms of the first augmented complex, and $v$ by the
+corresponding staircase through the $n$ boundaries of the second one.
+The total tensor-product differential moves the second staircase past the
+first with the usual Koszul sign. There are $mn$ such interchanges, so the
+two possible staircases differ by $(-1)^{mn}$. The shift--tensor
+isomorphism (100) uses the same convention, which gives (105).
+\end{proof}
+
+% Independently written from Illusie I, II 1.2.4.4, printed p.125.
+\subsection{The cotangent complex of a flat symmetric algebra}
+
+Let $A\to B$ be a morphism of commutative ring objects of $\mathcal T$.
+Write $P_A(B)\to B$ for the standard free simplicial $A$-algebra
+resolution and put
+\[
+ L_{B/A}=
+ s\bigl(\Omega^1_{P_A(B)/A}\otimes_{P_A(B)}B\bigr).
+                                                               \tag{106}
+\]
+The augmentation of the resolution induces the canonical augmentation
+$L_{B/A}\to\Omega^1_{B/A}[0]$.
+
+\begin{proposition}[Cotangent complex of a flat symmetric algebra]
+\label{proposition-illusie-I-flat-symmetric-algebra-cotangent}
+Let $E$ be a flat $A$-module and let $B=\operatorname{Sym}_A(E)$. The
+canonical augmentation
+\[
+ L_{B/A}\longrightarrow\Omega^1_{B/A}[0]                    \tag{107}
+\]
+is a quasi-isomorphism. Under the canonical identification
+\[
+ \Omega^1_{B/A}\cong B\otimes_AE,                            \tag{108}
+\]
+it identifies $L_{B/A}$ functorially with $(B\otimes_AE)[0]$ in
+$\mathrm D(B)$.
+\end{proposition}
+
+\begin{proof}
+By Theorem \ref{theorem-illusie-I-local-lazard}, write $E$ as a local
+filtered colimit of finite-type free $A$-modules $E_i$. Symmetric algebra,
+the standard free resolution, module of differentials, and extension of
+scalars commute with this local filtered colimit. Normalization commutes
+with it as well, since it is formed degreewise from finite kernels. Lemma
+\ref{lemma-illusie-I-local-filtered-colimit} says in addition that the
+colimit is exact. Consequently (107) is the local filtered colimit of the
+corresponding augmentations for
+\[
+ B_i=\operatorname{Sym}_A(E_i).
+\]
+
+It remains to treat a finite free module. Locally, write
+$E_i=A^{\oplus r}$, so that $B_i=A[X_1,\ldots,X_r]$. The extra degeneracy
+of the standard free resolution makes $P_A(B_i)\to B_i$ a simplicial
+homotopy equivalence; this is the standard simplicial homotopy of
+Simplicial, Lemma \ref{simplicial-lemma-standard-simplicial-homotopy}.
+Applying differentials and then extension of scalars along the
+augmentation gives a simplicial homotopy equivalence
+\[
+ \Omega^1_{P_A(B_i)/A}\otimes_{P_A(B_i)}B_i
+ \longrightarrow \Omega^1_{B_i/A}.
+\]
+Its normalization is therefore a quasi-isomorphism, proving (107) for
+$B_i$ and hence for $B$.
+
+Finally, the universal derivation on a symmetric algebra gives (108): a
+$B$-linear map $B\otimes_AE\to M$ is the same thing as an $A$-linear map
+$E\to M$, hence as an $A$-derivation $B\to M$. This identification and
+every construction above are natural in $E$.
+\end{proof}
+
+% Independently written from Illusie I, II 1.2.5.3, printed p.126.
+\subsection{Degreewise flat symmetric simplicial algebras}
+
+Let $A\to B$ be a morphism of simplicial commutative ring objects of
+$\mathcal T$. Apply the standard free resolution degreewise in a second,
+vertical simplicial direction and denote the resulting bisimplicial
+$A$-algebra by $P_A(B)$. Put
+\[
+ L^\Delta_{B/A}=
+ \Delta\bigl(\Omega^1_{P_A(B)/A}\otimes_{P_A(B)}B\bigr).     \tag{109}
+\]
+This is degreewise flat as a $B$-module: in bidegree $(n,n)$ the algebra
+$P_A(B)_{n,n}$ is polynomial over $A_n$, so its module of differentials is
+free before extension of scalars to $B_n$. If $A$ and $B$ are constant
+simplicial rings, (109) is canonically the cotangent complex (106) of the
+underlying map of ring objects.
+Here $B$ and the simplicial $B$-module $\Omega^1_{B/A}$ are constant in
+the vertical direction. The resolution augmentation induces
+\[
+ L^\Delta_{B/A}\longrightarrow\Omega^1_{B/A}.              \tag{110}
+\]
+
+\begin{corollary}[Degreewise flat symmetric algebras]
+\label{corollary-illusie-I-simplicial-flat-symmetric-algebra-cotangent}
+Suppose that for every $n\geq0$ there is a flat $A_n$-module $E_n$ and an
+isomorphism
+\[
+ B_n\cong\operatorname{Sym}_{A_n}(E_n).
+\]
+Then the canonical augmentation (110) is a quasi-isomorphism. In
+particular, this holds when $B$ is degreewise a free $A$-algebra.
+\end{corollary}
+
+\begin{proof}
+In horizontal degree $n$, the map before taking the diagonal is the
+cotangent augmentation for
+$A_n\to B_n=\operatorname{Sym}_{A_n}(E_n)$. Proposition
+\ref{proposition-illusie-I-flat-symmetric-algebra-cotangent} says that it
+is a quasi-isomorphism in the vertical simplicial direction. The resulting
+map of bisimplicial $B$-modules is therefore a vertical equivalence, hence
+an $hv$-equivalence in the terminology of Proposition
+\ref{proposition-illusie-I-bisimplicial-module-localizations}. That
+proposition, equivalently its Eilenberg--Zilber spectral sequence, says
+that restriction to the diagonal is a quasi-isomorphism. This is (110).
+\end{proof}
+
+% Independently written from Illusie I, II 1.2.6.2--1.2.6.7,
+% printed pp.126--131.
+\subsection{Homotopy invariance and the derived universal property}
+
+\begin{theorem}[Homotopy invariance of the diagonal cotangent complex]
+\label{theorem-illusie-I-simplicial-cotangent-homotopy-invariance}
+Consider a commutative square of simplicial commutative ring objects
+\[
+\xymatrix{
+B\ar[r]\ar[d] & B'\ar[d]\\
+A\ar[r] & A'.
+}                                                            \tag{111}
+\]
+Assume that both horizontal arrows are quasi-isomorphisms. Then the
+canonical maps between the standard free resolutions, their modules of
+differentials, and their cotangent bisimplicial modules are
+quasi-isomorphisms in every vertical degree. In particular, the canonical
+maps
+\[
+ L^\Delta_{B/A}\longrightarrow L^\Delta_{B'/A'},
+ \qquad
+ L^\Delta_{B/A}\otimes_BB'\longrightarrow L^\Delta_{B'/A'} \tag{112}
+\]
+are quasi-isomorphisms.
+\end{theorem}
+
+\begin{proof}
+Write $P=P_A(B)$ and $P'=P_{A'}(B')$ for the standard resolutions in the
+vertical direction. We first prove by induction on the resolution degree
+$q\geq-1$ that $P_q\to P'_q$ is a horizontal quasi-isomorphism, where
+$P_{-1}=B$ and $P'_{-1}=B'$. The case $q=-1$ is an assumption.
+
+For the induction step, the free algebra functor is the composite of the
+free abelian-object functor and symmetric algebra. Theorem
+\ref{theorem-illusie-I-free-abelian-n-equivalence} sends the induction
+hypothesis to a quasi-isomorphism of free abelian objects. On their
+normalized complexes, each homogeneous symmetric power preserves that
+quasi-isomorphism by Lemma
+\ref{lemma-illusie-I-nonadditive-flat-quasi-isomorphism}; direct sum over
+the homogeneous degrees preserves it as well. Finally, extension along
+$A\to A'$ preserves the resulting map by Lemma
+\ref{lemma-illusie-I-flat-simplicial-tensor-quasi-isomorphism}. This is
+exactly the map $P_q\to P'_q$.
+
+For a free algebra, its module of differentials is the free module on its
+algebra generators. Applying the same free-abelian argument and then the
+flat tensor lemma shows that
+\[
+ \Omega^1_{P_q/A}\longrightarrow\Omega^1_{P'_q/A'}
+\]
+is a horizontal quasi-isomorphism. Tensoring along $P_q\to B$ and
+$P'_q\to B'$ gives the same conclusion for the cotangent bisimplicial
+modules. Thus their map is a vertical equivalence in the sense of
+Proposition \ref{proposition-illusie-I-bisimplicial-module-localizations}.
+That proposition gives the first quasi-isomorphism in (112) after taking
+diagonals. The module $L^\Delta_{B/A}$ is degreewise flat, so Lemma
+\ref{lemma-illusie-I-flat-simplicial-tensor-quasi-isomorphism} gives the
+base-changed assertion in (112).
+\end{proof}
+
+\begin{corollary}[Base change for differentials of free simplicial algebras]
+\label{corollary-illusie-I-simplicial-differentials-quasi-isomorphic-base-change}
+In the situation of (111), suppose that $B$ is degreewise a free
+$A$-algebra. Then there is a canonical isomorphism in
+$\mathrm D_\Delta(B')$
+\[
+ \Omega^1_{B/A}\otimes_BB'\xrightarrow{\ \sim\ }
+ L^\Delta_{B'/A'}.                                          \tag{113}
+\]
+More generally, the same conclusion holds if
+$L^\Delta_{B/A}\to\Omega^1_{B/A}$ is a quasi-isomorphism and
+$\Omega^1_{B/A}$ is degreewise flat. If $B'$ is also degreewise free over
+$A'$, then the canonical maps
+\[
+ \Omega^1_{B/A}\longrightarrow\Omega^1_{B'/A'},
+ \qquad
+ \Omega^1_{B/A}\otimes_BB'\longrightarrow\Omega^1_{B'/A'} \tag{114}
+\]
+are quasi-isomorphisms.
+\end{corollary}
+
+\begin{proof}
+Corollary
+\ref{corollary-illusie-I-simplicial-flat-symmetric-algebra-cotangent}
+identifies $L^\Delta_{B/A}$ with $\Omega^1_{B/A}$. Both are degreewise
+flat, so this identification remains a quasi-isomorphism after tensoring
+with $B'$. Compose its inverse with the second map in (112) to obtain
+(113). The same proof uses exactly the two hypotheses in the more general
+statement. If $B'$ is degreewise free, its cotangent augmentation is also
+a quasi-isomorphism. Comparing the two augmentations with (112) gives
+(114).
+\end{proof}
+
+Let $A\to B$ be a fixed morphism of simplicial commutative ring objects,
+let $W$ denote the quasi-isomorphisms, and write
+\[
+ \mathrm D_\Delta(A\text{-}\mathrm{Alg}/B)
+ =(A\text{-}\mathrm{Alg}/B)[W^{-1}].                        \tag{115}
+\]
+
+\begin{proposition}[The cotangent complex as a left-derived functor]
+\label{proposition-illusie-I-simplicial-cotangent-left-derived-functor}
+The functor
+\[
+ C\longmapsto L^\Delta_{C/A}\otimes_CB
+ :\mathrm D_\Delta(A\text{-}\mathrm{Alg}/B)
+ \longrightarrow\mathrm D_\Delta(B)                        \tag{116}
+\]
+together with its natural augmentation to
+$C\mapsto\Omega^1_{C/A}\otimes_CB$ is the left-derived functor of the
+latter functor.
+\end{proposition}
+
+\begin{proof}
+Theorem
+\ref{theorem-illusie-I-simplicial-cotangent-homotopy-invariance} and the
+flat tensor lemma show first that (116) sends quasi-isomorphisms over $B$
+to quasi-isomorphisms. Lemma
+\ref{lemma-illusie-I-simplicial-algebra-free-resolution} supplies every
+$C$ with a functorial degreewise-free replacement $Q_A(C)\to C$.
+Its augmentation is degreewise surjective and hence is a fibration by
+Proposition
+\ref{proposition-illusie-I-simplicial-module-fibration-criterion}.
+The right fraction calculus of Theorem
+\ref{theorem-illusie-I-simplicial-module-algebra-fractions} makes these
+replacements cofinal among quasi-isomorphisms with target $C$.
+
+For a degreewise-free replacement, Corollary
+\ref{corollary-illusie-I-simplicial-flat-symmetric-algebra-cotangent}
+identifies its module of differentials with its diagonal cotangent
+complex. Theorem
+\ref{theorem-illusie-I-simplicial-cotangent-homotopy-invariance} identifies
+the latter after every further replacement. Hence the pro-object formed
+by $\Omega^1_{C'/A}\otimes_{C'}B$ over all replacements $C'\to C$ is
+essentially constant with value $L^\Delta_{C/A}\otimes_CB$. This is the
+universal left-derived-functor criterion.
+\end{proof}
+
+For a simplicial $B$-module $M$, let $B\oplus M$ denote the simplicial
+square-zero $A$-algebra over $B$. This construction preserves
+quasi-isomorphisms and hence descends to the localized categories.
+
+\begin{theorem}[Derived dual-number characterization]
+\label{theorem-illusie-I-simplicial-cotangent-derived-dual-numbers}
+For every $M\in\mathrm D_\Delta(B)$ there is a canonical isomorphism,
+functorial in $M$,
+\[
+ \operatorname{Hom}_{\mathrm D_\Delta(B)}(L^\Delta_{B/A},M)
+ \xrightarrow{\ \sim\ }
+ \operatorname{Hom}_{\mathrm D_\Delta(A\text{-}\mathrm{Alg}/B)}
+ (B,B\oplus M).                                             \tag{117}
+\]
+\end{theorem}
+
+\begin{proof}
+For $C\in A\text{-}\mathrm{Alg}/B$ and a simplicial $B$-module $F$, the
+universal derivation gives a functorial adjunction
+\[
+ \operatorname{Hom}_{B\text{-}\mathrm{Mod}}
+ (\Omega^1_{C/A}\otimes_CB,F)
+ \cong
+ \operatorname{Hom}_{A\text{-}\mathrm{Alg}/B}(C,B\oplus F). \tag{118}
+\]
+The construction is compatible with the path objects on both sides, so
+(118) also identifies homotopy classes.
+
+Use the fraction calculus of Theorem
+\ref{theorem-illusie-I-simplicial-module-algebra-fractions} to compute the
+right side of (117): replace $B$ over itself by degreewise-free fibrant
+algebras $C\to B$, and replace $M$ by fibrant modules $M\to F$. Formula
+(118) identifies the resulting filtered colimit of homotopy classes with
+the corresponding filtered colimit of maps out of
+$\Omega^1_{C/A}\otimes_CB$. Proposition
+\ref{proposition-illusie-I-simplicial-cotangent-left-derived-functor}
+identifies that derived source with $L^\Delta_{B/A}$. The module fraction
+calculus then identifies the remaining colimit with the left side of
+(117).
+\end{proof}
+
+% Independently written from Illusie I, II 2.1.1--2.1.2,
+% printed pp.133--135.
+\subsection{Transitivity of the simplicial cotangent complex}
+
+Let
+\[
+ A\longrightarrow B\longrightarrow C                           \tag{119}
+\]
+be morphisms of simplicial commutative ring objects.  Write
+$P=P_A(B)$ for the standard free resolution of $B$ over $A$ and
+$Q=P_P(C)$ for the standard free resolution of $C$ over $P$.
+
+\begin{definition}[The cotangent transitivity sequence]
+\label{definition-illusie-I-simplicial-cotangent-transitivity-sequence}
+The sequence
+\[
+0\longrightarrow
+ \Omega^1_{P/A}\otimes_PC\longrightarrow
+ \Omega^1_{Q/A}\otimes_QC\longrightarrow
+ \Omega^1_{Q/P}\otimes_QC\longrightarrow0                    \tag{120}
+\]
+is called the \emph{cotangent transitivity sequence} of (119), and is
+denoted $L^\Delta_{C/B/A}$.
+
+It is a short exact sequence of degreewise flat simplicial $C$-modules and
+is functorial in the triple (119).  Thus a commutative diagram of three
+composable simplicial ring maps induces a canonical morphism of sequences;
+after extension of scalars it induces the corresponding morphism over the
+target ring.
+\end{definition}
+
+\begin{theorem}[Transitivity triangle]
+\label{theorem-illusie-I-simplicial-cotangent-transitivity}
+The distinguished triangle in $\mathrm D_\Delta(C)$ associated with the
+true triangle (120) is canonically and functorially isomorphic to
+\[
+ L^\Delta_{B/A}\otimes_B^{\mathbf L}C
+ \longrightarrow L^\Delta_{C/A}
+ \longrightarrow L^\Delta_{C/B}
+ \longrightarrow
+ \bigl(L^\Delta_{B/A}\otimes_B^{\mathbf L}C\bigr)[1].         \tag{121}
+\]
+The first two arrows are the canonical maps furnished by functoriality of
+the diagonal cotangent complex.
+\end{theorem}
+
+\begin{proof}
+Because $Q$ is degreewise a free $P$-algebra, the ordinary transitivity
+sequence
+\[
+0\longrightarrow
+ \Omega^1_{P/A}\otimes_PQ\longrightarrow
+ \Omega^1_{Q/A}\longrightarrow
+ \Omega^1_{Q/P}\longrightarrow0                              \tag{122}
+\]
+is split exact as a sequence of underlying modules in every simplicial
+degree.  Moreover $P$ is degreewise free over $A$, $Q$ is degreewise free
+over $P$, and hence $Q$ is degreewise free over $A$.  Consequently all
+three terms in (122) are degreewise flat over $Q$.  Extension of scalars
+along $Q\to C$ therefore gives the exact, degreewise flat sequence (120).
+The construction of the two standard resolutions and of (122) is natural,
+which proves the asserted functoriality.
+
+Apply the cotangent augmentation to the three terms before extension of
+scalars.  It gives a morphism from the natural row
+\[
+ L^\Delta_{P/A}\otimes_PQ\longrightarrow
+ L^\Delta_{Q/A}\longrightarrow L^\Delta_{Q/P}                \tag{123}
+\]
+to (122).  Each vertical arrow is a quasi-isomorphism by Corollary
+\ref{corollary-illusie-I-simplicial-flat-symmetric-algebra-cotangent}:
+the relevant target algebra is degreewise free over its base.  The modules
+in (123) are degreewise flat, so Lemma
+\ref{lemma-illusie-I-flat-simplicial-tensor-quasi-isomorphism} shows that
+the comparison remains a quasi-isomorphism term by term after extension
+of scalars to $C$.
+
+The augmentations $P\to B$ and $Q\to C$ are quasi-isomorphisms.  Applied
+to the three corresponding squares, Theorem
+\ref{theorem-illusie-I-simplicial-cotangent-homotopy-invariance}
+identifies the extended terms of (123), respectively, with
+\[
+ L^\Delta_{B/A}\otimes_B^{\mathbf L}C,
+ \qquad L^\Delta_{C/A},
+ \qquad L^\Delta_{C/B}.                                      \tag{124}
+\]
+Under these identifications the two maps are the canonical transitivity
+maps, by naturality of the standard resolution and the universal
+derivation.  Finally Proposition
+\ref{proposition-illusie-I-true-triangle-functor} sends (120) to its
+distinguished triangle and preserves this functorial comparison.  This
+gives (121), including the connecting morphism and its sign.
+\end{proof}
+
+\begin{corollary}[Homotopy invariance of the transitivity sequence]
+\label{corollary-illusie-I-simplicial-cotangent-transitivity-homotopy-invariance}
+Let
+\[
+\xymatrix{
+A\ar[r]\ar[d] & B\ar[r]\ar[d] & C\ar[d]\\
+A'\ar[r] & B'\ar[r] & C'
+}                                                               \tag{125}
+\]
+be a commutative diagram of simplicial commutative ring objects.  If all
+three vertical arrows are quasi-isomorphisms, then the canonical map
+\[
+ L^\Delta_{C/B/A}\otimes_CC'\longrightarrow
+ L^\Delta_{C'/B'/A'}                                           \tag{126}
+\]
+is an isomorphism in the category of true triangles over $C'$.  Its
+associated morphism of distinguished transitivity triangles is therefore
+an isomorphism in $\mathrm D_\Delta(C')$.
+\end{corollary}
+
+\begin{proof}
+Theorem \ref{theorem-illusie-I-simplicial-cotangent-transitivity}
+identifies the associated triangles of (126) with the two canonical
+cotangent transitivity triangles.  The three component maps are
+quasi-isomorphisms by Theorem
+\ref{theorem-illusie-I-simplicial-cotangent-homotopy-invariance} and
+derived extension of scalars.  Hence the triangle map is an isomorphism.
+The conservativity of Proposition
+\ref{proposition-illusie-I-true-triangle-functor} now shows that (126) is
+an isomorphism of true triangles.
+\end{proof}
+
+For a triple $A\to B\to C$, write $\Omega^1_{C/B/A}$ for the three-term
+sequence
+\[
+0\longrightarrow\Omega^1_{B/A}\otimes_BC
+ \longrightarrow\Omega^1_{C/A}
+ \longrightarrow\Omega^1_{C/B}\longrightarrow0.               \tag{127}
+\]
+It is always exact except possibly at its leftmost nonzero term.  The
+augmentations of the standard resolutions give a canonical morphism
+\[
+ L^\Delta_{C/B/A}\longrightarrow\Omega^1_{C/B/A}.              \tag{128}
+\]
+
+\begin{corollary}[Differential comparison for a free triple]
+\label{corollary-illusie-I-simplicial-cotangent-transitivity-differentials}
+Suppose that $B$ is degreewise a free $A$-algebra and $C$ is degreewise a
+free $B$-algebra.  Then (127) is short exact and (128) is a
+quasi-isomorphism of true triangles.
+
+More generally, in the situation of (125), assume that all three vertical
+maps are quasi-isomorphisms and that the upper triple has the stated
+degreewise freeness.  There is a canonical isomorphism
+\[
+ L^\Delta_{C'/B'/A'}\xrightarrow{\ \sim\ }
+ \Omega^1_{C/B/A}\otimes_CC'                                  \tag{129}
+\]
+in the category of true triangles over $C'$.
+\end{corollary}
+
+\begin{proof}
+Degreewise, the composite of two polynomial algebras is polynomial.  Thus
+the ordinary differential transitivity sequence (127) is split exact and
+all three terms are flat.  Corollary
+\ref{corollary-illusie-I-simplicial-flat-symmetric-algebra-cotangent}
+identifies each term of the cotangent transitivity sequence with the
+corresponding term of (127).  This proves the first assertion.  Tensoring
+with $C'$ preserves that comparison, and Corollary
+\ref{corollary-illusie-I-simplicial-cotangent-transitivity-homotopy-invariance}
+identifies its source with the lower transitivity sequence.  Their composite
+is (129).
+\end{proof}
+
+% Independently written from Illusie I, II 2.2.1--2.2.3,
+% printed pp.138--141.
+\subsection{Base change for the simplicial cotangent complex}
+
+Let
+\[
+\xymatrix{
+A\ar[r]\ar[d] & B\ar[d]\\
+A'\ar[r] & B'
+}                                                               \tag{130}
+\]
+be a cocartesian square of simplicial commutative ring objects.  Thus
+the ordinary tensor product $B\otimes_AA'$ maps canonically and
+isomorphically to $B'$.
+
+\begin{theorem}[Homotopy-pushout base change]
+\label{theorem-illusie-I-simplicial-cotangent-homotopy-pushout-base-change}
+Suppose that the canonical comparison
+\[
+ B\otimes_A^\ell A'\longrightarrow B'                         \tag{131}
+\]
+is a quasi-isomorphism of simplicial $A$-algebras.  Then the canonical
+maps
+\[
+ L^\Delta_{B/A}\otimes_B^\ell B'
+ \longrightarrow L^\Delta_{B'/A'}                              \tag{132}
+\]
+and
+\[
+ \bigl(L^\Delta_{B/A}\otimes_B^\ell B'\bigr)
+ \mathbin\oplus
+ \bigl(B'\otimes_{A'}^\ell L^\Delta_{A'/A}\bigr)
+ \longrightarrow L^\Delta_{B'/A}                              \tag{133}
+\]
+are isomorphisms in $\mathrm D_\Delta(B')$.  Both isomorphisms are
+functorial in (130).
+\end{theorem}
+
+\begin{proof}
+Let $P=P_A(B)$ be the standard free resolution.  The underlying
+$A$-module of $P$ is degreewise free, so (131) and Theorem
+\ref{theorem-illusie-I-simplicial-derived-tensor-algebras} show that
+\[
+ P\otimes_AA'\longrightarrow B'
+\]
+is a quasi-isomorphism.  The source is degreewise a free $A'$-algebra.
+Base change for ordinary differentials gives
+\[
+ \Omega^1_{P/A}\otimes_P(P\otimes_AA')
+ \cong \Omega^1_{(P\otimes_AA')/A'} .                          \tag{134}
+\]
+After extension to $B'$, the left side computes the source of (132)
+and the right side computes its target.  The homotopy invariance of the
+cotangent complex, Theorem
+\ref{theorem-illusie-I-simplicial-cotangent-homotopy-invariance},
+identifies the resulting map with (132), proving the first assertion.
+
+For the second assertion put $P=P_A(B)$, $Q=P_A(A')$, and
+$R=P\otimes_AQ$.  The algebra $R$ is degreewise free over $A$, and the
+map $R\to B'$ is a quasi-isomorphism by (131).  Degreewise, the usual
+formula for differentials of a tensor product gives a functorial
+isomorphism
+\[
+ \bigl(\Omega^1_{P/A}\otimes_PR\bigr)
+ \mathbin\oplus
+ \bigl(R\otimes_Q\Omega^1_{Q/A}\bigr)
+ \xrightarrow{\ \sim\ }\Omega^1_{R/A}.                       \tag{135}
+\]
+Extend (135) to $B'$.  Its two summands compute the two summands in
+(133), while its target computes $L^\Delta_{B'/A}$.  Homotopy
+invariance again identifies the resulting isomorphism with the
+canonical map (133).  Naturality of the standard resolutions and of
+ordinary differentials proves functoriality.
+\end{proof}
+
+\begin{corollary}[Tor criteria for cotangent base change]
+\label{corollary-illusie-I-simplicial-cotangent-base-change-tor-criteria}
+In the situation of (130), the conclusion of Theorem
+\ref{theorem-illusie-I-simplicial-cotangent-homotopy-pushout-base-change}
+holds if either of the following conditions is satisfied.
+\begin{enumerate}
+\item $H_p(\operatorname{Tor}^A_q(B,A'))=0$ for every $p$ and every
+$q>0$.  In particular, this holds if
+$\operatorname{Tor}^{A_n}_q(B_n,A'_n)=0$ for every $n$ and every
+$q>0$.
+\item $\operatorname{Tor}^{H_*(A)}_p(H_*(B),H_*(A'))=0$ for $p>0$,
+and the canonical map
+\[
+ H_*(B)\otimes_{H_*(A)}H_*(A')\longrightarrow H_*(B')          \tag{136}
+\]
+is an isomorphism.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+In the first case the vertical Tor spectral sequence of Proposition
+\ref{proposition-illusie-I-simplicial-vertical-tor-spectral-sequence}
+is concentrated on the row $q=0$.  Since (130) is cocartesian, its edge
+map identifies the abutment with $H_*(B')$.  Hence (131) is a
+quasi-isomorphism.  The degreewise Tor condition implies the stated
+vanishing before horizontal homology is taken.
+
+In the second case the homology-ring Tor spectral sequence of Theorem
+\ref{theorem-illusie-I-simplicial-eilenberg-moore-tor-spectral-sequence}
+is concentrated in column $p=0$.  Its edge map is (136), so again (131)
+is a quasi-isomorphism.  Apply the theorem in either case.
+\end{proof}
+
+\begin{corollary}[Base change for a square of ringed topoi]
+\label{corollary-illusie-I-cotangent-base-change-ringed-topoi}
+Let
+\[
+\xymatrix{
+X'\ar[r]^u\ar[d]_{f'} & X\ar[d]^f\\
+Y'\ar[r]^v & Y
+}
+\]
+be a commutative square of ringed topoi.  On $X'$ put
+\[
+ A=u^{-1}f^{-1}\mathcal O_Y=f'^{-1}v^{-1}\mathcal O_Y,
+ \quad B=u^{-1}\mathcal O_X,
+ \quad A'=f'^{-1}\mathcal O_{Y'},
+ \quad B'=\mathcal O_{X'},
+ \quad B_1=B\otimes_AA'.                                    \tag{137}
+\]
+Assume that $\operatorname{Tor}^A_q(B,A')=0$ for $q>0$ and that
+$L_{B'/B_1}=0$ in $D(B')$.  Then the canonical maps
+\[
+ Lu^*L_f\longrightarrow L_{f'},
+ \qquad
+ Lu^*L_f\mathbin\oplus Lf'^*L_v
+ \longrightarrow L_{v\circ f'}
+\]
+are isomorphisms in $D(\mathcal O_{X'})$.
+\end{corollary}
+
+\begin{proof}
+View the four sheaves in (137) as constant simplicial ring objects; their
+diagonal cotangent complexes are the usual cotangent complexes.  The first
+Tor hypothesis and the preceding corollary identify
+$B\otimes_A^\ell A'$ with $B_1$ and give
+\[
+ L_{B/A}\otimes_B^\mathbf L B_1\cong L_{B_1/A'},
+ \qquad
+ \bigl(L_{B/A}\otimes_B^\mathbf L B_1\bigr)
+ \mathbin\oplus
+ \bigl(B_1\otimes_{A'}^\mathbf L L_{A'/A}\bigr)
+ \cong L_{B_1/A}.
+\]
+After derived extension from $B_1$ to $B'$, the transitivity triangles
+for $A'\to B_1\to B'$ and $A\to B_1\to B'$ identify the two right-hand
+sides with $L_{B'/A'}$ and $L_{B'/A}$ because $L_{B'/B_1}=0$.
+Finally Lemma \ref{cotangent-lemma-pullback-cotangent-morphism-topoi}
+identifies $L_{B/A}$ with $u^{-1}L_f$ and $L_{A'/A}$ with
+$f'^{-1}L_v$.  Derived extension to $B'$ therefore gives exactly the
+two displayed maps.
+\end{proof}

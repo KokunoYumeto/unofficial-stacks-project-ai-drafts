@@ -1,0 +1,83 @@
+% Independently written from Illusie I, Proposition 3.1.5, printed pp.60--61.
+% Local labels only. Source snippet for bounded root-chapter composition.
+
+\section{Mapping cylinders of simplicial modules}
+\label{section-illusie-I-simplicial-module-mapping-cylinder}
+
+\begin{lemma}
+\label{lemma-illusie-I-simplicial-module-mapping-cylinder}
+Let $\mathcal T$ be a topos, let $A$ be a simplicial ring on $\mathcal T$,
+and let $f:E\to F$ be a morphism of simplicial $A$-modules.  There is a
+functorial commutative triangle
+$$
+\xymatrix{
+E \ar[rr]^i \ar[dr]_f && M_A(f) \ar[dl]^p \\
+& F
+}
+$$
+in $A\text{-}\mathrm{Mod}$ such that $i$ is a monomorphism and $p$ is an
+$A$-linear homotopy equivalence.
+\end{lemma}
+
+\begin{proof}
+Put
+$$
+C_A(E)=A^{(\Delta[1])}\otimes_AE.
+$$
+The two vertices and the collapse of the interval give $A$-linear maps
+$$
+e_0,e_1:E\longrightarrow C_A(E),
+\qquad
+\pi:C_A(E)\longrightarrow E,
+$$
+with $\pi e_0=\pi e_1=\operatorname{id}_E$.  Form the pushout in
+simplicial $A$-modules
+$$
+\xymatrix{
+E \ar[r]^{e_0} \ar[d]_f & C_A(E) \ar[d]^q \\
+F \ar[r]_j & M_A(f).
+}
+$$
+The maps $f\pi:C_A(E)\to F$ and $\operatorname{id}_F:F\to F$ agree after
+precomposition with $e_0$ and $f$, respectively.  Hence they induce a unique
+$A$-linear map $p:M_A(f)\to F$ satisfying
+$$
+pq=f\pi,
+\qquad
+pj=\operatorname{id}_F.
+$$
+Set $i=qe_1$.  Then $pi=f$, so the asserted triangle commutes.
+
+It remains to prove its two properties.  In simplicial degree $n$, the
+free-module description in Definition
+\ref{definition-illusie-I-simplicial-rings-modules} gives
+$$
+C_A(E)_n=
+\bigoplus_{\alpha\in\Delta[1]_n}E_n.
+$$
+The map $(e_0)_n$ includes the summand indexed by the constant zero simplex.
+Consequently the pushout has the canonical description
+$$
+M_A(f)_n=F_n\oplus
+\bigoplus_{\substack{\alpha\in\Delta[1]_n\\ \alpha\ne0}}E_n.
+$$
+Under this description $i_n$ is the inclusion of the summand indexed by the
+constant one simplex.  Thus every $i_n$ is a monomorphism of $A_n$-modules,
+and $i$ is a monomorphism of simplicial $A$-modules.
+
+Choose the simplicial contraction of $\Delta[1]$ to its zero endpoint from
+Lemma \ref{lemma-contractible}.  Tensoring its free $A$-module map with $E$
+gives an $A$-linear homotopy, fixed on $e_0(E)$, from
+$\operatorname{id}_{C_A(E)}$ to $e_0\pi$.  Together with the constant
+homotopy on $F$, the universal property of the pushout gives an $A$-linear
+homotopy
+$$
+\operatorname{id}_{M_A(f)}\simeq jp.
+$$
+Since $pj=\operatorname{id}_F$, the maps $p$ and $j$ are inverse up to
+$A$-linear homotopy in the sense of Definition
+\ref{definition-illusie-I-module-homotopy}.  Hence $p$ is an $A$-linear
+homotopy equivalence.  Every map in the construction is induced by a
+universal free-module, tensor-product, or pushout map, so the factorization is
+functorial in the arrow $f$.
+\end{proof}

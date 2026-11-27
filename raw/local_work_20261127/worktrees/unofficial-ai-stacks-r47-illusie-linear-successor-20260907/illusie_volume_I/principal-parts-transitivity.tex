@@ -1,0 +1,174 @@
+\begin{lemma}
+\label{lemma-principal-parts-transitivity-extension-sheaves-rings}
+Let $\mathcal{D}$ be a site and let
+$$
+\mathcal{A} \longrightarrow \mathcal{B}
+\xrightarrow{g} \mathcal{C}
+$$
+be homomorphisms of sheaves of rings on $\mathcal{D}$. Set
+$$
+\mathcal{M} =
+\Omega_{\mathcal{B}/\mathcal{A}}
+\otimes_{\mathcal{B}} \mathcal{C}
+\quad\text{and}\quad
+\mathcal{P} =
+\mathcal{P}^1_{\mathcal{B}/\mathcal{A}}(\mathcal{C}).
+$$
+Then $\mathcal{P}$ has a canonical $\mathcal{B}$-algebra structure,
+compatible with its $\mathcal{B}$-module structure, for which the
+sequence of principal parts
+$$
+0 \longrightarrow \mathcal{M} \longrightarrow \mathcal{P}
+\longrightarrow \mathcal{C} \longrightarrow 0
+$$
+is a square zero extension of $\mathcal{B}$-algebras.
+
+Via the canonical identification of square zero extension classes with
+cotangent Ext classes, the class of this extension is the image of the
+universal $\mathcal{A}$-derivation
+$$
+\mathcal{B} \longrightarrow \mathcal{M}, \qquad
+b \longmapsto \text{d}_{\mathcal{B}/\mathcal{A}}b \otimes 1
+$$
+under the connecting homomorphism associated to the transitivity
+triangle of Lemma \ref{lemma-triangle-sheaves-rings}.
+\end{lemma}
+
+\begin{proof}
+By Modules on Sites, Lemma
+\ref{sites-modules-lemma-differential-operators-sheafify} and
+Algebra, Lemma \ref{algebra-lemma-principal-parts-diagonal}, the
+principal-parts module is obtained by sheafifying the sectionwise
+description
+$$
+P^1_{B/A}(C) = (B \otimes_A C)/J^2(B \otimes_A C),
+\qquad
+J = \Ker(B \otimes_A B \longrightarrow B).
+$$
+Here $B \otimes_A B$ acts on $B \otimes_A C$ through the given map
+$B \to C$. This quotient is a $B$-algebra via the first tensor factor,
+and its multiplication map to $C$ has square zero kernel. Its underlying
+module sequence is the sequence of principal parts of Modules on Sites,
+Lemma \ref{sites-modules-lemma-sequence-of-principal-parts}. Thus these
+sectionwise algebra structures sheafify to the asserted square zero
+extension.
+
+The splitting $c \mapsto 1 \otimes c$ identifies this extension, as a
+square zero ring extension, with
+$$
+0 \longrightarrow \mathcal{M} \longrightarrow
+\mathcal{C} \oplus \mathcal{M} \longrightarrow
+\mathcal{C} \longrightarrow 0.
+$$
+More precisely, on local sections the identification is
+$$
+[b \otimes c] \longmapsto
+(g(b)c, -\text{d}_{\mathcal{B}/\mathcal{A}}b \otimes c).
+$$
+Consequently the $\mathcal{B}$-algebra structure on the middle term is
+given by
+$$
+b \longmapsto
+(g(b), -\text{d}_{\mathcal{B}/\mathcal{A}}b \otimes 1).
+$$
+The final assertion is therefore exactly Lemma
+\ref{lemma-transitivity-boundary-square-zero-extension-sheaves-rings},
+applied to the universal derivation.
+\end{proof}
+
+\begin{lemma}
+\label{lemma-principal-parts-differentials-diagram-sheaves-rings}
+With the notation and hypotheses of Lemma
+\ref{lemma-principal-parts-transitivity-extension-sheaves-rings}, there
+is a commutative diagram of $\mathcal{B}$-modules
+$$
+\xymatrix{
+0 \ar[r] &
+\mathcal{M} \ar[r] \ar[d]_{\mathrm{id}} &
+\mathcal{P} \ar[r] \ar[d] &
+\mathcal{C} \ar[r] \ar[d]^{c \mapsto
+(c,\text{d}_{\mathcal{C}/\mathcal{B}}c)} &
+0 \\
+& \mathcal{M} \ar[r] &
+\mathcal{C} \oplus \Omega_{\mathcal{C}/\mathcal{A}} \ar[r] &
+\mathcal{C} \oplus \Omega_{\mathcal{C}/\mathcal{B}} \ar[r] &
+0
+}
+$$
+whose rows are exact. The bottom horizontal maps are
+$$
+m \longmapsto (0,m)
+\quad\text{and}\quad
+\mathrm{id}_{\mathcal{C}} \oplus
+(\Omega_{\mathcal{C}/\mathcal{A}} \longrightarrow
+\Omega_{\mathcal{C}/\mathcal{B}}).
+$$
+The middle and right vertical maps are homomorphisms of
+$\mathcal{B}$-algebras when the square zero algebras in their targets
+are given the structure $b \mapsto (g(b),0)$.
+
+If the canonical sequence
+$$
+0 \longrightarrow \mathcal{M} \longrightarrow
+\Omega_{\mathcal{C}/\mathcal{A}} \longrightarrow
+\Omega_{\mathcal{C}/\mathcal{B}} \longrightarrow 0
+$$
+is exact, then the right-hand square is cartesian; in particular, the
+top row is canonically the pullback of the bottom row along
+$c \mapsto (c,\text{d}_{\mathcal{C}/\mathcal{B}}c)$. Equivalently,
+under the
+extension--Ext correspondence, its class is the image of the class of
+the displayed sequence of differentials by
+$$
+\Ext^1_{\mathcal{C}}(
+\Omega_{\mathcal{C}/\mathcal{B}},\mathcal{M})
+\longrightarrow
+\Ext^1_{\mathcal{C}}(L_{\mathcal{C}/\mathcal{B}},\mathcal{M})
+$$
+induced by the canonical map
+$L_{\mathcal{C}/\mathcal{B}} \to
+\Omega_{\mathcal{C}/\mathcal{B}}$.
+\end{lemma}
+
+\begin{proof}
+By Modules on Sites, Remark
+\ref{sites-modules-remark-functoriality-principal-parts}, functoriality
+of principal parts gives
+$$
+\mathcal{P}^1_{\mathcal{B}/\mathcal{A}}(\mathcal{C})
+\longrightarrow
+\mathcal{P}^1_{\mathcal{C}/\mathcal{A}}(\mathcal{C}).
+$$
+Using the left splitting, the target is canonically
+$\mathcal{C} \oplus \Omega_{\mathcal{C}/\mathcal{A}}$. In the
+sectionwise description used in the proof of the preceding lemma, the
+map is
+$$
+[b \otimes c] \longmapsto
+(g(b)c, g(b)\text{d}_{\mathcal{C}/\mathcal{A}}c).
+$$
+This formula shows directly that the map is a homomorphism of
+$\mathcal{B}$-algebras and that the left and right squares commute. The
+right vertical map is a homomorphism of $\mathcal{B}$-algebras because
+$\text{d}_{\mathcal{C}/\mathcal{B}}$ is a $\mathcal{B}$-derivation;
+the second bottom horizontal map is one as well.
+
+The top row is exact by Modules on Sites, Lemma
+\ref{sites-modules-lemma-sequence-of-principal-parts}. Exactness of the
+bottom row follows, after sheafification, from Algebra, Lemma
+\ref{algebra-lemma-exact-sequence-differentials}; compatibility of its
+maps follows from Modules on Sites, Lemmas
+\ref{sites-modules-lemma-differentials-sheafify} and
+\ref{sites-modules-lemma-functoriality-differentials}.
+
+If the sequence of differentials is also exact on the left, the
+commutative diagram and the identity on kernels show that its top middle
+term is the indicated pullback. Pulling a module extension back along
+the universal derivation is precisely the map on Ext groups induced by
+$L_{\mathcal{C}/\mathcal{B}} \to
+\Omega_{\mathcal{C}/\mathcal{B}}$. The direct description of the
+extension--Ext correspondence in Deformation Theory, Remark
+\ref{defos-remark-extensions-of-relative-ringed-topoi}, together with
+Lemma \ref{lemma-compare-cotangent-complex-with-naive}, gives the final
+assertion.
+\end{proof}

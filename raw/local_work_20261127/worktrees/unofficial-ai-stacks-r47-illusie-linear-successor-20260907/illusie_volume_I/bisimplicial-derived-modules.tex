@@ -1,0 +1,968 @@
+% Independently written from Illusie I, 3.3.1--3.3.5, printed pp.82--93.
+% Local labels only.  Source snippet for bounded root-chapter composition.
+
+\section{Bisimplicial derived modules}
+\label{section-illusie-I-bisimplicial-derived-modules}
+
+Let $\mathcal T$ be a topos and let $A$ be a simplicial ring on
+$\mathcal T$.  Put
+\[
+ \mathcal B_A=\operatorname{Simp}(A\text{-}\mathrm{Mod}).
+\]
+Thus an object $M$ of $\mathcal B_A$ is bisimplicial: its horizontal
+rows are simplicial $A$-modules and its vertical columns in horizontal
+degree $p$ are simplicial $A_p$-modules.  Write
+\[
+ c:A\text{-}\mathrm{Mod}\longrightarrow\mathcal B_A
+ \quad\hbox{and}\quad
+ \Delta:\mathcal B_A\longrightarrow A\text{-}\mathrm{Mod}       \tag{1}
+\]
+for the vertically constant and diagonal functors.  There is a canonical
+identity $\Delta c=\mathrm{id}$.
+
+\begin{lemma}[Horizontal and vertical cones]
+\label{lemma-illusie-I-bisimplicial-module-cones-diagonal}
+Apply the cone and suspension constructions of Section
+\ref{section-illusie-I-simplicial-module-suspension} in either simplicial
+direction.  This gives functors
+\[
+ \gamma_h,\gamma_v,\sigma_h,\sigma_v:\mathcal B_A\longrightarrow
+ \mathcal B_A
+\]
+and, for every $f:E\to F$, horizontal and vertical mapping cones
+\[
+ C_h(f)=F\amalg_E\gamma_hE,
+ \qquad
+ C_v(f)=F\amalg_E\gamma_vE.                                \tag{2}
+\]
+There are canonical functorial isomorphisms
+\[
+ \Delta C_h(f)\cong C(\Delta f)\cong\Delta C_v(f),
+ \qquad
+ \Delta\sigma_hE\cong\sigma\Delta E\cong\Delta\sigma_vE. \tag{3}
+\]
+They identify the horizontal and vertical cone triangles with the cone
+triangle of $\Delta f$.
+\end{lemma}
+
+\begin{proof}
+The construction $\gamma$ is tensoring with the free reduced interval,
+and $\sigma$ is its quotient by the initial endpoint.  Regard this
+interval as constant in the unused simplicial direction.  Restriction to
+the diagonal then gives the ordinary interval construction, naturally in
+$E$.  Since colimits of modules in a ringed topos are computed on the
+underlying objects, diagonal restriction commutes with the two pushouts
+in (2).  This proves the cone isomorphisms.  Taking $F=0$ gives the
+suspension isomorphisms, and functoriality identifies all four arrows of
+the resulting cone sequences.
+\end{proof}
+
+
+\begin{proposition}[The vertical and total localizations]
+\label{proposition-illusie-I-bisimplicial-module-localizations}
+For $M\in\mathcal B_A$, let $H_q^v(M)$ be homology in the vertical
+simplicial direction; it is a simplicial $A$-module in the horizontal
+direction.  Call $f$ a $v$-equivalence if every $H_q^v(f)$ is an
+isomorphism, and an $hv$-equivalence if every $H_q^v(f)$ is a
+quasi-isomorphism.  There are localizations
+\[
+ \mathrm D_v(A)=\mathcal B_A[W_v^{-1}],
+ \qquad
+ \mathrm D_{hv}(A)=\mathcal B_A[W_{hv}^{-1}].               \tag{4}
+\]
+The diagonal functor and the vertically constant functor descend to
+functors
+\[
+ \mathrm D_\Delta(A)\xrightarrow{\ c\ }\mathrm D_{hv}(A)
+ \xrightarrow{\ \Delta\ }\mathrm D_\Delta(A),
+ \qquad \Delta c=\mathrm{id}.                              \tag{5}
+\]
+The second functor preserves cone triangles and suspension.
+
+For $E,F\in A\text{-}\mathrm{Mod}$ and $n\in\mathbf Z$, put
+\[
+ \operatorname{Ext}_{hv,A}^n(E,F)=
+ \operatorname{Hom}_{\mathrm D_{hv}(A)}(cE,\sigma_v^n cF), \tag{6}
+\]
+where integral shifts are interpreted in the stable localization, or
+equivalently by Proposition
+\ref{proposition-illusie-I-bisimplicial-dold-kan-localizations} below.
+Diagonal restriction induces functorial homomorphisms
+\[
+ \chi^n_{E,F}:\operatorname{Ext}_{hv,A}^n(E,F)
+ \longrightarrow\operatorname{Ext}^{n,\mathrm{st}}_A(E,F). \tag{7}
+\]
+In degree one, (7) sends a vertically short exact sequence to the class
+of its diagonal short exact sequence and is the homomorphism of
+Proposition
+\ref{proposition-illusie-I-simplicial-extension-triangle-class}.
+\end{proposition}
+
+\begin{proof}
+For a bisimplicial abelian object there is a functorial first-quadrant
+spectral sequence
+\[
+ E^2_{p,q}=H_p^hH_q^v(M)\Longrightarrow
+ H_{p+q}\operatorname{Tot}N_hN_v(M).                       \tag{8}
+\]
+The normalized Eilenberg--Zilber equivalence of Lemma
+\ref{lemma-illusie-I-normalized-eilenberg-zilber} identifies the abutment
+with $H_{p+q}N(\Delta M)$.  Applied to the cone of a morphism, (8) shows
+that every $hv$-equivalence has quasi-isomorphic diagonal.  The universal
+property of localization therefore gives the second functor in (5).
+
+If $f:E\to F$ is a quasi-isomorphism, then the only nonzero vertical
+homology map of $c(f)$ is $f$ in degree zero.  Thus $c(f)$ is an
+$hv$-equivalence and the first functor in (5) exists.  The identity in
+(1) survives localization, so the composite in (5) is the identity.
+Lemma \ref{lemma-illusie-I-bisimplicial-module-cones-diagonal} proves the
+assertion about triangles and shifts.  Applying $\Delta$ to the morphisms
+in (6) gives (7).  In degree one both constructions apply the same
+diagonal cone to the same short exact sequence; the final assertion
+follows from the defining construction of the cited proposition.
+\end{proof}
+
+\begin{proposition}[Localized vertical Dold--Kan]
+\label{proposition-illusie-I-bisimplicial-dold-kan-localizations}
+Let $C(A\text{-}\mathrm{Mod})$ be the category of cochain complexes of
+simplicial $A$-modules.  Let $D_v^{\mathrm c}(A)$ be its localization at
+the maps inducing isomorphisms on every cohomology $A$-module, and let
+$D_{hv}^{\mathrm c}(A)$ be its localization at the maps inducing
+quasi-isomorphisms on every cohomology $A$-module.  Vertical
+normalization, reindexed cohomologically, induces equivalences
+\[
+ \mathrm D_v(A)\simeq D_v^{\mathrm c}(A)^{\leq0},          \tag{9}
+\]
+where the right side is the full subcategory represented by complexes
+whose cohomology vanishes in positive degrees, and
+\[
+ \mathrm D_{hv}(A)\simeq D_{hv}^{\mathrm c}(A)^{\leq0,h}, \tag{10}
+\]
+where the right side is the full subcategory represented by complexes
+whose positive-degree cohomology $A$-modules are acyclic.
+
+Under (10), $c$ is represented by the complex concentrated in vertical
+degree zero, while $\Delta$ is represented, up to the natural
+Eilenberg--Zilber equivalence, by total normalization.  Hence (9)--(10)
+identify (5) with an inclusion followed by a retraction.
+\end{proposition}
+
+\begin{proof}
+The category $A\text{-}\mathrm{Mod}$ is abelian.  Apply Dold--Kan in this
+abelian category to the added vertical simplicial direction.  Theorem
+\ref{theorem-illusie-I-iterated-dold-kan} gives an equivalence with
+complexes concentrated in nonpositive cohomological degrees and identifies
+vertical homology with cohomology.  It therefore carries $W_v$ exactly to
+quasi-isomorphisms of complexes and carries $W_{hv}$ exactly to maps that
+are quasi-isomorphisms on each cohomology simplicial $A$-module.  An
+equivalence which identifies the inverted classes induces equivalences of
+their localizations.  The usual canonical truncation embeds these as the
+full subcategories described in (9) and (10); in the second case a positive
+cohomology object becomes zero precisely when it is horizontally acyclic.
+
+The vertical normalization of a constant object is concentrated in degree
+zero.  For an arbitrary bisimplicial module, Lemma
+\ref{lemma-illusie-I-normalized-eilenberg-zilber} gives natural inverse
+isomorphisms in the derived category between the total of its double
+normalization and the normalization of its diagonal.  These comparisons
+are compatible with the identity $\Delta c=\mathrm{id}$, proving the last
+assertion.
+\end{proof}
+
+\subsection{The derived tensor product}
+
+Call an $A$-module $L$ \textit{degreewise flat} if $L_n$ is a flat
+$A_n$-module for every $n$.  Tensor products below are over $A$.
+
+\begin{lemma}[Flat simplicial tensor factors]
+\label{lemma-illusie-I-flat-simplicial-tensor-quasi-isomorphism}
+Let $f:E\to F$ be a quasi-isomorphism of simplicial $A$-modules and let
+$L$ be a simplicial $A$-module.  The map
+\[
+ L\otimes_A f:L\otimes_AE\longrightarrow L\otimes_AF             \tag{11}
+\]
+is a quasi-isomorphism in either of the following cases:
+\begin{enumerate}
+\item $L$ is degreewise flat;
+\item both $E$ and $F$ are degreewise flat.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For a constant ring object this is the Eilenberg--Zilber theorem together
+with the usual Kunneth argument.  In case (1), normalization of $L$ is a
+bounded-below complex of flat modules and hence is K-flat.  In case (2),
+the cone of the normalized map $f$ is a bounded-below acyclic complex of
+flat modules and tensoring it with the normalization of $L$ is acyclic.
+
+For general $A$, take the augmented standard free resolution
+$F_A(L)\to L$ in the added simplicial direction.  Tensoring the
+augmentation with $f$ gives a commutative square of bisimplicial modules
+\[
+\xymatrix{
+ F_A(L)\otimes_AE \ar[r] \ar[d] &
+ F_A(L)\otimes_AF \ar[d] \\
+ L\otimes_AE \ar[r] & L\otimes_AF .
+}                                                               \tag{12}
+\]
+Every row of the upper arrow is a direct sum of copies of $f$.  Indeed,
+for a simplicial object $X$ there is a natural isomorphism
+\[
+ A^{(X)}\otimes_AM\cong\mathbf Z^{(X)}\otimes_{\mathbf Z}M.
+\]
+Thus the upper arrow is a quasi-isomorphism after horizontal
+normalization.  In case (1), and also in case (2), the constant-ring
+argument applied in each vertical degree shows that the two vertical
+arrows of (12) induce quasi-isomorphisms on vertical normalization.
+The two spectral sequences of the resulting normalized double complexes
+therefore show that the lower arrow is a quasi-isomorphism.  Finally,
+Lemma \ref{lemma-illusie-I-normalized-eilenberg-zilber} identifies the
+homology of each total complex with the homology of its diagonal, which
+proves the assertion.
+\end{proof}
+
+Let $D_v^{\mathrm c,-}(A)$ be the full subcategory of
+$D_v^{\mathrm c}(A)$ represented by complexes whose cohomology vanishes
+in sufficiently high degrees.  Define $D_{hv}^{\mathrm c,-}(A)$ by
+localizing this category further at the maps which induce
+quasi-isomorphisms on all cohomology $A$-modules.
+
+\begin{proposition}[Descent through the total localization]
+\label{proposition-illusie-I-bisimplicial-derived-tensor-localization}
+The componentwise tensor product of complexes has a left derived functor
+\[
+ -\otimes_A^{\mathbf L,v}-:
+ D_v^{\mathrm c,-}(A)\times D_v^{\mathrm c,-}(A)\longrightarrow
+ D_v^{\mathrm c,-}(A).                                      \tag{13}
+\]
+If $f$ and $g$ become invertible in $D_{hv}^{\mathrm c,-}(A)$, then
+$f\otimes_A^{\mathbf L,v}g$ becomes invertible there as well.
+Consequently (13) descends to $D_{hv}^{\mathrm c,-}(A)$ and restricts,
+under Proposition
+\ref{proposition-illusie-I-bisimplicial-dold-kan-localizations}, to a
+functor
+\[
+ -\otimes_A^{\mathbf L,v}-:
+ \mathrm D_{hv}(A)\times\mathrm D_{hv}(A)\longrightarrow
+ \mathrm D_{hv}(A).                                        \tag{14}
+\]
+\end{proposition}
+
+\begin{proof}
+Resolve either factor in (13) by a bounded-above complex whose terms are
+degreewise flat.  The usual total tensor product computes (13); changing
+the chosen resolution does not change its value because the cone of a
+quasi-isomorphism is acyclic.  This is the same K-flat argument as in
+Cohomology on Sites, Lemmas
+\ref{sites-cohomology-lemma-K-flat-quasi-isomorphism} and
+\ref{sites-cohomology-lemma-K-flat-resolution}, applied on a site
+presenting $\mathcal T$ and degree by degree over the ring objects $A_n$.
+
+It remains to check the second localization.  Factor
+$f\otimes_A^{\mathbf L,v}g$ as a tensor of $f$ with an identity followed
+by a tensor of an identity with $g$.  The bounded-above cohomological
+filtration reduces either factor to tensoring a quasi-isomorphism of
+simplicial $A$-modules by a degreewise flat module, or to tensoring a
+quasi-isomorphism between two degreewise flat modules.  Lemma
+\ref{lemma-illusie-I-flat-simplicial-tensor-quasi-isomorphism} handles
+both cases.  The spectral sequence of the filtered total complex then
+shows that both factors become invertible in
+$D_{hv}^{\mathrm c,-}(A)$.  This proves descent.
+
+Complexes representing the essential image in (10) may be resolved in
+nonpositive vertical degrees, and the tensor product of two such
+resolutions again has no positive vertical terms.  Hence the descended
+functor preserves that essential image and gives (14).
+\end{proof}
+
+\begin{theorem}[Derived tensor product of simplicial modules]
+\label{theorem-illusie-I-simplicial-derived-tensor}
+For $E,F\in\mathrm D_\Delta(A)$ set
+\[
+ E\otimes_A^\ell F=
+ \Delta\bigl(cE\otimes_A^{\mathbf L,v}cF\bigr).             \tag{15}
+\]
+This is a functor
+\[
+ -\otimes_A^\ell-:
+ \mathrm D_\Delta(A)\times\mathrm D_\Delta(A)\longrightarrow
+ \mathrm D_\Delta(A)                                      \tag{16}
+\]
+and it is the left derived functor of the tensor product on the homotopy
+category of simplicial $A$-modules.
+
+More precisely, let $E$ and $F$ be simplicial $A$-modules.  Over the
+filtered category of pairs of quasi-isomorphisms $L\to E$ and $M\to F$
+in the homotopy category, the pro-object
+\[
+ ``\!\varprojlim\!''\,L\otimes_AM                            \tag{17}
+\]
+is essentially constant, with value $E\otimes_A^\ell F$.  Pairs for
+which $L$ and $M$ are degreewise flat form a cofinal subsystem, and on
+that subsystem there are canonical isomorphisms
+\[
+ E\otimes_A^\ell F\cong L\otimes_AM.                        \tag{18}
+\]
+\end{theorem}
+
+\begin{proof}
+Let $F_A(P)\to P$ be the standard free resolution of a simplicial
+$A$-module in an added simplicial direction, and put
+$Q(P)=\Delta F_A(P)$.  The augmentation
+\[
+ Q(P)\longrightarrow P                                      \tag{19}
+\]
+is a quasi-isomorphism by the contracting extra degeneracy and
+Eilenberg--Zilber, while $Q(P)_n$ is a free $A_n$-module.  Thus every
+object has a degreewise flat replacement.  Applying $Q$ to the source
+of any replacement $L\to E$ gives a refinement
+$Q(L)\to L\to E$; consequently flat replacements are cofinal.
+
+If $L$ is degreewise flat and $M\to F$ is a degreewise flat replacement,
+Lemma \ref{lemma-illusie-I-flat-simplicial-tensor-quasi-isomorphism}
+shows that
+\[
+ L\otimes_AM\longrightarrow L\otimes_AF
+\]
+is a quasi-isomorphism.  Proposition
+\ref{proposition-illusie-I-bisimplicial-derived-tensor-localization},
+the identity $\Delta c=\mathrm{id}$, and the same argument in the other
+variable identify this object with (15).  These identifications are
+compatible under common refinements, proving (17)--(18).  The universal
+property of a left derived functor now follows from Lemma
+\ref{lemma-illusie-I-localization-derived}.
+\end{proof}
+
+\begin{proposition}[Exactness of the simplicial derived tensor product]
+\label{proposition-illusie-I-simplicial-derived-tensor-exact}
+For every $E\in\mathrm D_\Delta(A)$, the functors
+\[
+ E\otimes_A^\ell-\quad\hbox{and}\quad-\otimes_A^\ell E
+\]
+commute with suspension and carry distinguished triangles to
+distinguished triangles.
+\end{proposition}
+
+\begin{proof}
+Choose a degreewise flat replacement $L\to E$.  Theorem
+\ref{theorem-illusie-I-simplicial-derived-tensor} identifies the first
+functor with the functor induced by $L\otimes_A-$.  Degreewise flatness
+makes this functor exact on simplicial $A$-modules, and it commutes
+canonically with the reduced-interval suspension and with mapping cones.
+Lemma \ref{lemma-illusie-I-flat-simplicial-tensor-quasi-isomorphism}
+allows it to descend through quasi-isomorphisms.  Proposition
+\ref{proposition-illusie-I-normalization-detects-distinguished-triangles}
+then proves the assertion about distinguished triangles.  Symmetry of
+the tensor product gives the assertion in the other variable.
+\end{proof}
+
+\begin{proposition}[Comparison for a constant ring]
+\label{proposition-illusie-I-constant-ring-derived-tensor-comparison}
+Let $A$ be the constant simplicial ring associated to a ring object
+$\Lambda$ of $\mathcal T$.  Under the stable Dold--Kan equivalence, there
+is a canonical functorial isomorphism
+\[
+ N(E\otimes_A^\ell F)\cong
+ N(E)\otimes_\Lambda^{\mathbf L}N(F).                       \tag{20}
+\]
+Thus (16) agrees with the ordinary derived tensor product over
+$\Lambda$.
+\end{proposition}
+
+\begin{proof}
+Choose a degreewise flat replacement of one factor as in the proof of
+Theorem \ref{theorem-illusie-I-simplicial-derived-tensor}.  The normalized
+shuffle and Alexander--Whitney maps of Lemma
+\ref{lemma-illusie-I-normalized-eilenberg-zilber} identify the
+normalization of its simplicial tensor product with the total tensor
+product of the two normalized complexes, functorially in both factors.
+The flat replacement is K-flat after normalization by the same bounded
+filtration used in Proposition
+\ref{proposition-illusie-I-bisimplicial-derived-tensor-localization}.
+Consequently the total tensor product represents the derived tensor
+product of Cohomology on Sites, Definition
+\ref{sites-cohomology-definition-derived-tor}, which gives (20).
+\end{proof}
+
+\subsection{Spectral sequences for the simplicial derived tensor product}
+
+In the rest of this section $A$ is commutative.  The shuffle product of
+Theorem \ref{theorem-illusie-I-simplicial-shuffle-algebra} makes
+$H_*(A)$ a graded-commutative ring, and Lemma
+\ref{lemma-illusie-I-simplicial-shuffle-module} makes the homology of
+every simplicial $A$-module a graded $H_*(A)$-module.
+
+\begin{proposition}[The vertical Tor spectral sequence]
+\label{proposition-illusie-I-simplicial-vertical-tor-spectral-sequence}
+Let $E$ and $F$ be simplicial $A$-modules.  There is a first-quadrant
+homological spectral sequence, functorial in $E$ and $F$,
+\[
+ E^2_{p,q}=H_p\bigl(\operatorname{Tor}^A_q(E,F)\bigr)
+ \Longrightarrow H_{p+q}(E\otimes_A^\ell F).              \tag{21}
+\]
+Here $\operatorname{Tor}^A_q(E,F)$ is the $q$th homology, in the
+resolution direction, of the tensor product with a functorial free
+resolution in simplicial $A$-modules.  In particular it is itself a
+simplicial $H_0(A)$-module, and (21) is a spectral sequence of
+$H_0(A)$-modules.
+\end{proposition}
+
+\begin{proof}
+Let $P_\bullet(F)\to F$ be the augmented standard free resolution in
+the abelian category of simplicial $A$-modules.  Apply horizontal
+normalization to the first-quadrant bicomplex
+\[
+ B_{p,q}=N_p(E\otimes_AP_q(F)).                             \tag{22}
+\]
+Taking homology first in the resolution direction and then in the
+simplicial direction gives the left side of (21).  The other filtration
+gives the homology of the total normalization of
+$E\otimes_AP_\bullet(F)$.  Dold--Kan in the resolution direction and
+Lemma \ref{lemma-illusie-I-normalized-eilenberg-zilber} identify that
+total normalization with the normalization of a degreewise flat
+replacement used to compute $E\otimes_A^\ell F$ in Theorem
+\ref{theorem-illusie-I-simplicial-derived-tensor}.  Thus its homology is
+the asserted abutment.
+
+Both indices in (22) are nonnegative.  Hence in every total degree the
+filtration is finite, so the spectral sequence converges.  The standard
+free resolution, normalization, and both filtrations are functorial;
+this proves the functoriality assertion.
+\end{proof}
+
+\begin{proposition}[Shuffle maps for modules]
+\label{proposition-illusie-I-simplicial-shuffle-tensor-homology}
+For simplicial $A$-modules $L$ and $M$, normalized shuffle induces a
+canonical functorial chain map
+\[
+ N(L)\otimes_{N(A)}N(M)\longrightarrow N(L\otimes_AM)       \tag{23}
+\]
+and hence a canonical functorial homomorphism of graded
+$H_*(A)$-modules
+\[
+ H_*(L)\otimes_{H_*(A)}H_*(M)\longrightarrow
+ H_*(L\otimes_AM).                                         \tag{24}
+\]
+The maps (23) and (24) are unital and associative in any finite number
+of module factors.
+\end{proposition}
+
+\begin{proof}
+The normalized shuffle $N(L)\otimes N(M)\to N(L\otimes M)$ is a chain
+map by Lemma \ref{lemma-illusie-I-normalized-eilenberg-zilber}.  The two
+ways of first acting by an element of $N(A)$ agree by the associativity
+of the iterated shuffle and the two module actions.  It is therefore
+balanced over $N(A)$ and factors through (23).  Passing to homology gives
+(24).  The unit and associativity assertions follow from the same
+properties of the iterated shuffle; they can also be read directly from
+Lemma \ref{lemma-illusie-I-simplicial-shuffle-module}.
+\end{proof}
+
+\begin{definition}
+\label{definition-illusie-I-special-simplicial-module}
+A simplicial $A$-module $M$ is \textit{special} if there is a simplicial
+abelian object $P$, flat in every simplicial degree and with every
+$H_n(P)$ flat over $\mathbf Z$, together with an isomorphism
+\[
+ M\cong A\otimes_{\mathbf Z}P.                              \tag{25}
+\]
+\end{definition}
+
+\begin{lemma}[Kunneth for a special module]
+\label{lemma-illusie-I-special-simplicial-module-kunneth}
+Let $L$ and $M$ be simplicial $A$-modules.  If $M$ is special, then
+(24) is an isomorphism.  Moreover $H_*(M)$ is a flat graded
+$H_*(A)$-module.
+\end{lemma}
+
+\begin{proof}
+Write $M=A\otimes_{\mathbf Z}P$ as in (25).  There are canonical
+identifications
+\[
+ L\otimes_AM=L\otimes_{\mathbf Z}P,
+ \qquad
+ H_*(M)=H_*(A)\otimes_{\mathbf Z}H_*(P).                   \tag{26}
+\]
+The second one is the Kunneth isomorphism: degreewise flatness of $P$
+makes $N(P)$ K-flat, flatness of its homology removes all higher Tor
+terms, and normalized Eilenberg--Zilber compares the tensor of
+normalizations with the normalization of the simplicial tensor product.
+The same argument gives
+\[
+ H_*(L\otimes_{\mathbf Z}P)=
+ H_*(L)\otimes_{\mathbf Z}H_*(P).                          \tag{27}
+\]
+Associativity of shuffle identifies the homomorphism (24), under
+(26)--(27), with the canonical isomorphism
+\[
+ H_*(L)\otimes_{H_*(A)}
+ \bigl(H_*(A)\otimes_{\mathbf Z}H_*(P)\bigr)
+ \longrightarrow H_*(L)\otimes_{\mathbf Z}H_*(P).
+\]
+This proves the first assertion.  Finally, tensoring a graded
+$H_*(A)$-module with the right side of (26) is the same as tensoring its
+underlying graded abelian object with $H_*(P)$.  The latter operation is
+exact because $H_*(P)$ is flat.  Hence $H_*(M)$ is flat over $H_*(A)$.
+\end{proof}
+
+\begin{lemma}[Functorial special resolution]
+\label{lemma-illusie-I-functorial-special-simplicial-resolution}
+For every simplicial $A$-module $M$ there is, functorially in $M$, an
+augmented chain complex
+\[
+ \cdots\longrightarrow L_2(M)\longrightarrow L_1(M)
+ \longrightarrow L_0(M)\longrightarrow M\longrightarrow0 \tag{28}
+\]
+which is exact in simplicial $A$-modules, whose terms $L_i(M)$ are
+special, and for which
+\[
+ \cdots\longrightarrow H_*(L_2(M))\longrightarrow
+ H_*(L_1(M))\longrightarrow H_*(L_0(M))
+ \longrightarrow H_*(M)\longrightarrow0                  \tag{29}
+\]
+is a flat resolution in graded $H_*(A)$-modules.
+\end{lemma}
+
+\begin{proof}
+We first give an explicit functorial construction over $\mathbf Z$.
+Let $\mathsf F(X)\to X$ be the canonical epimorphism from the free
+abelian object on the underlying object of $X$; $\mathsf F(X)$ is flat.
+For a nonnegative chain complex $C$, let $S^n(Q)$ denote the complex
+with $Q$ in degree $n$, and, for $n\geq1$, let $D^n(Q)$ denote the
+contractible complex with $Q$ in degrees $n,n-1$ and identity
+differential.  Put
+\[
+ P(C)=
+ \bigoplus_{n\geq0}S^n\bigl(\mathsf F(Z_n(C))\bigr)
+ \mathbin\oplus
+ \bigoplus_{n\geq1}D^n\bigl(\mathsf F(C_n)\bigr).          \tag{30}
+\]
+Map a sphere summand to $C$ by
+$\mathsf F(Z_n(C))\to Z_n(C)\subset C_n$.  Map the upper term of the
+$n$th disk by $\mathsf F(C_n)\to C_n$ and its lower term by the
+composite with the differential of $C$.  This defines a functorial chain
+map $P(C)\to C$.  It is an epimorphism in every degree: the sphere with
+$n=0$ covers $C_0$, and for $n>0$ the upper term of the $n$th disk
+covers $C_n$.  The disk summands are contractible, so
+\[
+ H_n(P(C))=\mathsf F(Z_n(C)),                               \tag{31}
+\]
+and the induced map from (31) onto $H_n(C)$ is an epimorphism.  Thus
+$P(C)$ is termwise flat, has flat homology, and maps epimorphically to
+$C$ both termwise and on homology.
+
+Apply (30) to $C=N(M)$ and use inverse Dold--Kan.  We obtain a
+functorial simplicial abelian object $T(M)$ and a map $T(M)\to M$ which
+is degreewise epimorphic and epimorphic on homology.  Every degree of
+$T(M)$ is a finite direct sum of terms of (30), hence is flat, and its
+homology is flat by (31).  Set
+\[
+ L_0(M)=A\otimes_{\mathbf Z}T(M)\longrightarrow M,         \tag{32}
+\]
+where the arrow is induced by $T(M)\to M$ and the action of $A$ on
+$M$.  It is degreewise epimorphic because the unit of $A$ recovers the
+map $T(M)\to M$.  It is epimorphic on homology as well: by Lemma
+\ref{lemma-illusie-I-special-simplicial-module-kunneth}, a lift in
+$H_*(T(M))$ tensored with the unit in $H_0(A)$ maps to the prescribed
+homology class.  The source of (32) is special.
+
+Starting with $K_0(M)=M$, define recursively
+\[
+ L_i(M)=L_0(K_i(M)),\qquad
+ K_{i+1}(M)=\ker\bigl(L_i(M)\to K_i(M)\bigr).              \tag{33}
+\]
+The composite $L_i(M)\to K_i(M)\subset L_{i-1}(M)$ gives (28), which
+is exact by construction.  Each short exact sequence
+\[
+ 0\longrightarrow K_{i+1}(M)\longrightarrow L_i(M)
+ \longrightarrow K_i(M)\longrightarrow0
+\]
+has a homology-surjective last arrow.  Its long exact homology sequence
+therefore breaks into short exact sequences.  Induction gives exactness
+of (29).  Its terms are flat by Lemma
+\ref{lemma-illusie-I-special-simplicial-module-kunneth}.  All operations
+in (30)--(33) are functorial, completing the proof.
+\end{proof}
+
+\begin{theorem}[The homology-ring Tor spectral sequence]
+\label{theorem-illusie-I-simplicial-eilenberg-moore-tor-spectral-sequence}
+Let $E$ and $F$ be simplicial $A$-modules.  There is a first-quadrant
+homological spectral sequence of graded $H_*(A)$-modules, functorial in
+both variables,
+\[
+ E^2_{p,q}=
+ \left(\operatorname{Tor}^{H_*(A)}_p
+   \bigl(H_*(E),H_*(F)\bigr)\right)_q
+ \Longrightarrow H_{p+q}(E\otimes_A^\ell F).              \tag{34}
+\]
+The subscript $q$ on the left denotes internal graded degree.
+\end{theorem}
+
+\begin{proof}
+Take the functorial special resolution $L_\bullet(F)\to F$ of Lemma
+\ref{lemma-illusie-I-functorial-special-simplicial-resolution}.  In the
+resolution direction apply inverse Dold--Kan.  Since every
+$L_p(F)=A\otimes_{\mathbf Z}P_p$ is degreewise flat over $A$, the
+resulting augmentation is a degreewise flat replacement of $F$.
+Consequently the total normalization of
+\[
+ E\otimes_A L_\bullet(F)                                   \tag{35}
+\]
+computes $E\otimes_A^\ell F$ by Theorem
+\ref{theorem-illusie-I-simplicial-derived-tensor} and normalized
+Eilenberg--Zilber.
+
+Filter the double normalization of (35) by resolution degree.  Its
+first homology is
+\[
+ H_q(E\otimes_A L_p(F))
+ =\left(H_*(E)\otimes_{H_*(A)}H_*(L_p(F))\right)_q          \tag{36}
+\]
+by Lemma \ref{lemma-illusie-I-special-simplicial-module-kunneth}.  By
+(29), $H_*(L_\bullet(F))$ is a flat resolution of $H_*(F)$ over
+$H_*(A)$.  Taking homology of (36) in resolution degree therefore gives
+the left side of (34).  The other filtration has the homology of the
+total complex as its abutment, which was identified above.  The
+first-quadrant condition gives convergence in each total degree.
+
+The construction is visibly functorial in $E$ and $F$ except possibly
+for the choice of resolution; Lemma
+\ref{lemma-illusie-I-functorial-special-simplicial-resolution} made that
+choice functorial.  Hence the spectral sequence is functorial in both
+variables.
+\end{proof}
+
+\begin{proposition}[Invariance and the Postnikov spectral sequence]
+\label{proposition-illusie-I-simplicial-derived-tensor-spectral-sequence-properties}
+The spectral sequences (21) and (34) have the following properties.
+\begin{enumerate}
+\item A quasi-isomorphism in either argument induces an isomorphism of
+spectral sequences from the $E^2$ page onward.
+\item If $A$ is constant with value a ring object $\Lambda$, then under
+the comparison of Proposition
+\ref{proposition-illusie-I-constant-ring-derived-tensor-comparison} they
+are the usual hyper-Tor and Kunneth spectral sequences over $\Lambda$.
+\item There is a further functorial first-quadrant spectral sequence
+\[
+ {}^{\mathrm P}E^2_{p,q}=
+ H_p\bigl(H_q(E)\otimes_A^\ell F\bigr)
+ \Longrightarrow H_{p+q}(E\otimes_A^\ell F),              \tag{37}
+\]
+where $H_q(E)$ is viewed as a discrete $A$-module through
+$A\to H_0(A)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For (1), use the functorial standard free resolution in (22) and the
+functorial special resolution in (35).  A quasi-isomorphism gives an
+isomorphism of the derived vertical Tor objects in (21), and it gives an
+isomorphism on the three homology modules occurring in (34).  The
+comparison theorem for first-quadrant spectral sequences proves the
+claim.  Assertion (2) follows by applying normalized shuffle and
+Alexander--Whitney to the two filtered double complexes.  Proposition
+\ref{proposition-illusie-I-constant-ring-derived-tensor-comparison}
+identifies their total objects with the ordinary derived tensor product,
+and the filtrations become the standard hyper-Tor and Kunneth
+filtrations.
+
+For (3), filter the nonnegative normalized complex $N(E)$ by its
+functorial good truncations.  The $q$th associated graded object is
+$H_q(E)$ placed in homological degree $q$.  Apply the exact functor
+$-\otimes_A^\ell F$ of Proposition
+\ref{proposition-illusie-I-simplicial-derived-tensor-exact} to this
+Postnikov filtration.  The spectral sequence of the resulting filtered
+object, with the usual homological reindexing, has the page displayed in
+(37).  The filtration is exhaustive and, in each total degree, finite;
+it therefore converges to the homology of
+$E\otimes_A^\ell F$.  Good truncation and derived tensor are functorial,
+so (37) is functorial as asserted.
+\end{proof}
+
+\subsection{Derived extension of scalars}
+
+Let $f:A\to B$ be a morphism of simplicial rings.  We write
+$\operatorname{Res}_f$ for restriction of scalars from $B$ to $A$.
+
+\begin{theorem}[Derived extension of scalars]
+\label{theorem-illusie-I-simplicial-derived-extension-of-scalars}
+There is a functor
+\[
+ f^*=B\otimes_A^\ell-:
+ \mathrm D_\Delta(A)\longrightarrow\mathrm D_\Delta(B),       \tag{38}
+\]
+given equivalently by
+\[
+ f^*E=\Delta\bigl(cB\otimes_A^{\mathbf L,v}cE\bigr).
+\]
+For a simplicial $A$-module $E$, the pro-object
+\[
+ ``\!\varprojlim\!''\,B\otimes_AM                              \tag{39}
+\]
+over all quasi-isomorphisms $M\to E$ in the homotopy category is
+essentially constant with value $f^*E$.  The full subcategory on the
+degreewise flat $M$ is cofinal, and for every such $M$ there is a
+canonical isomorphism
+\[
+ f^*E\cong B\otimes_AM
+\]
+in $\mathrm D_\Delta(B)$.  Consequently (38) is the left derived
+functor of ordinary extension of scalars on the homotopy category.
+\end{theorem}
+
+\begin{proof}
+Regard $B$ as a right $A$-module through $f$.  The bisimplicial
+construction of Proposition
+\ref{proposition-illusie-I-bisimplicial-derived-tensor-localization}
+then gives (38).  If $M\to E$ is degreewise flat, the proof of Theorem
+\ref{theorem-illusie-I-simplicial-derived-tensor} and Lemma
+\ref{lemma-illusie-I-flat-simplicial-tensor-quasi-isomorphism} identify
+its value with $B\otimes_AM$.  The standard free replacement $Q(M)\to
+M$ used in (19) is degreewise free and refines every replacement;
+hence these replacements are cofinal.  The identifications are
+compatible under common refinements, so (39) is essentially constant.
+The universal property follows from Lemma
+\ref{lemma-illusie-I-localization-derived}.
+\end{proof}
+
+\begin{proposition}[Extension of scalars and true triangles]
+\label{proposition-illusie-I-simplicial-derived-extension-true-triangles}
+The functor $f^*$ commutes with suspension and carries distinguished
+triangles to distinguished triangles.  It also induces a functor
+\[
+ f^*: \operatorname{VT}_\Delta(A)\longrightarrow
+       \operatorname{VT}_\Delta(B)                           \tag{40}
+\]
+for which the square
+\[
+\xymatrix{
+ \operatorname{VT}_\Delta(A)\ar[r]^{f^*}\ar[d]_{\underline\chi}&
+ \operatorname{VT}_\Delta(B)\ar[d]^{\underline\chi}\\
+ \operatorname{Tri}_\Delta(A)\ar[r]^{f^*}&
+ \operatorname{Tri}_\Delta(B)
+}
+\]
+commutes up to a canonical natural isomorphism.
+\end{proposition}
+
+\begin{proof}
+The first assertion is Proposition
+\ref{proposition-illusie-I-simplicial-derived-tensor-exact}, applied to
+the $A$-module $B$.  For a short exact sequence of simplicial
+$A$-modules choose a flat horseshoe replacement
+\[
+ 0\longrightarrow L'\longrightarrow L\longrightarrow L''
+ \longrightarrow0,                                         \tag{41}
+\]
+mapping quasi-isomorphically to it, with $L',L,L''$
+degreewise flat over $A$.  Such replacements are obtained by applying
+the standard free resolution degree by degree and the usual pullback
+step of the horseshoe construction.  They form a cofinal category:
+applying the same construction to a common pullback gives a common
+refinement.
+
+Tensoring (41) with $B$ remains short exact because its quotient $L''$
+is degreewise flat.  This gives (40).  A quasi-isomorphism of short
+exact sequences is sent to one by Lemma
+\ref{lemma-illusie-I-flat-simplicial-tensor-quasi-isomorphism}, so the
+construction is independent of the replacement after localization.
+The connecting morphism of a short exact sequence is natural under an
+exact functor.  Applying Proposition
+\ref{proposition-illusie-I-true-triangle-functor} therefore identifies
+the image of (41) with the derived image of its associated triangle,
+which proves commutativity of the square.
+\end{proof}
+
+\begin{proposition}[Stable Ext adjunction]
+\label{proposition-illusie-I-simplicial-derived-extension-stable-ext-adjunction}
+For $E\in\mathrm D_\Delta(A)$, $F\in\mathrm D_\Delta(B)$, and every
+$n\in\mathbf Z$, there is a canonical functorial isomorphism
+\[
+ \operatorname{Ext}^{n,\mathrm{st}}_B(f^*E,F)
+ \cong
+ \operatorname{Ext}^{n,\mathrm{st}}_A(E,\operatorname{Res}_fF). \tag{42}
+\]
+These isomorphisms intertwine the exact stable Ext sequences associated
+to a distinguished triangle in either variable, including their
+connecting homomorphisms.
+\end{proposition}
+
+\begin{proof}
+For $n=0$, choose a degreewise flat replacement $L\to E$.  Ordinary
+extension and restriction of scalars give a natural bijection
+\[
+ \operatorname{Hom}_{\operatorname{Hot}(B)}
+       (B\otimes_AL,M)
+ \cong
+ \operatorname{Hom}_{\operatorname{Hot}(A)}
+       (L,\operatorname{Res}_fM).                            \tag{43}
+\]
+Passing in (43) to the localization over quasi-isomorphisms $F\to M$
+and using Theorem
+\ref{theorem-illusie-I-simplicial-derived-extension-of-scalars} gives
+(42) in degree zero.  Proposition
+\ref{proposition-illusie-I-simplicial-derived-extension-true-triangles}
+and the suspension definition of stable Ext extend it to every $n$.
+Naturality of (43), exactness of $f^*$, and Proposition
+\ref{proposition-illusie-I-distinguished-triangle-stable-ext-sequences}
+show that the resulting maps commute with all arrows in the two long
+exact sequences.
+\end{proof}
+
+\begin{corollary}[Quasi-isomorphic simplicial rings]
+\label{corollary-illusie-I-simplicial-derived-equivalence-quasi-isomorphic-rings}
+If $f:A\to B$ is a quasi-isomorphism, then
+\[
+ f^*: \mathrm D_\Delta(A)\longrightarrow\mathrm D_\Delta(B)
+ \quad\hbox{and}\quad
+ \operatorname{Res}_f:\mathrm D_\Delta(B)\longrightarrow
+ \mathrm D_\Delta(A)                                      \tag{44}
+\]
+are quasi-inverse equivalences.
+\end{corollary}
+
+\begin{proof}
+Let $L\to E$ be a degreewise flat replacement.  After restriction to
+$A$, the unit at $E$ is represented by
+\[
+ L=L\otimes_AA\longrightarrow L\otimes_AB.                 \tag{45}
+\]
+It is a quasi-isomorphism by Lemma
+\ref{lemma-illusie-I-flat-simplicial-tensor-quasi-isomorphism}, applied
+to $A\to B$.  Thus every unit is an isomorphism.  For a $B$-module
+$F$, restrict the counit
+\[
+ B\otimes_A^\ell\operatorname{Res}_fF\longrightarrow F.    \tag{46}
+\]
+The composite of the unit at $\operatorname{Res}_fF$ with the
+restricted map (46) is the identity by the triangle identity.  Since
+the unit is an isomorphism, the restriction of (46) is an isomorphism.
+Restriction detects quasi-isomorphisms on the underlying simplicial
+objects, hence is conservative; therefore (46) itself is an
+isomorphism.  The unit and counit prove (44).
+\end{proof}
+
+\begin{proposition}[Transitivity of derived extension]
+\label{proposition-illusie-I-simplicial-derived-extension-transitivity}
+For morphisms $A\to B\to C$ of simplicial rings and
+$E\in\mathrm D_\Delta(A)$, there is a canonical functorial isomorphism
+\[
+ C\otimes_B^\ell(B\otimes_A^\ell E)
+ \cong C\otimes_A^\ell E.                                 \tag{47}
+\]
+It is compatible with a fourth change of rings and with the units
+$A\to A$.
+\end{proposition}
+
+\begin{proof}
+Choose a degreewise flat replacement $L\to E$.  Then
+$B\otimes_AL$ is degreewise flat over $B$: in simplicial degree $n$ it
+is the extension of the flat $A_n$-module $L_n$.  Hence Theorem
+\ref{theorem-illusie-I-simplicial-derived-extension-of-scalars}
+computes the left side of (47) by
+\[
+ C\otimes_B(B\otimes_AL).
+\]
+Ordinary associativity identifies this module with $C\otimes_AL$,
+which computes the right side.  Independence of $L$ follows from the
+essentially constant pro-objects in (39).  The associativity and unit
+coherences are inherited from ordinary tensor product.
+\end{proof}
+
+\subsection{Derived tensor products of simplicial algebras}
+
+Let $A\text{-}\mathrm{Alg}$ denote the category of simplicial
+$A$-algebras, and put
+\[
+ \mathrm D_\Delta(A\text{-}\mathrm{Alg})=
+ \operatorname{Hot}(A\text{-}\mathrm{Alg})[W^{-1}],
+                                                               \tag{48}
+\]
+where $W$ is the class of quasi-isomorphisms on underlying simplicial
+$A$-modules.
+
+\begin{lemma}[Degreewise free algebra replacements]
+\label{lemma-illusie-I-simplicial-algebra-free-resolution}
+For every simplicial $A$-algebra $B$ there is a functorial
+quasi-isomorphism of simplicial $A$-algebras
+\[
+ Q_A(B)\longrightarrow B                                    \tag{49}
+\]
+such that $Q_A(B)_n$ is a polynomial $A_n$-algebra for every $n$.
+In particular, the underlying simplicial $A$-module of $Q_A(B)$ is
+degreewise free.
+\end{lemma}
+
+\begin{proof}
+Use the free--forgetful adjunction between simplicial objects and
+simplicial $A$-algebras to form the augmented standard resolution
+$P_A(B)\to B$ in an added simplicial direction, and put
+\[
+ Q_A(B)=\Delta P_A(B).
+\]
+The standard resolution has a contracting extra degeneracy after
+forgetting to simplicial objects.  Thus its augmentation is a vertical
+weak equivalence.  The vertical objects underlie simplicial abelian
+objects, whose homotopy objects are their normalized homology objects;
+hence vertical homology is concentrated in degree zero, where the
+augmentation induces $B$.
+The first-quadrant spectral sequence (8), followed by normalized
+Eilenberg--Zilber, shows that the diagonal augmentation (49) is a
+quasi-isomorphism.
+
+In bidegree $(n,n)$ the standard resolution is obtained by iterating
+the free $A_n$-algebra functor.  It is a polynomial $A_n$-algebra on
+an underlying set and hence is free as an $A_n$-module on its monomials.
+This proves the final assertion.
+\end{proof}
+
+\begin{theorem}[Derived tensor product of simplicial algebras]
+\label{theorem-illusie-I-simplicial-derived-tensor-algebras}
+Let $B$ and $C$ be simplicial $A$-algebras.  Over the filtered category
+of pairs of quasi-isomorphisms $P\to B$ and $Q\to C$ in
+$\operatorname{Hot}(A\text{-}\mathrm{Alg})$, the pro-object
+\[
+ ``\!\varprojlim\!''\,P\otimes_AQ                            \tag{50}
+\]
+in $\mathrm D_\Delta(A\text{-}\mathrm{Alg})$ is essentially constant.
+Its value is denoted $B\otimes_A^\ell C$.
+
+If the underlying $A$-module of $P$ is degreewise flat, there is a
+canonical isomorphism
+\[
+ B\otimes_A^\ell C\cong P\otimes_AC;                        \tag{51}
+\]
+symmetrically, a degreewise flat $Q$ gives
+$B\otimes_A^\ell C\cong B\otimes_AQ$.  Consequently
+\[
+ -\otimes_A^\ell-:
+ \mathrm D_\Delta(A\text{-}\mathrm{Alg})\times
+ \mathrm D_\Delta(A\text{-}\mathrm{Alg})
+ \longrightarrow\mathrm D_\Delta(A\text{-}\mathrm{Alg})    \tag{52}
+\]
+is the left derived functor of the ordinary tensor product on the
+homotopy category.
+\end{theorem}
+
+\begin{proof}
+Lemma \ref{lemma-illusie-I-simplicial-algebra-free-resolution} applied
+to the source of any replacement $P\to B$ gives a refinement
+$Q_A(P)\to P\to B$ whose underlying $A$-module is degreewise free.
+Thus degreewise flat algebra replacements are cofinal in each variable.
+
+Suppose $P$ is degreewise flat over $A$.  For every
+quasi-isomorphism $Q\to C$ of simplicial $A$-algebras, Lemma
+\ref{lemma-illusie-I-flat-simplicial-tensor-quasi-isomorphism} gives a
+quasi-isomorphism
+\[
+ P\otimes_AQ\longrightarrow P\otimes_AC.                   \tag{53}
+\]
+These are maps of simplicial $A$-algebras and are compatible with
+common refinements.  Hence (50) is constant in the second variable once
+the first has been replaced by $P$.  The symmetric argument makes it
+constant in the first variable and proves (51).  The common-refinement
+compatibilities identify all these constant values, so (50) is
+essentially constant.  Lemma
+\ref{lemma-illusie-I-localization-derived} now gives the asserted
+left-derived universal property.
+\end{proof}

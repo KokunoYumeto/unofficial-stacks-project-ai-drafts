@@ -1,0 +1,118 @@
+% BEGIN ILLUSIE VOLUME I III 1.1.5
+% Independently written from Illusie I, III 1.1.5, printed pp.155--156.
+\begin{lemma}
+\label{lemma-algebra-extensions-additive}
+Let $A \to B$ be a ring map. For a $B$-module $M$, let
+$\mathcal E_A(B, M)$ be the category of extensions of $A$-algebras
+\[
+0 \to M \to E \to B \to 0
+\]
+with square zero kernel, where morphisms induce the identity on $M$ and
+on $B$. Then the following statements hold.
+\begin{enumerate}
+\item Every morphism in $\mathcal E_A(B, M)$ is an isomorphism.
+\item For $B$-modules $M$ and $N$, pushout along the two projections
+defines an equivalence
+\[
+\mathcal E_A(B, M \oplus N) \longrightarrow
+\mathcal E_A(B, M) \times \mathcal E_A(B, N).
+\]
+\item Fibre product over $B$, followed by pushout along
+$M \oplus M \to M$, $(x, y) \mapsto x + y$, gives
+$\mathcal E_A(B, M)$ the structure of a symmetric monoidal groupoid
+in which every object is invertible. Its unit is the trivial extension
+$M \oplus B$. Consequently, the set of isomorphism classes is an
+abelian group, canonically isomorphic to
+$\Ext^1_B(\NL_{B/A}, M)$.
+\item Pushout along a $B$-linear map $M \to N$, pullback along an
+$A$-algebra map $C \to B$, and restriction of scalars along a ring map
+$A' \to A$ are symmetric monoidal functors on the corresponding
+categories of extensions. In particular, they induce homomorphisms on
+the groups of isomorphism classes.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+A morphism of extensions is an isomorphism on the kernel and quotient;
+it is therefore an isomorphism on the middle terms as well. This proves
+(1).
+
+For (2), a quasi-inverse sends a pair $(E_M, E_N)$ to
+$E_M \times_B E_N$, whose kernel is $M \oplus N$. The projection
+$E_M \times_B E_N \to E_M$ induces a map from its pushout along
+$M \oplus N \to M$ to $E_M$. This map is the identity on the kernel
+$M$ and on the quotient $B$, and hence is an isomorphism by (1). The
+same argument applies to $E_N$. Conversely, the natural map
+\[
+E \longrightarrow
+(\operatorname{pr}_{1*}E) \times_B (\operatorname{pr}_{2*}E)
+\]
+is the identity on the kernel $M \oplus N$ and on $B$, and hence is an
+isomorphism. These isomorphisms are natural.
+
+The operation in (3) is the Baer sum. Its associativity, symmetry, and
+unit constraints are induced by the corresponding canonical
+isomorphisms for fibre products and pushouts. They satisfy the
+coherence identities because the associated maps on the kernels are
+the associativity, symmetry, and unit maps for direct sums of modules.
+Pushout along $-1 : M \to M$ gives an inverse object. Indeed, by
+Lemma \ref{lemma-extensions-of-algebras} and Remark
+\ref{remark-extensions-of-algebras-functorial}, the class of a Baer
+sum is the sum of the corresponding classes in
+$\Ext^1_B(\NL_{B/A}, M)$, and pushout along $-1$ negates that class.
+The same lemma identifies the zero class with $M \oplus B$. This also
+proves the asserted canonical isomorphism of abelian groups.
+
+Pushouts commute with pushouts and fibre products commute with fibre
+products in the constructions above. Hence pushout in the kernel and
+pullback in the quotient preserve the Baer sum and its constraints.
+Equivalently, Remark
+\ref{remark-extensions-of-algebras-functorial} identifies their maps
+on isomorphism classes with the usual homomorphisms between the
+corresponding $\Ext^1$ groups. Finally, regarding an $A$-algebra
+extension as an $A'$-algebra extension does not change any of the
+constructions. This proves (4).
+\end{proof}
+
+\begin{lemma}
+\label{lemma-automorphisms-algebra-extension}
+Let $A \to B$ be a ring map, let $M$ be a $B$-module, and let
+\[
+0 \to M \to E \to B \to 0
+\]
+be an extension of $A$-algebras with square zero kernel. The group of
+automorphisms of this extension is canonically isomorphic to
+$\operatorname{Der}_A(B, M)$. Moreover, the set of $A$-algebra
+splittings $B \to E$ is either empty or is a principal homogeneous
+space under $\operatorname{Der}_A(B, M)$.
+\end{lemma}
+
+\begin{proof}
+If $\varphi$ is an automorphism of the extension and $b \in B$, choose
+a lift $e \in E$ and set
+\[
+D_\varphi(b) = \varphi(e) - e \in M.
+\]
+This is independent of the lift because $\varphi$ is the identity on
+$M$. Since $M^2 = 0$ and the action of $E$ on $M$ factors through $B$,
+the equality $\varphi(ee') = \varphi(e)\varphi(e')$ says exactly that
+\[
+D_\varphi(bb') = bD_\varphi(b') + b'D_\varphi(b).
+\]
+It also follows that $D_\varphi$ is additive and vanishes on $A$.
+Thus $D_\varphi$ is an $A$-derivation. Conversely, an $A$-derivation
+$D : B \to M$ defines an automorphism
+\[
+e \longmapsto e + D(\overline e)
+\]
+of the extension, with inverse obtained from $-D$. These constructions
+are inverse, and composition of automorphisms corresponds to addition
+of derivations.
+
+If $s$ and $t$ are two $A$-algebra splittings, then $t-s : B \to M$
+is an $A$-derivation. Conversely, for a splitting $s$ and an
+$A$-derivation $D$, the rule $b \mapsto s(b)+D(b)$ is another
+splitting. The resulting action is free and transitive whenever a
+splitting exists.
+\end{proof}
+% END ILLUSIE VOLUME I III 1.1.5

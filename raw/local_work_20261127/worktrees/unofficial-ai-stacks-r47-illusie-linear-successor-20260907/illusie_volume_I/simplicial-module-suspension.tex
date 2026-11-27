@@ -1,0 +1,246 @@
+% Independently written from Illusie I, 3.2.1--3.2.1.10, printed pp.63--67.
+% Local labels only. Source snippet for bounded root-chapter composition.
+
+\section{Cone, suspension, paths, and loops for simplicial modules}
+\label{section-illusie-I-simplicial-module-suspension}
+
+Let $\mathcal T$ be a topos and let $A$ be a simplicial ring on
+$\mathcal T$.  Denote the two vertices of $\Delta[1]$ by
+$b=d^0\Delta[0]$ and $a=d^1\Delta[0]$; thus $b$ is the base point used
+below.  All free abelian objects and tensor products are formed in the
+simplicial topos over $\mathcal T$.
+
+\begin{lemma}[The reduced interval and circle]
+\label{lemma-illusie-I-reduced-interval-circle}
+Put
+\[
+ \gamma=
+ \mathbf Z^{(\Delta[1])}/\mathbf Z^{(b)},\qquad
+ \sigma=
+ \mathbf Z^{(\Delta[1])}/
+ \bigl(\mathbf Z^{(b)}+\mathbf Z^{(a)}\bigr).
+\]
+There is a degreewise split exact sequence of simplicial abelian objects
+\[
+ 0\longrightarrow\mathbf Z\xrightarrow{a}\gamma
+ \longrightarrow\sigma\longrightarrow0.                 \tag{1}
+\]
+The object $\gamma$ is simplicially contractible, and normalization gives
+\[
+ N(\gamma)=\bigl(0\longrightarrow\mathbf Z
+       \xrightarrow{\mathrm{id}}\mathbf Z\longrightarrow0\bigr),
+ \qquad
+ N(\sigma)=\bigl(0\longrightarrow\mathbf Z
+       \longrightarrow0\longrightarrow0\bigr),           \tag{2}
+\]
+where the leftmost displayed nonzero term is in homological degree $1$.
+Under (2), the normalization of (1) is the evident short exact sequence.
+\end{lemma}
+
+\begin{proof}
+In simplicial degree $n$, the monotone maps $[n]\to[1]$ form an ordered
+set with $n+2$ elements.  Quotienting its free abelian object by the
+constant map with value $b$ leaves the other $n+1$ maps as a basis for
+$\gamma_n$.  Quotienting also by the constant map with value $a$ gives
+$\sigma_n$.  The class of $a$ therefore gives (1), split in every degree.
+
+The only nondegenerate simplices which survive are the vertex $a$ and the
+identity edge in $\gamma$, and only the identity edge in $\sigma$.  The
+boundary of that edge in $\gamma$ is the class of $a$.  This proves (2)
+directly from the definition of the normal complex.
+
+The maximum map
+\[
+ h:\Delta[1]\times\Delta[1]\longrightarrow\Delta[1],
+ \qquad h(x,t)=\max\{x,t\},
+\]
+is a simplicial homotopy from the identity to the constant map with value
+$b$, and it fixes $b$ throughout.  It consequently descends after taking
+free abelian objects and quotienting by $\mathbf Z^{(b)}$.  The descended
+homotopy contracts $\gamma$ to zero.
+\end{proof}
+
+\begin{lemma}[Cone and suspension]
+\label{lemma-illusie-I-simplicial-module-cone-suspension}
+For a simplicial $A$-module $E$, set
+\[
+ \gamma E=\gamma\otimes_{\mathbf Z}E,
+ \qquad \sigma E=\sigma\otimes_{\mathbf Z}E.
+\]
+There is a functorial degreewise split exact sequence
+\[
+ 0\longrightarrow E\xrightarrow{i_E}\gamma E
+ \longrightarrow\sigma E\longrightarrow0.                 \tag{3}
+\]
+The simplicial $A$-module $\gamma E$ is contractible.  Moreover,
+$(\sigma E)_0=0$, and hence $\pi_0(\sigma E)=0$.
+\end{lemma}
+
+\begin{proof}
+Tensor the degreewise split sequence (1) with $E$.  This proves exactness
+and splitness of (3).  Tensoring the pointed contraction of $\gamma$ with
+$E$ gives an $A$-linear contraction of $\gamma E$.  Finally $\sigma_0=0$
+by its defining quotient, so $(\sigma E)_0=0$ as asserted.
+\end{proof}
+
+\begin{lemma}[Paths ending at zero and loops]
+\label{lemma-illusie-I-simplicial-module-path-loop}
+Let $F$ be a simplicial $A$-module, and let
+$\epsilon_b,\epsilon_a:\SheafHom(\Delta[1],F)\to F$ be evaluation at
+$b$ and $a$.  Define
+\[
+ \varphi F=0\mathbin{\mathop{\times}_{F,\epsilon_b}}
+                 \SheafHom(\Delta[1],F),
+ \qquad
+ \omega F=0\mathbin{\mathop{\times}_{F\times F,
+                 (\epsilon_b,\epsilon_a)}}
+                 \SheafHom(\Delta[1],F).
+\]
+Then $\varphi F$ is contractible, and evaluation at $a$ gives a functorial
+exact sequence
+\[
+ 0\longrightarrow\omega F\longrightarrow\varphi F
+ \xrightarrow{p_F}F\longrightarrow K(\pi_0(F),0)
+ \longrightarrow0.                                        \tag{4}
+\]
+Here $K(\pi_0(F),0)$ is made an $A$-module through the canonical
+augmentation $A\to K(\pi_0(A),0)$.
+\end{lemma}
+
+\begin{proof}
+Precomposition with the pointed contraction $h$ used above contracts every
+path ending at zero toward its zero endpoint.  It therefore contracts
+$\varphi F$.
+
+The endpoint map $p_F$ is a fibration.  Indeed, apply Corollary
+\ref{corollary-illusie-I-internal-hom-restriction-fibration} to
+$\partial\Delta[1]\to\Delta[1]$ and $F\to *$, and then base change the
+resulting two-endpoint restriction map along $0\times F\to F\times F$.
+Its kernel is exactly $\omega F$.  Since $\varphi F$ is
+contractible, $\pi_0(p_F)$ has zero source and cokernel $\pi_0(F)$.
+Proposition
+\ref{proposition-illusie-I-simplicial-module-fibration-criterion}
+identifies the degreewise cokernel of $p_F$ with
+$K(\pi_0(F),0)$, which proves (4).
+\end{proof}
+
+\begin{lemma}[Cone--path and suspension--loop adjunctions]
+\label{lemma-illusie-I-cone-path-adjunctions}
+For simplicial $A$-modules $E,F$ there are functorial isomorphisms
+\[
+ \Mor_{A\text{-}\mathrm{Mod}}(\gamma E,F)
+ \cong\Mor_{A\text{-}\mathrm{Mod}}(E,\varphi F),
+ \qquad
+ \Mor_{A\text{-}\mathrm{Mod}}(\sigma E,F)
+ \cong\Mor_{A\text{-}\mathrm{Mod}}(E,\omega F).           \tag{5}
+\]
+The same formulas hold for the internal simplicial mapping objects and for
+their simplicial groups of global sections.  Thus $\gamma$ is left adjoint
+to $\varphi$, and $\sigma$ is left adjoint to $\omega$.
+\end{lemma}
+
+\begin{proof}
+By Lemma \ref{lemma-illusie-I-simplicial-module-closed}, a map
+$\mathbf Z^{(\Delta[1])}\otimes_{\mathbf Z}E\to F$ is equivalently a map
+$E\to\SheafHom(\Delta[1],F)$.  Such a map factors through the quotient by
+$\mathbf Z^{(b)}\otimes E$ if and only if its transpose has value zero at
+$b$; this is precisely a map $E\to\varphi F$.  Factoring through the
+quotient by both endpoint summands is equivalently a map $E\to\omega F$.
+This proves (5).  Applying the same argument after an arbitrary simplicial
+base change proves the internal versions, and global sections give the last
+version.
+\end{proof}
+
+\begin{lemma}[The comparison diagrams]
+\label{lemma-illusie-I-suspension-loop-comparison}
+Let $\eta_E:E\to\omega\sigma E$ and
+$\varepsilon_F:\sigma\omega F\to F$ be the unit and counit of the second
+adjunction in (5).  There are functorial morphisms of exact sequences
+\[
+\xymatrix{
+0\ar[r]&E\ar[r]^{i_E}\ar[d]_{\eta_E}&
+\gamma E\ar[r]\ar[d]&
+\sigma E\ar[r]\ar[d]^{\mathrm{id}}&0\ar[d]\\
+0\ar[r]&\omega\sigma E\ar[r]&
+\varphi\sigma E\ar[r]^{p_{\sigma E}}&
+\sigma E\ar[r]&0
+}                                                        \tag{6}
+\]
+and
+\[
+\xymatrix{
+0\ar[r]&\omega F\ar[r]\ar[d]_{\mathrm{id}}&
+\gamma\omega F\ar[r]\ar[d]&
+\sigma\omega F\ar[r]\ar[d]^{\varepsilon_F}&0\\
+0\ar[r]&\omega F\ar[r]&
+\varphi F\ar[r]^{p_F}&F\ar[r]&K(\pi_0(F),0)\ar[r]&0.
+}                                                        \tag{7}
+\]
+\end{lemma}
+
+\begin{proof}
+We retain the contraction
+$h:\Delta[1]\times\Delta[1]\to\Delta[1]$ from the first proof.  Its two
+parameter endpoints satisfy
+\[
+ h(-,b)=b,\qquad h(-,a)=\mathrm{id}_{\Delta[1]},
+ \qquad h(b,-)=b.                                       \tag{8}
+\]
+Precomposition by $h$, followed by the tensor--Hom adjunction, gives a
+natural map
+\[
+ \mathbf Z^{(\Delta[1])}\otimes_{\mathbf Z}
+ \SheafHom(\Delta[1],F)\longrightarrow
+ \SheafHom(\Delta[1],F).
+\]
+The last identity in (8) makes this map preserve paths ending at zero; the
+first two identities make its restrictions at $b$ and $a$ respectively the
+zero-endpoint retraction and the identity.  Restricting to $\omega F$ and
+then passing to the quotient by the basepoint summand therefore gives the
+middle vertical arrow in (7).  Passing to the quotient by both endpoint
+summands gives its right vertical arrow.  Under (5) this latter map is the
+counit $\varepsilon_F$.  The endpoint identities prove commutativity, while
+exactness follows from (3) and (4).
+
+For (6), tensor the map of free abelian objects induced by $h$ with $E$ and
+transpose it to
+\[
+ \mathbf Z^{(\Delta[1])}\otimes_{\mathbf Z}E
+ \longrightarrow
+ \SheafHom\bigl(\Delta[1],
+          \mathbf Z^{(\Delta[1])}\otimes_{\mathbf Z}E\bigr).
+\]
+The same three identities (8), first after quotienting by the basepoint and
+then after applying the quotient $\gamma E\to\sigma E$, give the middle
+vertical arrow in (6).  Its left restriction is the unit $\eta_E$ by (5),
+and its right restriction is the identity.  Since
+$\pi_0(\sigma E)=0$, sequence (4) for $\sigma E$ ends in zero, so both rows
+of (6) are short exact.
+\end{proof}
+
+\begin{corollary}[Suspension and loops]
+\label{corollary-illusie-I-suspension-loop-quasi-isomorphisms}
+For every simplicial $A$-module $E$, the unit
+\[
+ E\longrightarrow\omega\sigma E
+\]
+is a quasi-isomorphism.  For every simplicial $A$-module $F$, the counit
+\[
+ \sigma\omega F\longrightarrow F
+\]
+is a quasi-isomorphism if and only if $F$ is connected, that is,
+$\pi_0(F)=0$.
+\end{corollary}
+
+\begin{proof}
+In (6), the middle terms $\gamma E$ and $\varphi\sigma E$ are contractible
+and the right vertical map is the identity.  Exactness of normalization and
+the long exact homology sequences therefore show that the left vertical map
+is a quasi-isomorphism.
+
+If $\pi_0(F)=0$, then (7) is a morphism of short exact sequences.  Its left
+vertical map is the identity and its middle terms are contractible, so the
+same argument shows that $\varepsilon_F$ is a quasi-isomorphism.  Conversely,
+$(\sigma\omega F)_0=0$, hence $\pi_0(\sigma\omega F)=0$.  If
+$\varepsilon_F$ is a quasi-isomorphism, it follows that $\pi_0(F)=0$.
+\end{proof}

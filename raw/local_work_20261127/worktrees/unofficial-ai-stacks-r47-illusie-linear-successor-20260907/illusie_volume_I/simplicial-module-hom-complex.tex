@@ -1,0 +1,207 @@
+% Independently written from Illusie I, 3.1.4, printed pp.59--60.
+% Local labels only. Source snippet for bounded root-chapter composition.
+
+\section{The chain complex of a simplicial module Hom}
+\label{section-illusie-I-simplicial-module-hom-complex}
+
+\begin{definition}
+\label{definition-illusie-I-homological-hom-complex}
+Let $\mathcal T$ be a topos, let $A$ be a commutative ring object of
+$\mathcal T$, and let $K_\bullet,L_\bullet$ be chain complexes of
+$A$-modules.  Their homologically indexed internal Hom complex is
+\[
+ \SheafHom_A^{\mathrm h}(K_\bullet,L_\bullet)_n=
+ \prod_{q\in\mathbf Z}\SheafHom_A(K_q,L_{q+n}),
+\]
+where terms outside the ranges of the complexes are zero and, for a
+homogeneous section $f$ of degree $n$,
+\[
+ \partial(f)=\partial_L\circ f-(-1)^n f\circ\partial_K.
+\]
+Thus the differential lowers degree.  Put
+\[
+ \bigl(\tau^{\mathrm h}_{\geq0}H\bigr)_n=
+ \begin{cases}
+ H_n&n>0,\\
+ \ker(H_0\longrightarrow H_{-1})&n=0,\\
+ 0&n<0.
+ \end{cases}
+\]
+For chain complexes in nonnegative degrees, this is the homological
+reindexing of the usual good truncation $\tau_{\leq0}$ of the cohomological
+Hom complex.  Moreover, after taking global sections,
+\[
+ H_0\Gamma\bigl(\mathcal T,
+   \SheafHom_A^{\mathrm h}(K_\bullet,L_\bullet)\bigr)
+ =\operatorname{Hom}_{\mathrm{Hot}(A)}(K_\bullet,L_\bullet),
+\]
+the group of chain maps modulo chain homotopy.  This is the internal,
+homologically reindexed version of the Hom complex in More Algebra, Section
+\ref{more-algebra-section-hom-complexes}.
+\end{definition}
+
+\begin{lemma}
+\label{lemma-illusie-I-associated-tensor-homotopy-equivalence}
+Let $M,E$ be simplicial $A$-modules, where $A$ is regarded as a constant
+simplicial ring.  Write $s(-)$ for the alternating-face chain complex.  The
+shuffle map induces a functorial chain homotopy equivalence
+\[
+ s(M)\otimes_A s(E)\longrightarrow s(M\otimes_AE).
+\]
+\end{lemma}
+
+\begin{proof}
+In the abelian category of $A$-modules form the bisimplicial object
+\[
+ X_{p,q}=M_p\otimes_AE_q.
+\]
+Its total alternating-face complex is $s(M)\otimes_As(E)$, while the
+alternating-face complex of its diagonal is $s(M\otimes_AE)$.  The displayed
+map is therefore the shuffle map of
+Theorem \ref{theorem-illusie-I-eilenberg-zilber}.  That theorem supplies a
+natural Alexander--Whitney map in the other direction and natural chain
+homotopies from both composites to the appropriate identity.
+\end{proof}
+
+\begin{theorem}
+\label{theorem-illusie-I-simplicial-hom-comparison}
+Let $A$ be a commutative ring object of a topos $\mathcal T$, and let $E,F$
+be simplicial $A$-modules.  The evaluation pairing and the shuffle map give
+the composite
+\[
+ s(E)\otimes_A s(\SheafHom_A(E,F))
+ \longrightarrow
+ s\bigl(E\otimes_A\SheafHom_A(E,F)\bigr)
+ \longrightarrow s(F).
+\tag{\ast}
+\]
+By the tensor--Hom adjunction for complexes, this composite defines a
+natural chain map
+\[
+ \alpha_{E,F}:s(\SheafHom_A(E,F))
+ \longrightarrow
+ \SheafHom_A^{\mathrm h}(s(E),s(F)).
+\]
+It factors uniquely through the good nonnegative truncation, and the induced
+map
+\[
+ \overline\alpha_{E,F}:s(\SheafHom_A(E,F))
+ \longrightarrow
+ \tau^{\mathrm h}_{\geq0}
+ \SheafHom_A^{\mathrm h}(s(E),s(F))
+\tag{\dagger}
+\]
+is a chain homotopy equivalence.
+
+Equivalently, for every nonnegative chain complex $L_\bullet$ of
+$A$-modules, composition with $\alpha_{E,F}$ induces a functorial
+isomorphism
+\[
+ \operatorname{Hom}_{\mathrm{Hot}(A)}
+ \bigl(L_\bullet,s(\SheafHom_A(E,F))\bigr)
+ \longrightarrow
+ \operatorname{Hom}_{\mathrm{Hot}(A)}
+ \bigl(L_\bullet,
+       \SheafHom_A^{\mathrm h}(s(E),s(F))\bigr).
+\tag{\ddagger}
+\]
+\end{theorem}
+
+\begin{proof}
+The ordinary tensor--Hom calculation for complexes works internally in
+$A$-modules: a degree-zero cycle in
+$\SheafHom_A^{\mathrm h}(K,L)$ is a chain map $K\to L$, and currying a
+chain map $P\otimes_AK\to L$ gives a chain map
+$P\to\SheafHom_A^{\mathrm h}(K,L)$.  The signs in
+Definition \ref{definition-illusie-I-homological-hom-complex} are exactly
+the signs which make these operations inverse.  Applying this to $(\ast)$
+constructs $\alpha_{E,F}$.
+
+The source of $\alpha_{E,F}$ vanishes in negative degrees.  In degree zero
+the chain-map identity says that its image is contained in the kernel of
+the differential to degree $-1$.  This proves the unique factorization
+through $\tau^{\mathrm h}_{\geq0}$.
+
+We prove $(\ddagger)$.  By the Dold--Kan theorem, Theorem
+\ref{theorem-dold-kan}, choose a simplicial $A$-module $M$ whose normal
+complex is $L_\bullet$.  The natural normal--degenerate splitting identifies
+$L_\bullet$ with a deformation retract of $s(M)$.  The same splitting and
+the correspondence between simplicial and chain homotopies identify maps
+in the two homotopy categories.  The closed structure from Lemma
+\ref{lemma-illusie-I-simplicial-module-closed} gives an isomorphism of
+simplicial abelian mapping groups
+\[
+ \operatorname{Map}_A\bigl(M,\SheafHom_A(E,F)\bigr)
+ \longrightarrow
+ \operatorname{Map}_A(M\otimes_AE,F).
+\tag{1}
+\]
+Indeed, in simplicial degree $n$ this is the tensor--Hom adjunction applied
+to $A^{(\Delta[n])}\otimes_AM\otimes_AE$.  Hence it also identifies
+components, or equivalently homotopy classes, by Lemma
+\ref{lemma-illusie-I-module-homotopy-classes}.
+
+Under Dold--Kan and the normal--degenerate deformation retract, the right
+side of (1) gives
+\[
+ \operatorname{Hom}_{\mathrm{Hot}(A)}
+ \bigl(s(M\otimes_AE),s(F)\bigr).
+\]
+Precomposition with the homotopy equivalence of Lemma
+\ref{lemma-illusie-I-associated-tensor-homotopy-equivalence} identifies
+this group with
+\[
+ \operatorname{Hom}_{\mathrm{Hot}(A)}
+ \bigl(s(M)\otimes_As(E),s(F)\bigr).
+\]
+The tensor--Hom adjunction for complexes identifies the last group with
+\[
+ \operatorname{Hom}_{\mathrm{Hot}(A)}
+ \bigl(s(M),\SheafHom_A^{\mathrm h}(s(E),s(F))\bigr).
+\]
+Replacing $s(M)$ by its deformation retract $L_\bullet$ gives the target
+of $(\ddagger)$.  The same chain of identifications on the left gives its
+source.  On a simplex, both routes evaluate the curried map after the same
+shuffle.  Associativity of shuffle in Theorem
+\ref{theorem-illusie-I-eilenberg-zilber} therefore shows that the resulting
+bijection is precisely composition with $\alpha_{E,F}$.
+
+Thus $(\ddagger)$ is an isomorphism, naturally in every nonnegative
+$L_\bullet$.  Maps from a nonnegative complex into the full Hom complex
+factor uniquely through its good nonnegative truncation.  Yoneda in the
+homotopy category of nonnegative complexes now says that $(\dagger)$ is an
+isomorphism there.  An isomorphism in a chain-homotopy category is exactly a
+chain homotopy equivalence, which proves the theorem.
+\end{proof}
+
+\begin{corollary}
+\label{corollary-illusie-I-global-simplicial-hom-comparison}
+In the situation of the theorem, let
+\[
+ \operatorname{Map}_A(E,F)=
+ \Gamma(\mathcal T,\SheafHom_A(E,F)).
+\]
+There is a natural chain homotopy equivalence of complexes of abelian groups
+\[
+ s(\operatorname{Map}_A(E,F))
+ \longrightarrow
+ \tau^{\mathrm h}_{\geq0}
+ \operatorname{Hom}_A^{\mathrm h}(s(E),s(F)),
+\]
+where the right hand side is formed from the groups of global $A$-linear
+homomorphisms.
+\end{corollary}
+
+\begin{proof}
+Apply $\Gamma(\mathcal T,-)$ to the homotopy inverse and the two chain
+homotopies furnished by Theorem
+\ref{theorem-illusie-I-simplicial-hom-comparison}.  An additive functor
+preserves the chain-homotopy identities, so no exactness of global sections
+is needed.  Global sections commute with the products and kernel occurring
+in the internal Hom complex and its good truncation, and
+\[
+ \Gamma(\mathcal T,\SheafHom_A(P,Q))=\operatorname{Hom}_A(P,Q).
+\]
+They also commute degreewise with the alternating-face construction.
+Consequently the resulting map is exactly the displayed global comparison.
+\end{proof}

@@ -1,0 +1,161 @@
+% Independently written from Illusie I, 3.0--3.1.1, printed pp.55--57.
+% Local labels only. Source snippet for bounded root-chapter composition.
+
+\section{Simplicial rings and modules}
+\label{section-illusie-I-simplicial-rings-modules}
+
+\begin{definition}
+\label{definition-illusie-I-simplicial-rings-modules}
+Let $\mathcal{C}$ be a site, put $\mathcal{T} = \Sh(\mathcal{C})$, and put
+$\mathcal{S} = \text{Simp}(\mathcal{T})$. A \textit{simplicial ring} on
+$\mathcal{T}$ is a commutative ring object of $\mathcal{S}$. If $A$ is a
+simplicial ring, we write $A\text{-}\mathrm{Mod}$ and
+$A\text{-}\mathrm{Alg}$ for the categories of module and algebra objects
+over $A$ in $\mathcal{S}$. A ring object $\Lambda$ of $\mathcal{T}$ is
+regarded as a constant simplicial ring in this notation.
+
+For $X \in \mathcal{S}$, let $\mathbf{Z}^{(X)}$ denote the free abelian
+object of $\mathcal{S}$ on $X$, and set
+$$
+A^{(X)} = A \otimes_{\mathbf{Z}} \mathbf{Z}^{(X)}.
+$$
+Thus $A^{(X)}$ is the free $A$-module on $X$.
+\end{definition}
+
+\begin{lemma}
+\label{lemma-illusie-I-simplicial-module-closed}
+In the situation of
+Definition \ref{definition-illusie-I-simplicial-rings-modules}, the category
+$A\text{-}\mathrm{Mod}$ is a closed symmetric monoidal category. In
+particular, for $E,F \in A\text{-}\mathrm{Mod}$ there is an internal
+$A$-module $\SheafHom_A(E,F)$. For $U \in \mathcal{T}$ and $n \geq 0$ it
+is characterized degreewise by
+$$
+\Mor_{\mathcal{T}}(U,\SheafHom_A(E,F)_n)
+=
+\Mor_{A\text{-}\mathrm{Mod}}
+\left(
+\mathbf{Z}^{(U \times \Delta[n])}\otimes_{\mathbf{Z}}E,F
+\right).
+$$
+There are functorial isomorphisms
+$$
+\SheafHom_A(L\otimes_A M,N)
+\longrightarrow
+\SheafHom_A(L,\SheafHom_A(M,N))
+$$
+and
+$$
+\Mor_{A\text{-}\mathrm{Mod}}(L\otimes_A M,N)
+=
+\Mor_{A\text{-}\mathrm{Mod}}(L,\SheafHom_A(M,N)).
+$$
+
+For $X \in \mathcal{S}$ and $E \in A\text{-}\mathrm{Mod}$, the mapping
+object $\SheafHom(X,E)$ has a natural $A$-module structure, and there are
+functorial isomorphisms
+$$
+\SheafHom_A(A^{(X)},E)
+\longrightarrow
+\SheafHom(X,E)
+$$
+and
+$$
+\Mor_{A\text{-}\mathrm{Mod}}(A^{(X)},E)
+=
+\Mor_{\mathcal{S}}(X,E).
+$$
+Consequently, for $M,N \in A\text{-}\mathrm{Mod}$ there is a functorial
+isomorphism
+$$
+\Mor_{A\text{-}\mathrm{Mod}}(A^{(X)}\otimes_A M,N)
+=
+\Mor_{A\text{-}\mathrm{Mod}}(M,\SheafHom(X,N)).
+$$
+\end{lemma}
+
+\begin{proof}
+By Lemma \ref{lemma-illusie-I-simplicial-sheaves-topos}, the category
+$\mathcal{S}$ is the topos of sheaves on the product site used there.
+Therefore the tensor product and internal hom for $A$-modules are the usual
+ones for modules in a ringed topos. Sites Modules, Lemma
+\ref{sites-modules-lemma-internal-hom-adjoint-tensor} gives the two
+tensor--hom isomorphisms.
+
+Free abelian sheaves and extension of scalars show that
+$X \mapsto A^{(X)}$ is left adjoint to the forgetful functor from
+$A$-modules to $\mathcal{S}$; see Sites Modules, Definition
+\ref{sites-modules-definition-free-abelian-sheaf-on} and Lemmas
+\ref{sites-modules-lemma-obvious-adjointness-sheaves} and
+\ref{sites-modules-lemma-internal-hom-adjoint-tensor}. The action on
+$\SheafHom(X,E)$ is the transpose of the composite
+$$
+A \times \SheafHom(X,E) \times X
+\longrightarrow A \times E \longrightarrow E.
+$$
+
+For any $Z \in \mathcal{S}$, the preceding adjunctions give
+\begin{align*}
+\Mor_{\mathcal{S}}(Z,\SheafHom_A(A^{(X)},E))
+&=
+\Mor_{A\text{-}\mathrm{Mod}}
+(A^{(Z)}\otimes_A A^{(X)},E) \\
+&=
+\Mor_{A\text{-}\mathrm{Mod}}(A^{(Z\times X)},E) \\
+&=
+\Mor_{\mathcal{S}}(Z\times X,E) \\
+&=
+\Mor_{\mathcal{S}}(Z,\SheafHom(X,E)).
+\end{align*}
+The Yoneda lemma proves the asserted internal-hom isomorphism. The ordinary
+free-module adjunction and the final displayed isomorphism follow from it and
+the tensor--hom adjunction.
+
+Finally, Lemma \ref{lemma-illusie-I-simplicial-sheaves-topos} and the
+free-module adjunction give
+\begin{align*}
+\Mor_{\mathcal{T}}(U,\SheafHom_A(E,F)_n)
+&=
+\Mor_{\mathcal{S}}(U\times\Delta[n],\SheafHom_A(E,F)) \\
+&=
+\Mor_{A\text{-}\mathrm{Mod}}
+(A^{(U\times\Delta[n])}\otimes_A E,F).
+\end{align*}
+The canonical isomorphism
+$$
+A^{(U\times\Delta[n])}\otimes_A E
+=
+\mathbf{Z}^{(U\times\Delta[n])}\otimes_{\mathbf{Z}}E
+$$
+gives the degree formula in the statement.
+\end{proof}
+
+\begin{lemma}
+\label{lemma-illusie-I-simplicial-algebra-mapping-objects}
+In the situation of
+Definition \ref{definition-illusie-I-simplicial-rings-modules}, let
+$X \in \mathcal{S}$.
+\begin{enumerate}
+\item If $B$ is an $A$-algebra, then $\SheafHom(X,B)$ has a natural
+$A$-algebra structure.
+\item If $B \to C$ is a morphism of $A$-algebras, then
+$$
+\SheafHom(X,B/C)
+=
+\SheafHom(X,B)\times_{\SheafHom(X,C)} C,
+$$
+where $C \to \SheafHom(X,C)$ is the constant-map morphism, has a natural
+structure of $A$-algebra over $C$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The functor $\SheafHom(X,-)$ is right adjoint to $-\times X$ and hence
+preserves limits by Categories, Lemma
+\ref{categories-lemma-adjoint-exact}. Thus the multiplication, unit, and
+$A$-algebra structure maps of $B$ induce pointwise operations on
+$\SheafHom(X,B)$ satisfying the same identities. In the second case the two
+maps to $\SheafHom(X,C)$ and the constant-map morphism are morphisms of
+$A$-algebras. Their fibre product in $A$-algebras is the displayed object,
+and its projection to $C$ is an $A$-algebra morphism.
+\end{proof}

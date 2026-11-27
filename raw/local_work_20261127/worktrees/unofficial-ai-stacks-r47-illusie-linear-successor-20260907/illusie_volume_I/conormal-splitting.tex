@@ -1,0 +1,47 @@
+% BEGIN ILLUSIE VOLUME I III 1.1.6
+% Independently written from Illusie I, III 1.1.6, printed pp.156--158.
+\begin{lemma}
+\label{lemma-square-zero-extension-split-conormal}
+Let $R \to S$ be a ring map and let $\alpha : S \to S'$ be a
+surjective $R$-algebra map with kernel $I$. Assume that $I^2 = 0$.
+Then $\alpha$ has a right inverse as an $R$-algebra map if and only if
+the canonical sequence
+$$
+0 \longrightarrow I \longrightarrow
+\Omega_{S/R} \otimes_S S' \longrightarrow
+\Omega_{S'/R} \longrightarrow 0
+$$
+is split exact.
+\end{lemma}
+
+\begin{proof}
+If $\alpha$ has an $R$-algebra right inverse, this follows from
+Lemma \ref{lemma-differential-seq-split}, since $I/I^2 = I$.
+
+Conversely, let
+$$
+\tau : \Omega_{S/R} \otimes_S S' \longrightarrow I
+$$
+be a left inverse to the first arrow. Let
+$\overline{\text{d}} : S \to \Omega_{S/R} \otimes_S S'$ be the
+universal derivation followed by base change and set
+$D = \tau \circ \overline{\text{d}}$. Viewing $I$ as an $S$-module
+via $\alpha$, the map $D : S \to I$ is an $R$-derivation, and
+$D|_I = \operatorname{id}_I$. Hence the rule
+$$
+\beta(\alpha(s)) = s - D(s)
+$$
+defines a well-defined additive map $\beta : S' \to S$ which fixes $R$
+and maps $1$ to $1$. For $s, t \in S$, we have
+\begin{align*}
+\beta(\alpha(s))\beta(\alpha(t))
+& = (s - D(s))(t - D(t)) \\
+& = st - sD(t) - tD(s) \\
+& = st - D(st) \\
+& = \beta(\alpha(st)).
+\end{align*}
+Here the second equality uses $I^2 = 0$ and the third uses the
+Leibniz rule. Thus $\beta$ is an $R$-algebra map, and
+$\alpha \circ \beta = \operatorname{id}_{S'}$.
+\end{proof}
+% END ILLUSIE VOLUME I III 1.1.6
