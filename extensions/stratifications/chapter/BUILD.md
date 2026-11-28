@@ -1,188 +1,91 @@
-# Building Stratifications and Infinitesimal Crystals
+# Build of the revised chapter
 
-This chapter is an extension of the supplied Stacks Project source tree,
-identified in the input as commit `a04446e`. Build it inside that tree with
-its Makefile. The deliverable does not redistribute the Stacks source or
-any of the supplied papers.
+The chapter was built inside the supplied Stacks source at commit `a04446e`,
+using that tree's own `Makefile`. The working copy was outside this return.
+Only four registration/build files were changed: `Makefile`, `tags/Makefile`,
+`preamble.tex`, and `chapters.tex`. The precise changes are in
+`integration.patch`; the changed `chapters.tex` is supplied as one file.
+The extension has its own bibliography. The original `my.bib`, tag registry,
+and all 117 other original top-level TeX files were verified unchanged.
+No Stacks tag was minted.
 
-## Required inputs and tools
+The pinned documentation also mentions `scripts/fix_titles_refs.py`, which
+is absent from the supplied tree. Its `scripts/functions.py` obtains the
+chapter list dynamically from `Makefile` (function `list_text_files`, lines
+197–213); there is no additional hard-coded chapter list to modify there.
 
-Keep the original `STACKS_EXT_01.zip` available. Its `stacks/` directory
-supplies the document class, preamble, original chapter sources,
-bibliography infrastructure, scripts and tag registry. Use that pinned
-source tree when reproducing the reference numbers and source receipts.
-The final ZIP supplies the new chapter, its separate bibliography and the
-registration changes.
+## Commands actually run
 
-A normal TeX Live installation needs pdfLaTeX, BibTeX, the AMS classes and
-fonts, Latin Modern, Xy-pic, hyperref/xr-hyper and the packages loaded by
-the Stacks preamble. GNU Make and Python 3 are also required. Poppler's
-`pdfinfo`, `pdftotext` and `pdftoppm` are used for the recorded PDF checks.
-The source-locator inspection helper additionally uses PyMuPDF (`fitz`).
-No optional package omitted from a literature locator build is omitted
-from the chapter or the Stacks preamble.
-
-## Install the extension
-
-In the following commands, start in the unpacked final ZIP and replace
-the source path with the location of `stacks/` from the supplied input.
-Use an isolated working copy of the pinned tree if it already contains
-other work.
+The working directory was `/workspace/scratch/7f08ef55b6af`. The original
+archive had already been extracted once to `input`. The supplied bootstrap
+was read and reused from the attachment, without copying it into this return:
 
 ```bash
-STACKS_EXT_PACKAGE="$PWD"
-STACKS_EXT_SOURCE="/absolute/path/to/unpacked-input/stacks"
-python3 "$STACKS_EXT_PACKAGE/programs/integrate_chapter.py" \
-  "$STACKS_EXT_SOURCE" "$STACKS_EXT_PACKAGE/chapter"
+python input/previous/STACKS_EXT_01_final/programs/bootstrap_tex_environment.py /workspace/scratch/7f08ef55b6af/work/tex-runtime
+python STACKS_EXT_01_LIBRARY_final/programs/build_chapter.py --input input --work work/stacks
 ```
 
-The integration program is idempotent. It:
-
-1. Copies `stratifications.tex` and `stratifications.bib` into `stacks/`.
-2. Places `stratifications` immediately after `crystalline` in the
-   Makefile chapter lists and the visible `chapters.tex` list, and
-   recomputes every subsequent enumeration reset from the actual item count.
-3. Registers the chapter's external references in `preamble.tex`.
-4. Adds the new bibliography dependency and optional tagged-build copy
-   rule while keeping `my.bib` unchanged.
-5. Writes the changed `chapters.tex` into the deliverable's chapter
-   directory and records the registration changes as `integration.patch`.
-
-To regenerate the full integration patch directly against the original
-input bytes, pass `--baseline-zip /absolute/path/to/STACKS_EXT_01.zip`.
-This optional argument reads only the four registration files from the
-archive and writes their changes; it does not extract or return an
-unchanged source copy. The supplied patch already records the complete
-final integration.
-
-The patch is supplied for review. The integration program is the
-reproducible installation route; applying the patch again after running
-the program is unnecessary. No original mathematical statement or proof
-is edited. The Stacks `tags/tags` file is unchanged, and no new tags are
-invented or assigned. Assignment in the edition's own namespace remains
-part of its later deduplication process. The modified Stacks registration
-files retain their original licence; the new chapter text is CC0-1.0.
-
-The pinned `scripts/functions.py` reads the chapter list from the
-Makefile, so it needs no separate edit. The documentation's historical
-`fix_titles_refs.py` filename is absent from the supplied tree; no
-replacement source file is fabricated.
-
-## Build with a normally configured TeX installation
+The builder ran this exact command in
+`/workspace/scratch/7f08ef55b6af/work/stacks`, with the environment recorded by
+the bootstrap:
 
 ```bash
-cd "$STACKS_EXT_SOURCE"
-make -j1 \
-  FOO_LATEX='pdflatex -interaction=nonstopmode -halt-on-error' \
-  PDFLATEX='pdflatex -interaction=nonstopmode -halt-on-error' \
-  stratifications.pdf
+make -j1 'FOO_LATEX=/workspace/scratch/7f08ef55b6af/work/tex-runtime/pdflatex-local -interaction=nonstopmode -halt-on-error' 'PDFLATEX=/workspace/scratch/7f08ef55b6af/work/tex-runtime/pdflatex-local -interaction=nonstopmode -halt-on-error' stratifications.pdf
 ```
 
-The single requested target is `stratifications.pdf`. The project's own
-rules create the required chapter auxiliaries, run BibTeX for the
-extension, and run the final pdfLaTeX passes. They also create the index
-and licence auxiliaries required by the chapter list. A fresh build can
-therefore take several minutes.
+The project's PDF target itself runs the two final LaTeX passes. The first
+invocation populated all external chapter auxiliary files. The same builder
+was rerun after integration, after correction of the three overfull lines,
+after the clarification of the Tonini–Zhang morphism, and after the final
+Saavedra Rivano and Bhatt/Langer–Zhang source-credit revisions. The final
+`stratifications.log` and `stratifications.blg` have no undefined reference
+or citation, no rerun warning, no BibTeX warning, and no overfull box.
 
-Use a serial initial build. In this run, a parallel first pass let
-xr-hyper read another engine's partially written auxiliary file and
-failed with `File ended within \read`. The serial Makefile retry
-succeeded. First-pass undefined-reference messages are expected before
-auxiliaries and the bibliography exist; the final chapter log is the
-one checked for resolution.
+The resulting chapter has 27 pages. Every page of the final delivered PDF
+was rendered and visually inspected in nine consecutive three-page sheets.
+The complete repeat inspection after the final source-credit revisions
+supersedes the earlier render hashes. See
+`../reviews/pdf_visual_review_this_run.md`.
 
-The bibliography declaration is `\bibliography{stratifications}` with
-`amsalpha`. All six cited bibliography entries are in the chapter's own
-file. The Stacks `my.bib` is neither replaced nor supplemented in place.
+## Reproduce from the delivered source
 
-## Local environment fallback used in this run
+Keep the extracted original attachment as `input` beside this return, then
+run the builder above, or supply absolute `--input` and `--work` paths. The
+builder creates a separate working copy when needed, applies only its
+recorded registration edits, copies this chapter and its bibliography, and
+uses the attached bootstrap if no runtime receipt is present. It verifies
+unchanged original source files after the build.
 
-The available pdfTeX executable initially lacked a working format/font
-search setup. The supplied original helper creates the format and font
-map only in scratch, using the already installed TeX trees. It makes no
-system installation changes and downloads no TeX packages.
-
-For a Debian-style installation with the same installed trees, run:
+Reconstruction of this chapter from the original chapter and the new
+revision fragments is also recorded:
 
 ```bash
-STACKS_EXT_RUNTIME="/absolute/path/to/scratch/tex-environment"
-python3 "$STACKS_EXT_PACKAGE/programs/bootstrap_tex_environment.py" \
-  "$STACKS_EXT_RUNTIME"
-STACKS_EXT_ENGINE="$STACKS_EXT_RUNTIME/pdflatex-local"
-cd "$STACKS_EXT_SOURCE"
-python3 "$STACKS_EXT_PACKAGE/programs/run_tex_environment.py" \
-  "$STACKS_EXT_RUNTIME" -- \
-  make -j1 \
-  "FOO_LATEX=$STACKS_EXT_ENGINE -interaction=nonstopmode -halt-on-error" \
-  "PDFLATEX=$STACKS_EXT_ENGINE -interaction=nonstopmode -halt-on-error" \
-  stratifications.pdf
+python STACKS_EXT_01_LIBRARY_final/programs/check_reproduction.py --input input --work work/reproduction_trial
 ```
 
-`run_tex_environment.py` applies the same search environment to Make and
-its BibTeX subprocess. Using only the engine wrapper would leave the
-Makefile's literal `bibtex` invocation with the original broken search
-paths. The helper was checked to resolve the installed `amsalpha.bst`.
-The fallback's installed-tree paths are explicit in its source; use the
-normal build above on a differently configured installation.
+This runs the integration and final editorial programs in a temporary tree.
+It reproduced both delivered `stratifications.tex` and `stratifications.bib`
+byte-for-byte. The first check found one unpropagated editorial clarification;
+the clarification was integrated, reread, rebuilt, and the check then passed.
+The diagnostic diff is retained as execution history, not an outstanding
+failure. See `../program_outputs/reproduction.json`.
 
-The final successful Makefile invocation in this workspace was:
+PDF byte hashes identify the inspected render, not a promise that a later
+TeX run will reproduce time-dependent PDF metadata byte-for-byte.
 
-```bash
-cd /workspace/scratch/9a7f310d8572/work/stacks
-python3 /workspace/scratch/9a7f310d8572/deliverable/programs/run_tex_environment.py \
-  /workspace/scratch/9a7f310d8572/tmp/tex-environment -- \
-  make -j1 \
-  'FOO_LATEX=/workspace/scratch/9a7f310d8572/tmp/tex-environment/pdflatex-local -interaction=nonstopmode -halt-on-error' \
-  'PDFLATEX=/workspace/scratch/9a7f310d8572/tmp/tex-environment/pdflatex-local -interaction=nonstopmode -halt-on-error' \
-  stratifications.pdf \
-  > /workspace/scratch/9a7f310d8572/tmp/chapter-final-make.log 2>&1
-```
+## Output records
 
-It produced an 18-page PDF. At the recorded build-metadata check,
-`stratifications.log` contained no undefined references, undefined
-citations, overfull boxes or warnings. BibTeX used six entries and
-reported zero warnings. The mathematical, source, record and visual
-checks are documented separately; compilation is not evidence that a
-mathematical assertion is true.
+- `../program_outputs/build_receipt.json`: exact Makefile command, source
+  identity, and unchanged-source checks for the final build.
+- `../program_outputs/make.log`: final build output.
+- `../program_outputs/make-initial.log`: initial auxiliary-file build output.
+- `stratifications.log`, `stratifications.blg`, and `stratifications.bbl`:
+  final LaTeX/BibTeX logs and generated bibliography.
+- `../program_outputs/tex_environment.json`: the executed bootstrap receipt.
+- `../program_outputs/pdf_render_receipt.json`: final page-rendering receipt.
+- `../program_outputs/reproduction.json`: exact reconstruction commands and
+  comparison hashes.
 
-## PDF and record checks
-
-The final chapter must pass all of the following checks:
-
-- Every internal and external reference and every citation resolves in
-  the final engine log.
-- No overfull box exceeds 2 points.
-- Every page of the final PDF is rendered and visually inspected.
-- The chapter's labels, records, check-event links and index-staging
-  locations agree with the final source.
-- All supplied mathematical source files and the Stacks tag registry
-  remain unchanged.
-
-The rendering commands used for inspection have the form:
-
-```bash
-pdfinfo stratifications.pdf
-pdftotext -layout stratifications.pdf /absolute/path/to/scratch/chapter.txt
-pdftoppm -r 105 -png stratifications.pdf /absolute/path/to/scratch/page
-```
-
-Generated page images and text extractions are scratch inspection aids.
-The release supplies the chapter PDF, not the rendered source-library
-pages or any third-party paper PDFs.
-
-## Computational and source-locator programs
-
-`programs/COMMANDS.md` inventories the original programs, actual command
-forms, output paths and failed attempts. The finite computations check
-specific algebraic identities and bounded cases. The universal
-mathematical statements are justified by their proofs and proof reviews,
-not by those finite enumerations.
-
-The literature locator builds have their own limitations. Ben-Zvi--Nevins
-compiled from the unmodified attached source. Jiang and Tonini--Zhang
-required declared scratch-only missing-package omissions and EC-metric /
-Latin-Modern-outline substitutions. The latter PDFs are documented
-locator aids; they are not presented as unchanged publisher PDFs.
-Those substitutions are unnecessary for this Stacks chapter. See
-`reviews/tex_bootstrap_and_source_locators.md` and the associated JSON
-receipts for exact changes, hashes and page locators.
+The supplied sources, downloaded papers, scans, and their extracts are not
+included. Their precise reading addresses and fetched-byte hashes are in
+the literature map, source manifest, and review receipts.

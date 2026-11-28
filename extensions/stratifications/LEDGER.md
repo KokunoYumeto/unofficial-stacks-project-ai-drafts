@@ -1,142 +1,111 @@
-# STACKS_EXT_01 work ledger
+# STACKS_EXT_01_LIBRARY — final work ledger
 
-## Run identity and start
+Run started 28 November 2026 in Europe/Berlin; host UTC
+2026-11-27T23:23:46.139588+00:00. Final content validation completed
+2026-11-28T00:25:19.637867+00:00; this ledger was finalized immediately
+afterwards. Model: GPT-6 Astra Pro; effort not exposed.
 
-- Start: 2026-11-27 19:42 UTC (20:42 Europe/Berlin).
-- Model: GPT-6 Astra Pro. The effort setting is not exposed; no numeric or
-  named effort level is inferred. Run: STACKS_EXT_01.
-- Inputs: the supplied STACKS_EXT_01.zip and attached task prompt. The ZIP
-  was extracted exactly once into `work/`. No earlier conversation used.
-- Stacks baseline: supplied commit a04446e. Original mathematical text is
-  read-only. Only registration/build files may be changed.
-- Three separate workers received the clean statement-only packet before
-  any manuscript proofs were read in their contexts: comparison theorems;
-  both counterexamples; Frobenius and cusp results. They must freeze their
-  own reconstructions before manuscript comparison. These are checks by
-  separate instances of the same model, not checks by another model family.
+The original archive was extracted once to `../input`. The attached prompt,
+chapter, records, reviews, intake and source catalogue supplied the task;
+no earlier conversation was used as evidence. Source PDFs, scans and extracts
+remain outside the return. The old records are historical evidence, not
+substitutes for current checks.
 
-## Initial gates
+The initially full-history draft workers were interrupted before being
+counted as independent checkers. The three counted reconstruction workers
+began with fresh statement-only contexts. Their frozen reports identify
+exposure boundaries and subsequent unblinding. All are instances of the
+same model, rather than human reviewers or formal proof systems.
 
-1. Coherent comparison: verify Jiang's exact derived comparison and the
-   ordinary degree-zero passage, completed full faithfulness, and arbitrary
-   small/big test extension.
-2. Flat comparison: check derived discreteness and flatness without finite
-   generation and without commuting arbitrary tensor products with limits.
-3. Frobenius comparison: verify arbitrary base descent and purity scope.
-4. Counterexamples: reconstruct compatible sections and a nonzero finite
-   witness independently; recompute the algebra with original programs.
-5. Cusps: check Frobenius factorization, flatness and exact relationship to
-   Ben-Zvi--Nevins, including whether a result is already in Stacks.
-6. Edition integration: map all thirteen items, give all added units records,
-   compile using the original Makefile, resolve references, inspect every
-   final PDF page, and perform expert and reader passes.
+## Final gates
 
-## Timing
+| Item | State | Final evidence |
+|---|---|---|
+| Original chapter, intake and prior reviews | complete | All 38 original units read; historical evidence retained with its actual provenance. |
+| Main mathematical comparisons | complete | Complete derivation and printed-proof comparisons, with separate statement-only reconstructions; no original theorem refuted or narrowed. |
+| Seven main statement-only attacks | complete | Coherent, flat, characteristic-p divided, cusp, two counterexamples, and the added smooth lifted-Frobenius theorem; frozen independent reports and subsequent audits. |
+| Computational assertions | complete | Three newly written exact finite programs passed, with their finite scope stated. |
+| Scoped literature reading and map | complete | 116 audited source-table rows yield 182 genuine relations plus one coverage-only row; 170 atomic source entries; 98 chapter citation occurrences checked. |
+| Catalogue, dossiers and later source leads | complete | All 23 catalogue entries accounted for; actual discovery and exclusion decisions in the corpus report. The 92-entry further-reading list is not misrepresented as 92 books read. |
+| Revision | complete | All 38 original labels retained, eight added units; final source 1,853 lines, SHA-256 422bad353ef7f25dba64593b67af450e448ca9dcde759fdbece6f66d2b2e8564. |
+| Build | complete | Pinned Makefile, 27 pages, every reference resolved, no overfull box; original mathematical source, bibliography and tags unchanged. |
+| Expert, reader and visual assessment | complete | Whole chapter read in both roles; final source-sensitive follow-ups; all 27 pages of the exact final PDF inspected again. |
+| Direct Stacks dependencies | complete | All 40 external labels supported by actual current-run reading receipts. |
+| Errata | complete | Eleven carried Stacks rows preserved; three literature corrections separately justified and version-qualified. |
+| Unit records | complete | 46 records, 13 distinct original paper statements mapped; 445 events comprising the exact old 180 rows and 265 current rows; deterministic regeneration passed. |
+| Index | complete | Six exact-schema tables; 259 entries, 486 links and 732 check rows; all 182 literature relations represented; isolated reproduction passed. |
+| Final consistency validation | complete | All eight structural/evidence gates pass in `program_outputs/release_validation.json`; no unresolved package-content blocker. |
+| Archive and delivery | release step | `package_release.py --final` seals these validated files with an exact-byte manifest and integrity check; the accompanying delivery confirms the resulting ZIP was saved. |
 
-Checkpoint 01 is due at approximately 20:27 UTC, and subsequent immutable
-checkpoints every 45 minutes while work continues. No checkpoint is made
-at other times. The first progress-gate review is due at 22:42 UTC; hourly
-thereafter. A final deliverable is separate from the checkpoint schedule.
+## Mathematical gates reached
 
-## Initial inventory (first work phase)
+The qualified Grothendieck §1.8 assertion is supplied by the ordinary
+graph-descent, derived-lifting, degree-zero extraction and arbitrary-test
+arguments. Jiang's derived equivalence is an explicitly credited imported
+theorem with its hypotheses checked. The arbitrary-flat variant has its
+separate nilpotent Tor-amplitude argument. No asserted proof step remains
+undecided.
 
-All thirteen statements and their index identities are mapped in UNITS.tsv.
-The supplied source map is the identity on the 551-line paper. Prior checks
-are retained as prior evidence, not credited as checks by this run. The
-available TeX Live and Poppler tools support the requested build and visual
-inspection. No main mathematical gate has yet been certified complete.
+The characteristic-p construction is checked over arbitrary bases and all
+nilpotent tests; purity is used for the separate stratification descent.
+Cartier descent along one Frobenius is distinguished from an infinite
+divided system. The smooth nilpotent lifted theorem retains precisely
+the base-ideal and lifting hypotheses of Berthelot's result. A nonsmooth
+mixed-characteristic extension is not asserted.
 
-## 2026-11-27 20:22 UTC: mathematical and source gates closed
+The finite-local-freeness input is credited to Saavedra Rivano (1972), VI,
+Section 1.2.1, printed page 314, over an arbitrary field, with no smoothness
+condition. The later Berthelot–Ogus and Tonini–Zhang formulations retain
+their credit. Bhatt's h-descent theorem, read in the proof reproduced by
+Langer–Zhang, is confined to finite locally free absolute-Frobenius divided
+objects. It is not used to infer the arbitrary-module homeomorphism lemma.
 
-All13 paper items now have complete chapter renderings and current-run
-checks. The chapter has38 labeled units, including26 formal units and
-12 section labels. The units table retains prior checks as prior evidence.
+Both nonfaithfulness examples define natural sections on every test and
+are detected on an explicit square-zero thickening. They rule out the
+stated unrestricted extensions. Further sufficient geometric/base
+hypotheses and a nonsmooth mixed-characteristic comparison remain research
+questions. The two index TODO rows concern those future investigations,
+not missing work in this return.
 
-The three statement-only reconstructions were frozen before manuscript
-comparison: counterexamples at19:44:32 UTC, Frobenius/cusps at19:48:12 UTC,
-and coherent/flat comparison at19:48:53 UTC. Their immutable reports and
-hashes are recorded in CHECK_EVENTS.tsv. The six main statements received
-independent reconstructions by separate instances of this same model.
-The subsequent targeted comparisons found no false paper statement.
+## Revisions after the checkpoint
 
-The coherent/flat gate is closed by completed ordinary Hom descent, the
-exact Jiang derived input, the existing Stacks upper-bound result0H82,
-the H0 edge identification from061Z, and the explicit arbitrary-test
-equivalence. No arbitrary tensor/inverse-limit commutation is assumed.
-The flat case uses existing nilpotent Tor-amplitude detection0H75 and0654.
-The full test-enlargement proof also passed a separate edge-case audit.
+After checkpoint 01, the remaining exact source locators and index edges
+were reconciled. Two late primary-source leads were resolved by reading
+the Saavedra Rivano book and the reproduced Bhatt theorem. Their credits
+were integrated, the redundant proof of the known field input was removed,
+and the affected text was checked in both reading roles. The final source
+and bibliography were reconstructed byte for byte, rebuilt, and all pages
+were inspected. Records and index were then regenerated and independently
+validated against the frozen source and map.
 
-The Frobenius gate is closed by finite-free polynomial thickenings,
-explicit nilpotence bounds, checked descent transitions, and recovery on
-every arbitrary test. Pure descent is the exact Stacks theorem08XA.
-The cusp gate uses the existing0CNF power criterion and the published
-Ben-Zvi--Nevins equivalence for ordinary stratifications; its arbitrary
-quasi-coherent scope was checked. The field gate uses the exact
-Tonini--Zhang finite-presentation conventions and perfect-closure cover.
-Both counterexamples have compatible sections on all tests and a
-nonzero finite square-zero detector; the smallest characteristic is
-worked out. Five original arithmetic programs were reexecuted by root.
+## Checkpoint schedule and immutable receipt
 
-Both complete textual readings finished, and the reported editorial
-corrections were applied. The final placement audit replaced the duplicate
-nilpotent-connectivity proof by citations to existing Stacks results.
-All36 external Stacks references and six outside-source groups have
-metadata receipts, exact locators and source hashes. Source locator-build
-limitations are explicitly documented; no failed fetch is treated as read.
+The first 45-minute checkpoint was due at
+2026-11-28T00:08:46.139588Z. It was created at
+2026-11-28T00:09:05.344823Z and successfully saved. No checkpoint was made
+before that due time or at an extra unscheduled time.
 
-The TeX environment required a scratch-local format/font configuration.
-The first parallel auxiliary build encountered an xr-hyper race; a serial
-retry produced115 original auxiliaries successfully. The chapter builds
-with the original Makefile, its own bibliography, and four registration
-file changes. A page review found and fixed the introduced chapter-list
-reset bug. The source math and official tag registry remain untouched.
+- Filename: `STACKS_EXT_01_LIBRARY_checkpoint_01.zip`.
+- Size: 1,803,897 bytes; 94 archived files.
+- SHA-256: `0d9bf205d6d920b3abb1ba9f1f991e73ad0275cd81fcc7d979776266265b6ec6`.
+- Saved file identity: `libfile_fde3_f-bec338dc83648191ad6233934c5c2627_c6789dc4b4d481919ad633aabe6d84d0`.
 
-Current delivery gates: final PDF page inspection and final registry/payload
-validation are being completed; source and mathematical gates are closed.
-The most recent build has18 pages and no unresolved references or
-overfull boxes. The final build/review receipts will identify its exact
-source and PDF hashes. The errata table records11 corrections across six
-Stacks tags, including a false printed unconditional clause07KQ(4) and
-its corrected conditional form. No chapter theorem depends on that clause.
+That checkpoint was not overwritten, renamed or deleted. It is not copied
+into this return. The second checkpoint would fall at
+2026-11-28T00:53:46.139588Z; the final release is prepared before that time.
+The three-hour progress review would be due around 02:23:46Z and was not
+reached. No stagnation-stop condition occurred.
 
-No45-minute checkpoint was yet due at this entry. Checkpoint01 remains
-due at20:27 UTC if work continues; no off-schedule checkpoint is made.
-The three-hour progress review has not been reached.
+## Reuse and audit
 
-## 2026-11-27 20:25 UTC: final delivery gates closed
+There is no unfinished chapter task to resume. Exact rebuild,
+reconstruction, source-audit and table-assembly commands are in
+`COMMANDS.md` and `chapter/BUILD.md`. Preserve the original attachment
+beside this return when rerunning programs that read it. Historical
+record locations remain relative to that historical return, as their
+unchanged provenance requires; current locations refer to this package.
 
-Every final PDF page has been displayed and inspected. The final PDF is
-18pages, SHA256 6490f3a2735ec79bb6d2276733dfe814fe3194d2c81d185167582a6cbf48c70a.
-The final source SHA256 is ffdad28c859394e2dd9bddac535869978adb3e6d7700f9f0cdf86925fc2ba06a.
-The release validator passes all source, schema, event, line-locator,
-PDF, visual-record and payload checks. It confirms36 read Stacks
-references,180 current check events,73 index entries and144 index check
-rows. All13 paper rows are checked; no mathematical proof gate remains.
-The only remaining action is final archive creation and durable saving.
-The six original mathematical Stacks files implicated in errata are
-unchanged, as are all other original mathematical sources. Four build
-and registration files differ, exactly as intended.
-
-## 2026-11-27 20:27 UTC: scheduled checkpoint01
-
-The first45-minute checkpoint is being created under the new immutable
-name STACKS_EXT_01_checkpoint_01.zip. It contains the complete current
-chapter, PDF, build files, records, index staging, original programs and
-all review documentation. All mathematical and final visual gates have
-closed; the remaining work is the last archive/provenance audit and final
-saving. It contains no supplied source copy or earlier checkpoint. The
-next checkpoint would be due at21:12 UTC if work were still continuing.
-
-## 2026-11-27 20:29 UTC: checkpoint saved and release ready
-
-Checkpoint01 was created on schedule and durably saved successfully under
-its immutable name. No earlier checkpoint existed. It remains separate
-from the final archive. The final release contains all requested files
-and the final review/validation receipts; no unchanged attachment,
-third-party paper, source extraction, nested ZIP or source-tree copy is
-included. The full final chapter retains every original paper result
-with its correct coefficient and geometric scope. All identified record
-audit corrections were applied and the final schemas and locations were
-regenerated and validated. Work is complete, subject only to successful
-creation and saving of STACKS_EXT_01_final.zip. No three-hour review was
-due, since the task finished well before that gate.
+The final ZIP's own hash is necessarily outside its contents. Its manifest
+records every included file's exact bytes. Earlier hashes in review
+reports identify actual earlier snapshots and are retained as history;
+their final follow-ups name the delivered source and PDF explicitly.

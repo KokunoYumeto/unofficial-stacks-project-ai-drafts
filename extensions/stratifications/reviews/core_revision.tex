@@ -1,0 +1,310 @@
+% Original proposed revisions by GPT-6 Astra Pro, 2026-11-27.
+% CC0-1.0. This is an integration fragment, not a standalone chapter.
+% Replace the existing units with matching labels. Insert the new remarks
+% immediately after the indicated preceding unit. Existing theorem statements
+% and their proofs need no mathematical weakening.
+
+% REPLACE lemma-test-enlargement, including its proof.
+\begin{lemma}
+\label{lemma-test-enlargement}
+\begin{reference}
+For the derived finite-type sites over a Noetherian base, see
+\cite[Theorem B.5, pp. 44--45]{Jiang}. The argument below treats ordinary
+Cartesian modules, removes the Noetherian and finite Tor-amplitude
+assumptions from this site comparison, and includes arbitrary classical
+tests. The finite-presentation hypothesis on $X/S$ is retained.
+\end{reference}
+Suppose $X \to S$ is locally of finite presentation. Restriction from
+ordinary quasi-coherent crystals on the big infinitesimal site to those
+on the small site is an equivalence. Locally on $X$ and $S$, either
+category is already determined by small tests whose ambient scheme is
+of finite presentation over $S$. No finiteness condition on the modules
+is required. If $S$ is locally Noetherian, a crystal finite on these
+tests has values of finite presentation on every test.
+\end{lemma}
+
+\begin{proof}
+Work first with $S=\Spec(R)$ and $X=\Spec(A)$, where
+$A=P/K$, $P=R[z_1,\ldots,z_d]$, and $K$ is finitely generated.
+An affine big test is a surjection $B\to C$ with nilpotent kernel $I$,
+together with an $R$-algebra map $A\to C$. Choose lifts to $B$ of the
+images of the $z_i$. If $I^e=0$, the resulting map $P\to B$ kills $K^e$.
+Thus the test maps to the small finitely presented test
+$$
+X\hookrightarrow\Spec(P/K^e).
+$$
+
+We describe refinements without changing the orders of previously
+chosen tests. Suppose that $X\hookrightarrow\Spec(B_1)$ and
+$X\hookrightarrow\Spec(B_2)$ are small finitely presented tests
+receiving the given test, with maps $B_i\to B$. Put
+$$
+D=B_1\otimes_R B_2,\qquad L=\Ker(D\longrightarrow A).
+$$
+The surjection in this formula uses the two reductions to $A$ and
+multiplication in $A$. The ideal $L$ is finitely generated. Indeed,
+$D$ is a finite type $R$-algebra and $A$ is finitely presented over $R$;
+Algebra, Lemmas \ref{algebra-lemma-compose-finite-type} and
+\ref{algebra-lemma-finite-presentation-independent} imply the assertion.
+The induced map $D\to B$ sends $L$ into $I$, so it factors through
+$D/L^e$. Hence
+$$
+X\hookrightarrow\Spec(D/L^e)
+$$
+is a small finitely presented test receiving the given test and mapping
+to both chosen tests. This construction also works with three or more
+receiving tests.
+
+Parallel compatible maps between two receiving tests can be equalized
+within the same class. In rings, let $f,g:B_2\to B_1$ induce the same
+map after composition with $B_1\to B$. Their differences generate an
+ideal $H\subset\Ker(B_1\to A)$ which maps to zero in $B$.
+It is enough to use the differences on a finite set of $R$-algebra
+generators of $B_2$, so $H$ is finitely generated. The quotient
+$B_1/H$ is finitely presented over $R$, its reduction to $A$ has
+nilpotent kernel, and it maps to $B$. Its spectrum is the required
+equalizing refinement. We have thus verified the nonemptiness,
+common-refinement, and parallel-map conditions for the category of
+receiving small finitely presented tests.
+
+Given a crystal on these small tests, define its value on the original
+test by pulling back from any receiving test. A common refinement gives
+the comparison between two choices. Further common refinements and
+equalizing refinements show that the comparison is independent of the
+chosen refinement. The three-factor construction gives transitivity.
+The same construction for a morphism of tests compares a chosen
+receiving test with the pullback of a receiving test for its target;
+it gives the Cartesian transition map. Common refinements verify the
+identity and composition rules. This also extends morphisms of crystals.
+
+If a crystal was already given on all small or all big tests, its
+Cartesian isomorphisms identify these reconstructed values with its
+original values. Thus restriction and extension are inverse. For a
+nonaffine test, first restrict to open subsets of its ambient scheme
+whose closed subschemes map into affine opens of $X$ over affine opens
+of $S$, and then refine to affine opens of the ambient scheme. The
+preceding comparisons commute with restriction and therefore glue.
+Changing the presentation is handled by the same common-refinement
+construction. This proves the two assertions about restriction.
+
+If $R$ is Noetherian, every receiving finitely presented test ring is
+Noetherian. A finite module over it is finitely presented by Algebra,
+Lemma \ref{algebra-lemma-Noetherian-basic}. Every reconstructed value is
+its ordinary base change, hence is finitely presented. This proves the
+last assertion.
+\end{proof}
+
+% INSERT after lemma-completed-cech and its proof.
+\begin{remark}
+\label{remark-completed-cech-literature}
+\begin{reference}
+Compare the split Cech contraction in
+\cite[Lemma 3.14, p. 6]{BhattCompletions2012}, and the reduction criterion
+for complexes of complete flat modules in
+\cite[Lemma 4.32, p. 13]{BhattCompletions2012}.
+\end{reference}
+The completion in Lemma \ref{lemma-completed-cech} is along the graph of
+a fixed map $A\to B/I$. After reduction modulo $I$, that map supplies
+the extra codegeneracy. The finite filtration by powers of $I$ then
+treats every coefficient module, without a completeness hypothesis on
+it. This is a different assertion from the completed intrinsic diagonal
+formula for de Rham cohomology discussed in
+Remark \ref{remark-derived-de-rham-literature}.
+\end{remark}
+
+% REPLACE remark-derived-comparison.
+\begin{remark}
+\label{remark-derived-comparison}
+\begin{reference}
+The imported derived results are
+\cite[Theorem 2.1, p. 16; Remark 2.4, p. 17;
+Proposition 6.2, pp. 32--33; Theorem 6.3, pp. 33--34;
+Remark B.4 and Theorem B.5, pp. 44--45]{Jiang}.
+\end{reference}
+Let $R$ be Noetherian and let $A$ be a flat finitely presented
+$R$-algebra. Put $B_q=A^{\otimes_R(q+1)}$, with diagonal ideal $J_q$.
+Write $D_{\mathrm{comp}}(B_q,J_q)$ for the stable category of derived
+$J_q$-complete complexes. The derived input used below is the equivalence
+$$
+\text{Crys}^{\mathrm{der}}_{\mathrm{ft}}(A/R)
+\simeq
+\lim_{[q]\in\Delta}D_{\mathrm{comp}}(B_q,J_q).
+$$
+The left side uses derived Cartesian pullback on classical infinitesimal
+tests of finite type over $R$. The transition functors on the right
+are derived pullback followed by derived completion. Evaluation at
+$[0]$ is the value on $X=\Spec(A)$.
+
+Here are the hypotheses and the translation of conventions. Jiang's
+comparison requires a separated finite-type morphism of finite
+Tor-amplitude over a classical Noetherian base. These conditions hold
+for $\Spec(A)\to\Spec(R)$. Flatness also ensures that every product
+appearing above is an ordinary product. His Theorem 2.1 presents the
+category using complexes supported on the diagonals, with supported
+derived pullback, and his Remark 2.4 identifies the resulting stratifying
+category. His Proposition 6.2 and Theorem 6.3 compare this presentation
+with derived crystals. His Appendix B identifies the finite-type big
+and small versions.
+
+Dualizing Complexes, Proposition
+\ref{dualizing-proposition-torsion-complete} identifies the supported
+and derived complete categories. Under this equivalence, supported
+pullback is completed derived pullback. To see the compatibility, let
+$f:B_q\to B_r$ be a nerve map and let $L$ be derived complete over
+$B_q$. The cone of
+$R\Gamma_{J_q}(L)\to L$ has the finite Cech filtration by localizations
+in nonempty products of generators of $J_q$. Their images lie in $J_r$.
+After derived pullback these products are still invertible, so the
+corresponding terms have zero derived $J_r$-completion. Consequently
+$$
+L\Lambda_{J_r}
+\bigl(B_r\otimes_{B_q}^{\mathbf L}R\Gamma_{J_q}(L)\bigr)
+\simeq
+L\Lambda_{J_r}\bigl(B_r\otimes_{B_q}^{\mathbf L}L\bigr).
+$$
+The cone of a completion map has a finite filtration by complexes
+on which one of these products acts invertibly. The same argument
+therefore verifies composition of completed pullbacks; see also
+Dualizing Complexes, Lemma \ref{dualizing-lemma-complete-and-local}.
+
+The Noetherian completion formula is
+$$
+L\Lambda_{J_q}(K)=
+R\lim_m(K\otimes_{B_q}^{\mathbf L}B_q/J_q^m)
+$$
+by More on Algebra, Proposition
+\ref{more-algebra-proposition-noetherian-naive-completion-is-completion}.
+Equivalently, these categories describe the derived Cartesian systems
+on all finite diagonal neighbourhoods; see Sheaves on Algebraic Stacks,
+Proposition \ref{stacks-sheaves-proposition-QC-derived-complete}.
+If $Q_q=\widehat{B_q}$, restriction identifies this category with the
+derived complete $Q_q$-complexes by More on Algebra, Lemma
+\ref{more-algebra-lemma-restriction-derived-complete-equivalence}.
+
+The comparison is compatible with evaluation and with restriction to
+the intrinsic formal diagonal. In Jiang's construction, the value on a
+classical test is recovered by descent along its reduced subscheme;
+on the identity test this recovers the degree-zero vertex object.
+Restriction of that construction to a formal neighbourhood gives the
+corresponding completed diagonal object. The assertions about ordinary
+coefficients and arbitrary tests are established separately in this
+chapter.
+\end{remark}
+
+% INSERT immediately after remark-derived-comparison.
+\begin{remark}
+\label{remark-derived-de-rham-literature}
+\begin{reference}
+See \cite[Corollaries 4.27 and 4.30, Remarks 4.28 and 4.31,
+pp. 12--13]{BhattCompletions2012} and
+\cite[Proposition 3.25, p. 12; Theorem 3.27, p. 13,
+with proof on p. 19]{BhattPadic2012}.
+\end{reference}
+For a finite-type morphism of Noetherian $\mathbf Q$-schemes, Bhatt
+compares Hodge-completed derived de Rham cohomology with infinitesimal
+cohomology. For a flat such morphism, the completed intrinsic diagonal
+complex computes that cohomology. This is a cohomological predecessor
+of the formal-diagonal comparison used here; it concerns the structure
+sheaf and is not a theorem about all ordinary coefficient categories.
+Remark 4.31 explicitly treats the singular flat case, where the identity
+test need not cover the final object of the infinitesimal topos.
+
+The positive-characteristic comparison in Bhatt's second paper uses
+divided-power crystalline thickenings. Its stated isomorphism assumes
+an lci map between flat $\mathbf Z/p^n\mathbf Z$-algebras.
+It does not replace the characteristic-free categorical input in
+Remark \ref{remark-derived-comparison}. Ordinary adic completion and
+derived divided-power completion must also be distinguished; compare
+\cite[Remark 4.24, p. 12]{BhattCompletions2012}.
+Derived de Rham cohomology itself can have arbitrarily negative
+cohomology on a singular $\mathbf F_p$-scheme; see
+\cite[Example 3.21, p. 11]{BhattPadic2012}.
+\end{remark}
+
+% REPLACE lemma-lift-stratification, including its proof.
+\begin{lemma}
+\label{lemma-lift-stratification}
+\begin{reference}
+For the finite-module comparison between derived and ordinary
+Noetherian completion, compare
+\cite[Lemma 3.11 and Corollary 3.12, p. 6]{BhattCompletions2012}.
+The algebra input below is also contained in the cited Stacks results.
+\end{reference}
+In the situation of Remark \ref{remark-derived-comparison}, an ordinary
+stratification on a finite $A$-module, or on an arbitrary flat
+$A$-module, defines derived formal diagonal data with value $M[0]$ at
+$q=0$. The construction preserves morphisms and its ordinary reduction
+is the given stratification.
+\end{lemma}
+
+\begin{proof}
+For a vertex $i\in[q]$ put
+$$
+L_{q,i}=L\Lambda_{J_q}
+\bigl(B_q\otimes_{A,i}^{\mathbf L}M\bigr).
+$$
+Each vertex map $A\to B_q$ is flat. If $M$ is finite, the module
+$B_q\otimes_{A,i}M$ is finite over the Noetherian ring $B_q$.
+More on Algebra, Lemma
+\ref{more-algebra-lemma-derived-completion-pseudo-coherent} and Algebra,
+Lemma \ref{algebra-lemma-completion-tensor} therefore give
+$$
+L_{q,i}=(Q_q\otimes_{A,i}M)[0].
+$$
+These finite $Q_q$-modules are complete. Their ordinary reductions are
+the prescribed finite-neighbourhood pullbacks of $M$. Thus the given
+stratification isomorphisms define isomorphisms between the $L_{q,i}$
+after passage to the inverse limit. Their identities and cocycles
+persist under that limit.
+
+If $M$ is flat, $B_q\otimes_{A,i}M$ is a flat $B_q$-module, even when
+$M$ is infinitely generated. The Noetherian derived completion formula
+in Remark \ref{remark-derived-comparison} then reads
+$$
+L_{q,i}=
+R\lim_m\bigl((B_q/J_q^m)\otimes_{A,i}M\bigr).
+$$
+The quotients have surjective transition maps, so this derived limit
+is their ordinary inverse limit in degree zero. At each finite level
+the module is flat over $B_q/J_q^m$, and ordinary transition pullback
+agrees with derived pullback. The stratification consequently gives
+derived Cartesian data at all finite levels, and hence on the formal
+neighbourhood by the interpretation in
+Remark \ref{remark-derived-comparison}. This argument does not identify
+the completion of an arbitrary module with tensor product by $Q_q$.
+
+In both cases, completed derived pullback along a nerve map takes
+$L_{q,i}$ to the corresponding completed vertex pullback of $M$.
+These are again degree-zero objects by the preceding computations.
+Mapping spaces between discrete modules in a derived module category
+are discrete, since their positive homotopy groups are negative Ext
+groups. Thus the ordinary identity and cocycle supply the coherent
+identifications in the enhanced limit, and the same reasoning applies
+to morphisms. At $q=0$ the ideal is zero and the value is $M[0]$.
+
+For finite, nonflat $M$, finite-neighbourhood derived pullbacks can have
+negative cohomology. Taking their zeroth cohomology gives the ordinary
+finite-neighbourhood modules and isomorphisms with which we started.
+For flat $M$ the finite-neighbourhood pullbacks are already discrete.
+This verifies the asserted ordinary reduction in both cases.
+\end{proof}
+
+% INSERT the following reference environment immediately after the label of
+% theorem-coherent-comparison; retain its statement and proof unchanged.
+% \begin{reference}
+% This is the ordinary coherent consequence of the derived comparison in
+% \cite[Theorem 6.3, pp. 33--34]{Jiang}, with the finite-type site and
+% supported-diagonal conventions specified in
+% Remark \ref{remark-derived-comparison}. The lifting, degree-zero passage,
+% ordinary full faithfulness, and arbitrary-test extension are the
+% additional arguments in this chapter.
+% \end{reference}
+
+% INSERT the following reference environment immediately after the label of
+% theorem-flat-comparison; retain its statement and proof unchanged.
+% \begin{reference}
+% The derived categorical input is
+% \cite[Theorem 6.3, pp. 33--34]{Jiang}. The present assertion concerns
+% arbitrary-rank ordinary flat coefficients. The nilpotent Tor-amplitude
+% argument in the proof identifies these ordinary coefficient categories.
+% \end{reference}

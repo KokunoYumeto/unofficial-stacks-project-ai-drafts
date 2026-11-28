@@ -1,4 +1,5 @@
-% AI-written extension chapter, run STACKS_EXT_01, 27 November 2026.
+% AI-written extension chapter; revised run STACKS_EXT_01_LIBRARY, 28 November
+% 2026.
 % Original chapter text and proofs: CC0-1.0.
 % The Stacks Project's own text is not modified or copied here.
 % Production and checking provenance is recorded in RECORDS.jsonl.
@@ -20,49 +21,81 @@
 \label{section-introduction}
 
 \noindent
-An infinitesimal crystal gives a module on every nilpotent thickening,
-together with pullback identifications. A stratification gives compatible
-identifications on the infinitesimal neighbourhoods of the diagonal.
-This chapter compares these two kinds of data using ordinary tensor
-products. The tests do not carry divided powers. Thus the categories here
-are different from the categories on the divided power sites in
-Crystalline Cohomology, Definition
-\ref{crystalline-definition-modules}.
+An ordinary infinitesimal crystal assigns modules to nilpotent
+thickenings with Cartesian ordinary tensor pullbacks. An ordinary
+stratification records compatible identifications on all finite
+diagonal neighbourhoods. We compare these categories, including
+singular schemes, arbitrary nilpotent tests, and the distinction between
+coherent, flat, and arbitrary quasi-coherent coefficients.
+The tests here do not carry divided powers; the comparison with the
+different categories in Crystalline Cohomology, Definition
+\ref{crystalline-definition-modules}, is explained in
+Remark \ref{remark-divided-power-comparison}.
 
-In his 1966 notes, Grothendieck proposed the comparison for flat morphisms
-locally of finite presentation, with the qualification that the base be
-locally Noetherian and the modules coherent. The precise place is
-\cite[\S 1.8, manuscript pp. 4--5, PDF images 6--7]{GrothendieckNotes}.
-Theorem \ref{theorem-coherent-comparison} proves this qualified assertion
-in every characteristic. Theorem \ref{theorem-flat-comparison} treats
-arbitrary flat coefficients under the same geometric hypotheses.
-The two examples in Section \ref{section-counterexamples} show that
-neither the Noetherian assumption nor a condition on coefficients can
-simply be discarded. The second example has base $\mathbf{F}_p[t]$.
+Grothendieck proposed the flat locally finitely presented comparison
+with a locally Noetherian base and coherent modules in his 1966 notes
+\cite[\S 1.8, manuscript pp. 4--5, images 6--7]{GrothendieckNotes}.
+Theorem \ref{theorem-coherent-comparison} proves this assertion in every
+characteristic. Theorem \ref{theorem-flat-comparison} treats arbitrary
+flat coefficients under the same geometric hypotheses. The ordinary
+comparison on a formally smooth scheme is classical
+\cite[\S 4.2, pp. 332--334]{Grothendieck1968},
+\cite[Proposition 2.11, pp. 2.13--2.15]{BerthelotOgus1978}.
+The additional assertion here is the flat, possibly singular case.
+It uses Jiang's derived comparison
+\cite[Theorem 6.3, pp. 33--34]{Jiang}, together with the graph-completed
+ordinary descent, lifting, degree-zero extraction, and arbitrary-test
+arguments given below. In particular the ordinary coherent assertion
+does not require the coefficients to be flat, and the flat assertion
+does not require finite rank.
 
-The ordinary coherent passage uses Jiang's derived comparison, but needs
-an additional argument: taking the zeroth cohomology of a derived crystal
-commutes with ordinary pullback only after the relevant upper cohomology
-bound has been proved. We give that argument, and prove full faithfulness
-by completed ordinary descent. The derived input and its exact scope are
-specified in Remark \ref{remark-derived-comparison}.
+In characteristic $p$, the smooth finite-rank equivalence with
+Frobenius divided modules is Katz's theorem, published by Gieseker
+\cite[Theorem 1.3, pp. 4--5]{Gieseker1975}. Berthelot already proves
+the smooth arbitrary-module result over arbitrary characteristic-$p$
+bases and over suitable nilpotent bases with Frobenius liftings
+\cite[Theorem 2.4, pp. 454--455]{Berthelot2012}.
+Theorem \ref{theorem-frobenius-divided} establishes the ordinary
+crystal description for possibly nonsmooth $X/S$, and comparison with
+stratifications when relative Frobenius is pure. Its earlier
+kernel-pair construction is credited to Ogus at the point of use;
+effective descent for pure maps is due to Joyal--Tierney and
+Mesablishvili \cite[Theorem 4, p. 41]{Mesablishvili}.
+Theorem \ref{theorem-smooth-lifted-frobenius} records the smooth lifted
+form as a consequence of Berthelot's theorem, without claiming a
+nonsmooth mixed-characteristic extension.
 
-In characteristic $p$, Theorem \ref{theorem-frobenius-divided} describes
-crystals over an arbitrary base by relative Frobenius-divided modules.
-Pure relative Frobenius gives a sufficient condition for comparison with
-stratifications. The descent theorem used here is due to Joyal--Tierney
-and Mesablishvili; its precise form is already in Descent, Theorem
-\ref{descent-theorem-descent}. The result for cuspidal varieties uses the
-work of Ben-Zvi and Nevins. The local freeness assertion over a field uses
-Tonini and Zhang. Their contributions are identified at the points of use.
-The formally smooth comparison is Grothendieck's published comparison,
-recalled in Remark \ref{remark-formally-smooth-comparison}.
+The node and cuspidal examples clarify the range of the result.
+The latter uses Ben-Zvi--Nevins invariance of ordinary stratifications
+\cite[Theorem 3.11(2), pp. 11--12; Theorem 4.3, pp. 14--15;
+Remark 4.5, p. 16]{BenZviNevins} and Frobenius divided invariance;
+the coherent predecessor of that invariance is
+\cite[Proposition 3.3(ii), p. 261]{EsnaultSrinivas2016}.
+Finite local freeness over an arbitrary field is already stated by
+Saavedra Rivano \cite[VI, Section 1.2.1, p. 314]{SaavedraRivano1972};
+see also \cite[Note 2.17, p. 2.22]{BerthelotOgus1978}, and the broader
+fibred-category formulation in
+\cite[Theorem 6.8(3)--(4), pp. 22--25]{ToniniZhang}.
+The two finite-free counterexample families strengthen the geometric
+setting of the earlier failure in
+\cite[Example 6.16, p. 26]{ToniniZhang}: they separately show the
+need for a base hypothesis and a coefficient hypothesis.
 
-This is an AI-written extension of the Stacks Project. The mathematical
-arguments and this text were produced and checked by instances of
-GPT-6 Astra Pro. The independent reconstructions in the accompanying
-records are by separate instances of the same model. They are not human
-checks or formal verification. No Stacks tag is assigned to a unit here.
+These extensions and combinations are the contributions established
+in the supplied paper and checked in this chapter. The cited smooth,
+local-freeness, pure-descent, and cuspidal stratification theorems are
+prior results. Cohomological, pro-module, and logarithmic comparisons
+have their own hypotheses, summarized in
+Remark \ref{remark-cohomological-and-pro-comparisons}.
+Grothendieck's warning in \S 1.9 is addressed by the precise distinction
+between Cartier descent and infinite division, and by
+Example \ref{example-cartier-without-stratification}.
+
+This is an AI-written extension of the Stacks Project. Its original
+arguments and exposition were produced and checked by instances of
+GPT-6 Astra Pro. The statement-only reconstructions recorded with this
+chapter are by separate instances of the same model; they are neither
+human checks nor formal verification. No Stacks tags are assigned here.
 
 \section{Diagonal neighbourhoods and stratifications}
 \label{section-stratifications}
@@ -86,7 +119,11 @@ locally in these charts, so no separatedness assumption is implicit.
 \noindent
 For $X=\Spec(A)$ and $S=\Spec(R)$ the coordinate ring is
 $A^{\otimes_R(r+1)}/J_r^{n+1}$, where $J_r$ is the kernel of multiplication.
-For two factors this is the principal-parts construction of Algebra,
+The construction is classical: see
+\cite[IV, 16.1.2, pp. 5--6; 16.3.1--16.3.4, pp. 14--15]{EGAFour1967}.
+The source uses the diagonal immersion and local principal parts, so
+global separatedness is not required. For two factors this is also the
+principal-parts construction of Algebra,
 Lemma \ref{algebra-lemma-principal-parts-diagonal}. We use the entire
 compatible system of orders, not only the first-order neighbourhood.
 
@@ -113,6 +150,64 @@ all the $\epsilon_n$. Denote the category by $\text{Strat}(X/S)$.
 The adjectives coherent, flat, and finite locally free refer to $M$ as an
 $\mathcal{O}_X$-module.
 \end{definition}
+
+\noindent
+This is the ordinary notion in
+\cite[Definition 2.10, pp. 2.11--2.12]{BerthelotOgus1978}.
+The equivalent transitivity formulation on triple diagonal
+neighbourhoods is \cite[II, Proposition 1.3.3, pp. 96--97]{Berthelot1974}.
+Its pullback comparison for three lifts through a nilpotent immersion
+is \cite[II, Proposition 1.3.7, p. 99]{Berthelot1974}.
+
+\begin{remark}
+\label{remark-differential-operators}
+Let $\mathcal P^n_{X/S}=p_{0*}\mathcal O_{D_1(n)}$, with its two
+$\mathcal O_X$-module structures. Principal parts represent differential
+operators without a smoothness hypothesis; see
+\cite[IV, Proposition 16.8.4, p. 41]{EGAFour1967}.
+There is a stronger useful statement when $X/S$ is locally of finite
+type and differentially smooth in the sense of
+\cite[IV, Definition 16.10.1, p. 51]{EGAFour1967}:
+$\Omega^1_{X/S}$ is locally projective and, writing
+$\mathcal J=\mathcal J_1$, the canonical map
+$\operatorname{Sym}(\Omega^1_{X/S})\to
+\bigoplus_{n\geq0}\mathcal J^n/\mathcal J^{n+1}$ is an isomorphism.
+In this situation the principal-parts modules are finite locally free.
+Put
+$$
+\mathcal D_{X/S}=\mathop{\rm colim}\nolimits_n
+\mathcal H\!om_{\mathcal O_X}(\mathcal P^n_{X/S},\mathcal O_X).
+$$
+Berthelot identifies ordinary stratifications on an arbitrary
+$\mathcal O_X$-module with left $\mathcal D_{X/S}$-actions extending its
+given $\mathcal O_X$-action:
+\cite[II, Propositions 4.1.1--4.1.2 and Corollary 4.1.3,
+pp. 134--136]{Berthelot1974}.
+The multiplication is the dual of the principal-parts comultiplication.
+This statement is more general geometrically than the smooth version
+in \cite[Proposition 2.11, pp. 2.13--2.15]{BerthelotOgus1978}.
+It is a theorem about stratifications and operators; differential
+smoothness alone does not supply the local lifts used for crystals.
+
+See \cite[IV, Proposition 16.10.2, pp. 51--52]{EGAFour1967}
+for the implication from formal to differential smoothness.
+The converse need not hold, as the monomorphisms in
+\cite[IV, Definition 16.10.1 and following discussion, p. 51]{EGAFour1967}
+already show. Locally on affine charts, a further consequence of
+differential smoothness is Hasse--Schmidt integrability of derivations and the
+divided-power
+description of the associated graded operator algebra; see
+\cite[Theorem 2.14, p. 3008; Corollary 2.16, p. 3009]{NarvaezMacarro2009}.
+These are assertions about operators and their symbols, not about
+effective ordinary infinitesimal descent on a singular scheme.
+
+For smooth $X/S$ over a $\mathbf Q$-scheme, an integrable connection
+extends uniquely to an ordinary stratification
+\cite[Theorem 2.15, p. 2.20]{BerthelotOgus1978}.
+In positive characteristic the connection only records the first
+infinitesimal neighbourhood; see
+Remark \ref{remark-cartier-versus-infinite-descent}.
+\end{remark}
 
 \section{Infinitesimal crystals and their tests}
 \label{section-crystals}
@@ -168,6 +263,18 @@ $N=\mathbf{Z}/p\mathbf{Z}$ this gives a crystal with coherent
 nonflat evaluation.
 \end{remark}
 
+\noindent
+This restriction is the classical crystal-to-stratification
+construction of \cite[\S 4.2, pp. 332--334]{Grothendieck1968}.
+We keep its ordinary tensor convention on every test.
+
+\noindent
+For the derived finite-type sites over a Noetherian base, see
+\cite[Theorem B.5, pp. 44--45]{Jiang}. The argument below treats ordinary
+Cartesian modules, removes the Noetherian and finite Tor-amplitude
+assumptions from this site comparison, and includes arbitrary classical
+tests. The finite-presentation hypothesis on $X/S$ is retained.
+
 \begin{lemma}
 \label{lemma-test-enlargement}
 Suppose $X \to S$ is locally of finite presentation. Restriction from
@@ -180,65 +287,153 @@ tests has values of finite presentation on every test.
 \end{lemma}
 
 \begin{proof}
-Work with $S=\Spec(R)$ and $X=\Spec(A)$, where
-$A=P/K$ and $P=R[z_1,\ldots,z_d]$, with $K$ finitely generated.
-Let $U=\Spec(C)\hookrightarrow T=\Spec(B)$ be an affine big test and
-let $I=\Ker(B\to C)$. Lift to $B$ the images of the $z_i$ in $C$.
-If $I^e=0$, the resulting map $P\to B$ kills $K^e$. Thus the test
-maps to the small test
+Work first with $S=\Spec(R)$ and $X=\Spec(A)$, where
+$A=P/K$, $P=R[z_1,\ldots,z_d]$, and $K$ is finitely generated.
+An affine big test is a surjection $B\to C$ with nilpotent kernel $I$,
+together with an $R$-algebra map $A\to C$. Choose lifts to $B$ of the
+images of the $z_i$. If $I^e=0$, the resulting map $P\to B$ kills $K^e$.
+Thus the test maps to the small finitely presented test
 $$
-X\hookrightarrow T_e=\Spec(P/K^e).
+X\hookrightarrow\Spec(P/K^e).
 $$
-This ambient scheme is of finite presentation over $R$.
 
-Given two choices of lifts, take the map $P\otimes_R P\to B$
-using both choices. The ideal of the diagonal copy of $X$ maps into
-$I$. Hence the map factors through some finite neighbourhood of $X$
-in $\Spec(P\otimes_R P)$. That neighbourhood is a small test of
-finite presentation, with maps to both chosen $T_e$, after increasing
-their orders if necessary. Pullback of the crystal on this common test
-identifies the two proposed modules on $T$. With three choices use
-$P\otimes_R P\otimes_R P$; the crystal composition rule proves
-transitivity of these identifications. In particular the identification
-with itself is the identity.
+We describe refinements without changing the orders of previously
+chosen tests. Suppose that $X\hookrightarrow\Spec(B_1)$ and
+$X\hookrightarrow\Spec(B_2)$ are small finitely presented tests
+receiving the given test, with maps $B_i\to B$. Put
+$$
+D=B_1\otimes_R B_2,\qquad L=\Ker(D\longrightarrow A).
+$$
+The surjection in this formula uses the two reductions to $A$ and
+multiplication in $A$. The ideal $L$ is finitely generated. Indeed,
+$D$ is a finite type $R$-algebra and $A$ is finitely presented over $R$;
+Algebra, Lemmas \ref{algebra-lemma-compose-finite-type} and
+\ref{algebra-lemma-finite-presentation-independent} imply the assertion.
+The induced map $D\to B$ sends $L$ into $I$, so it factors through
+$D/L^e$. Hence
+$$
+X\hookrightarrow\Spec(D/L^e)
+$$
+is a small finitely presented test receiving the given test and mapping
+to both chosen tests. This construction also works with three or more
+receiving tests.
 
-Assign to $T$ the pullback of $E_{T_e}$ along any such map. The preceding
-identifications make the assignment independent of the choices. For a
-morphism of tests, compare the chosen lifts with the images of the lifts
-on the target test. The same two-factor construction gives the transition
-isomorphism; the three-factor construction verifies composition. These
-maps respect open restrictions, so the affine modules glue. They form
-a big crystal. The same construction applies to morphisms of crystals.
+Parallel compatible maps between two receiving tests can be equalized
+within the same class. In rings, let $f,g:B_2\to B_1$ induce the same
+map after composition with $B_1\to B$. Their differences generate an
+ideal $H\subset\Ker(B_1\to A)$ which maps to zero in $B$.
+It is enough to use the differences on a finite set of $R$-algebra
+generators of $B_2$, so $H$ is finitely generated. The quotient
+$B_1/H$ is finitely presented over $R$, its reduction to $A$ has
+nilpotent kernel, and it maps to $B$. Its spectrum is the required
+equalizing refinement. We have thus verified the nonemptiness,
+common-refinement, and parallel-map conditions for the category of
+receiving small finitely presented tests.
 
-To verify that this recovers a given crystal, compare its transition map
-from $T_e$ with the constructed one. They coincide by the composition
-rule. The argument also works when $T$ was already a small test, so the
-constructions are inverse. Changing the presentation or the affine chart
-is handled by using both sets of generators in the same construction.
-Thus the equivalences glue on $X$ and $S$.
+Given a crystal on these small tests, define its value on the original
+test by pulling back from any receiving test. A common refinement gives
+the comparison between two choices. Further common refinements and
+equalizing refinements show that the comparison is independent of the
+chosen refinement. The three-factor construction gives transitivity.
+The same construction for a morphism of tests compares a chosen
+receiving test with the pullback of a receiving test for its target;
+it gives the Cartesian transition map. Common refinements verify the
+identity and composition rules. This also extends morphisms of crystals.
 
-Finally, over a Noetherian $R$ the ring $P/K^e$ is Noetherian. A finite
-module over it is finitely presented, by Algebra, Lemma
-\ref{algebra-lemma-Noetherian-basic}. Its pullback to $B$ is finitely
-presented. This proves the last assertion.
+If a crystal was already given on all small or all big tests, its
+Cartesian isomorphisms identify these reconstructed values with its
+original values. Thus restriction and extension are inverse. For a
+nonaffine test, first restrict to open subsets of its ambient scheme
+whose closed subschemes map into affine opens of $X$ over affine opens
+of $S$, and then refine to affine opens of the ambient scheme. The
+preceding comparisons commute with restriction and therefore glue.
+Changing the presentation is handled by the same common-refinement
+construction. This proves the two assertions about restriction.
+
+If $R$ is Noetherian, every receiving finitely presented test ring is
+Noetherian. A finite module over it is finitely presented by Algebra,
+Lemma \ref{algebra-lemma-Noetherian-basic}. Every reconstructed value is
+its ordinary base change, hence is finitely presented. This proves the
+last assertion.
 \end{proof}
 
 \begin{remark}
+\label{remark-divided-power-comparison}
+A divided-power thickening includes a divided-power structure on its
+defining ideal, compatible with a specified divided-power base.
+It has different diagonal envelopes and different morphisms of tests.
+The distinctions between ordinary, PD, and hyper-PD stratifications
+are made in \cite[II, Definition 1.3.6, pp. 98--99]{Berthelot1974}.
+For a smooth lifting over a divided-power base on which $p$ is locally
+nilpotent, the crystalline comparison uses integrable
+quasi-nilpotent connections, or equivalently the corresponding
+hyper-PD stratifications; see
+\cite[IV, Theorem 1.6.5, p. 247]{Berthelot1974} and
+\cite[Theorem 6.6 and Corollary 6.8, pp. 6.7--6.10]{BerthelotOgus1978}.
+The version for a closed immersion into a smooth ambient scheme uses
+the divided-power envelope of that immersion. These results do not
+assert the ordinary singular comparison proved below.
+
+For PD tests whose underlying immersion is nilpotent, forgetting the
+divided powers permits restriction of an ordinary crystal to such
+tests. In general this forgetful functor is not an identification of sites or
+coefficient categories. In particular, no converse is implicit.
+The finite-presentation convention in
+\cite[\S 1, (1.17)--(1.22), pp. 2118--2120]{EsnaultShiho2018}
+gives a useful mixed-characteristic ordinary comparison for a smooth
+variety over an algebraically closed field and a chosen $p$-adic smooth formal
+Witt
+lifting. Its operators are the full ordinary operators, whereas
+\cite[\S 1, (1.13), p. 2117; (1.24)--(1.28), pp. 2121--2122]{EsnaultShiho2018}
+compares crystalline, convergent, and infinitesimal isocrystals using
+different completed operator algebras. Their inversion of $p$ and
+finiteness hypotheses are part of those statements.
+
+For cohomological treatments of the PD site, see also
+\cite[\S\S 1.0--2.3, pp. 53--55]{Illusie1976} and
+\cite[Theorems 3.2 and 3.6, pp. 7--8]{BhattDeJong2011}.
+The latter uses arbitrary quasi-coherent PD crystals and a completed
+PD envelope to compute cohomology; it does not remove the hypotheses
+of our ordinary coefficient comparison.
+\end{remark}
+
+\begin{remark}
 \label{remark-formally-smooth-comparison}
-Grothendieck identifies crystals and stratifications when each test
-locally admits a lift to $X$; see
-\cite[\S 4.2, pp. 332--334]{Grothendieck1968}. In particular it applies
-when $X/S$ is formally smooth. Every infinitesimal test is then locally
-stratifying, which gives the comparison of the two categories. It
-uses ordinary pullback and applies to arbitrary quasi-coherent modules.
-This is the classical comparison, not a new result of this chapter.
+Grothendieck's stratifying site consists of the infinitesimal tests
+which locally admit a lift to $X$. His comparison identifies its
+Cartesian modules with stratifications; if $X/S$ is smooth all tests
+are locally of this kind
+\cite[\S 4.2, pp. 332--334]{Grothendieck1968}.
+For arbitrary modules the smooth result is also
+\cite[Proposition 2.11, pp. 2.13--2.15]{BerthelotOgus1978}.
+The same argument applies when $X/S$ is formally smooth, with no
+Noetherian or coefficient finiteness assumption. Here formal
+smoothness has the nilpotent lifting meaning of
+\cite[IV, Definition 17.1.1, pp. 56--57]{EGAFour1967}.
+
+For completeness, the only extension in this formulation is the
+lifting hypothesis: on an affine part of a test $U\hookrightarrow T$
+choose a lift $h:T\to X$ and put $E_T=h^*M$.
+Two lifts coincide on $U$, so locally their pair factors through some
+$D_1(n)$; the stratification identifies their pullbacks.
+Three lifts factor through some $D_2(n)$, giving transitivity.
+These comparisons glue the modules and their maps, and prove the
+Cartesian rule for every test morphism. This construction works for
+arbitrary $U\to X$ as well as for open $U\subset X$, and is inverse
+to restriction. Thus it proves the asserted small and big versions.
+Only this extension of the cited local-lift argument is needed here.
 \end{remark}
 
 \section{Completed ordinary descent}
 \label{section-completed-descent}
 
 \noindent
-All completions in this section are taken over Noetherian rings.
+Ordinary faithfully flat descent is
+\cite[VIII, Theorem 1.1 and Corollaries 1.2--1.3, p. 196]{SGAOne1971};
+see also \cite[Theorems 4.21 and 4.23, manuscript pp. 84--86]{Vistoli2005}.
+The graph-completed assertion below is a separate consequence of
+flat completion and a split reduction. All completions in this
+section are taken over Noetherian rings.
 We use the flatness of completion and the identification of the
 completion of a finite module with its tensor product with the completed
 ring from Algebra, Lemmas \ref{algebra-lemma-completion-flat} and
@@ -298,6 +493,21 @@ The long exact cohomology sequences for the finite filtration prove
 exactness. There has been no interchange of an arbitrary tensor product
 with an inverse limit.
 \end{proof}
+
+\begin{remark}
+\label{remark-completed-cech-literature}
+Compare the split Cech contraction in
+\cite[Lemma 3.14, p. 6]{BhattCompletions2012}, and the reduction criterion
+for complexes of complete flat modules in
+\cite[Lemma 4.32, p. 13]{BhattCompletions2012}.
+The completion in Lemma \ref{lemma-completed-cech} is along the graph of
+a fixed map $A\to B/I$. After reduction modulo $I$, that map supplies
+the extra codegeneracy. The finite filtration by powers of $I$ then
+treats every coefficient module, without a completeness hypothesis on
+it. This is a different assertion from the completed intrinsic diagonal
+formula for de Rham cohomology discussed in
+Remark \ref{remark-derived-de-rham-literature}.
+\end{remark}
 
 \begin{proposition}
 \label{proposition-coherent-target-faithfulness}
@@ -403,43 +613,105 @@ identifications, not just isomorphisms in a triangulated category.
 
 \begin{remark}
 \label{remark-derived-comparison}
+The imported derived results are
+\cite[Theorem 2.1, p. 16; Remark 2.4, p. 17;
+Proposition 6.2, pp. 32--33; Theorem 6.3, pp. 33--34;
+Remark B.4 and Theorem B.5, pp. 44--45]{Jiang}.
 Let $R$ be Noetherian and let $A$ be a flat finitely presented
-$R$-algebra. Put $B_q=A^{\otimes_R(q+1)}$ and let $J_q$ be its
-diagonal ideal. Jiang's derived comparison identifies derived
-quasi-coherent crystals on the finite-type infinitesimal site of
-$\Spec(A)/\Spec(R)$ with compatible derived data on its formal
-diagonal nerve. The precise inputs are
-\cite[Theorem 2.1 and Remark 2.4, pp. 16--17;
-Proposition 6.2 and Theorem 6.3, pp. 32--34]{Jiang}.
-Its hypotheses are separatedness, finite type, finite Tor-amplitude,
-and a Noetherian base. They hold in this affine flat situation.
-Evaluation at $q=0$ is the value on $X$. The comparison respects the
-restriction to the formal diagonal nerve.
+$R$-algebra. Put $B_q=A^{\otimes_R(q+1)}$, with diagonal ideal $J_q$.
+Write $D_{\mathrm{comp}}(B_q,J_q)$ for the stable category of derived
+$J_q$-complete complexes. The derived input used below is the equivalence
+$$
+\text{Crys}^{\mathrm{der}}_{\mathrm{ft}}(A/R)
+\simeq
+\lim_{[q]\in\Delta}D_{\mathrm{comp}}(B_q,J_q).
+$$
+The left side uses derived Cartesian pullback on classical infinitesimal
+tests of finite type over $R$. The transition functors on the right
+are derived pullback followed by derived completion. Evaluation at
+$[0]$ is the value on $X=\Spec(A)$.
 
-Here is the translation from the supported categories in that theorem
-to the completion convention we use. Derived completion over $B_q$ is
+Here are the hypotheses and the translation of conventions. Jiang's
+comparison requires a separated finite-type morphism of finite
+Tor-amplitude over a classical Noetherian base. These conditions hold
+for $\Spec(A)\to\Spec(R)$. Flatness also ensures that every product
+appearing above is an ordinary product. His Theorem 2.1 presents the
+category using complexes supported on the diagonals, with supported
+derived pullback, and his Remark 2.4 identifies the resulting stratifying
+category. His Proposition 6.2 and Theorem 6.3 compare this presentation
+with derived crystals. His Appendix B identifies the finite-type big
+and small versions.
+
+Dualizing Complexes, Proposition
+\ref{dualizing-proposition-torsion-complete} identifies the supported
+and derived complete categories. Under this equivalence, supported
+pullback is completed derived pullback. To see the compatibility, let
+$f:B_q\to B_r$ be a nerve map and let $L$ be derived complete over
+$B_q$. The cone of
+$R\Gamma_{J_q}(L)\to L$ has the finite Cech filtration by localizations
+in nonempty products of generators of $J_q$. Their images lie in $J_r$.
+After derived pullback these products are still invertible, so the
+corresponding terms have zero derived $J_r$-completion. Consequently
+$$
+L\Lambda_{J_r}
+\bigl(B_r\otimes_{B_q}^{\mathbf L}R\Gamma_{J_q}(L)\bigr)
+\simeq
+L\Lambda_{J_r}\bigl(B_r\otimes_{B_q}^{\mathbf L}L\bigr).
+$$
+The cone of a completion map has a finite filtration by complexes
+on which one of these products acts invertibly. The same argument
+therefore verifies composition of completed pullbacks; see also
+Dualizing Complexes, Lemma \ref{dualizing-lemma-complete-and-local}.
+
+The Noetherian completion formula is
 $$
 L\Lambda_{J_q}(K)=
 R\lim_m(K\otimes_{B_q}^{\mathbf L}B_q/J_q^m)
 $$
 by More on Algebra, Proposition
 \ref{more-algebra-proposition-noetherian-naive-completion-is-completion}.
-Dualizing Complexes, Proposition
-\ref{dualizing-proposition-torsion-complete} identifies the supported
-category with the derived complete category. Under this equivalence
-the pullbacks are derived pullback followed by completion. Compatibility
-with pullback follows also from Dualizing Complexes, Lemma
-\ref{dualizing-lemma-complete-and-local}: the omitted localization terms
-in the finite Cech complex have zero completion after pullback along
-a map preserving the completing ideals. Jiang's Proposition 6.2 gives
-the corresponding interpretation by all finite neighbourhoods.
-
-Writing $Q_q=\widehat{B_q}$, we may work with derived complete
-$Q_q$-complexes, by More on Algebra, Lemma
+Equivalently, these categories describe the derived Cartesian systems
+on all finite diagonal neighbourhoods; see Sheaves on Algebraic Stacks,
+Proposition \ref{stacks-sheaves-proposition-QC-derived-complete}.
+If $Q_q=\widehat{B_q}$, restriction identifies this category with the
+derived complete $Q_q$-complexes by More on Algebra, Lemma
 \ref{more-algebra-lemma-restriction-derived-complete-equivalence}.
-This remark asserts a derived comparison on finite-type tests. The
-ordinary comparison and the enlargement to arbitrary tests are the
-additional arguments below.
+
+The comparison is compatible with evaluation and with restriction to
+the intrinsic formal diagonal. In Jiang's construction, the value on a
+classical test is recovered by descent along its reduced subscheme;
+on the identity test this recovers the degree-zero vertex object.
+Restriction of that construction to a formal neighbourhood gives the
+corresponding completed diagonal object. The assertions about ordinary
+coefficients and arbitrary tests are established separately in this
+chapter.
+\end{remark}
+
+\begin{remark}
+\label{remark-derived-de-rham-literature}
+See \cite[Corollaries 4.27 and 4.30, Remarks 4.28 and 4.31,
+pp. 12--13]{BhattCompletions2012} and
+\cite[Proposition 3.25, p. 12; Theorem 3.27, p. 13,
+with proof on p. 19]{BhattPadic2012}.
+For a finite-type morphism of Noetherian $\mathbf Q$-schemes, Bhatt
+compares Hodge-completed derived de Rham cohomology with infinitesimal
+cohomology. For a flat such morphism, the completed intrinsic diagonal
+complex computes that cohomology. This is a cohomological predecessor
+of the formal-diagonal comparison used here; it concerns the structure
+sheaf and is not a theorem about all ordinary coefficient categories.
+Remark 4.31 explicitly treats the singular flat case, where the identity
+test need not cover the final object of the infinitesimal topos.
+
+The positive-characteristic comparison in Bhatt's second paper uses
+divided-power crystalline thickenings. Its stated isomorphism assumes
+an lci map between flat $\mathbf Z/p^n\mathbf Z$-algebras.
+It does not replace the characteristic-free categorical input in
+Remark \ref{remark-derived-comparison}. Ordinary adic completion and
+derived divided-power completion must also be distinguished; compare
+\cite[Remark 4.24, p. 12]{BhattCompletions2012}.
+Derived de Rham cohomology itself can have arbitrarily negative
+cohomology on a singular $\mathbf F_p$-scheme; see
+\cite[Example 3.21, p. 11]{BhattPadic2012}.
 \end{remark}
 
 \begin{remark}
@@ -464,6 +736,12 @@ identification is the displayed formula. These are the two existing
 algebra results needed for the ordinary degree-zero passage.
 \end{remark}
 
+\noindent
+For the finite-module comparison between derived and ordinary
+Noetherian completion, compare
+\cite[Lemma 3.11 and Corollary 3.12, p. 6]{BhattCompletions2012}.
+The algebra input below is also contained in the cited Stacks results.
+
 \begin{lemma}
 \label{lemma-lift-stratification}
 In the situation of Remark \ref{remark-derived-comparison}, an ordinary
@@ -474,49 +752,67 @@ is the given stratification.
 \end{lemma}
 
 \begin{proof}
-First let $M$ be finite. The maps $A\to B_q$ from every vertex are flat,
-because $A$ is flat over $R$. The maps $B_q\to Q_q$ are flat by
-Algebra, Lemma \ref{algebra-lemma-completion-flat}. Thus
+For a vertex $i\in[q]$ put
 $$
-L\Lambda_{J_q}(B_q\otimes_A^{\mathbf L}M)
-=Q_q\otimes_A M[0].
+L_{q,i}=L\Lambda_{J_q}
+\bigl(B_q\otimes_{A,i}^{\mathbf L}M\bigr).
 $$
-For the equality use More on Algebra, Lemma
+Each vertex map $A\to B_q$ is flat. If $M$ is finite, the module
+$B_q\otimes_{A,i}M$ is finite over the Noetherian ring $B_q$.
+More on Algebra, Lemma
 \ref{more-algebra-lemma-derived-completion-pseudo-coherent} and Algebra,
-Lemma \ref{algebra-lemma-completion-tensor}. These are finite complete
-$Q_q$-modules. The ordinary stratification gives compatible
-isomorphisms on their finite quotients, hence isomorphisms on the
-complete modules. The identity and cocycle persist on taking limits.
+Lemma \ref{algebra-lemma-completion-tensor} therefore give
+$$
+L_{q,i}=(Q_q\otimes_{A,i}M)[0].
+$$
+These finite $Q_q$-modules are complete. Their ordinary reductions are
+the prescribed finite-neighbourhood pullbacks of $M$. Thus the given
+stratification isomorphisms define isomorphisms between the $L_{q,i}$
+after passage to the inverse limit. Their identities and cocycles
+persist under that limit.
 
-Completed derived pullback from one term of the nerve to another
-takes the displayed object to the corresponding completed vertex
-pullback of $M$. This follows from associativity of derived tensor
-and the completion convention in Remark
-\ref{remark-derived-comparison}. It is again the displayed ordinary
-module, because the target vertex map is flat. Mapping spaces between
-degree-zero modules in a derived category are discrete: their positive
-homotopy groups are negative Ext groups, which vanish. Thus the ordinary
-cocycle and identity supply all coherent identifications in the derived
-diagram. The same observation treats morphisms. This argument takes
-place on the completed modules; it does not claim that
-$B_q/J_q^m$ is flat over $A$.
+If $M$ is flat, $B_q\otimes_{A,i}M$ is a flat $B_q$-module, even when
+$M$ is infinitely generated. The Noetherian derived completion formula
+in Remark \ref{remark-derived-comparison} then reads
+$$
+L_{q,i}=
+R\lim_m\bigl((B_q/J_q^m)\otimes_{A,i}M\bigr).
+$$
+The quotients have surjective transition maps, so this derived limit
+is their ordinary inverse limit in degree zero. At each finite level
+the module is flat over $B_q/J_q^m$, and ordinary transition pullback
+agrees with derived pullback. The stratification consequently gives
+derived Cartesian data at all finite levels, and hence on the formal
+neighbourhood by the interpretation in
+Remark \ref{remark-derived-comparison}. This argument does not identify
+the completion of an arbitrary module with tensor product by $Q_q$.
 
-Now suppose $M$ is flat, with no finite-generation condition. At every
-finite diagonal neighbourhood the module
-$(B_q/J_q^m)\otimes_A M$ is flat over $B_q/J_q^m$. All of its
-ordinary transition pullbacks therefore agree with derived pullbacks.
-The given ordinary compatible isomorphisms supply an object in the
-derived categories of the formal neighbourhoods, as interpreted in
-Remark \ref{remark-derived-comparison}. The mapping spaces between
-these ordinary modules are again discrete, so that the cocycle supplies
-the required coherence. This construction uses the finite levels and
-does not replace an arbitrary completed tensor product by tensor with
-$Q_q$. Its zeroth ordinary reductions and its morphisms are exactly
-the prescribed ones.
+In both cases, completed derived pullback along a nerve map takes
+$L_{q,i}$ to the corresponding completed vertex pullback of $M$.
+These are again degree-zero objects by the preceding computations.
+Mapping spaces between discrete modules in a derived module category
+are discrete, since their positive homotopy groups are negative Ext
+groups. Thus the ordinary identity and cocycle supply the coherent
+identifications in the enhanced limit, and the same reasoning applies
+to morphisms. At $q=0$ the ideal is zero and the value is $M[0]$.
+
+For finite, nonflat $M$, derived pullbacks to finite neighbourhoods
+can have negative cohomology. Their zeroth cohomology gives the
+ordinary modules and isomorphisms on finite neighbourhoods with
+which we started. For flat $M$ these pullbacks are already discrete.
+This verifies the asserted ordinary reduction in both cases.
 \end{proof}
 
 \section{Coherent and flat comparison theorems}
 \label{section-comparison}
+
+\noindent
+This is the ordinary coherent consequence of
+\cite[Theorem 6.3, pp. 33--34]{Jiang} under the hypotheses specified in
+Remark \ref{remark-derived-comparison}. The smooth case is already
+\cite[Proposition 2.11, pp. 2.13--2.15]{BerthelotOgus1978}; the
+lifting, degree-zero passage, ordinary full faithfulness, and
+arbitrary-test extension supply the singular case below.
 
 \begin{theorem}
 \label{theorem-coherent-comparison}
@@ -575,6 +871,13 @@ The upper bound of Remark \ref{remark-nilpotent-connectivity} is exactly
 what is needed for the ordinary degree-zero construction.
 \end{remark}
 
+\noindent
+The derived input is
+\cite[Theorem 6.3, pp. 33--34]{Jiang}. The ordinary assertion here
+permits arbitrary-rank flat coefficients and singular $X/S$.
+For smooth $X/S$ the arbitrary-module result is already
+\cite[Proposition 2.11, pp. 2.13--2.15]{BerthelotOgus1978}.
+
 \begin{theorem}
 \label{theorem-flat-comparison}
 Let $S$ be locally Noetherian and let $X\to S$ be flat and locally of
@@ -620,20 +923,33 @@ evaluation. This proves the final assertion.
 \label{section-field}
 
 \noindent
-We use the local freeness theorem of Tonini and Zhang,
-\cite[Theorem 6.8(3)--(4), pp. 22--25]{ToniniZhang}.
-Their axiom A is the equality between finitely presented
-quasi-coherent modules and vector bundles on the relevant fibred
-category. Their \cite[Proposition 6.12, pp. 23--24]{ToniniZhang} identifies
-stratifications
-with the compatible finite-diagonal description. In particular the
-theorem applies to coherent stratified modules on any scheme locally
-of finite type over an arbitrary field. One may check its hypothesis
-on affine opens after passage to the perfect closure of the field:
-these opens are Noetherian, and their local rings are adically
-separated. For crystals the finite-presentation hypothesis refers to
-the test values; Theorem \ref{theorem-coherent-comparison} supplies it when
-the evaluation is coherent. These are known local freeness results.
+For a scheme locally of finite type over an arbitrary field, finite
+local freeness of coherent ordinary stratified modules is already
+stated by Saavedra Rivano,
+\cite[VI, Section 1.2.1, p. 314]{SaavedraRivano1972}.
+A later account is \cite[Proposition 2.16 and Note 2.17,
+pp. 2.21--2.22]{BerthelotOgus1978}.
+Neither statement assumes smoothness or a restriction on the
+characteristic. We use this published local freeness input; the
+comparison of categories and the conclusion on every test follow
+from the preceding comparison theorems.
+
+\medskip\noindent
+Tonini and Zhang give a broader formulation for fibred categories in
+\cite[Theorem 6.8(3)--(4), p. 22; proofs, pp. 24--25]{ToniniZhang}.
+Their axiom A is the equality of finitely presented quasi-coherent
+objects with vector bundles on the relevant fibred category
+\cite[Axioms 5.2, p. 13]{ToniniZhang}.
+Their \cite[Proposition 6.12, pp. 23--24]{ToniniZhang} identifies
+ordinary stratifications with the compatible finite-diagonal
+description used here. A scheme locally of finite type over $k$
+satisfies the atlas hypothesis after extension to the perfect closure
+of $k$: on affine opens the resulting rings are Noetherian and their
+local rings are adically separated. In the crystal assertion, finite
+presentation is required on the test values. Theorem
+\ref{theorem-coherent-comparison} supplies this condition from coherent
+evaluation. These are published local freeness results; the comparison
+of categories is supplied by the preceding theorems.
 
 \begin{proposition}
 \label{proposition-comparison-over-field}
@@ -691,6 +1007,24 @@ Definition \ref{descent-definition-universally-injective}.
 This condition means that $N \to N \otimes_A B$ is injective for every
 $A$-module $N$, for each of the ring maps $A \to B$ in question.
 
+\noindent
+For a smooth variety over an algebraically closed field of characteristic
+$p$, Katz's theorem, published as
+\cite[Theorem 1.3, pp. 4--5]{Gieseker1975}, identifies ordinary stratified
+vector bundles with infinitely Frobenius divided vector bundles.
+The coherent formulation is recalled in
+\cite[Theorem 8, manuscript pp. 7--8]{DosSantos2007}; that source also fixes
+an algebraically closed ground field and uses absolute Frobenius.
+Berthelot proves the smooth comparison for arbitrary modules over an
+arbitrary characteristic $p$ base, using relative Frobenius, and more
+generally for smooth schemes with Frobenius liftings over a nilpotent
+thickening of such a base
+\cite[Theorem 2.4, p. 13]{Berthelot2010},
+\cite[Theorem 2.4, pp. 454--455]{Berthelot2012}.
+The theorem below permits nonsmooth $X/S$: its first assertion concerns
+ordinary crystals and divided modules, and its second uses purity to
+compare them with ordinary stratifications.
+
 \begin{theorem}
 \label{theorem-frobenius-divided}
 Let $S$ be a scheme in characteristic $p > 0$, and let $X \to S$ be
@@ -708,8 +1042,8 @@ All classical nilpotent tests are allowed in these assertions.
 \end{theorem}
 
 \begin{proof}
-By Lemma \ref{lemma-test-enlargement}, it suffices to use the big
-infinitesimal site. We first construct a crystal from a divided system.
+The construction below works on either infinitesimal site.
+We first construct a crystal from a divided system.
 Affine locally write
 $S = \Spec(R)$ and $X = \Spec(A)$. For a test $U \hookrightarrow T$,
 write $T = \Spec(B)$ and $U = \Spec(B/I)$, with the given map
@@ -809,6 +1143,10 @@ $X \times_{X_n} X$ has ideal $D^{[q]}$, and
 $$
 D^{d(q-1)+1} \subset D^{[q]} \subset D^q.
 $$
+The kernel-pair identity, including products with more factors, is
+already in \cite[Remark 4.12, pp. 315--316]{Ogus1975}.
+The displayed bound makes its cofinality with ordinary powers explicit.
+
 The left inclusion follows because every monomial of degree
 $d(q-1)+1$ has a factor which is a $q$th power. The same argument
 with $2d$ differences applies on the triple product. Thus the
@@ -834,6 +1172,84 @@ constructions are inverse. The power formula defining the crystal
 shows that the resulting stratification is its restriction.
 \end{proof}
 
+\begin{remark}
+\label{remark-cartier-versus-infinite-descent}
+Suppose that $X \to S$ is smooth in characteristic $p$.
+Cartier's theorem, in the relative form of
+\cite[Theorem 5.1, pp. 190--191]{Katz1970}, identifies quasi-coherent
+modules $N$ on $X_1$ with quasi-coherent modules on $X$ carrying an
+integrable connection of zero $p$-curvature. The functor sends $N$ to
+$F_0^*N$ with its canonical connection; its inverse takes horizontal
+sections, regarded as a module on $X_1$.
+Here zero $p$-curvature means
+$$
+\nabla_D^p = \nabla_{D^p}
+$$
+for every relative derivation $D$.
+Thus this connection supplies one module $M_1$ and an isomorphism
+$F_0^*M_1 \cong M_0$. It supplies no further division of $M_1$.
+An ordinary stratification supplies compatible divisions at every level.
+This is the distinction emphasized in
+\cite[\S 1.9, manuscript p. 5, image 7]{GrothendieckNotes}.
+
+The diagonal envelopes must also be distinguished. On a smooth scheme,
+ordinary stratifications describe actions of all ordinary differential
+operators, whereas an $m$-PD-stratification describes an action of the
+finite-level algebra $\mathcal{D}^{(m)}$;
+see \cite[Definition 2.3.1 and Proposition 2.3.2, pp. 221--223]{Berthelot1996}
+and \cite[\S 1.5, pp. 5--7]{Berthelot2010}.
+Passing to a fixed divided-power level therefore does not replace the
+infinite ordinary stratification in the preceding theorem.
+\end{remark}
+
+\noindent
+For earlier Cartier-operation results in a different formulation, see
+\cite[Theorem 1, pp. 6-08--6-10; Theorem 2, pp. 6-14--6-16]{Seshadri1959}.
+These concern logarithmic differentials and height-one quotients of
+$p$-closed foliations, respectively; the arbitrary-module connection
+equivalence used here is the precise statement of Katz cited above.
+
+\begin{example}
+\label{example-cartier-without-stratification}
+Let $k$ be an algebraically closed field of characteristic $p > 0$.
+The invertible module $\mathcal{O}_{\mathbf{P}^1_k}(p)$ has an integrable
+connection of zero $p$-curvature, but it admits no ordinary stratification
+relative to $k$.
+\end{example}
+
+\begin{proof}
+Identify every relative Frobenius twist of $\mathbf{P}^1_k$ with
+$\mathbf{P}^1_k$ by its presentation over $\mathbf{F}_p$.
+The relative Frobenius pulls back
+$\mathcal{O}_{\mathbf{P}^1_k}(a)$ to
+$\mathcal{O}_{\mathbf{P}^1_k}(pa)$: on the intersection of the two
+standard affine opens it sends the transition function $t^a$ to $t^{pa}$.
+In particular
+$$
+F_0^*\mathcal{O}_{X_1}(1) \cong \mathcal{O}_{\mathbf{P}^1_k}(p).
+$$
+Cartier's theorem \cite[Theorem 5.1, pp. 190--191]{Katz1970} gives the
+asserted connection.
+
+If this line bundle admitted an ordinary stratification, Katz's theorem
+\cite[Theorem 1.3, pp. 4--5]{Gieseker1975} would give an absolute Frobenius
+divided
+system of vector bundles with degree zero term
+$\mathcal{O}_{\mathbf{P}^1_k}(p)$. The terms have rank one, since
+Frobenius is surjective and pullback preserves rank.
+By Divisors, Lemma \ref{divisors-lemma-Pic-projective-space-UFD}, its
+degree-two term is $\mathcal{O}_{\mathbf{P}^1_k}(a)$ for an integer $a$.
+Writing $F_X$ for absolute Frobenius, the first two division
+isomorphisms would therefore give
+$$
+\mathcal{O}_{\mathbf{P}^1_k}(p)
+\cong (F_X^2)^*\mathcal{O}_{\mathbf{P}^1_k}(a)
+\cong \mathcal{O}_{\mathbf{P}^1_k}(p^2a).
+$$
+The same Picard-group calculation gives $p=p^2a$, which is impossible
+for an integer $a$.
+\end{proof}
+
 \begin{example}
 \label{example-relative-node}
 Let $R$ be any $\mathbf{F}_p$-algebra. The morphism
@@ -857,6 +1273,68 @@ relative Frobenius is pure. Apply
 Theorem \ref{theorem-frobenius-divided}.
 \end{example}
 
+\noindent
+The splitting uses relative Frobenius, which fixes $R$. For example,
+when $R=\mathbf{F}_p[\varepsilon]/(\varepsilon^2)$ it fixes
+$\varepsilon$, although absolute Frobenius kills that element.
+Even over a field, the relative Frobenius of the node is not flat:
+for $q=p^n>1$ its fibre at the node has basis
+$$
+1,x,\ldots,x^{q-1},y,\ldots,y^{q-1},
+$$
+and hence dimension $2q-1$, whereas its rank at the generic point of
+either branch is $q$. These ranks are incompatible with local freeness
+of a finite flat module. Thus the purity condition used here includes
+this singular, nonflat example.
+
+\begin{theorem}
+\label{theorem-smooth-lifted-frobenius}
+Let $S$ be a scheme, let $\mathfrak{a}\subset\mathcal{O}_S$ be a
+quasi-coherent nilpotent ideal containing a prime number $p$, and let
+$S_0=V(\mathfrak{a})$.
+Suppose that $\sigma:S\to S$ lifts the absolute Frobenius of $S_0$.
+Let $X\to S$ be smooth and suppose that
+$$
+\Phi:X\longrightarrow X^{(1)}=X\times_{S,\sigma}S
+$$
+lifts the relative Frobenius of $X\times_S S_0$ over $S_0$.
+For $i\geq0$ put $X^{(i)}=X\times_{S,\sigma^i}S$, and let
+$\Phi_i:X^{(i)}\to X^{(i+1)}$ be the base change of $\Phi$.
+Then ordinary quasi-coherent infinitesimal crystals on $X/S$ are
+equivalent to systems of arbitrary quasi-coherent modules $M_i$ on
+$X^{(i)}$ with isomorphisms
+$$
+\Phi_i^*M_{i+1}\longrightarrow M_i.
+$$
+The equivalence has degree zero value $E_X$. It holds on the small and
+big infinitesimal sites with all classical nilpotent tests.
+\end{theorem}
+
+\begin{proof}
+Berthelot's theorem
+\cite[Theorem 2.4, pp. 454--455]{Berthelot2012}
+identifies these divided systems with modules carrying an action of
+$\mathcal{D}^{(\infty)}_{X/S}$, preserving the degree zero underlying
+module. Its hypotheses are exactly those stated above; see
+\cite[\S 1.1, pp. 443--444]{Berthelot2012}.
+The Frobenius lift is finite faithfully flat, and the construction by
+descent in \cite[Remark 2.2, pp. 453--454]{Berthelot2012}
+therefore restricts to quasi-coherent modules.
+For smooth $X/S$, actions of
+$\mathcal{D}^{(\infty)}_{X/S}$ are equivalent to ordinary
+stratifications \cite[\S 1.5, pp. 446--447]{Berthelot2012}.
+Finally Remark \ref{remark-formally-smooth-comparison} identifies
+ordinary stratifications with ordinary infinitesimal crystals, on either
+site and for arbitrary quasi-coherent coefficients. Composing these
+equivalences proves the assertion.
+\end{proof}
+
+\noindent
+When $\mathfrak{a}=0$, $\sigma=F_S$ and $\Phi=F_{X/S}$, this is the
+smooth case of Theorem \ref{theorem-frobenius-divided}.
+The lifted result allows additional bases and retains smoothness of
+$X/S$; it does not imply the nonsmooth assertion of that theorem.
+
 
 \section{Universal homeomorphisms and cusps}
 \label{section-universal-homeomorphisms}
@@ -866,6 +1344,29 @@ The sufficient purity condition in
 Theorem \ref{theorem-frobenius-divided} is not necessary. We first
 record two forms of invariance that distinguish a Frobenius divided
 system from an arbitrary module on its degree zero scheme.
+
+\noindent
+For coherent Frobenius divided sheaves over an algebraically closed
+field, universal-homeomorphism invariance is proved by Esnault and
+Srinivas, \cite[Definition 3.1 and Proposition 3.3(ii), p.
+261]{EsnaultSrinivas2016}.
+The proof below writes the Frobenius-factorization inverse with
+arbitrary quasi-coherent coefficients and permits schemes which are
+only locally of finite type. For finite-rank coefficients, the preprint
+\cite[Lemma 2.3, p. 7]{LangerZhang2025} treats finite universal
+homeomorphisms of locally Noetherian algebraic stacks over
+$\mathbf F_p$, without a reducedness assumption. The coefficient scope
+and geometric scope of these results should be kept separate.
+
+\noindent
+For finite locally free coefficients, a further descent theorem is due
+to Bhatt and is reproduced with its proof in
+\cite[Theorem 2.2, pp. 6--7]{LangerZhang2025}:
+absolute Frobenius divided vector bundles satisfy descent for
+$h$-coverings of locally Noetherian $\mathbf F_p$-schemes.
+This enlarges the class of covers while retaining finite-rank flat
+coefficients. It does not give the arbitrary quasi-coherent
+coefficient assertion of the following lemma.
 
 \begin{lemma}
 \label{lemma-frobenius-divided-homeomorphism}
@@ -975,22 +1476,41 @@ descent datum, so both composites are naturally the identity.
 \end{proof}
 
 \noindent
-We also use a published result on cuspidal quotients. If
-$f : Y \to X$ is a finite universal homeomorphism of Cohen--Macaulay
-varieties and $Y$ is smooth, then $f^*$ induces an equivalence on
-ordinary quasi-coherent stratifications. Here the goodness hypotheses
-are supplied by Ben-Zvi and Nevins,
-\cite[Proposition 2.11(1),(2), pp. 7--8]{BenZviNevins}.
-Their comparison with left differential operator modules and their
-Morita equivalence give the result
+Ben-Zvi and Nevins prove invariance of ordinary quasi-coherent
+stratifications under a cuspidal quotient from a smooth variety.
+Their convention allows a field of any characteristic
+\cite[Convention 2.1, p. 5]{BenZviNevins}.
+For a finite universal homeomorphism $f:Y\to X$ of Cohen--Macaulay
+varieties with $Y$ smooth, goodness of the two varieties and of $f$
+follows from
+\cite[Proposition 2.11(1)--(2), pp. 7--8]{BenZviNevins}.
+Their equivalence between stratifications and left differential-operator
+modules, followed by cusp Morita equivalence, gives the desired
+invariance
 \cite[Theorem 3.11(2), pp. 11--12; Theorem 4.3, pp. 14--15]{BenZviNevins}.
-The identification of this functor with ordinary pullback is explicit
-in \cite[Remark 4.5, p. 16]{BenZviNevins}.
-Their pro-category convention
-\cite[Remark 2.7, p. 6]{BenZviNevins} uses compatible ordinary
-pullbacks on all finite diagonal neighbourhoods. The result applies
-in characteristic $p$ and imposes no finite generation condition on
-the coefficient module.
+The functor is ordinary pullback of the underlying module by
+\cite[Remark 4.5, p. 16]{BenZviNevins}.
+
+\medskip\noindent
+The coefficient and completion conventions in this assertion are
+essential. Ben-Zvi and Nevins use the full ordinary formal diagonal
+also in characteristic $p$
+\cite[Remark 2.6, p. 6]{BenZviNevins}.
+In their pro-category convention a quasi-coherent module is a constant
+pro-object, and tensoring it with the jet object is the inverse system
+of its ordinary tensor products with the finite principal-parts
+modules \cite[Remark 2.7, p. 6]{BenZviNevins}.
+Affine locally, a map from that constant module to this inverse system
+is therefore a compatible family of maps at every finite order.
+The coaction identities give the diagonal comparison isomorphisms and
+their cocycle, with the inverse obtained by exchanging the factors.
+Thus their ordinary stratifications agree with Definition
+\ref{definition-stratification}, with no finite-generation condition
+on the coefficient module. Their separate descent result for
+$!$-crystals in \cite[Section 3.3 and Proposition 3.14, pp.
+12--13]{BenZviNevins}
+uses a different pullback convention; the ordinary-tensor-pullback
+crystal side below is supplied by Frobenius divided systems.
 
 \begin{proposition}
 \label{proposition-cuspidal-comparison}
@@ -1058,6 +1578,20 @@ infinitesimal test. A failure of descent at one Frobenius level alone
 would not prove failure of faithfulness for crystals.
 Write $\mathcal{O}_{\mathrm{inf}}$ for the structure crystal, whose
 value on a test $U\hookrightarrow T$ is $\mathcal{O}_T$.
+
+\noindent
+A previous failure of faithfulness appears in
+\cite[Example 6.16, p. 26]{ToniniZhang}.
+For $k=\mathbf F_p(z)$ and its perfect closure $K$, they construct a
+nonzero endomorphism of the structure crystal on $\Spec(K)/k$ whose
+induced morphism of ordinary stratifications is zero. Here
+$\Spec(K)\to\Spec(k)$ is not
+locally of finite presentation. The two examples below keep the
+geometric morphism finite free of rank $p$. They isolate respectively
+failure over a non-Noetherian base with rank-one locally free
+coefficients, and failure with a noncoherent target over the regular
+Noetherian base $\mathbf F_p[t]$. Their sections are constructed
+compatibly on every nilpotent test.
 
 \begin{lemma}
 \label{lemma-invisible-section}
@@ -1192,29 +1726,124 @@ identity on $X$. For the regular base of Example
 read as $z^2\otimes b_1$ in $B\otimes_R L$.
 \end{example}
 
+\begin{remark}
+\label{remark-cohomological-and-pro-comparisons}
+Several related comparisons concern cohomology or pro-objects.
+For a smooth complex algebraic variety, algebraic de Rham cohomology
+agrees with singular cohomology
+\cite[Theorems 1 and $1'$, pp. 95--96]{Grothendieck1966}.
+For schemes of finite type over $\mathbf C$ admitting a closed
+immersion into a smooth $\mathbf C$-scheme, the formal-completion
+de Rham complex gives the corresponding comparison
+\cite[IV, Theorem 1.1, pp. 88--89]{Hartshorne1975}.
+This differs from using the naive Kahler de Rham complex on the
+singular scheme itself. In the ordinary infinitesimal site, Ogus
+computes, over a Noetherian base, the cohomology of a coherent
+crystal through the differential
+operators on a smooth ambient formal completion
+\cite[Theorem 4.6, p. 313]{Ogus1975}.
+The comparison is cohomological and is not an equivalence between the
+ordinary coefficient categories of this chapter.
+
+In characteristic $p$, Ogus's comparison with etale and crystalline
+cohomology assumes properness and the stated embeddings into
+smooth Witt schemes in
+\cite[Corollary 4.7, p. 314; Theorem 4.9 and Corollary 4.11,
+p. 315]{Ogus1975}. His proof of Theorem 4.9 explicitly leaves a
+compatibility unchecked. We do not use that assertion as an input
+to a proof here.
+The canonical Gauss--Manin connection of
+\cite[Theorem 1, p. 204]{KatzOda1968} concerns the relative de Rham
+cohomology of a smooth morphism between smooth schemes over a field.
+It supplies an integrable connection, and is not by itself a theorem
+giving ordinary stratifications in positive characteristic.
+
+Fiorot works with a smooth separated scheme of finite type over
+$\mathbf C$ and pro-coherent coefficients.
+Her acyclicity for induced stratified pro-modules, derived
+differential-complex, and crystal comparisons
+are \cite[Theorems 2.10, 5.6, and 6.2, manuscript pp. 5--6,
+12--14, and 15]{Fiorot2011}.
+The enlarged coefficient category is a pro-category: these results
+do not identify arbitrary ordinary inverse limits with tensor
+products, and do not remove smoothness from her geometric setup.
+For logarithmic geometry, Shiho's corresponding comparison requires
+log smoothness and coherent coefficients (isocoherent in the formal
+variant), and uses exact log infinitesimal thickenings with
+the etale topology
+\cite[Definitions 3.2.12--3.2.13 and Proposition 3.2.14,
+pp. 578--580]{Shiho2000}.
+
+Finally, Liu's later account contains a comparison between algebraic
+and analytic infinitesimal cohomology for schemes locally of finite
+type over $\mathbf C$
+\cite[Theorem 14.1, pp. 58--59]{Liu2025}.
+Its finite-type test comparison
+\cite[Lemmas 12.1--12.2, pp. 52--53]{Liu2025}
+is related to Lemma \ref{lemma-test-enlargement}, but its stated
+topos and cohomology assertions should not be replaced by an
+equivalence of all sheaf categories. We use the December 2025
+preprint as a later account, not as an earlier published proof.
+
+\noindent
+Related derived results have a different coefficient interpretation.
+For complex varieties, Yang recovers the Ben-Zvi--Nevins abelian
+equivalence from a differential graded ring in the cuspidal case
+\cite[Convention 1.6, p. 4; Theorem 2.11 and Proposition 2.13, pp.
+8--9]{Yang2021},
+and proves derived universal-homeomorphism invariance
+\cite[Proposition 2.14, pp. 9--10]{Yang2021}.
+Jeffries, Mallory, Miller, Pollitz, and Quinlan-Gallego give a derived
+Kashiwara equivalence for a perfect complex on an essentially smooth
+ambient algebra
+\cite[Theorem 6.3, pp. 27--28]{JeffriesEtAl2026}.
+Their derived Frobenius formula assumes a Noetherian $F$-finite ring
+and a source complex with bounded finitely generated cohomology
+\cite[Paragraph 2.7, pp. 8--9; Theorem 7.1, p. 32]{JeffriesEtAl2026}.
+These results describe derived differential-operator categories.
+The ordinary coefficient and ordinary pullback assertions in this
+chapter require the separate arguments given above.
+\end{remark}
+
 \section{Scope and remaining questions}
 \label{section-scope}
 
 \noindent
-Grothendieck's qualified comparison is settled by
-Theorem \ref{theorem-coherent-comparison}: a locally Noetherian base,
-a flat morphism locally of finite presentation, and coherent evaluation
-suffice in every characteristic. The flat-valued comparison permits
-arbitrary rank. The field case gives finite local freeness even when
-the scheme is singular or nonreduced.
+The qualified assertion of Grothendieck's \S 1.8 is proved by
+Theorem \ref{theorem-coherent-comparison}: the base is locally
+Noetherian, the morphism is flat and locally of finite presentation,
+and the evaluation is coherent. The flat-valued theorem allows
+arbitrary rank. Their smooth cases and the local freeness statement
+over a field were already classical; the ordinary singular comparison
+and its exact passage from the derived input are the additional steps.
 
-For arbitrary quasi-coherent coefficients, the questions left open here
-are to characterize the flat morphisms of finite presentation for which
-restriction is an equivalence, and to identify weaker assumptions on
-non-Noetherian bases that still imply the coherent comparison.
-No general criterion is established in this chapter. Pure relative
-Frobenius is sufficient in characteristic $p$, but the cusp proves it
-is not necessary. Example \ref{example-noetherian-nonfaithfulness}
-rules out Noetherianity of the base as a sufficient condition for all
-coefficients. Example \ref{example-nonnoetherian-nonfaithfulness}
-shows that even rank-one locally free coefficients can fail over a
-non-Noetherian base. No assertion for every coherent or weakly
-proregular base ring is made.
+For arbitrary quasi-coherent coefficients, the results compared here
+do not provide a general characterization of flat finitely presented
+morphisms for which restriction is an equivalence. Formal smoothness
+gives one classical sufficient condition. Pure relative Frobenius
+gives another in characteristic $p$, including the node, but the cusp
+shows that purity is not necessary. The mixed-characteristic lifted
+theorem retains smoothness and chosen lifts. It therefore does not
+settle the corresponding nonsmooth question.
+
+The counterexamples delimit two possible extensions.
+Example \ref{example-noetherian-nonfaithfulness} rules out a theorem
+for all quasi-coherent coefficients over all Noetherian bases, even
+for a finite free complete-intersection family. Example
+\ref{example-nonnoetherian-nonfaithfulness} rules out removing the
+base condition even for rank-one locally free coefficients.
+Finding useful weaker base assumptions for the coherent comparison
+is left open by these arguments. In particular, no assertion for all
+coherent or weakly proregular base rings is proved here.
+
+The results for PD crystals, pro-coherent coefficients, logarithmic
+thickenings, and derived differential-operator categories cited above
+answer related questions in different categories. Their hypotheses
+and pullback conventions must be retained when using them. Likewise,
+the cohomological comparisons do not establish an ordinary
+coefficient-category equivalence merely by taking zeroth cohomology;
+the boundedness argument of Remark \ref{remark-nilpotent-connectivity}
+is the step that justifies that operation in this chapter.
 
 \input{chapters}
 
