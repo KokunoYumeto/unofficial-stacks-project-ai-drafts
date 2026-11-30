@@ -31,7 +31,7 @@ Forty-one more, found while placing our results in the Stacks project on 30 Nove
 [after them](#found-while-placing-our-results-in-the-stacks-project-30-november-2026); five of them
 correct statements that are false as printed. Eight of the forty-one were already corrected in this draft's own
 text (they are named there); the other thirty-three are not integrated.
-Eleven more, found while writing the series on schemes on 30 November 2026, are listed
+Twelve more, found while writing the series on schemes on 30 November 2026, are listed
 [at the end](#found-while-writing-the-series-on-schemes-30-november-2026) and are not integrated.
 **All thirteen are now integrated in this draft: two in R50 and eleven in R51.**
 Upstream acceptance is not claimed. The original evidence remains
@@ -386,7 +386,7 @@ still at `a04446e` on 30 November 2026. All are slips in proofs, examples or the
 proposals, not integrated in this draft. One patch per tag, each checked with `git apply --check`:
 [possible-fixes/iii-d/](possible-fixes/iii-d/).
 
-Of the 29 entries the run had recorded by its checkpoint 33, these eleven tags are new. Twelve tags (07P2, 031J, 051C,
+Of the 30 entries the run had recorded by its checkpoint 34, these twelve tags are new (the last, 01ZC, came with it). Twelve tags (07P2, 031J, 051C,
 00RC, 0921, 0H93, 0H94, 09CK, 064C, 013R, 08Q8, 00LT) are already corrected in this draft's own text, two (08SP, 0BFG) are
 listed above, and one entry is not an error (Tag 06PK, the $\text{pr}_1$ of line 3209: the second projection, counted from $0$).
 
@@ -400,4 +400,5 @@ listed above, and one entry is not an error (Tag 06PK, the $\text{pr}_1$ of line
 8. **Tag 08NC, Lemma 14.34.2 (Simplicial Methods).** The simplicial data constructed from $Y, d, s$ are written $X, s^n_i, s^n_i$. Proposed: $X, d^n_i, s^n_i$.
 9. **Tag 019A, Lemma 14.23.6 (Simplicial Methods).** The factorization $\varphi \circ \delta^n_i = \delta^m_j \circ \psi \circ \delta^n_i$ needs $\psi$ to be defined on $[n]$; the text has $\psi : [n - 1] \to [m - 1]$. Proposed: $\psi : [n] \to [m - 1]$.
 10. **Tag 06PH, Lemma 80.11.7 (Bootstrap).** The map of the torsor condition is written $G \times_S X \to X \times_{X/G} X$, twice, while $G$ acts on $X$ over $B$ and the action is defined on $G \times_B X$ only (for $S = \Spec(k)$, $B = X = \mathbf{A}^1_k$ and $G$ trivial, $G \times_S X$ is a plane). Proposed: $G \times_B X$.
-11. **Tag 06PK, Lemma 97.18.2 (Criteria for Representability).** In the translation of $h : U' \times_{g, U, t} R \to R \xrightarrow{s} U$ the arrow to $X$ is labelled $\text{pr}_1$. Projections are numbered from $0$ in this chapter, so $\text{pr}_1$ goes to $R = G \times_B X$, and $h$ is $s \circ \text{pr}_1$. Proposed: $s \circ \text{pr}_1$.
+11. **Tag 01ZC, Proposition 32.6.1 (Limits of Schemes).** The existence part is stated as ``there exists an $i \in I$ and a morphism $g_i : T_i \to X$ such that $g = f_i \circ g_i$'', for $f_i : T \to T_i$; the composite $T \to T_i \to X$ is $g_i \circ f_i$, and the uniqueness paragraph that follows writes it so. Proposed: $g = g_i \circ f_i$.
+12. **Tag 06PK, Lemma 97.18.2 (Criteria for Representability).** In the translation of $h : U' \times_{g, U, t} R \to R \xrightarrow{s} U$ the arrow to $X$ is labelled $\text{pr}_1$. Projections are numbered from $0$ in this chapter, so $\text{pr}_1$ goes to $R = G \times_B X$, and $h$ is $s \circ \text{pr}_1$. Proposed: $s \circ \text{pr}_1$.
