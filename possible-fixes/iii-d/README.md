@@ -19,6 +19,7 @@ These are proposals: they are not integrated in this draft.
 | [019A-simplicial.patch](019A-simplicial.patch) | 019A | Lemma 14.23.6 | `simplicial.tex` |
 | [06PH-bootstrap.patch](06PH-bootstrap.patch) | 06PH | Lemma 80.11.7 | `bootstrap.tex` |
 | [01ZC-limits.patch](01ZC-limits.patch) | 01ZC | Proposition 32.6.1 | `limits.tex` |
+| [0F1N-etale-cohomology.patch](0F1N-etale-cohomology.patch) | 0F1N | Lemma 59.97.8 | `etale-cohomology.tex` |
 | [06PK-criteria.patch](06PK-criteria.patch) | 06PK | Lemma 97.18.2 | `criteria.tex` |
 
 Patches on the same file touch different lines and apply together.

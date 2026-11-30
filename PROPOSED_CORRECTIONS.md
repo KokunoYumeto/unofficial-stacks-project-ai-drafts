@@ -31,9 +31,9 @@ Forty-one more, found while placing our results in the Stacks project on 30 Nove
 [after them](#found-while-placing-our-results-in-the-stacks-project-30-november-2026); five of them
 correct statements that are false as printed. Eight of the forty-one were already corrected in this draft's own
 text (they are named there); the other thirty-three are not integrated.
-Twelve more, found while writing the series on schemes on 30 November 2026, are listed
+Thirteen more, found while writing the series on schemes on 30 November 2026, are listed
 [at the end](#found-while-writing-the-series-on-schemes-30-november-2026) and are not integrated.
-**All thirteen are now integrated in this draft: two in R50 and eleven in R51.**
+**All thirteen of the initial selection are now integrated in this draft: two in R50 and eleven in R51.**
 Upstream acceptance is not claimed. The original evidence remains
 unchanged; [the separate status record](ai-integrated/review-notes/proposal-integration-status.json)
 binds the later source compositions.
@@ -379,15 +379,15 @@ integrated. One patch per tag, each checked with `git apply --check`:
 ## Found while writing the series on schemes (30 November 2026)
 
 These came up in the run that writes the paper series *Cohomology and motives IV: schemes* (run VOL_III_D_SCHEMES,
-29-30 November 2026), which reads the Stacks statements it uses at the source. Each was found by the AI run (GPT-6 Astra,
-ChatGPT Pro mode) and then read against the Stacks source at `a04446e` by Claude (Claude Opus 5.5 at effort max), who
-wrote the arguments below and the wording of the corrections to Tags 03U2, 03RP and 06PK; the official master was
+29-30 November 2026), which reads the Stacks statements it uses at the source. Each, except Tag 0F1N, was found by the AI run (GPT-6 Astra,
+ChatGPT Pro mode) and then read against the Stacks source at `a04446e` by Claude (Claude Opus 5.5 at effort max), who found 0F1N while reading a paper of the series,
+and who wrote the arguments below and the wording of the corrections to Tags 03U2, 03RP, 06PK and 0F1N; the official master was
 still at `a04446e` on 30 November 2026. All are slips in proofs, examples or the scope of a statement. They are
 proposals, not integrated in this draft. One patch per tag, each checked with `git apply --check`:
 [possible-fixes/iii-d/](possible-fixes/iii-d/).
 
-Of the 30 entries the run had recorded by its checkpoint 34, these twelve tags are new (the last, 01ZC, came with it). Twelve tags (07P2, 031J, 051C,
-00RC, 0921, 0H93, 0H94, 09CK, 064C, 013R, 08Q8, 00LT) are already corrected in this draft's own text, two (08SP, 0BFG) are
+Of the 31 entries the run had recorded by its checkpoint 39, twelve of these thirteen tags are new (01ZC came with checkpoint 34); Tag 0F1N is not in the run's table. Thirteen tags (07P2, 031J, 051C,
+00RC, 0921, 0H93, 0H94, 09CK, 064C, 013R, 08Q8, 00LT, 05A9) are already corrected in this draft's own text, two (08SP, 0BFG) are
 listed above, and one entry is not an error (Tag 06PK, the $\text{pr}_1$ of line 3209: the second projection, counted from $0$).
 
 1. **Tag 07EL, Theorem 15.41.1 (More on Algebra).** In the proof that (5) implies (2), the extension of $\xi'$ is written $\xi'' : \Omega_{A/\mathbf{F}_p} \otimes_A K$ without its target; the composition $D'$ that follows needs a $K$-linear map to $J$. Proposed: $\to J$.
@@ -401,4 +401,5 @@ listed above, and one entry is not an error (Tag 06PK, the $\text{pr}_1$ of line
 9. **Tag 019A, Lemma 14.23.6 (Simplicial Methods).** The factorization $\varphi \circ \delta^n_i = \delta^m_j \circ \psi \circ \delta^n_i$ needs $\psi$ to be defined on $[n]$; the text has $\psi : [n - 1] \to [m - 1]$. Proposed: $\psi : [n] \to [m - 1]$.
 10. **Tag 06PH, Lemma 80.11.7 (Bootstrap).** The map of the torsor condition is written $G \times_S X \to X \times_{X/G} X$, twice, while $G$ acts on $X$ over $B$ and the action is defined on $G \times_B X$ only (for $S = \Spec(k)$, $B = X = \mathbf{A}^1_k$ and $G$ trivial, $G \times_S X$ is a plane). Proposed: $G \times_B X$.
 11. **Tag 01ZC, Proposition 32.6.1 (Limits of Schemes).** The existence part is stated as ``there exists an $i \in I$ and a morphism $g_i : T_i \to X$ such that $g = f_i \circ g_i$'', for $f_i : T \to T_i$; the composite $T \to T_i \to X$ is $g_i \circ f_i$, and the uniqueness paragraph that follows writes it so. Proposed: $g = g_i \circ f_i$.
-12. **Tag 06PK, Lemma 97.18.2 (Criteria for Representability).** In the translation of $h : U' \times_{g, U, t} R \to R \xrightarrow{s} U$ the arrow to $X$ is labelled $\text{pr}_1$. Projections are numbered from $0$ in this chapter, so $\text{pr}_1$ goes to $R = G \times_B X$, and $h$ is $s \circ \text{pr}_1$. Proposed: $s \circ \text{pr}_1$.
+12. **Tag 0F1N, Lemma 59.97.8 (Étale Cohomology).** In the last paragraph of the proof the complex $E$ is truncated to a bounded complex of arbitrary sheaves of $\mathbf{Z}/n\mathbf{Z}$-modules, and a bounded complex of flat sheaves is chosen for $F$. Lemma 0F1J, which is applied next, asks that $E$ have tor amplitude in $[a, \infty]$ for some $a$, and nothing on $F$ but that it is bounded below; a bounded complex of arbitrary sheaves need not have bounded-below tor amplitude (for $n = \ell^2$ the sheaf $\mathbf{Z}/\ell$ has $\text{Tor}_i^{\mathbf{Z}/\ell^2}(\mathbf{Z}/\ell, \mathbf{Z}/\ell) \ne 0$ for every $i$). Proposed: exchange the roles, so that $F$ is truncated and the flat complex is chosen for $E$. The statement is unaffected.
+13. **Tag 06PK, Lemma 97.18.2 (Criteria for Representability).** In the translation of $h : U' \times_{g, U, t} R \to R \xrightarrow{s} U$ the arrow to $X$ is labelled $\text{pr}_1$. Projections are numbered from $0$ in this chapter, so $\text{pr}_1$ goes to $R = G \times_B X$, and $h$ is $s \circ \text{pr}_1$. Proposed: $s \circ \text{pr}_1$.
