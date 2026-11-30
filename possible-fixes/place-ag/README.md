@@ -4,7 +4,8 @@ One patch per Stacks tag, each against the official Stacks source at
 [`a04446e`](https://github.com/stacks/stacks-project/tree/a04446e57ec1fbc252a871afcec7752fb2807b14) (still the official
 master on 30 November 2026) and checked there with `git apply --check`. The explanations are in
 [Possible fixes](../../PROPOSED_CORRECTIONS.md#found-while-placing-our-results-in-the-stacks-project-30-november-2026).
-These are proposals: they are not integrated in this draft.
+These are proposals. Thirty-three of them are not integrated in this draft. The other eight (Tags 00JJ, 00UE, 03GF, 0435, 0A61, 0BFG, 0FJ8 and 0H9A)
+were already corrected in its own text; their patches are for the official source.
 
 | Patch | Tag | Statement | File |
 |---|---|---|---|

@@ -29,7 +29,10 @@ extension chapters on 27 November 2026, are listed [at the end](#found-while-wri
 and are not integrated.
 Forty-one more, found while placing our results in the Stacks project on 30 November 2026, are listed
 [after them](#found-while-placing-our-results-in-the-stacks-project-30-november-2026); five of them
-correct statements that are false as printed. They are not integrated either.
+correct statements that are false as printed. Eight of the forty-one were already corrected in this draft's own
+text (they are named there); the other thirty-three are not integrated.
+Eleven more, found while writing the series on schemes on 30 November 2026, are listed
+[at the end](#found-while-writing-the-series-on-schemes-30-november-2026) and are not integrated.
 **All thirteen are now integrated in this draft: two in R50 and eleven in R51.**
 Upstream acceptance is not claimed. The original evidence remains
 unchanged; [the separate status record](ai-integrated/review-notes/proposal-integration-status.json)
@@ -326,7 +329,9 @@ ChatGPT Pro mode) and then read against the Stacks source at `a04446e` by Claude
 who wrote the arguments below and the wording of the corrections to Tags 0BM9, 0BMA, 0DLD, 09PI and 09Y3; the
 official master was still at `a04446e` on 30 November 2026. Five of them correct statements that are false as
 printed: Tags 0BM9, 0BMA, 0DLD, 09PI (an example) and 09Y3; the others are slips in statements or proofs. They are
-proposals, not integrated in this draft. One patch per tag, each checked with `git apply --check`:
+proposals. Tags 00JJ, 00UE, 03GF, 0435, 0A61, 0BFG, 0FJ8 and 0H9A were already corrected in this draft's own text
+(this paragraph first said of all 41 that they were not; corrected the same day); the other thirty-three are not
+integrated. One patch per tag, each checked with `git apply --check`:
 [possible-fixes/place-ag/](possible-fixes/place-ag/). The run also recorded Tags 07KQ and 07LJ, listed above.
 
 1. **Tag 0CEH, Example 55.16.1 (Semistable Reduction).** The affine description reads $(A \otimes_R R[[\pi]])[x]/(x^n - \pi f)$, but $R = k[[\pi]]$ and $U = \Spec(A)$ is an affine open of the curve $Z$ over $k$, so $U_R = \Spec(A \otimes_k R)$; $A$ is not an $R$-algebra. Proposed: $(A \otimes_k R)[x]/(x^n - \pi f)$.
@@ -370,3 +375,29 @@ proposals, not integrated in this draft. One patch per tag, each checked with `g
 39. **Tag 049W, Lemma 83.4.5 (Quotients of Groupoids).** Likewise $\phi_{red} = \chi \circ \phi$ for $\chi : X \to X_{red}$; the text has $\phi \circ \chi$. Proposed accordingly.
 40. **Tag 0435, Lemma 8.8.2 (Stacks).** In the hint, the descended object $y$ of $\mathcal{X}_U$ agrees with $y_i = F(x_i)$, not with $G(x_i)$, an object of $\mathcal{S}'$. Proposed: $F(x_i)$.
 41. **Tag 09Y3, Lemma 5.28.6 (Topology).** Not every finite partition has a refining finite stratification. In a finite stratification a maximal nonempty stratum is open, and for $\mathbf{R} = \mathbf{Q} \amalg (\mathbf{R} \setminus \mathbf{Q})$ no stratum of a refinement contains a nonempty open set. The proof uses that $\overline{X_i} \setminus X_i$ is closed, that is, that $X_i$ is locally closed, and with that hypothesis it works. Proposed: a finite partition into locally closed subsets. The next lemma (Tag 09Y4) treats constructible ones.
+
+## Found while writing the series on schemes (30 November 2026)
+
+These came up in the run that writes the paper series *Cohomology and motives IV: schemes* (run VOL_III_D_SCHEMES,
+29-30 November 2026), which reads the Stacks statements it uses at the source. Each was found by the AI run (GPT-6 Astra,
+ChatGPT Pro mode) and then read against the Stacks source at `a04446e` by Claude (Claude Opus 5.5 at effort max), who
+wrote the arguments below and the wording of the corrections to Tags 03U2, 03RP and 06PK; the official master was
+still at `a04446e` on 30 November 2026. All are slips in proofs, examples or the scope of a statement. They are
+proposals, not integrated in this draft. One patch per tag, each checked with `git apply --check`:
+[possible-fixes/iii-d/](possible-fixes/iii-d/).
+
+Of the 29 entries the run had recorded by its checkpoint 33, these eleven tags are new. Twelve tags (07P2, 031J, 051C,
+00RC, 0921, 0H93, 0H94, 09CK, 064C, 013R, 08Q8, 00LT) are already corrected in this draft's own text, two (08SP, 0BFG) are
+listed above, and one entry is not an error (Tag 06PK, the $\text{pr}_1$ of line 3209: the second projection, counted from $0$).
+
+1. **Tag 07EL, Theorem 15.41.1 (More on Algebra).** In the proof that (5) implies (2), the extension of $\xi'$ is written $\xi'' : \Omega_{A/\mathbf{F}_p} \otimes_A K$ without its target; the composition $D'$ that follows needs a $K$-linear map to $J$. Proposed: $\to J$.
+2. **Tag 0EGU, Lemma 15.102.1 (More on Algebra).** Proof of (6). For $x \in H_n$ the class of $y = z + w$ with $z \in \Ker(\beta)$ and $w \in I^{n - c_1}L$, and for $f \in I^{c_1}$, the text says that $fx$ is the image of the class of $fy$ in $H$, but $fy$ need not lie in $\Ker(\beta)$. Since $fw \in I^nL$, the class $fx$ is that of $fz + fw \equiv fz$, and $fz$ has a class in $H$. Proposed: $fz$.
+3. **Tag 062I, Lemma 15.31.6 (More on Algebra).** The identity $JM/J^2M = (M/JM)^{\oplus r}$ is followed by ``is a finite free module'', which fails for a general $M$: for $R = \mathbf{Z}[t]$, $f_1 = t$ and $M = (\mathbf{Z}/2\mathbf{Z})[t]$ the sequence is $M$-regular and $JM/J^2M = \mathbf{Z}/2\mathbf{Z}$ over $R/J = \mathbf{Z}$. The proof does not use it. At the end the coefficients $m_I \in M$ are said to lie in $J$; what is proved is $m_I \in JM$. Proposed: delete the clause, and $JM$.
+4. **Tag 068Z, Lemma 31.22.8 (Divisors).** Proof of (1). The finite presentation of $i$ is invoked to generate $\mathcal{I}$, the ideal of $Y$ in $X$, by $f_1, \ldots, f_n$; this is the hypothesis on $j : Y \to X$. Proposed: $j$.
+5. **Tag 03U2, Example 64.14.5 (The Trace Formula).** For $\varphi = [n]$ on an elliptic curve the fixed points are said to be the $(n - 1)$-torsion points, of cardinality $(n - 1)^2$. If the characteristic divides $n - 1$ there are fewer of them (for $y^2 = x^3 - x$ in characteristic $3$, which is supersingular, and $n = 4$ there is one), while $V(\varphi)$ counts multiplicities; and $n = 1$ is excluded in the theorem. The fixed point scheme is $E[n - 1]$, of degree $(n - 1)^2$ for $n \not = 1$. Proposed accordingly.
+6. **Tag 03RP, Proposition 39.9.11 (Groupoid Schemes).** $A = \Spec(k)$ is an abelian variety in the sense of the chapter, and then $A[n] = \Spec(k)$ is étale over $k$ for every $n$; the lemma cited for (6) (Tag 0BFH) assumes $A$ nonzero. And in (5), $A[0] = A$ is not finite when $\dim(A) > 0$, as for Tag 0BFG. Proposed: $\dim(A) > 0$ in (6), and $n \not = 0$ in (5).
+7. **Tag 08ND, Lemma 14.34.3 (Simplicial Methods).** The maps to be compared with the identities are endomorphisms of $V \circ X$ and of $X \circ U$, hence the augmentation followed by the section, $h \circ (1_V \star \epsilon)$ and $h \circ (\epsilon \star 1_U)$; in the order printed they are the identities of $V$ and of $U$. Proposed: the order reversed, twice.
+8. **Tag 08NC, Lemma 14.34.2 (Simplicial Methods).** The simplicial data constructed from $Y, d, s$ are written $X, s^n_i, s^n_i$. Proposed: $X, d^n_i, s^n_i$.
+9. **Tag 019A, Lemma 14.23.6 (Simplicial Methods).** The factorization $\varphi \circ \delta^n_i = \delta^m_j \circ \psi \circ \delta^n_i$ needs $\psi$ to be defined on $[n]$; the text has $\psi : [n - 1] \to [m - 1]$. Proposed: $\psi : [n] \to [m - 1]$.
+10. **Tag 06PH, Lemma 80.11.7 (Bootstrap).** The map of the torsor condition is written $G \times_S X \to X \times_{X/G} X$, twice, while $G$ acts on $X$ over $B$ and the action is defined on $G \times_B X$ only (for $S = \Spec(k)$, $B = X = \mathbf{A}^1_k$ and $G$ trivial, $G \times_S X$ is a plane). Proposed: $G \times_B X$.
+11. **Tag 06PK, Lemma 97.18.2 (Criteria for Representability).** In the translation of $h : U' \times_{g, U, t} R \to R \xrightarrow{s} U$ the arrow to $X$ is labelled $\text{pr}_1$. Projections are numbered from $0$ in this chapter, so $\text{pr}_1$ goes to $R = G \times_B X$, and $h$ is $s \circ \text{pr}_1$. Proposed: $s \circ \text{pr}_1$.
