@@ -50,6 +50,14 @@ Stacks project, for free. The first is [Stratifications and Infinitesimal Crysta
 beside Crystalline Cohomology. Errors in the Stacks text found on the way are proposed in
 [Possible fixes](PROPOSED_CORRECTIONS.md#found-while-writing-extension-chapters-27-november-2026).
 
+## Tags of the additions (since 1 December 2026)
+
+Every addition of this edition has a permanent tag of its own, such as Tag AS 0001: 534 of them, in [tags/AS](tags/AS), each
+with its address in the [reader of the Stacks project](https://kokunoyumeto.github.io/stacks-reader/) under Suggestions (AI)
+([Tag AS 0001](https://kokunoyumeto.github.io/stacks-reader/en/suggestions/as/0001/)). They are not tags of the Stacks project.
+The codes `0HB4` to `0HLR`, which this edition had given after the Stacks project's last tag, are withdrawn as names, because
+the Stacks project will give them to labels of its own; [tags/README.md](tags/README.md) says what takes their place.
+
 ## What is actually in the draft?
 
 The examples below name classical results and explain what was added here.
