@@ -15,9 +15,12 @@ instead.
 |---|---|---|---|
 | [Stratifications and Infinitesimal Crystals](stratifications/) | Crystalline Cohomology | Grothendieck's 1966 question: crystals and stratifications agree for flat morphisms locally of finite presentation over a locally Noetherian base, for coherent and for flat coefficients, in every characteristic; crystals in characteristic p as Frobenius-divided modules over any base; two counterexamples showing the hypotheses are needed | written and checked; credits to the classical literature being added |
 
-More chapters will follow. About 5,000 results of ours in algebraic geometry and commutative algebra are next to be
-placed against the Stacks project, so that what the Stacks project already proves is cited and what is new gets its
-chapter.
+
+**Additions beside 67 chapters (3 December 2026).** [ADDITIONS.md](ADDITIONS.md): 5613 results of ours placed beside the Stacks
+chapters they extend, assembled by script from the project's results library. A cleanup follows chapter by chapter; the
+units get their tags (namespace AS) after it, once duplicates are merged. Results with no home in the Stacks project's
+chapters stay in the results library.
+
 
 **How a chapter is made.** [FORMAT.md](FORMAT.md) is the specification the writing runs follow. Each chapter folder
 holds the LaTeX source and its PDF, its records (one line per unit: credit, provenance, the results it uses, its checks),
