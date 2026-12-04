@@ -1,5 +1,5 @@
 % AI-written extension chapter, assembled by script (stacks_format_library/extensions_cut/cut_from_library.py,
-% main 84594201) from the project's results library v0 (https://kokunoyumeto.github.io/results-library/);
+% main 84594201) from the project's results library v1 (https://kokunoyumeto.github.io/results-library/);
 % statements and proofs as the research runs wrote them. A staging draft; a cleanup by GPT-6 Astra (OpenAI),
 % ChatGPT Pro mode, follows. Original text and proofs: CC0-1.0. The Stacks project's own text is neither
 % modified nor copied here. Provenance and checks: RECORDS.jsonl beside this file.
@@ -24,7 +24,7 @@
 \label{section-introduction}
 
 \noindent
-This chapter is a suggested addition beside Chapter \ref{brauer-section-phantom}: results of this project's AI research runs that the project's sorting run placed beside that chapter, 8 of them, from 5 papers. Their statements and proofs are as the runs wrote them, with each paper's notation written out; a reference to a statement outside this chapter is given in brackets by the source paper's own name for it. Each result's producing model, its relation to the Stacks project and its checks are recorded in RECORDS.jsonl beside this file. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
+This chapter is a suggested addition beside Chapter \ref{brauer-section-phantom}: results of this project's AI research runs that the project's sorting run placed beside that chapter, 9 of them, from 6 papers. Their statements and proofs are as the runs wrote them, with each paper's notation written out; a reference to a statement outside this chapter is given in brackets by the source paper's own name for it. Each result's producing model, its relation to the Stacks project and its checks are recorded in RECORDS.jsonl beside this file. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
 
 \section{Thakur's descent bound and Grothendieck's finite-field realization question An abelian threefold, Kummer surfaces, and cubic fourfolds}
 \label{section-thakur-s-descent-bound-and-grothendieck--1}
@@ -79,13 +79,15 @@ It would define a quadratic subfield of \(D_2\), which is impossible
 by the maximal-subfield degree formula just used.
 \end{proof}
 
-\section{Research on Grothendieck's Descentes Cotes 126–133}
-\label{section-research-on-grothendieck-s-descentes-cot-2}
+\section{Descent in Grothendieck's cotes 126–133}
+\label{section-descent-in-grothendieck-s-cotes-126-133-2}
 
-\begin{theorem}[Under stated hypotheses: actual central division factors]
+\noindent
+Results library, Chapter 699. This chapter studies descent and representability, symmetric-group induction rings, equivariant symmetric forms, and integral crystalline comparisons arising from Grothendieck's cotes 126–133. Part A supplies explicit failures of proposed representability and descent criteria, together with the finite-type, overlap, and polarization hypotheses used in their corrected forms. Part C classifies the induction comparison on regular coherent rings and valuation domains, constructs mixed-characteristic kernel witnesses, and gives the affine special-lambda criterion (C.3.15). Its form classifications distinguish finite effective procedures from inverse-limit descriptions whose stabilization cannot be recognized from arbitrary formal input. Parts B and D treat divided-power torsion and crystalline comparisons, and the fixed part, rank, and height of a pencil of curves, including the reducible-fibre correction. The arguments use Grothendieck's SGA 1 (1971), hermitian transfer of Quebbemann, Scharlau, and Schulte (1979), and the cited field-arithmetic and Grothendieck–Witt results; the chapter extends material organized in the Stacks chapters Commutative Algebra, More on Algebra, Homological Algebra, Schemes, Descent, Groupoid Schemes, Divided Power Algebra, Crystalline Cohomology, and Examples. Chapters 0744 and 0756 develop the symmetric-group lattice comparison further, while chapter 0715 treats related divided-power envelopes.
+
+\begin{theorem}[Computing central division factors over effective henselian fields]
 \label{theorem-c-henselian-central-simple-algorithms}
-Let \(F\) have the effective valued-field data of
-Lemma~[C:henselian-projective-decisions].
+Let \(F\) be a countable henselian discretely valued field supplied with decidable exact finite names, equality and arithmetic, a computable normalized valuation \(v:F^\times\to\mathbb Z\), a uniformizer, and a finite residue field with computable residue map and lifts.
 For every explicitly supplied finite central simple \(F\)-algebra
 \(A\), there are ordinary algorithms computing its index and
 an actual isomorphism \(A\simeq M_r(D)\), including the
@@ -94,6 +96,8 @@ all matrix units and primitive idempotents.
 There is no prime-to-characteristic restriction.
 If factorization over all finite towers over \(F\) is also supplied,
 reduced norms and reduced characteristic polynomials are computable.
+
+The algebra index is \(\sqrt{\dim_{Z(D)}D}\) in the displayed Wedderburn decomposition, and an explicitly supplied algebra means one given by a finite multiplication table over \(F\).
 \end{theorem}
 
 
@@ -156,9 +160,9 @@ The supplied factorization verifies all field candidates.
 This proves the final assertion, including wild degrees.
 \end{proof}
 
-\begin{lemma}[Central division and hermitian arithmetic]
+\begin{lemma}[Division-algebra and hermitian decisions from congruence decisions]
 \label{lemma-c-greenberg-valued-algebra-decisions}
-Let \(F\) satisfy Lemma~[C:Greenberg-congruence-decisions].
+Let \(F\) be a countable henselian discretely valued field with decidable exact finite names, equality and arithmetic, a computable normalized valuation \(v\), and a supplied uniformizer \(\pi\). Put \(\mathcal O=\{0\}\cup\{a:v(a)\geq0\}\). Assume that existence of simultaneous zeros of finite polynomial systems over \(\mathcal O/\pi^N\mathcal O\) is uniformly decidable for every \(N\geq1\), with the coefficients supplied in \(\mathcal O\). In positive characteristic also assume that the completion \(\widehat F/F\) is separable. No finiteness of the residue field is assumed.
 Every explicit finite central simple \(F\)-algebra has computable
 index, actual central division factor, matrix units and an explicit
 matrix-algebra isomorphism. If effective data satisfying that lemma
@@ -174,6 +178,8 @@ positive decisions construct actual isometries. The literal
 least-Gram and least-pair coordinates, group operations and actual
 representatives of Theorem~[C:henselian-hermitian-isometry]
 are therefore available under these hypotheses as well.
+
+A least-Gram coordinate is the least finite code of a nonsingular Gram matrix in its isometry class. A least-pair coordinate is the least code of a pair of forms representing a given difference in the group completion under orthogonal sum.
 \end{lemma}
 
 
@@ -223,8 +229,12 @@ replaced explicitly by the lemma; the earlier finite-residue
 hypothesis is not asserted for the present fields.
 \end{proof}
 
-\begin{theorem}[Splitting, division factors, and reduced norms]
+\begin{theorem}[Effective division factors of central simple global function-field algebras]
 \label{theorem-c-global-function-central-simple-algorithms}
+\emph{In its source, before it:} The use of global arithmetic in this subsection is limited to the Albert--Brauer--Hasse--Noether theorem and equality of period and index over global fields, in their full characteristic-positive versions.
+
+Here \(K\) is supplied by an explicit finite tower over \(\mathbb F_q(t)\) for a finite field \(\mathbb F_q\) and a transcendental element \(t\), with the exact field and place arithmetic of the cited lemma. The index of a central simple algebra \(A\cong M_r(D)\) is \(\sqrt{\dim_KD}\).
+
 Let \(K\) be as in
 Lemma~[C:global-function-field-arithmetic] and let \(A\)
 be a finite-dimensional central simple \(K\)-algebra given by
@@ -368,10 +378,48 @@ All constructions use the field algorithms already proved,
 so they remain ordinary after any finite tower.
 \end{proof}
 
-\section{The arithmetic quotient of the profinite Grothendieck–Teichmüller group}
-\label{section-the-arithmetic-quotient-of-the-profinite-3}
+\section{Hecke comparisons, strict Selmer groups and the even K-groups of the integers}
+\label{section-hecke-comparisons-strict-selmer-groups-a-3}
 
-\begin{proposition}
+\noindent
+Results library, Chapter 122. This chapter extends the Hecke comparisons of Chapters 114 and 121 to higher weights and studies what a residual Eisenstein system can detect about a strict Selmer group. Results 122.12 (KT-E.3) and 122.16 (KT-S.6) give the endoscopic, symmetric-square and remaining factors. Under the stated arithmetic comparison the computations yield vanishing in further degrees, while (SP.13) exhibits residual congruences even when the primary K-group vanishes. The arguments use Rogawski (1990), Sun (2000), and the Vandiver checks of Hart, Harvey and Ong (2017). The closing results compare point sections and real multiplication on genus-two curves with the constructions elsewhere in this area. The algebraic comparisons extend results in the Stacks Project chapters Commutative Algebra, Deformation Problems and Fundamental Groups of Schemes. Its final geometric examples also use Fields, Brauer Groups, Étale Cohomology and Picard Schemes of Curves.
+
+\begin{example}[An alternating outer block in a self-dual algebra]
+\label{example-kt-bk2026-long-root-sign-scope}
+\emph{In its source, before it:} The class-number theorems in this section are known inputs, not new results.
+
+Let \(F\) have characteristic different from two and let \(\mathcal B\simeq M_2(F)\times F\) act on \(F^3\) by the outer two coordinates and the middle coordinate, respectively. A transpose anti-involution of \(\mathcal B\) can preserve the determinant, interchange the outer diagonal idempotents and fix the middle idempotent, yet act as minus one on both long-root spaces \(F E_{13}\) and \(F E_{31}\). Thus the positive sign in the third algebraic case of Berger--Klosin, Lemma 6.8, requires an additional polarization condition.
+\end{example}
+
+
+\noindent
+\textit{Argument.} Over a field \(F\) of characteristic different from two put
+\[\mathcal B=
+ \left\{\begin{pmatrix}a&0&b\\0&t&0\\ c&0&d\end{pmatrix}
+           :a,b,c,d,t\in F\right\},\qquad
+ C=\begin{pmatrix}0&0&1\\0&1&0\\-1&0&0\end{pmatrix},
+ \qquad \tau_C(X)=CX^tC^{-1}.                                \qquad(\text{AF.13})\]
+Then \(\mathcal B\simeq M_2(F)\times F\), \(\tau_C\) is an
+anti-automorphism, and
+\[\begin{gathered}
+ C C^{-t}=\operatorname{diag}(-1,1,-1),\qquad
+ \tau_C^2|_{\mathcal B}=1,\\
+ \tau_C(E_{11})=E_{33},\qquad \tau_C(E_{22})=E_{22},\qquad
+ \tau_C(E_{13})=-E_{13},\quad \tau_C(E_{31})=-E_{31}.
+ \end{gathered}                                               \qquad(\text{AF.14})\]
+The diagonal matrix in (AF.14) lies in the centralizer of
+\(\mathcal B\) but is not scalar on \(F^3\). The determinant
+pseudorepresentation is invariant under \(\tau_C\). Thus
+determinant self-duality and outer-idempotent interchange alone
+do not force the asserted positive action on the long block.
+
+\section{The arithmetic quotient of the profinite Grothendieck–Teichmüller group}
+\label{section-the-arithmetic-quotient-of-the-profinite-4}
+
+\noindent
+Results library, Chapter 152. This chapter compares full profinite GT with its arithmetic subgroup through radical fields, cyclotomic homology and the integral Magnus filtration. The relative abelian splitting in 152.169 and the explicit quadratic section in 152.35 distinguish the unresolved relative characters from the arithmetic classes that already lift. The dyadic free-product theorem 152.40 and the exceptional index-four calculation at 163 in 152.155 give different kinds of control over the full and arithmetic images. The constructions use Furusho (2003), the tangential unramifiedness of Hain and Matsumoto (2003), and the CM reciprocity comparison of Otsubo (2016). Read alongside chapters 101 and 150 and the pro-two presentation in chapter 155, the chapter extends the Stacks Project treatments in Fundamental Groups of Schemes, Étale Cohomology, Fields, Commutative Algebra, Algebraic Curves, Moduli of Curves and Brauer Groups.
+
+\begin{proposition}[Local Brauer frame]
 \label{proposition-prop-local-brauer-frame}
 Let
 \[\mathcal D=\{(T,W)\in\operatorname{SL}_2(\mathbb Z_3)^2:
@@ -410,11 +458,16 @@ Both traces are unchanged by independent conjugation, which proves
 its invariance on the entire stated domain.
 \end{proof}
 
-\section{Degrees, theta norms, and semiregularity in the 032 construction}
-\label{section-degrees-theta-norms-and-semiregularity-i-4}
+\section{Degrees, theta norms, and semiregularity in cycle constructions}
+\label{section-degrees-theta-norms-and-semiregularity-i-5}
 
-\begin{theorem}[S-38: The residual tensor algebra and its reduced rank]
+\noindent
+Results library, Chapter 195. This chapter connects the degree and theta-norm calculations of Chapters 193–194 with semiregularity tests for cycle and derived-category constructions on abelian varieties. The early results describe full trace maps, their transport through Fourier–Mukai equivalences and finite actions, while 195.19–195.20 test the specified ideal-sheaf and partial-normalization seeds. Results 195.22–195.37 compute balanced real-multiplication characters, obstruction dimensions and integral rank restrictions; 195.38–195.42 give the center-cover, Azumaya and Morita constructions that extend those restrictions to coherent mixed finite actions. The proofs use the stated Buchweitz–Flenner, Markman and Hochschild–Kostant–Rosenberg inputs, and the Brauer-group calculation of Orr–Skorobogatov–Valloni–Zarhin identified by arXiv:2007.05473v3; unavailable bibliographic details remain explicitly recorded in the unit references. The chapter extends the Stacks treatments of Derived Categories of Varieties, Duality for Schemes, Descent, Étale Cohomology, Brauer groups, and Chow Homology and Chern Classes by applying their trace, duality, descent and module constructions to the specified cycle characters. Chapters 196–197 continue the Gaussian-eightfold construction questions.
+
+\begin{theorem}[Residual tensor algebra and reduced rank]
 \label{theorem-thm-semireg-residual-tensor-rank}
+Here \(\widehat X=\operatorname{Pic}^0(X)\), \(P_t\) is the degree-zero line bundle represented by \(t\), and a coherent equivariant lift means an object equipped with isomorphisms from its translated and tensored transforms satisfying the specified multiplication coherence. Virtual rank is the alternating sum of the ranks of cohomology sheaves. In the equivariant perfect category, simple means scalar endomorphisms and gluable means vanishing of negative self-Ext. Full semiregularity means injectivity of the degree-two categorical trace map to Hochschild homology of degree \(-2\); in the effective translation--tensor setting this is the full Buchweitz--Flenner trace--Atiyah map on invariant self-Ext, with target \(\bigoplus_{j\ge0}H^{j+2}(X,\Omega_X^j)\) in the fixed Hochschild--Kostant--Rosenberg convention.
+
 Let \(X\) be a complex abelian variety and let \(T\subset\widehat X\) be a finite subgroup. Fix a coherent action by the tensor functors \[\Phi_t(-)=P_t\otimes(-),\qquad t\in T,\] where \(P_t\) represents the indicated point of \(\widehat X\). A choice of the coherent multiplication maps makes \[\mathcal{A}=\bigoplus_{t\in T}P_t
  \qquad(\text{S38.1})\] an associative strongly graded algebra; replacing every \(P_t\) by its inverse or passing to the opposite algebra only changes the conventions, not the conclusions. Let \(b:T\times T\to\mathbf C^*\) be its scalar commutator, let \(R=\operatorname{rad}(b)\), and put \[r=|R|,\qquad d=\sqrt{|T|/r}.
  \qquad(\text{S38.2})\]
@@ -433,7 +486,7 @@ Suppose a perfect object \(\mathcal E\) on \(X\) of positive virtual rank \(N\) 
        =rd\exp\!\left(\frac{c_1(S)}d\right)\operatorname{ch}(F).
  \qquad(\text{S38.7})\] For the numerical conclusion it is enough to construct \(F\) from the alternating sum of the equivariant cohomology sheaves. Thus (S38.7) does not require an unproved comparison of equivariant derived categories.
 
-\textbf{(c) Balanced real multiplication.} Suppose now that \(X\) is a polarized abelian fourfold with a Rosati-invariant rational real-quadratic action \(\mathbf Q(\sqrt{\Delta_0})\), of type \((2,2)\), where \(\Delta_0>1\) is squarefree. Use the notation of S-30, \[D=\int_X\frac{\theta^4}{24},\qquad
+\textbf{(c) Balanced real multiplication.} Suppose now that \(X\) is a polarized abelian fourfold with a Rosati-invariant rational real-quadratic action \(\mathbf Q(\sqrt{\Delta_0})\), of type \((2,2)\), where \(\Delta_0>1\) is squarefree. Write \(\theta=\theta_1+\theta_2\) for the orthogonal polarization components along the two real-multiplication eigenspaces, and use \[D=\int_X\frac{\theta^4}{24},\qquad
  C=\frac{\theta_1^2+\theta_2^2}{2},\qquad
  v_q=1-qC+q^2\frac{\theta^4}{24},\qquad q>0.\] Assume \[e^{-c_1(\mathcal E)/N}\operatorname{ch}(\mathcal E)=Nv_q.
  \qquad(\text{S38.8})\] If \(\beta=0\), the ordinary object \(F\) in (b), with the integral polarization \(\theta_B=p^*\theta\), satisfies \[e^{-c_1(F)/m}\operatorname{ch}(F)=m\,p^*v_q,
@@ -490,11 +543,14 @@ When the original equivariant numerical identity (S38.10) holds, its expression 
 \end{proof}
 
 \section{Grothendieck's generic Frobenius ranks for primitive odd polarizations, after Cartier, Sun, and Karpenko}
-\label{section-grothendieck-s-generic-frobenius-ranks-f-5}
+\label{section-grothendieck-s-generic-frobenius-ranks-f-6}
 
-\begin{lemma}[Prime-degree incompressibility]
+\noindent
+Results library, Chapter 282. This chapter studies characteristic-two curve systems on nonordinary abelian surfaces with odd primitive polarization, separating generic invertibility from stable corank on the determinant divisor. The basic tools are Frobenius-direct-image stability 282.8, Cartier surjectivity 282.11, prime-degree incompressibility 282.20 and the birational radical construction 282.22. Theorems 282.3–282.4 prove dual and original determinant irreducibility under their stated rank and dominance hypotheses; the later cyclic, support and finite-field arguments establish stable corank one in the listed ranges. The discriminant theorem 282.43 and the different-degree argument 282.44 then place smooth curves on the Frobenius rank-drop divisor. The source invokes Sun’s Frobenius filtration, Karpenko’s incompressibility context, theta-group theory and integral intersection theory; publication years are not supplied in the extracted units. Related Stacks subjects include Crystalline Cohomology, Algebraic Curves, Brauer Groups and Chow Homology, and the chapter links the primitive systems 310 with the product and ordinary-surface calculations 284,286 and 308. The larger-prime exhaustive certificate claims are carried with their supplied algorithms and counts; the omitted witness files in 282.15 are recorded explicitly.
+
+\begin{lemma}[Incompressibility in prime degree]
 \label{lemma-lem-incompressible}
-Let \(D\) be a central division algebra of prime degree \(\ell\) over a field \(K\). Every rational self-map of \(Y=\operatorname{SB}(D)\) is dominant, with no separability assumption.
+Here \(\operatorname{SB}(D)\) is the Severi--Brauer variety of right ideals of reduced dimension one in \(D\), and Chow groups in the proof have integral coefficients. Let \(D\) be a central division algebra of prime degree \(\ell\) over a field \(K\). Every rational self-map of \(Y=\operatorname{SB}(D)\) is dominant, with no separability assumption.
 \end{lemma}
 
 

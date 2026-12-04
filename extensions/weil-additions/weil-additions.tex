@@ -1,5 +1,5 @@
 % AI-written extension chapter, assembled by script (stacks_format_library/extensions_cut/cut_from_library.py,
-% main 84594201) from the project's results library v0 (https://kokunoyumeto.github.io/results-library/);
+% main 84594201) from the project's results library v1 (https://kokunoyumeto.github.io/results-library/);
 % statements and proofs as the research runs wrote them. A staging draft; a cleanup by GPT-6 Astra (OpenAI),
 % ChatGPT Pro mode, follows. Original text and proofs: CC0-1.0. The Stacks project's own text is neither
 % modified nor copied here. Provenance and checks: RECORDS.jsonl beside this file.
@@ -24,13 +24,18 @@
 \label{section-introduction}
 
 \noindent
-This chapter is a suggested addition beside Chapter \ref{weil-section-phantom}: results of this project's AI research runs that the project's sorting run placed beside that chapter, 177 of them, from 20 papers. Some of them are statements of Grothendieck from his manuscripts (Montpellier archive), with this project's reconstruction of the precise statement and of the proof; each says so beside it, with its cote. Their statements and proofs are as the runs wrote them, with each paper's notation written out; a reference to a statement outside this chapter is given in brackets by the source paper's own name for it. Each result's producing model, its relation to the Stacks project and its checks are recorded in RECORDS.jsonl beside this file. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
+This chapter is a suggested addition beside Chapter \ref{weil-section-phantom}: results of this project's AI research runs that the project's sorting run placed beside that chapter, 169 of them, from 20 papers. Some of them are statements of Grothendieck from his manuscripts (Montpellier archive), with this project's reconstruction of the precise statement and of the proof; each says so beside it, with its cote. Their statements and proofs are as the runs wrote them, with each paper's notation written out; a reference to a statement outside this chapter is given in brackets by the source paper's own name for it. Each result's producing model, its relation to the Stacks project and its checks are recorded in RECORDS.jsonl beside this file. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
 
-\section{Grothendieck's conformal surgery, thesis questions, and algebra Verification of cotes 66, 67, and 68}
-\label{section-grothendieck-s-conformal-surgery-thesis--1}
+\section{Conformal surgery, algebraic reconstruction and cohomological comparison}
+\label{section-conformal-surgery-algebraic-reconstructi-1}
 
-\begin{theorem}[L1 for every characteristic-zero field]
+\noindent
+Results library, Chapter 735. This chapter develops conformal surgery and categorical reconstruction alongside algebraic-cycle, étale-cohomological and descent questions from Grothendieck’s cotes66–68. The cap-energy and exact-image results (C:A2b-energy and C:A2b-image), graph-radius theorem (A:graph-radius-domain) and full-cap comparisons retain the geometric data needed for inverse constructions, continuing chapter0710 and the collar analysis of chapter0733. The algebraic sequence treats nilpotent exponential and logarithm, filtered operations, differential operators, monoid filtrations and exact criteria for transported functor structures. The cycle results compare numerical and homological equivalence in the stated fourfold classes, isolate the precise primitive-positivity criterion, and give explicit failures of tau-triviality and rational triviality on elliptic products. Further results identify the supported-cohomology obstruction to comparison, prove closed-point properness over henselian local bases, and give counterexamples for full fundamental-group specialization, Picard scheme representability, unrestricted descent and local Hurewicz. The arguments use the works cited to Ahlfors and Bers (1960), Mondello (2011), Mumford (1969), Ceresa and Collino (1983), Rond (2005), Gabber (1994), and Haine, Holzschuh and Wolf (2024), with the source’s specific dependency omissions retained in the individual records. Geometric Stacks comparisons concern Algebraic Curves, Moduli of Curves, Morphisms of Schemes, More on Morphisms, More on Morphisms of Stacks, Algebraic Spaces, Properties of Algebraic Spaces, Picard Schemes of Curves, Chow Homology and Chern Classes, Weil Cohomology Theories, Étale Cohomology and Fundamental Groups of Schemes. The remaining placements concern Commutative Algebra, Categories, Functors and Morphisms, Descent, Sites and Sheaves, Smoothing Ring Maps and The Trace Formula; tagged ingredients are distinguished from the complete results built from them.
+
+\begin{theorem}[Numerical and étale homological equivalence for characteristic-zero fourfolds]
 \label{theorem-b-charzero}
+Here \(\mathrm{CH}^r(X)_{\mathbb Q}\) is the group of codimension-\(r\) cycles modulo rational equivalence with rational coefficients. Numerical triviality means vanishing of the intersection degree with every complementary cycle over the stated base field. The map \(\operatorname{cl}_\ell\) is the geometric étale cycle class, with the indicated Tate twist; homological triviality means that this class is zero. The field \(\bar k\) is an algebraic closure of \(k\). The componentwise assertion uses rational coefficients and the finite-extension trace; it does not impose geometric connectedness on every variety in that final assertion.
+
 Let \(k\) be any field of characteristic \(0\), \(X/k\) smooth projective and geometrically connected of dimension \(4\), and \(\ell\) any prime. For \(z\in\mathrm{CH}^2(X)_{\mathbb Q}\),
 \[z\equiv_{\mathrm{num}}0
  \quad\Longleftrightarrow\quad
@@ -50,8 +55,10 @@ identifies their cycle classes (with the conventional Tate twist on the right). 
 For the last sentence, a finite extension separates the geometric components. Numerical triviality restricts to each component; apply the already proved assertion there. Conversely, vanishing on all components is vanishing of the direct-sum cohomology class. Finite pullback followed by trace multiplies cycle classes by the nonzero extension degree, so descent is faithful with rational coefficients.
 \end{proof}
 
-\begin{proposition}[Inference: the Ancona theorem quoted in the prompt]
+\begin{proposition}[Numerical positivity alone does not imply all-primes homological comparison]
 \label{proposition-b-ancona-scope}
+Here \(\mathrm{CH}^r(X)_{\mathbb Q}\) is the group of codimension-\(r\) cycles modulo rational equivalence with rational coefficients. Numerical triviality means vanishing of the intersection degree with every complementary cycle over the stated base field. The map \(\operatorname{cl}_\ell\) is the geometric étale cycle class, with the indicated Tate twist; homological triviality means that this class is zero. Standard conjecture \(D\) is equality of numerical and homological equivalence for algebraic cycles in the chosen Weil cohomology. A primitive intersection form modulo numerical equivalence is a form on that quotient of algebraic cycles; it need not detect the radical before taking the quotient. The cited theorem numbers refer to Ancona (2021).
+
 Ancona's Theorem~1.3 proves positivity for primitive classes \emph{modulo numerical equivalence}. Its combination with the Lefschetz standard conjecture alone does not give the asserted all-primes homological--numerical comparison. The conclusion stated in Ancona's Theorem~1.6 is comparison for infinitely many primes. This is a correction to the proposed proof, not a counterexample to standard conjecture~\(D\).
 \end{proposition}
 
@@ -60,8 +67,12 @@ Ancona's Theorem~1.3 proves positivity for primitive classes \emph{modulo numeri
 These are the actual statements of [BAncona2021, Theorems 1.3, 1.6; Remark 3.21]. The logical distinction can be seen in linear algebra: let \(V=\mathbb Qe\oplus\mathbb Qf\) with \(q(e,e)=1\) and \(q(e,f)=q(f,f)=0\). The induced form on \(V/\operatorname{rad}(q)\) is positive definite, although \(\operatorname{rad}(q)=\mathbb Qf\ne0\). Positivity on the quotient cannot establish injectivity into it. Here \(V\) models algebraic classes modulo homological equivalence, and the radical models homological classes that are numerically trivial. This algebraic obstruction is explicitly distinguished in Broe [BBroe2026, Remark 1.3]. The matrix calculation is included in the finite checks.
 \end{proof}
 
-\begin{theorem}[The exact positivity criterion and a further class of fourfolds]
+\begin{theorem}[The exact primitive-positivity criterion and transfer from abelian fourfolds]
 \label{theorem-b-criterion}
+Here \(\mathrm{CH}^r(X)_{\mathbb Q}\) is the group of codimension-\(r\) cycles modulo rational equivalence with rational coefficients. Numerical triviality means vanishing of the intersection degree with every complementary cycle over the stated base field. The map \(\operatorname{cl}_\ell\) is the geometric étale cycle class, with the indicated Tate twist; homological triviality means that this class is zero.
+
+Fix an ample divisor class \(h\) on the fourfold. In the chosen Weil cohomology, \(A^r(X)\) is the \(\mathbb Q\)-vector space of classes of rational codimension-\(r\) algebraic cycles, \(L\) is cup product with \(h\), \(A^1_{\mathrm{prim}}=A^1\cap\ker L^3\), and \(A^2_{\mathrm{prim}}=A^2\cap\ker L\). The degree-four intersection form is \(q(\alpha,\beta)=\int_X\alpha\beta\). Positivity and semidefiniteness refer to this rational form after extension to the real numbers. In the étale assertion, \(\ell\) is invertible in the ground field and cycle classes are geometric.
+
 Fix a Weil cohomology theory and let \(X\) be a smooth projective fourfold. Suppose its rational algebraic cohomology in degree four admits the algebraic orthogonal Lefschetz decomposition
 \[A^2(X)=\mathbb Qh^2\oplus L A^1_{\mathrm{prim}}(X)\oplus A^2_{\mathrm{prim}}(X),\]
 and suppose the divisor summand has the usual nondegenerate Hodge index form. Assume also that the primitive intersection form is positive semidefinite. Then numerical and homological equivalence agree in codimension two if and only if the primitive form is positive definite. In particular, the argument applies whenever the Lefschetz standard conjecture and the Hodge standard conjecture \emph{on homological algebraic classes} both hold.
@@ -80,8 +91,10 @@ The characteristic-zero inclusion in \(\mathcal{C}_H\) was proved in Theorems~[B
 For the second assertion, let \(z\) be numerically trivial on \(X\). For every complementary cycle \(w\) on \(A\), the projection formula gives \(\deg(f^*z\cdot w)=\deg(z\cdot f_*w)=0\). Thus \(f^*z\) is numerically trivial on \(A\) and Theorem~[B:abelian] gives \(f^*\operatorname{cl}(z)=0\). The cohomological push--pull identity \(f_*f^*=(\deg f)\operatorname{id}\), valid for this proper generically finite morphism between smooth projective varieties of equal dimension, and the nonzero rational scalar \(\deg f\), imply \(\operatorname{cl}(z)=0\). The converse holds for every smooth projective variety by compatibility of intersections with cycle classes.
 \end{proof}
 
-\begin{lemma}[For the first question; proved in the requested fourfold classes]
+\begin{lemma}[The tau-equivalence counterexample and fourfold comparison classes]
 \label{lemma-b-subject24}
+A cycle is \(\tau\)-trivial if some nonzero integer multiple is algebraically equivalent to zero. Numerical triviality means zero intersection degree with every complementary cycle. Homological equivalence here uses rational Betti cohomology over \(\mathbb C\) and geometric \(\ell\)-adic cohomology in the étale assertions, where a permitted prime means \(\ell\ne\operatorname{char}k\). The complex threefold counterexample uses a sufficiently general smooth quintic and the difference of two line classes, which is homologically trivial and has no algebraically trivial nonzero multiple.
+
 Numerically trivial one-cycles on a smooth projective connected threefold need not be \(\tau\)-trivial. Numerical and rational-coefficient homological equivalence do agree for codimension-two cycles on every smooth projective fourfold in characteristic zero, and for abelian fourfolds in positive characteristic for every permitted \(\ell\), using the 2026 Tate theorem stated in Theorem~[B:abelian].
 \end{lemma}
 
@@ -90,17 +103,22 @@ Numerically trivial one-cycles on a smooth projective connected threefold need n
 The precise counterexample is Theorem~[B:tau]. The fourfold proofs are Theorems~[B:betti], \ref{theorem-b-charzero} and [B:abelian]. Theorem~\ref{theorem-b-criterion} identifies the exact positivity criterion and a further class dominated by abelian fourfolds. No claim is made that these arguments establish standard conjecture \(D\) for all positive-characteristic fourfolds. Ancona's numerical positivity alone does not remove that gate, as Proposition~\ref{proposition-b-ancona-scope} proves.
 \end{proof}
 
-\section{cote 66: numerical, homological and rational equivalence}
-\label{section-cote-66-numerical-homological-and-ration-2}
+\section{Canonical capping, curve reconstruction and equivalence of algebraic cycles}
+\label{section-canonical-capping-curve-reconstruction-a-2}
 
-\begin{proposition}[; algebraic-correspondence transfer]
+\noindent
+Results library, Chapter 710. This chapter studies canonical capping and welding, the reconstruction of marked and nodal curves, and comparison questions for algebraic cycles and henselian schemes. The radius energy and exact-image theorems (A2b-energy and A2b-image) give a strictly convex description of cap radii; the bordered and toric range theorems (A1-bordered-shadow-range and A1-toric-domain) distinguish node tensors and shadows from retained full disc shapes. These constructions use the infinite-grafting theorem of Mondello (2011), the variation theory of Ahlfors and Bers (1960), and the welding and removability inputs cited to Hamilton (2002) and Younsi (2018). The anabelian results continue chapter 0709 through explicitly specified logarithmic groups, with inputs from Mochizuki (1999, 2007), while the real-curve and involution examples preserve the exceptional characteristics and noninvertible eigenspaces. The final sequence treats numerical and homological equivalence, correspondences, blowups and the henselian criterion (thm:B3-21), keeping its conditional positivity assumptions explicit. The cycle and comparison arguments cite Kleiman (1968, 1994), Shioda and Katsura (1979), Mumford (1969), Bloch (1980), Voisin (2010), and Gabber (1994). The primary Stacks comparisons concern Étale Cohomology, Divisors, and More on Morphisms of Stacks; their standard comparison, blowup and moduli facts are distinguished from the added constructions. This chapter continues the descent and equivalence questions of chapters 0699, 0702 and 0709.
+
+\begin{proposition}[Transfer of numerical–homological equality by correspondences]
 \label{proposition-b1b-correspondence}
+Let \(k\) be a field and \(\ell\) a prime invertible in \(k\). For a smooth projective \(k\)-variety \(X\), \(\operatorname{CH}^r(X)_{\mathbb Q}\) denotes codimension-\(r\) cycles modulo rational equivalence with rational coefficients, and \(\operatorname{cl}_\ell\) is their class in geometric étale cohomology \(H^{2r}(X_{\bar k},\mathbb Q_\ell(r))\). A cycle is numerically trivial if its intersection degree with every complementary cycle over \(k\) vanishes. The assertion \(D^2_\ell(X)\) says that a rational codimension-two cycle over \(k\) is numerically trivial if and only if its geometric \(\ell\)-adic class is zero.
+
 Let \(X,Y_1,\ldots,Y_m\) be smooth projective fourfolds over \(k\), and
 suppose \(D^2_\ell(Y_i)\) holds. Suppose algebraic correspondences
-\(a_i\in\operatorname{CH}^4(X\times Y_i)_{{\ensuremath{\mathbb{Q}}}}\) and
-\(b_i\in\operatorname{CH}^4(Y_i\times X)_{{\ensuremath{\mathbb{Q}}}}\) satisfy
+\(a_i\in\operatorname{CH}^4(X\times Y_i)_\mathbb Q\) and
+\(b_i\in\operatorname{CH}^4(Y_i\times X)_\mathbb Q\) satisfy
 \[\sum_i(b_i)_*(a_i)_*=\operatorname{id}
-       \quad\hbox{on }H^4(X_{\bar k},{\ensuremath{\mathbb{Q}}}_\ell(2)).\]
+       \quad\hbox{on }H^4(X_{\bar k},\mathbb Q_\ell(2)).\]
 Then \(D^2_\ell(X)\) holds. In particular this applies to a generically
 finite surjective morphism from any \(Y_i\) to \(X\).
 \end{proposition}
@@ -118,7 +136,7 @@ This includes inseparable maps: only the nonzero degree in \({\ensuremath{\mathb
 is used. Homological triviality always implies numerical triviality.
 \end{proof}
 
-\begin{theorem}[; L1 over the complex numbers]
+\begin{theorem}[Numerical and Betti equivalence on complex fourfolds]
 \label{theorem-thm-b1a-betti}
 Let \(X\) be a smooth connected projective complex variety of dimension four.
 Two codimension-two cycles with rational coefficients on \(X\) are numerically
@@ -169,8 +187,10 @@ complementary algebraic cycle by compatibility of cycle classes with
 products and the trace map. This proves the assertion.
 \end{proof}
 
-\begin{lemma}[; smooth blow-ups of fourfolds]
+\begin{lemma}[Blow-up invariance of codimension-two comparison on fourfolds]
 \label{lemma-b1b-blowup}
+Let \(k\) be a field and \(\ell\) a prime invertible in \(k\). For a smooth projective \(k\)-variety \(X\), \(\operatorname{CH}^r(X)_{\mathbb Q}\) denotes codimension-\(r\) cycles modulo rational equivalence with rational coefficients, and \(\operatorname{cl}_\ell\) is their class in geometric étale cohomology \(H^{2r}(X_{\bar k},\mathbb Q_\ell(r))\). A cycle is numerically trivial if its intersection degree with every complementary cycle over \(k\) vanishes. The assertion \(D^2_\ell(X)\) says that a rational codimension-two cycle over \(k\) is numerically trivial if and only if its geometric \(\ell\)-adic class is zero.
+
 Let \(X\) be a smooth projective fourfold over \(k\), let \(Z\subset X\) be
 a smooth closed center of positive codimension on every component,
 and let \(f:W=\operatorname{Bl}_ZX\to X\).
@@ -219,16 +239,19 @@ morphism \(f\). No factorization theorem for arbitrary birational maps
 in positive characteristic is used here.
 \end{proof}
 
-\begin{theorem}[With checked source construction; Fermat cubic fourfolds]
+\begin{theorem}[Numerical and homological equivalence on Fermat cubic fourfolds]
 \label{theorem-b1b-fermat}
-Let \(\operatorname{char}k\ne3\) and let
+Let \(k\) be a field and \(\ell\) a prime invertible in \(k\). For a smooth projective \(k\)-variety \(X\), \(\operatorname{CH}^r(X)_{\mathbb Q}\) denotes codimension-\(r\) cycles modulo rational equivalence with rational coefficients, and \(\operatorname{cl}_\ell\) is their class in geometric étale cohomology \(H^{2r}(X_{\bar k},\mathbb Q_\ell(r))\). A cycle is numerically trivial if its intersection degree with every complementary cycle over \(k\) vanishes. The assertion \(D^2_\ell(X)\) says that a rational codimension-two cycle over \(k\) is numerically trivial if and only if its geometric \(\ell\)-adic class is zero.
+
+Assume \(\operatorname{char}k\ne3\) and set
 \[F=\{z_0^3+\cdots+z_5^3=0\}\subset\mathbf P^5_k.\]
-For every \(\ell\ne\operatorname{char}k\), numerical and \(\ell\)-adic
-homological equivalence agree for all cycles on \(F\) with rational
-coefficients. The same holds for any smooth projective \(k\)-form of \(F\).
-Together with Ancona's numerical Hodge theorem for \(F\), this places
-these fourfolds in the homological-positivity class of
-Proposition~\ref{proposition-prop-b1b-criterion}.
+Numerical and \(\ell\)-adic homological equivalence agree for all rational cycles on \(F\), and on every smooth projective \(k\)-form \(F'\) of \(F\), meaning \(F'_{\bar k}\simeq F_{\bar k}\). Together with Ancona's numerical Hodge theorem for this Fermat fourfold, this places these fourfolds in the homological positivity class defined as follows.
+
+For a smooth projective fourfold \(X\) with ample divisor class \(h\) and a fixed Weil cohomology, let \(A^r(X)\) be the \(\mathbb Q\)-vector space of classes of rational algebraic cycles in degree \(2r\), let \(L\) be cup product with \(h\), and put \(A^1_{\mathrm{prim}}=A^1\cap\ker L^3\) and \(A^2_{\mathrm{prim}}=A^2\cap\ker L\). The intersection form on \(A^2\) is \(q(\alpha,\beta)=\int_X\alpha\beta\).
+
+The homological positivity condition means that
+\[A^2=\mathbb Q h^2\oplus hA^1_{\mathrm{prim}}\oplus A^2_{\mathrm{prim}}\]
+is an orthogonal decomposition by algebraic classes, with \(q\) negative definite on \(hA^1_{\mathrm{prim}}\) and positive definite on \(A^2_{\mathrm{prim}}\). These are rational spaces of homological classes, before quotienting by numerical equivalence.
 \end{theorem}
 
 
@@ -316,21 +339,17 @@ this numerical primitive form with its homological form. It is
 therefore positive definite, as required.
 \end{proof}
 
-\begin{proposition}[; the precise positivity criterion]
+\begin{proposition}[A positivity criterion for codimension-two comparison]
 \label{proposition-prop-b1b-criterion}
 Fix a Weil cohomology on smooth projective varieties over a field \(k\).
-Let \(X/k\) be a smooth projective fourfold and \(h\) an ample divisor class.
-Suppose that its algebraic classes in \(H^4\) admit the orthogonal
-decomposition
-\[A^2={\ensuremath{\mathbb{Q}}} h^2\oplus hA^1_{\mathrm{prim}}\oplus A^2_{\mathrm{prim}},\]
-that the intersection form is negative definite on
-\(hA^1_{\mathrm{prim}}\) and positive definite on
-\(A^2_{\mathrm{prim}}\). Positivity here is on the \({\ensuremath{\mathbb{Q}}}\)-vector spaces of
-\emph{homological} algebraic classes, before dividing by numerical
-equivalence. Then numerical and homological equivalence coincide in
-codimension two. Conversely, if the decomposition exists, numerical
-primitive positivity together with numerical--homological equality
-implies this criterion.
+
+For a smooth projective fourfold \(X\) with ample divisor class \(h\) and a fixed Weil cohomology, let \(A^r(X)\) be the \(\mathbb Q\)-vector space of classes of rational algebraic cycles in degree \(2r\), let \(L\) be cup product with \(h\), and put \(A^1_{\mathrm{prim}}=A^1\cap\ker L^3\) and \(A^2_{\mathrm{prim}}=A^2\cap\ker L\). The intersection form on \(A^2\) is \(q(\alpha,\beta)=\int_X\alpha\beta\).
+
+The homological positivity condition means that
+\[A^2=\mathbb Q h^2\oplus hA^1_{\mathrm{prim}}\oplus A^2_{\mathrm{prim}}\]
+is an orthogonal decomposition by algebraic classes, with \(q\) negative definite on \(hA^1_{\mathrm{prim}}\) and positive definite on \(A^2_{\mathrm{prim}}\). These are rational spaces of homological classes, before quotienting by numerical equivalence.
+
+If the homological positivity condition holds, numerical and homological equivalence coincide in codimension two. Conversely, if the displayed algebraic orthogonal decomposition exists, positive definiteness of the primitive form on cycles modulo numerical equivalence, together with numerical--homological equality, implies the homological positivity condition.
 \end{proposition}
 
 
@@ -346,17 +365,17 @@ of \(\operatorname{Hdg}(X)\) on pp.~16--17 is explicitly positivity
 on algebraic cohomology classes. This is the positivity used here.
 \end{proof}
 
-\begin{proposition}[Under stated hypotheses; scope of the same argument]
+\begin{proposition}[Specialization and generically finite transfer of comparison]
 \label{proposition-prop-b1b-scope}
-The positivity-and-specialization argument applies to every smooth
-projective fourfold \(X/k\) whose algebraic Lefschetz decomposition exists
-and which has a smooth projective specialization \(X_0\) for which
-numerical--\(\ell\)-adic equality and numerical primitive positivity both
-hold. It also proves numerical--\(\ell\)-adic equality on every smooth
-projective fourfold dominated by a smooth projective fourfold \(Y\) having
-that equality, by a generically finite surjective morphism
-\(f:Y\to X\). In particular it applies to fourfolds dominated in this
-sense by an abelian fourfold.
+Let \(k\) be a field and \(\ell\) a prime invertible in \(k\). For a smooth projective \(k\)-variety \(X\), \(\operatorname{CH}^r(X)_{\mathbb Q}\) denotes codimension-\(r\) cycles modulo rational equivalence with rational coefficients, and \(\operatorname{cl}_\ell\) is their class in geometric étale cohomology \(H^{2r}(X_{\bar k},\mathbb Q_\ell(r))\). A cycle is numerically trivial if its intersection degree with every complementary cycle over \(k\) vanishes. The assertion \(D^2_\ell(X)\) says that a rational codimension-two cycle over \(k\) is numerically trivial if and only if its geometric \(\ell\)-adic class is zero.
+
+For a smooth projective fourfold \(X\) with ample divisor class \(h\) and a fixed Weil cohomology, let \(A^r(X)\) be the \(\mathbb Q\)-vector space of classes of rational algebraic cycles in degree \(2r\), let \(L\) be cup product with \(h\), and put \(A^1_{\mathrm{prim}}=A^1\cap\ker L^3\) and \(A^2_{\mathrm{prim}}=A^2\cap\ker L\). The intersection form on \(A^2\) is \(q(\alpha,\beta)=\int_X\alpha\beta\).
+
+An algebraic Lefschetz decomposition here is the orthogonal decomposition
+\[A^2=\mathbb Q h^2\oplus hA^1_{\mathrm{prim}}\oplus A^2_{\mathrm{prim}}.\]
+Numerical primitive positivity means positive definiteness of the primitive intersection form after quotienting cycles by numerical equivalence.
+
+The positivity-and-specialization argument applies to every smooth projective fourfold \(X/k\) whose algebraic Lefschetz decomposition exists and which has a smooth projective specialization \(X_0\) for which \(D^2_\ell(X_0)\) and numerical primitive positivity both hold; it gives \(D^2_\ell(X)\). It also gives \(D^2_\ell(X)\) whenever a generically finite surjective morphism \(Y\to X\) comes from a smooth projective fourfold \(Y\) satisfying \(D^2_\ell(Y)\). In particular the latter conclusion applies when \(Y\) is an abelian fourfold.
 \end{proposition}
 
 
@@ -1031,9 +1050,12 @@ and polynomial equalities used here are effective exact operations.
 \section{From Grothendieck's manuscripts (Montpellier archive), cote 57}
 \label{section-from-grothendieck-s-manuscripts-montpell-4}
 
-\begin{proposition}
+\noindent
+Results library, Chapter 181. This chapter organizes the connectedness, Picard restriction and formal comparison results extracted from Grothendieck’s Montpellier dossiers and subsequent work. The Picard results 181.12–181.27 distinguish geometric point groups, torsion Néron–Severi classes and infinitesimal information; 181.39–181.74 develop formal functions, local depth and neighborhood algebraization. The counterexamples explicitly delimit several historical formulations, while 181.75–181.90 give later geometric consequences and 181.91–181.92 record the separate abelian arithmetic bound and its source audit. The arguments rely principally on Grothendieck’s EGA III (1961–1963), SGA 2 (1968), SGA 6 (1971) and the cited later inputs, including Langer (2011), Deligne (1974) and Tate (1966). Relevant Stacks chapters are Cohomology of Schemes, Local Cohomology, Dualizing Complexes, Algebraic and Formal Geometry, Descent and Fundamental Groups of Schemes; verified tags below often serve as dependencies rather than complete homes. The chapter develops the parafactorial themes of chapter 178, uses the Picard-kernel results of chapter 326 and the surface results of chapter 381, and is complemented by the related dossier entries in chapter 388.
+
+\begin{proposition}[Coherent Frobenius comparison and a zeta-ratio congruence]
 \label{proposition-h0a2-1-112}
-The low coherent Frobenius factors agree for i\textless=n-2, giving the displayed universal ratio congruence. A nonzero very-ample point kernel also forces deg D1(Y)\textless h1(O\_\allowbreak{}Y).
+The low coherent Frobenius factors agree for i\textless=n-2, giving the displayed universal ratio congruence. A nonzero very-ample point kernel also forces deg D1(Y)\textless h1(O\_Y).
 \end{proposition}
 
 
@@ -1047,17 +1069,20 @@ Katz, SGA~7 II, XXII.3.1.1, gives \(Z(V,t)\equiv\prod_iD_i(V,t)^{(-1)^{i+1}}\pmo
 \(\displaystyle\frac{Z(X,t)}{Z(Y,t)}\equiv\left(\frac{D_{n-1}(X,t)}{D_{n-1}(Y,t)D_n(X,t)}\right)^{(-1)^n}\pmod p.\)
 All denominators have constant term one, so this is an equality in the formal power-series ring. For \(n=4\) the right side is \(D_3(X,t)/(D_3(Y,t)D_4(X,t))\). For a nonzero very-ample Picard kernel, H0A2.1.109 gives a nonzero Frobenius-killed vector in \(H^1(Y,\mathcal O_Y)\). Hence \(\deg D_1(Y,t)<h^1(Y,\mathcal O_Y)\), and \(D_1(Y,t)=D_1(X,t)\) by the preceding comparison. These are the proved necessary constraints. The precise map \((V,F)\mapsto\det(1-tF)\) sends a one-dimensional summand with \(F=0\) to \(1\), so adjoining that summand changes \(\dim V\) and leaves the determinant unchanged. Thus the determinant calculation supplies no reconstruction of a kernel class; a geometric converse would be an additional assertion, retained in the ledger rather than inferred.
 
-Katz, SGA 7 II XXII.2.0 and XXII.3.1.1; the geometric nonzero nilpotent vector is the rechecked SA14 A2V/\allowbreak{}A2Y consequence.
+Katz, SGA 7 II XXII.2.0 and XXII.3.1.1; the geometric nonzero nilpotent vector is the rechecked SA14 A2V/A2Y consequence.
 
-High:\allowbreak{} hypotheses and indicated proof or counterexample checked.
+High: hypotheses and indicated proof or counterexample checked.
 \end{proof}
 
-\section{exit categories of moduli: compactifications, codimension levels}
-\label{section-exit-categories-of-moduli-compactificati-5}
+\section{Exit categories, boundary links and compactifications of moduli spaces}
+\label{section-exit-categories-boundary-links-and-compa-5}
+
+\noindent
+Results library, Chapter 109. For a complex normal-crossings pair, 109.19 characterizes when its exit paths form an ordinary category through asphericity and a full meridian-lattice test. Result 109.13 gives the sharp depth cutoff for recovering a link’s homotopy groups, while 109.42 identifies the two modular levels needed for mapping class group presentations. The constructions use Fadell and Neuwirth (1962) on configuration fibrations, Harer (1988) on curve complexes, and Jansen (2024) on exit paths for stacks. The distinction between abstract peripheral data and the full system of incidence maps also appears in the anabelian questions of Chapter 104. Stacks background includes Topology, Simplicial Methods, Sheaves on Spaces, Resolution of Surfaces, Moduli of Curves, More on Morphisms, Fundamental Groups of Schemes, Varieties and Weil Cohomology Theories.
 
 \begin{theorem}[Weight zero of the link and compact-support/top-weight comparison]
 \label{theorem-p4c2}
-. Assume now that \(X\) is connected, smooth and proper algebraic over \(\mathbb C\), of dimension \(n>0\), with \(D\ne\emptyset\) a normal-crossings divisor. The same statements hold for a connected smooth proper algebraic DM stack with finite inertia. The algebraic pair equips the link cohomology with its mixed Hodge structure, and for every \(k\ge0\),
+Let \(X\) be a smooth complex manifold or smooth analytic Deligne--Mumford stack, \(D\) a normal-crossings divisor, \(U=X\setminus D\), and \(\mathcal E\) the exit-path infinity-category for the incidence stratification. Let \(L=\partial X^{\log}\) be the boundary of the real oriented blow-up, \(U_\infty\) its collared boundary end, and \(\Delta_D\) the coarse dual complex built from normalized branch intersections. Assume now that \(X\) is connected, smooth and proper algebraic over \(\mathbb C\), of dimension \(n>0\), with \(D\ne\emptyset\) a normal-crossings divisor. The same statements hold for a connected smooth proper algebraic DM stack with finite inertia. The algebraic pair equips the link cohomology with its mixed Hodge structure, and for every \(k\ge0\),
 \[H^k(\Delta_D;\mathbb Q)
  \xrightarrow{\ \sim\ } W_0H^k(D;\mathbb Q)
  \xrightarrow{\ \sim\ } W_0H^k(L;\mathbb Q).\]
@@ -1098,11 +1123,18 @@ because \(X\) is connected and \(D\) is nonempty. Also \(H_c^0(U)=0\) by the sam
 Dualizing the weight-zero formula gives the displayed top-weight homology formula, with the Tate twist recording its Hodge weight. For varieties these comparisons agree with [Payne2013, Proposition~4.2 and Theorem~4.4]. No such argument assigns these algebraic weight comparisons to arbitrary analytic compactifications; P4c3 explicitly prevents that extension.
 \end{proof}
 
-\section{An effective one-prime criterion for Weil classes over $\mathbf Q(i)$ and $\mathbf Q(\omega)$}
+\section{An effective one-prime criterion for Weil classes over the Gaussian and Eisenstein fields}
 \label{section-an-effective-one-prime-criterion-for-wei-6}
 
-\begin{lemma}[An algebraic Weil projector]
+\noindent
+Results library, Chapter 191. This chapter develops effective detectors for the two-dimensional Weil-class space in balanced Gaussian and Eisenstein abelian families. The one-prime and relative-flatness criteria in 191.4–191.5 propagate cycle data, while 191.1, 191.17 and 191.19–191.20 give theta, Chow and Baily–Borel degree certificates. Results 191.29–191.42 combine ordinary-reduction rigidity with explicit height and orbit bounds; the matching analytic premises are supplied by Alpöge (2026) and Axiom Math (2026), Theorem 1.4, with the precise field-scope calculations recorded in the units. The coordinate detector in 191.44 exhibits a concrete obstruction to the relative-flatness hypothesis. These constructions extend the Stacks chapters Relative Cycles, Chow Homology, Morphisms of Schemes, Étale Cohomology, Intersection Theory, Quot and Hilbert Spaces, and Deformation Problems through the stated specialization, parameter-space, and tangent-space arguments. The degree and detector questions continue the bounded-cycle program of Chapters 189–190 in the Weil-family setting.
+
+\begin{lemma}[An algebraic projector onto the Weil plane]
 \label{lemma-lem-projector}
+Here the fibres \(A\) are polarized abelian varieties of dimension \(2n\) with a labelled action of an imaginary quadratic field \(K\) of signature \((n,n)\). Their Weil plane \(W_K(A)\subset H^{2n}(A,\mathbf Q)\) is the rational two-dimensional subspace whose complexification is the sum of the two extreme exterior powers of the \(K\)-eigenspaces in \(H^1(A,\mathbf C)\). A detector is an effective irreducible codimension-\(n\) cycle whose class has nonzero projection to this plane; \(\delta_W(x)\) is the least polarization degree of such a cycle on the fibre at \(x\), and \(\mathcal D_D\) is the locus where \(\delta_W\leq D\).
+
+For the labelled \(K\)-action, \(a^*\) and \(\bar a^*\) are pullback operators on \(H^{2n}(A,\mathbf Q)\) induced by the two conjugate endomorphisms; middle cohomology has degree \(2n\).
+
 Choose an integral endomorphism \(a\in K\) for which \(a/\bar a\)
 is not a root of unity. There is a polynomial \(P\in\mathbf Z[T]\) such
 that \(P(a^*+\bar a^*)\) on middle cohomology vanishes off the Weil
@@ -1140,7 +1172,7 @@ Consequently this operator has no rational eigenline. The two
 rational vectors \(w,a^*w\) are independent and span the plane.
 \end{proof}
 
-\begin{lemma}
+\begin{lemma}[The balanced full and adjoint torus splitting fields]
 \label{lemma-lem-balanced-splitting-field}
 Let \(x\) be a CM point in a family of Weil type over an imaginary
 quadratic field \(K\), of \(K\)-dimension \(2n\) and signature \((n,n)\).
@@ -1173,8 +1205,10 @@ an integral character lattice does not change the kernel of its
 Galois action, so the splitting fields agree.
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[Degrees of relative-Weyl torus splitting fields]
 \label{proposition-prop-no-abelian-weyl}
+Let \(K\) be an imaginary quadratic field and consider the unitary Shimura datum for abelian varieties of \(K\)-dimension \(2n\) and signature \((n,n)\). A relative-Weyl point has a Mumford--Tate torus whose Galois action contains the Weyl group \(S_{2n}\) of the adjoint root system \(A_{2n-1}\).
+
 For the signature-\((n,n)\) unitary datum with \(n\geq2\), a
 relative-Weyl special point has nonabelian torus splitting field.
 For \(n=2\) and \(n=4\) the splitting-field degrees are respectively
@@ -1201,8 +1235,10 @@ full Mumford--Tate splitting field. Substitute \(m=4\) and \(m=8\).
 
 \begin{lemma}[The CM field at a full relative-Weyl point]
 \label{lemma-lem-weyl-cm-field}
+\emph{In its source, before it:} Throughout this subsection, discriminants are discriminants of number fields, rather than discriminants of possibly nonmaximal orders. Let \(A\) be a polarized abelian variety of balanced Weil type for an imaginary quadratic field \(K\), of dimension \(m=2n\geq4\), and suppose that \(A\) is of CM type.
+
 Let \(A\) be a full relative-Weyl balanced Weil CM abelian variety of
-complex dimension \(m\geq4\), as above. Then \(A\) is absolutely simple,
+complex dimension \(m\geq4\). Then \(A\) is absolutely simple,
 and \(E=\operatorname{End}^0(A_{\overline{\mathbb Q}})\) is a CM field
 of degree \(2m\). If \(L\) is the splitting field of its Mumford--Tate
 torus, then
@@ -1210,6 +1246,7 @@ torus, then
  E=L^{S_{m-1}\times\{1\}},\qquad L=E^{\rm nor}.\]
 The only subfields of \(E\) are \(\mathbb Q,E^+,K,E\); in particular,
 \(K\) is its only proper CM subfield. No choice of reduction is needed.
+Here balanced Weil type means that the given imaginary quadratic field \(K\) acts with multiplicities \((m/2,m/2)\), and full relative-Weyl means that the Galois action on the \(m\) conjugate pairs of Mumford--Tate weights is the full signed permutation action \((s,\epsilon)(i,\eta)=(s(i),\epsilon\eta)\) of \(S_m\times C_2\). The notation \(E^+\) denotes the maximal totally real subfield, \(E^{\mathrm{nor}}\) the normal closure, and \(\operatorname{End}^0\) the endomorphism algebra tensored with \(\mathbb Q\).
 \end{lemma}
 
 
@@ -1267,8 +1304,9 @@ fields in the statement.
 
 \begin{theorem}[Ordinary simplicity and the splitting-field bound]
 \label{theorem-thm-weyl-ordinary-rigidity}
-Let \(A\) be a full relative-Weyl balanced Weil CM abelian variety as
-above, defined over a number field. Let \(L\) be the splitting field
+\emph{In its source, before it:} Throughout this subsection, discriminants are discriminants of number fields, rather than discriminants of possibly nonmaximal orders. Let \(A\) be a polarized abelian variety of balanced Weil type for an imaginary quadratic field \(K\), of dimension \(m=2n\geq4\), and suppose that \(A\) is of CM type.
+
+Let \(A\) be a full relative-Weyl balanced Weil CM abelian variety of complex dimension \(m=2n\geq4\), defined over a number field. Let \(L\) be the splitting field
 of its Mumford--Tate torus and put \(N=2\cdot m!\).
 Then the following statements hold.
 
@@ -1300,6 +1338,7 @@ Then the following statements hold.
 
 There is no maximal-order hypothesis and no hypothesis that \(p\) be
 unramified in \(E\) or \(L\).
+Here balanced Weil type means that the given imaginary quadratic field \(K\) acts with multiplicities \((m/2,m/2)\), and full relative-Weyl means that the Galois action on the \(m\) conjugate pairs of Mumford--Tate weights is the full signed permutation action \((s,\epsilon)(i,\eta)=(s(i),\epsilon\eta)\) of \(S_m\times C_2\). Here \(d_L\) is the field discriminant, \(E^+\) is the maximal totally real subfield, and \(K\) is the given imaginary quadratic field of the Weil action.
 \end{theorem}
 
 
@@ -1375,13 +1414,15 @@ reciprocal exponents on \(|d_L|\).
 
 \begin{lemma}[A fixed ordinary seed fixes the splitting field]
 \label{lemma-cor-weyl-fixed-ordinary-seed}
+\emph{In its source, before it:} Throughout this subsection, discriminants are discriminants of number fields, rather than discriminants of possibly nonmaximal orders. Let \(A\) be a polarized abelian variety of balanced Weil type for an imaginary quadratic field \(K\), of dimension \(m=2n\geq4\), and suppose that \(A\) is of CM type.
+
 Fix a geometric ordinary abelian variety \(B\) over a finite field.
 Among full relative-Weyl balanced Weil CM lifts whose good
 geometric reduction is isomorphic, or merely geometrically
 isogenous, to \(B\), the CM field \(E\) and its normal closure \(L\) are
 fixed up to isomorphism. In particular their splitting-field
 discriminants cannot tend to infinity.
-If \(B\) is not absolutely simple, no such lift exists.
+If \(B\) is not absolutely simple, no such lift exists. Such a lift has even dimension \(m=2n\ge4\) with an imaginary quadratic action of signature \((n,n)\) and full \(S_m\times C_2\) signed permutation action on its Mumford--Tate weights; \(E=\operatorname{End}^0\) of the lift and \(L=E^{\mathrm{nor}}\).
 \end{lemma}
 
 
@@ -1408,14 +1449,17 @@ the point \(x\). Its pullback in degree \(2n\) therefore factors
 through \(H^{2n}(\{x\},\mathbf Q)=0\).
 \end{proof}
 
-\section{Bounded division on Hecke orbits Corrected reductions, explicit transport, and the split eightfold family}
+\section{Bounded division on Hecke orbits: corrected reductions, explicit transport, and the split eightfold family}
 \label{section-bounded-division-on-hecke-orbits-correct-7}
 
-\begin{proposition}[R24E: order-stable subvarieties have zero Weil projection]
+\noindent
+Results library, Chapter 192. This chapter studies uniform effective representatives of rational Hodge classes in polarized abelian families and their Hecke orbits. The closed-locus criterion 192.2, polynomial Weil projector 192.10, and explicit transport estimates separate the algebraic parameter-space argument from the numerical bounds it uses. Results 192.26–192.34 construct an explicit cap for the split Eisenstein eightfold family from Severn’s supplier data, while 192.36–192.38 give an equidistribution criterion and exact degree, height and saturation calculations. The arguments use Kollár (2018) for bounded-degree Chow spaces, Severn’s 2026 construction, and the conductor-height formula identified in 192.37; missing bibliographic or defining data are recorded in the affected units. The chapter extends the Stacks treatments of Chow Homology, Weil Cohomology Theories, Cohomology of Schemes, Varieties, Duality for Schemes, and Chow Homology and Chern Classes through its cycle loci, regularity, duality and projector calculations. It continues the detector and degree questions of Chapters 189–191 with explicit Hecke transport and bounded division.
+
+\begin{proposition}[Order-stable subvarieties have zero Weil projection]
 \label{proposition-r24e}
 Let \(A\) be a complex abelian variety of Weil type of dimension \(2n\), with an action of an imaginary quadratic order \(\mathcal O\subset K\) and a polarization \(\theta\) whose Rosati involution restricts to complex conjugation on \(K\). Let \(Z\subset A\) be an irreducible \(n\)-dimensional subvariety. If \(\iota(a)(Z)=Z\) for every nonzero \(a\in\mathcal O\), then the projection of \(\operatorname{cl}(Z)\) onto
 \[W_K(A)=\bigwedge_K^{2n}H^1(A,\mathbb Q)\]
-vanishes. It suffices that \(Z\) be preserved by one nonzero \(a\in\mathcal O\) for which \(a/\bar a\) is not a root of unity.
+vanishes. It suffices that \(Z\) be preserved by one nonzero \(a\in\mathcal O\) for which \(a/\bar a\) is not a root of unity. Here \(\iota\) is the labelled order action, \(\operatorname{cl}\) is the rational cohomology class, and the Weil projection is the rational projection whose complexification selects the two extreme exterior eigenspaces for the two embeddings of \(K\).
 \end{proposition}
 
 
@@ -1434,8 +1478,10 @@ Over \(\mathbb C\), write \(H^1=V_\sigma\oplus V_{\bar\sigma}\). The two extreme
 The assumption on \(a/\bar a\) makes all their scalar eigenvalues distinct from the extreme eigenvalues. The extreme-summand projection is defined over \(\mathbb Q\) and commutes with \(\iota(a)_*\). Neither extreme eigenvalue equals \(q^n\), because either equality would imply \((a/\bar a)^n=1\). Projecting the preceding pushforward identity onto the Weil plane consequently gives zero, as required.
 \end{proof}
 
-\begin{proposition}[P1: an explicit Weil projector]
+\begin{proposition}[An explicit integral Weil projector]
 \label{proposition-p1}
+Use the fixed polarized Eisenstein Weil family of abelian varieties of dimension \(2n\) with labelled integral action of \(\mathcal O_K=\mathbf Z[\omega]\), where \(\omega^2+\omega+1=0\) and \(K=\mathbf Q(\omega)\), of signature \((n,n)\) and with Rosati involution complex conjugation. The rational Weil plane \(W_K(A)\) is the two-dimensional subspace of \(H^{2n}(A,\mathbf Q)\) whose complexification is the sum of the two extreme exterior powers of the \(K\)-eigenspaces in \(H^1\); \(\mathcal W\) is this flat family of planes. Write \(\theta=c_1(L)\) for the fixed polarization.
+
 Put \(a=3+\omega\), so \(\operatorname{Nm}(a)=7\), and \(T=\iota(a)^*\) on \(H^{2n}(A,\mathbb Q)\). Define
 \[\lambda_r=a^r\bar a^{2n-r},\quad
  q_0(X)=(X-a^{2n})(X-\bar a^{2n}),\quad
@@ -1443,7 +1489,7 @@ Put \(a=3+\omega\), so \(\operatorname{Nm}(a)=7\), and \(T=\iota(a)^*\) on \(H^{
 Let \(u_n\) be the inverse of \(R_n\) modulo \(q_0\), of degree at most one, and set \(P_n=u_nR_n\). Then \(P_n(T)\) is an algebraic projector onto \(W_K(A)\) in \(h^{2n}(A)\) modulo homological equivalence. Write
 \[\delta_nP_n(X)=\sum_{j=0}^{2n}c_{n,j}X^j,\qquad
  B_n=\sum_{j=0}^{2n}|c_{n,j}|7^{nj},\]
-using the integers in Table~[tab:projectors]. For every effective \(n\)-cycle \(Z\), \(\delta_nP_n\operatorname{cl}(Z)\) has an integral signed representative whose two effective degrees are at most \(B_n\deg_L Z\).
+where \(\delta_n\) clears the rational coefficients. For the source dimensions, the exact values are \(\delta_2=476478450\), \(B_2=3590815550\), and \(\delta_4=411891354565851759965785179617340330000\), \(B_4=497657009489489182584908205353846834744\). For every effective \(n\)-cycle \(Z\), \(\delta_nP_n\operatorname{cl}(Z)\) has an integral signed representative whose two effective degrees are at most \(B_n\deg_L Z\). Here \(h^{2n}(A)\) denotes the cohomological degree-\(2n\) summand of the homological motive of \(A\), and \(u_n\) in this statement is a polynomial inverse, not the integral Weil-lattice basis vector of the later seed construction.
 \end{proposition}
 
 
@@ -1457,8 +1503,10 @@ Since \(\iota(a)^*\theta=7\theta\) and \(\deg\iota(a)=7^{2n}\), the projection f
 Pullback by the isogeny is effective. Separating positive and negative coefficients of \(\delta_nP_n\) proves the bound. The coefficients and interpolation identities were checked independently in rational-polynomial arithmetic and in integer-pair arithmetic in \(\mathbb Z[\omega]\); both reproducible certificates are included.
 \end{proof}
 
-\begin{proposition}[SQ2: a common projector denominator]
+\begin{proposition}[A common integral projector denominator]
 \label{proposition-sq2}
+\emph{In its source, before it:} In this section a polarization class is denoted by \(\theta\).
+
 Let \(\mathcal G\) be the finite reflection group reconstructed from Severn's printed roots, so \(|\mathcal G|=G\). A cover \(C\to\mathbf P^1\) with the printed twenty-involution tuple has genus \(g=4G+1\). Its eightfold factor \(A\subset J(C)\) can be defined by a Rosati-symmetric primitive idempotent \(e\) with
 \[Ge\in\mathbb Z[\mathcal G].\]
 The lattice \(H_1(A,\mathbb Z)\) is \(\mathcal O\)-stable. If \(\theta_A\) is the restriction of the canonical principal polarization of \(J(C)\), each elementary divisor of \(\theta_A\) divides \(G\). In particular,
@@ -1466,6 +1514,8 @@ The lattice \(H_1(A,\mathbb Z)\) is \(\mathcal O\)-stable. If \(\theta_A\) is th
  \Delta_A\mid G^8,\qquad \int_A\theta_A^8=8!\Delta_A\le8!G^8.
 \end{equation}
 The integer \(G\) also clears the primitive rational projectors of all cyclic suppliers.
+Here \(\omega\) is a primitive cube root of unity, \(K=\mathbb Q(\omega)\) and \(\mathcal O=\mathbb Z[\omega]\). The Weil space of an abelian variety of \(K\)-dimension \(2n\) is \(W_K(A)=\bigwedge_K^{2n}H^1(A,\mathbb Q)\subset H^{2n}(A,\mathbb Q)\), and \(P_n\) denotes its algebraic projector.
+The source cover \(C\to\mathbb P^1\) is the degree-\(G\) Galois cover with the twenty order-two branch elements prescribed by Severn's reflection construction; its group \(\mathcal G\) has the given six-dimensional reflection representation over \(K\). A supplier \((H',\chi)\) consists of a subgroup \(H'\subset\mathcal G\) and a linear character \(\chi\) of order \(m\ge3\); \(C'=C/\ker\chi\), and the positive even integer \(h\) is the common multiplicity of the primitive character eigenspaces in \(H^1(C',\mathbb Q)\). Here \(G=39\,191\,040\) and \(g=156\,764\,161\), \(J(C)\) is the Jacobian, and \(\Delta_A\) is the product of the elementary divisors of the restricted polarization.
 \end{proposition}
 
 
@@ -1494,11 +1544,27 @@ Finally, for a supplier \((H',\chi')\) with \(m=\operatorname{ord}(\chi')\), its
 The sums are integral Ramanujan sums, and \(|H'|\mid G\). Thus \(G\) clears all these projectors as well.
 \end{proof}
 
-\begin{proposition}[P5: the homological motive after algebraicity]
+\begin{proposition}[Tate splitting of the Weil homological motive]
 \label{proposition-p5}
-For a Weil-type abelian \(2n\)-fold with the projector of P1, algebraicity of \(W_K(A)\) is equivalent to
-\[(h^{2n}(A),P_n)\simeq\mathbb Q(-n)^{\oplus2}\]
-in rational homological motives. This gives a rational realization-theoretic splitting, not a bound on an integral or effective presentation.
+\emph{In its source, before it:} In this section a polarization class is denoted by \(\theta\).
+
+Let \(A\) be a polarized complex abelian variety of Weil type of dimension \(2n\), with the action \(\iota\) of \(K=\mathbf Q(\omega)\) used for the Weil projector, where \(\omega^2+\omega+1=0\) and \(\omega\ne1\). Write \(V_\sigma,V_{\bar\sigma}\) for the two \(K\)-eigenspaces of \(H^1(A,\mathbf C)\), each of dimension \(2n\), and let \(W_K(A)\subset H^{2n}(A,\mathbf Q)\) be the rational Weil plane with complexification \(\bigwedge^{2n}V_\sigma\oplus\bigwedge^{2n}V_{\bar\sigma}\).
+
+The algebraic projector \(P_n\) on this plane is the following endomorphism of the degree-\(2n\) rational homological motive \(h^{2n}(A)\). Put \(a=3+\omega\) and \(T=\iota(a)^*\), and set
+\[\lambda_r=a^r\bar a^{2n-r},\qquad
+q_0(X)=(X-a^{2n})(X-\bar a^{2n}),\qquad
+R_n(X)=\prod_{r=1}^{2n-1}(X-\lambda_r).\]
+For the inverse \(u_n\) of \(R_n\) modulo \(q_0\) of degree at most one, the projector is \(P_n=u_n(T)R_n(T)\). Here homological motives have rational coefficients and correspondences are taken modulo homological equivalence, and \(\mathbf Q(-n)\) denotes the Tate motive of cohomological degree \(2n\).
+
+Algebraicity of every class in \(W_K(A)\) is equivalent to
+\[(h^{2n}(A),P_n)\simeq\mathbf Q(-n)^{\oplus2}.\]
+For an algebraic rational basis \(w_1,w_2\) of the Weil plane, put
+\[G_{ij}=(-1)^n\int_Aw_iw_j,\qquad
+w^i=(-1)^n\sum_j(G^{-1})_{ij}w_j.\]
+The two mutually inverse algebraic correspondence morphisms are the map from the two Tate summands given by the cycles \(w_1,w_2\), and the map to them given by the dual cycles \(w^1,w^2\) composed with \(P_n\). On their cohomological realizations these maps are
+\[(a_1,a_2)\longmapsto a_1w_1+a_2w_2,\qquad
+x\longmapsto\left(\int_Axw^1,\int_Axw^2\right).\]
+The splitting is rational and realization-theoretic: its displayed inverse uses the rational entries of \(G^{-1}\) and supplies no numerical bound for the denominators or the degrees of integral effective representatives.
 \end{proposition}
 
 
@@ -4434,6 +4500,8 @@ same argument applies there.
 
 \begin{proposition}[C44-A33b: the remaining global test]
 \label{proposition-c44-a33b}
+\emph{In its source, before it:} Throughout this section \(p\) is odd, \(W=W(\overline{\mathbf F}_p)\), \(K=W[1/p]\), and \(\sigma\) is the absolute Witt Frobenius.
+
 Keep the actual-axis hypotheses and the full central
 algebraicity certificate of C44-A33a. Let \(K_{\mathrm{alg}}\)
 be a known positive nondegenerate rational algebraic
@@ -4673,6 +4741,8 @@ depend on choosing the minimal field.
 
 \begin{theorem}[C44-A34: quaternion control of the algebraic Tate form]
 \label{theorem-c44-a34}
+\emph{In its source, before it:} The two Frobenius operations in this section are different. We use the ordinary Hasse invariant and the signed geometric primitive pairing throughout.
+
 Let \(p\) be odd, unramified and inert in \(E\), and let \(f\) be odd.
 Suppose a geometric cohomology block has the following comparison
 data.
@@ -4915,6 +4985,8 @@ of codimension at most three bounds \(b\) by three, forcing
 
 \begin{lemma}[C44-A34a: an actual axis criterion with two residual Tate dimensions]
 \label{lemma-c44-a34a}
+\emph{In its source, before it:} The two Frobenius operations in this section are different. We use the ordinary Hasse invariant and the signed geometric primitive pairing throughout.
+
 Let \(B\) be a smooth intersection of two members of one ample
 \(|L|\) in an abelian sixfold \(X/\mathbf F_{p^f}\), with
 \(p\ge7\), \(p\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax \chi(X,L)\) and \(f\) odd. Suppose that the
@@ -9123,6 +9195,8 @@ explicitly stated unrefereed 032/Milne2026 hypotheses.
 
 \begin{proposition}[C44-F01]
 \label{proposition-c44-f01}
+\emph{In its source, before it:} The notation in this section is that of JAC1964 JAC-P13, JAC-P17, AR-16a and AR-23. None of the deductions in this section uses 032 or Milne's report.
+
 Let \(R=\mathbf Z_{(5)}\) and \(S=\operatorname{Spec}\mathbf Z[1/10]\).
 Let \(\mathcal J/S\) be the Jacobian of the smooth Fermat curve
 \(\mathcal C:x^4+y^4=z^4\). There is an exact idempotent, with
@@ -10378,6 +10452,8 @@ of rational Chow motives. This proves the last assertion.
 
 \begin{proposition}[C44-F18]
 \label{proposition-c44-f18}
+\emph{In its source, before it:} Let \(N_m\) denote the rational motive it defines on \(E^m\).
+
 Over \(k=\overline{\mathbf Q}\), the Fermat motive \(N\) is
 isomorphic to \(N_3\) by an actual distinguished Chow
 correspondence. There is a rational Chow-motive isomorphism
@@ -10840,6 +10916,8 @@ occur; the first assertion remains as stated.
 
 \begin{proposition}[C44-W02; conditional on unrefereed 032, Corollary 8.4]
 \label{proposition-c44-weil-gram}
+\emph{In its source, before it:} The statements in this section distinguish an unconditional intersection estimate from the positivity and algebraicity inputs.
+
 Let \(Y\subset A\) be an integral \(n\)-dimensional subvariety with
 \(e_W[Y]\ne0\), and let \(D=D(Y)\). Then
 \[y_1=p([a]^*)[Y],\qquad y_2=[a]^*y_1\]
@@ -10925,6 +11003,8 @@ two. The two classes already constructed therefore span
 
 \begin{theorem}[C44-W03; conditional on unrefereed 032, Corollary 8.4]
 \label{theorem-c44-weil-quadratic}
+\emph{In its source, before it:} The statements in this section distinguish an unconditional intersection estimate from the positivity and algebraicity inputs.
+
 Retain the preceding notation and suppose \(W_{\rm alg}\ne0\).
 For \(0\ne t\in W_{\rm alg}\) let \(\delta\geq1\) be an integer with
 \(\delta t\in\Lambda^\sharp\), and put \(T_0=Q(t,t)>0\).
@@ -11003,6 +11083,8 @@ corresponding cycle degree. Hence \(\delta_W\leq c_t\).
 
 \begin{proposition}[C44-W04; Tate-algebraicity conclusion conditional on unrefereed 032]
 \label{proposition-c44-w04}
+\emph{In its source, before it:} The statements in this section distinguish an unconditional intersection estimate from the positivity and algebraicity inputs.
+
 Let \((A,h,K)\) descend to a finite field \(\mathbf F_Q\), with the
 \(K\)-action and polarization defined there, and \(\dim A=2n\).
 If \(p\) splits in \(K\), assume the two rational \(K\otimes\mathbf Q_p\)
@@ -11900,11 +11982,16 @@ old/new decomposition C44-C01. No step asserts algebraic
 equivalence from homological triviality.
 \end{proof}
 
-\section{Hodge conjecture, Weil classes, Mumford's classes, the 1964 programme, Jacobians}
-\label{section-hodge-conjecture-weil-classes-mumford-s--9}
+\section{Effective bounds and exact complexities of Weil classes}
+\label{section-effective-bounds-and-exact-complexities--9}
 
-\begin{proposition}[R13a: finite Weil monodromy]
+\noindent
+Results library, Chapter 201. This chapter gives explicit algebraic-cycle bounds and exact degree complexities for Weil classes on abelian fourfolds and sixfolds. The graph-cycle constructions and period estimates in 201.26–35 lead to sharp complexity values, while the Hilbert-scheme searches and arithmetic specialization in 201.18–24 and 201.33–38 give finite procedures and eventual local constancy under the stated effective-input assumptions. The sixfold construction in 201.39 and the bound in 201.53 continue the cycle constructions of chapters 199–200 and supply an explicit polarization and isogeny for transporting fourfold classes, and the chapter records the resulting denominator and degree costs. The CM Hodge-conjecture and Dirichlet-GRH premises whose exact scopes are covered by van Hoften–Sempliner (2026, Theorem I) and Alpöge (2026) are removed with individual citations; broader realization and arithmetic-input premises remain stated. The relevant Stacks Project inputs are in Chow Homology, Varieties, Crystalline Cohomology, and Weil Cohomology Theories, including graph-correspondence pullback and pushforward in tag 0FG5; no matching tag for an entire quantitative bound is established by this review. Missing initial coordinate normalizations, arithmetic presentations, and supplied-program certificates are recorded at the affected units.
+
+\begin{proposition}[Finite monodromy of Eisenstein Weil classes]
 \label{proposition-r13a}
+Let \(\omega\) be a primitive cube root of unity, so \(\omega^2+\omega+1=0\), \(K=\mathbb Q(\omega)\) and \(\mathcal O_K=\mathbb Z[\omega]\). Complex conjugation sends \(\omega\) to \(\omega^2\), the field norm is \(\operatorname{Nm}(a+b\omega)=a^2-ab+b^2\), and the field trace is \(\operatorname{Tr}(x)=x+\bar x\). The Weil local system is \(W=\bigwedge_K^4R^1f_*\mathbb Q\), viewed as a rank-two rational local subsystem of \(R^4f_*\mathbb Q(2)\). The pairing \((t,t)\) is cup product followed by integration on the fourfold fibre, and integral means membership in \(R^4f_*\mathbb Z(2)\).
+
 Let \(f:A\to S\) be a family of polarized abelian fourfolds over a connected
 smooth complex variety, with a globally specified \(\mathcal O_K\)-action of
 signature \((2,2)\), where \(K=\mathbb Q(\omega)\). The rank-two rational local system
@@ -11942,8 +12029,10 @@ an integer clearing its denominator at one point clears it everywhere.
 Cup product is flat, so \(T\) is constant. It is positive for \(t\ne0\).
 \end{proof}
 
-\begin{lemma}[V01: integrality and primitiveness]
+\begin{lemma}[Integrality and primitiveness of the half graph difference]
 \label{lemma-v01}
+Let \(\omega\) be a primitive cube root of unity, so \(\omega^2+\omega+1=0\), \(K=\mathbb Q(\omega)\) and \(\mathcal O_K=\mathbb Z[\omega]\). Complex conjugation sends \(\omega\) to \(\omega^2\), the field norm is \(\operatorname{Nm}(a+b\omega)=a^2-ab+b^2\), and the field trace is \(\operatorname{Tr}(x)=x+\bar x\). In the complex product setting, \(E=\mathbb C/\mathbb Z[\omega]\), \(B=E^2\), \(A=B\times B=E^4\), and \(\theta\) is the product principal polarization. The Weil action is \(\eta(k)=\operatorname{diag}(k,k,\bar k,\bar k)\). For \(a\in\mathcal O_K\), \(\Gamma_a\subset B\times B\) is the graph of scalar multiplication by \(a\) on \(B\). Define \(t_*=[\Gamma_1]+[\Gamma_{-1}]-[\Gamma_\omega]-[\Gamma_{-\omega}]\) and \(t_0=t_*/2\). Primitiveness here means that \(t_0\) is not an integer multiple \(nv\) with \(n>1\) and \(v\) in the integral cohomology lattice; the square is its intersection number on \(A\).
+
 The class \(t_0\) is integral and primitive in \(H^4(A,\mathbb Z(2))\), and
 \(t_0^2=6\).
 \end{lemma}
@@ -11965,12 +12054,15 @@ If \(t_0=n v\) for an integral class and \(n>1\), then \(n^2\) would divide \(6\
 which is impossible. Hence \(t_0\) is primitive.
 \end{proof}
 
-\begin{proposition}[P06: an integral multiple of the Weil projector]
+\begin{proposition}[The Eisenstein Weil projector]
 \label{proposition-prop-p06}
-On \(H^4(A,\mathbb Q)\) put \(R=\eta(\omega)^*\) and \(S=\eta(\sqrt{-3})^*\). The projector onto the rational Weil plane
+\emph{In its source, before it:} Degrees in this section mean \(\deg_\theta V=\int_V\theta^2\) for a surface; no factorial is divided out.
+
+Let \((A,\theta,\eta)\) be a principally polarized Eisenstein Weil fourfold of signature \((2,2)\). On \(H^4(A,\mathbb Q)\) put \(R=\eta(\omega)^*\) and \(S=\eta(\sqrt{-3})^*\). The projector onto the rational Weil plane
 \(W=\bigwedge_K^4 H^1(A,\mathbb Q)\) is
 \[e_W=\frac{(9+S)(2-R-R^2)}{54}.\]
 The same formula defines its specialized two-dimensional subspace in every good fiber.
+Here \(K=\mathbb Q(\omega)\), \(\omega^2+\omega+1=0\), \(\mathcal O_K=\mathbb Z[\omega]\), and \(\sqrt{-3}=\omega-\omega^2\). An Eisenstein Weil fourfold has a compatible \(\mathcal O_K\) action \(\eta\) of signature \((2,2)\); its rational Weil plane is the determinant subspace \(W=\bigwedge_K^4H^1(A,\mathbb Q)\), whose two lines after splitting \(K\) are the fourth exterior powers of the two eigenspaces. Compatibility means that the polarization Rosati involution acts on \(K\) by conjugation. A good fibre is a fibre of a good-reduction model to which the action extends; its Weil subspace is the specialization of this determinant subspace.
 \end{proposition}
 
 
@@ -11979,8 +12071,12 @@ After splitting \(K\), write \(H^1=V_\sigma\oplus V_{\bar\sigma}\), with both su
 \(\bigwedge^aV_\sigma\otimes\bigwedge^{4-a}V_{\bar\sigma}\) the eigenvalues of \(S\) and \(R\) are respectively \(9(-1)^a\) and \(\omega^{2-a}\). The first factor \((9+S)/18\) kills odd \(a\). On the remaining values \(a=0,2,4\), the second factor \((2-R-R^2)/3\) has eigenvalues \(1,0,1\). Its image is precisely the two Weil lines. The calculation is in rational endomorphism correspondences and therefore also applies after specialization, using a prime-to-characteristic coefficient field.
 \end{proof}
 
-\begin{proposition}[V07: the saturated integral Weil lattice]
+\begin{proposition}[The saturated integral Weil lattice of the fixed product]
 \label{proposition-prop-v07}
+Let \(\omega\) be a primitive cube root of unity, \(K=\mathbf Q(\omega)\), \(E=\mathbf C/\mathbf Z[\omega]\), \(B=E^2\) and \(A=B\times B=E^4\). The polarization \(\theta\) is the product principal polarization and the Weil action is \(\eta(k)=\operatorname{diag}(k,k,\bar k,\bar k)\). Write \(W=\bigwedge_K^4 H^1(A,\mathbf Q)\) for the rational Weil plane. For \(a\in\mathbf Z[\omega]\), \(\Gamma_a\subset B\times B\) is the graph of scalar multiplication by \(a\), and
+\[t_*=[\Gamma_1]+[\Gamma_{-1}]-[\Gamma_\omega]-[\Gamma_{-\omega}],\qquad t_0=t_*/2.\]
+At a geometric good reduction the same notation denotes the specialized polarization, action and classes, after the extension over which they are defined. For a rational codimension-\(r\) class \(t\) on a polarized \(g\)-dimensional variety \((X,H)\), \(c_H(t)\) is the least value of \(\max\{N,\deg_H Z^+,\deg_H Z^-\}\) over integers \(N\ge1\) and effective integral cycles with \([Z^+]-[Z^-]=Nt\) in the stated realization; it is \(\infty\) when no such triple exists. Here \(\deg_H Z=\int_Z c_1(H)^{g-r}\). Under the simultaneous convention the same pair realizes every stated compatible class.
+
 On the fixed complex product, put \(u=t_0\) and \(R=\eta(\omega)^*\).
 Then
 \[W\cap H^4(A,\mathbb Z(2))=\mathbb Z u\oplus\mathbb Z Ru.\]
@@ -12027,11 +12123,16 @@ saturation. The Gram matrix follows from \(u^2=6\) and
 quadratic form and determinant.
 \end{proof}
 
-\section{Grothendieck's Albanese equivalence and his conjectures on algebraic cycles}
+\section{Grothendieck's Albanese equivalence and algebraic cycles}
 \label{section-grothendieck-s-albanese-equivalence-and--10}
+
+\noindent
+Results library, Chapter 198. This chapter compares Albanese equivalence, algebraic equivalence and the cycle-class maps on smooth projective varieties. Results 198.1–198.4 describe the Albanese quotient, torsion and primitive pairings; 198.5 constructs higher-dimensional examples from the specified threefold input. Results 198.6–198.8 use explicit maps through products of Jacobians to produce scalar factorizations and integral minimal-class multiples. The external inputs are cited to Grothendieck, Bloch, Scavia–Suzuki, Oort–Ueno, Beauville, Oort, Alexeev–Donagi–Farkas–Izadi–Ortega and Fulton's specialization theorem; complete years are not available in the supplied bibliographic locators. The stated Stacks connections are Chow Homology and Weil Cohomology Theories, without individual tags supplied for these results. The chapter connects the cycle constructions of 189–197 with the Hodge-index and Lefschetz discussions of 199–200; a later explicit scalar-index definition is also used to make 198.3 readable.
 
 \begin{theorem}[Albanese equivalence in positive characteristic]
 \label{theorem-thm-alb}
+Write \(\operatorname{CH}^i(X)\) for the Chow group of codimension-\(i\) cycles with integer coefficients, and \(\operatorname{CH}^i(X)_{\mathrm{alg}}\) for its subgroup of algebraically trivial classes. Define \(N^i(X)\) to be the subgroup generated by \(W_*\nu\), where \(T\) ranges over smooth projective connected varieties, \(W\in\operatorname{CH}^i(T\times X)\) is a correspondence, and \(\nu\in\operatorname{CH}_0(T)^0\) is a degree-zero zero-cycle with \(\operatorname{alb}_T(\nu)=0\) in the Albanese variety of \(T\). Put \(P^i(X)=\operatorname{CH}^i(X)_{\mathrm{alg}}/N^i(X)\). For an abelian variety \(A\) with origin \(0\) and a correspondence \(Z\), let \(u_Z:A(k)\to P^i(X)\) be the induced homomorphism \(a\mapsto[Z_*([a]-[0])]\); equivalently, \(u_Z=0\) says that \(Z_*\operatorname{CH}_0(A)^0\subseteq N^i(X)\). These are integral groups, with no rationalization in this definition. The transpose \({}^tZ\) exchanges the two factors, and \(H_{\mathrm{\acute et}}\) denotes étale cohomology. The torsion cycle map used in the proof is \(\lambda_X^i:\operatorname{CH}^i(X)[\ell^\infty]\to H^{2i-1}_{\mathrm{\acute et}}(X,\mathbb Q_\ell/\mathbb Z_\ell(i))\), where the bracket denotes the subgroup killed by powers of \(\ell\).
+
 Let \(k\) be algebraically closed of characteristic \(p>0\), let \(X/k\) be smooth projective connected of dimension \(n\), let \(A/k\) be an abelian variety, and let \(1\leq i\leq n\). If \(Z\in\operatorname{CH}^i(A\times X)\) is integral and \(u_Z=0\) as a homomorphism of integral groups, then, for every prime \(\ell\ne p\), its transpose induces the zero map
 \[{}^tZ_*:H^{2(n-i)+1}_{\mathrm{\acute et}}(X,\mathbb Q_\ell(n-i))
                   \longrightarrow H^1_{\mathrm{\acute et}}(A,\mathbb Q_\ell).\]
@@ -12057,9 +12158,13 @@ Poincaré duality identifies the transpose of this zero map with the map asserte
 For the last assertion take \(k=\bar{\mathbb F}_5\) and the elliptic curve \(E:y^2=x^3-x\), whose discriminant is nonzero in characteristic five. Let \(A=X=E\) and \(Z=\Delta_E-E\times\{0\}\). A divisor correspondence on \(T\times E\) induces, after normalization at a base point, a morphism \(T\to\operatorname{Pic}^0(E)\); this factors through \(\operatorname{Alb}(T)\) and therefore kills its zero-cycle kernel. Hence \(N^1(E)=0\), \(P^1(E)=\operatorname{Pic}^0(E)(k)=E(k)\), and \(u_Z\) is the identity. Every point is defined over a finite field, so this group is torsion and \(u_Z\otimes\mathbb Q=0\). Nevertheless \({}^tZ_*\) is the identity on the nonzero two-dimensional space \(H^1(E,\mathbb Q_\ell)\). Thus the integral premise cannot be replaced by its rationalization.
 \end{proof}
 
-\begin{lemma}
+\begin{lemma}[Concentrating an infinite Griffiths group by blow-ups]
 \label{lemma-lem-induction}
-For every integer \(i\geq1\) there is a smooth projective \((2i+1)\)-fold \(X_{2i+1}\), embedded as a smooth divisor in a smooth projective \((2i+2)\)-fold \(R_{2i+2}\) with a direct sum of Tate motives, such that \(G^r(X_{2i+1})\) vanishes except for \(r=i+1\), where it is infinite-dimensional. Every other \(A^r(X_{2i+1})\) is finite-dimensional.
+For a smooth projective complex variety \(Y\), write
+\[A^r(Y)=\bigl(\operatorname{CH}^r(Y)/\operatorname{CH}^r(Y)_{\mathrm{alg}}\bigr)\otimes_{\mathbf Z}\mathbf Q,
+\qquad
+G^r(Y)=\ker\bigl(A^r(Y)\xrightarrow{\operatorname{cl}}H^{2r}(Y,\mathbf Q)\bigr).\]
+Thus \(G^r(Y)\) is the rational Griffiths group and all dimensions below are over \(\mathbf Q\). For every integer \(i\ge1\) there is a smooth projective complex \((2i+1)\)-fold \(X_{2i+1}\), embedded as a smooth divisor in a smooth projective \((2i+2)\)-fold \(R_{2i+2}\) whose motive is a direct sum of Tate motives, such that \(G^r(X_{2i+1})\) vanishes for \(r\ne i+1\) and \(G^{i+1}(X_{2i+1})\) is infinite-dimensional. For every \(r\ne i+1\), the space \(A^r(X_{2i+1})\) is finite-dimensional.
 \end{lemma}
 
 
@@ -12077,11 +12182,19 @@ Formula [eq:blowup] now gives
 Thus its only nonzero Griffiths group is in degree \(i+1\), and it is infinite-dimensional. The same formula proves the finite-dimensional assertions in the other degrees. This completes the induction.
 \end{proof}
 
-\begin{lemma}[Integral Matsusaka calculation]
+\begin{lemma}[Integral Jacobian factorization from a curve class]
 \label{lemma-lem-scalar}
-Let \(X/k\) be an abelian variety of dimension \(d>0\) and \(L\) a line bundle with \(\theta=c_1(L)\). If an integral curve cycle has rational \(\ell\)-adic cohomology class, for some \(\ell\ne\operatorname{char}k\),
-\[\alpha=n\frac{\theta^{d-1}}{(d-1)!},\]
-then \(n\chi(X,L)\in I_J(X)\).
+For an abelian variety \(X/k\), let \(I_J(X)\subseteq\mathbf Z\) be the scalar-factorization ideal: an integer \(m\) belongs to \(I_J(X)\) when there are integral homomorphisms
+\[U:X\longrightarrow\prod_jJ(C_j),\qquad
+V:\prod_jJ(C_j)\longrightarrow X,\qquad VU=[m]_X,\]
+through a finite product of Jacobians of smooth projective curves, in the field of definition under consideration. Let \(X/k\) have dimension \(d>0\), let \(L\) be a line bundle, and set \(\theta=c_1(L)\). Suppose an integral curve cycle on \(X\) has rational \(\ell\)-adic cohomology class, for some prime \(\ell\ne\operatorname{char}k\),
+\[\alpha=n\frac{\theta^{d-1}}{(d-1)!}.\]
+Then \(n\chi(X,L)\in I_J(X)\), where \(\chi(X,L)=\sum_j(-1)^j\dim_kH^j(X,L)\).
+
+The factorization in the supplied proof uses the smooth normalizations \(f_j:C_j\to X\) of the cycle components, their induced homomorphisms \(\bar f_j:J(C_j)\to X\), the canonical principal polarizations \(\lambda_j\) of their Jacobians, and the polarization homomorphism \(\varphi_L:X\to\widehat X\). With integral cycle coefficients \(m_j\), it is
+\[U=(\lambda_j^{-1}\widehat{\bar f_j}\varphi_L)_j,
+\qquad V=\sum_jm_j\bar f_j,
+\qquad VU=[n\chi(X,L)]_X.\]
 \end{lemma}
 
 
@@ -12098,8 +12211,10 @@ Here is the numerical content of that calculation. A curve defines on \(H^1(X,\m
 The coefficient of the complementary pair in \(\theta^{d-1}/(d-1)!\) is \(\prod_{b\ne a}t_b\). Composing its map with \(\varphi_L\) therefore multiplies every pair by \(\prod_at_a=\chi(X,L)\), by Riemann--Roch on an abelian variety. Multiplication by \(n\) proves [eq:scalar] on Tate modules. This polynomial identity is valid also when the form is degenerate. The action on a single prime-to-characteristic Tate module is faithful on homomorphisms of abelian varieties, so it proves [eq:scalar] as an equality of morphisms. This is the exact coefficient computation in the proof of Scavia--Suzuki [ScaviaSuzuki, Proposition~3.4, equations~(3.1)--(3.3)].
 \end{proof}
 
-\begin{lemma}
+\begin{lemma}[Twice the minimal curve class in dimension at most five]
 \label{lemma-lem-prym}
+Here an integral curve cycle means a finite sum of integral curves with integer coefficients, and \(I_J(B)\) is the set of integers \(m\) for which the multiplication morphism \([m]_B\) factors as \(B\xrightarrow{U}\prod_a J(C_a)\xrightarrow{V}B\) through a finite product of Jacobians of smooth projective curves, with \(U,V\) integral homomorphisms. This is the factorization described explicitly in 198.6.
+
 For a principally polarized abelian variety \((B,\Xi)\) of dimension \(1\leq h\leq5\) over an algebraically closed field, there is an integral curve cycle with class
 \[2\frac{\xi^{h-1}}{(h-1)!},\qquad\xi=c_1(\Xi),\]
 in rational \(\ell\)-adic cohomology for \(\ell\) different from the characteristic. In particular \(2\in I_J(B)\).
@@ -12123,8 +12238,10 @@ Pairing degree-one classes with this cycle, as in Lemma~\ref{lemma-lem-scalar}, 
 In characteristic two, a principally polarized abelian variety lifts with its polarization to an abelian scheme over \(W(k)\) by Oort [Oort, Theorem~2.4.1 and Corollary~2.4.2, pp.~286--287]. Only the direction for a separable polarization is needed; a principal polarization is separable. On the geometric generic fibre the preceding construction gives the integral cycle. The finite collection of its components descends to a finite extension of the fraction field. Close these components over the corresponding complete discrete valuation ring and take their special-fibre cycles. The coefficients remain integers. Specialization commutes with cycle classes for \(\ell\ne2\) [Fulton, \S20.3, pp.~399--400]; hence the resulting cycle has the asserted class. Lemma~\ref{lemma-lem-scalar} with \(\chi(\Xi)=1\) proves the factorization in characteristic two as well.
 \end{proof}
 
-\begin{lemma}
+\begin{lemma}[Six times the minimal curve class on a sixfold]
 \label{lemma-lem-six}
+Write \(\xi=c_1(\Xi)\); the displayed class is in rational \(\ell\)-adic cohomology for every prime \(\ell\) different from the characteristic. Here an integral curve cycle means a finite sum of integral curves with integer coefficients, and \(I_J(B)\) is the set of integers \(m\) for which the multiplication morphism \([m]_B\) factors as \(B\xrightarrow{U}\prod_a J(C_a)\xrightarrow{V}B\) through a finite product of Jacobians of smooth projective curves, with \(U,V\) integral homomorphisms. This is the factorization described explicitly in 198.6.
+
 Every principally polarized abelian sixfold \((B,\Xi)\) over an algebraically closed field has an integral curve cycle with class \(6\xi^5/5!\). In particular \(6\in I_J(B)\).
 \end{lemma}
 
@@ -12141,11 +12258,16 @@ The finite collection of curves, base points, morphisms, polarizations and this 
 In positive characteristic, lift the principally polarized variety over \(W(F)\) as in Lemma~\ref{lemma-lem-prym}, descend the characteristic-zero cycle to a finite extension of the fraction field, and specialize its closure. Compatibility of cycle classes gives the same equality for any \(\ell\) different from the characteristic. The cycle remains integral even in characteristics two and three. Lemma~\ref{lemma-lem-scalar} then proves \(6\in I_J(B)\).
 \end{proof}
 
-\section{Hodge conjecture, Weil classes, Mumford's classes, the 1964 programme, Jacobians}
-\label{section-hodge-conjecture-weil-classes-mumford-s--11}
+\section{Inducing covers, wreath extensions and polarization norm classes}
+\label{section-inducing-covers-wreath-extensions-and-po-11}
 
-\begin{proposition}[HD-PD-01]
+\noindent
+Results library, Chapter 207. This chapter studies how actual inducing covers and finite overgroups affect six-dimensional Weil-type multiplicities and their inherited Hermitian polarizations. The wreath constructions and signed-determinant transfer in 207.1–3 retain the original cover maps and rank-nine seed data. Results 207.4–5 give the bounded-inducing-group prime obstruction and its isogeny comparison with a very general target, including larger inducing character fields. The arguments use polarized Shapiro maps, finite-cover Euler and Hurwitz formulas, the conductor/parity inputs cited to Serre (1977), Harrison (2009) and Zheng (2025), and the source’s stated generic-centralizer result; the unavailable full-domain centralizer input is identified in the affected rows. These constructions continue the source restrictions in chapters 202–206 and lead to the orthogonal analyses of 208–209. The source geometric home is the Stacks chapters Moduli Stacks and Weil Cohomology Theories, with no supplied matching individual tag.
+
+\begin{proposition}[Signed determinant transfer to the inducing quotient curve]
 \label{proposition-hd-pd-01}
+For the curve realization, \(C\) is a smooth projective complex curve with a finite deck group \(G\). The absolutely irreducible coefficient representation \(\rho_K\) has a model over its exact imaginary quadratic character field \(K\), and \(\rho_{\mathbb C}=\operatorname{Ind}_H^G\tau\) with \(\tau\) irreducible. Put \(N=\ker\tau\), \(J=H/N\) and \(Y=C/N\). The symbol \(J(Y)\) denotes the Jacobian of \(Y\). The original primitive sixfold \(B\) is the connected image of a rational Rosati-fixed primitive projector in the \(\rho\) block of the covering Jacobian, with the restricted canonical Jacobian polarization. Its rank-six multiplicity Hermitian form is obtained from the alternating intersection form using a nonzero \(\eta\in K\) with \(\bar\eta=-\eta\). The signed determinant class \(\delta_B\in\mathbb Q^*/\operatorname{Nm}_{K/\mathbb Q}K^*\) uses the rank-six sign convention exhibited in (PD.18), namely the class of minus the Hermitian determinant. The inducing representation is inflated from the faithful image \(J\). For a cyclotomic splitting field \(E\), coefficient conjugation is the CM involution, \(F=E^+\) is its real fixed field, and the relevant multiplicity is \(\operatorname{Hom}_J(\tau_E,H_1(Y,E))\).
+
 Let \(E\) be a CM cyclotomic field containing \(K\) and splitting
 \(J\), and put \(F=E^+\). The rank-six \(\tau\)-multiplicity Hermitian
 form in \(H_1(Y,E)\) has signed determinant equal to the image of
@@ -12209,11 +12331,18 @@ This proves the assertion. In particular, no assumption that
 endomorphism calculation, is hidden in this comparison.
 \end{proof}
 
-\section{Hodge conjecture, Weil classes, Mumford's classes, the 1964 programme, Jacobians}
-\label{section-hodge-conjecture-weil-classes-mumford-s--12}
+\section{Weil sixfold sources, Prym detectors and deformation obstructions}
+\label{section-weil-sixfold-sources-prym-detectors-and--12}
 
-\begin{proposition}[SF-02: the cyclic Hermitian space is split]
+\noindent
+Results library, Chapter 216. This chapter connects actual Weil sixfold sources with equivariant semiregularity, cyclic Prym constructions, polarized transfer and explicit division bounds. The isogeny interface in 216.1 and the balanced CM construction in 216.15 preserve the latter’s precise stated Markman assumptions. Units 216.2, 216.5 and 216.13 calculate cyclic coefficient fields, split Hermitian data and the Gaussian principal-Prym detector bound, while 216.17–216.18 transfer detectors with their exact polarization factors. The standard-factor arguments 216.3–216.4, 216.10 and 216.16 retain the actual quotient covers, exact fields and minimal-source comparison classes from chapters 202 and 213. The local obstruction results 216.7, 216.9, 216.12 and 216.14 retain their omitted module presentation as an explicit extraction fault, and 216.11 records the elliptic-chain semiregularity defect. Units 216.19–216.21 give the exact Gaussian and Eisenstein division constants and lattice denominators, continuing the detector and complexity calculations of chapter 201. External inputs include Mumford (1974), Schoen (1988 and 1998), van Geemen (1996), Lange–Ortega (2011), and the precisely identified deformation and dominance inputs recorded in the rows. The supplied Stacks context includes Derived Categories of Varieties, Picard Schemes of Curves, Weil Cohomology Theories, Commutative Algebra, Deformation Problems, Deformation Theory, Moduli Stacks, and Chow Homology and Chern Classes; tag 02SU supplies the stated projection-formula input without a whole-result identification.
+
+\begin{proposition}[Split Hermitian homology for quadratic cyclic constituents]
 \label{proposition-sf-02}
+\emph{In its source, before it:} Throughout, determinant means its class in \(\mathbf Q^\times/\operatorname{Nm}_{K/\mathbf Q}(K^\times)\), without absorbing a dimension-dependent sign.
+
+The curves are smooth projective complex curves. For the connected cyclic cover with deck group \(C_d\), the integer \(e\in\{3,4,6\}\) divides \(d\), and \(K=\mathbb Q(\zeta_e)\) is its quadratic cyclotomic field. Primitive order-\(e\) homology means the summand selected by the corresponding rational cyclotomic idempotent. Split means that its nondegenerate Hermitian form has a totally isotropic \(K\)-subspace of dimension \(n\), half its rank. The determinant convention here is the class of the displayed Hermitian matrix's determinant in \(\mathbb Q^*/\operatorname{Nm}_{K/\mathbb Q}K^*\).
+
 For a connected etale cyclic cover of a genus-\((n+1)\) curve, the
 order-\(e\) primitive homology in the quadratic cases \(e=3,4,6\) is a
 split Hermitian space of \(K\)-rank \(2n\). Its determinant is
@@ -12261,14 +12390,17 @@ Nondegeneracy now gives a Hermitian matrix
 This proves the assertion.
 \end{proof}
 
-\begin{proposition}[SF-CM02: the entire invariant character]
+\begin{proposition}[Invariant even classes on Weil sixfolds]
 \label{proposition-sf-cm02}
+\emph{In its source, before it:} The linear and descent results in this section are independent of a conjectural cycle construction.
+
 Let \((A,K,h)\) be a polarized Weil sixfold of signature \((3,3)\).
 If a rational even cohomology class \(\kappa\) remains Hodge under
 all local deformations in its full nine-dimensional Weil period
 domain, then
 \[\kappa=P(h)+t,\qquad P\in\mathbf Q[x],\quad t\in W_K\subset H^6(A,\mathbf Q).\]
 If \(\kappa_3\) is not proportional to \(h^3\), then \(t\ne0\).
+Here \(h\in H^2(A,\mathbb Q)\) is the polarization class. The rational Weil plane \(W_K\) has complexification equal to the sum of the two determinant lines \(\bigwedge^6U\) and \(\bigwedge^6U^*\) for the two \(K\)-eigenspaces \(H^1(A,\mathbb C)=U\oplus U^*\). The notation \(\kappa_3\) denotes the degree-six component of \(\kappa\).
 \end{proposition}
 
 
@@ -12302,10 +12434,13 @@ determinant lines are rational. The asserted formula and nonvanishing
 criterion follow.
 \end{proof}
 
-\section{Hodge conjecture, Weil classes, Mumford's classes, the 1964 programme, Jacobians}
-\label{section-hodge-conjecture-weil-classes-mumford-s--13}
+\section{Effective Weil detectors and restrictions on actual finite-cover sources}
+\label{section-effective-weil-detectors-and-restriction-13}
 
-\begin{theorem}[HD-FS1: the inertia-exponent cyclic supplier]
+\noindent
+Results library, Chapter 224. This chapter combines integral Weil-detector constructions with representation bounds for actual finite-cover sources. Units 224.1–224.4 give compensation, CM-seed transfer and quadratic division bounds, retaining their exact higher-dimensional and deformation prerequisites. The ordinary, spin, exceptional and orthogonal character results culminate in the source exclusions 224.59–224.76, with each original field, transitivity, polarization and partner condition retained separately. Units 224.26–224.27 keep one complete extraction when bounding maximal alternating layers, while 224.67 gives finite catalogue and scalar-order bounds with its stated descent interface. The Gaussian Prym calculations 224.66, 224.73 and 224.77 retain the actual norm-fibre degree and yield the principal-fourfold detector bound, followed by the exact division constant in 224.80. Units 224.28 and 224.78 transfer cyclic and finite-group determinant lines through one Fermat Jacobian; Aoki’s CM isogeny theorem (1989) and van Hoften–Sempliner’s CM Hodge theorem (2026) discharge precisely the latter’s all-powers Hodge premise. The chapter continues chapters 202 and 214–223, using the cited Schoen (1988 and 1998), Mumford, Serre, Shioda–Katsura, Milne (2020) and finite-character inputs, with missing selected constants, exact source interfaces and certificate files recorded at their uses. Its supplied Stacks context includes Moduli Stacks, Picard Schemes of Curves, Weil Cohomology Theories, Commutative Algebra, and Chow Homology and Chern Classes; tag 02SU supports the stated projection-formula step without a whole-result identification.
+
+\begin{theorem}[Cyclic determinant supply from the inertia exponent]
 \label{theorem-hd-fs1}
 Let \(q:C\to B\) be a connected cyclic cover of smooth projective
 complex curves, of degree \(m\ge2\), and let \(\chi\) be a faithful character
@@ -12314,7 +12449,7 @@ integer \(M\). Then
 \[D_\chi=\det H^1(C,\mathbf Q(\zeta_m))_\chi\]
 is supplied by the Jacobian of the degree-\(M\) Fermat curve. Unramified
 covers need only point suppliers. The assertion includes a
-zero-dimensional eigenspace, whose determinant is the unit.
+zero-dimensional eigenspace, whose determinant is the unit. Here the determinant is the top exterior power over \(\mathbb Q(\zeta_m)\) of the indicated character eigenspace. The Fermat curve is \(F_M^1=\{u_0^M+u_1^M+u_2^M=0\}\subset\mathbb P^2\). Supply means that the determinant line is obtained through algebraic correspondences from the cohomology of powers of \(J(F_M^1)\), with the point and Tate-twist contributions used in the proof. The inertia orders are those of the genuine branch points of the given cyclic cover.
 \end{theorem}
 
 
@@ -12486,14 +12621,15 @@ All maps are algebraic correspondences, and the only nontrivial
 fixed source is \(J(F_M^1)\).
 \end{proof}
 
-\begin{theorem}[HD-FS2: finite-group transfer with one Fermat exponent]
+\begin{theorem}[Finite-group determinant transfer from one Fermat Jacobian]
 \label{theorem-hd-fs2}
+Here \(F_M^1\subset\mathbf P^2\) is the Fermat curve \(u_0^M+u_1^M+u_2^M=0\), and \(J(F_M^1)\) is its Jacobian. For an irreducible representation \(V\) over a splitting number field \(E\), its multiplicity space is \(\operatorname{Hom}_{E[G]}(V,H^1(C,E))\) and its determinant is its top exterior power over \(E\). The supply assertion uses the algebraic-correspondence meaning of HD-FS1, with the appropriate tensor products and Tate shifts. A balanced rational sum in the conclusion has the source's rational Hodge-class scope; no unbalanced individual determinant is declared a Hodge class.
+
 Let a finite group \(G\) act on a smooth projective curve, allowing a
 disjoint union of connected curves permuted transitively. Suppose
 every inertia order in its quotient cover divides \(M\). Over a
 splitting field, the determinant of every irreducible multiplicity
-space in \(H^1\) is supplied by \(J(F_M^1)\). If all powers of this
-Jacobian have the rational Hodge conjecture, every balanced rational
+space in \(H^1\) is supplied by \(J(F_M^1)\). Every balanced rational
 sum of these determinant lines is algebraic.
 \end{theorem}
 
@@ -12855,6 +12991,8 @@ argument is needed.
 
 \begin{lemma}[JAC-T4.2: transfer of the curve test to an abelian product]
 \label{lemma-lem-curve-test}
+\emph{In its source, before it:} All varieties in this section are over an algebraically closed field \(k\).
+
 Let \(C\) be a smooth projective pointed curve of positive genus \(b\), and
 let \(A\) have dimension \(2m-1\). Suppose a rational algebraic class
 \(\xi\in H^1(C)\otimes H^{2m-1}(A)\) satisfies
@@ -13098,6 +13236,8 @@ classes, which proves the final assertion.
 
 \begin{lemma}
 \label{lemma-lem-gaussian-trace-character}
+\emph{In its source, before it:} The Gaussian action in this section is diagonal with four entries \(i\) and four entries \(-i\) on \(E_i^8\), with product principal polarization.
+
 The \(\chi\)-isotypic subspace of
 \(\bigoplus_p H^{p,p}(A)\) is exactly \(W_K(A)_\mathbb C\), in
 degree \((4,4)\).
@@ -13305,6 +13445,8 @@ with that property, which explains the final formulation.
 
 \begin{lemma}[An order-three K3 realization of the Mumford datum]
 \label{lemma-clifford-lem-k3-realization}
+\emph{In its source, before it:} Let \(\mathcal M_{0,1}\) denote the moduli stratum of pairs \((S,\sigma)\) consisting of a K3 surface and a non-symplectic automorphism of order three whose fixed locus is one smooth curve of genus four and has no isolated points [clifford-AS, Theorem~2.2, Table~1 and \S5].
+
 Let \(F\) be a totally real cubic field and let \(D/F\) be a quaternion
 algebra split at precisely one real place and ramified at the other two.
 Put \(K=\mathbb Q(\sqrt{-3})\) and \(E=FK\).
@@ -13719,6 +13861,8 @@ an algebraic splitting, as asserted.
 
 \begin{proposition}
 \label{proposition-prop-mumford-ordinary-count}
+\emph{In its source, before it:} Let \(A_v\) be a good ordinary reduction, defined over \(\mathbf F_q\).
+
 For every such ordinary reduction,
 \[\dim T^2(A_v^2)=16,\qquad \dim T^4(A_v^2)=132.\]
 The subspace of \(T^4(A_v^2)\) generated by products of divisor classes
@@ -13922,8 +14066,19 @@ Finally, [MilnePolarizations, Remark~3.7] proves that
 \section{Grothendieck's Hodge-index route after sign-only purity}
 \label{section-grothendieck-s-hodge-index-route-after-s-18}
 
-\begin{proposition}[SN-C02: the literal lower critical Gysin condition fails]
+\noindent
+Results library, Chapter 199. This chapter follows the algebraic Hodge-index and Lefschetz route after the source's sign-only purity input, and keeps track of the exact positivity and algebraicity maps. Results 199.1–199.5 state the critical Lefschetz criteria; 199.6–199.9 apply CM-Hodge and finite-field positivity inputs. The CM-Hodge premise in 199.6–199.7 is discharged by van Hoften–Sempliner (2026), Theorem I of hexagon:2610.00259v2, with the supplied Milne consequences and their stated scopes retained. Results 199.10–199.16 examine concrete representation interfaces, diamond projectors and Bessel periods, while 199.17 gives binomial matrices for integral Lefschetz-order indices. The external locators also include Kleiman and Milne, while complete source definitions of several named Lean interfaces and IF-02 are absent and explicitly recorded. The stated tagless Stacks connection for the order calculations is Commutative Algebra; the chapter follows 198 and leads to the local Lefschetz and cycle restrictions in 200.
+
+\begin{proposition}[Failure of the lower critical Gysin condition]
 \label{proposition-prop-literal-critical-fails}
+\emph{In its source, before it:} Throughout this section, \(H\) is a characteristic-zero Weil cohomology with hard Lefschetz and the usual weak Lefschetz theorem for the smooth hyperplane sections in use.
+
+Use the source's Betti or \(\ell\)-adic cohomology convention, with \(\ell\) invertible in the latter case. Write \(\operatorname{Alg}^r(S)\) for the subspace of \(H^{2r}(S)\) spanned by codimension-\(r\) algebraic cycle classes. The operator \(L_S\) is cup product with the chosen ample divisor class; \(j^*\) and \(j_*\) denote restriction and Gysin pushforward, with Tate twists suppressed as in the source formulas.
+
+On a Lefschetz string generated by a primitive class \(v\), define the unit-lowering operator by \(\Lambda_S(L_S^rv)=L_S^{r-1}v\) for \(r>0\) and \(\Lambda_Sv=0\). Here, for \(d=\dim S\) and \(q\le d\), primitive degree-\(q\) classes form \(\ker(L_S^{d-q+1}:H^q(S)\to H^{2d-q+2}(S))\). The source condition \(C_{\mathrm G}(S)\) is the algebraicity of this lowering operator as a cohomological correspondence, the meaning used explicitly in the curve and abelian proofs.
+
+The critical restriction-detection condition is \(R_0(T,W)\): whenever \(x\in H^{2m-2}(T)\) has \(j^*x\in\operatorname{Alg}^{m-1}(W)\), one has \(x\in\operatorname{Alg}^{m-1}(T)\). The critical Lefschetz assertion is that \(L_T^2:\operatorname{Alg}^{m-1}(T)\to\operatorname{Alg}^{m+1}(T)\) is an isomorphism.
+
 Read the even critical ordinary-Gysin condition as
 \begin{equation}
  j_*\operatorname{Alg}^{m-1}(W)=\operatorname{Alg}^{m}(T),
@@ -13967,8 +14122,12 @@ map is \(H^2\to H^0\), induced, after division by the degree of the
 polarization, by the fundamental product correspondence.
 \end{proof}
 
-\begin{theorem}[SN-C03: the exact even critical factorization]
+\begin{theorem}[The exact even critical Lefschetz factorization]
 \label{theorem-thm-weighted-critical}
+\emph{In its source, before it:} Throughout this section, \(H\) is a characteristic-zero Weil cohomology with hard Lefschetz and the usual weak Lefschetz theorem for the smooth hyperplane sections in use.
+
+Use the source's Betti or \(\ell\)-adic cohomology convention, with \(\ell\) invertible in the latter case. Write \(\operatorname{Alg}^r(S)\) for the subspace of \(H^{2r}(S)\) spanned by codimension-\(r\) algebraic cycle classes. The operator \(L_S\) is cup product with the chosen ample divisor class; \(j^*\) and \(j_*\) denote restriction and Gysin pushforward, with Tate twists suppressed as in the source formulas.
+
 Let \(T\) be smooth projective of dimension \(2m\ge2\), and let
 \(j:W\hookrightarrow T\) be a smooth hyperplane section with class \(L_T\).
 Put \(L_W=j^*L_T\). Define the following conditions:
@@ -14046,8 +14205,14 @@ supplies an algebraic \(z\) with \(L_Wz=y\). Therefore
 [eq:gysin-hidden-inverse].
 \end{proof}
 
-\begin{lemma}[SN-C04: a usable corrected proposition for scan 050]
+\begin{lemma}[The corrected square criterion for algebraic Lefschetz lowering]
 \label{lemma-cor-corrected-scan050}
+\emph{In its source, before it:} Throughout this section, \(H\) is a characteristic-zero Weil cohomology with hard Lefschetz and the usual weak Lefschetz theorem for the smooth hyperplane sections in use.
+
+Use the source's Betti or \(\ell\)-adic cohomology convention, with \(\ell\) invertible in the latter case. Write \(\operatorname{Alg}^r(S)\) for the subspace of \(H^{2r}(S)\) spanned by codimension-\(r\) algebraic cycle classes. The operator \(L_S\) is cup product with the chosen ample divisor class; \(j^*\) and \(j_*\) denote restriction and Gysin pushforward, with Tate twists suppressed as in the source formulas.
+
+On a Lefschetz string generated by a primitive class \(v\), define the unit-lowering operator by \(\Lambda_S(L_S^rv)=L_S^{r-1}v\) for \(r>0\) and \(\Lambda_Sv=0\). Here, for \(d=\dim S\) and \(q\le d\), primitive degree-\(q\) classes form \(\ker(L_S^{d-q+1}:H^q(S)\to H^{2d-q+2}(S))\). The source condition \(C_{\mathrm G}(S)\) is the algebraicity of this lowering operator as a cohomological correspondence, the meaning used explicitly in the curve and abelian proofs. For the square \(T=X\times X\) below, \(R_0(T,W)\) means that \(x\in H^{2n-2}(T)\) is algebraic whenever \(j^*x\) is algebraic, and \(G_{L,0}(T,W)\) means \(L_Tj_*\operatorname{Alg}^{n-1}(W)=\operatorname{Alg}^{n+1}(T)\). Here \(j:W\hookrightarrow T\), and the plus signs between the three conditions in the box mean logical conjunction. The critical square condition used in the proof is \(L_T^2:\operatorname{Alg}^{n-1}(T)\xrightarrow{\sim}\operatorname{Alg}^{n+1}(T)\).
+
 Let \(X\) be smooth projective of dimension \(n\ge1\), let \(Y\subset X\)
 be a smooth hyperplane section, and polarize \(T=X\times X\) by
 \(L_T=L_X\otimes1+1\otimes L_X\). Let \(W\subset T\) be a smooth
@@ -14076,8 +14241,12 @@ assertion. No implication from the uncorrected ordinary-Gysin
 condition is used.
 \end{proof}
 
-\begin{proposition}[SN-C05: the upper-degree repair alone does not justify the diagram argument]
+\begin{proposition}[A formal obstruction to the ordinary upper Gysin repair]
 \label{proposition-prop-formal-critical-obstruction}
+\emph{In its source, before it:} Throughout this section, \(H\) is a characteristic-zero Weil cohomology with hard Lefschetz and the usual weak Lefschetz theorem for the smooth hyperplane sections in use.
+
+In the graded linear-algebra setting of the proof, \(V\) and \(U\) carry degree-two operators \(L_V,L_U\), a degree-preserving restriction \(r:V\to U\), and a degree-two Gysin map \(g:U\to V\). Their designated algebraic subspaces are denoted by \(V_{\mathrm{alg}}^k,U_{\mathrm{alg}}^k\). The condition \(R_0\) is \(r^{-1}(U_{\mathrm{alg}}^{2m-2})=V_{\mathrm{alg}}^{2m-2}\); \(G_0\) is \(g(U_{\mathrm{alg}}^{2m})=V_{\mathrm{alg}}^{2m+2}\); and \(A_0\) asserts that \(L_V^2:V_{\mathrm{alg}}^{2m-2}\to V_{\mathrm{alg}}^{2m+2}\) is an isomorphism. The restriction--Gysin identities are \(gr=L_V\), \(rg=L_U\), \(rL_V=L_Ur\) and \(gL_U=L_Vg\).
+
 Restriction detection \(R_0\) and ordinary upper critical Gysin
 surjectivity \(G_0\), together with the cohomological hard-Lefschetz
 isomorphisms and the restriction--Gysin identities, do not formally
@@ -14112,8 +14281,12 @@ not to \(\mathbf Qv_2\); hence \(A_0\) fails. Equivalently,
 \(L_U^{-1}(u_1)=u_0\) is the missing algebraic preimage.
 \end{proof}
 
-\begin{proposition}[SN-10: explicit critical inverse maps in the abelian cases]
+\begin{proposition}[Explicit critical inverse maps for abelian varieties]
 \label{proposition-sn-10}
+\emph{In its source, before it:} Throughout, an algebraic class means a rational cycle class modulo the specified Weil homological equivalence.
+
+On a Lefschetz string generated by a primitive class \(v\), define the unit-lowering operator by \(\Lambda_S(L_S^rv)=L_S^{r-1}v\) for \(r>0\) and \(\Lambda_Sv=0\). Here, for \(d=\dim S\) and \(q\le d\), primitive degree-\(q\) classes form \(\ker(L_S^{d-q+1}:H^q(S)\to H^{2d-q+2}(S))\). The source condition \(C_{\mathrm G}(S)\) is the algebraicity of this lowering operator as a cohomological correspondence, the meaning used explicitly in the curve and abelian proofs. Algebraic maps here are maps on cohomology induced by algebraic correspondences. For an even-dimensional product \(T\) of abelian varieties, with \(d=\dim T\) and a smooth hyperplane \(j:W\hookrightarrow T\), the weighted critical Gysin condition means \(L_Tj_*\operatorname{Alg}^{d/2-1}(W)=\operatorname{Alg}^{d/2+1}(T)\); \(\operatorname{Alg}^r\) denotes the subspace of codimension-\(r\) cycle classes. The weak algebraicity conclusions in the statement refer to detection under restriction and lifting under Gysin in the displayed degree ranges.
+
 Let \(A\) be an abelian variety of dimension \(g\) over an algebraically closed
 field, let \(h\) be an ample rational divisor class, and use Betti cohomology
 for a complex variety (or after spreading and embedding in \(\mathbb C\)),
@@ -14154,9 +14327,11 @@ which verifies the last equality. Products remain abelian. Finally,
 [Kleiman1968, Proposition~2.12]; this proves the last assertion.
 \end{proof}
 
-\begin{theorem}[SN-11: completion of the abelian index route]
+\begin{theorem}[Index positivity and splitting for abelian varieties]
 \label{theorem-sn-11}
-Under the supplied CM Hodge theorem, every abelian variety \(A\) over an
+\emph{In its source, before it:} Throughout, an algebraic class means a rational cycle class modulo the specified Weil homological equivalence.
+
+Every abelian variety \(A\) over an
 algebraically closed field satisfies \(C_{\mathrm G}(A)\) and \(I(A\times A)\).
 In particular, for every rational ample \(h\) on \(A\) and every \(2r\leq g\),
 \[(x,y)\longmapsto (-1)^r\deg(xy h^{g-2r})
@@ -14172,6 +14347,7 @@ For powers of a CM elliptic curve, including the hexagonal curve of
 HODGE\_SIGN SG-04, the same conclusions use SG-04 and Milne's positivity
 for Lefschetz classes and do not require the supplied general CM Hodge
 theorem.
+Here \(g=\dim A\), \(A^r_{\mathrm{hom}}(X)\) is the rational space of codimension-\(r\) algebraic cycles modulo homological equivalence, and \(L\) is cup product with the indicated ample divisor class. Cohomology is Betti cohomology in characteristic zero after the indicated spreading and complex embedding, or prime-to-characteristic \(\ell\)-adic cohomology. The notation \(C_{\mathrm G}(X)\) denotes the algebraicity of the Lefschetz lowering operator used here: on a Lefschetz string with primitive vector \(v\), \(\Lambda(L^jv)=L^{j-1}v\) for \(j>0\) and \(\Lambda v=0\). The assertion \(I(X)\) is positivity of the displayed signed intersection form on primitive algebraic classes for \(X\), with its dimension in place of \(g\). The Lefschetz adjoint is the adjoint for the Lefschetz form associated with the chosen polarization, and the cohomological summands are the images of algebraic idempotent correspondences. The cited hexagonal elliptic curve is \(\mathbb C/\mathbb Z[\omega]\), with \(\omega\) a primitive cube root of unity; SG-04 is the divisor-generation statement for its powers and their good finite-field reductions. The general CM Hodge input is the established theorem that every rational Hodge class on a complex abelian variety with complex multiplication is algebraic.
 \end{theorem}
 
 
@@ -14197,15 +14373,15 @@ these spaces. The same application of SN-10 and Kleiman's corollaries
 therefore applies. This last argument cites SG-04 and does not reprove it.
 \end{proof}
 
-\begin{theorem}[SN-14: trace and $\lambda$ identities do not supply scan-049 positivity]
+\begin{theorem}[Pure trace data and nilpotent radicals]
 \label{theorem-sn-14}
 Even if all coefficients from a specified correspondence algebra are
 allowed in traces, pure Frobenius eigenvalues, effective Grothendieck-group
 identities, and their tensor, exterior-power and dual consequences do not
 formally imply semisimplicity of that algebra or
-[eq:positive-trace]. They also do not imply semisimplicity of a
+the positive-trace requirement \(\tau(a^\dagger a)>0\) for every nonzero \(a\in R\otimes_{\mathbb Q}\mathbb R\). They also do not imply semisimplicity of a
 pure sheaf's Frobenius at a point. These are counterexamples to a formal
-implication, not counterexamples to the standard conjectures for varieties.
+implication, not counterexamples to the standard conjectures for varieties. Here \(R\) denotes the specified rational coefficient algebra, \(\dagger\) its adjoint involution and \(\tau\) its trace. The Grothendieck group records the additive relations of exact sequences, and its \(\lambda\) operations record exterior powers. Frobenius purity means that the eigenvalues have a fixed Weil weight; in the supplied counterexample they are all \(q^r\), of weight \(2r\).
 \end{theorem}
 
 
@@ -14258,7 +14434,10 @@ semisimple as a Frobenius representation and has
 \section{A counterexample and a dimension formula for Grothendieck's strong transcendence conjecture}
 \label{section-a-counterexample-and-a-dimension-formula-19}
 
-\begin{proposition}
+\noindent
+Results library, Chapter 400. This chapter studies the dimensions of motivated comparison images and the failure of the strong period predictions, with the dimension table in 400.1 and the real elliptic example in 400.2. Its elliptic results identify splitting coefficients, analytic quotients and arithmetic leaf obstructions; its later results concern integral Betti diagrams, Hodge realizations and separation of complex places. The supplied arguments use Katz (1976), Masser (1975), Nesterenko (1996) and the other precisely identified source references, whose complete bibliography is not included in the extraction. Chapters 425, 429, 459, 466, 467 and 507 develop overlapping parts of these themes. The descent counterexample 400.62 complements the Stacks chapters Fundamental Groups of Schemes and Étale Cohomology, clarifying the continuity boundary of Tags 03QR and 03QT. Source-setup limitations are recorded in the affected rows.
+
+\begin{proposition}[Integral Betti transport over finitely generated fields]
 \label{proposition-prop-finite-generated-comparison}
 Let \(k\subset\mathbf C\) have characteristic zero and let \(k_0\) be its algebraic part
 over \(\mathbf Q\). If \(v,w:k\hookrightarrow\mathbf C\) agree on \(k_0\), every finite
@@ -14328,12 +14507,12 @@ This proves the finite assertion without selecting an arbitrary inverse
 system of comparisons.
 \end{proof}
 
-\begin{lemma}
+\begin{lemma}[Uncountable fields with and without full Betti comparisons]
 \label{lemma-cor-uncountable-comparisons}
 There are distinct complex places of an uncountable field inducing
 isomorphic entire integral Betti correspondence diagrams. There are also
 two places of an uncountable field, agreeing on \(\overline{\mathbf Q}\), for which no such
-comparison exists. Both examples can be realized on the field \(\mathbf C\) itself.
+comparison exists. Both examples can be realized on the field \(\mathbf C\) itself. Complex places here identify embeddings differing by complex conjugation; the diagrams use smooth projective varieties and labelled algebraic correspondences with integral Betti cohomology.
 \end{lemma}
 
 
@@ -14375,15 +14554,17 @@ on the original abelian and isogeny diagram. Both embeddings still fix
 \(\overline{\mathbf Q}\).
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[Descending finite diagrams that separate places]
 \label{proposition-prop-finite-test-descent}
+\emph{In its source, before it:} Throughout this section a complex place is an embedding into \(\mathbf C\) modulo complex conjugation.
+
 Let \(L/k\) be a finite extension of number fields. A finite integral Betti
 diagram over \(L\) separating its complex places gives a finite such diagram
 over \(k\) separating its complex places. More generally it is enough that
 comparisons between embeddings of \(L\) force their restrictions to \(k\) to
 agree up to conjugation. The same statements hold over \(\mathbf R\).
 The resulting diagram is contained in the tensor constructions of one
-finite labelled direct sum.
+finite labelled direct sum. Separation of complex places means that an isomorphism of the labelled Betti diagrams forces equality of the corresponding embeddings up to complex conjugation; the real-coefficient version tensors the Betti lattices with \(\mathbf R\).
 \end{proposition}
 
 
@@ -14421,12 +14602,14 @@ torsion, and its canonical map becomes an isomorphism after quotienting
 both sides by torsion. Grading and the usual signs are retained.
 \end{proof}
 
-\begin{theorem}
+\begin{theorem}[Finite motivic place tests for totally real and CM fields]
 \label{theorem-thm-real-field-cm-test}
+\emph{In its source, before it:} Throughout this section a complex place is an embedding into \(\mathbf C\) modulo complex conjugation.
+
 Every totally real number field has a finite labelled algebraic
 correspondence diagram separating its embeddings, even with real
 coefficients. Every CM field has a finite such test for its complex places.
-In particular every cubic number field has a finite integral separating test.
+In particular every cubic number field has a finite integral separating test. A finite labelled correspondence diagram consists of smooth projective varieties and finitely many algebraic-correspondence maps; separation means that compatible Betti isomorphisms force equality of embeddings up to complex conjugation.
 \end{theorem}
 
 
@@ -14502,8 +14685,10 @@ The cubic assertion combines this theorem with
 Proposition~[prop:dihedral-test].
 \end{proof}
 
-\begin{theorem}
+\begin{theorem}[CM Betti comparison at two real quartic places]
 \label{theorem-thm-quartic-cm-comparison}
+\emph{In its source, before it:} Throughout this section a complex place is an embedding into \(\mathbf C\) modulo complex conjugation.
+
 Let \(k=\mathbf Q(\alpha)\), where \(\alpha\) is a real root of \(x^4-x-1\).
 The two real embeddings of \(k\) are distinct complex places but have
 isomorphic integral Betti functors on the entire following diagram:
@@ -14635,9 +14820,9 @@ of this Artin object, which has type \((0,0)\), but cannot preserve that
 extra involution. This proves the last assertion.
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[Cycle and Gysin normalization of Betti–de Rham comparison]
 \label{proposition-prop-cycle-normalization}
-Let \(X/\mathbf C\) be smooth proper and let \(z\) be an integral cycle of codimension \(p\). With complex orientation and residue-normalized algebraic cycle class,
+Write \(\alpha_X:H^*_{\mathrm B}(X,\mathbf Q)\otimes\mathbf C\to H^*_{\mathrm{dR}}(X/\mathbf C)\) for inverse integration comparison, \(\operatorname{cl}_{\mathrm B}\) for the topological cycle class and \(\operatorname{cl}_{\mathrm{dR}}\) for the residue-normalized de Rham class. Let \(X/\mathbf C\) be smooth proper and let \(z\) be an integral cycle of codimension \(p\). With complex orientation and residue-normalized algebraic cycle class,
 \[\alpha_X(\operatorname{cl}_{\mathrm B}z)
           =(2\pi i)^{-p}\operatorname{cl}_{\mathrm{dR}}z.\]
 If \(f:X\to Y\) is proper between smooth varieties of dimensions \(d,e\), put \(p=e-d\). In every degree, including odd degrees and negative \(p\),
@@ -14659,16 +14844,16 @@ For \(x\in H^r_{\mathrm{dR}}(X)\) and \(y\in H^{2d-r}_{\mathrm{dR}}(Y)\), trace 
 Nondegeneracy proves the Gysin formula. If the smooth varieties are not proper, use compactly supported complementary cohomology; properness of \(f\) makes the needed pullback preserve compact support. Relative codimensions add under composition. Finally a correspondence is pullback, cup product with its cycle class, and projection from \(X\times Y\) to \(Y\). The last operation has relative codimension \(-d\), so the two factors multiply to \((2\pi i)^{d-r}\). The target Tate line cancels this factor. The diagonal acts identically and the projection formula proves compatibility with composition.
 \end{proof}
 
-\section{Grothendieck's finite-field motivic gerbe and the scope of his absolute cohomology : a proof audit of cotes 11, 12, and 15}
-\label{section-grothendieck-s-finite-field-motivic-gerb-20}
+\section{Finite-field motivic gerbes, absolute cohomology and cycle relations}
+\label{section-finite-field-motivic-gerbes-absolute-coh-20}
 
-\begin{proposition}[A smaller index set for the remaining Chow comparison]
+\noindent
+Results library, Chapter 442. This chapter relates finite-field motivic gerbes, Brauer and torsor finiteness, and absolute cohomology. The prime-uniform surface-Tate reduction 442.17 and the abelian-type comparison 442.52 distinguish surface hypotheses from the source-reported van Hoften–Sempliner (2026) input, combined with Milne (1999) and Kahn (2003). Results 442.48, 442.54 and 442.72 identify Weil-number bands, the CM comparison and explicit local gerbe classes, complementing chapters 441 and 475. The finite point-and-diagonal criterion 442.95, cutoff 442.97 and computable bound 442.101 provide the full proofs for the earlier statements in chapter 430. Flach–Morin (2018) and Geisser–Schmidt (2018) underlie the cohomology tables and duality results 442.99–442.116. The weight and monodromy results 442.117–442.134 are consolidated with their full counterparts in chapter 432, retaining the conditional threefold pairing statements. Finally, 442.137 and 442.141–442.143 distinguish abelian-type unramifiedness from reductions requiring a finite-field correspondence-rank hypothesis, with the local-global formulation in 432.21.
+
+\begin{proposition}[A diagonal range for the remaining Chow injectivity question]
 \label{proposition-prop-b-diagonal-chow-gate}
-\noindent\textbf{Status: Proved reduction; the restricted cycle-injectivity assertion remains unresolved.}
-
-Keep the universal Tate and eigenvalue-one semisimplicity hypotheses
-of Proposition~\ref{proposition-prop-b-phantom-gate}. Fix \(\ell\ne p\).
-The universal comparison in that proposition is equivalent to
+Assume, for every smooth projective variety over the finite fields in question and every codimension, surjectivity of the cycle map onto Frobenius invariants and semisimplicity at the eigenvalue one. The universal comparison in this proposition is the integral Weil--étale comparison with finite generation for all varieties, degrees and twists; under these hypotheses it is equivalent to rational--numerical equality on all rational Chow groups, as in442.58. Fix \(\ell\ne p\).
+This universal comparison is equivalent to
 injectivity of the cycle map only for the pairs
 \[\dim X=2m-1,\qquad
  \operatorname{CH}^{m}(X)_\mathbb Q\otimes\mathbb Q_\ell
@@ -14733,56 +14918,9 @@ Theorem~7.1(2) with \(d=3,i=2\), as stated explicitly
 in Remark~7.2 of the source.
 \end{proof}
 
-\begin{theorem}[C.1(b): the complete graph product rule]
-\label{theorem-c-graph-rule}
-\noindent\textbf{Status: Proved.}
-
-Choose a tree on each block of \(P\) and of \(Q\), using the edges \(\{0,i\}\) in a distinguished block, and take the union as a multigraph on \(\{0,\ldots,k\}\). Write \(b(C)=|E(C)|-|V(C)|+1\) for the cycle rank of a connected component. A component not containing \(0\) contributes
-\[\begin{cases}
- \delta_C,&b(C)=0,\\
- \chi(X)\prod_{i\in C}y_i,&b(C)=1,\\
- 0,&b(C)\geq2,
- \end{cases}\]
-whereas the component containing \(0\) contributes \(\prod_{i\in C\setminus\{0\}}y_i\) if \(b(C)=0\), and zero otherwise. Multiplying these contributions gives \(\varepsilon_P\varepsilon_Q\), independently of the chosen trees. In particular, the \(\varepsilon_P\) span \(T_k\).
-\end{theorem}
-
-
-\begin{proof}
-A tree of pairwise equalities imposes a small diagonal, since its edges impose independent diagonal conditions. In the algebra \(A^{\otimes k}\) this also follows by composing the coevaluation for the perfect pairing \(\kappa(ab)\). After the tree conditions have been imposed, each further edge in the same component is the self-intersection of the diagonal. Its pullback is the Euler element
-\[e_A=\mu(\Delta_A)=\chi(X)y,\]
-where \(\Delta_A\in A\otimes A\) is the coevaluation and \(\mu\) is multiplication. To verify the last equality directly, choose homogeneous dual bases; the coefficient of \(y\) is the supertrace of the identity, namely \(\sum_r(-1)^r\dim H^r(X)\). Since \(n>0\), \(y^2=0\). Consequently a second excess edge gives zero. If the component already contains a point condition, an excess edge gives \(y e_A=0\); the tree itself makes every vertex in that component equal to the point. The coevaluation identities show that changing the tree leaves the same diagonal class. Every product of generators is therefore either zero or a scalar times a pointed-partition class. These arguments establish the previously unchecked products of 11:55--57, including the cycle and point cases.
-\end{proof}
-
-\begin{theorem}[C.1(a): all relations from the multilinear forms]
-\label{theorem-c-matrix-presentation}
-\noindent\textbf{Status: Proved.}
-
-Choose a homogeneous basis \((e_a)\) of \(A\), containing \(e_0=1\). For fixed \(d\), form a matrix \(C_{k,d}\) whose columns are the partitions \(P\) with \(d(P)=d\) and whose rows are the basis tensors \(e_{a_1}\otimes\cdots\otimes e_{a_k}\) of total degree \(D(k-d)\). Its entry is
-\begin{equation}
- (C_{k,d})_{\mathbf a,P}
- =\epsilon(\mathbf a,P)
- \prod_{B\in P,\,0\notin B}\kappa\Bigl(\prod_{i\in B}e_{a_i}\Bigr)
- \prod_{i\in P(0)\setminus\{0\}}[a_i=0].
-\end{equation}
-In each block the indices are in increasing order; \(\epsilon\) is the Koszul sign of collecting the factors into those blocks. Then
-\[\dim_L T_k[d]=\operatorname{rank}_L C_{k,d},\qquad
- \sum_Pc_P\varepsilon_P=0\ \Longleftrightarrow\ (c_P)_P\in\ker C_{k,d}.\]
-A finite presentation of \(T_k\) consists of one variable \(z_P\) for each \(P\in\mathcal P_k\), the unit relation, all product relations of Theorem~\ref{theorem-c-graph-rule}, and one linear relation for each vector in a basis of each \(\ker C_{k,d}\). Thus Gaussian elimination gives generators for the entire ideal of relations. The input is exactly the graded vector space, its unit and trace, and the multilinear forms \(\kappa(u_1\cdots u_m)\) on positive-degree elements.
-\end{theorem}
-
-
-\begin{proof}
-The projection formula for each diagonal gives
-\[\int_{X^k}\varepsilon_P(e_{a_1}\otimes\cdots\otimes e_{a_k})
- =(C_{k,d})_{\mathbf a,P}.\]
-For a pinned coordinate, \(\kappa(ye_a)=[a=0]\); for an unpinned block it is the integral of the product of its inputs. These are all factors, with precisely the displayed Koszul permutation sign. The full Poincaré pairing on \(A^{\otimes k}\) is perfect, so its contraction with all rows detects the zero vector. This proves both the kernel and rank assertions. The graph relations reduce any polynomial to a linear combination of \(z_P\); the matrix kernel is exactly the kernel remaining after this reduction. No nondegeneracy of the restricted pairing on the span of the \(\varepsilon_P\) is used. Finally, multilinear forms involving a unit are obtained by deleting that unit, so the stated positive-degree data suffice.
-\end{proof}
-
-\begin{proposition}[The modified diagonal and the correction to R8]
+\begin{proposition}[The modified diagonal criterion and its limits]
 \label{proposition-c-modified-diagonal}
-\noindent\textbf{Status: Proved; proposed generation by this relation alone refuted.}
-
-The class
+Let \(X\) be smooth projective connected of dimension \(n>0\) over an algebraically closed field, let \(H\) be a Weil cohomology with coefficient field \(L\), and let \(y\in H^{2n}(X)\) have trace one. On \(X^k\), let \(y_i\) be its pullback to the ith factor, let \(\delta_{ij}\) and \(\delta_{123}\) denote the relevant diagonal classes, let \(\kappa\) be the top-degree trace, and let \(T_k\) be the subalgebra generated by the \(y_i\) and \(\delta_{ij}\). The class
 \[M=\delta_{123}-\delta_{12}y_3-\delta_{23}y_1-\delta_{13}y_2
        +y_1y_2+y_2y_3+y_1y_3
  \in H^{4n}(X^3)\]
@@ -14791,58 +14929,12 @@ vanishes if and only if \(\kappa(uvw)=0\) for every three positive-degree classe
 
 
 \begin{proof}
-Pair \(M\) with \(u\otimes v\otimes w\). If all three inputs have positive degree, all terms except the small diagonal vanish and the pairing is \(\kappa(uvw)\). If at least one input is \(1\), the terms cancel by inclusion and exclusion; multilinearity reduces every input to these cases. Poincaré duality proves the equivalence. For the generation assertion take \(X=\mathbb P^1\) and \(k=2\). There is the linear relation \(\delta_{12}=y_1+y_2\); relations with at least three distinct indices are absent in this ring, while the universal self-intersection and point relations have polynomial degree at least two. Their homogeneous ideal cannot contain this nonzero linear polynomial. More generally, the dimension relations in Theorem~\ref{theorem-c-pair-ranks} below are additional indispensable relations. We distinguish this correction from the valid triple-product criterion in R8.
+Pair \(M\) with \(u\otimes v\otimes w\). If all three inputs have positive degree, all terms except the small diagonal vanish and the pairing is \(\kappa(uvw)\). If at least one input is \(1\), the terms cancel by inclusion and exclusion; multilinearity reduces every input to these cases. Poincaré duality proves the equivalence. For the generation assertion take \(X=\mathbb P^1\) and \(k=2\). There is the linear relation \(\delta_{12}=y_1+y_2\); relations with at least three distinct indices are absent in this ring, while the universal self-intersection and point relations have polynomial degree at least two. Their homogeneous ideal cannot contain this nonzero linear polynomial. More generally, the dimension relations in Theorem~[c:pair-ranks] below are additional indispensable relations. We distinguish this correction from the valid triple-product criterion in R8.
 \end{proof}
 
-\begin{theorem}[Dimensions for curves and for surfaces with $b_1=0$]
-\label{theorem-c-pair-ranks}
-\noindent\textbf{Status: Proved.}
-
-For a curve of genus \(g\), put \(b=-2g\); for a smooth projective surface with \(b_1=0\), put \(b=b_2\). Define \(q_{ij}=\delta_{ij}-y_i-y_j\). All relations are generated by
-\begin{align}
- y_i^2&=0,&y_iq_{ij}&=0,&q_{ij}^2&=b\,y_iy_j,&q_{ij}q_{ik}&=y_iq_{jk},
-\end{align}
-and the following dimension relations, with all displayed indices distinct. For a surface they are
-\begin{equation}
- \sum_{\sigma\in S_{b+1}}\operatorname{sgn}(\sigma)
-   \prod_{a=1}^{b+1}q_{i_a,j_{\sigma(a)}}=0;
-\end{equation}
-for a curve they are
-\begin{equation}
- \sum_{\text{perfect matchings }\mathcal M\text{ on }2g+2\text{ slots}}
-       \prod_{\{i,j\}\in\mathcal M}q_{ij}=0.
-\end{equation}
-There is no sign in [c:sympl-pf], because the symplectic signs are already included by the odd degree of \(H^1\) and the Koszul constraint.
-
-For a partition \(\lambda\), write \(f^\lambda\) for the number of standard Young tableaux of shape \(\lambda\), explicitly \(|\lambda|!\) divided by the product of the hook lengths. Put
-\[r_b(m)=
- \begin{cases}
- \displaystyle\sum_{\lambda\vdash m,\,\ell(\lambda)\leq b} f^{2\lambda},&b\geq0\quad\text{(surface)},\\[4pt]
- \displaystyle\sum_{\lambda\vdash m,\,\lambda_1\leq g} f^{2\lambda},&b=-2g\quad\text{(curve)},
- \end{cases}
- \qquad r_b(0)=1.\]
-Then the answer in every degree is
-\begin{equation}
- \dim T_k[d]=
- \sum_{\substack{m\geq0,\ a=d-m\geq0\\a+2m\leq k}}
- \frac{k!}{a!(2m)!(k-a-2m)!}\,r_b(m).
-\end{equation}
-The curve formula includes \(g=0\), when \(r_0(m)=0\) for \(m>0\) and the answer is \(\binom{k}{d}\).
-\end{theorem}
-
-
-\begin{proof}
-In both cases \(A=L1\oplus W\oplus Ly\), with \(W=H^1\) for a curve and \(W=H^2\) for a surface. The product on \(W\) is a perfect alternating, respectively symmetric, pairing with values in \(Ly\). Direct contraction gives [c:pair-local]; the superdimension of \(W\) gives \(b\). In particular the positive triple products vanish. Repeated use of those relations reduces a monomial to \(y_I\prod_{\{i,j\}\in\mathcal M}q_{ij}\), with disjoint indices. Factorwise cohomological degrees separate different point sets \(I\) and different sets of paired vertices. For a fixed set of \(2m\) paired vertices, the remaining problem is exactly the span of the pairing tensors in \(W^{\otimes2m}\).
-
-For completeness, the matching representation of \(S_{2m}\) decomposes without multiplicity into the Specht modules indexed by the even-row shapes \(2\lambda\). Its contraction matrix has nonzero eigenvalue exactly for \(\ell(\lambda)\leq b\) in the orthogonal case and \(\lambda_1\leq g\) in the symplectic case. The orthogonal calculation and the argument that every kernel Specht module is generated by the first determinant are stated and proved in [c\_yin2015, Proposition 3.5 and \S3.6, pp.~508--510]; the symplectic calculation, including the all-plus convention and generation by [c:sympl-pf], is worked out in [c\_tavakol2018, \S6, equation (2), and the argument preceding Corollary 6.4]. These calculations concern a matrix of pairings and therefore apply to the present \(W\) independently of whether it comes from a K3 surface or a hyperelliptic curve. To see the generation step, a kernel Young diagram has either a column of length \(b+1\) or a row of length \(2g+2\); antisymmetrizing that column, respectively symmetrizing that row with the Koszul signs, supplies [c:orth-det], respectively [c:sympl-pf]. Decomposing the larger stabilizer into cosets reduces every larger kernel generator to its pullbacks and products. The hook formula gives \(r_b(m)\). Finally, choose the \(a\) point slots and the \(2m\) pairing slots; the number of choices is the multinomial coefficient in [c:dimension-pair]. Summing gives the formula and proves completeness of the relations.
-\end{proof}
-
-\begin{proposition}[Rational varieties as a restricted test class]
+\begin{proposition}[Rational blowups as a test class for Chow injectivity]
 \label{proposition-prop-b-rational-blowup-gate}
-\noindent\textbf{Status: Proved test-class reduction; the same Chow obstruction remains.}
-
-Under the hypotheses of Proposition~\ref{proposition-prop-b-diagonal-chow-gate},
-the remaining universal comparison is equivalent to cycle-class
+Assume universal Tate cycle surjectivity and semisimplicity at the eigenvalue one for smooth projective varieties over the finite constant fields in question, in every codimension, and fix \(\ell\ne p\). The universal comparison means the integral Weil--étale comparison with finite generation for all varieties, degrees and twists, equivalently rational--numerical equality in all Chow degrees under these fixed hypotheses. The remaining universal comparison is equivalent to cycle-class
 injectivity only for
 \[\operatorname{CH}^{2m}(Y)_\mathbb Q\otimes\mathbb Q_\ell
        \longrightarrow H^{4m}(\bar Y,\mathbb Q_\ell(2m)),
@@ -14921,33 +15013,9 @@ Proposition~\ref{proposition-prop-b-diagonal-chow-gate} now proves the
 asserted universal implication. Its converse is immediate.
 \end{proof}
 
-\begin{proposition}[Explicit dimension algorithms for projective spaces and abelian varieties]
-\label{proposition-c-other-dimensions}
-\noindent\textbf{Status: Proved.}
-
-The following finite integer matrices determine every dimension by ordinary exact rational rank; in particular they give a uniform computable answer for every \(n,g,k,d\), with no geometric unknown in their entries.
-
-For \(X=\mathbb P^n\), the columns are \(P\in\mathcal P_k\) with \(d(P)=d\), and the rows are \((a_1,\ldots,a_k)\in\{0,\ldots,n\}^k\) with \(\sum a_i=nd\). The entry is \(1\) precisely when
-\[a_i=n\quad(i\in P(0)\setminus\{0\}),\qquad
- \sum_{i\in B}a_i=n(|B|-1)\quad(0\notin B),\]
-and is zero otherwise. Its rank is \(\dim T_k[d]\).
-
-For an abelian variety of dimension \(g>0\), use the exterior algebra on the \(2gk\) symbols \(e_{i,a}\), ordered lexicographically. In this algebra put
-\[y_i=\prod_{a=1}^{2g}e_{i,a},\qquad
- \delta_{ij}=\prod_{a=1}^{2g}(e_{i,a}-e_{j,a}).\]
-For each \(P\) multiply these expressions along any of its trees and its pinned vertices. The coefficient matrix in the exterior-monomial basis of degree \(2gd\) has entries in \(\mathbb Z\) and rank \(\dim T_k[d]\). These ranks depend only on \(g,k,d\).
-\end{proposition}
-
-
-\begin{proof}
-For projective space, \(H^*(X)=L[h]/(h^{n+1})\), \(\int h^n=1\), and the small diagonal on a block \(B\) is the sum of the monomials satisfying the displayed condition, each with coefficient one. This follows either by pairing with monomials or by induction along a tree. For an abelian variety, \(H^*(X)=\bigwedge H^1(X)\). Choose a volume-normalized basis; the diagonal formula follows from the difference map \((x,y)\mapsto x-y\), whose pullback on \(H^1\) is \(e\mapsto e\otimes1-1\otimes e\), and whose inverse image of the origin is the diagonal. Expansion in the basis is therefore an explicit expression for every \(\varepsilon_P\). In both cases the coefficient matrix has precisely these classes as columns, so its rank is their dimension. These matrices are distinct from an unevaluated Chow-theoretic condition: their entries require only finite integer arithmetic.
-\end{proof}
-
-\begin{proposition}[Centres and crystalline endomorphisms]
+\begin{proposition}[Centres, division algebras and crystalline commutants]
 \label{proposition-a-endomorphisms}
-\noindent\textbf{Status: Proved under the stated Tate hypothesis.}
-
-For a simple \(N\in\mathcal M_q\) the algebra \(A_N=\mathop{\mathrm{End}}(N)\) is a
+Let \(q\) be a power of \(p\), and let \(\mathcal M_q\) be the semisimple category of rational pure motives over \(\mathbf F_q\) under the full Tate faithfulness hypotheses at invertible primes and for crystalline realization. For a motive \(N\), write \(\mathfrak f_N\) for its Frobenius endomorphism, \(T_pN\) for its crystalline isocrystal, and \(\operatorname{rank}(N)\) for its realization dimension. For a simple \(N\in\mathcal M_q\) the algebra \(A_N=\mathop{\mathrm{End}}(N)\) is a
 central division algebra over \(E_N=\mathbb Q[\mathfrak f_N]\), and
 \[A_N\otimes\mathbb Q_p\simeq
  \mathop{\mathrm{End}}_{F\text{-}\mathrm{Isoc}(\mathbb F_q)}(T_pN).\]
@@ -14977,11 +15045,9 @@ argument needed to pass from abelian varieties to arbitrary pure
 motives under the full Tate hypothesis.
 \end{proof}
 
-\begin{proposition}[The remaining universal assertion is exactly a phantom-motive gate]
+\begin{proposition}[The remaining universal comparison is a numerical-phantom question]
 \label{proposition-prop-b-phantom-gate}
-\noindent\textbf{Status: Proved equivalence; the equivalent universal assertion remains unresolved.}
-
-Assume Tate surjectivity and semisimplicity at eigenvalue one for
+Here the integral Weil--étale comparison means \(H_W^i(X,\mathbf Z(n))\otimes\mathbf Z_\ell\simeq H^i_{\mathrm{cont}}(X,\mathbf Z_\ell(n))\) for every prime, with logarithmic Hodge--Witt coefficients at the characteristic prime as in442.52. A numerical Chow phantom is a rational Chow motive whose image in the category modulo numerical equivalence is zero. Assume Tate surjectivity and semisimplicity at eigenvalue one for
 every smooth projective variety over \(\mathbb F_q\), in every
 codimension. Then the following universal statements are equivalent:
 
@@ -15038,35 +15104,15 @@ additional step the two stated hypotheses do not supply
 [BKahn2003, Theorems~5.1--5.2 and the final proof on pp.~999--1000].
 \end{proof}
 
-\begin{proposition}[The exact additional obstruction for regular surfaces]
-\label{proposition-c-surface-chow-criterion}
-\noindent\textbf{Status: Proved equivalence; does not assume finite-dimensionality.}
-
-Let \(S/\mathbb C\) be a smooth projective surface with \(b_1(S)=0\), and let \(o\) have degree one. All the point-and-diagonal cohomological relations lift in all powers if and only if \(M_o=0\) and \(h(S)\) is Kimura finite-dimensional. If they hold, \(o\) is uniquely determined: for every ample divisor \(H\),
-\[o=\frac{H^2}{\deg H^2}.\]
-\end{proposition}
-
-
-\begin{proof}
-The projector \(\pi_2=\Delta-o\times S-S\times o\) has realization \(H^2(S)\); the other two summands are Tate. Write \(b=b_2(S)\). The alternating cross-matching determinant on \(2(b+1)\) factors is \((b+1)!\) times the alternating projector on \(h^2(S)^{\otimes(b+1)}\). Therefore the lifting of all relations implies \(\bigwedge^{b+1}h^2(S)=0\), hence finite-dimensionality. It also implies \(M_o=0\), since three positive-degree classes have zero product on such a surface.
-
-Conversely, let \(M_o=0\). Acting on \(o\), on the diagonal, and on \(H\boxtimes H\) gives respectively
-\[\Delta_*o=o\boxtimes o,\qquad c_2(T_S)=(b+2)o,
- \qquad H^2=(\deg H^2)o.\]
-The same expansions as for the curve give all local relations [c:pair-local], now with \(b=b_2(S)\). Finite-dimensionality supplies the remaining alternating determinant: the realization is purely even of dimension \(b\), so its Kimura exterior dimension is \(b\). Theorem~\ref{theorem-c-pair-ranks} says that the local identities and these determinants generate every cohomological relation. This proves sufficiency and uniqueness. This formal argument is consistent with the larger divisor-generated criterion in [c\_fulaterveervial2021, Proposition 4.5]; it explicitly applies to the narrower ring asked for here.
-\end{proof}
-
-\begin{theorem}[A finite cycle criterion when the cohomology is even]
+\begin{theorem}[A finite Chow criterion for purely even cohomology]
 \label{theorem-c-finite-even-criterion}
-\noindent\textbf{Status: Proved in the pure-even case.}
-
-Let \(X/\mathbb C\) be smooth projective and connected, with \(H^{\rm odd}(X,\mathbb Q)=0\),
+For a degree-one zero-cycle \(o\) on a smooth projective variety \(X\), \(T_k^{\mathrm{CH}}(X,o)\subset\mathrm{CH}^*(X^k)_{\mathbf Q}\) is the subalgebra generated by the pullbacks \(o_i\) and the pairwise diagonal classes \(\delta_{ij}\). Its cohomological relations are the rational polynomials in these generators killed by the cycle map for the specified Weil cohomology. Let \(X/\mathbb C\) be smooth projective and connected, with \(H^{\rm odd}(X,\mathbb Q)=0\),
 let \(n=\dim X>0\), and let \(o\in\mathop{\mathrm{CH}}^n(X)_\mathbb Q\) have degree \(1\).
 Put \(d=\dim_\mathbb QH^*(X,\mathbb Q)=\chi(X)\). There is a finite list of rational
 tensor expressions \(P_1,\ldots,P_s\), constructed by the procedure below
 from the rational cup-product table and trace of \(X\), for which the
 following criterion is necessary and sufficient for all the relations
-of Theorem~\ref{theorem-c-matrix-presentation} to hold in rational Chow groups
+of Theorem~[c:matrix-presentation] to hold in rational Chow groups
 on every power:
 
 \begin{enumerate}
@@ -15220,18 +15266,16 @@ such insertions vanish for dimension reasons, and a single insertion
 on a small diagonal is the external product of the point classes.
 Closed components give their degrees. Thus every diagram reduces
 to the pointed partitions of Definition~[c:def-pointed].
-This is the same graph reduction as Theorem~\ref{theorem-c-graph-rule},
+This is the same graph reduction as Theorem~[c:graph-rule],
 now including contractions and using the two verified Chow
 identities. Each \(P_a\) has zero cohomology and reduces to a relation
 of the requested kind; it consequently vanishes in Chow. This
 proves necessity and the finite criterion.
 \end{proof}
 
-\begin{theorem}[A finite criterion under the sign conjecture]
+\begin{theorem}[A finite mixed-parity criterion under algebraic parity]
 \label{theorem-c-finite-super-criterion}
-\noindent\textbf{Status: Proved under the explicitly stated hypothesis \(C^+(X)\).}
-
-Let \(X/\mathbb C\) be smooth projective and connected of dimension \(n>0\),
+For a degree-one zero-cycle \(o\) on a smooth projective variety \(X\), \(T_k^{\mathrm{CH}}(X,o)\subset\mathrm{CH}^*(X^k)_{\mathbf Q}\) is the subalgebra generated by the pullbacks \(o_i\) and the pairwise diagonal classes \(\delta_{ij}\). Its cohomological relations are the rational polynomials in these generators killed by the cycle map for the specified Weil cohomology. Let \(X/\mathbb C\) be smooth projective and connected of dimension \(n>0\),
 let \(o\in\mathop{\mathrm{CH}}^n(X)_\mathbb Q\) have degree \(1\), and put
 \[a=\dim H^{\rm even}(X,\mathbb Q),\qquad
  b=\dim H^{\rm odd}(X,\mathbb Q),\qquad
@@ -15422,11 +15466,9 @@ one of the requested cohomological relations. It therefore
 vanishes in Chow. This proves necessity and the finite iff.
 \end{proof}
 
-\begin{lemma}[Finite existence over an arbitrary Weil coefficient field]
+\begin{lemma}[Finite rational-diagram existence over any Weil coefficient field]
 \label{lemma-c-finite-weil-criterion}
-\noindent\textbf{Status: Proved under \(C^+_H(X)\); effectiveness requires the stated coefficient data.}
-
-Let \(X/k\) be smooth projective and connected over an arbitrary
+For a degree-one zero-cycle \(o\) on a smooth projective variety \(X\), \(T_k^{\mathrm{CH}}(X,o)\subset\mathrm{CH}^*(X^k)_{\mathbf Q}\) is the subalgebra generated by the pullbacks \(o_i\) and the pairwise diagonal classes \(\delta_{ij}\). Its cohomological relations are the rational polynomials in these generators killed by the cycle map for the specified Weil cohomology. Put \(a=\dim H^{\mathrm{even}}(X)\), \(b=\dim H^{\mathrm{odd}}(X)\), \(N=(a+1)(b+1)\) and \(\lambda=((b+1)^{a+1})\). The three finite conditions referred to below are \(c_n(T_X)=(a-b)o\) and \(\Delta_*o=o\boxtimes o\); vanishing of the rectangular Young-symmetrizer image on \(h(X)^{\otimes N}\); and vanishing of the finite list of marked Frobenius diagrams built from multiplication, unit, trace, o and inverse trace pairing. Let \(X/k\) be smooth projective and connected over an arbitrary
 algebraically closed field and of positive dimension, let \(H\) be a
 Weil cohomology with coefficient field \(K\) of characteristic zero,
 and let \(o\) be a
@@ -15498,11 +15540,9 @@ injective rational cycle map with \(K\) and identifying its target
 with the original cohomology space.
 \end{proof}
 
-\begin{proposition}[What the Lefschetz category actually supplies]
+\begin{proposition}[The Lefschetz band and its distinction from the Weil-number band]
 \label{proposition-a-lefschetz}
-\noindent\textbf{Status: Proved unconditionally; equality of its band with \(P\) is refuted.}
-
-Let \(\operatorname{LMot}(\overline{\mathbb F}_p)\) be the category generated
+Fix a prime \(p\). Let \(\Gamma=W(p)\) consist of nonzero algebraic numbers \(a\) such that \(p^Na\) is integral for some \(N\ge0\) and all complex conjugates of \(a\) have absolute value \(p^{w(a)/2}\) for an integer \(w(a)\). Put \(M=\ker(w)/\mu_\infty\), \(G=D(\Gamma)\), \(G^0=D(\Gamma/\mu_\infty)\), \(H=D(\Gamma/\langle\mu_\infty,p\rangle)\) and \(H^0=D(M)\), where \(D\) is the contravariant group-of-multiplicative-type construction on Galois character modules. Put \(P=G^0\). In the character formula below c is complex conjugation on the Galois orbit \(\Pi\), and the product with superscript \(\mathbf G_m\) is the fibre product identifying the multiplier characters. Let \(\operatorname{LMot}(\overline{\mathbb F}_p)\) be the category generated
 by abelian varieties, with correspondences generated by divisor
 classes and with the ordinary Tannakian commutativity constraint.
 It is a semisimple Tannakian category. Its band is
@@ -15543,11 +15583,9 @@ The following example proves that its kernel on characters need
 not vanish.
 \end{proof}
 
-\begin{lemma}[The sign hypothesis over an algebraic closure of a finite field]
+\begin{lemma}[Algebraic parity over algebraic closures of finite fields]
 \label{lemma-c-finite-field-sign}
-\noindent\textbf{Status: Proved for the stated cohomology theories.}
-
-For \(X/\overline{\mathbb F}_p\), the sign hypothesis in
+Let X be smooth projective connected of positive dimension over \(\overline{\mathbf F}_p\), with a degree-one rational zero-cycle o. The sign condition \(C_H^+(X)\) is the existence of a rational algebraic correspondence realizing the projector onto even Weil cohomology, equivalently cohomological parity. For \(X/\overline{\mathbb F}_p\), the sign hypothesis in
 Corollary~\ref{lemma-c-finite-weil-criterion} holds for \(\ell\)-adic
 cohomology, \(\ell\ne p\), and crystalline cohomology with
 characteristic-zero coefficients. More generally it holds for
@@ -15582,10 +15620,8 @@ polynomial argument in Theorem~2(1), so it does not require
 Frobenius semisimplicity.
 \end{proof}
 
-\begin{theorem}[A finite criterion without a sign hypothesis]
+\begin{theorem}[The unconditional finite criterion for all point-and-diagonal relations]
 \label{theorem-c-finite-unconditional-criterion}
-\noindent\textbf{Status: Proved; finite existence is unconditional, and effectiveness has the stated input condition.}
-
 Let \(X/k\) be smooth projective and connected, of dimension \(n>0\)
 over an algebraically closed field, let \(H\) be a Weil cohomology
 with coefficient field \(K\), and let
@@ -15601,12 +15637,14 @@ In Chow motives put \(A=h(X)\), \(L=\mathbb Q(-n)\),
        :V^{\otimes m}\longrightarrow L.\]
 Here \(\eta\) is the unit and \(\mu^{(m)}\) is iterated cup product;
 the displayed notation for \(\epsilon\) includes its usual Tate
-cancellation. Since \(\epsilon\eta=1\), \(\pi\) is an actual Chow
+cancellation. Since \(\epsilon\eta=1\), \(\pi\) is a Chow
 projector, independently of any standard conjecture. There is
-a finite list of rational expressions \(P_1,\ldots,P_s\) in the
+a finite list of homogeneous rational expressions \(P_1,\ldots,P_s\) in the
 forms \(\kappa_1,\ldots,\kappa_{2n}\), using tensor products,
-permutations and rational linear combinations, such that the
-following are equivalent:
+permutations and rational linear combinations. Each has a type
+\(P_\nu:V^{\otimes r_\nu}\to L^{\otimes d_\nu}\); the integer
+\(r_\nu\) is its \emph{input arity}, the number of copies of \(V\) on which it acts.
+For this list the following are equivalent:
 
 \begin{enumerate}
 \item
@@ -15647,7 +15685,7 @@ More explicitly, the bent form \(\kappa_m\) is the modified diagonal
 \end{equation}
 where a singleton diagonal means the unit on that coordinate.
 Thus condition (ii) is the explicit identity
-\(\Gamma_{2n+1}(X,o)=0\).
+\(\Gamma_{2n+1}(X,o)=0\). The point-and-diagonal ring on a power is the rational Chow subalgebra generated by the pullbacks of the specified degree-one zero-cycle and by all partial diagonal classes; its cohomological relations are the kernel of its cycle map. In the formula for \(\Gamma_m\), \(p_i\) is the \(i\)th projection and \(\Delta_J\) is the partial diagonal requiring all coordinates indexed by \(J\) to be equal.
 \end{theorem}
 
 
@@ -15817,19 +15855,18 @@ linear algebra. Without such a presentation only the
 noetherian existence argument is used. This completes the proof.
 \end{proof}
 
-\begin{lemma}[A finite power detects all the relations]
+\begin{lemma}[A finite power detects every point-and-diagonal relation]
 \label{lemma-c-finite-power-cutoff}
-\noindent\textbf{Status: Proved; the cut-off is effective with the same coefficient input.}
-
-In Theorem~\ref{theorem-c-finite-unconditional-criterion}, let \(r_\nu\)
+Let \(X\) be smooth projective and connected of positive dimension \(n\) over an algebraically closed field, let \(H=H^*(X)\) be a Weil cohomology algebra with coefficient field \(K\), let \(o\in\mathop{\mathrm{CH}}^n(X)_{\mathbb Q}\) have degree one, and put \(y=\operatorname{cl}(o)\). For each integer \(k\geq1\), write \(p_i:X^k\to X\) for the projections, \(y_i=p_i^*y\), and \(\delta_J\) for the class of the partial diagonal imposing equality on the coordinates in the nonempty set \(J\) (a singleton imposes no condition). Let \(T_k\) be the subalgebra of \(H^*(X^k)\) generated by the \(y_i\) and these diagonal classes, and let \(T_k^{\mathop{\mathrm{CH}}}(X,o)\) be the analogous subalgebra of rational Chow groups generated by \(p_i^*o\) and the partial diagonals. Write \(T_k[d]\) for cohomological degree \(2nd\), and \(\kappa(z)=\int_X z\) for the trace. Put \(a=\dim_K H^{\mathrm{even}}\), \(b=\dim_K H^{\mathrm{odd}}\), \(A=h(X)\) and \(L=\mathbb Q(-n)\). With \(\eta\) the unit, \(\epsilon(x)=\operatorname{tr}(o\cdot x)\) (with Tate cancellation), \(\pi=\operatorname{id}-\eta\epsilon\), \(V=(A,\pi)\) and \(\kappa_m=\operatorname{tr}\circ\mu^{(m)}\circ\pi^{\otimes m}:V^{\otimes m}\to L\), let \(P_1,\ldots,P_s\) be the finite homogeneous rational relation list in \(\kappa_1,\ldots,\kappa_{2n}\) of the finite criterion: together with the Euler, point, modified-diagonal and rectangular Young-symmetrizer identities, its vanishing is equivalent to lifting every point-and-diagonal relation. Each \(P_\nu\) has type \(V^{\otimes r_\nu}\to L^{\otimes d_\nu}\). Let \(r_\nu\)
 be the input arity of \(P_\nu\) and put
 \[B=\max\{2,\ 2n+1,\ 2a(b+1),\ r_1,\ldots,r_s\}.\]
 Then all rational cohomological relations hold in Chow on every
 power of \(X\) if and only if the cycle map is injective on
 \(T_B^{\mathop{\mathrm{CH}}}(X,o)\). In particular such a finite cut-off exists
-without \(C^+(X)\) or a rational form of the Weil cohomology.
-Its effective construction has exactly the coefficient-data
-qualification in the theorem.
+without the sign standard conjecture \(C^+(X)\), which asserts that the
+projector onto even cohomology is induced by an algebraic correspondence,
+or a rational form of the Weil cohomology.
+Its effective construction requires a rational cohomology table or a finite presentation of the rational algebra generated by its structure constants; for an unspecified Weil coefficient field only finite existence is asserted.
 \end{lemma}
 
 
@@ -15850,18 +15887,13 @@ cohomological form data and the choices in its finite
 construction, not on an unproved Chow vanishing.
 \end{proof}
 
-\begin{lemma}[A uniform arity bound for rational cohomology tables]
+\begin{lemma}[An explicit uniform arity bound from a rational cohomology table]
 \label{lemma-c-uniform-arity-bound}
-\noindent\textbf{Status: Proved in the stated rational-table scope.}
-
-Suppose the graded Weil cohomology algebra in
-Theorem~\ref{theorem-c-finite-unconditional-criterion} has a rational
-table. This includes rational Betti cohomology over \(\mathbb C\).
+Let \(X\) be smooth projective and connected of positive dimension \(n\) over an algebraically closed field, let \(H=H^*(X)\) be a Weil cohomology algebra with coefficient field \(K\), let \(o\in\mathop{\mathrm{CH}}^n(X)_{\mathbb Q}\) have degree one, and put \(y=\operatorname{cl}(o)\). For each integer \(k\geq1\), write \(p_i:X^k\to X\) for the projections, \(y_i=p_i^*y\), and \(\delta_J\) for the class of the partial diagonal imposing equality on the coordinates in the nonempty set \(J\) (a singleton imposes no condition). Let \(T_k\) be the subalgebra of \(H^*(X^k)\) generated by the \(y_i\) and these diagonal classes, and let \(T_k^{\mathop{\mathrm{CH}}}(X,o)\) be the analogous subalgebra of rational Chow groups generated by \(p_i^*o\) and the partial diagonals. Write \(T_k[d]\) for cohomological degree \(2nd\), and \(\kappa(z)=\int_X z\) for the trace. Suppose this graded Weil cohomology algebra has a rational table, and put \(a=\dim H^{\mathrm{even}}\), \(b=\dim H^{\mathrm{odd}}\). This includes rational Betti cohomology over \(\mathbb C\).
 Put \(q=2n\), \(u=a-1\), \(v=b\), \(s=u+v\), and
 \[M_0=\frac12\sum_{m=1}^{q}\bigl(s^m+(u-v)^m\bigr),\qquad
  M_1=\frac12\sum_{m=1}^{q}\bigl(s^m-(u-v)^m\bigr).\]
-Define the following integers using the function of the preceding
-lemma:
+For positive integers \(v,d\), let \(\mathcal L(v,d)\) be the maximum length of a sequence \(\alpha_i\in\mathbf Z_{\geq0}^{v}\) with \(|\alpha_i|\leq d2^i\) and \(\alpha_j\not\leq\alpha_i\) coordinatewise for \(j<i\), and put \(\mathcal D(v,d)=d2^{\mathcal L(v+1,d)}\). Define:
 \[O=M_1+4uv,\qquad
  E=M_0+2(u^2+v^2)+2,\qquad
  J=2^O,\qquad P=E+J,\]
@@ -15931,91 +15963,9 @@ all be taken within this same bound. The assertion now follows
 from Corollary~\ref{lemma-c-finite-power-cutoff}.
 \end{proof}
 
-\begin{theorem}[The narrow K3 ring already detects finite-dimensionality]
-\label{theorem-c-k3-gate}
-\noindent\textbf{Status: Proved equivalence; the general vanishing is unresolved.}
-
-Let \(S/\mathbb C\) be a projective K3 surface and let \(o\) be its Beauville--Voisin class. The following assertions are equivalent:
-
-\begin{enumerate}
-\item
-  for every \(k\), all the cohomological relations among the point and diagonal classes hold in \(\mathop{\mathrm{CH}}^*(S^k)_\mathbb Q\);
-\item
-  with \(\pi_2=\Delta_S-o\times S-S\times o\), the cycle
-  \begin{equation}
-   D_{23}=\sum_{\sigma\in S_{23}}\operatorname{sgn}(\sigma)
-            \prod_{a=1}^{23}(\pi_2)_{a,23+\sigma(a)}
-   \quad\text{vanishes in }\mathop{\mathrm{CH}}^{46}(S^{46})_\mathbb Q;
-  \end{equation}
-\item
-  \(\bigwedge^{23}h^2(S)=0\) in rational Chow motives;
-\item
-  \(h(S)\) is finite-dimensional in the sense of Kimura--O'Sullivan.
-\end{enumerate}
-
-Thus the request for every K3 surface is not supplied by the Beauville--Voisin small-diagonal theorem. The first missing universal determinant for this narrower ring occurs on \(46\) factors.
-\end{theorem}
-
-
-\begin{proof}
-The projectors \(o\times S\), \(\pi_2\), and \(S\times o\) are mutually orthogonal Chow projectors, giving \(h(S)=\mathbf1\oplus h^2(S)\oplus\mathbb Q(-2)\) (with the contravariant/cohomological convention). The cycle \(\pi_2\) belongs to the requested ring. As a correspondence on \(S^{23}\), \(D_{23}\) is \(23!\) times the alternating projector on \(h^2(S)^{\otimes23}\). Consequently its vanishing is exactly (iii), because an object in a pseudo-abelian category is zero precisely when its defining idempotent is zero. Its cohomology class is zero since \(\dim H^2(S)=22\), so (i) implies (ii). Assertion (iii) makes \(h^2(S)\) evenly finite-dimensional, and the other two summands are Tate motives; hence it implies (iv). Conversely, finite-dimensionality makes the even summand have exterior dimension \(22\), giving (iii); alternatively the dimension assertion is the finite-dimensionality statement recalled in [c\_yin2015, \S2.4, p.~506]. Finally, [c\_yin2015, unnumbered main Theorem, p.~503, and \S\S2.5, 3.1--3.6] proves that finite-dimensionality is equivalent to injectivity for the larger ring generated by all divisor classes and diagonals. Its restriction gives (i).
-
-We can also see sufficiency directly in the smaller ring. [c\_beauvillevoisin2004, Theorem 1 and Proposition 3.2] gives \(c_2(T_S)=24o\) and the small-diagonal relation. These imply every local relation in [c:pair-local] with \(b=22\). The only additional generators supplied by Theorem~\ref{theorem-c-pair-ranks} are the permutations and products of [c:k3-determinant]. This proves that no larger unlisted family of relations is hidden in the equivalence.
-\end{proof}
-
-\begin{lemma}[Removing the algebraic part of the K3 gate]
-\label{lemma-c-k3-transcendental-gate}
-\noindent\textbf{Status: Proved smaller equivalent vanishing test; general vanishing unresolved.}
-
-Let \(S/\mathbb C\) be a projective K3 surface of Picard rank \(\rho\), let
-\(D_1,\ldots,D_\rho\) be a rational basis of \(\operatorname{NS}(S)_\mathbb Q\),
-and let \(B=(\deg D_aD_b)_{a,b}\). Define
-\[\pi_{\rm alg}=\sum_{a,b}(B^{-1})_{ab}D_a\times D_b,
- \qquad \pi_{\rm tr}=\pi_2-\pi_{\rm alg},\qquad
- t_2(S)=(S,\pi_{\rm tr},0).\]
-Every assertion of Theorem~\ref{theorem-c-k3-gate} is also equivalent to
-\[\bigwedge^{23-\rho}t_2(S)=0.\]
-Equivalently, the alternating sum of the products
-\((\pi_{\rm tr})_{a,\,23-\rho+\sigma(a)}\), over
-\(\sigma\in S_{23-\rho}\), vanishes on \(S^{2(23-\rho)}\).
-For Picard rank \(1\) this is a test on \(44\) factors. This smaller
-correspondence uses divisor classes outside the narrow requested
-ring; its factor count therefore does not contradict the unconditional
-narrow-ring result through \(45\) factors.
-\end{lemma}
-
-
-\begin{proof}
-The intersection matrix \(B\) is nonsingular by the Hodge index
-theorem. Direct composition of the product correspondences shows
-that \(\pi_{\rm alg}\) is an idempotent with image \(\mathbb Q(-1)^{\oplus\rho}\),
-and that it is orthogonal to the degree-zero and degree-four
-projectors. Thus
-\[h^2(S)=\mathbb Q(-1)^{\oplus\rho}\oplus t_2(S).\]
-For a direct sum in a rational pseudo-abelian symmetric category,
-the exterior-power decomposition gives
-\[\bigwedge^{23}h^2(S)
- =\bigoplus_{a=0}^{\rho}
-   \bigwedge^a\bigl(\mathbb Q(-1)^{\oplus\rho}\bigr)
-       \otimes\bigwedge^{23-a}t_2(S).\]
-The \(a=\rho\) summand is
-\(\mathbb Q(-\rho)\otimes\bigwedge^{23-\rho}t_2(S)\).
-Its vanishing follows from that of the whole direct sum; tensoring
-with the inverse Tate object proves one implication.
-Conversely, every higher exterior power is a direct summand of
-the tensor product of the \((23-\rho)\)th exterior power with a
-further tensor power. Hence the stated vanishing kills every
-summand in the display. The correspondence form is exactly the
-alternating-projector description. This also checks directly the
-transcendental reduction in [c\_yin2015, \S2.5, pp.~506--507, equation~(7)]
-while explaining its relation to the smaller ring in the question.
-\end{proof}
-
-\begin{theorem}[C.2: equivalence and the exchange axiom]
+\begin{theorem}[Reconstruction of special bivariant systems from Frobenius algebras]
 \label{theorem-c-bivariant-equivalence}
-\noindent\textbf{Status: Proved, with the category specified above.}
-
-Special gauged bivariant systems are equivalent to finite-dimensional graded-commutative Frobenius algebras of even top degree, with bivariant adjoint morphisms. The functor taking a system to its one-factor algebra and diagonal coevaluation is fully faithful. For a smooth projective connected variety, \(I\mapsto H^*(X^I)\) satisfies these axioms. Correspondence composition defined by these axioms is associative and has the diagonal as identity.
+The proof uses systems indexed by finite sets I, with exterior products identifying \(A(I)=A(\{1\})^{\otimes I}\), perfect trace pairings, functorial pullbacks for finite-set maps, their trace-adjoint pushforwards, the projection formula and product-square base change. On one factor the morphisms are multiplicative maps paired with their trace adjoints; tensor powers extend them. Special gauged bivariant systems are equivalent to finite-dimensional graded-commutative Frobenius algebras of even top degree, with bivariant adjoint morphisms. The functor taking a system to its one-factor algebra and diagonal coevaluation is fully faithful. For a smooth projective connected variety, \(I\mapsto H^*(X^I)\) satisfies these axioms. Correspondence composition defined by these axioms is associative and has the diagonal as identity.
 \end{theorem}
 
 
@@ -16029,10 +15979,8 @@ For Weil cohomology, Künneth, Poincaré duality, and the projection formula giv
 Finally, composition of kernels is tensor contraction in the middle factor. Two successive contractions on different factors commute by associativity of tensor product and the Koszul rule. The resulting two contractions are exactly the two parenthesizations of a triple composition. Contraction with the coevaluation is the identity by duality. This proves the associativity requested in 11:48. It also supplies the precise exchange axiom behind ``axiome cartésien oublié !'' (11:46), and answers ``il convient de préciser les axiomes'' (11:42) on the special objects actually used here.
 \end{proof}
 
-\begin{lemma}[A generator with potentially good reduction]
+\begin{lemma}[Potentially good abelian generators for a potentially unramified motive]
 \label{lemma-c-potentially-good-generator}
-\noindent\textbf{Status: Proved.}
-
 Let \(M\) be a rational motive of abelian type over a number field \(K\), in either
 the absolute-Hodge or motivated category. Let \(v\) have residue characteristic
 \(p\). If \(M_{\ell_0}\) is potentially unramified at \(v\) for one \(\ell_0\ne p\),
@@ -16115,145 +16063,6 @@ realize them within one finite global extension by weak approximation and
 Krasner's lemma. Pass to its normal closure over \(K\); good reduction is
 preserved by further extension. This gives the asserted \(E\) and proves
 the direction of transfer required in the lemma.
-\end{proof}
-
-\begin{proposition}[Finite-prime approximation by a number-field motive]
-\label{proposition-c-local-global-motive-approximation}
-\noindent\textbf{Status: Proved; a globalization reduction, not a proof of general independence.}
-
-Let \(K/\mathbb Q_p\) be finite, and let \(M\) be a homogeneous rational
-motive over \(K\) in either the algebraic homological category or
-André's motivated category.
-For every nonempty finite set \(\Sigma\) of primes different from \(p\)
-there exist a number field \(F\subset K\), a place \(w\) of \(F\) with
-\(F_w=K\), and a homogeneous motive \(M'\) of the same kind and weight
-over \(F\), such that
-\[H_\ell(M')|_{G_{F_w}}\simeq H_\ell(M)
- \qquad(\ell\in\Sigma)\]
-as representations of \(G_K\), under the specified identification
-\(F_w=K\).
-Consequently, universal independence of unramifiedness for these
-motives over number fields is equivalent to the same assertion over
-all finite extensions of \(\mathbb Q_p\), for all \(p\).
-The number-field approximation may depend on \(\Sigma\).
-\end{proposition}
-
-
-\begin{proof}
-First choose a number field \(F_0\subset K\) whose completion at the
-induced place is \(K\).
-For completeness, choose a primitive element of \(K/\mathbb Q_p\) and
-approximate its separable minimal polynomial by a monic polynomial
-over \(\mathbb Q\) sufficiently closely. Root continuity and Krasner's lemma
-give a root \(b\in K\) of the latter polynomial with
-\(\mathbb Q_p(b)=K\). Thus \(F_0=\mathbb Q(b)\) is dense in \(K\).
-This is also the separable case of
-[c\_conrad\_localglobal, Theorem~2.1 and its proof, pp.~2--3].
-
-Present \(M\) as the homogeneous image of a rational projector on the
-cohomology of smooth projective varieties, allowing Tate twists and
-finite direct sums. In the algebraic homological case the projector
-is represented by rational algebraic correspondences.
-In the motivated case choose the finite algebraic-cycle and
-Lefschetz-involution presentation in André's definition.
-The finite operator presentation established in the proof of
-Theorem~[c:motivated-unramified-rank-reduction] expresses these
-involutions using algebraic maps and inverses of Hard Lefschetz
-isomorphisms on whole products.
-This use of that operator presentation does not use its
-finite-field rank hypothesis.
-
-All the varieties, cycles, maps, line bundles, and finitely many
-rational coefficients in this presentation are defined over a
-finitely generated subfield \(E\subset K\) containing \(F_0\).
-Enlarge \(F_0\) to its algebraic closure in \(E\), which is still a
-number field contained in \(K\) and still dense there.
-Then \(E/F_0\) is regular. Spread the data over a smooth geometrically
-integral \(F_0\)-scheme \(S\) with function field \(E\).
-After shrinking \(S\), all the chosen varieties form smooth projective
-families, all chosen line bundles are relatively ample, and the
-cycles and maps defining the finite presentation extend.
-The embedding \(E\hookrightarrow K\) gives a point \(x\in S(K)\).
-
-For each \(\ell\in\Sigma\), relative smooth proper cohomology and
-the extended algebraic correspondences give morphisms of lisse
-\(\mathbb Q_\ell\)-sheaves on \(S\). Relative Hard Lefschetz gives the
-required isomorphisms of lisse sheaves, so their inverses are also
-morphisms of such sheaves. Hence the chosen expression defines
-an endomorphism \(e_\ell\) of a finite direct sum of relative
-cohomology sheaves.
-The identity \(e_\ell^2=e_\ell\), and the identities saying that
-its image has the prescribed homogeneous degree and twist, hold
-at the geometric fibre over \(x\).
-A morphism of lisse sheaves on a connected scheme is zero if its
-map at one geometric point is zero. These identities therefore
-hold on \(S\). In particular
-\[\mathcal M_\ell=\operatorname{im}(e_\ell)\]
-is a lisse \(\mathbb Q_\ell\)-sheaf whose fibre at \(x\) is \(H_\ell(M)\).
-Its monodromy is compact and therefore preserves a full
-\(\mathbb Z_\ell\)-lattice, giving a lisse finite-rank free
-\(\mathbb Z_\ell\)-sheaf after a choice of lattice.
-
-Apply Kisin's local constancy theorem to this projected local
-system on the rigid analytification of \(S_K\):
-[c\_kisin1999localconstancy, Theorem~5.1, author p.~16; Proposition~5.2(2) and proof,
-author pp.~17--18].
-For every \(\ell\in\Sigma\) it gives a \(K\)-adic neighbourhood
-\(U_\ell\) of \(x\) such that the fibres of \(\mathcal M_\ell\) at
-\(x\) and at any \(y\in U_\ell(K)\) are isomorphic as \(G_K\)-modules.
-We apply the theorem to the image local system itself; no
-arbitrary isomorphism of ambient cohomology is presumed to
-preserve the projector.
-The finite intersection \(U=\bigcap_{\ell\in\Sigma}U_\ell\)
-is a neighbourhood of \(x\).
-
-There is a closed algebraic point of \(S\) whose associated
-\(K\)-point lies in \(U\) and whose residue field has completion
-exactly \(K\). Here are the details of this approximation.
-Choose a smooth coordinate chart around the image of \(x\) and
-an étale map \(S^\circ\to\mathbb A^n_{F_0}\).
-The nonarchimedean inverse-function theorem gives a local
-analytic inverse at \(x\). For a point
-\(a\in F_0^n\) sufficiently close to the image of \(x\), its lift
-\(y\in S^\circ(K)\) lies in \(U\).
-Such \(a\) exist because \(F_0\) is dense in \(K\).
-Since the chosen chart is étale, the fibre over \(a\) is
-zero-dimensional of finite type over \(F_0\); the residue field
-\(F=\kappa(y)\) is consequently finite over \(F_0\) and is embedded
-in \(K\) by this lift. Its closure in \(K\) contains the dense
-subfield \(F_0\), so \(F_w=K\) for the induced place \(w\).
-If \(n=0\), the point is already algebraic and the same closure
-argument applies. Alternatively one may replace \(S\) by
-\(S\times\mathbb A^1\) and pull back the entire presentation.
-
-Specialize the finite cycle and polarization presentation at
-\(y\) to obtain \(M'\) over \(F\).
-It is a presentation of the required kind: the cycles remain
-algebraic, the chosen polarizations remain ample, and the
-resulting endomorphism is a homogeneous projector. In the
-motivated case this last assertion follows in the defining
-homological category because its square-minus-itself has zero
-\(\ell\)-adic realization for any chosen \(\ell\in\Sigma\);
-Betti--étale comparison over the number field identifies this
-with the defining Betti equality. Thus no Chow-idempotent
-lifting or spread of an arbitrary absolute-Hodge class is used.
-Kisin's theorem now gives precisely the isomorphisms in the
-statement. The homogeneous degree and twist also show that
-the weight is unchanged.
-
-The local universal assertion clearly implies its restriction
-to completions of number fields.
-Conversely, assume the number-field assertion and fix a local
-motive \(M/K\) and two primes \(\ell_1,\ell_2\ne p\).
-Apply the proved approximation with
-\(\Sigma=\{\ell_1,\ell_2\}\).
-The number-field assertion for \(M'\) at \(w\) and the two local
-isomorphisms imply that \(H_{\ell_1}(M)\) is unramified if and
-only if \(H_{\ell_2}(M)\) is unramified.
-Since the pair was arbitrary, this is the local assertion.
-Finite direct sums of different homogeneous weights cause no
-additional issue: inertia is trivial on a direct sum if and
-only if it is trivial on every summand.
 \end{proof}
 
 \bibliography{weil-additions}

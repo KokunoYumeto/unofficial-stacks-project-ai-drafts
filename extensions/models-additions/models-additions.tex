@@ -1,5 +1,5 @@
 % AI-written extension chapter, assembled by script (stacks_format_library/extensions_cut/cut_from_library.py,
-% main 84594201) from the project's results library v0 (https://kokunoyumeto.github.io/results-library/);
+% main 84594201) from the project's results library v1 (https://kokunoyumeto.github.io/results-library/);
 % statements and proofs as the research runs wrote them. A staging draft; a cleanup by GPT-6 Astra (OpenAI),
 % ChatGPT Pro mode, follows. Original text and proofs: CC0-1.0. The Stacks project's own text is neither
 % modified nor copied here. Provenance and checks: RECORDS.jsonl beside this file.
@@ -26,12 +26,17 @@
 \noindent
 This chapter is a suggested addition beside Chapter \ref{models-section-phantom}: results of this project's AI research runs that the project's sorting run placed beside that chapter, 3 of them, from 3 papers. Their statements and proofs are as the runs wrote them, with each paper's notation written out; a reference to a statement outside this chapter is given in brackets by the source paper's own name for it. Each result's producing model, its relation to the Stacks project and its checks are recorded in RECORDS.jsonl beside this file. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
 
-\section{Fermat's theorem for Selmer sections Grothendieck's question, after Steklov}
-\label{section-fermat-s-theorem-for-selmer-sections-gro-1}
+\section{Fermat’s theorem for Selmer sections of the punctured Fermat curve}
+\label{section-fermat-s-theorem-for-selmer-sections-of--1}
+
+\noindent
+Results library, Chapter 111. For odd exponents the all-plus Fermat curve has three rational cusps. Result 111.1 identifies their packets with all Selmer sections, using Stoll’s finite descent (2007, corrected 2017), Mazur’s rational torsion theorem (1977) and the refined form of Serre modularity. Extending this to all sections in 111.2 requires the proper local section hypothesis. The Stacks chapters Fundamental Groups of Schemes, Étale Cohomology, Algebraic Curves, Moduli of Curves and Semistable Reduction supply background for the finite-cover, Kummer and genus arguments. Chapter 112 distinguishes the classical and all-plus equations at even exponents.
 
 \begin{lemma}[Local ordinary points]
 \label{lemma-lem-local-points}
-Let \((a,b)\in U_\ell(\mathbb Q_p)\), so \(a^\ell+b^\ell+1=0\), and set
+\emph{In its source, before it:} Fix a prime \(\ell\geq5\), and let \(s\) be a Selmer section of \(U_\ell\).
+
+Write \(F_n\) for the projective Fermat curve \(X^n+Y^n+Z^n=0\) over \(\mathbb Q\) and \(U_n\) for its complement of \(XYZ=0\). For prime \(\ell\ge5\), take the Legendre elliptic curve \(y^2=x(x-1)(x-\lambda)\) with \(\lambda=-(X/Z)^\ell\) on \(U_\ell\); \(\overline\rho_s\) is the action on its \(\ell\)-torsion pulled back along a Selmer section \(s\). Let \((a,b)\in U_\ell(\mathbb Q_p)\), so \(a^\ell+b^\ell+1=0\), and set
 \(\lambda=-a^\ell\). At an odd prime \(p\), the Legendre curve has good
 reduction or is, after a quadratic twist, a Tate curve with
 \(\ell\mid v_p(q)\). At \(p=2\) it is potentially multiplicative and
@@ -63,12 +68,15 @@ uniformization after a quadratic twist gives
 \(v_p(q)=-v_p(j)\), proving all the divisibility and congruence claims.
 \end{proof}
 
-\section{Fermat's theorem for Selmer sections in solvable quotients Grothendieck's programme, after Kummer, McCallum, Pál, Stoll, and Sa"idi}
+\section{Fermat’s theorem for Selmer sections in solvable quotients}
 \label{section-fermat-s-theorem-for-selmer-sections-in--2}
 
-\begin{lemma}
+\noindent
+Results library, Chapter 113. A point-or-cusp Selmer section is locally represented by a full point or cusp section at each place. The classification in 113.113 at odd exponents divisible by 3, 5 or a regular prime greater than 5 applies in every finite derived quotient and in the maximal prosolvable quotient. The compact localization theorem includes the degree-eleven Jacobian, of rank six. The arguments develop the Stacks Project chapters Fundamental Groups of Schemes, Étale Cohomology and Picard Schemes of Curves using Gross and Rohrlich (1978), McCallum (1994) and Stoll (2007). Chapters 111–112 treat finite descent and Chapter 119 gives the degree-eleven arithmetic separately. The local reductions also use the Stacks Project chapters Fields, Commutative Algebra, Varieties, Algebraic Curves and Semistable Reduction.
+
+\begin{lemma}[Existence of a wild cyclic quotient]
 \label{lemma-lem-irreg-wild-exists}
-For every prime \(p\geq5\), at least one of the quotients
+Use \(F_p:X^p+Y^p=Z^p\) and its smooth cyclic quotient \(C_{a,b,c}:y^p=x^a(1-x)^b\), with \(a,b,c\) nonzero modulo \(p\) and \(a+b+c=0\) modulo \(p\). The points \(O_0,O_1,O_\infty\) are its branch points, and \(j\) is the Abel--Jacobi map based at \(O_0\). For every prime \(p\geq5\), at least one of the quotients
 \(C_{1,k,-k-1}\), \(1\leq k\leq p-2\), is wild.
 \end{lemma}
 
@@ -89,11 +97,18 @@ At least one summand is nonzero, which is exactly
 [eq:irreg-wild].
 \end{proof}
 
-\section{inertia characters, Frobenius ranks, good reduction, PD triples and their automorphisms}
-\label{section-inertia-characters-frobenius-ranks-good--3}
+\section{Divided-power triples, inertia characters and Frobenius monodromy}
+\label{section-divided-power-triples-inertia-characters-3}
 
-\begin{theorem}[B-RD8: defect twelve with full rational $3$-torsion]
+\noindent
+Results library, Chapter 229. This chapter relates divided-power triples, finite-level inertia characters of Barsotti–Tate groups, and Frobenius unit local systems in positive characteristic. The exact three-power elliptic range is given in 229.167 and the minimal-cyclotomic comparison bound in 229.324, alongside higher-ramification constructions and obstructions. Hypersurface monodromy appears in 229.176 and 229.186, while 229.330, 229.335, 229.546, 229.554 and 229.762 treat surface ranks and full images in the specified polarization families. The proofs use the source Fontaine comparison dictionary, generic-Hom bounds of Bondarko (2006), Tate torsion uniformization (1995), and the transvection classification of Kantor–Seress (2001), with precise source locators retained in the affected units. The chapter extends the Stacks project chapters Commutative Algebra, Divided Power Algebra, Crystalline Cohomology, Étale Cohomology, Fundamental Groups of Schemes, Algebraic Curves, Varieties, More on Morphisms and Duality for Schemes through the particular tag inputs recorded in its rows. Its cross-references continue the library companion results; source dependencies outside this package are explicitly marked. The missing initial B.4 comparison class, absent certificate artifacts and the explicit arbitrary-field projection fault in 229.161 are recorded at their affected statements.
+
+\begin{theorem}[An elliptic curve with rational three-torsion and semistability defect twelve]
 \label{theorem-thm-b-rd8}
+The normalized valuation satisfies \(v_K(\pi)=1\). Semistability defect is the minimal ramification degree needed for good reduction after unramified extension, as demonstrated by the construction and lower bound. All coefficients and torsion points lie in the explicitly displayed field \(K\).
+
+Source-authored status: Proved; exact computation recorded.
+
 The list \(2,3,4,6\) in B.2 is incomplete in residue characteristic three.
 Put
 \[K=\mathbf Q_3(i,\zeta),\qquad i^2=-1,\quad

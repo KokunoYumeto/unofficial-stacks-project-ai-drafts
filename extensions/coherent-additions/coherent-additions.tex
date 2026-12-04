@@ -1,5 +1,5 @@
 % AI-written extension chapter, assembled by script (stacks_format_library/extensions_cut/cut_from_library.py,
-% main 84594201) from the project's results library v0 (https://kokunoyumeto.github.io/results-library/);
+% main 84594201) from the project's results library v1 (https://kokunoyumeto.github.io/results-library/);
 % statements and proofs as the research runs wrote them. A staging draft; a cleanup by GPT-6 Astra (OpenAI),
 % ChatGPT Pro mode, follows. Original text and proofs: CC0-1.0. The Stacks project's own text is neither
 % modified nor copied here. Provenance and checks: RECORDS.jsonl beside this file.
@@ -24,13 +24,18 @@
 \label{section-introduction}
 
 \noindent
-This chapter is a suggested addition beside Chapter \ref{coherent-section-phantom}: results of this project's AI research runs that the project's sorting run placed beside that chapter, 84 of them, from 20 papers. Some of them are statements of Grothendieck from his manuscripts (Montpellier archive), with this project's reconstruction of the precise statement and of the proof; each says so beside it, with its cote. Their statements and proofs are as the runs wrote them, with each paper's notation written out; a reference to a statement outside this chapter is given in brackets by the source paper's own name for it. Each result's producing model, its relation to the Stacks project and its checks are recorded in RECORDS.jsonl beside this file. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
+This chapter is a suggested addition beside Chapter \ref{coherent-section-phantom}: results of this project's AI research runs that the project's sorting run placed beside that chapter, 79 of them, from 20 papers. Some of them are statements of Grothendieck from his manuscripts (Montpellier archive), with this project's reconstruction of the precise statement and of the proof; each says so beside it, with its cote. Their statements and proofs are as the runs wrote them, with each paper's notation written out; a reference to a statement outside this chapter is given in brackets by the source paper's own name for it. Each result's producing model, its relation to the Stacks project and its checks are recorded in RECORDS.jsonl beside this file. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
 
-\section{Effective and ineffective lifts of Mulmuley's rank-three algebra, after Forsberg}
+\section{Effective and ineffective lifts of Mulmuley’s rank-three algebra, after Forsberg}
 \label{section-effective-and-ineffective-lifts-of-mulmu-1}
+
+\noindent
+Results library, Chapter 716. This chapter separates signed Laurent coefficients from their occupied supports and studies when associative algebra structures lift to nonnegative positive and negative multiplicities. The effective-lift theorem (thm:lifts-main) records five specified rank-three constructions and their cancellation counts, while thm:no-bottom-main and the bottom-support obstructions distinguish unrestricted support changes from rescalings or shifts of a fixed basis. The obstruction thm:nonliftable-main uses the output relation attributed to Forsberg (2015), and thm:minimal-basis-rank-main identifies basis rank three as the first obstruction. The dimension criterion (prop:criterion) reduces effectivity to associative dimension tables, coefficientwise domination and parity, while prop:unimodality corrects the displayed rank-three normalization of Mulmuley (2008). The word-descent and rank-four minor results retain the dimension bound attributed to Blasiak, Mulmuley, and Sohoni (2013), with missing generator displays and certificate inputs explicitly recorded. Further results treat adelic support, the measured defect transform, monomial symmetries and local systems, split Higgs coefficients, and the simple-pole obstruction for fixed trace representations. The checked Stacks comparisons concern Commutative Algebra and Categories, with additional new placements in Fields, Topology, Cohomology of Schemes, and The Trace Formula; supplied placements that identified only general background are corrected at the level of the complete result. The chapter continues the finite-algebra and trace distinctions of chapters 0703 and 0711 and is continued by the later split-zero and module-structure chapters.
 
 \begin{proposition}[Matrix Higgs data]
 \label{proposition-prop-matrix-higgs-support}
+For a line bundle \(L\) on \(X\), \(\operatorname{Spl}(L)\) denotes its split sheaf of sections: locally one adjoins an absent state \(\tau\) to ordinary sections and sheafifies; the old zero section remains present. Addition has \(\tau\) as identity, tensor multiplication has \(\tau\) as absorbing state, and on present sections these are ordinary addition and tensor product. Amplitude sends \(\tau\) to the ordinary zero and fixes present sections, while support records presence. Here \(K_X\) is the canonical line bundle. The split characteristic coefficients are obtained from the signed principal-minor expansion using these operations.
+
 Let \(X\) be a smooth complex curve. Consider a vector bundle presented by
 monomial transition matrices, together with local \(n\) by \(n\) matrices of
 sections of \(\operatorname{Spl}(K_X)\) that transform by conjugation.
@@ -53,21 +58,25 @@ sheaf. Applying amplitude and Boolean support to the expansion gives the
 two assertions at a geometric point.
 \end{proof}
 
-\section{Integral invariant derivatives at every formal height Optimal affine error, divided-power distributions, Cartier duality, and binomial homotopy types}
+\section{Integral invariant derivatives at every formal height: affine bounds, divided powers, Cartier duality and binomial homotopy}
 \label{section-integral-invariant-derivatives-at-every--2}
 
-\begin{theorem}[DP54: finite-jet globalization at square tensor levels]
+\noindent
+Results library, Chapter 753. The affine and floor-sum theorems(DP1 andDP3) give explicit optimal divisibility bounds for normalized invariant derivatives of one-dimensional formal groups, with separate ramified-base hypotheses and counterexamples. The distribution and Cartier-dual results distinguish integral divided powers, actual dual formal groups and compatible Poincaré splittings; the cyclic-display construction(DP40) tracks the individual directions. The explicit CM Jacobian and trace-one construction(DP22 andDP49) connect these local calculations to geometric theta lines, and the later jet and row results state both realizations and limitations of their use in the specified chain. DP13 applies Horel’s binomial-ring reconstruction(2025, first version2022). The external formal-group inputs include Lubin–Tate deformation theory(1966), Tate’s p-divisible-group theory(1967), Katz’s cited distribution and isocrystal results(1979 and1981), Zink’s display theory, Moret-Bailly’s theta theory(1985), de Jong–Shokrieh’s metric results(2022), and Rudnick’s fixed-modulus estimates(2015); unprovided bibliographic details are not fabricated. The chapter extends the Stacks Project placements Simplicial Methods, Divided Power Algebra and Crystalline Cohomology, with geometric ingredients from Commutative Algebra, Properties of Schemes, Morphisms of Schemes, More on Morphisms, Groupoid Schemes and Cohomology of Schemes. It continues the homotopy distinctions of0749 and the package’s earlier formal-group and CM work, retaining the precise differences between abstract numerical gains and actual integral constructions.
+
+\begin{theorem}[Global finite jets of the actual theta line at square tensor levels]
 \label{theorem-dp54}
-Use the actual polarized Jacobian of DP49 over
-\(R=W(\mathbf F_{11^3})\), with fraction field \(K\), and put
+Let \(R=W(\mathbf F_{11^3})\), \(K=\operatorname{Frac}R\) and \(v_{11}(11)=1\). Let \(C/R\) be the smooth projective genus-three curve with affine charts
+\[y^2=x^7-1,\qquad v^2=u-u^8,\qquad u=x^{-1},\quad v=y/x^4,\]
+and its section at infinity, and put \(J=\operatorname{Pic}^0_{C/R}\). For a primitive seventh root \(\zeta_7\in R\), let \(a\) be the covariant Jacobian automorphism induced by \((x,y)\mapsto(\zeta_7x,y)\) and let \(\lambda\) be the canonical principal polarization. The Rosati involution satisfies \(a^\dagger=a^{-1}\). Let \(\mathcal P_\lambda\) be the symmetric polarization biextension and put
 \[\mathcal L=(1,w_0)^*\mathcal P_\lambda,
  \qquad w_0=-(a+a^2+a^4).\]
 This trace-one theta line is relatively ample.
 In the invariant product canonical gauge of DP47, fix an integral formal frame and write the normalized germ of a section \(s\) of \(\mathcal L^{\otimes\kappa}\) as
 \[\Theta_s(z)=f_s(z)U(z)^\kappa B(z)^{-\kappa},
  \qquad U\in1+(z)R[[z]],\qquad B=\exp b.\]
-Here \(B\) is the actual primitive arbitrary-unit Poincaré splitting of DP46.
-Let \(E\) be the inverse normalized group logarithm and put \(\beta=b\circ E\).
+Here \(z=(S,Y_1,Y_2)\) denotes integral group coordinates and \(f_s\) is the coefficient of \(s\) in the chosen integral formal frame. The formal completion of \(J\) is \(G\times H\), where \(G\) is the height-three dimension-one factor on the Frobenius orbit \((3,5,6)\) and \(H=G^D\) is the dimension-two factor on \((1,2,4)\). In integral Teichmüller coordinates \((S,Y_1,Y_2)\), \(G\) has cyclic display \(Fe_0=u_0e_1\), \(Fe_1=11u_1e_2\), \(Fe_2=11u_2e_0\) for arbitrary Witt units, and \(H\) has its complementary reciprocal-unit display. The actual primitive Poincaré evaluation splitting \(B=\exp b\) is rigidified to one on the axes and is invariant under \((S,Y_i)\mapsto(\zeta S,\zeta^{-11^i}Y_i)\) for Teichmüller \((11^3-1)\)st roots. The coefficient of \(SY_2^{11}\) in \(b\) is \(a_2^{-1}/11\), where \(a_2\) is the zeroth Witt component of \(u_2\), and the trace-one pullback is \(B^{-1}\) times an integral normalized unit.
+Let \(E\) be the inverse group logarithm with identity tangent map, let \(Z\) denote its additive coordinates, and put \(\beta=b\circ E\).
 
 For every \(n\ge0\) there is \(\kappa_0(n)\) such that for every integer
 \(\kappa\ge\kappa_0(n)\) some global integral section
@@ -78,12 +87,15 @@ For every \(n\ge0\) there is \(\kappa_0(n)\) such that for every integer
 \end{equation}
 Its algebraic coefficient is a unit at zero. The same section used in any fixed finite number of copies has the corresponding product pure-kernel jet through total degree \(n\).
 
-Fix finitely many linear functionals on finite jets of those copies whose pure-kernel values at exponent \(-1\) are nonzero. For some integer \(B_0\), every sufficiently large positive integer
+Fix finitely many \(K\)-linear, \(K\)-valued functionals on finite jets of those copies whose pure-kernel values at exponent \(-1\) are nonzero. For some integer \(B_0\), every sufficiently large positive integer
 \[M\equiv1\pmod{11^{B_0}},\qquad \kappa=M^2,\]
 admits such a section for which every selected value has exactly the valuation of its pure-kernel value at exponent \(-1\).
 For a homogeneous degree-\(n\) differential functional, multiplication by the source factor \(M^{-n}\) preserves that valuation.
 
-Consequently the sharp ordinary primitive-line sequences of DP46, and the first-negative-row two-column harmonic sequence of DP51, are realized in valuation by global sections of varying square tensor powers of this actual theta line. Their rates are respectively \(1/1220\) or \(1/120\) for the two primitive-line classes, and \(1/1220\) for the first-row harmonic family.
+For clarity, the ordinary primitive lines are \(X=ut\), \((Y_1,Y_2)=(v_1t,v_2t)\) with \(u\in R^\times\) and \((v_1,v_2)\) primitive. The first rate below is for \(v_1\in R^\times\) and the second for \(v_1\in11R\), \(v_2\in R^\times\), and is the limiting inferior of \(v_{11}(n![t^n]\exp[-\beta(ut,\mathbf vt)])/n\). The first-negative-row two-column polynomials are
+\[P_{a,b}=\sum_{i=0}^{\min(a,b)}(-1)^i\binom ai\binom bi
+X_1^{a-i}Y_{1,1}^{b-i}X_2^iY_{1,2}^i,\]
+evaluated as differential operators on two copies of \(\exp[-\beta(x,e_1y)]\); their rate is the limiting inferior of the valuation divided by \(a+b\) along nonzero values. Consequently these sharp ordinary primitive-line sequences and this harmonic sequence are realized in valuation by global sections of varying square tensor powers of the actual theta line. Their rates are respectively \(1/1220\) or \(1/120\) for the two primitive-line classes, and \(1/1220\) for the first-row harmonic family.
 The sections may also be chosen over \(\mathbb Q(\zeta_7)\), integral at the selected prime above \(11\), preserving these finite valuations.
 The section and tensor power may vary with the derivative order; no tensor-size, height, cost, or prescribed translated-family bound is asserted.
 \end{theorem}
@@ -169,7 +181,7 @@ Density of \(R_0\) in its completion makes \(V_0\) dense in the right-hand side 
 This supplies a number-field section integral at \(\mathfrak p\), with the selected valuations preserved. It need not preserve the exact formal coefficients, and it gives no height bound.
 \end{proof}
 
-\begin{theorem}[DP56: quantitative tensor levels for sharp finite jets]
+\begin{theorem}[Linear jet thresholds and subexponential square tensor levels]
 \label{theorem-dp56}
 Let \(X\) be proper and smooth over a complete DVR \(R\), let \(e\) be a section with ideal \(I\), and let \(\mathcal L\) be relatively ample.
 There are fixed integers \(r\ge1\) and \(b\ge0\) such that, for every \(n\ge0\) and \(\kappa\ge rn+b\),
@@ -178,6 +190,17 @@ There are fixed integers \(r\ge1\) and \(b\ge0\) such that, for every \(n\ge0\) 
  \mathchar\numexpr"3000+\symAMSa*"100+"10\relax 
  H^0\bigl(V(I^{n+1}),\mathcal L^{\otimes\kappa}|_{V(I^{n+1})}\bigr).
 \end{equation}
+
+For the geometric statements, put \(E_0=\mathbb Q(\zeta_7)\) and let \(J\) be the Jacobian of the smooth projective completion of \(y^2=x^7-1\), with its canonical principal polarization \(\lambda\). The automorphism \((x,y)\mapsto(\zeta_7x,y)\) induces the covariant endomorphism \(a\) of \(J\). Set \(w_0=-(a+a^2+a^4)\), so that \(w_0+w_0^\dagger=1\), where \(\dagger\) is the Rosati involution. Let \(\mathcal P_\lambda\) be the rigidified Poincaré bundle on \(J\times J\) obtained using \(\lambda\), and put \(L=\mathcal L=(1,w_0)^*\mathcal P_\lambda\). At the chosen prime above \(11\), work over \(R=W(\mathbb F_{11^3})\), with \(v_{11}(11)=1\).
+
+In integral group coordinates \(z\) at zero and the invariant product gauge, an integral formal frame writes the normalized germ of a section \(s\) of \(L^{\otimes\kappa}\) as \(\Theta_s=f_sU^\kappa B^{-\kappa}\), where \(f_s\in R[[z]]\), \(U\in1+(z)R[[z]]\), and \(B=\exp b\) is the primitive Poincaré splitting. If \(\operatorname{Exp}\) is the inverse normalized group logarithm, write \(\beta=b\circ\operatorname{Exp}\); thus the pure kernel in additive coordinates has exponent \(-\kappa\). The scalar direction \(x\) and dual directions \(y_1,y_2\) have tangent characters \(3,2,1\) under the \(E_0\)-action. A primitive mixed line is \((x,y_1,y_2)=(ut,v_1t,v_2t)\) with \(u\in R^\times\) and at least one \(v_i\) a unit.
+
+For an eigenaxis \(e_j\), a unit parameter \(\lambda_0\), and two copies of the input, put \(F_{\lambda_0}(x,y)=\exp(\lambda_0\beta(x,e_jy))\) and
+\[P_{a,b}=\sum_{i=0}^{\min(a,b)}(-1)^i\binom ai\binom bi X_1^{a-i}Y_1^{b-i}X_2^iY_2^i,\qquad
+H_{a,b}(\lambda_0)=P_{a,b}(\partial)[F_{\lambda_0}(x_1,y_1)F_{\lambda_0}(x_2,y_2)]\big|_0.\]
+Here \(P(\partial)\) replaces each polynomial variable by the corresponding invariant derivative in additive coordinates. The polynomial is annihilated by \(\partial_{X_1}\partial_{Y_1}+\partial_{X_2}\partial_{Y_2}\); a first-row interpretation uses only the first positive and first negative rows. A source-normalized homogeneous evaluation of total degree \(n\) also includes the scalar factor \(M^{-n}\) at square level \(\kappa=M^2\).
+
+In the ordinary case the selected value is \((d/dt)^n\exp(-\beta(ut,\mathbf vt))|_{t=0}\). A sharp sequence has \(n\to\infty\), nonzero selected values, and valuation divided by \(n\) tending to \(1/1220\) when \(v_1\) is a unit, or to \(1/120\) when \(v_1\in11R\) and \(v_2\) is a unit. For the first-row two-column family the values are \(H_{a,b}(-1)\) with \(j=1\), total degree \(n=a+b\), and sharp limiting slope \(1/1220\).
 
 For the actual theta line of DP54 at \(p=11\), the sharp ordinary primitive-line sequences of DP46 and the first-row two-column harmonic sequence of DP51 can be realized by global integral sections of powers \(\mathcal L^{\otimes\kappa_\nu}\) with
 \[\kappa_\nu=M_\nu^2,\qquad p\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax  M_\nu,
@@ -313,10 +336,13 @@ This does not change \(\kappa_\nu\), so the tensor-level estimate remains valid 
 Exact equality of arbitrary \(p\)-adic jet coefficients over the number field is not asserted.
 \end{proof}
 
-\section{accessible categories and the relative classifying topos}
+\section{Accessible categories and the relative classifying topos}
 \label{section-accessible-categories-and-the-relative-c-3}
 
-\begin{theorem}[Field classification and exact relative replacement]
+\noindent
+Results library, Chapter 702. This chapter collects foundational results and counterexamples in commutative algebra, relative geometry, accessible categories, formal groupoids, and crystalline comparison. Its categorical core identifies accessible categories through presentable generators and Ind reconstruction (I1 and I5), proves the functor-extension criterion (I12), and constructs the relative classifying topos (I6) using the geometric-logic framework of Makkai and Reyes (1977). Using Raynaud (1967) and Hall and Rydh (2019), the geometric results distinguish fieldwise classification from descent over an arbitrary base, while the formal-category results relate conormal coalgebras, Lie algebroids, and connections. The final analytic results recover nuclear determinant and trace identities from Grothendieck’s Fredholm theory (1956), retaining counterexamples to insufficient continuity arguments. The chapter develops material organized in the Stacks chapters Categories, Commutative Algebra, More on Algebra, Local Cohomology, Stacks, and More on Morphisms. Its algebraic examples are developed further in chapters 0727 and 0761, its degree-zero and stalk corrections in chapters 0773 and 0774, and its trace identities in chapters 0703 and 0777.
+
+\begin{theorem}[Vector bundles on the projective line over fields and arbitrary bases]
 \label{theorem-geo-kh}
 Every rank \(n\) vector bundle on \(\mathbf P^1_k\), for any field \(k\), is
 \(\bigoplus_{i=1}^n\mathcal O(a_i)\), with its integers determined up to
@@ -341,6 +367,8 @@ the classification does not presuppose that projective modules over
 \(R[t]\) or \(R[t^{-1}]\) have already been classified or are free.
 For general \(Y\), these data are descended along an affine open covering.
 Principal \(\mathrm{GL}_n\)-bundles have exactly this classification.
+
+Here \(\mathcal O(a)\) denotes the degree-\(a\) Serre twisting line bundle; \(P_0\) is a projective \(R[t]\)-module and \(P_\infty\) a projective \(R[t^{-1}]\)-module. These correspond to the standard affine charts of \(\mathbf P^1_R\).
 \end{theorem}
 
 
@@ -388,12 +416,15 @@ so it preserves all isomorphisms and automorphisms. Changing the ambient
 free summands changes only this presentation, not the classified object.
 \end{proof}
 
-\section{Permanent level spaces after Mirandola and Zémor, with graph-circuit and arithmetic obstructions}
-\label{section-permanent-level-spaces-after-mirandola-a-4}
+\section{Permanent level spaces, graph circuits, and arithmetic obstructions}
+\label{section-permanent-level-spaces-graph-circuits-an-4}
 
-\begin{proposition}[Diagonal character with the equation weight retained]
+\noindent
+Results library, Chapter 683. This chapter combines permanent level-space geometry with detailed monotone graph-circuit reductions and arithmetic tests of proposed complexity arguments. Results 683.1–683.11 introduce the Klein slice, moment and parity methods, and coherent Frobenius calculations; the graph-circuit records then analyze how missing quadratic witnesses interact with cuts, sharing, and cover numbers. The geometric statements are read in the Mirandola–Zémor setting named by the source, without inventing missing bibliographic years. The coherent calculations extend the projective-space description in the Stacks Project chapter Cohomology of Schemes, with the equation character retained explicitly in 683.10. This chapter connects with the border-rank constructions in chapters 0671 and0688 and the exact circuit-size and extraction results in chapters0689–0693. Repeated proof-bearing records are consolidated, while finite certificates and constructions absent from the package are identified as specific supporting-data limitations.
+
+\begin{proposition}[Diagonal coherent character, including the equation weight]
 \label{proposition-fleetcheck-prop-character}
-Work over a field \(k\) of characteristic \(p\). Suppose a diagonal
+Let \(0\ne F\in k[x_1,\ldots,x_d]\) be homogeneous of degree \(d\ge3\) and put \(X=V(F)\subset\mathbb P_k^{d-1}\), so its top coherent cohomology is the line identified with the reciprocal monomial \((x_1\cdots x_d)^{-1}\) by the hypersurface sequence. Work over a field \(k\) of characteristic \(p\). Suppose a diagonal
 coordinate pullback sends \(x_i\) to \(\lambda_i x_i\) and sends the
 chosen equation \(F\) to \(\rho F\), so that it preserves \(X\). Its
 character on \(H^{d-2}(X,\mathcal O_X)\) is
@@ -428,9 +459,9 @@ generic equation. Only diagonal transformations satisfying
 \(F(\lambda_1x_1,\ldots,\lambda_dx_d)=\rho F(x)\) are under discussion.
 \end{proof}
 
-\begin{proposition}[A smooth family and the intrinsic first jet]
+\begin{proposition}[Smooth stabilization and the intrinsic first Frobenius jet]
 \label{proposition-fleetcheck-prop-first-variation}
-Let \(P\) be the homogeneous incidence polynomial, \(Z\) its squarefree
+The tag construction treats the base-coordinate polynomial P as homogeneous of degree r in r base coordinates, with Z their squarefree product, and adds distinct tag variables \(t_1,\ldots,t_{p-1}\); relabel these together as \(x_1,\ldots,x_{u_0}\) with \(u_0=r+p-1\). The brackets {[}Z{]} denote coefficient extraction, and \(F_U\) and \(F_k\) denote absolute Frobenius on the curve and field. Let \(P\) be the homogeneous incidence polynomial, \(Z\) its squarefree
 coordinate product, and \([Z]P=c\in\mathbb F_p\). Use the normalized
 tag construction in \(u_0\) variables and replace its distinguished
 summand by a parameter multiple:
@@ -506,7 +537,10 @@ statement does not deny this special-case identification.
 \section{From Grothendieck's manuscripts (Montpellier archive), cote 58}
 \label{section-from-grothendieck-s-manuscripts-montpell-5}
 
-\begin{proposition}
+\noindent
+Results library, Chapter 181. This chapter organizes the connectedness, Picard restriction and formal comparison results extracted from Grothendieck’s Montpellier dossiers and subsequent work. The Picard results 181.12–181.27 distinguish geometric point groups, torsion Néron–Severi classes and infinitesimal information; 181.39–181.74 develop formal functions, local depth and neighborhood algebraization. The counterexamples explicitly delimit several historical formulations, while 181.75–181.90 give later geometric consequences and 181.91–181.92 record the separate abelian arithmetic bound and its source audit. The arguments rely principally on Grothendieck’s EGA III (1961–1963), SGA 2 (1968), SGA 6 (1971) and the cited later inputs, including Langer (2011), Deligne (1974) and Tate (1966). Relevant Stacks chapters are Cohomology of Schemes, Local Cohomology, Dualizing Complexes, Algebraic and Formal Geometry, Descent and Fundamental Groups of Schemes; verified tags below often serve as dependencies rather than complete homes. The chapter develops the parafactorial themes of chapter 178, uses the Picard-kernel results of chapter 326 and the surface results of chapter 381, and is complemented by the related dossier entries in chapter 388.
+
+\begin{proposition}[Original-field H1 classes detected by the generic hyperplane]
 \label{proposition-statement-22}
 For normal irreducible projective X over algebraically closed k, dim X\textgreater=2, restriction on H1(O) classes defined over k to the geometric generic hyperplane is injective.
 \end{proposition}
@@ -519,16 +553,16 @@ Original-field classes are retained exactly.
 
 Let \(\Omega=\overline{k(|L|)}\). Normality and Bertini give an integral geometric generic hyperplane. A fixed nonzero rational differential on \(X\) that is regular on \(X_{\rm sm}\) remains nonzero on that hyperplane. Indeed, on the integral smooth incidence variety of pairs \((x,H)\) the asserted vanishing on the geometric generic fibre would hold identically. At a smooth point where the form is nonzero, the tangent hyperplanes through that point range over all codimension-one subspaces of \(T_xX\), by the specified projective embedding. In dimension at least two some such subspace is not annihilated by the form, a contradiction.
 For \(M\in\operatorname{Pic}(X)[p]\), local trivializations of \(M^p\) define a rational \(d\log\) form. A zero form implies that their units have \(p\)th roots in \(k(X)\). A root and its inverse are integral over each normal local ring, hence regular; they trivialize \(M\). Thus this \(d\log\) map is injective. Triviality of \(M|Y_\Omega\) makes its restricted logarithmic form zero. The incidence argument excludes this for nonzero \(M\). The same argument with \(d\) treats \(\alpha_p\) torsors, using the flat exact sequence of Frobenius and the surjectivity of Frobenius on the constant field. Prime-to-\(p\) torsors are detected by the surjection on etale fundamental groups (SGA~2 XII.3.5); higher \(p\)-power torsion is reduced to order \(p\) by taking a suitable power.
-For \(H^1(X,\mathcal O_X)\) in characteristic \(p\), let \(W\) be the kernel on original-field classes. It is a finite-dimensional \(k\)-space stable under semilinear Frobenius. A nonzero nilpotent part contains a nonzero Frobenius-killed vector, already excluded. On a nonzero bijective part the additive polynomial map \(F-1\) is finite etale of degree \(p^{\dim W}\):\allowbreak{} in coordinates it is \(A(x_i^p)-(x_i)\) with \(A\) invertible and Jacobian \(-1\). It has a nonzero fixed vector over the algebraically closed field. Artin--Schreier identifies this with a nonzero \(\mathbb Z/p\) torsor, excluded by fundamental-group surjectivity. Thus \(W=0\).
+For \(H^1(X,\mathcal O_X)\) in characteristic \(p\), let \(W\) be the kernel on original-field classes. It is a finite-dimensional \(k\)-space stable under semilinear Frobenius. A nonzero nilpotent part contains a nonzero Frobenius-killed vector, already excluded. On a nonzero bijective part the additive polynomial map \(F-1\) is finite etale of degree \(p^{\dim W}\): in coordinates it is \(A(x_i^p)-(x_i)\) with \(A\) invertible and Jacobian \(-1\). It has a nonzero fixed vector over the algebraically closed field. Artin--Schreier identifies this with a nonzero \(\mathbb Z/p\) torsor, excluded by fundamental-group surjectivity. Thus \(W=0\).
 In characteristic zero, the normal proper Picard identity component is proper (FGA, Bourbaki expose 236, Theorem 2.1(ii)). The kernel of restriction has no positive-dimensional abelian part, since its prime torsion would violate the fundamental-group surjection. Its identity component is therefore zero; group schemes of finite type in characteristic zero are smooth, so its tangent space is zero. The tangent map is exactly restriction on \(H^1(\mathcal O)\), as follows from transition functions \(1+\epsilon a_{ij}\). This proves the original-field assertion without supplying the unwritten specialization proof.
 The source here is the k-vector space itself. Scalar extension to Omega changes the assertion. For the explicit map k\^{}2-\textgreater k(t), (a,b)-\textgreater a+tb, the original kernel is zero, whereas the k(t)-linear map k(t)\^{}2-\textgreater k(t) has kernel k(t)(-t,1). This supplies the exact comparison relevant to the note, without replacing the manuscript source.
 
 SA14's original-field generic argument and the manuscript's sans partie fixe.
 
-High:\allowbreak{} hypotheses and indicated proof or counterexample checked.
+High: hypotheses and indicated proof or counterexample checked.
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[Formal functions for proper Noetherian morphisms (Stacks tag 02OC)]
 \label{proposition-h0a2-1-55}
 For a proper morphism of noetherian schemes and a coherent sheaf, completed higher direct images agree with formal higher direct images and inverse limits of the thickening cohomology.
 \end{proposition}
@@ -542,19 +576,24 @@ This is a special case of \ref{coherent-theorem-formal-functions}.
 \begin{proof}
 No additional reconstruction beyond the explicit standing conventions.
 
-EGA~III 4.1.5 identifies the three canonical maps \(\widehat{R^if_*F}\to R^i\widehat f_*\widehat F\to\varprojlim R^if_{m*}F_m\) as topological isomorphisms. The morphism, coherent sheaf and closed inverse-image subset on 58:\allowbreak{}30 match its setup. EGA~III 4.1.6 explains the inverse-limit map and its topology. This is a reference with hypotheses matched, not an assertion for a nonproper map.
+EGA~III 4.1.5 identifies the three canonical maps \(\widehat{R^if_*F}\to R^i\widehat f_*\widehat F\to\varprojlim R^if_{m*}F_m\) as topological isomorphisms. The morphism, coherent sheaf and closed inverse-image subset on 58:30 match its setup. EGA~III 4.1.6 explains the inverse-limit map and its topology. This is a reference with hypotheses matched, not an assertion for a nonproper map.
 
 EGA III 4.1.5--4.1.6.
 
-High:\allowbreak{} hypotheses and indicated proof or counterexample checked.
+High: hypotheses and indicated proof or counterexample checked.
 \end{proof}
 
-\section{\#SAT modulo $p$ and Artin–Mazur height, after Katz and Stienstra}
+\section{\#SAT modulo p and Artin–Mazur height, after Katz and Stienstra}
 \label{section-sat-modulo-p-and-artin-mazur-height-afte-6}
 
-\begin{proposition}[The precise first-order statement]
+\noindent
+Results library, Chapter 166. This chapter studies the Artin–Mazur height of smooth Calabi–Yau hypersurfaces presented by arithmetic circuits and relates height strata to modular Boolean counting. Results 166.20 and 166.21 give height-two tests, while 166.29 and 166.32 collect the space and time bounds for exact height; separate results treat odd theta characteristics and specialization of orbit-separating equations. The geometric inputs include Katz (1972), Stienstra (1987), and van der Geer and Katsura (2003), with arithmetic-circuit input from Hesse, Allender, and Barrington (2002). It extends the Stacks chapters Cohomology of Schemes, Crystalline Cohomology, and Picard Schemes of Curves, and uses Cayley–Hamilton from Commutative Algebra. It continues the linked Counting Varieties and Closing Up PVSNP library results, whose cited units lie outside this supplied range; missing construction data are identified in the affected rows.
+
+\begin{proposition}[First variation of coherent Frobenius]
 \label{proposition-prop-correct-first-variation}
-The linearized coherent Frobenius is the bundle map
+\emph{In its source, before it:} Throughout this section, characters refer to coordinate pullback.
+
+In characteristic two, let \(X_u=V(H+uF)\subset\mathbb P^{r-1}\) be the degree-\(r\) hypersurface family over the parameter curve \(U\) used in the source, let \(E\) be its top coherent-cohomology line with reciprocal-monomial frame \(e\), and put \(c=[z_1\cdots z_r]F\), with \([z_1\cdots z_r]H=0\). Let \(F_U\) and \(F_k\) denote absolute Frobenius on the base and its ground field, respectively. The linearized coherent Frobenius is the bundle map
 \[\varphi:F_U^*E\longrightarrow E,\qquad
  \varphi(1\otimes e)=uc\,e.\]
 Its derivative at \(u=0\) in this frame and parameter is \(c\);
@@ -589,9 +628,9 @@ By contrast, the differential of absolute base Frobenius
 \(u\mapsto u^2\) is zero. These are different operations.
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[The coherent Frobenius scalar and point-count congruence]
 \label{proposition-prop-scalar}
-For a degree-\(d\) hypersurface as above, \(H^{d-2}(X,\mathcal O_X)\) is one-dimensional over \(\mathbb F_p\). On the basis induced by the reciprocal monomial \((x_1\cdots x_d)^{-1}\), absolute Frobenius acts by \(h_p(F)\). Moreover
+Let \(p\) be prime and let \(X=V(F)\subset\mathbb P^{d-1}_{\mathbb F_p}\) be the smooth degree-\(d\) hypersurface defined by a homogeneous polynomial \(F\) in \(d\ge3\) variables; write \(h(X)\) for its top Artin--Mazur formal-group height, allowing \(\infty\). Put \(h_p(F)=[(x_1\cdots x_d)^{p-1}]F^{p-1}\in\mathbb F_p\). Then \(H^{d-2}(X,\mathcal O_X)\) is one-dimensional over \(\mathbb F_p\). On the basis induced by the reciprocal monomial \((x_1\cdots x_d)^{-1}\), absolute Frobenius acts by \(h_p(F)\). Moreover
 \[\#X(\mathbb F_p)\equiv1+(-1)^d h_p(F)\pmod p.\]
 \end{proposition}
 
@@ -612,11 +651,16 @@ For an exponent \(m\), \(\sum_{a\in\mathbb F_p}a^m\) is zero when \(m=0\), zero 
 The affine cone satisfies \(A=1+(p-1)\#X(\mathbb F_p)\), hence the claimed congruence. It has a plus sign when \(d\) is even, and also in characteristic two. Keeping track of this parity is necessary when a counting construction identifies its scalar with a prescribed residue.
 \end{proof}
 
-\section{explicit equations, bounded excess, heights as counting problems}
-\label{section-explicit-equations-bounded-excess-height-7}
+\section{Explicit equations, bounded excess, and heights as counting problems}
+\label{section-explicit-equations-bounded-excess-and-he-7}
 
-\begin{lemma}[Odd-prime normalization]
+\noindent
+Results library, Chapter 513. Results 513.1 and 513.14 encode Boolean witness counts in coherent Frobenius and explicit cubic varieties. The all-heights construction 513.54 supplies the seeds for the exact-height and threshold complexity theorems 513.63 and 513.74. Sparse algorithms 513.16,513.82 and 513.96 distinguish bounded degree excess in an actual input ideal from the weaker assertion that its saturation defines the desired variety. The supplied arguments use the counting constructions of Valiant (1979), the finite-field construction of Shoup (1990), and the matrix-space methods attributed to Kiefer (2020). The geometric background lies in the Stacks chapters The Trace Formula, Cohomology of Schemes, Commutative Algebra and Varieties; 513.37 is a checked specialization of 03V0, while 513.92 corrects an erroneous placement at 06AA in Morphisms of Schemes. This chapter complements the finite-field algorithmic questions of chapter 92, and the final support and projection bounds explain limits and alternatives to compact equation presentations.
+
+\begin{lemma}[Diagonal coefficient of the tagged normalization]
 \label{lemma-lem-normalization}
+Let \(\Phi\) be the retained width-three Boolean CNF with all primary variables declared and \(S\) satisfying assignments. For each variable-clause incidence \((i,f)\) introduce two variables \(z_{if,0},z_{if,1}\). Let \(P_f\) be the sum, over satisfying assignments \(a\) on the scope of clause \(f\), of \(\prod_{i\in\operatorname{scope}(f)}z_{if,a_i}\). Put \(Q_i=\prod_{f\ni i}z_{if,0}+\prod_{f\ni i}z_{if,1}\), \(P=\prod_fP_f\prod_iQ_i\) and \(Z=\prod_{(i,f)}z_{if,0}z_{if,1}\). Empty products are one, so an unused variable contributes the factor two. Coefficient notation \([M]F\) means the coefficient of monomial \(M\) in \(F\). Write \(b\) for the number of incidence coordinates, so \(P\) has degree \(b\) and \(Z\) is their product. Over the integers put \(G_\Phi=-Pt_1^{p-1}+Z\sum_{j=2}^{p-1}t_j^{p-1}\), a degree-\(u\) polynomial in \(u=b+p-1\) variables; the sum is empty at \(p=2\). Write \(G=G_\Phi\) and \(h_p(G)=[(Zt_1\cdots t_{p-1})^{p-1}]G^{p-1}\) reduced modulo \(p\).
+
 For \(G\) in [eq:normalization],
 \[h_p(G)=[(Zt_1\cdots t_{p-1})^{p-1}]G^{p-1}=S\quad\text{in }\mathbb F_p.\]
 \end{lemma}
@@ -628,6 +672,8 @@ Each tag occurs in just one summand, with exponent \(p-1\). Its target exponent 
 
 \begin{theorem}[Explicit stabilization]
 \label{theorem-thm-stabilizer}
+For a homogeneous degree-\(a\) polynomial \(H\) in exactly \(a\) variables, write \(h_p(H)=[(\prod_i x_i)^{p-1}]H^{p-1}\). On a smooth degree-\(d\) hypersurface in \(\mathbb P^{d-1}\) the top coherent line is \(H^{d-2}(X,\mathcal O_X)\); over a general base its Frobenius map is semilinear. All coefficient identities in this statement are polynomial identities over the stated base algebra, so their specialization is compatible with base change.
+
 Let \(R\) be an \(\mathbb F_p\)-algebra, let \(G\in R[x_1,\ldots,x_u]\) be homogeneous of degree \(u\ge1\), and let \(Q\) be a positive multiple of \(p\) such that \(Q\ge u+2\). Set \(m=Q-1\) and \(d=Q+1=m+2\). In \(d\) variables define
 \begin{align}
 A_G&=G(x_1,\ldots,x_u)\prod_{i=u+1}^{m}x_i+x_1^m,\\
@@ -660,6 +706,8 @@ Distinct monomials of \(G\) go to distinct monomials after multiplication by \(y
 
 \begin{lemma}[Katz's line in the hypersurface sequence]
 \label{lemma-lem-coherent}
+Let \(R\) be an \(\mathbb F_p\)-algebra, \(X\subset\mathbb P^{d-1}_R\) the indicated relative smooth hypersurface, and \(\pi:X\to\operatorname{Spec}R\) its structure map. The top coherent line is \(R^{d-2}\pi_*\mathcal O_X\). Set \(h_p(F)=[(v_1\cdots v_d)^{p-1}]F^{p-1}\in R\); the displayed Laurent class uses the standard affine cover of projective space and the connecting map of the hypersurface exact sequence.
+
 Let \(F\) be a degree-\(d\) homogeneous equation in \(d\ge3\) variables \(v_1,\ldots,v_d\), defining a smooth hypersurface \(X\) over an \(\mathbb F_p\)-algebra as in Theorem~\ref{theorem-thm-stabilizer}. The top coherent line is trivialized, compatibly with base change, by the class corresponding to
 \[e=(v_1\cdots v_d)^{-1}\in H^{d-1}(\mathbb P^{d-1},\mathcal O(-d)).\]
 Absolute Frobenius sends \(e\) to \(h_p(F)e\); on a general base this means \(ce\mapsto c^p h_p(F)e\).
@@ -684,8 +732,10 @@ Only a numerator monomial with every exponent \(p-1\) survives the Laurent quoti
 On each geometric fibre, \(H^0(\mathcal O_X)\) is the ground field, so the fibre is connected. A smooth scheme is regular, and intersecting irreducible components would make a local ring have more than one minimal prime. Its irreducible components are thus disjoint; connectedness makes the fibre integral. Adjunction gives \(\omega_X\simeq\mathcal O_X\).
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[Equal geometric invariants with different Frobenius scalars]
 \label{proposition-prop-coarse-invariant-collision}
+The top scalar is that of \(p\)-power Frobenius on the one-dimensional \(H^{d-2}(X,\mathcal O_X)\) for a smooth degree-\(d\) hypersurface \(X\subset\mathbb P^{d-1}_{\mathbb F_p}\). Geometric Betti numbers use a prime \(\ell\ne p\), and the polarization is \(\mathcal O_X(1)\). The Boolean circuit hypersurfaces encode the exact satisfying-assignment count modulo \(p\) and have \(d\) polynomially bounded in the circuit description at fixed \(p\).
+
 At every prime \(p\) there is an explicit smooth projective family over \(\mathbb A^1_{\mathbb F_p}\) whose top coherent Frobenius scalar is its parameter \(a\), while its dimension, degree, polarized Hilbert polynomial, all Chern numbers, all geometric \(\ell\)-adic Betti numbers, and the dimensions of all coherent groups \(H^i(\mathcal O)\) are constant. None of these invariants, separately or together, determines the scalar. On the circuit hypersurfaces of Theorem~[thm:main], each of these numerical data has a polynomial-time description or evaluation in the input length.
 \end{proposition}
 
@@ -698,6 +748,8 @@ The hypersurface sequence proves this identity and fixes the coherent dimensions
 
 \begin{proposition}
 \label{proposition-prop-ff-coherent-limit}
+Here \(S\) denotes the number of satisfying assignments of the declared Boolean formula used to construct the varying-field curve. The based coherent Frobenius is the absolute characteristic-two Frobenius on \(H^1(C,\mathcal O_C)\), together with the specified basis; its square is the \(q\)-power operator when \(q=4\). The supplied proof compares two formulas with two declared variables, one clause, field \(\mathbb F_4\), degree parameter \(D_0=25\) and genus \(12\).
+
 On the varying-field curve family just constructed, the field, genus, and complete based coherent Frobenius operator do not determine \(S\) modulo any integer \(m>1\). This remains true when the operator is represented by the displayed index rule with binary parameters \(g,q\) rather than by an expanded matrix.
 \end{proposition}
 
@@ -708,6 +760,8 @@ Use two declared variables and one clause. The formulas \(x_1\) and \(x_1\vee x_
 
 \begin{proposition}[The coherent coefficient and point count]
 \label{proposition-sp-prop-ci-coefficient}
+Let \(g_1,\ldots,g_c\in\mathbb F_p[x_0,\ldots,x_N]\) be a homogeneous regular sequence of positive degrees with sum \(N+1\), defining a smooth geometrically integral complete intersection \(X\subset\mathbb P^N\) of dimension \(n=N-c\ge1\). Put \(I_X=(g_1,\ldots,g_c)\) and \(C(g)=[(x_0\cdots x_N)^{p-1}](g_1\cdots g_c)^{p-1}\). For any other \(c\)-tuple \(u\) of the same total degree, \(C(u)\) is defined by the identical coefficient formula. The coherent Frobenius scalar \(\alpha\) is the scalar of the \(p\)-power map on \(H^n(X,\mathcal O_X)\).
+
 The structure-sheaf cohomology of \(X\) is \(\mathbb F_p\) in degrees \(0,n\) and
 zero in intermediate degrees. With its Koszul residue generator,
 Frobenius on \(H^n(X,\mathcal O_X)\) has scalar \(\alpha=C(g)\), and
@@ -734,7 +788,7 @@ the coefficient with exponent \(-p k^{(i)}+k^{(j)}\) in
 
 For the point count, expand the cone indicator
 \(\prod_i(1-g_i^{p-1})\). Every surviving monomial under summation on
-\({\mathbb F_p}^{N+1}\) has each exponent a positive multiple of \(p-1\) and therefore
+\(\mathbb F_p^{N+1}\) has each exponent a positive multiple of \(p-1\) and therefore
 total degree at least \((N+1)(p-1)\). Only the full product reaches this
 degree; its surviving exponent vector is exactly \((p-1,\ldots,p-1)\).
 The cone count is consequently \((-1)^{c+N+1}\alpha\) modulo \(p\).
@@ -742,11 +796,16 @@ Since the cone count is \(1+(p-1)\#X(\mathbb F_p)\), the projective count is
 \(1+(-1)^{N-c}\alpha\) modulo \(p\).
 \end{proof}
 
-\section{Bounded division on Hecke orbits Corrected reductions, explicit transport, and the split eightfold family}
+\section{Bounded division on Hecke orbits: corrected reductions, explicit transport, and the split eightfold family}
 \label{section-bounded-division-on-hecke-orbits-correct-8}
 
-\begin{proposition}[MR1--MR3: input regularity and presentation]
+\noindent
+Results library, Chapter 192. This chapter studies uniform effective representatives of rational Hodge classes in polarized abelian families and their Hecke orbits. The closed-locus criterion 192.2, polynomial Weil projector 192.10, and explicit transport estimates separate the algebraic parameter-space argument from the numerical bounds it uses. Results 192.26–192.34 construct an explicit cap for the split Eisenstein eightfold family from Severn’s supplier data, while 192.36–192.38 give an equidistribution criterion and exact degree, height and saturation calculations. The arguments use Kollár (2018) for bounded-degree Chow spaces, Severn’s 2026 construction, and the conductor-height formula identified in 192.37; missing bibliographic or defining data are recorded in the affected units. The chapter extends the Stacks treatments of Chow Homology, Weil Cohomology Theories, Cohomology of Schemes, Varieties, Duality for Schemes, and Chow Homology and Chern Classes through its cycle loci, regularity, duality and projector calculations. It continues the detector and degree questions of Chapters 189–191 with explicit Hecke transport and bounded division.
+
+\begin{proposition}[Explicit regularity and a presentation for the genus-three seed]
 \label{proposition-mr}
+Let \(C\) be the smooth genus-three curve in the input construction, \(X=\operatorname{Jac}(C)\) with principal polarization \(\Theta\), \(L=3\Theta\), and \(i:X\hookrightarrow\mathbf P^{26}\) the resulting embedding. Let \(Z\) be the union of the thirteen disjoint translated Abel--Jacobi curves used there, and set \(F=I_Z\otimes\mathcal O_X(\Theta)\). For a curve, subscheme or sheaf on \(X\), \(P(t)\) means its Euler characteristic after twisting by \(tL\); regularity is Castelnuovo--Mumford regularity after pushforward along \(i\).
+
 With this normalization,
 \[P_C(t)=9t-2,\qquad P_Z(t)=117t-26,\qquad
  P_F(t)=27t^3+27t^2-108t-12.\]
@@ -780,15 +839,15 @@ Finally \(i_*\mathcal O_X\) is \(4\)-regular. For \(j\ge2\) the sequence [eq:inp
 It factors through the section map in [eq:inputpresentation] at twist \(448L\). This proves the remaining vanishing and hence \(449\)-regularity.
 \end{proof}
 
-\begin{proposition}[M7: explicit output regularity]
+\begin{proposition}[Explicit regularity of the sixfold sheaf]
 \label{proposition-m7}
-The sheaf \(E\) is \(112\)-regular with respect to \(H\). More strongly, if
+Let \(C\) be the nonhyperelliptic genus-three curve in the prescribed \(d=12\) construction, let \(X=J(C)\) with principal theta class \(\Theta\), and put \(A=X_x\times\widehat X_\alpha\) and \(H=3(\Theta_x+\Theta_\alpha)\). On \(Y=X_y\times A\), let \(D_1,D_2\) be the prescribed unions of thirteen translated Abel--Jacobi curves in the \(y\) and \(y+x\) coordinates, and let \(\mathcal L\) be the line bundle of that construction. With \(\pi:Y\to A\), put \(\mathcal M=\mathcal L I_{D_1}I_{D_2}\) and \(E=(R\pi_*\mathcal M)^\vee[-1]\), the rank-\(96\) ordinary sheaf supplied by the construction. The sheaf \(E\) is \(112\)-regular with respect to \(H\). More strongly, if
 \(m\ge1\) is an integer and \(L\) is a line bundle such that
 \(c_1(L)-112m^2H\) is nef, then
 \begin{equation}
  H^i(A,[m]^*E\otimes L)=0\qquad(i>0).
 \end{equation}
-The assertion allows arbitrary numerically trivial factors in \(L\).
+The assertion allows arbitrary numerically trivial factors in \(L\). Here \([m]\) is multiplication by \(m\) on \(A\), and \(112\)-regularity means \(H^i(A,E((112-i)H))=0\) for all \(i>0\).
 \end{proposition}
 
 
@@ -1368,11 +1427,18 @@ This is a limitation of the proof input, not a counterexample
 to uniform primitive period detection.
 \end{proof}
 
-\section{inertia characters, Frobenius ranks, good reduction, PD triples and their automorphisms}
-\label{section-inertia-characters-frobenius-ranks-good--10}
+\section{Divided-power triples, inertia characters and Frobenius monodromy}
+\label{section-divided-power-triples-inertia-characters-10}
 
-\begin{lemma}[A cyclic cover converts a negative-cohomology class into a restriction kernel]
+\noindent
+Results library, Chapter 229. This chapter relates divided-power triples, finite-level inertia characters of Barsotti–Tate groups, and Frobenius unit local systems in positive characteristic. The exact three-power elliptic range is given in 229.167 and the minimal-cyclotomic comparison bound in 229.324, alongside higher-ramification constructions and obstructions. Hypersurface monodromy appears in 229.176 and 229.186, while 229.330, 229.335, 229.546, 229.554 and 229.762 treat surface ranks and full images in the specified polarization families. The proofs use the source Fontaine comparison dictionary, generic-Hom bounds of Bondarko (2006), Tate torsion uniformization (1995), and the transvection classification of Kantor–Seress (2001), with precise source locators retained in the affected units. The chapter extends the Stacks project chapters Commutative Algebra, Divided Power Algebra, Crystalline Cohomology, Étale Cohomology, Fundamental Groups of Schemes, Algebraic Curves, Varieties, More on Morphisms and Duality for Schemes through the particular tag inputs recorded in its rows. Its cross-references continue the library companion results; source dependencies outside this package are explicitly marked. The missing initial B.4 comparison class, absent certificate artifacts and the explicit arbitrary-field projection fault in 229.161 are recorded at their affected statements.
+
+\begin{lemma}[A cyclic cover creates a coherent restriction kernel]
 \label{lemma-lem-a-cyclic-coherent-kernel}
+The relative spectrum uses the displayed graded \(\mathcal O_R\)-algebra, whose multiplication is explicitly determined by \(b\). The pullback hyperplane class is \(A=\pi^*L\), and all displayed cohomology groups are coherent sheaf cohomology over \(k\).
+
+Source-authored status: Proved; independently audited.
+
 Let \(R\) be a smooth projective geometrically connected \(n\)-fold over an
 algebraically closed field \(k\) of characteristic \(p\), let \(L\) be very
 ample, and suppose
@@ -1439,8 +1505,12 @@ same component is \(a\) times the identity; the contribution from
 sections form a nonempty open, since \(y\) itself is smooth.
 \end{proof}
 
-\begin{lemma}[Uniform negative-twist bounds on the constructed surfaces]
+\begin{lemma}[Uniform negative-twist vanishings on the constructed root-cover surfaces]
 \label{lemma-lem-oc-surface-uniform-negative-bounds}
+The construction starts with the degree-\((p+1)\) Raynaud surface \(f:S\to C\), its ample generated line bundle \(L=\mathcal O_S(pE)\otimes f^*N\), and the multiroot cover \(\rho:X\to S\) of unit 5, with \(A=\rho^*L\). The exact seed of units 27 and 42 is the smooth projective model \(C:y^p-y=x^{hp-1}\), where \(h=8\) for \(p=2\) and \(h=p^2-2\) otherwise; putting \(d=(p-1)h-2\), one has \(N=\mathcal O_C((d/(p+1))P_\infty)\). In the proof \(\psi:S\to\mathbf P_C(V)\) is the cyclic cover and \(V\) the Tango extension with quotient \(N^{p+1}\).
+
+Source-authored status: Proved; independently audited by the root and reduction-descent agents.
+
 For the very ample surface \((X,A)\) constructed in
 Theorem~\ref{theorem-thm-oc-surface-coherent-counterexample} in characteristic \(p\), one has
 \[H^1(X,A^{-r})=0\quad(r\geq p^2-p),\qquad
@@ -1481,8 +1551,14 @@ For the multiroot cover, its algebra is the sum of \(L^{-\sum a_i}\). Projection
 The residue targets on each \(D_i\) are negative powers of an ample line bundle, so have no sections. Each displayed space equals the corresponding untwisted logarithmic-free one-form space, which vanishes in the asserted range. This proves both bounds on \(X\).
 \end{proof}
 
-\begin{lemma}
+\begin{lemma}[Twisted twice-theta sections and the genus-two Gauss map]
 \label{lemma-lem-ppav-theta-preliminaries}
+\emph{In its source, before it:} We work in this subsection over an algebraically closed field \(k\) of characteristic two. All jet maps in this subsection are \(k\)-linear evaluation maps.
+
+The source setup is the smooth genus-two theta curve \(i:C\hookrightarrow A=\operatorname{Jac}(C)\) with symmetric theta divisor \(\Theta=i(C)\). Write \(\Theta_a=\Theta+a\); the proof uses \(\mathcal O_A(\Theta_a)=\mathcal O_A(\Theta)\otimes P_{-a}\) as its exact convention for \(P_a\). The chosen symmetric Abel--Jacobi embedding satisfies \(i(\iota c)=-i(c)\).
+
+Source-authored status: Proved under stated hypotheses
+
 Every line bundle \(\mathcal O_A(2\Theta)\otimes P_a\) is globally generated
 and has no positive-degree cohomology. The system \(|2\Theta|\) separates
 two distinct points \(x,y\) whenever \(y\ne -x\).
@@ -1541,8 +1617,12 @@ map. This map has degree two and is finite and surjective onto
 quotient is needed.
 \end{proof}
 
-\begin{theorem}[Full coherent restriction fails even for smooth degree-one sections]
+\begin{theorem}[An explicit coherent restriction counterexample in every characteristic]
 \label{theorem-thm-a-coherent-restriction-false}
+The retained result constructs a nonzero coherent restriction kernel; the source banner's refutation refers to the unrestricted A.1 assertion. All projective-bundle conventions, auxiliary bundles and the cyclic-cover equation are specified in the supplied proof.
+
+Source-authored status: Refuted in the unrestricted form; complete counterexamples below.
+
 For every prime \(p\) there is a smooth projective connected
 sixfold \(X\subset\mathbf P^r_k\), over an algebraically closed
 field \(k\) of characteristic \(p\), and a smooth hyperplane section
@@ -1647,7 +1727,7 @@ its restriction has smooth zero divisor. The cone equations
 and \(y^q=B\) now specify \(X\) and \(Y=(y=0)\) completely.
 The preceding lemma supplies the asserted nonzero kernel.
 
-The retained program \path{code/coherent_restriction_counterexample.py}
+The retained program \texttt{code/coherent\_restriction\_counterexample.py}
 checks the apolar functional against every relevant monomial
 incidence relation for \(p=2,3,5,7,11,13\), checks the exact
 characteristic-two rank \(34\), and checks the cyclic
@@ -1656,8 +1736,12 @@ the all-prime proof and generic smoothness are proved above,
 not inferred from finite samples.
 \end{proof}
 
-\begin{lemma}[A numerical differential bound for the explicit surface]
+\begin{lemma}[An explicit one-form bound for the characteristic-two root-cover surface]
 \label{lemma-lem-oc-explicit-differential-bound}
+The source surface uses the p=2 seed of units 27 and 42: a genus-seven curve with \(\deg N=2\), the tame cubic ruled-surface cover \(S\), and \(L=\mathcal O_S(2E)\otimes f^*N\). The map \(\rho:X\to S\) is the simultaneous ninth-root cover along the stated 556 smooth branch curves, and \(A=\rho^*L\); their simple-normal-crossing and no-triple-intersection properties are retained.
+
+Source-authored status: Proved; independently audited by the root and reduction-descent agents.
+
 For the characteristic-two surface \(X\) and hyperplane bundle \(A\) of
 Corollary~\ref{lemma-cor-oc-surface-exact-degrees},
 \[h^0(X,\Omega_X^1)\leq591\cdot9^{556}.\]
@@ -1669,7 +1753,7 @@ Retain the maps \(X\xrightarrow{\rho}S\xrightarrow{\psi}P\xrightarrow{\pi}C\) fr
 \(\psi\) is the tame cubic cover of \(P=\mathbf P_C(E)\), branched at the disjoint smooth curves \(E_0\) and \(G\); \(g(C)=7\), \(\deg N=2\), \(\det E=N^3\), and
 \(M=\mathcal O_P(-1)\otimes\pi^*N^2\).
 A tame root cover with simple normal-crossing branch divisor \(D\) has
-\[\Omega^1_{\rm cover}\ \lhook\joinrel\longrightarrow
+\[\Omega^1_{\rm cover}\ \hookrightarrow
                 \text{pullback of }\Omega^1_{\rm base}(\log D).\]
 This can be checked at every point directly: if a branch parameter \(s\) is replaced by \(u\) with \(u^q=s\), then \(ds/s=q\,du/u\) and \(q\) is invertible. At a double intersection use the two branch parameters; away from the branch the cover is étale. Thus the asserted inclusion is an inclusion of locally free sheaves and needs no statement about wild logarithmic covers.
 
@@ -1700,8 +1784,14 @@ Each summand is at most \(h^0(S,\Omega_S^1(\log\sum D_i))\): multiplication by a
 There are exactly \(9^{556}\) summands, proving the stated numerical bound.
 \end{proof}
 
-\begin{lemma}
+\begin{lemma}[Three distinct points impose independent three-theta values]
 \label{lemma-lem-ppav-three-distinct-values}
+\emph{In its source, before it:} We work in this subsection over an algebraically closed field \(k\) of characteristic two. All jet maps in this subsection are \(k\)-linear evaluation maps.
+
+The smooth-theta setting is the nonproduct principal abelian surface with a smooth irreducible genus-two symmetric theta curve over the geometric base used in unit 36. Theta translates use the same convention \(\Theta_a=\Theta+a\).
+
+Source-authored status: Proved under stated hypotheses
+
 In the smooth-theta case, any three distinct points of \(A\) impose three
 independent value conditions on \(H^0(A,3\Theta)\).
 \end{lemma}
@@ -1721,8 +1811,12 @@ then vanishes at \(P_1,P_2\) and not at \(P_3\). Repeating with each
 point in the third position proves the assertion.
 \end{proof}
 
-\begin{theorem}[Full coherent hyperplane restriction fails on smooth surfaces in every characteristic]
+\begin{theorem}[Coherent hyperplane restriction kernels on surfaces in every positive characteristic]
 \label{theorem-thm-oc-surface-coherent-counterexample}
+The seed is the smooth projective model of \(y^p-y=x^{hp-1}\) with \(h=8\) for \(p=2\) and \(h=p^2-2\) otherwise. With \(d=(p-1)h-2\) and \(N=\mathcal O_C((d/(p+1))P_\infty)\), units 27 and 42 construct the Tango extension and degree-\((p+1)\) Raynaud surface \((S,L)\). Unit 5 gives the simultaneous \(q\)th-root cover and \(A=\rho^*L\).
+
+Source-authored status: Proved; independently audited by the root and reduction-descent agents.
+
 For every prime \(p\), there is a smooth projective connected surface
 \(X\subset\mathbf P^r_k\) over an algebraically closed field \(k\) of characteristic \(p\) and a smooth hyperplane section \(Y\) such that
 \[\ker\bigl(H^1(X,\mathcal O_X)\longrightarrow H^1(Y,\mathcal O_Y)\bigr)\ne0.\]
@@ -1743,8 +1837,12 @@ identifies the restriction kernel with \(H^1(X,A^{-1})\), which is nonzero. This
 For a fully specified generic choice, first carry out the Artin--Schreier, Tango, and degree-\(p+1\) constructions over \(\overline{\mathbf F_p}\). Choose any basis of \(H^0(S,L^q)\) and apply an invertible matrix of independent indeterminates to it. Work over the algebraic closure of that rational function field. Changing the initial basis only makes an invertible linear change in the independent generic matrix coordinates, so this generic construction is unambiguous up to that change of coefficient field coordinates. The resulting basis lies in the nonempty open set of transverse bases used in the root-cover lemma. A further generic linear combination of the displayed embedding sections specifies \(Y\). Thus all covers, their exponents, and the required open conditions are fixed by finite equations and generic coefficients.
 \end{proof}
 
-\begin{lemma}[The exact coherent degree threshold in characteristic two]
+\begin{lemma}[The exact coherent restriction threshold for an explicit characteristic-two surface]
 \label{lemma-cor-oc-surface-exact-degrees}
+Start with the cubic Raynaud surface \(f:S\to C\) of unit 42 and its ample generated \(L\). The root cover is the simultaneous ninth-root cover of a general basis of \(H^0(S,L^9)\), with \(A=\rho^*L\), as in unit 5. The field is algebraically closed of characteristic two. The proof's \(E\) is the Tango extension on \(C\) and \(\psi:S\to\mathbf P_C(E)\) the cubic cover.
+
+Source-authored status: Proved; independently audited by the root and reduction-descent agents.
+
 In characteristic \(2\), the preceding construction can be taken with
 \[C:\ y^2+y=x^{15},\qquad g(C)=7,\qquad
  N=\mathcal O_C(2P_\infty),\qquad \ell=3,\qquad q=9.\]
@@ -1788,8 +1886,10 @@ For the root cover, projection formula gives
 Only \(d=1\) and the unique all-zero tuple contribute, giving dimension one; for \(d\geq2\) the group is zero. Every smooth hypersurface section \(Y_d\in|A^d|\) is connected, so the same exact sequence as in Theorem~\ref{theorem-thm-oc-surface-coherent-counterexample} identifies this group with the restriction kernel. The \(6+556\) sections from the root-cover lemma give the asserted projective embedding.
 \end{proof}
 
-\begin{lemma}[The required jet separation]
+\begin{lemma}[Cubic powers separate jets and give nodal discriminants]
 \label{lemma-lem-cubic-power-jets}
+Source status: Proved under stated hypotheses
+
 If \(L\) is very ample on a smooth variety, \(L^3\) separates second
 jets at one point and first jets at two distinct points.
 On a smooth projective surface its complete linear system has an irreducible
@@ -1827,8 +1927,10 @@ positive-dimensional locus, so belongs to the codimension-two
 locus just described.
 \end{proof}
 
-\begin{lemma}[The degree-one jet exception is small]
+\begin{lemma}[Small-degree jet separation on the fixed product surface]
 \label{lemma-lem-product-small-degree-jets}
+Source status: Proved under stated hypotheses
+
 On the fixed product, \(L^e\) for \(e\ge2\) separates second jets at
 one point and first jets at any two distinct points.
 For \(L\) itself, second jets are separated at a point
@@ -1836,6 +1938,7 @@ For \(L\) itself, second jets are separated at a point
 For every \(Q\ne P\), the joint first-jet evaluation has rank at
 least five; for fixed \(P\), rank six fails only on the two fibres
 through \(P\) and a finite set of other points.
+The fixed surface is \(X=E\times E\) for \(E:Y^2Z+XYZ+X^3+Z^3=0\) over \(\mathbf F_2\), with \(L=\mathcal O_E(3O)\boxtimes\mathcal O_E(3O)\) and its Segre embedding. The geometric calculations are taken over an algebraic closure.
 \end{lemma}
 
 
@@ -1886,8 +1989,10 @@ basis of \(S_{P_1}\) beginning with \(e_{P_1}\) shows
 again of dimension one. This proves all stated rank bounds.
 \end{proof}
 
-\begin{lemma}[Jet bounds for arbitrary ordinary cubic factors]
+\begin{lemma}[Uniform jet separation and nodal discriminants for ordinary products]
 \label{lemma-lem-ordinary-product-uniform-jets}
+Source status: Proved under stated hypotheses
+
 Let \(X=E_1\times E_2\) with both elliptic curves ordinary in
 characteristic two and \(L=\mathcal O_{E_1}(3O)\boxtimes
 \mathcal O_{E_2}(3O)\). The conclusions of
@@ -1895,6 +2000,7 @@ Lemma~\ref{lemma-lem-product-small-degree-jets} hold on \(X\).
 In addition, the singular-curve discriminant of \(|L|\) is
 irreducible with a general one-node member, and its general
 member is ordinary.
+The referenced jet conclusions are: \(L^e\) for \(e\ge2\) separates second jets at one point and first jets at two distinct points; \(L\) separates second jets where neither elliptic coordinate is a flex; joint first jets at distinct points have rank at least five, and for a fixed first point rank six fails only on the two fibres through it and a finite further set.
 \end{lemma}
 
 
@@ -1933,8 +2039,11 @@ The irreducible discriminant thus contains an ordinary point,
 and its ordinary open is nonempty and dense.
 \end{proof}
 
-\begin{lemma}[The two-jet exceptional set has finite fixed fibres]
+\begin{lemma}[Fixed-point theta incidence and two-point jet finiteness]
 \label{lemma-cor-all-theta-fixed-point-jets-candidate}
+Source status: Proved under stated hypotheses
+
+{{[}Proved; complete independent proof audits passed.{]}}
 In Theorem~[thm:ppav-three-theta-jets], the fixed-point
 finiteness assertion holds for every smooth-theta abelian
 surface in characteristic two, whether ordinary or not.
@@ -1943,6 +2052,7 @@ Explicitly, for each fixed \(P\in A(k)\) the set
 is finite. Consequently the first jets at \(P,Q\) have full
 rank six for all but finitely many \(Q\) on every prescribed
 integral ample curve.
+The cited first-jet system uses \(L=\mathcal O_A(3\Theta)\) and \(W=H^0(A,L)\) of dimension nine, with the symmetric smooth theta convention over an algebraically closed field of characteristic two. Its two-point map is \(W\to L_P\otimes\mathcal O_{A,P}/\mathfrak m_P^2\oplus L_Q\otimes\mathcal O_{A,Q}/\mathfrak m_Q^2\). The earlier theorem's rank statements apply without an ordinarity hypothesis.
 \end{lemma}
 
 
@@ -1957,8 +2067,12 @@ by the lemma, while the right-hand curve has class
 then exactly part two of the cited two-jet theorem.
 \end{proof}
 
-\begin{lemma}[An acyclic summand and a determinant curve]
+\begin{lemma}[The determinant curve of the toral quotient bundle]
 \label{lemma-lem-de-a3-positive-determinant-curve}
+Work over an algebraically closed field of characteristic two. A mixed surface has \(2\)-rank one; positive ordinary polarization index means positive length of the cokernel of the polarization on its rank-one \(\mathbf Z_2\) Tate module. The normalized toral lift satisfies \(e^2=e\). For a bundle \(H\) and section \(s\), the coherent Frobenius operator on \(H^2(H^{-1})\) is the Frobenius pullback followed by multiplication by \(s\). The notation \(\ker(s,es)\) means the common kernel of the two Serre-dual section functionals. In the two-bundle setting, \(T=B^{(2)}\), \(L=H^{(2)}\), \(H=M^{3d}\) is ample with positive ordinary index, and \(b=h^0(B,H)\). The toral summands of \(F_{B/k,*}H\) are rank-two bundles \(E_0,E_1=E_0\otimes P\), where \(P\) is the nontrivial two-torsion line bundle in \(\operatorname{Pic}^0(T)(k)\). Their \(L\)-valued alternating Cartier pairings are denoted by \(\beta\); \(P\) is acyclic and the bundles are globally generated, with \(\det E_i=L\), \(h^0(E_i)=c_2(E_i)=b/2\) and no higher cohomology. In the last clause, sharpness means that the global Cartier contraction defined by \(s=s_0+s_1\) has kernel and cokernel of dimension two, as used explicitly in the proof.
+
+Source-authored status (retained verbatim): ``Proved; complete independent root and reduction/descent proof and source audits passed.''
+
 Keep the preceding notation. A general pair
 \(s_0\in H^0(E_0)\), \(s_1\in H^0(E_1)\) has disjoint finite
 local-complete-intersection zero schemes \(Z_0,Z_1\), each
@@ -2032,8 +2146,12 @@ of \(E_i,L\) vanishes; the long exact sequence therefore gives
 \(h^0(K)=h^1(K)=2\), \(h^2(K)=0\). The same holds for \(Q_s\).
 \end{proof}
 
-\begin{lemma}[The actual torsor class in the contraction boundary]
+\begin{lemma}[The contraction boundary of the actual double torsor]
 \label{lemma-lem-de-a3-positive-torsor-boundary}
+Work over an algebraically closed field of characteristic two. A mixed surface has \(2\)-rank one; positive ordinary polarization index means positive length of the cokernel of the polarization on its rank-one \(\mathbf Z_2\) Tate module. The normalized toral lift satisfies \(e^2=e\). For a bundle \(H\) and section \(s\), the coherent Frobenius operator on \(H^2(H^{-1})\) is the Frobenius pullback followed by multiplication by \(s\). The notation \(\ker(s,es)\) means the common kernel of the two Serre-dual section functionals. In the two-bundle setting, \(T=B^{(2)}\), \(L=H^{(2)}\), \(H=M^{3d}\) is ample with positive ordinary index, and \(b=h^0(B,H)\). The toral summands of \(F_{B/k,*}H\) are rank-two bundles \(E_0,E_1=E_0\otimes P\), where \(P\) is the nontrivial two-torsion line bundle in \(\operatorname{Pic}^0(T)(k)\). Their \(L\)-valued alternating Cartier pairings are denoted by \(\beta\); \(P\) is acyclic and the bundles are globally generated, with \(\det E_i=L\), \(h^0(E_i)=c_2(E_i)=b/2\) and no higher cohomology. Choose the general sections \(s_i\) with disjoint finite local-complete-intersection zero schemes \(Z_i\) as in the determinant-curve lemma. The sheaf \(I_{Z_i}\) is their ideal sheaf on \(T\).
+
+Source-authored status (retained verbatim): ``Proved; complete independent root and reduction/descent proof and source audits passed.''
+
 For an etale double cover \(\pi':\widetilde T\to T\), let
 \(\alpha\in H^1(T,\mathcal O_T)\) be the extension class of
 \(0\to\mathcal O_T\to\pi'_*\mathcal O_{\widetilde T}
@@ -2066,8 +2184,12 @@ connecting homomorphism. The resulting class is \(\alpha\).
 Existence of the trace lift follows from \(H^1(T,E_i)=0\).
 \end{proof}
 
-\begin{lemma}[The determinant cokernel is residual to a squared pencil]
+\begin{lemma}[The residual line bundle of the squared pencil]
 \label{lemma-lem-de-a3-positive-pencil-candidate}
+Work over an algebraically closed field of characteristic two. A mixed surface has \(2\)-rank one; positive ordinary polarization index means positive length of the cokernel of the polarization on its rank-one \(\mathbf Z_2\) Tate module. The normalized toral lift satisfies \(e^2=e\). For a bundle \(H\) and section \(s\), the coherent Frobenius operator on \(H^2(H^{-1})\) is the Frobenius pullback followed by multiplication by \(s\). The notation \(\ker(s,es)\) means the common kernel of the two Serre-dual section functionals. In the two-bundle setting, \(T=B^{(2)}\), \(L=H^{(2)}\), \(H=M^{3d}\) is ample with positive ordinary index, and \(b=h^0(B,H)\). The toral summands of \(F_{B/k,*}H\) are rank-two bundles \(E_0,E_1=E_0\otimes P\), where \(P\) is the nontrivial two-torsion line bundle in \(\operatorname{Pic}^0(T)(k)\). Their \(L\)-valued alternating Cartier pairings are denoted by \(\beta\); \(P\) is acyclic and the bundles are globally generated, with \(\det E_i=L\), \(h^0(E_i)=c_2(E_i)=b/2\) and no higher cohomology. Let \(s_0,s_1\) be a general pair with disjoint zero schemes \(Z_0,Z_1\). Write \(K=\ker(E_0\oplus E_1\to L)\) for contraction by the two sections and \(Q_s=K/P\). For \(D=D_s=(s_0\wedge s_1=0)\) and its inclusion \(i\), the exact determinant-curve sequence is \(0\to\mathcal O_T^2\to Q_s\to i_*R_s\to0\), with \(R_s\) invertible on \(D\).
+
+Source-authored status (retained verbatim): ``Proved; complete independent root and reduction/descent proof audits passed.''
+
 Keep the algebraically closed characteristic-two hypotheses and notation of
 Lemma~\ref{lemma-lem-de-a3-positive-determinant-curve}, and take a general pair
 with disjoint zero schemes. On \(D=D_s\) the images of \(s_0\) and \(s_1\)
@@ -2114,8 +2236,12 @@ the previously computed arithmetic genus. No reducedness or smoothness
 of \(D\) was used.
 \end{proof}
 
-\begin{lemma}[An acyclic factorization of the two-section alternating map]
+\begin{lemma}[The acyclic factorization of the alternating section map]
 \label{lemma-lem-de-a3-positive-acyclic-alternating-candidate}
+Work over an algebraically closed field of characteristic two. Let \(B\) be a mixed abelian surface (of \(2\)-rank one), \(H=M^{3d}\) ample with positive ordinary polarization index, \(T=B^{(2)}\), \(L=H^{(2)}\), and \(b=h^0(B,H)\). Factor relative Frobenius as \(B\xrightarrow{\rho}C=B/\mu_2\xrightarrow{\nu}T\), with \(H=\rho^*J\) and \(\nu\) an \(\alpha_2\)-torsor. Write \(\rho_*\mathcal O_B=\mathcal O_C\oplus Q\), \(E_0=\nu_*J\) and \(E_1=E_0P=\nu_*(JQ)\), with \(P,Q\) the nontrivial two-torsion line bundles and a fixed trivialization of \(P^2\). For a general pair \(s_0,s_1\) with disjoint zero schemes \(Z_i\), put \(D=(s_0\wedge s_1=0)\), let \(R_0\subset E_0|_D\) be their common line, and put \(A=R_0^2\). Its squared pencil sections are \(a_0,a_1\), with divisors \(2Z_0,2Z_1\). The determinant-curve cokernel is \(R_s=\omega_D A^{-1}\), with \(p_a(D)=b+1\) and \(\deg A=b\). Sharpness means that the first and stable Cartier ranks are both \(b-2\). Put \(K_s=\ker(E_0\oplus E_1\to L)\) under Cartier contraction and \(Q_s=K_s/P\). The sequence \(0\to\mathcal O_T^2\xrightarrow{a}Q_s\to i_*R_s\to0\) is the determinant-curve sequence, where \(i:D\hookrightarrow T\).
+
+Source-authored status (retained verbatim): ``Proved; complete independent root and reduction/descent proof, source and code audits passed.''
+
 Keep the algebraically closed characteristic-two hypotheses and the
 general disjoint-zero-scheme construction of
 Lemma~\ref{lemma-lem-de-a3-positive-determinant-curve}. Write
@@ -2150,7 +2276,7 @@ are exact sequences of vector bundles. By (DE-TP5),
 \(\operatorname{End}(V)P=V^\vee E_1\) is acyclic; so is \(P\).
 The two long cohomology sequences prove that \(\mathfrak g\) is acyclic.
 Locally a trace-zero matrix has the form
-\(\left(\begin{smallmatrix}c&b\\d&c\end{smallmatrix}\right)\).
+\(\left(\begin{smallmatrix}c&b\\ d&c\end{smallmatrix}\right)\).
 Modulo scalar matrices the trace pairing is
 \((b,d),(b',d')\mapsto bd'+db'\). It is alternating and perfect.
 The fixed trivialization of \(P^2\) gives the claimed untwisted pairing.
@@ -2183,8 +2309,12 @@ smooth surface. This proves (DE-TZ1). Its right side factors through
 the acyclic bundle \(\mathfrak g\), giving the final assertion.
 \end{proof}
 
-\begin{proposition}[Trace-zero for the actual torsor cup matrix]
+\begin{proposition}[Trace zero for the actual torsor cup operator]
 \label{proposition-prop-de-a3-positive-cup-trace-zero-candidate}
+Work over an algebraically closed field of characteristic two. Let \(B\) be a mixed abelian surface (of \(2\)-rank one), \(H=M^{3d}\) ample with positive ordinary polarization index, \(T=B^{(2)}\), \(L=H^{(2)}\), and \(b=h^0(B,H)\). Factor relative Frobenius as \(B\xrightarrow{\rho}C=B/\mu_2\xrightarrow{\nu}T\), with \(H=\rho^*J\) and \(\nu\) an \(\alpha_2\)-torsor. Write \(\rho_*\mathcal O_B=\mathcal O_C\oplus Q\), \(E_0=\nu_*J\) and \(E_1=E_0P=\nu_*(JQ)\), with \(P,Q\) the nontrivial two-torsion line bundles and a fixed trivialization of \(P^2\). For a general pair \(s_0,s_1\) with disjoint zero schemes \(Z_i\), put \(D=(s_0\wedge s_1=0)\), let \(R_0\subset E_0|_D\) be their common line, and put \(A=R_0^2\). Its squared pencil sections are \(a_0,a_1\), with divisors \(2Z_0,2Z_1\). The determinant-curve cokernel is \(R_s=\omega_D A^{-1}\), with \(p_a(D)=b+1\) and \(\deg A=b\). Sharpness means that the first and stable Cartier ranks are both \(b-2\). The connected étale double isogeny in the variation construction induces the double cover of \(T\) with class \(\alpha\). Cup product by the \(\alpha_2\)-torsor class \(\beta\) maps \(H^0(D,A)\) isomorphically to \(H^1(D,A)\) at a sharp source. The rational matrix \(A(u)\) is the trace-lift matrix of the typed derivative lemma, in its stated root coordinates and compatible two-dimensional kernel/cokernel bases. In the curve notation, \(A\) without an argument denotes the line bundle \(R_0^2\).
+
+Source-authored status (retained verbatim): ``Proved; complete independent root and reduction/descent proof, source and code audits passed.''
+
 Assume in addition that \(s\) is sharp. Let \(\beta\in H^1(T,\mathcal O_T)\)
 be the class of the \(\alpha_2\) quotient in (DE-TP7), and let
 \(\alpha\in H^1(T,\mathcal O_T)\) be the class of the connected
@@ -2257,8 +2387,12 @@ the coefficient square and transpose give the same conclusion for
 the coherent variation.
 \end{proof}
 
-\begin{lemma}[The actual symplectic cohomology sequence]
+\begin{lemma}[The actual symplectic bundle and cohomology sequence]
 \label{lemma-lem-de-a3-positive-monad-note}
+Work over an algebraically closed field of characteristic two. Let \(B\) be a mixed abelian surface (of \(2\)-rank one), \(H=M^{3d}\) ample with positive ordinary polarization index, \(T=B^{(2)}\), \(L=H^{(2)}\), and \(b=h^0(B,H)\). Factor relative Frobenius as \(B\xrightarrow{\rho}C=B/\mu_2\xrightarrow{\nu}T\), with \(H=\rho^*J\) and \(\nu\) an \(\alpha_2\)-torsor. Write \(\rho_*\mathcal O_B=\mathcal O_C\oplus Q\), \(E_0=\nu_*J\) and \(E_1=E_0P=\nu_*(JQ)\), with \(P,Q\) the nontrivial two-torsion line bundles and a fixed trivialization of \(P^2\). For a general pair \(s_0,s_1\) with disjoint zero schemes \(Z_i\), put \(D=(s_0\wedge s_1=0)\), let \(R_0\subset E_0|_D\) be their common line, and put \(A=R_0^2\). Its squared pencil sections are \(a_0,a_1\), with divisors \(2Z_0,2Z_1\). The determinant-curve cokernel is \(R_s=\omega_D A^{-1}\), with \(p_a(D)=b+1\) and \(\deg A=b\). Sharpness means that the first and stable Cartier ranks are both \(b-2\). Write \(V=E_0\), \(Q=Q_s=\ker(E_0\oplus E_1\to L)/P\), with \(\det Q=LP\). The two-section map is \(a:\mathcal O_T^2\to Q\). The acyclic bundle \(\mathfrak g=(\operatorname{End}^0(V)/\mathcal O_T)P\) has its perfect alternating trace pairing and inverse \(J_{\mathfrak g}\); \(J_2\) is the matrix with zero diagonal and off-diagonal entries one. The map \(f:\mathfrak g\to Q\) is induced by \(\phi\mapsto(\phi s_1,\phi s_0)\) and satisfies \(aJ_2a^\vee=fJ_{\mathfrak g}f^\vee\). In the final cokernel formula \(i_*A\), \(i\) denotes the divisor inclusion \(D\hookrightarrow T\); the injection also named \(i\) in the displayed bundle sequence has the separately specified domain \(Q^\vee\).
+
+Source-authored status (retained verbatim): ``Proved equivalent reduction; complete independent root and reduction/descent proof audits passed.''
+
 Keep the notation of the acyclic-factorization lemma and put
 \(\mathcal M=\mathcal O_T^2\oplus\mathfrak g^\vee\). There is an exact
 sequence of bundles
@@ -2300,8 +2434,12 @@ two known basis sections. Its Serre dual makes
 The long cohomology sequence then gives (DE-MN2).
 \end{proof}
 
-\begin{lemma}[Determinant variation gives the cohomological tangent map]
+\begin{lemma}[Determinant variation of the cohomological subspace]
 \label{lemma-lem-de-a3-positive-monad-variation-note}
+Work over an algebraically closed field of characteristic two. Let \(B\) be a mixed abelian surface (of \(2\)-rank one), \(H=M^{3d}\) ample with positive ordinary polarization index, \(T=B^{(2)}\), \(L=H^{(2)}\), and \(b=h^0(B,H)\). Factor relative Frobenius as \(B\xrightarrow{\rho}C=B/\mu_2\xrightarrow{\nu}T\), with \(H=\rho^*J\) and \(\nu\) an \(\alpha_2\)-torsor. Write \(\rho_*\mathcal O_B=\mathcal O_C\oplus Q\), \(E_0=\nu_*J\) and \(E_1=E_0P=\nu_*(JQ)\), with \(P,Q\) the nontrivial two-torsion line bundles and a fixed trivialization of \(P^2\). For a general pair \(s_0,s_1\) with disjoint zero schemes \(Z_i\), put \(D=(s_0\wedge s_1=0)\), let \(R_0\subset E_0|_D\) be their common line, and put \(A=R_0^2\). Its squared pencil sections are \(a_0,a_1\), with divisors \(2Z_0,2Z_1\). The determinant-curve cokernel is \(R_s=\omega_D A^{-1}\), with \(p_a(D)=b+1\) and \(\deg A=b\). Sharpness means that the first and stable Cartier ranks are both \(b-2\). Write \(V=E_0\), \(Q=Q_s=\ker(E_0\oplus E_1\to L)/P\), with \(\det Q=LP\). The two-section map is \(a:\mathcal O_T^2\to Q\). The acyclic bundle \(\mathfrak g=(\operatorname{End}^0(V)/\mathcal O_T)P\) has its perfect alternating trace pairing and inverse \(J_{\mathfrak g}\); \(J_2\) is the matrix with zero diagonal and off-diagonal entries one. The map \(f:\mathfrak g\to Q\) is induced by \(\phi\mapsto(\phi s_1,\phi s_0)\) and satisfies \(aJ_2a^\vee=fJ_{\mathfrak g}f^\vee\). The fixed middle bundle is \(\mathcal M=\mathcal O_T^2\oplus\mathfrak g^\vee\), with exact sequence \(0\to Q^\vee\xrightarrow{(a^\vee,f^\vee)}\mathcal M\xrightarrow{(aJ_2,fJ_{\mathfrak g})}Q\to0\). At a sharp source, its cohomology identifies \(S_s\) with the image of \(H^1(Q^\vee)\) in \(H^1(\mathcal O_T)^2\). The classes \(\alpha,\beta\) are the actual étale-double and \(\alpha_2\) torsor classes, and \(T_s=(\beta\cup-)^{-1}(\alpha\cup-)\) on \(H^0(D,A)\).
+
+Source-authored status (retained verbatim): ``Proved equivalent reduction; complete independent root and reduction/descent proof audits passed.''
+
 On the sharp disjoint-zero-scheme parameter open, let
 \(S_s\subset H^1(\mathcal O_T)^2\) be the Lagrangian subspace in
 (DE-MN2). For a section direction \(t=(t_0,t_1)\) put
@@ -2359,8 +2497,12 @@ derivative is \(v\mapsto\beta(dT_s)v\) modulo \(S_s\), giving the
 last statement with the same basis interchange as in (DE-TZ3).
 \end{proof}
 
-\begin{lemma}[The actual determinant directions and their dual pairing]
+\begin{lemma}[The restricted determinant-direction cup pairing]
 \label{lemma-lem-de-a3-positive-restricted-petri-note}
+Work over an algebraically closed field of characteristic two. Let \(B\) be a mixed abelian surface (of \(2\)-rank one), \(H=M^{3d}\) ample with positive ordinary polarization index, \(T=B^{(2)}\), \(L=H^{(2)}\), and \(b=h^0(B,H)\). Factor relative Frobenius as \(B\xrightarrow{\rho}C=B/\mu_2\xrightarrow{\nu}T\), with \(H=\rho^*J\) and \(\nu\) an \(\alpha_2\)-torsor. Write \(\rho_*\mathcal O_B=\mathcal O_C\oplus Q\), \(E_0=\nu_*J\) and \(E_1=E_0P=\nu_*(JQ)\), with \(P,Q\) the nontrivial two-torsion line bundles and a fixed trivialization of \(P^2\). For a general pair \(s_0,s_1\) with disjoint zero schemes \(Z_i\), put \(D=(s_0\wedge s_1=0)\), let \(R_0\subset E_0|_D\) be their common line, and put \(A=R_0^2\). Its squared pencil sections are \(a_0,a_1\), with divisors \(2Z_0,2Z_1\). The determinant-curve cokernel is \(R_s=\omega_D A^{-1}\), with \(p_a(D)=b+1\) and \(\deg A=b\). Sharpness means that the first and stable Cartier ranks are both \(b-2\). Write \(V=E_0\), \(Q=Q_s=\ker(E_0\oplus E_1\to L)/P\), with \(\det Q=LP\). The two-section map is \(a:\mathcal O_T^2\to Q\). The acyclic bundle \(\mathfrak g=(\operatorname{End}^0(V)/\mathcal O_T)P\) has its perfect alternating trace pairing and inverse \(J_{\mathfrak g}\); \(J_2\) is the matrix with zero diagonal and off-diagonal entries one. The map \(f:\mathfrak g\to Q\) is induced by \(\phi\mapsto(\phi s_1,\phi s_0)\) and satisfies \(aJ_2a^\vee=fJ_{\mathfrak g}f^\vee\). The rank-three bundle \(K\) is the contraction kernel \(\ker(E_0\oplus E_1\to L)\) and \(Q=K/P\). Its determinant is \(LP\), and \(J_Q:Q^\vee\to Q\otimes(LP)^{-1}\) is the inverse alternating identification. The fixed invariant volume gives the stated Serre-duality identifications.
+
+Source-authored status (retained verbatim): ``Proved equivalent reduction; complete independent audits passed.''
+
 Keep a sharp source in the preceding monad construction, put
 \(\mathcal L=\det Q=LP\), and write \(U=H^1(T,Q^\vee)\).
 The determinant-direction map has the exact sequence
@@ -2422,8 +2564,12 @@ dual map therefore proves (DE-PT4). All operations are on vector
 bundles and their cohomology on the smooth surface \(T\).
 \end{proof}
 
-\begin{lemma}[An exact common-radical test]
+\begin{lemma}[The exact common-radical criterion]
 \label{lemma-cor-de-a3-positive-petri-radical-note}
+Work over an algebraically closed field of characteristic two. Let \(B\) be a mixed abelian surface (of \(2\)-rank one), \(H=M^{3d}\) ample with positive ordinary polarization index, \(T=B^{(2)}\), \(L=H^{(2)}\), and \(b=h^0(B,H)\). Factor relative Frobenius as \(B\xrightarrow{\rho}C=B/\mu_2\xrightarrow{\nu}T\), with \(H=\rho^*J\) and \(\nu\) an \(\alpha_2\)-torsor. Write \(\rho_*\mathcal O_B=\mathcal O_C\oplus Q\), \(E_0=\nu_*J\) and \(E_1=E_0P=\nu_*(JQ)\), with \(P,Q\) the nontrivial two-torsion line bundles and a fixed trivialization of \(P^2\). For a general pair \(s_0,s_1\) with disjoint zero schemes \(Z_i\), put \(D=(s_0\wedge s_1=0)\), let \(R_0\subset E_0|_D\) be their common line, and put \(A=R_0^2\). Its squared pencil sections are \(a_0,a_1\), with divisors \(2Z_0,2Z_1\). The determinant-curve cokernel is \(R_s=\omega_D A^{-1}\), with \(p_a(D)=b+1\) and \(\deg A=b\). Sharpness means that the first and stable Cartier ranks are both \(b-2\). Write \(V=E_0\), \(Q=Q_s=\ker(E_0\oplus E_1\to L)/P\), with \(\det Q=LP\). The two-section map is \(a:\mathcal O_T^2\to Q\). The acyclic bundle \(\mathfrak g=(\operatorname{End}^0(V)/\mathcal O_T)P\) has its perfect alternating trace pairing and inverse \(J_{\mathfrak g}\); \(J_2\) is the matrix with zero diagonal and off-diagonal entries one. The map \(f:\mathfrak g\to Q\) is induced by \(\phi\mapsto(\phi s_1,\phi s_0)\) and satisfies \(aJ_2a^\vee=fJ_{\mathfrak g}f^\vee\). At a sharp source let \(U=H^1(T,Q^\vee)\) and \(\mathcal L=LP\). The determinant directions are \(\Delta_s=\operatorname{im}[(t_0,t_1)\mapsto s_0\wedge t_1+t_0\wedge s_1]\subset H^0(T,\mathcal L)\). With an invariant volume fixed, \(\mu:\operatorname{Sym}^2U\to H^2(T,\mathcal L^{-1})=H^0(T,\mathcal L)^*\) is the cup product followed by the wedge on \(Q^\vee\), and \(\mu_\Delta\) is its restriction to \(\Delta_s^*\). The rank-three contraction kernel is \(K=\ker(E_0\oplus E_1\to L)\).
+
+Source-authored status (retained verbatim): ``Proved equivalent reduction; no radical vanishing asserted.''
+
 At the fixed sharp source, a trace-direction variation with nonzero
 determinant exists if and only if
 \[\{x\in U:\mu_{\Delta}(x\,y)=0\text{ for every }y\in U\}=0.
@@ -2448,8 +2594,12 @@ radical forces an invertible member. The final equality follows
 by dualizing (DE-PT1).
 \end{proof}
 
-\begin{lemma}[First jets of the two finite pushforwards]
+\begin{lemma}[First-jet separation of the finite pushforward bundles]
 \label{lemma-lem-de-a3-positive-pushforward-jets}
+Work over an algebraically closed field of characteristic two. Let \(B\) be a mixed abelian surface (of \(2\)-rank one), \(H=M^{3d}\) ample with positive ordinary polarization index, \(T=B^{(2)}\), \(L=H^{(2)}\), and \(b=h^0(B,H)\). Factor relative Frobenius as \(B\xrightarrow{\rho}C=B/\mu_2\xrightarrow{\nu}T\), with \(H=\rho^*J\) and \(\nu\) an \(\alpha_2\)-torsor. Write \(\rho_*\mathcal O_B=\mathcal O_C\oplus Q\), \(E_0=\nu_*J\) and \(E_1=E_0P=\nu_*(JQ)\), with \(P,Q\) the nontrivial two-torsion line bundles and a fixed trivialization of \(P^2\). For a general pair \(s_0,s_1\) with disjoint zero schemes \(Z_i\), put \(D=(s_0\wedge s_1=0)\), let \(R_0\subset E_0|_D\) be their common line, and put \(A=R_0^2\). Its squared pencil sections are \(a_0,a_1\), with divisors \(2Z_0,2Z_1\). The determinant-curve cokernel is \(R_s=\omega_D A^{-1}\), with \(p_a(D)=b+1\) and \(\deg A=b\). Sharpness means that the first and stable Cartier ranks are both \(b-2\).
+
+Source-authored status (retained verbatim): ``Proved; independent proof audits passed.''
+
 Keep the mixed-surface, \(\alpha_2\)-torsor and line-bundle notation
 of Lemma~[lem:DE-A3-positive-two-bundles]. Assume that each of
 \(J\) and \(JQ\) is the third power of a very ample line bundle on \(C\).
@@ -2493,16 +2643,20 @@ computes the same finite local quotient before completion, proving
 (DE-SJ1) by finite pushforward.
 
 For the stated sufficient condition, \(J_0^d\) is very ample for
-\(d\ge3\). Choose a cube root of \(Q\) in \(\Pic^0(C)(k)\); every
-\(\Pic^0\) twist of \(J_0^d\) is a translate of it, since its
+\(d\ge3\). Choose a cube root of \(Q\) in \(\operatorname{Pic}^0(C)(k)\); every
+\(\operatorname{Pic}^0\) twist of \(J_0^d\) is a translate of it, since its
 polarization isogeny is surjective on algebraically closed points.
 Thus \(JQ\) is also a cube of a very ample line bundle. Descent
 preserves ampleness under the finite surjection \(\rho\) and gives
 \(J=J_0^{3d}\) in the final situation.
 \end{proof}
 
-\begin{lemma}[A symmetric-square resolution and its actual cup boundary]
+\begin{lemma}[The symmetric-square resolution and actual cup boundary]
 \label{lemma-lem-de-a3-residual-pencil-boundary}
+Work over an algebraically closed field of characteristic two. Let \(B\) be a mixed abelian surface (of \(2\)-rank one), \(H=M^{3d}\) ample with positive ordinary polarization index, \(T=B^{(2)}\), \(L=H^{(2)}\), and \(b=h^0(B,H)\). Factor relative Frobenius as \(B\xrightarrow{\rho}C=B/\mu_2\xrightarrow{\nu}T\), with \(H=\rho^*J\) and \(\nu\) an \(\alpha_2\)-torsor. Write \(\rho_*\mathcal O_B=\mathcal O_C\oplus Q\), \(E_0=\nu_*J\) and \(E_1=E_0P=\nu_*(JQ)\), with \(P,Q\) the nontrivial two-torsion line bundles and a fixed trivialization of \(P^2\). For a general pair \(s_0,s_1\) with disjoint zero schemes \(Z_i\), put \(D=(s_0\wedge s_1=0)\), let \(R_0\subset E_0|_D\) be their common line, and put \(A=R_0^2\). Its squared pencil sections are \(a_0,a_1\), with divisors \(2Z_0,2Z_1\). The determinant-curve cokernel is \(R_s=\omega_D A^{-1}\), with \(p_a(D)=b+1\) and \(\deg A=b\). Sharpness means that the first and stable Cartier ranks are both \(b-2\). Write \(V=E_0\), \(Q=Q_s=\ker(E_0\oplus E_1\to L)/P\), with \(\det Q=LP\). The two-section map is \(a:\mathcal O_T^2\to Q\). The acyclic bundle \(\mathfrak g=(\operatorname{End}^0(V)/\mathcal O_T)P\) has its perfect alternating trace pairing and inverse \(J_{\mathfrak g}\); \(J_2\) is the matrix with zero diagonal and off-diagonal entries one. The map \(f:\mathfrak g\to Q\) is induced by \(\phi\mapsto(\phi s_1,\phi s_0)\) and satisfies \(aJ_2a^\vee=fJ_{\mathfrak g}f^\vee\). At a sharp source let \(U=H^1(T,Q^\vee)\) and \(\mathcal L=LP\). The determinant directions are \(\Delta_s=\operatorname{im}[(t_0,t_1)\mapsto s_0\wedge t_1+t_0\wedge s_1]\subset H^0(T,\mathcal L)\). With an invariant volume fixed, \(\mu:\operatorname{Sym}^2U\to H^2(T,\mathcal L^{-1})=H^0(T,\mathcal L)^*\) is the cup product followed by the wedge on \(Q^\vee\), and \(\mu_\Delta\) is its restriction to \(\Delta_s^*\). The rank-three contraction kernel is \(K=\ker(E_0\oplus E_1\to L)\). The acyclic factorization gives \(0\to\mathfrak g\xrightarrow{f}Q\to i_*A\to0\), with local form \(f=\operatorname{diag}(uw,1)\), where \(w\) cuts out \(D\) and \(u\) is the fixed two-torsion trivialization unit. The residual line bundle is \(R_s=\omega_D A^{-1}\).
+
+Source-authored status (retained verbatim): ``Proved; complete independent proof audits passed.''
+
 Keep the sharp-source hypotheses and notation of the proved monad and
 restricted-Petri lemmas. Put \(\mathcal L=LP\), \(E=Q^\vee\),
 \(G=\mathfrak g^\vee\), and \(R=R_s=\omega_D A^{-1}\).
@@ -2571,8 +2725,12 @@ for distinct sections. In particular no symmetric/divided-power
 identification or division by two has been used.
 \end{proof}
 
-\begin{lemma}[Residual-pencil restriction]
+\begin{lemma}[Restriction of the residual-pencil boundary]
 \label{lemma-cor-de-a3-residual-pencil-restriction}
+Work over an algebraically closed field of characteristic two. Let \(B\) be a mixed abelian surface (of \(2\)-rank one), \(H=M^{3d}\) ample with positive ordinary polarization index, \(T=B^{(2)}\), \(L=H^{(2)}\), and \(b=h^0(B,H)\). Factor relative Frobenius as \(B\xrightarrow{\rho}C=B/\mu_2\xrightarrow{\nu}T\), with \(H=\rho^*J\) and \(\nu\) an \(\alpha_2\)-torsor. Write \(\rho_*\mathcal O_B=\mathcal O_C\oplus Q\), \(E_0=\nu_*J\) and \(E_1=E_0P=\nu_*(JQ)\), with \(P,Q\) the nontrivial two-torsion line bundles and a fixed trivialization of \(P^2\). For a general pair \(s_0,s_1\) with disjoint zero schemes \(Z_i\), put \(D=(s_0\wedge s_1=0)\), let \(R_0\subset E_0|_D\) be their common line, and put \(A=R_0^2\). Its squared pencil sections are \(a_0,a_1\), with divisors \(2Z_0,2Z_1\). The determinant-curve cokernel is \(R_s=\omega_D A^{-1}\), with \(p_a(D)=b+1\) and \(\deg A=b\). Sharpness means that the first and stable Cartier ranks are both \(b-2\). Set \(K=\ker(E_0\oplus E_1\to L)\), \(Q_s=K/P\), \(\mathcal L=LP\), \(E=Q_s^\vee\), \(G=\mathfrak g^\vee\) and \(R=R_s=\omega_D A^{-1}\). The acyclic bundle \(G\) and actual quotient give \(0\to E\to G\to i_*R\to0\), where \(i:D\hookrightarrow T\). The symmetric-square resolution is \(0\to\mathcal L^{-1}\to E\otimes G\to\operatorname{Sym}^2G\to i_*R^2\to0\); its two-step cohomological boundary is \(\partial_s\). At a sharp source, \(H^0(D,R)\) has dimension two. The actual determinant directions are \(\Delta_s=\operatorname{im}[(t_0,t_1)\mapsto s_0\wedge t_1+t_0\wedge s_1]\subset H^0(T,\mathcal L)\). The variation family is \(\Psi_s(v)=H^1(vJ_Q)\) on \(H^1(T,Q_s^\vee)\), where \(J_Q\) is the inverse alternating determinant identification.
+
+Source-authored status (retained verbatim): ``Proved equivalent reformulation; no nonvanishing asserted.''
+
 At a sharp source, \(H^0(D,R)\) has dimension two. If \(D\) is
 integral, its symmetric-square multiplication into \(H^0(D,R^2)\)
 is injective and has dimension-three image \(W_s\).
@@ -2598,8 +2756,12 @@ Equation (DE-RB4) is (DE-RB3) followed by the already proved
 restricted Serre-duality identity (DE-PT4).
 \end{proof}
 
-\begin{lemma}[An explicit two-step quotient]
+\begin{lemma}[The explicit unipotent quotient of trace-zero endomorphisms]
 \label{lemma-lem-de-a3-primitive-unipotent}
+The surface is mixed, meaning \(2\)-rank one, over an algebraically closed field of characteristic two. For the actual ample section bundle \(H\), its ordinary index \(a(H)\) is the length of the polarization cokernel on the ordinary rank-one Tate module, and its local index \(b(H)\) is the common elementary-divisor valuation on the local-local height-two Dieudonné block. The primitive case has \(a(H)>0\) and \(b(H)=0\). The relative Frobenius factorization is \(B\xrightarrow{\eta}C\xrightarrow{\nu}T\), with kernels \(\mu_2\) and \(\alpha_2\), \(H=\eta^*J\), \(V=\nu_*J\), and \(L=\operatorname{Nm}_\nu J\). The line bundle \(P\) is the nontrivial two-torsion bundle on \(T\), with a fixed trivialization of \(P^2\).
+
+Source-authored status (retained verbatim): ``Proved; complete independent root and companion audits passed.''
+
 Work over an algebraically closed field of characteristic two. Keep the
 primitive mixed hypotheses, with local polarization index zero,
 and write the relative Frobenius factorization as
@@ -2688,8 +2850,12 @@ Here preservation of the local index also follows directly from
 [EdixhovenVanDerGeerMoonenAV, Proposition~7.6 and proof, p.~100].
 \end{proof}
 
-\begin{lemma}[Frobenius of the extension class and its symmetric square]
+\begin{lemma}[Frobenius of the unipotent extension class]
 \label{lemma-lem-de-a3-unipotent-frobenius}
+The surface is mixed, meaning \(2\)-rank one, over an algebraically closed field of characteristic two. For the actual ample section bundle \(H\), its ordinary index \(a(H)\) is the length of the polarization cokernel on the ordinary rank-one Tate module, and its local index \(b(H)\) is the common elementary-divisor valuation on the local-local height-two Dieudonné block. The primitive case has \(a(H)>0\) and \(b(H)=0\). The relative Frobenius factorization is \(B\xrightarrow{\eta}C\xrightarrow{\nu}T\), with kernels \(\mu_2\) and \(\alpha_2\), \(H=\eta^*J\), \(V=\nu_*J\), and \(L=\operatorname{Nm}_\nu J\). The line bundle \(P\) is the nontrivial two-torsion bundle on \(T\), with a fixed trivialization of \(P^2\). Put \(U=\operatorname{End}^0(V)/\mathcal O_T\). Its explicit extension \(0\to\mathcal O_T\to U\to\mathcal O_T\to0\) has cocycle \(\gamma_{ij}=b_{ij}^2/(a_{ij}^2+b_{ij}^2h_i)\) in local torsor coordinates \(z_i^2=h_i\), and \(\mathfrak g=UP\).
+
+Source-authored status (retained verbatim): ``Proved; complete independent root and companion audits passed.''
+
 In the setting of the explicit unipotent quotient lemma, the extension
 class \(\gamma\) satisfies \(F\gamma=0\) in \(H^1(T,\mathcal O_T)\).
 If its actual local polarization index is zero, then
@@ -2736,8 +2902,12 @@ degrees zero and one, using the perfect alternating cup pairing on
 When \(\gamma=0\), \(U=\mathcal O_T^2\), which gives the final case.
 \end{proof}
 
-\begin{lemma}[The additional twisted-pencil contribution to the boundary kernel]
+\begin{lemma}[The twisted-pencil contribution to the boundary kernel]
 \label{lemma-lem-de-a3-residual-boundary-kernel}
+Work over an algebraically closed field of characteristic two. Let \(B\) be a mixed abelian surface (of \(2\)-rank one), \(H=M^{3d}\) ample with positive ordinary polarization index, \(T=B^{(2)}\), \(L=H^{(2)}\), and \(b=h^0(B,H)\). Factor relative Frobenius as \(B\xrightarrow{\rho}C=B/\mu_2\xrightarrow{\nu}T\), with \(H=\rho^*J\) and \(\nu\) an \(\alpha_2\)-torsor. Write \(\rho_*\mathcal O_B=\mathcal O_C\oplus Q\), \(E_0=\nu_*J\) and \(E_1=E_0P=\nu_*(JQ)\), with \(P,Q\) the nontrivial two-torsion line bundles and a fixed trivialization of \(P^2\). For a general pair \(s_0,s_1\) with disjoint zero schemes \(Z_i\), put \(D=(s_0\wedge s_1=0)\), let \(R_0\subset E_0|_D\) be their common line, and put \(A=R_0^2\). Its squared pencil sections are \(a_0,a_1\), with divisors \(2Z_0,2Z_1\). The determinant-curve cokernel is \(R_s=\omega_D A^{-1}\), with \(p_a(D)=b+1\) and \(\deg A=b\). Sharpness means that the first and stable Cartier ranks are both \(b-2\). Set \(K=\ker(E_0\oplus E_1\to L)\), \(Q_s=K/P\), \(\mathcal L=LP\), \(E=Q_s^\vee\), \(G=\mathfrak g^\vee\) and \(R=R_s=\omega_D A^{-1}\). The acyclic bundle \(G\) and actual quotient give \(0\to E\to G\to i_*R\to0\), where \(i:D\hookrightarrow T\). The symmetric-square resolution is \(0\to\mathcal L^{-1}\to E\otimes G\to\operatorname{Sym}^2G\to i_*R^2\to0\); its two-step cohomological boundary is \(\partial_s\). At a sharp source, \(H^0(D,R)\) has dimension two. The bundle \(G\) is an extension of \(P\) by \(P\) in the explicit unipotent construction, including its split actual-local-index case. The norm section \(\sigma\in H^0(D,RP)\) is the regular nonzero section of the norm-pencil lemma.
+
+Source-authored status (retained verbatim): ``Proved; complete independent root and companion audits passed.''
+
 At a sharp source retain \(\mathcal L=LP\), \(E=Q^\vee\), \(G=\mathfrak g^\vee\),
 and \(R=\omega_D A^{-1}\) from (DE-RB1)--(DE-RB2).
 Let \(\mathcal J_s\) be the image of \(E\otimes G\to\operatorname{Sym}^2G\).
@@ -2789,8 +2959,12 @@ so both spaces have positive dimension. Restricting the actual
 subbundle \(P\subset G\) and tensoring by \(A\) proves the last assertion.
 \end{proof}
 
-\begin{lemma}[A compulsory two-dimensional boundary domain]
+\begin{lemma}[The compulsory twisted-pencil boundary domain]
 \label{lemma-lem-de-a3-twisted-pencil-lift}
+Work over an algebraically closed field of characteristic two. Let \(B\) be a mixed abelian surface (of \(2\)-rank one), \(H=M^{3d}\) ample with positive ordinary polarization index, \(T=B^{(2)}\), \(L=H^{(2)}\), and \(b=h^0(B,H)\). Factor relative Frobenius as \(B\xrightarrow{\rho}C=B/\mu_2\xrightarrow{\nu}T\), with \(H=\rho^*J\) and \(\nu\) an \(\alpha_2\)-torsor. Write \(\rho_*\mathcal O_B=\mathcal O_C\oplus Q\), \(E_0=\nu_*J\) and \(E_1=E_0P=\nu_*(JQ)\), with \(P,Q\) the nontrivial two-torsion line bundles and a fixed trivialization of \(P^2\). For a general pair \(s_0,s_1\) with disjoint zero schemes \(Z_i\), put \(D=(s_0\wedge s_1=0)\), let \(R_0\subset E_0|_D\) be their common line, and put \(A=R_0^2\). Its squared pencil sections are \(a_0,a_1\), with divisors \(2Z_0,2Z_1\). The determinant-curve cokernel is \(R_s=\omega_D A^{-1}\), with \(p_a(D)=b+1\) and \(\deg A=b\). Sharpness means that the first and stable Cartier ranks are both \(b-2\). Set \(K=\ker(E_0\oplus E_1\to L)\), \(Q_s=K/P\), \(\mathcal L=LP\), \(E=Q_s^\vee\), \(G=\mathfrak g^\vee\) and \(R=R_s=\omega_D A^{-1}\). The acyclic bundle \(G\) and actual quotient give \(0\to E\to G\to i_*R\to0\), where \(i:D\hookrightarrow T\). The symmetric-square resolution is \(0\to\mathcal L^{-1}\to E\otimes G\to\operatorname{Sym}^2G\to i_*R^2\to0\); its two-step cohomological boundary is \(\partial_s\). At a sharp source, \(H^0(D,R)\) has dimension two.
+
+Source-authored status (retained verbatim): ``Proved; complete independent root and companion audits passed.''
+
 Keep the sharp-source hypotheses of the residual-boundary kernel lemma.
 Thus \(D\subset T\) is a projective Cartier divisor, possibly nonreduced,
 \(\mathcal L=LP\), \(R=\omega_D A^{-1}\), \(\deg R=b>0\), and
@@ -2856,8 +3030,14 @@ split extension it is zero in every dimension. No further
 cohomology vanishing has been used.
 \end{proof}
 
-\begin{lemma}[The projected value map and its three-value ranks]
+\begin{lemma}[The projected third-value map and its ranks]
 \label{lemma-lem-ss-third-value-projection}
+Over an algebraically closed field of characteristic two let \(E:y^2+y=x^3\), \(X=E^2\) and \(L=\mathcal O_E(3O)\boxtimes\mathcal O_E(3O)\). Let \(K\subset E^2(k)\) be a finite odd-order subgroup with injective coordinate projections, and fix \(0\ne g=(g_1,g_2)=((a,b),(c,d))\in K\). Put \(P=(O,O)\) and \(Q=g\). In affine coordinates \((x,y)\) and \((z,w)\) set \(X_1=x+a\), \(Y_1=y+b\), \(Z_1=z+c\), \(\ell=w+c^2z+d^2\), and \(P_1=Y_1+a^2X_1\). The contact linear system \(\Lambda\simeq\mathbf P^4\) has homogeneous coefficient coordinates \((F,T,U,v,h)\) and section \(s=(T+hX_1)\ell+FP_1+vX_1+UX_1Z_1\). Its cubic \(\mathcal Q=(q=0)\) is given by the Frobenius-form matrix in these ordered variables,
+\[A_q=\begin{pmatrix}0&1&0&0&a^4+a\\1&0&0&0&0\\0&0&1&0&0\\0&0&0&0&1\\0&0&c^4+c&1&0\end{pmatrix},\qquad q=(F,T,U,v,h)^{[2]}A_q(F,T,U,v,h)^t.\]
+The five equivalent value-map functions are \(X_1,Y_1,\ell,X_1z,X_1\ell\). All section coefficients use the tensor basis \((1,x,y)\otimes(1,x,y)\). Fix \(\eta\in K\setminus\{0,g\}\). For any point \(j\) let \(l_j\) be its value functional on the homogeneous coefficient space, and put \(H_\eta=\{l_\eta=0\}\subset\Lambda\). The symbol \(\Phi\) is the rational value map given by the five functions above; \(\partial_2\) is the invariant second-factor derivation with \(\partial_2z=1\), \(\partial_2w=z^2\).
+
+Source-authored status (retained verbatim): ``Proved under stated hypotheses''
+
 If \(\eta\ne-g\), the base locus of \(H_\eta\) consists of
 \(P=(O,O),Q=g,\eta\), and the possible additional point
 \((g_1,-2g_2)\) already in the contact base locus. The additional
@@ -2977,8 +3157,14 @@ This contradicts [eq:ss-three-pole-relation], and
 completes the proof.
 \end{proof}
 
-\begin{lemma}[Two linear independence tests]
+\begin{lemma}[The two third-value linear independence tests]
 \label{lemma-lem-ss-third-value-linear-tests}
+Over an algebraically closed field of characteristic two let \(E:y^2+y=x^3\), \(X=E^2\) and \(L=\mathcal O_E(3O)\boxtimes\mathcal O_E(3O)\). Let \(K\subset E^2(k)\) be a finite odd-order subgroup with injective coordinate projections, and fix \(0\ne g=(g_1,g_2)=((a,b),(c,d))\in K\). Put \(P=(O,O)\) and \(Q=g\). In affine coordinates \((x,y)\) and \((z,w)\) set \(X_1=x+a\), \(Y_1=y+b\), \(Z_1=z+c\), \(\ell=w+c^2z+d^2\), and \(P_1=Y_1+a^2X_1\). The contact linear system \(\Lambda\simeq\mathbf P^4\) has homogeneous coefficient coordinates \((F,T,U,v,h)\) and section \(s=(T+hX_1)\ell+FP_1+vX_1+UX_1Z_1\). Its cubic \(\mathcal Q=(q=0)\) is given by the Frobenius-form matrix in these ordered variables,
+\[A_q=\begin{pmatrix}0&1&0&0&a^4+a\\1&0&0&0&0\\0&0&1&0&0\\0&0&0&0&1\\0&0&c^4+c&1&0\end{pmatrix},\qquad q=(F,T,U,v,h)^{[2]}A_q(F,T,U,v,h)^t.\]
+The five equivalent value-map functions are \(X_1,Y_1,\ell,X_1z,X_1\ell\). All section coefficients use the tensor basis \((1,x,y)\otimes(1,x,y)\). Fix \(\eta\in K\setminus\{0,g\}\). For any point \(j\) let \(l_j\) be its value functional on the homogeneous coefficient space, and put \(H_\eta=\{l_\eta=0\}\subset\Lambda\). The symbol \(\Phi\) is the rational value map given by the five functions above; \(\partial_2\) is the invariant second-factor derivation with \(\partial_2z=1\), \(\partial_2w=z^2\).
+
+Source-authored status (retained verbatim): ``Proved under stated hypotheses''
+
 Let \(i,\eta\in K\setminus\{0,g\}\) be distinct, with
 \(i\ne-g\). On \(\ker(l_i,l_\eta)\subset\Lambda\), neither \(h\) nor
 \(\partial_2s(i)\) is identically zero.
@@ -3031,6 +3217,8 @@ claim.
 
 \begin{lemma}[Finite eigenmaps for a three-torsion translation]
 \label{lemma-lem-nonproduct-three-theta-finite-eigenmaps-candidate}
+Source status: Proved under stated hypotheses.
+{{[}Proved under the stated hypotheses; complete independent audits passed.{]}}
 Let \((B,\Theta)\) be an indecomposable principally polarized abelian
 surface over an algebraically closed field of characteristic two,
 and let \(0\ne g\in B[3]\). Each of the three eigenspaces of a lift
@@ -3087,7 +3275,7 @@ Ampleness makes \(D\cdot F\ge1\), while \(D^2\ge0\), so
 Consequently \(|M_i|\) has no fixed divisor.
 
 Its remaining base locus is finite. The theta group translates
-it by \(K(M_i)\), an \'etale group of order \(\chi(M_i)^2=9\).
+it by \(K(M_i)\), an étale group of order \(\chi(M_i)^2=9\).
 Translations act freely on the surface, so a base point would
 give at least nine distinct base points. Two general independent
 members, having no common curve component, intersect with total
@@ -3099,6 +3287,10 @@ composition with \(\pi\) is finite as well.
 
 \begin{lemma}[Four evaluations and two translated pairs]
 \label{lemma-lem-nonproduct-three-theta-four-values-candidate}
+The surface in this statement is an abelian surface. Group sums are taken with its abelian origin, and \(\Theta\) is the specified symmetric principal divisor.
+
+Source status: Proved under stated hypotheses.
+{{[}Proved; independent audits passed.{]}}
 Let \((A,\Theta)\) be an indecomposable principally polarized surface
 over an algebraically closed field of characteristic two, with
 \(\Theta\) symmetric. If four distinct points \(P_0,P_1,P_2,P_3\)
@@ -3167,6 +3359,7 @@ those finite sets is finite. Finally every Picard twist of
 
 \begin{lemma}[Two Frobenius fibres impose seven conditions]
 \label{lemma-lem-de-a4-product-frobenius-interpolation}
+Source status: Proved; complete independent root and monodromy audits passed..
 Let \(k\) be algebraically closed of characteristic two. Let \(E_1,E_2\)
 be elliptic curves, let \(L_i\) have degree three on \(E_i\), and set
 \[X=E_1\times E_2,\qquad L=L_1\boxtimes L_2,\qquad
@@ -3234,6 +3427,9 @@ base after finite flat base change.
 
 \begin{lemma}[The evaluation saturation has rank at least three]
 \label{lemma-lem-de-odd-cartier-evaluation-three}
+Work geometrically over an algebraically closed field \(k\) of characteristic two. For a line bundle \(L\), the map \(\phi_L(a)\) means \(t_a^*L\otimes L^{-1}\in\operatorname{Pic}^0\). Superscript \((2)\) denotes relative Frobenius twist. Invariant volume forms identify relative Cartier targets with the displayed twisted line bundles. Nonordinary means geometric two-rank zero or one.Let \(A\) be an abelian surface, \(L\) an ample globally generated line bundle of odd Euler characteristic \(N=h^0(A,L)>1\), \(B=A^{(2)}\), \(F=F_{A/k}:A\to B\), \(H=L^{(2)}\) and \(E=F_*L\). Thus \(E\) has rank four, \(H^2=2N\), \(W=H^0(A,L)=H^0(B,E)\), and the relative Cartier trace pairing takes values in \(H\) after the invariant volume trivializations. Theta operators are the actual line-bundle translation isomorphisms, with the scalar weights stated below.
+
+Source status: Proved; full independent proof and source audits passed..
 Let \(Q\subset E\) be the saturation of the evaluation image
 \(W\otimes\mathcal O_B\to E\). Its rank is at least three.
 \end{lemma}
@@ -3255,65 +3451,15 @@ sections extend to it across the finite singular set, so (DE-OE5)
 is an actual global map.
 \end{proof}
 
-\section{Counterexamples to integral weak Lefschetz in Grothendieck's Cristaux, after Raynaud and Mukai}
+\section{Counterexamples to integral weak Lefschetz: earlier surface and threefold version}
 \label{section-counterexamples-to-integral-weak-lefsche-11}
 
-\begin{lemma}[Cyclic eigensheaves]
-\label{lemma-lem-eigen}
-For every integer \(a\),
-\begin{equation}
- \psi_*\mathcal O_S(aE)=
- \bigoplus_{i=0}^{p}\mathcal O_P\!\left(\left\lfloor\frac{a-pi}{\ell}\right\rfloor\right)
-                         \otimes\pi^*N^{pi}.
-\end{equation}
-\end{lemma}
+\noindent
+Results library, Chapter 260. This earlier version develops explicit Raynaud–Mukai surfaces and two-step Tango threefolds with failures of integral weak Lefschetz. Its repeated statements are merged into their proof-bearing counterparts in chapter 261, while 260.7 and 260.8 are retained because their later counterparts have stronger conclusions. The calculations use Cartier’s exact-differential sequence, Serre duality, rational crystalline weak Lefschetz and results cited to Illusie, Mukai and SGA 4; the package does not provide complete publication dates. The chapter extends Crystalline Cohomology, Cohomology of Schemes and Varieties in the Stacks project. In particular, Tag0FD6 is the Bertini input to 260.8 and does not state the full root-cover theorem.
 
-
-\begin{proof}
-At \(E_0\), choose a branch parameter \(s\) and a cyclic coordinate \(u\) with \(u^\ell=s\) times a unit. The \(i\)th character has generator \(u^i\). Allowing poles of order at most \(a\) on \(E\) allows the coefficient of \(u^i\) a pole of order \(\lfloor(a+i)/\ell\rfloor\) on \(E_0\). Hence its eigensheaf is
-\(M^i(\lfloor(a+i)/\ell\rfloor E_0)\). There is no additional pole at \(G\) or elsewhere. Since \(M^i=\mathcal O_P(-i)\otimes\pi^*N^{pi}\) and \(\ell=p+1\), this is precisely the displayed formula. Regularity can be checked in codimension one because both the surface and the indicated locally free sheaves are normal.
-\end{proof}
-
-\begin{proposition}[The polarization]
-\label{proposition-prop-polarization}
-The line bundle \(L=\mathcal O_S(pE)\otimes f^*N\) is ample and generated, \(H^1(S,L^{-1})\ne0\), and \(L^{\ell^2}\) is very ample. Moreover
-\begin{equation}
- f_*L=N\oplus N^{p+1}.
-\end{equation}
-\end{proposition}
-
-
-\begin{proof}
-Each geometric fibre of \(f\) is integral: its affine equation is \(u^\ell=(z-a)^p\), irreducible because \(\gcd(\ell,p)=1\), with one point at infinity. The section \(E\) has degree one on it. The effective divisor \(E\) is nef, since \(E^2=n>0\) and its intersection with every different irreducible curve is nonnegative. On a vertical curve \(pE\) has positive degree, and on a horizontal curve \(f^*N\) has positive degree. As
-\[L^2=p^2n+2pn=p(p+2)n>0,\]
-Nakai--Moishezon proves ampleness.
-
-Apply Lemma~\ref{lemma-lem-eigen} with \(a=p\). Only indices zero and one have nonnegative degree on a \(\pi\)-fibre; both have degree zero. This gives [eq:pushL]. Sections in the index-zero summand generate away from \(E\). At \(E\), the index-one generator is \(u/s\), a unit times \(u^{-p}\), and thus generates \(\mathcal O_S(pE)\) there. Its coefficient bundle is \(N^{p+1}\). Both coefficient bundles are generated, so \(L\) is generated everywhere.
-
-For \(r\ge1\), write
-\[m_i(r)=\left\lceil\frac{p(r+i)}{p+1}\right\rceil.\]
-Formula~[eq:eigen] gives
-\begin{equation}
- \psi_*L^{-r}=\bigoplus_{i=0}^{p}\mathcal O_P(-m_i(r))\otimes\pi^*N^{pi-r}.
-\end{equation}
-All \(m_i(r)\) are positive, hence \(f_*L^{-r}=0\). Relative duality on \(\mathbf P_C(V)\) gives, for \(m\ge2\),
-\begin{equation}
- R^1\pi_*\mathcal O_P(-m)=(\operatorname{Sym}^{m-2}V)^\vee\otimes T^{-1}.
-\end{equation}
-We always dualize after taking the symmetric power. For \(r=1\) and \(i=p\), the resulting summand of \(R^1f_*L^{-1}\) is
-\[(\operatorname{Sym}^{p-2}V)^\vee\otimes T^{p-2}.\]
-The quotient \(V\to T\) gives an injection of \(\mathcal O_C\) into this bundle. Leray and \(f_*L^{-1}=0\) therefore show that \(H^1(S,L^{-1})\ne0\).
-
-It remains to prove the claimed very ample power. Put \(q=\ell^2\). Then
-\[L^q=\psi^*F,\qquad F=\mathcal O_P(p\ell)\otimes\pi^*N^q.\]
-For \(a\ge1\), the bundle \(\mathcal O_P(a)\otimes\pi^*N^b\) is very ample if \(bn\ge2g+1\). Indeed \(\operatorname{Sym}^aV\otimes N^b\) has a filtration with quotients \(N^{b+\ell j}\), \(0\le j\le a\). After subtracting any subscheme of \(C\) of length two, each quotient has degree greater than \(2g-2\) and has no \(H^1\). The vector bundle therefore supplies all values and first jets on the base. On a fibre the complete linear system of \(\mathcal O(a)\) separates points and tangent vectors. These two facts separate any pair of points and any tangent vector on \(P\).
-
-Here \(2g-2=p\ell n\) and \(qn-(2g+1)=\ell n-3>0\). Thus \(F\) is very ample and \(F\otimes M=\mathcal O_P(p\ell-1)\otimes\pi^*N^{q+p}\) is generated. These imply that \(\psi^*F\) is very ample: sections of \(F\) recover the embedded base, and local ratios of sections from \(F\otimes M\) recover a generator of the cyclic algebra. On each affine chart this gives a surjection onto the coordinate ring of the cover, and properness makes the resulting immersion closed.
-\end{proof}
-
-\begin{lemma}[Exact characteristic-two dimensions]
+\begin{lemma}[Exact dimensions on the characteristic-two surface]
 \label{lemma-lem-dimensions}
-For \(p=2\),
+Over an algebraically closed field \(k\) of characteristic \(p\), put \(\ell=p+1\), take \(h=8\) for \(p=2\) and \(h=p^2-2\) otherwise, and let \(C\) be the smooth projective completion of \(y^p-y=x^{hp-1}\), with point \(P_\infty\) at infinity. Put \(n=((p-1)h-2)/(p+1)\), \(N=\mathcal O_C(nP_\infty)\) and \(T=N^\ell\). Let \(0\to\mathcal O_C\to V\to T\to0\) be the Frobenius-killed extension determined by the exact differential \(dx\), let \(\pi:P=\mathbf P_C(V)\to C\), and let \(E_0\) and \(G\) be its infinity section and the smooth inseparable multisection defined by the induced Frobenius splitting. Thus \(\mathcal O_P(E_0)=\mathcal O_P(1)\) and \(\mathcal O_P(G)=\mathcal O_P(p)\otimes\pi^*T^{-p}\). Let \(\psi:S\to P\) be the normalized cyclic cover of degree \(\ell\) branched along \(E_0+G\), defined by \(M=\mathcal O_P(-1)\otimes\pi^*N^p\) with \(M^{-\ell}=\mathcal O_P(E_0+G)\). Put \(\psi^*E_0=\ell E\), \(f=\pi\psi\) and \(L=\mathcal O_S(pE)\otimes f^*N\). For \(p=2\),
 \[h^1(S,L^{-r})=\begin{cases}1,&r=1,\\0,&r\ge2,\end{cases}
  \quad h^0(S,L)=6,\quad h^0(S,L^9)=556.\]
 \end{lemma}
@@ -3343,122 +3489,15 @@ Their filtration quotients have degrees \(2(9+3a)\), \(2(11+3a)\), and \(2(13+3a
 These are finite exact dimensions, not numerical approximations.
 \end{proof}
 
-\begin{lemma}[Bounds on one-forms]
-\label{lemma-lem-differentials}
-For the characteristic-two surface \(X\),
-\[h^0(X,\Omega_X^1)\le591\cdot9^{556},\qquad
- H^0(X,\Omega_X^1\otimes A^{-r})=0\quad(r\ge3).\]
-For the surfaces in characteristic \(p\) constructed above,
-\begin{equation}
- H^1(X,A^{-r})=0\ (r\ge p^2-p),\qquad
- H^0(X,\Omega_X^1\otimes A^{-r})=0\ (r\ge p+1).
-\end{equation}
-\end{lemma}
-
-
-\begin{proof}
-For a tame root cover with simple normal-crossing branch divisor \(D\), there is an injection
-\[\Omega^1_{\text{cover}}\longrightarrow\rho^*\Omega^1_{\text{base}}(\log D).\]
-Locally, if \(u^q=s\), then \(ds/s=q\,du/u\) and \(q\) is invertible. The injection sends \(du\) to \((u/q)\,ds/s\); at a crossing use both branch parameters. These local formulas glue through the identification on the complement of the branch.
-
-Apply this first to \(\psi:S\to P\) in characteristic two. The relative cotangent sequence gives \(h^0(P,\Omega_P^1)=g=7\) and
-\(H^0(P,\Omega_P^1\otimes M^i)=0\) for \(i=1,2\): the two relative graded terms have fibre degrees \(-i\) and \(-2-i\). The residue sequence for \(E_0+G\) bounds the untwisted logarithmic contribution by \(7+2=9\). For \(i=1,2\), the residue at \(E_0\) is \(N^{-i}\), which has no section. At \(G\) it is \((\pi|_G)^*N^{2i}\), of degree \(8i\). A line bundle of nonnegative degree \(e\) on a smooth integral curve has at most \(e+1\) sections, by successive subtraction of points. Hence
-\[h^0(S,\Omega_S^1)\le9+9+17=35.\]
-
-The second cover has 556 smooth irreducible branch components. Its residue sequence therefore gives
-\[h^0\bigl(S,\Omega_S^1(\log\textstyle\sum D_i)\bigr)\le35+556=591.\]
-The projection formula bounds \(h^0(X,\Omega_X^1)\) by the sum, over \(9^{556}\) indices, of the same logarithmic sheaf twisted by \(L^{-\sum a_i}\). Multiplication by a nonzero section of \(L^{\sum a_i}\) injects each such twist into the untwisted locally free sheaf. This proves the first inequality.
-
-For the first vanishing in [eq:uniform-vanishing], the summands in [eq:negative] and relative duality have filtration quotients with largest exponent
-\[pi-r-(p+1)\le p^2-r-p-1<0\]
-when \(r\ge p^2-p\). Their global sections vanish. Projection formula passes the vanishing from \(S\) to \(X\).
-
-For one-forms, the exact differential defining \(G\) gives an exact sequence
-\begin{equation}
- 0\longrightarrow\mathcal O_P(p)\longrightarrow
- \Omega_P^1(\log(E_0+G))\longrightarrow
- \mathcal O_P(-1)\otimes\pi^*T\longrightarrow0.
-\end{equation}
-Indeed the left term is \(\pi^*\Omega_C^1(G)\) by [eq:branch] and \(\Omega_C^1=T^p\). Locally \(G\) has equation \(z^p-f_i\) with \(df_i\ne0\): its logarithmic pole enlarges the base differential line by \(G\), because its relative derivative is zero. The disjoint section \(E_0\) enlarges the relative line by \(E_0\). This also proves exactness at the branch points.
-
-Tensor the logarithmic inclusion for \(\psi\) with \(L^{-r}\) and use [eq:negative]. The right graded terms in [eq:ruled-log] have negative fibre degree. The left ones are
-\[\mathcal O_P(p-m_i(r))\otimes\pi^*N^{pi-r}.\]
-At \(r=p+1\), only \(i=0\) has nonnegative fibre degree, and that term is \(\pi^*N^{-(p+1)}\), without sections. At larger \(r\) all fibre degrees are negative. Thus the claimed vanishing holds on \(S\).
-
-For the multiroot cover, the additional residue terms after a negative twist are negative powers of an ample bundle on each \(D_i\) and have no sections. Consequently the relevant logarithmic global sections equal the ordinary global sections, already zero on \(S\). Projection formula proves the same vanishing on \(X\).
-\end{proof}
-
-\begin{lemma}
-\label{lemma-lem-threefold-negative}
-For the line bundles in Definition~[def:threefold],
-\[h^1(R,L^{-r})=\begin{cases}360&r=1,\\1&r=2,\\0&r\ge3,\end{cases}
- \qquad
- h^1(U,H^{-d})=\begin{cases}1203&d=1,\\1&d=2,\\0&d\ge3.\end{cases}\]
-\end{lemma}
-
-
-\begin{proof}
-Let \(\alpha\in H^1(S,B^{-10})\) be the extension class of \(V=V_2\). For \(0\le e<10\),
-\begin{equation}
- H^0(S,V^\vee B^e)=0.
-\end{equation}
-Indeed this group is the kernel of multiplication by \(\alpha\) from \(H^0(B^e)\) to \(H^1(B^{e-10})\). Under the Frobenius-kernel description, multiplying \(\alpha\) by a nonzero section \(s\) replaces its rational exact differential \(\eta\) by \(s^2\eta\). This remains nonzero. The connecting map for the ample divisor \((10-e)B\) is injective, since \(H^0(B^{-2(10-e)})=0\). Thus \(s\alpha\ne0\), proving [eq:nonannihilation].
-
-Put \(m_j(r)=\lceil2(r+j)/5\rceil\) and \(e_j(r)=4j-r-10\). Formula~[eq:iteration] and relative duality give
-\begin{equation}
- H^1(R,L^{-r})=
- \bigoplus_{m_j(r)\ge2}
- H^0\bigl(S,(\operatorname{Sym}^{m_j(r)-2}V)^\vee B^{e_j(r)}\bigr).
-\end{equation}
-All zeroth direct images vanish. The dual in this formula is taken after the symmetric power; commuting these operations is not valid in characteristic two.
-
-For \(r\ge7\), every \(e_j(r)\le6-r<0\), and the dual symmetric power has only quotients \(B^{-10a}\) in its filtration, so all sections vanish. At \(r=3\), the only possible term is \(H^0(V^\vee B^3)\), zero by [eq:nonannihilation]. At \(r=4,5,6\), the only possible term is \(H^0((\operatorname{Sym}^2V)^\vee B^{6-r})\). Frobenius splitting gives the decomposition
-\begin{equation}
- \operatorname{Sym}^2V\simeq V\oplus B^{20}.
-\end{equation}
-For clarity, if \(u\) generates the trivial subline and \(v_j=a_{ij}v_i+c_{ij}u\), the subbundle \(uV\) is generated by \(u^2,uv_i\) and is isomorphic to \(V\). A splitting of \(F^*V\) provides combinations \(v_i^2+h_i u^2\) that glue as \(B^{20}\). They complement \(uV\). This proves [eq:sym-two]; its dual and [eq:nonannihilation] give the required vanishing.
-
-At \(r=2\), the \(j=3\) term in [eq:threefold-negative] is \(H^0(\mathcal O_S)=k\), while the \(j=4\) term is \(H^0(V^\vee B^4)=0\). At \(r=1\), the only nonzero terms are \(H^0(B)\) and \(H^0(B^5)\), of dimensions 24 and 336. This proves the first formula. Finally
-\[H^1(U,H^{-d})=
- \bigoplus_{0\le a_i<445}H^1(R,L^{-(d+\sum a_i)}).\]
-There are 843 tuples with sum one. Hence the dimensions are \(360+843=1203\), \(1\), and \(0\) in the asserted ranges.
-\end{proof}
-
-\begin{lemma}
-\label{lemma-lem-threefold-forms}
-For every \(r\ge2\) and \(d\ge2\),
-\[H^0(R,\Omega_R^1L^{-r})=\vartheta H^0(R,L^{4-r}),\qquad
- H^0(U,\Omega_U^1H^{-d})=\vartheta H^0(U,H^{4-d}).\]
-The map \(\vartheta:H^4\to\Omega_U^1\) does not vanish identically on any smooth divisor \(Y\in|H^d|\), \(d\ge1\).
-\end{lemma}
-
-
-\begin{proof}
-The first iteration gives a subbundle \(B^{20}\subset\Omega_S^1\) with line-bundle quotient \(Q\). On \(P=\mathbf P_S(V)\), the logarithmic cotangent bundle for the disjoint branches \(E_0,G\) has a filtration with quotients
-\[\mathcal O_P(2),\qquad \pi^*Q,\qquad \mathcal O_P(-1)\otimes B^{10}.\]
-To check this locally, write \(G\) as \(S^2-f_i=0\), with \(df_i\) spanning the distinguished base line. The horizontal logarithmic generator \(df_i/(S^2-f_i)\) allows precisely the twist \(B^{20}(G)=\mathcal O_P(2)\); the remaining horizontal quotient is \(Q\). The relative logarithmic quotient has a pole only at \(E_0\), hence is \(\Omega^1_{P/S}(E_0)=\mathcal O_P(-1)B^{10}\). In the chart \(z=1/S\), these generators become \(df_i/(1-f_i z^2)\) and \(dz/z\), giving the same filtration across infinity.
-
-The tame normalized cover embeds \(\Omega_R^1\) in the pullback of this logarithmic bundle. After twisting by \(L^{-r}\), the last two pieces have relative degrees \(-m_j(r)\) and \(-1-m_j(r)\), and therefore no global sections. The first piece has eigensheaves
-\[\mathcal O_P(2-m_j(r))\otimes B^{4j-r}.\]
-For \(r\ge6\) all relative degrees are negative. At \(r=5\), the only degree-zero term is \(B^{-5}\), which also has no sections. At \(r=4\), the only nonzero possibility is \(H^0(\mathcal O_S)\). At \(r=3\) the possibilities are \(H^0(B)\oplus H^0(B^5)=H^0(R,L)\). At \(r=2\) they are
-\[H^0(VB^{-2})\oplus H^0(B^2)\oplus H^0(B^6)\oplus H^0(B^{10}).\]
-Here \(H^0(VB^{-2})=0\): its extension sequence has connecting map \(H^0(B^8)\to H^1(B^{-2})\), and [eq:nonannihilation] proves its injectivity. The other three terms equal \(H^0(R,L^2)\) by [eq:iteration]. Thus in every case the logarithmic calculation bounds the left side by \(h^0(L^{4-r})\). Multiplication by the nonzero \(\vartheta\) injects that latter space into it, proving equality.
-
-Let \(D\) be the branch divisor of \(\rho\). The residue sequence gives
-\[H^0(R,\Omega_R^1(\log D)L^{-r})=H^0(R,\Omega_R^1L^{-r})
- \quad(r>0),\]
-since \(L^{-r}|_{D_i}\) is antiample. The root-cover logarithmic inclusion and its eigensheaves therefore bound
-\[h^0(U,\Omega_U^1H^{-d})
- \le\sum_{0\le a_i<445}h^0(R,L^{4-d-\sum a_i})=h^0(U,H^{4-d}).\]
-The pulled-back \(\vartheta\) provides the opposite injection, and equality follows. If \(\vartheta\) vanished identically along a divisor in \(|H^d|\), its defining section of \(\Omega_U^1H^{-4}\) would come from \(H^0(\Omega_U^1H^{-4-d})\), which vanishes by the formula. This proves the last assertion without claiming that the pulled-back map is everywhere a subbundle.
-\end{proof}
-
 \section{Grothendieck's generic Frobenius ranks for primitive odd polarizations, after Cartier, Sun, and Karpenko}
 \label{section-grothendieck-s-generic-frobenius-ranks-f-12}
 
-\begin{lemma}[Odd Euler characteristic and slope stability]
+\noindent
+Results library, Chapter 282. This chapter studies characteristic-two curve systems on nonordinary abelian surfaces with odd primitive polarization, separating generic invertibility from stable corank on the determinant divisor. The basic tools are Frobenius-direct-image stability 282.8, Cartier surjectivity 282.11, prime-degree incompressibility 282.20 and the birational radical construction 282.22. Theorems 282.3–282.4 prove dual and original determinant irreducibility under their stated rank and dominance hypotheses; the later cyclic, support and finite-field arguments establish stable corank one in the listed ranges. The discriminant theorem 282.43 and the different-degree argument 282.44 then place smooth curves on the Frobenius rank-drop divisor. The source invokes Sun’s Frobenius filtration, Karpenko’s incompressibility context, theta-group theory and integral intersection theory; publication years are not supplied in the extracted units. Related Stacks subjects include Crystalline Cohomology, Algebraic Curves, Brauer Groups and Chow Homology, and the chapter links the primitive systems 310 with the product and ordinary-surface calculations 284,286 and 308. The larger-prime exhaustive certificate claims are carried with their supplied algorithms and counts; the omitted witness files in 282.15 are recorded explicitly.
+
+\begin{lemma}[Odd Euler characteristic gives Frobenius slope stability]
 \label{lemma-lem-stable}
-For any line bundle \(L\) on an abelian surface with odd \(\chi(L)\), the rank-four bundle \(F_{A*}L\) is slope stable with respect to every ample polarization on \(B=A^{(2)}\).
+Work in characteristic two, with \(F_A:A\to A^{(2)}\) denoting relative Frobenius. For any line bundle \(L\) on an abelian surface with odd \(\chi(L)\), the rank-four bundle \(F_{A*}L\) is slope stable with respect to every ample polarization on \(B=A^{(2)}\).
 \end{lemma}
 
 
@@ -3477,9 +3516,9 @@ As \(\chi(U)=4\chi(\mathcal O_A)=0\), additivity forces \(\chi(S)=0\). Let \(l=c
 Oddness of \(\chi(L)\) forces \(4\mid q\), a contradiction. This proves strict stability, including the possible zero-dimensional defects of \(Q\) and its quotient.
 \end{proof}
 
-\begin{proposition}[Generic generation prime to six]
+\begin{proposition}[Generic generation when the degree is prime to six]
 \label{proposition-prop-rank-four}
-Under the hypotheses of Lemma~[lem:evaluation], if \(3\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax  N\), then evaluation \(H^0(A,L)\otimes\mathcal O_B\to E\) has generic rank four. Nonordinarity is not required.
+Work geometrically in characteristic two. Let \(A\) be an abelian surface, \(F_A:A\to B=A^{(2)}\) relative Frobenius, and \(L\) ample and globally generated with odd \(N=h^0(A,L)>1\). Put \(E=F_{A*}L\), \(H=L^{(2)}\), and \(W=H^0(A,L)\). The theta group \(\mathcal G(L)\) consists of translations preserving \(L\) together with their line-bundle isomorphisms; its central multiplicative group acts on sections with weight one. Its translation kernel is \(K(L)=\ker\lambda_L\). Let \(Q\subset E\) be the saturation of the image of \(W\otimes\mathcal O_B\to E\). In this setting, if \(3\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax  N\), then evaluation \(H^0(A,L)\otimes\mathcal O_B\to E\) has generic rank four. Nonordinarity is not required.
 \end{proposition}
 
 
@@ -3498,12 +3537,17 @@ Both inequalities are equalities. Since \(J\) is ample, \(J^2=2h^0(J)\ge2N\), wh
 Tensoring by a homogeneous line leaves the theta commutator unchanged. Consequently, on \(F_A(K(L))=K(H)\) the commutator of \(J\) equals that of \(H\), namely \(e_L^2\). But the weight-one action on \(J\) gives the commutator \(e_L\). All values would satisfy \(z=z^2\), hence be one. This contradicts nondegeneracy of \(e_L\) and \(N>1\).
 \end{proof}
 
-\section{Grothendieck's generic Frobenius ranks on products of elliptic curves, after Cartier and Tate}
-\label{section-grothendieck-s-generic-frobenius-ranks-o-13}
+\section{Frobenius ranks for rectangular elliptic product polarizations}
+\label{section-frobenius-ranks-for-rectangular-elliptic-13}
 
-\begin{lemma}[A rank-two bundle and its endomorphisms]
+\noindent
+Results library, Chapter 284. These results compute generic relative Frobenius ranks for rectangular polarizations on products of elliptic curves in characteristic two. They combine parity bounds, explicit thin-system Cartier operators, residue calculations and nodal images under étale isogenies. The main formula and cubic seed merge into their fuller proof-bearing package versions. The additional mixed odd thin-series assertion is retained with an explicit omission in its supplied proof. The Stacks material cited as background does not identify any of these product-rank theorems with a Stacks statement.
+
+\begin{lemma}[Endomorphisms of a supersingular Frobenius bundle]
 \label{lemma-lem-ss-end}
-For \(q>0\), put \(H=\mathcal O_E(qO)\) and \(V=F_*\mathcal O_E(2qO)\). Then \(V=U\otimes H\), where \(U=F_*\mathcal O_E\) is a nonsplit extension of \(\mathcal O_E\) by itself. Multiplication followed by Cartier with respect to \(dx\) gives a perfect alternating pairing \(V\otimes V\to\det V=H^2\). Furthermore,
+\emph{In its source, before it:} Throughout this section let \(E/\mathbf F_2\) be \(y^2+y=x^3\), let \(O\) be its point at infinity, and identify its Frobenius twist with \(E\) using this equation.
+
+Let \(k\) be algebraically closed of characteristic two and let \(E:y^2+y=x^3\) have origin \(O\) at infinity. Identify the Frobenius twist with this same model, and write \(F:E\to E\) for relative Frobenius in that identification. The invariant derivation \(\partial\) dual to \(dx\) satisfies \(\partial x=1\) and \(\partial y=x^2\). For \(q>0\), put \(H=\mathcal O_E(qO)\) and \(V=F_*\mathcal O_E(2qO)\). Then \(V=U\otimes H\), where \(U=F_*\mathcal O_E\) is a nonsplit extension of \(\mathcal O_E\) by itself. Multiplication followed by Cartier with respect to \(dx\) gives a perfect alternating pairing \(V\otimes V\to\det V=H^2\). Furthermore,
 \[h^0(\operatorname{End}V)=2,\qquad h^0(\operatorname{End}V/\mathcal O_E\operatorname{id})=2.\]
 The global endomorphisms are spanned by the identity and \(\partial\), both of trace zero. The global classes modulo scalars are spanned by multiplication by the source function \(x\) and by \(\partial\).
 \end{lemma}
@@ -3529,12 +3573,15 @@ The right side is regular at \(O\), while \(t^{-2}\) is a square and therefore a
 They are independent modulo scalars, so the dimension already computed shows that they span. This proves the required bundle facts directly.
 \end{proof}
 
-\section{Grothendieck's generic Frobenius-rank question for abelian surfaces in characteristic two}
-\label{section-grothendieck-s-generic-frobenius-rank-qu-14}
+\section{Generic Frobenius ranks on abelian surfaces in characteristic two}
+\label{section-generic-frobenius-ranks-on-abelian-surfa-14}
 
-\begin{proposition}
+\noindent
+Results library, Chapter 286. The chapter relates relative Frobenius ranks of smooth ample curves to their full curve ranks and the ambient abelian surface. It proves generic ordinarity without parity restrictions on ordinary surfaces, constructs principal norm sources, and derives connected Prym bounds. The odd-polarization theorem merges into its fuller proof-bearing package version. The supplied Stacks candidates support only Artin–Schreier or regularity ingredients; they do not state the chapter’s geometric rank results.
+
+\begin{proposition}[Passing complete-system ranks to ambient hypersurfaces]
 \label{proposition-prop-ambient}
-Suppose \(A\hookrightarrow\mathbf P^N\) is the embedding defined by a very ample \(L\). If
+Let \(k\) be algebraically closed of characteristic two and let \(A/k\) be an abelian surface. Write \(f_A\) and \(f_C\) for the \(2\)-ranks of \(A\) and a smooth curve \(C\subset A\). The relative coherent space is \(Q_C=H^1(C,\mathcal O_C)/H^1(A,\mathcal O_A)\), and its stable Frobenius rank is \(r(C)=f_C-f_A\). For a smooth ample divisor in \(|N|\), \(g(C)=\chi(N)+1\) and \(\dim Q_C=\chi(N)-1\). Here \(d\ge1\), \(\mathcal I_A\) is the homogeneous ideal sheaf for the specified embedding, and \(\operatorname{reg}\) denotes Castelnuovo--Mumford regularity. Suppose \(A\hookrightarrow\mathbf P^N\) is the embedding defined by a very ample \(L\). If
 \[H^0(\mathbf P^N,\mathcal O(d))\longrightarrow H^0(A,L^d)\]
 is onto, the generic rank in the complete system equals the generic rank obtained from ambient degree-\(d\) hypersurfaces. A sufficient condition is
 \(d\ge\max\{1,\operatorname{reg}(\mathcal I_A)-1\}\).
@@ -3551,10 +3598,13 @@ A surjective linear restriction map has a dominant projective map on the open wh
 For an elliptic plane cubic, \(0\to\mathcal O_{\mathbf P^2}(d-3)\to\mathcal O_{\mathbf P^2}(d)\to\mathcal O_E(3dO)\to0\) and \(H^1(\mathbf P^2,\mathcal O(d-3))=0\) give surjectivity in every degree. The degree-\(d\) Segre coordinates span all products of degree-\(d\) coordinates in the two factors. Tensoring the two elliptic surjections gives the assertion for the cubic Segre surface.
 \end{proof}
 
-\section{Grothendieck's generic Frobenius-rank question on mixed abelian surfaces}
-\label{section-grothendieck-s-generic-frobenius-rank-qu-15}
+\section{Grothendieck's generic Frobenius ranks on mixed abelian surfaces}
+\label{section-grothendieck-s-generic-frobenius-ranks-o-15}
 
-\begin{lemma}[Complete systems over a model]
+\noindent
+Results library, Chapter 287. This chapter determines exact and eventual stable Frobenius ranks for ample curves on abelian surfaces of 2-rank one. Results 287.1–287.7 give sharp ranges, integral polarization roots, a specialization bound and an obstruction to the existence of an ordinary-index-zero ample class; 287.20–287.36 describe the remaining determinant-direction problem without claiming its uniform solution. The integral block arguments use the Dieudonné theory cited as Oda (1969), while the supplied proofs cite abelian-variety, genus-two monodromy and Artin–Schreier results without a complete bibliography in the package. It develops the mixed-surface part of chapter 268 and the principal-cubic constructions associated with chapters 282–286, with this specific-paper chapter retained as the canonical location for repeated statements. Its Stacks context is Crystalline Cohomology, Cohomology of Schemes, More on Groupoid Schemes and Algebraic Curves; the explicit mixed-surface ranks and variation criteria are additional results.
+
+\begin{lemma}[Complete cubic systems in families]
 \label{lemma-lem-complete-systems-model}
 Let \(\pi:\mathcal A\to S\) be an abelian scheme of relative dimension two over an integral Noetherian scheme of characteristic two, and let \(\mathcal M\) be relatively ample with constant Euler characteristic \(D\). For every \(e\geq1\),
 \[R^j\pi_*\mathcal M^{3e}=0\quad(j>0),\qquad
@@ -3569,9 +3619,11 @@ On every geometric fibre, Lemma~[lem:cohomology] gives vanishing of the higher c
 Every cube of an ample line bundle on an abelian variety is very ample [GenestierNgo, Theorems~2.2.2--2.2.3, p.~13]. Fibrewise generation and Nakayama's lemma therefore make the relative evaluation map surjective. The universal section is nonzero on each geometric abelian fibre, which is integral, and hence defines a relative effective Cartier divisor flat over \(P_e\). Its smooth locus over \(P_e\) is open; properness shows that the points with entirely smooth fibres form an open subset. On a smooth fibre, Lemma~[lem:cohomology] proves connectedness and computes the genus. A projective bundle over integral \(S\) is integral, completing the proof.
 \end{proof}
 
-\begin{lemma}
+\begin{lemma}[Cartier-paired pushforward bundles]
 \label{lemma-lem-two-bundles}
-The decomposition \(F_{B/k,*}H=E_0\oplus E_1\) is orthogonal for the perfect alternating Cartier pairing with values in \(L\). In particular \(\det E_i=L\). The bundles \(E_i\) are globally generated,
+\emph{In its source, before it:} Fix its induced trivialization \(P^2\simeq\mathcal O_T\).
+
+Let \(B/k\) be a mixed abelian surface over an algebraically closed field of characteristic two, let \(H=M^{3e}\) be an ample section bundle with positive ordinary polarization index, and put \(m=\chi(H)\) and \(W=H^0(B,H)\). The ordinary index is the \(2\)-adic cokernel length of the polarization on the geometric Tate modules; the local index is \(b(H)=v_2(\chi(H))-a(H)\). Let \(e\) in an expression \(es\) denote the toral derivation from the \(\mu_2\) descent of \(H\), with eigenspaces \(W_0,W_1\). Put \(I_s=\operatorname{ann}\langle s,es\rangle\subset H^2(B,H^{-1})=W^*\) and \(F_s=sF\) on this cohomology space. A section is sharp when \(F_s|_{I_s}\) is bijective, equivalently the associated smooth curve has defect two. Factor relative Frobenius as \(B\xrightarrow{\rho}C\xrightarrow{\nu}T=B^{(2)}\), with kernels \(\mu_2\) and \(\alpha_2\), and write \(H=\rho^*J\). Put \(L=H^{(2)}\), let \(P\) be the nontrivial geometric two-torsion line bundle on \(T\) with a fixed \(P^2\simeq\mathcal O_T\), and set \(Q_0=\nu^*P\), \(V=E_0=\nu_*J\), \(E_1=VP\). Use their perfect alternating Cartier pairings with values in \(L\). For a general sharp pair \(s=s_0+s_1\) with \(s_i\in H^0(E_i)\) and disjoint zero schemes \(Z_i\), let \(K_s\) be the kernel of contraction by \((s_0,s_1)\) and put \(Q_s=K_s/P\), where \(P\) maps by \(z\mapsto(zs_1,zs_0)\). Write \(\mathcal L=LP=\det Q_s\), \(U_s=H^1(T,Q_s^\vee)\), and \(\Delta_s=\{s_0\wedge t_1+t_0\wedge s_1:t_i\in H^0(E_i)\}\subset H^0(T,\mathcal L)\). Put \(D_s=(s_0\wedge s_1=0)\) with inclusion \(i:D_s\hookrightarrow T\), let \(R_0\subset V|_{D_s}\) be the common section line, and set \(A_s=R_0^2\) and \(R_s=\omega_{D_s}A_s^{-1}\). The map \(a:\mathcal O_T^2\to Q_s\) is induced by \((s_0,0)\) and \((0,s_1)\). Finally \(\mathfrak g=(\operatorname{End}^0(V)/\mathcal O_T)P\), where the superscript zero means trace zero. The decomposition \(F_{B/k,*}H=E_0\oplus E_1\) is orthogonal for the perfect alternating Cartier pairing with values in \(L\). In particular \(\det E_i=L\). The bundles \(E_i\) are globally generated,
 \[h^0(E_i)=c_2(E_i)=m/2,\qquad H^{>0}(E_i)=0,
  \qquad H^\bullet(P)=H^\bullet(\operatorname{Hom}(E_0,E_1))=0.\]
 \end{lemma}
@@ -3590,9 +3642,9 @@ The diagonal ideal in \(C\times_T C\) is square-zero and trivial as a line on \(
 Every cube of an ample bundle on an abelian variety is very ample [GenestierNgo, Theorem~2.2.3, p.~13]. The same holds after a degree-zero twist, by taking a cube root of that twist. Hence \(J\) and \(JQ_0\) separate the length-two fibres of \(\nu\), proving global generation of their pushforwards.
 \end{proof}
 
-\begin{lemma}
+\begin{lemma}[Determinant curve and squared pencil]
 \label{lemma-lem-curve-sequences}
-Put \(w=s_0\wedge s_1\in H^0(T,\mathcal L)\) and
+Let \(B/k\) be a mixed abelian surface over an algebraically closed field of characteristic two, let \(H=M^{3e}\) be an ample section bundle with positive ordinary polarization index, and put \(m=\chi(H)\) and \(W=H^0(B,H)\). The ordinary index is the \(2\)-adic cokernel length of the polarization on the geometric Tate modules; the local index is \(b(H)=v_2(\chi(H))-a(H)\). Let \(e\) in an expression \(es\) denote the toral derivation from the \(\mu_2\) descent of \(H\), with eigenspaces \(W_0,W_1\). Put \(I_s=\operatorname{ann}\langle s,es\rangle\subset H^2(B,H^{-1})=W^*\) and \(F_s=sF\) on this cohomology space. A section is sharp when \(F_s|_{I_s}\) is bijective, equivalently the associated smooth curve has defect two. Factor relative Frobenius as \(B\xrightarrow{\rho}C\xrightarrow{\nu}T=B^{(2)}\), with kernels \(\mu_2\) and \(\alpha_2\), and write \(H=\rho^*J\). Put \(L=H^{(2)}\), let \(P\) be the nontrivial geometric two-torsion line bundle on \(T\) with a fixed \(P^2\simeq\mathcal O_T\), and set \(Q_0=\nu^*P\), \(V=E_0=\nu_*J\), \(E_1=VP\). Use their perfect alternating Cartier pairings with values in \(L\). For a general sharp pair \(s=s_0+s_1\) with \(s_i\in H^0(E_i)\) and disjoint zero schemes \(Z_i\), let \(K_s\) be the kernel of contraction by \((s_0,s_1)\) and put \(Q_s=K_s/P\), where \(P\) maps by \(z\mapsto(zs_1,zs_0)\). Write \(\mathcal L=LP=\det Q_s\), \(U_s=H^1(T,Q_s^\vee)\), and \(\Delta_s=\{s_0\wedge t_1+t_0\wedge s_1:t_i\in H^0(E_i)\}\subset H^0(T,\mathcal L)\). Put \(D_s=(s_0\wedge s_1=0)\) with inclusion \(i:D_s\hookrightarrow T\), let \(R_0\subset V|_{D_s}\) be the common section line, and set \(A_s=R_0^2\) and \(R_s=\omega_{D_s}A_s^{-1}\). The map \(a:\mathcal O_T^2\to Q_s\) is induced by \((s_0,0)\) and \((0,s_1)\). Finally \(\mathfrak g=(\operatorname{End}^0(V)/\mathcal O_T)P\), where the superscript zero means trace zero. Here \(Z_i\) is the zero divisor induced by the section \(s_i\) on \(D_s\). Put \(w=s_0\wedge s_1\in H^0(T,\mathcal L)\) and
 \(D_s=(w=0)\). This is a nonzero Cartier divisor of arithmetic genus \(m+1\), and
 \[\det Q_s=\mathcal L,\qquad
  0\to\mathcal O_T^2\xrightarrow{a}Q_s\to i_*R_s\to0.                 \qquad(\text{C1})\]
@@ -3616,9 +3668,9 @@ On \(D_s\) at least one section is nonvanishing, so the rank-one image is a subb
 Sharpness gives two-dimensional kernel and cokernel for global Cartier contraction. The acyclicity of \(P\) identifies these with \(H^0(Q_s)\) and \(H^1(Q_s)\); higher cohomology vanishes. The assertions for the pencil will follow from the next lemma, whose proof does not use them.
 \end{proof}
 
-\begin{lemma}
+\begin{lemma}[Acyclic trace bundle factorization]
 \label{lemma-lem-factor}
-The bundle \(\mathfrak g\) is acyclic and has a perfect alternating trace pairing. Let \(J_{\mathfrak g}:\mathfrak g^\vee\to\mathfrak g\) be its inverse and \(J_2=\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)\). There is a map \(f:\mathfrak g\to Q_s\) such that
+Let \(B/k\) be a mixed abelian surface over an algebraically closed field of characteristic two, let \(H=M^{3e}\) be an ample section bundle with positive ordinary polarization index, and put \(m=\chi(H)\) and \(W=H^0(B,H)\). The ordinary index is the \(2\)-adic cokernel length of the polarization on the geometric Tate modules; the local index is \(b(H)=v_2(\chi(H))-a(H)\). Let \(e\) in an expression \(es\) denote the toral derivation from the \(\mu_2\) descent of \(H\), with eigenspaces \(W_0,W_1\). Put \(I_s=\operatorname{ann}\langle s,es\rangle\subset H^2(B,H^{-1})=W^*\) and \(F_s=sF\) on this cohomology space. A section is sharp when \(F_s|_{I_s}\) is bijective, equivalently the associated smooth curve has defect two. Factor relative Frobenius as \(B\xrightarrow{\rho}C\xrightarrow{\nu}T=B^{(2)}\), with kernels \(\mu_2\) and \(\alpha_2\), and write \(H=\rho^*J\). Put \(L=H^{(2)}\), let \(P\) be the nontrivial geometric two-torsion line bundle on \(T\) with a fixed \(P^2\simeq\mathcal O_T\), and set \(Q_0=\nu^*P\), \(V=E_0=\nu_*J\), \(E_1=VP\). Use their perfect alternating Cartier pairings with values in \(L\). For a general sharp pair \(s=s_0+s_1\) with \(s_i\in H^0(E_i)\) and disjoint zero schemes \(Z_i\), let \(K_s\) be the kernel of contraction by \((s_0,s_1)\) and put \(Q_s=K_s/P\), where \(P\) maps by \(z\mapsto(zs_1,zs_0)\). Write \(\mathcal L=LP=\det Q_s\), \(U_s=H^1(T,Q_s^\vee)\), and \(\Delta_s=\{s_0\wedge t_1+t_0\wedge s_1:t_i\in H^0(E_i)\}\subset H^0(T,\mathcal L)\). Put \(D_s=(s_0\wedge s_1=0)\) with inclusion \(i:D_s\hookrightarrow T\), let \(R_0\subset V|_{D_s}\) be the common section line, and set \(A_s=R_0^2\) and \(R_s=\omega_{D_s}A_s^{-1}\). The map \(a:\mathcal O_T^2\to Q_s\) is induced by \((s_0,0)\) and \((0,s_1)\). Finally \(\mathfrak g=(\operatorname{End}^0(V)/\mathcal O_T)P\), where the superscript zero means trace zero. The bundle \(\mathfrak g\) is acyclic and has a perfect alternating trace pairing. Let \(J_{\mathfrak g}:\mathfrak g^\vee\to\mathfrak g\) be its inverse and \(J_2=\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)\). There is a map \(f:\mathfrak g\to Q_s\) such that
 \[aJ_2a^\vee=fJ_{\mathfrak g}f^\vee,\qquad
  0\to Q_s^\vee\xrightarrow{(a^\vee,f^\vee)}
  \mathcal O_T^2\oplus\mathfrak g^\vee
@@ -3648,9 +3700,9 @@ Both sides of the first identity in (F1) are \(wJ_2\). These are identities with
 At a sharp section the map \(H^0(\mathcal O^2\oplus\mathfrak g^\vee)\to H^0(Q_s)\) is an isomorphism. Its Serre dual is the corresponding isomorphism in degree two. The remaining long cohomology sequence is exactly (F2).
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[Restricted determinant directions and cup product]
 \label{proposition-prop-restricted}
-The derivative of the cohomology subspace \(S\) in (F2) is
+Let \(B/k\) be a mixed abelian surface over an algebraically closed field of characteristic two, let \(H=M^{3e}\) be an ample section bundle with positive ordinary polarization index, and put \(m=\chi(H)\) and \(W=H^0(B,H)\). The ordinary index is the \(2\)-adic cokernel length of the polarization on the geometric Tate modules; the local index is \(b(H)=v_2(\chi(H))-a(H)\). Let \(e\) in an expression \(es\) denote the toral derivation from the \(\mu_2\) descent of \(H\), with eigenspaces \(W_0,W_1\). Put \(I_s=\operatorname{ann}\langle s,es\rangle\subset H^2(B,H^{-1})=W^*\) and \(F_s=sF\) on this cohomology space. A section is sharp when \(F_s|_{I_s}\) is bijective, equivalently the associated smooth curve has defect two. Factor relative Frobenius as \(B\xrightarrow{\rho}C\xrightarrow{\nu}T=B^{(2)}\), with kernels \(\mu_2\) and \(\alpha_2\), and write \(H=\rho^*J\). Put \(L=H^{(2)}\), let \(P\) be the nontrivial geometric two-torsion line bundle on \(T\) with a fixed \(P^2\simeq\mathcal O_T\), and set \(Q_0=\nu^*P\), \(V=E_0=\nu_*J\), \(E_1=VP\). Use their perfect alternating Cartier pairings with values in \(L\). For a general sharp pair \(s=s_0+s_1\) with \(s_i\in H^0(E_i)\) and disjoint zero schemes \(Z_i\), let \(K_s\) be the kernel of contraction by \((s_0,s_1)\) and put \(Q_s=K_s/P\), where \(P\) maps by \(z\mapsto(zs_1,zs_0)\). Write \(\mathcal L=LP=\det Q_s\), \(U_s=H^1(T,Q_s^\vee)\), and \(\Delta_s=\{s_0\wedge t_1+t_0\wedge s_1:t_i\in H^0(E_i)\}\subset H^0(T,\mathcal L)\). Put \(D_s=(s_0\wedge s_1=0)\) with inclusion \(i:D_s\hookrightarrow T\), let \(R_0\subset V|_{D_s}\) be the common section line, and set \(A_s=R_0^2\) and \(R_s=\omega_{D_s}A_s^{-1}\). The map \(a:\mathcal O_T^2\to Q_s\) is induced by \((s_0,0)\) and \((0,s_1)\). Finally \(\mathfrak g=(\operatorname{End}^0(V)/\mathcal O_T)P\), where the superscript zero means trace zero. Here \(S\) is the image of \(H^1(T,Q_s^\vee)\) in \(H^1(T,\mathcal O_T)^2\) under the map induced by \(a^\vee\). The derivative of the cohomology subspace \(S\) in (F2) is
 \[\Psi_s(v)=H^1(vJ_{Q_s}):U_s\longrightarrow H^1(Q_s)
        \quad(v\in\Delta_s),                               \qquad(\text{P1})\]
 where \(J_{Q_s}:Q_s^\vee\to Q_s\mathcal L^{-1}\) is the inverse alternating identification. The determinant-direction sequence is
@@ -3681,9 +3733,9 @@ Interchanging two degree-one cohomology factors and then the two arguments of th
 This proves the asserted duality. The radical in (P3) is the common kernel of the variation family. An invertible member has zero common kernel. Conversely Theorem~[thm:tracezero] says that an entirely singular family is zero or a single nilpotent line, which has a nonzero common kernel. This proves the equivalence.
 \end{proof}
 
-\begin{theorem}[Residual-pencil boundary and its full kernel]
+\begin{theorem}[Residual pencil boundary and full kernel]
 \label{theorem-thm-boundary}
-Put \(E=Q_s^\vee\), \(G=\mathfrak g^\vee\), and \(R=R_s\). There are exact sequences
+Let \(B/k\) be a mixed abelian surface over an algebraically closed field of characteristic two, let \(H=M^{3e}\) be an ample section bundle with positive ordinary polarization index, and put \(m=\chi(H)\) and \(W=H^0(B,H)\). The ordinary index is the \(2\)-adic cokernel length of the polarization on the geometric Tate modules; the local index is \(b(H)=v_2(\chi(H))-a(H)\). Let \(e\) in an expression \(es\) denote the toral derivation from the \(\mu_2\) descent of \(H\), with eigenspaces \(W_0,W_1\). Put \(I_s=\operatorname{ann}\langle s,es\rangle\subset H^2(B,H^{-1})=W^*\) and \(F_s=sF\) on this cohomology space. A section is sharp when \(F_s|_{I_s}\) is bijective, equivalently the associated smooth curve has defect two. Factor relative Frobenius as \(B\xrightarrow{\rho}C\xrightarrow{\nu}T=B^{(2)}\), with kernels \(\mu_2\) and \(\alpha_2\), and write \(H=\rho^*J\). Put \(L=H^{(2)}\), let \(P\) be the nontrivial geometric two-torsion line bundle on \(T\) with a fixed \(P^2\simeq\mathcal O_T\), and set \(Q_0=\nu^*P\), \(V=E_0=\nu_*J\), \(E_1=VP\). Use their perfect alternating Cartier pairings with values in \(L\). For a general sharp pair \(s=s_0+s_1\) with \(s_i\in H^0(E_i)\) and disjoint zero schemes \(Z_i\), let \(K_s\) be the kernel of contraction by \((s_0,s_1)\) and put \(Q_s=K_s/P\), where \(P\) maps by \(z\mapsto(zs_1,zs_0)\). Write \(\mathcal L=LP=\det Q_s\), \(U_s=H^1(T,Q_s^\vee)\), and \(\Delta_s=\{s_0\wedge t_1+t_0\wedge s_1:t_i\in H^0(E_i)\}\subset H^0(T,\mathcal L)\). Put \(D_s=(s_0\wedge s_1=0)\) with inclusion \(i:D_s\hookrightarrow T\), let \(R_0\subset V|_{D_s}\) be the common section line, and set \(A_s=R_0^2\) and \(R_s=\omega_{D_s}A_s^{-1}\). The map \(a:\mathcal O_T^2\to Q_s\) is induced by \((s_0,0)\) and \((0,s_1)\). Finally \(\mathfrak g=(\operatorname{End}^0(V)/\mathcal O_T)P\), where the superscript zero means trace zero. Here \(\mu_s(xy)=\wedge_*(x\cup y)\) on \(\operatorname{Sym}^2U_s\) and \(\Psi_s(v)=H^1(vJ_{Q_s})\) for \(v\in\Delta_s\), with \(J_{Q_s}:Q_s^\vee\to Q_s\mathcal L^{-1}\) the inverse alternating pairing. Put \(E=Q_s^\vee\), \(G=\mathfrak g^\vee\), and \(R=R_s\). There are exact sequences
 \[0\to E\xrightarrow{\varphi}G\to i_*R\to0,                  \qquad(\text{P4})\]
 \[0\to\mathcal L^{-1}\xrightarrow{d_2}E\otimes G
  \xrightarrow{d_1}\operatorname{Sym}^2G\to i_*R^2\to0,       \qquad(\text{P5})\]
@@ -3737,9 +3789,9 @@ The bundle \(G\) has a subline \(P\), as proved explicitly in the next lemma. Cu
 \(h^0(A_sP)=h^0(RP)\ge1\), because the norm section \(\sigma\) is nonzero. Thus \(H^0(A_sG|_{D_s})\ne0\). Finally, on an integral curve the ratio of two independent sections of \(R\) is nonconstant. A relation between their three quadratic monomials would make that ratio algebraic over the algebraically closed field, hence constant. Multiplication is therefore injective on its three-dimensional symmetric square. Combining (P6) with Proposition~\ref{proposition-prop-restricted} proves (P8).
 \end{proof}
 
-\begin{lemma}[The unipotent bundle and its Frobenius]
+\begin{lemma}[Unipotent bundle controlled by local index]
 \label{lemma-lem-unipotent}
-Let \(b(H)\) denote the local index of the actual section bundle \(H\). The bundle
+Let \(B/k\) be a mixed abelian surface over an algebraically closed field of characteristic two, let \(H=M^{3e}\) be an ample section bundle with positive ordinary polarization index, and put \(m=\chi(H)\) and \(W=H^0(B,H)\). The ordinary index is the \(2\)-adic cokernel length of the polarization on the geometric Tate modules; the local index is \(b(H)=v_2(\chi(H))-a(H)\). Let \(e\) in an expression \(es\) denote the toral derivation from the \(\mu_2\) descent of \(H\), with eigenspaces \(W_0,W_1\). Put \(I_s=\operatorname{ann}\langle s,es\rangle\subset H^2(B,H^{-1})=W^*\) and \(F_s=sF\) on this cohomology space. A section is sharp when \(F_s|_{I_s}\) is bijective, equivalently the associated smooth curve has defect two. Factor relative Frobenius as \(B\xrightarrow{\rho}C\xrightarrow{\nu}T=B^{(2)}\), with kernels \(\mu_2\) and \(\alpha_2\), and write \(H=\rho^*J\). Put \(L=H^{(2)}\), let \(P\) be the nontrivial geometric two-torsion line bundle on \(T\) with a fixed \(P^2\simeq\mathcal O_T\), and set \(Q_0=\nu^*P\), \(V=E_0=\nu_*J\), \(E_1=VP\). Use their perfect alternating Cartier pairings with values in \(L\). For a general sharp pair \(s=s_0+s_1\) with \(s_i\in H^0(E_i)\) and disjoint zero schemes \(Z_i\), let \(K_s\) be the kernel of contraction by \((s_0,s_1)\) and put \(Q_s=K_s/P\), where \(P\) maps by \(z\mapsto(zs_1,zs_0)\). Write \(\mathcal L=LP=\det Q_s\), \(U_s=H^1(T,Q_s^\vee)\), and \(\Delta_s=\{s_0\wedge t_1+t_0\wedge s_1:t_i\in H^0(E_i)\}\subset H^0(T,\mathcal L)\). Put \(D_s=(s_0\wedge s_1=0)\) with inclusion \(i:D_s\hookrightarrow T\), let \(R_0\subset V|_{D_s}\) be the common section line, and set \(A_s=R_0^2\) and \(R_s=\omega_{D_s}A_s^{-1}\). The map \(a:\mathcal O_T^2\to Q_s\) is induced by \((s_0,0)\) and \((0,s_1)\). Finally \(\mathfrak g=(\operatorname{End}^0(V)/\mathcal O_T)P\), where the superscript zero means trace zero. Let \(b(H)\) denote the local index of the actual section bundle \(H\). The bundle
 \(U=\operatorname{End}^0(V)/\mathcal O_T\) is an extension
 \(0\to\mathcal O_T\to U\to\mathcal O_T\to0\) with class \(\gamma\) satisfying \(F\gamma=0\).
 It is nonsplit if \(b(H)=0\), and split if \(b(H)>0\).
@@ -3755,7 +3807,7 @@ Moreover \(G\simeq UP\) and
 \begin{proof}
 Conjugation on trace-zero rank-two matrices modulo scalars is the Frobenius-twisted standard representation divided by the determinant. Thus \(U=F_{\mathrm{abs},T}^*V\otimes L^{-1}\), interpreted semilinearly, or in relative notation \(F_T^*(V^{(2)})L^{-1}\).
 Choose \(\alpha _2\)-torsor charts \(z_i^2=h_i\), \(z_j=z_i+c_{ij}\), and transitions \(a+bz_i\) for \(J\). The transition matrix of \(V\) is
-\[M_{ij}=\begin{pmatrix}a&ac_{ij}+bh_i\\b&bc_{ij}+a\end{pmatrix},
+\[M_{ij}=\begin{pmatrix}a&ac_{ij}+bh_i\\ b&bc_{ij}+a\end{pmatrix},
  \qquad N_{ij}=a^2+b^2h_i.\]
 The normalized square \(M_{ij}^{[2]}/N_{ij}\) sends \((h_j,1)^t\) to \((h_i,1)^t\). In frames with second column \((1,0)^t\) it becomes
 \(\left(\begin{smallmatrix}1&\gamma_{ij}\\0&1\end{smallmatrix}\right)\), where
@@ -3774,9 +3826,9 @@ Write \(\gamma_{ij}^2=f_j-f_i\). On the symmetric-square frame the transition of
 Replacing its third basis vector locally by itself plus \(f_i\) times the first removes the last off-diagonal term. Thus \(\operatorname{Sym}^2U=U\oplus\mathcal O\); \(U\) is self-dual and \(P^2=\mathcal O\), giving the same assertion for \(G=UP\). For nonzero \(\gamma\), cup product with it has rank one in degrees zero and one, because the \(H^1(\mathcal O)\) pairing is perfect alternating. The extension sequence gives \(h^\bullet(U)=(1,2,1)\), hence (P9). The split case is immediate. In particular an even exponent can change (P9), even when the root polarization has local index zero.
 \end{proof}
 
-\begin{proposition}[Automorphisms and the direction codimension]
+\begin{proposition}[Automorphism directions and codimension]
 \label{proposition-prop-auto-directions}
-For the general sharp pair above there is a natural exact sequence
+Let \(B/k\) be a mixed abelian surface over an algebraically closed field of characteristic two, let \(H=M^{3e}\) be an ample section bundle with positive ordinary polarization index, and put \(m=\chi(H)\) and \(W=H^0(B,H)\). The ordinary index is the \(2\)-adic cokernel length of the polarization on the geometric Tate modules; the local index is \(b(H)=v_2(\chi(H))-a(H)\). Let \(e\) in an expression \(es\) denote the toral derivation from the \(\mu_2\) descent of \(H\), with eigenspaces \(W_0,W_1\). Put \(I_s=\operatorname{ann}\langle s,es\rangle\subset H^2(B,H^{-1})=W^*\) and \(F_s=sF\) on this cohomology space. A section is sharp when \(F_s|_{I_s}\) is bijective, equivalently the associated smooth curve has defect two. Factor relative Frobenius as \(B\xrightarrow{\rho}C\xrightarrow{\nu}T=B^{(2)}\), with kernels \(\mu_2\) and \(\alpha_2\), and write \(H=\rho^*J\). Put \(L=H^{(2)}\), let \(P\) be the nontrivial geometric two-torsion line bundle on \(T\) with a fixed \(P^2\simeq\mathcal O_T\), and set \(Q_0=\nu^*P\), \(V=E_0=\nu_*J\), \(E_1=VP\). Use their perfect alternating Cartier pairings with values in \(L\). For a general sharp pair \(s=s_0+s_1\) with \(s_i\in H^0(E_i)\) and disjoint zero schemes \(Z_i\), let \(K_s\) be the kernel of contraction by \((s_0,s_1)\) and put \(Q_s=K_s/P\), where \(P\) maps by \(z\mapsto(zs_1,zs_0)\). Write \(\mathcal L=LP=\det Q_s\), \(U_s=H^1(T,Q_s^\vee)\), and \(\Delta_s=\{s_0\wedge t_1+t_0\wedge s_1:t_i\in H^0(E_i)\}\subset H^0(T,\mathcal L)\). Put \(D_s=(s_0\wedge s_1=0)\) with inclusion \(i:D_s\hookrightarrow T\), let \(R_0\subset V|_{D_s}\) be the common section line, and set \(A_s=R_0^2\) and \(R_s=\omega_{D_s}A_s^{-1}\). The map \(a:\mathcal O_T^2\to Q_s\) is induced by \((s_0,0)\) and \((0,s_1)\). Finally \(\mathfrak g=(\operatorname{End}^0(V)/\mathcal O_T)P\), where the superscript zero means trace zero. For the general sharp pair above there is a natural exact sequence
 \[0\longrightarrow\operatorname{End}^0(V)\xrightarrow{\Theta_s}K_sP
    \longrightarrow i_*(A_sP|_{D_s})\longrightarrow0,
  \qquad \Theta_s(u)=(us_1,us_0).                         \qquad(\text{P11})\]
@@ -3815,7 +3867,7 @@ faithfully flat cover defined by \(t^2=u\). Its invertible \(t\) makes \(p/t\)
 a square-normalized frame; no Zariski square root is presumed. On a chart
 where \(s_0\) is nonzero, use a determinant-one frame with \(s_0=(1,0)\) and
 write \(s_1=(a,b)\). A trace-zero endomorphism has matrix
-\(\left(\begin{smallmatrix}r&x\\y&r\end{smallmatrix}\right)\).
+\(\left(\begin{smallmatrix}r&x\\ y&r\end{smallmatrix}\right)\).
 Write a pair in the contraction kernel as
 \(((u_0,aw+bv),(v,w))\). Then
 \[(r,x,y)\longmapsto(ar+bx,r,y),\qquad
@@ -3851,7 +3903,7 @@ operators by functions whose differences are \(\delta(g)/g=\kappa_{ij}\).
 The operator is \(\mathcal O_T\)-linear because \(\delta\) kills functions from \(T\).
 Locally, in a frame \(v\) for \(J\), write \(D(v)=(a+bz)v\) and \(z^2=h\).
 On the \(\mathcal O_T\)-basis \(v,zv\) its matrix is
-\[\begin{pmatrix}a&1+bh\\b&a\end{pmatrix}.\]
+\[\begin{pmatrix}a&1+bh\\ b&a\end{pmatrix}.\]
 Its trace is zero. It is independent of the identity because its Leibniz
 rule has the nonzero derivative \(\delta(z)=1\). These two operators span
 all global endomorphisms, so all of them are traceless. This proves the
@@ -3866,9 +3918,9 @@ Together these identities prove (P12). Although the norm argument gives
 additional positive term in (P12) without control of that boundary.
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[Jet separation and residual multiplication]
 \label{proposition-prop-jets}
-Suppose \(J\) and \(JQ_0\) are cubes of very ample bundles. Then \(E_0,E_1\) separate first jets on \(T\). A general pair has disjoint reduced zero schemes and smooth integral determinant curve \(D_s\). Its squared pencil is separable. If a sharp open is nonempty, these conditions can hold there, and the ordinary curve multiplication
+Let \(B/k\) be a mixed abelian surface over an algebraically closed field of characteristic two, let \(H=M^{3e}\) be an ample section bundle with positive ordinary polarization index, and put \(m=\chi(H)\) and \(W=H^0(B,H)\). The ordinary index is the \(2\)-adic cokernel length of the polarization on the geometric Tate modules; the local index is \(b(H)=v_2(\chi(H))-a(H)\). Let \(e\) in an expression \(es\) denote the toral derivation from the \(\mu_2\) descent of \(H\), with eigenspaces \(W_0,W_1\). Put \(I_s=\operatorname{ann}\langle s,es\rangle\subset H^2(B,H^{-1})=W^*\) and \(F_s=sF\) on this cohomology space. A section is sharp when \(F_s|_{I_s}\) is bijective, equivalently the associated smooth curve has defect two. Factor relative Frobenius as \(B\xrightarrow{\rho}C\xrightarrow{\nu}T=B^{(2)}\), with kernels \(\mu_2\) and \(\alpha_2\), and write \(H=\rho^*J\). Put \(L=H^{(2)}\), let \(P\) be the nontrivial geometric two-torsion line bundle on \(T\) with a fixed \(P^2\simeq\mathcal O_T\), and set \(Q_0=\nu^*P\), \(V=E_0=\nu_*J\), \(E_1=VP\). Use their perfect alternating Cartier pairings with values in \(L\). For a general sharp pair \(s=s_0+s_1\) with \(s_i\in H^0(E_i)\) and disjoint zero schemes \(Z_i\), let \(K_s\) be the kernel of contraction by \((s_0,s_1)\) and put \(Q_s=K_s/P\), where \(P\) maps by \(z\mapsto(zs_1,zs_0)\). Write \(\mathcal L=LP=\det Q_s\), \(U_s=H^1(T,Q_s^\vee)\), and \(\Delta_s=\{s_0\wedge t_1+t_0\wedge s_1:t_i\in H^0(E_i)\}\subset H^0(T,\mathcal L)\). Put \(D_s=(s_0\wedge s_1=0)\) with inclusion \(i:D_s\hookrightarrow T\), let \(R_0\subset V|_{D_s}\) be the common section line, and set \(A_s=R_0^2\) and \(R_s=\omega_{D_s}A_s^{-1}\). The map \(a:\mathcal O_T^2\to Q_s\) is induced by \((s_0,0)\) and \((0,s_1)\). Finally \(\mathfrak g=(\operatorname{End}^0(V)/\mathcal O_T)P\), where the superscript zero means trace zero. Suppose \(J\) and \(JQ_0\) are cubes of very ample bundles. Then \(E_0,E_1\) separate first jets on \(T\). A general pair has disjoint reduced zero schemes and smooth integral determinant curve \(D_s\). Its squared pencil is separable. If a sharp open is nonempty, these conditions can hold there, and the ordinary curve multiplication
 \[H^0(A_s)\otimes H^0(\omega_{D_s}A_s^{-1})
           \longrightarrow H^0(\omega_{D_s})\]
 has rank three or four, with rank three exactly when
@@ -3889,9 +3941,9 @@ If the image of \(\eta_P\) in \(\Omega_{D_s}^1\) were zero, the conormal sequenc
 At sharpness both pencil section spaces have dimension two. The base-point-free pencil sequence identifies the kernel of the displayed multiplication with \(H^0(\omega_{D_s}A_s^{-2})\). Its degree is zero on the smooth integral curve, so its dimension is one exactly in the trivial case, and zero otherwise. Finally, if \(J=J_0^{3e}\) with \(e\ge3\), then \(J_0^e\) is very ample. A cube root of the degree-zero twist \(Q_0\) is a translate after tensoring with \(J_0^e\), since the polarization map is surjective on geometric points. This verifies the stated sufficient power condition.
 \end{proof}
 
-\begin{lemma}
+\begin{lemma}[Theta jet separation]
 \label{lemma-lem-theta-jets}
-In the smooth-theta case the following hold.
+All surfaces and curves in this statement are over an algebraically closed field of characteristic two. For an abelian surface \(A\), \(f_A\) is its \(2\)-rank; for an ample curve \(C\), its relative Frobenius space is \(H^1(C,\mathcal O_C)/H^1(A,\mathcal O_A)\). Let \((A,\Theta)\) be principally polarized with a smooth genus-two theta divisor, chosen symmetric with respect to the group origin. A twist means tensoring by a line bundle in \(\operatorname{Pic}^0(A)\). In the smooth-theta case the following hold.
 
 \begin{enumerate}
 \item
@@ -3933,9 +3985,9 @@ Finally let \(n=3+r\) with \(r\ge1\). Choose \((a,b)\) satisfying \(3b=-ra\). Th
 The distinguished section of the first factor is nonzero at prescribed finitely many points on an open in \(a\). For a prescribed pair \(P,Q\), the bad translated cubic parameters satisfy the two conditions [eq:badpairs] with \(3b\) added; they form a finite set of \(b\). Choose a pair \((a,b)\) outside these bad loci. Multiplication by the nonvanishing residual section transfers all six jets. The identical argument transfers the three independent values from (2). This proves (4).
 \end{proof}
 
-\begin{lemma}
+\begin{lemma}[Global generation of cubic Frobenius pushforward]
 \label{lemma-cor-fgenerated}
-For relative Frobenius \(F:A\to A^{(2)}\) on a principally polarized surface, \(F_*\mathcal O_A(3\Theta)\) is generated by its global sections.
+All surfaces and curves in this statement are over an algebraically closed field of characteristic two. For an abelian surface \(A\), \(f_A\) is its \(2\)-rank; for an ample curve \(C\), its relative Frobenius space is \(H^1(C,\mathcal O_C)/H^1(A,\mathcal O_A)\). For relative Frobenius \(F:A\to A^{(2)}\) on a principally polarized surface, \(F_*\mathcal O_A(3\Theta)\) is generated by its global sections.
 \end{lemma}
 
 
@@ -3943,16 +3995,19 @@ For relative Frobenius \(F:A\to A^{(2)}\) on a principally polarized surface, \(
 The local algebra of a Frobenius fibre is \(k[x,y]/(x^2,y^2)\), a quotient of \(k[x,y]/(x,y)^3\). Lemma~\ref{lemma-lem-theta-jets} supplies the required evaluation in the smooth-theta case. The preceding product calculation supplies it in the other case. Nakayama's lemma then proves global generation.
 \end{proof}
 
-\section{Grothendieck's point-count residues for ample hypersurface sections, after Katz and Entin}
-\label{section-grothendieck-s-point-count-residues-for--16}
+\section{Point-count residues for ample hypersurface sections}
+\label{section-point-count-residues-for-ample-hypersurf-16}
 
-\begin{lemma}
+\noindent
+Results library, Chapter 291. This chapter uses normal-crossing degenerations and joint node monodromy to realize every point-count residue modulo p in every nonempty open of sufficiently high-degree hypersurface parameters. Result 291.1 gives an explicit degree test from coherent-cohomology constants, 291.2 proves the plane characteristic-two threshold d\ensuremath{\geq}4, and 291.7 isolates a representation-theoretic order criterion. The arguments use source-cited Katz point-count congruences and Entin finite-cover monodromy and Chebotarev results; their bibliographic years are not included in the package. This specific-paper chapter is the canonical companion to the corresponding ample-section units in chapter 268 and continues the residue discussion in chapter 314. The relevant Stacks chapters are Fundamental Groups of Schemes, Étale Cohomology, Cohomology of Schemes and Varieties; tags 08A6 and 0A3L are proof ingredients rather than statements of the full library results.
+
+\begin{lemma}[Relative cohomology bundle in high degree]
 \label{lemma-lem-relative}
-For \(d\ge d_{\mathrm{coh}}\), the spaces in [eq:relative] form a vector bundle on the parameter open of effective Cartier sections. Its rank is
+Let \(X\subset\mathbf P^N_k\) be smooth projective of pure dimension \(n\ge2\) over a finite field \(k\) of characteristic \(p\), put \(L=\mathcal O_X(1)\), and let \(D=\deg_L X\) and \(D_\gamma\) be the degrees of its geometric connected components. Set \(P_\omega(t)=\chi(X,\omega_X\otimes L^t)\), and choose the cohomological threshold \(d_{\mathrm{coh}}\) so that \(H^i(X,\omega_X\otimes L^d)=0\) for all \(i>0\) and \(d\ge d_{\mathrm{coh}}\) (the source obtains it from Castelnuovo--Mumford regularity). For a degree-\(d\) effective Cartier section \(Y\), its relative coherent space is \(H^{n-1}(Y,\mathcal O_Y)/H^{n-1}(X,\mathcal O_X)\); its Frobenius-fixed \(\mathbf F_p\)-space is the corresponding quotient in étale cohomology. The generic latter space is \(V\), with monodromy taken on the smooth maximal-stable-rank parameter open. Choose an integer \(e\ge3\) with \(e^n\ge\max(5,p+2)\) and write \(d=em+\rho\) with \(0\le\rho<e\). Put \(a_X=\dim_{\mathbf F_p}H^{n-1}_{\mathrm{et}}(X_{\bar k},\mathbf F_p)\) and define \(B_{a,t}=\sum_{j=0}^a\binom aj\max_{je\le v\le j(2e-1)}h^{t+j}(X,L^{-v})\), \(R_X=a_X+\sum_{a=1}^{n-1}B_{a,n-a-1}\), and \(b_d=P_\omega(d)-h^0(X,\omega_X)\). Let \(H_X\) bound the absolute coefficient sums of the polynomials \(q_\rho(z)=P_\omega(ez+\rho)-h^0(X,\omega_X)-De^n\binom{z-1}{n}\) for \(0\le\rho<e\), and put \(C_X=H_X+2R_X\). Finally \(\kappa_2=3/4\) and, for odd \(p\), \(\kappa_p=(v_2(p-1)+(v_2(p+1)+1)/2)/(v_2((p+2)!)-1)\). For \(d\ge d_{\mathrm{coh}}\), the relative coherent spaces just defined form a vector bundle on the parameter open of effective Cartier sections. Its rank is
 \begin{equation}
                      b_d=P_\omega(d)-h^0(X,\omega_X).
 \end{equation}
-For \(i<n-1\), restriction identifies \(H^i(X,\mathcal O_X)\) with \(H^i(Y,\mathcal O_Y)\); in degree \(n-1\) it is injective. These assertions commute with Frobenius. The same conclusions hold for the étale groups in [eq:AS], after taking the indicated relative quotient.
+For \(i<n-1\), restriction identifies \(H^i(X,\mathcal O_X)\) with \(H^i(Y,\mathcal O_Y)\); in degree \(n-1\) it is injective. These assertions commute with Frobenius. The same conclusions hold for the étale cohomology groups with \(\mathbf F_p\) coefficients, after taking the indicated relative quotient.
 \end{lemma}
 
 
@@ -3970,10 +4025,13 @@ Its cohomology gives all the restriction assertions and identifies the cokernel 
 \section{Invariant quotients in Grothendieck's hypersurface programme for abelian varieties}
 \label{section-invariant-quotients-in-grothendieck-s-hy-17}
 
-\begin{lemma}[Descent to $F_*N$]
+\noindent
+Results library, Chapter 304. This chapter computes the invariant covectors of characteristic-two hypersurface local systems on abelian varieties, with their constant-field Galois action. Frobenius-pullback polarizations give the permutation quotient recorded in the proof-bearing theorem 268.343, while odd polarization degree gives vanishing in 268.348. The cubic theta fibre calculation 304.12 supplies the all-degree principally polarized surface case proved in 268.351. Results 304.5–304.10 explain the stable-image extension, Euler quotient and Cartier-adjoint distribution calculation behind those conclusions. The source invokes Oda’s endomorphism theorem and the abelian-variety text of Edixhoven, van der Geer and Moonen; publication dates are not supplied in this extraction. Its closest Stacks subjects are Fundamental Groups of Schemes, Cohomology of Schemes and Crystalline Cohomology, and it complements the mixed-surface and monodromy calculations in 287 and 308–310.
+
+\begin{lemma}[Descent of invariant operators to the Frobenius pushforward]
 \label{lemma-lem-descent}
-If \(F_*N\) is globally generated, the common-kernel hypothesis of
-Lemma~[lem:linear] holds. Every \(D\) satisfying [eq:D] descends
+In this characteristic-two setting, \(k\) is perfect, \(A/k\) is an abelian variety of dimension \(g\) and two-rank \(f\) (so \(\#A[2](\bar k)=2^f\)), and \(F:A\to A^{(2)}\) is relative Frobenius. For an ample line bundle \(N\), put \(W=H^0(A,N)\) and \(P=\mathbf P(W)\), parametrizing its nonzero sections up to scalar. On the smooth maximal-rank open the relative local system \(V\) is the Frobenius-fixed part of the stable image of the Euler bundle \(\mathcal E=\ker(W^*\otimes\mathcal O_P(-1)\xrightarrow{s}\mathcal O_P)\) under \(sF\); equivalently it is the quotient of the hypersurface top étale cohomology by the ambient contribution. Write \(I_N=(V^\vee)^{G_{\rm geom}}\), with its natural constant-field Galois action, and \(G_{\rm arith}\) for arithmetic monodromy. Let \(S_A=\ker(V_{A^\vee/k})(\bar k)\), where this \(V\) denotes Verschiebung, and let \(0\in S_A\) be its identity; \(\#S_A=2^f\). The indicator \(\epsilon_A\) is one when \(f=g\) and zero otherwise. The full bundle is \(\mathcal B=W^*\otimes\mathcal O_P(-1)\), with Frobenius matrix \(M(s)^t\), where \(M(s)\) is linear in the section coordinates and is adjoint to the finite-Frobenius trace pairing on \(F_*N\). If \(\omega\) is a nonzero invariant volume form and \(C\) is Cartier, its local function expression is \(\beta(s,t)=T(st)\) with \(T(z)=(C(z\omega)/\omega)^2\), interpreted in the Frobenius-twisted section target. The operator equation is \(M(s)D(s)=D(s)^{[2]}\), where \([2]\) squares coordinates. If \(F_*N\) is globally generated, the common-kernel hypothesis of
+the matrix setting just specified holds. Every \(D\) satisfying \(M(s)D(s)=D(s)^{[2]}\) descends
 uniquely to an \(\mathcal O_{A^{(2)}}\)-linear endomorphism of \(F_*N\).
 \end{lemma}
 
@@ -3999,9 +4057,9 @@ relation is preserved and \(D\) descends. Surjectivity of evaluation
 proves uniqueness.
 \end{proof}
 
-\begin{lemma}[Cubic theta Frobenius fibres]
+\begin{lemma}[Cubic theta systems separate Frobenius fibres]
 \label{lemma-lem-theta}
-For a principally polarized abelian surface over an algebraically closed
+Here \(F:A\to A^{(2)}\) denotes relative Frobenius, and \(\Theta\) represents the principal polarization. For a principally polarized abelian surface over an algebraically closed
 field of characteristic two, \(F_*\mathcal O_A(3d\Theta)\) is globally generated
 for every \(d\ge1\), and \(|3d\Theta|\) has smooth members.
 \end{lemma}
@@ -4071,6 +4129,9 @@ generation of the direct image.
 
 \section{Ordinary surface monodromy, isogenies, and natural blocks in Grothendieck's hypersurface programme}
 \label{section-ordinary-surface-monodromy-isogenies-and-18}
+
+\noindent
+Results library, Chapter 308. This chapter studies characteristic-two hypersurface families on ordinary abelian surfaces through their coherent Frobenius and relative étale monodromy. The determinant and tangent arguments 308.8–308.16 prove reduced Hasse divisors with generic stable corank one, and 308.17–308.24 convert this into transvection inertia and scalar commuting endomorphisms. The principal small-prime conclusion 308.44 proves Hasse irreducibility in degrees5,7,11,13 and17, with a complete field-independent determinant certificate in 308.49. The full-image statements use explicit matrix certificates and moduli/Hecke constructions; omissions in the certificate inputs and the natural-block proofs are recorded rather than hidden by a stronger conclusion. The proofs invoke Mumford’s theta representation, Oda’s endomorphism theorem, Hecke density and the transvection classifications of McLaughlin and Kantor; publication years are not supplied in this extraction. The Stacks chapters Étale Morphisms, Fundamental Groups of Schemes and More on Morphisms supply the henselian, purity and spreading ingredients at tags0BTN,0BMB and057J, while the chapter continues the invariant-quotient calculations 304 and connects to primitive monodromy 310.
 
 \begin{proposition}[Values and jets of a cubic theta system]
 \label{proposition-prop-theta-jets}
@@ -4178,10 +4239,13 @@ finite fibres, so the exceptional locus has dimension at most one.
 Very ampleness gives rank at least two at every point.
 \end{proof}
 
-\section{cohomological dimension, Picard group schemes, fundamental groups, Kodaira vanishing}
-\label{section-cohomological-dimension-picard-group-sch-19}
+\section{Surface cohomology, representation bounds and pointed finite torsors}
+\label{section-surface-cohomology-representation-bounds-19}
 
-\begin{theorem}[Uniform coherent cohomology for unit reflexive sheaves]
+\noindent
+Results library, Chapter 344. This chapter develops local and global bounds for surface covers and clarifies the hypotheses governing pointed finite torsors. Results 344.3–344.12 control annihilators and exceptional curves; 344.17, 344.21 and 344.32 give cohomological and representation bounds without turning these into an unsupported full finite-generation claim. Results 344.19 and 344.24–344.40 distinguish equalizer closure, permitted group homomorphisms and rational versus geometric pointing, while 344.41–344.44 separate the representing stack from a class functor and exhibit failures of separatedness and the sheaf condition. The arguments use Artin (1962), SGA 1 (1971), SGA 3 (1970), Nori (1982), Langer (2004, 2025, 2026), Illusie, Laszlo and Orgogozo (2014), Borne and Vistoli (2015), and Hall and Rydh (2019), with two source definitions explicitly recorded as missing from the extraction. Relevant Stacks chapters are Local Cohomology, Resolution of Surfaces, Discriminants and Differents, Duality for Schemes, Deformation Theory, Properties of Algebraic Spaces, Étale Cohomology, and Quot and Hilbert Spaces. The chapter develops the surface and Frobenius inputs of chapters 340–343 and supplies hypotheses used by the following surface-cover chapters.
+
+\begin{theorem}[Linear coherent cohomology for unit reflexive sheaves]
 \label{theorem-d-unit-reflexive-linear-cohomology}
 Let \(S\) be a normal proper surface over an algebraically closed field of
 characteristic \(p>0\). There is a constant \(c_S\) such that every reflexive
@@ -4192,7 +4256,7 @@ sheaf \(E\) of rank \(r\) equipped with an isomorphism
 Here \(F^{[*]}\) denotes the reflexive hull of Frobenius pullback. If \(E\)
 is obtained from a finite \(\mathbf F_p\) local system on the regular
 locus, then its fixed-section sheaf \(L\) satisfies
-\(\dim_{\mathbf F_p}H^1(S,L)\le c_Sr\).
+\(\dim_{\mathbf F_p}H^1(S,L)\le c_Sr\). The symbols \(h^i\) mean \(k\)-dimensions of coherent cohomology, and \(L\) is the étale sheaf of sections fixed by the displayed Frobenius structure.
 \end{theorem}
 
 
@@ -4261,16 +4325,22 @@ independent over \(k\), by the minimal-relation argument already used.
 This proves the last assertion.
 \end{proof}
 
-\section{cohomological dimension, Picard group schemes, fundamental groups, Kodaira vanishing}
-\label{section-cohomological-dimension-picard-group-sch-20}
+\section{Tame fundamental groups, surface ramification and categorical counterexamples}
+\label{section-tame-fundamental-groups-surface-ramifica-20}
 
-\begin{lemma}[A uniform Euler bound for the tame Frobenius quotient]
+\noindent
+Results library, Chapter 358. This chapter develops tame fundamental groups, surface ramification, finite generation and boundary cohomology, with categorical and profinite counterexamples that delimit the arguments. The main geometric results include surface detection in 358.4 and 358.9, generic-fibre generation in 358.70 and 358.73, and finite-cone boundary criteria in 358.77–78; the categorical reconstruction results occupy 358.85–98, and 358.102–105 distinguish global boundary acyclicity from pointwise vanishing and constructibility. The proofs use the Stacks Project chapters Fundamental Groups of Schemes, Varieties, More on Morphisms, More on Algebra, Descent, Resolution of Surfaces, Cohomology of Schemes and Étale Cohomology. Named outside inputs include SGA 1, Raynaud (1972), Langer (2004, 2025, 2026), Hu–Teyssier (2025), Hoshi (2006), and Lucchini–Marion–Tracey (2020). The geometric bounds supply inputs for the quantitative representation-counting chapters and subsequent refinements; absent canonical-extension, sequence and auxiliary-example inputs are recorded on the affected units. The generic source metadata does not identify a separate paper title, so the chapter title describes this extracted collection.
+
+\begin{lemma}[Euler bound for the pure tame Frobenius quotient]
 \label{lemma-d-tame-canonical-euler}
+\emph{In its source, before it:} We retain the original boundary throughout this subsection. We do not assume that the order of \(G\) is invertible, or that taking \(G\)-invariants is exact.
+
 There is a constant \(C\), depending only on \((S,T)\), such that
 the pure quotient in (D.TC.2) satisfies
 \[\chi(S,\mathcal T)\le Cr.  \qquad(\text{D.TC.8})\]
 The same bound holds at every stage of a finite cyclic
 coefficient-Frobenius orbit of canonical lattices.
+Here \(S\) is a normal proper connected surface over an algebraically closed field \(k\) of characteristic \(p>0\), \(T\mathchar\numexpr"3000+\symAMSb*"100+"28\relax  S\) is closed, and \(r\) is the rank of the finite-monodromy coefficient local system on \(S\setminus T\) which is tame at the original codimension-one points of \(T\). The canonical lattices use normalized Kummer weights \(j/n\in[0,1)\), with \(n\) prime to \(p\), and extend reflexively across the omitted finite set; \(\chi\) denotes coherent Euler characteristic.
 \end{lemma}
 
 
@@ -4361,12 +4431,15 @@ each grade. Summing over the fixed finite set \(\Sigma\)
 proves (D.TC.8).
 \end{proof}
 
-\begin{proposition}[Linear coherent cohomology for canonical tame lattices]
+\begin{proposition}[Linear coherent cohomology of canonical tame lattices]
 \label{proposition-d-tame-canonical-linear-cohomology}
+\emph{In its source, before it:} We retain the original boundary throughout this subsection. We do not assume that the order of \(G\) is invertible, or that taking \(G\)-invariants is exact.
+
 For each \(i=0,1,2\) there is a constant \(C_i\), depending
 only on \((S,T)\), such that every canonical lattice (D.TC.1)
 of rank \(r\) satisfies
 \[h^i(S,E)\le C_i r.         \qquad(\text{D.TC.11})\]
+Here \(S\) is a normal proper connected surface over an algebraically closed field \(k\) of characteristic \(p>0\), \(T\mathchar\numexpr"3000+\symAMSb*"100+"28\relax  S\) is closed, and \(r\) is the rank of the finite-monodromy coefficient local system on \(S\setminus T\) which is tame at the original codimension-one points of \(T\). The sheaf \(E\) is the canonical reflexive extension with normalized Kummer weights, and \(h^i(S,E)=\dim_kH^i(S,E)\).
 \end{proposition}
 
 

@@ -1,5 +1,5 @@
 % AI-written extension chapter, assembled by script (stacks_format_library/extensions_cut/cut_from_library.py,
-% main 84594201) from the project's results library v0 (https://kokunoyumeto.github.io/results-library/);
+% main 84594201) from the project's results library v1 (https://kokunoyumeto.github.io/results-library/);
 % statements and proofs as the research runs wrote them. A staging draft; a cleanup by GPT-6 Astra (OpenAI),
 % ChatGPT Pro mode, follows. Original text and proofs: CC0-1.0. The Stacks project's own text is neither
 % modified nor copied here. Provenance and checks: RECORDS.jsonl beside this file.
@@ -54,12 +54,17 @@ The external element \(\tau\) is fixed in both cases, proving the
 last assertion.
 \end{proof}
 
-\section{accessible categories and the relative classifying topos}
+\section{Accessible categories and the relative classifying topos}
 \label{section-accessible-categories-and-the-relative-c-2}
 
-\begin{theorem}[Exact flatness classification]
+\noindent
+Results library, Chapter 702. This chapter collects foundational results and counterexamples in commutative algebra, relative geometry, accessible categories, formal groupoids, and crystalline comparison. Its categorical core identifies accessible categories through presentable generators and Ind reconstruction (I1 and I5), proves the functor-extension criterion (I12), and constructs the relative classifying topos (I6) using the geometric-logic framework of Makkai and Reyes (1977). Using Raynaud (1967) and Hall and Rydh (2019), the geometric results distinguish fieldwise classification from descent over an arbitrary base, while the formal-category results relate conormal coalgebras, Lie algebroids, and connections. The final analytic results recover nuclear determinant and trace identities from Grothendieck’s Fredholm theory (1956), retaining counterexamples to insufficient continuity arguments. The chapter develops material organized in the Stacks chapters Categories, Commutative Algebra, More on Algebra, Local Cohomology, Stacks, and More on Morphisms. Its algebraic examples are developed further in chapters 0727 and 0761, its degree-zero and stalk corrections in chapters 0773 and 0774, and its trace identities in chapters 0703 and 0777.
+
+\begin{theorem}[Flatness for a graded tensor decomposition]
 \label{theorem-sa23-g-1}
-Under these good conditions:
+Let \(K\) be a commutative ring and let \(A,B,C\) be nonnegatively graded commutative \(K\)-algebras with \(A_0=B_0=C_0=K\). Let \(\psi:A\to B\) and \(\varphi:B\to C\) be graded \(K\)-algebra maps, with \(\varphi\) surjective, and let \(u:C\to B\) be a graded \(K\)-linear section of \(\varphi\). Put \(A_+=\bigoplus_{n>0}A_n\) and define the graded \(A\)-linear map \(v:A\otimes_K C\to B\) by \(v(a\otimes c)=\psi(a)u(c)\).
+
+Assume that \(v\) is an isomorphism. Then:
 \begin{align*}
  B\text{ is flat over }A
  &\quad\Longleftrightarrow\quad C\text{ is flat over }K,\\
@@ -106,10 +111,17 @@ Its two terms belong to the distinct direct summands \((n,0)\) and
 \(\varphi=u^{-1}\), so \(C\) is free of rank one over \(B\).
 \end{proof}
 
-\begin{theorem}[Openness of the flat locus]
+\begin{theorem}[A Frobenius map with nonopen flat locus]
 \label{theorem-sa23-a-12}
-Let \(R\) be the explicit noetherian domain of
-Lemma~[SA23-A-10] over \(\mathbf F_p\). For its absolute
+Let \(p\) be a prime, let \(z_1,z_2,\ldots\) be algebraically independent over \(\mathbf F_p\), and put
+\[D=\mathbf F_p[z_i^2,z_i^3\mid i\geq1],\qquad
+P_i=(z_i^2,z_i^3)D,\qquad
+S=D\setminus\bigcup_{i\geq1}P_i,\qquad R=S^{-1}D.\]
+This is a one-dimensional noetherian domain whose maximal ideals are \(S^{-1}P_i\) and whose local rings there are
+\(L_i[z_i^2,z_i^3]_{(z_i^2,z_i^3)}\), where
+\(L_i=\operatorname{Frac}(\mathbf F_p[z_j^2,z_j^3\mid j\ne i])\).
+
+For the absolute
 Frobenius homomorphism
 \(F_R:R\to R\), \(a\mapsto a^p\), the flat locus in the target
 spectrum is exactly \(\{(0)\}\). It is not open and contains no
@@ -150,7 +162,10 @@ maximal ideal, completing the exact determination of the locus.
 \section{From Grothendieck's manuscripts (Montpellier archive), cote 100}
 \label{section-from-grothendieck-s-manuscripts-montpell-3}
 
-\begin{proposition}
+\noindent
+Results library, Chapter 180. This chapter collects mathematical assertions from the H037 historical dossier, with the original historical discussion retained in their proofs. The principal results are the curve tests for algebraization in 180.2 and 180.9, the extension theorem with finite normalization in 180.56, and its conditional finite-cover version in 180.67. Supporting results concern polarization loci, proper descent of homomorphisms, geometric quotients, and fixed-rank semiabelian reduction; 180.50–180.53 explain the finite-field and CM arithmetic links. The arguments cite EGA and SGA, Katz (1981), Raynaud (1967/68), de Jong (1998), Ferrand (2003), Rydh (2010), Brion (2015), and Laurent–Schröer (2024). Their Stacks homes include Algebraic and Formal Geometry, Cohomology of Schemes, Descent, Groupoid Schemes, More on Groupoid Schemes, Quotients of Groupoids, Divisors, Limits of Schemes, Morphisms of Schemes, More on Morphisms, More on Algebra, and Commutative Algebra. The chapter continues the descent and representability themes of chapters 177–179; its cited results and some numbered historical assertions are outside the supplied package. The specified-isomorphism conclusion of 180.60 has a recorded counterexample, and the named Hecke-function dependencies of 180.68–180.69 remain explicitly incomplete.
+
+\begin{proposition}[Lower semicontinuity of rectified fibre depth]
 \label{proposition-h037-103}
 For f lfp and F finitely presented and flat over the base, rectified fibre depth is lower semicontinuous; the relevant 12.1.1(iv) qualification is k\ensuremath{\geq}1.
 \end{proposition}
@@ -172,11 +187,16 @@ The inequality comes from the published statement,
 not from a recovered manuscript glyph.
 \end{proof}
 
-\section{An effective one-prime criterion for Weil classes over $\mathbf Q(i)$ and $\mathbf Q(\omega)$}
+\section{An effective one-prime criterion for Weil classes over the Gaussian and Eisenstein fields}
 \label{section-an-effective-one-prime-criterion-for-wei-4}
 
-\begin{lemma}[A certificate for flatness over a number ring]
+\noindent
+Results library, Chapter 191. This chapter develops effective detectors for the two-dimensional Weil-class space in balanced Gaussian and Eisenstein abelian families. The one-prime and relative-flatness criteria in 191.4–191.5 propagate cycle data, while 191.1, 191.17 and 191.19–191.20 give theta, Chow and Baily–Borel degree certificates. Results 191.29–191.42 combine ordinary-reduction rigidity with explicit height and orbit bounds; the matching analytic premises are supplied by Alpöge (2026) and Axiom Math (2026), Theorem 1.4, with the precise field-scope calculations recorded in the units. The coordinate detector in 191.44 exhibits a concrete obstruction to the relative-flatness hypothesis. These constructions extend the Stacks chapters Relative Cycles, Chow Homology, Morphisms of Schemes, Étale Cohomology, Intersection Theory, Quot and Hilbert Spaces, and Deformation Problems through the stated specialization, parameter-space, and tangent-space arguments. The degree and detector questions continue the bounded-cycle program of Chapters 189–190 in the Weil-family setting.
+
+\begin{lemma}[A computable flatness denominator over a number ring]
 \label{lemma-lem-certificate}
+Let \(L\) be a number field, let \(\mathcal O_L\) be its ring of integers and choose \(0\ne b\in\mathcal O_L\).
+
 Let \(B=R[z_1,\ldots,z_m]/I\) be an explicitly presented algebra
 of finite type over \(R=\mathcal O_L[1/b]\). Its torsion ideal
 \(T=\ker(B\to B\otimes_RL)\) is killed by a nonzero element
@@ -216,10 +236,11 @@ not annihilate the torsion. No decision about algebraicity of a cohomology
 class is used in computing this certificate.
 \end{proof}
 
-\begin{proposition}[The component exceptional set at a fixed fibre]
+\begin{proposition}[The finite set of vertical-component primes]
 \label{proposition-prop-exact-exceptional}
-For the fixed arithmetic parameter space of
-Theorem~[thm:arithmetic], write
+Let \(L\) be a number field, \(R=\mathcal O_L[1/b]\) with \(b\ne0\), and let \(X/R\) be a fixed smooth projective model with an ample line bundle. Let \(\mathcal{H}_D/R\) be the projective parameter space for pairs of effective cycles of degree at most \(D\), with universal classes, and cover it by the explicitly presented affine charts \(\operatorname{Spec}B_j\). Here \(\operatorname{Min}(B_j)\) is the set of minimal prime ideals, and a vertical irreducible component has image a closed point of \(\operatorname{Spec}R\).
+
+For this fixed arithmetic parameter space, write
 \(\mathcal{H}_D=\bigcup_j\operatorname{Spec}B_j\) and set
 \[\mathcal E_D^{\rm vert}
  =\left\{\mathfrak p\ne0:\ \mathfrak p=
@@ -252,11 +273,16 @@ a nonzero base element is then a nonzerodivisor on every chart.
 This proves the containment.
 \end{proof}
 
-\section{Hodge conjecture, Weil classes, Mumford's classes, the 1964 programme, Jacobians}
-\label{section-hodge-conjecture-weil-classes-mumford-s--5}
+\section{Effective bounds and exact complexities of Weil classes}
+\label{section-effective-bounds-and-exact-complexities--5}
 
-\begin{proposition}[R44: an explicit generic-flatness certificate]
+\noindent
+Results library, Chapter 201. This chapter gives explicit algebraic-cycle bounds and exact degree complexities for Weil classes on abelian fourfolds and sixfolds. The graph-cycle constructions and period estimates in 201.26–35 lead to sharp complexity values, while the Hilbert-scheme searches and arithmetic specialization in 201.18–24 and 201.33–38 give finite procedures and eventual local constancy under the stated effective-input assumptions. The sixfold construction in 201.39 and the bound in 201.53 continue the cycle constructions of chapters 199–200 and supply an explicit polarization and isogeny for transporting fourfold classes, and the chapter records the resulting denominator and degree costs. The CM Hodge-conjecture and Dirichlet-GRH premises whose exact scopes are covered by van Hoften–Sempliner (2026, Theorem I) and Alpöge (2026) are removed with individual citations; broader realization and arithmetic-input premises remain stated. The relevant Stacks Project inputs are in Chow Homology, Varieties, Crystalline Cohomology, and Weil Cohomology Theories, including graph-correspondence pullback and pushforward in tag 0FG5; no matching tag for an entire quantitative bound is established by this review. Missing initial coordinate normalizations, arithmetic presentations, and supplied-program certificates are recorded at the affected units.
+
+\begin{proposition}[An explicit generic-flatness certificate over a number ring]
 \label{proposition-prop-r44}
+The ring \(\mathcal O_K\) is the full ring of integers of the specified number field. For the bounded-cycle application, \(\mathcal Q_D\) is the finite projective parameter space of effective integral surface cycles of polarization degree at most \(D\), and \(\mathcal H_D=\mathcal Q_D\times\mathcal Q_D\) parametrizes pairs; these are constructed explicitly in the next result. The integer \(b_D\) excludes the residue characteristics of the chosen bad fibres in the source's one-prime criterion.
+
 Let \(R=\mathcal O_K[1/b_0]\), where \(K\) is an explicitly presented number
 field and \(b_0\) is a positive integer. Given a finite affine cover and
 equations for a finite-type \(R\)-scheme \(Y\), one can compute a positive

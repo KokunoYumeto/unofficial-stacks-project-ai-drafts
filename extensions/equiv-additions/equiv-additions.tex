@@ -1,5 +1,5 @@
 % AI-written extension chapter, assembled by script (stacks_format_library/extensions_cut/cut_from_library.py,
-% main 84594201) from the project's results library v0 (https://kokunoyumeto.github.io/results-library/);
+% main 84594201) from the project's results library v1 (https://kokunoyumeto.github.io/results-library/);
 % statements and proofs as the research runs wrote them. A staging draft; a cleanup by GPT-6 Astra (OpenAI),
 % ChatGPT Pro mode, follows. Original text and proofs: CC0-1.0. The Stacks project's own text is neither
 % modified nor copied here. Provenance and checks: RECORDS.jsonl beside this file.
@@ -26,11 +26,16 @@
 \noindent
 This chapter is a suggested addition beside Chapter \ref{equiv-section-phantom}: results of this project's AI research runs that the project's sorting run placed beside that chapter, 50 of them, from 5 papers. Their statements and proofs are as the runs wrote them, with each paper's notation written out; a reference to a statement outside this chapter is given in brackets by the source paper's own name for it. Each result's producing model, its relation to the Stacks project and its checks are recorded in RECORDS.jsonl beside this file. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
 
-\section{Bounded division on Hecke orbits Corrected reductions, explicit transport, and the split eightfold family}
+\section{Bounded division on Hecke orbits: corrected reductions, explicit transport, and the split eightfold family}
 \label{section-bounded-division-on-hecke-orbits-correct-1}
 
-\begin{proposition}[M3: the genus-four cyclic ideal seed is obstructed]
+\noindent
+Results library, Chapter 192. This chapter studies uniform effective representatives of rational Hodge classes in polarized abelian families and their Hecke orbits. The closed-locus criterion 192.2, polynomial Weil projector 192.10, and explicit transport estimates separate the algebraic parameter-space argument from the numerical bounds it uses. Results 192.26–192.34 construct an explicit cap for the split Eisenstein eightfold family from Severn’s supplier data, while 192.36–192.38 give an equidistribution criterion and exact degree, height and saturation calculations. The arguments use Kollár (2018) for bounded-degree Chow spaces, Severn’s 2026 construction, and the conductor-height formula identified in 192.37; missing bibliographic or defining data are recorded in the affected units. The chapter extends the Stacks treatments of Chow Homology, Weil Cohomology Theories, Cohomology of Schemes, Varieties, Duality for Schemes, and Chow Homology and Chern Classes through its cycle loci, regularity, duality and projector calculations. It continues the detector and degree questions of Chapters 189–191 with explicit Hecke transport and bounded division.
+
+\begin{proposition}[The genus-four cyclic ideal seed obstructs semiregularity]
 \label{proposition-m3}
+Let \(X=\operatorname{Jac}(C)\) be the principally polarized Jacobian of the genus-four curve in Markman's ideal construction, and let \(\Theta\) be its polarization with \(\int_Xc_1(\Theta)^4=24\). Let \(G\subset X\) be its cyclic translation group of order \(d+1\). The reduced invariant subscheme \(Z\) is the union of \(d+1\) translates of \(W_2\), the Abel image of \(\operatorname{Sym}^2C\), in the specified general position and \(2d(d+1)\) isolated reduced points away from those surfaces. Thus the quotient \(Y=X/G\) is an abelian fourfold. The notation \(\operatorname{Ext}^2(F_d,F_d)^G\) denotes invariant self-Ext, and its degree-two semiregularity target is \(\bigoplus_{q=0}^2H^{q+2}(Y,\Omega_Y^q)\).
+
 In Markman's Example~8.2.3, take the \(a_3=1\) genus-four ideal seed \(F_d=I_Z(\Theta)\) with the specified free cyclic symmetry of order \(d+1\). For \(d\ge3\) the invariant part of its degree-two self-Ext group is too large for the proposed semiregularity map to be injective. This assertion concerns that seed, and not the partial-normalization complex or an Orlov transform of an external square.
 \end{proposition}
 
@@ -54,11 +59,16 @@ The degree-two semiregularity target has dimension
 For \(d\ge3\), \(8d+6>28\), so injectivity is impossible. After removing the trace, the source has dimension at least \(8d\) and the target has dimension \(22\), which still excludes injectivity for \(d=3\).
 \end{proof}
 
-\section{Degrees, theta norms, and semiregularity in the 032 construction}
+\section{Degrees, theta norms, and semiregularity in cycle constructions}
 \label{section-degrees-theta-norms-and-semiregularity-i-2}
 
-\begin{proposition}[S-08: Multiplicity creates trace kernels]
+\noindent
+Results library, Chapter 195. This chapter connects the degree and theta-norm calculations of Chapters 193–194 with semiregularity tests for cycle and derived-category constructions on abelian varieties. The early results describe full trace maps, their transport through Fourier–Mukai equivalences and finite actions, while 195.19–195.20 test the specified ideal-sheaf and partial-normalization seeds. Results 195.22–195.37 compute balanced real-multiplication characters, obstruction dimensions and integral rank restrictions; 195.38–195.42 give the center-cover, Azumaya and Morita constructions that extend those restrictions to coherent mixed finite actions. The proofs use the stated Buchweitz–Flenner, Markman and Hochschild–Kostant–Rosenberg inputs, and the Brauer-group calculation of Orr–Skorobogatov–Valloni–Zarhin identified by arXiv:2007.05473v3; unavailable bibliographic details remain explicitly recorded in the unit references. The chapter extends the Stacks treatments of Derived Categories of Varieties, Duality for Schemes, Descent, Étale Cohomology, Brauer groups, and Chow Homology and Chern Classes by applying their trace, duality, descent and module constructions to the specified cycle characters. Chapters 196–197 continue the Gaussian-eightfold construction questions.
+
+\begin{proposition}[Direct-sum multiplicity creates a trace kernel]
 \label{proposition-prop-semireg-multiplicity}
+For a perfect complex \(E\) on a smooth projective complex variety \(X\), write \(\sigma_E:\operatorname{Ext}^2_X(E,E)\to\bigoplus_{j\geq0}H^{j+2}(X,\Omega_X^j)\) for the full Buchweitz--Flenner trace--Atiyah semiregularity map, in the fixed Hochschild--Kostant--Rosenberg convention. Full semiregularity means injectivity of this entire map. For a specified coherent finite-group action, semiregularity of an equivariant lift refers to its full trace map in the equivariant category; a lift is an object with the compatible action isomorphisms for the prescribed functors.
+
 If \(E\) is perfect and \(\operatorname{Ext}^2(E,E)\ne0\), then
 \(E^{\oplus m}\) is not fully semiregular for any \(m\geq2\).
 \end{proposition}
@@ -74,8 +84,12 @@ A nonzero degree-two Ext class tensored with a nonzero traceless
 matrix lies in the kernel.
 \end{proof}
 
-\begin{proposition}[S-10: Full Fourier--Mukai transport]
+\begin{proposition}[Full semiregularity under the fixed Fourier–Mukai equivalence]
 \label{proposition-prop-semireg-full-fm}
+For a perfect complex \(E\) on a smooth projective complex variety \(X\), write \(\sigma_E:\operatorname{Ext}^2_X(E,E)\to\bigoplus_{j\geq0}H^{j+2}(X,\Omega_X^j)\) for the full Buchweitz--Flenner trace--Atiyah semiregularity map, in the fixed Hochschild--Kostant--Rosenberg convention. Full semiregularity means injectivity of this entire map. For a specified coherent finite-group action, semiregularity of an equivariant lift refers to its full trace map in the equivariant category; a lift is an object with the compatible action isomorphisms for the prescribed functors.
+
+Let \(\Phi:\operatorname{Perf}(A)\to\operatorname{Perf}(B)\) be the fixed enhanced Fourier--Mukai equivalence of the source companion's \S{}5.2, with its specified inverse adjunction and trace-compatible HKR maps, and let \(Q\) be perfect. The map \(\Phi_{\rm Ext}\) is the induced isomorphism of degree-two self-Ext groups; \(\Phi^H_{HH}\) is its Hochschild homology map in degree \(-2\), transferred to the full trace target by those HKR identifications.
+
 For the fixed enhanced Fourier--Mukai equivalence in the supplied
 032 companion \S{}5.2, the full trace maps satisfy
 \[\sigma_{\Phi Q}\circ\Phi_{\rm Ext}
@@ -113,8 +127,12 @@ This proves a refinement; Proposition~5.2 itself only asserted
 transport on the obstruction-evaluation image.
 \end{proof}
 
-\begin{proposition}[S-12: A pure Weil character obstruction for coherent sheaves]
+\begin{proposition}[A coherent pure-Weil character obstruction]
 \label{proposition-prop-semireg-pure-weil-no-go}
+Let \(A_0\) be a projective member of Voisin's marked four-dimensional \(\mathbf Q(i)\)-Weil torus family. Its rational Weil plane is the subspace \(W_{\mathbf Q(i)}(A_0)\subset H^4(A_0,\mathbf Q)\) whose complexification is \(\bigwedge^4V_\sigma\oplus\bigwedge^4V_{\bar\sigma}\) for the two four-dimensional eigenspaces of the quadratic action on \(H^1(A_0,\mathbf C)\). A rational Weil class is a rational vector in this plane.
+
+For a perfect complex \(E\) on a smooth projective complex variety \(X\), write \(\sigma_E:\operatorname{Ext}^2_X(E,E)\to\bigoplus_{j\geq0}H^{j+2}(X,\Omega_X^j)\) for the full Buchweitz--Flenner trace--Atiyah semiregularity map, in the fixed Hochschild--Kostant--Rosenberg convention. Full semiregularity means injectivity of this entire map. For a specified coherent finite-group action, semiregularity of an equivariant lift refers to its full trace map in the equivariant category; a lift is an object with the compatible action isomorphisms for the prescribed functors.
+
 Let \(A_0\) be a projective member of Voisin's four-dimensional
 marked \(\mathbf Q(i)\)-Weil torus family, and let \(t\ne0\) be a
 rational Weil class. No fully Buchweitz--Flenner-semiregular
@@ -144,15 +162,19 @@ On such a fibre \(c_1(F)=c_2(F)=0\), whence
 class \(t\).
 \end{proof}
 
-\begin{proposition}[S-13: One exponential polarization term does not repair the coherent gate]
+\begin{proposition}[A single polarization exponential retains the Weil obstruction]
 \label{proposition-prop-semireg-single-exponential-no-go}
-In the fourfold setting of S-12, let \(L\) be a polarization whose
+Let \(A_0\) be a projective member of Voisin's marked four-dimensional \(\mathbf Q(i)\)-Weil torus family. Its rational Weil plane is the subspace \(W_{\mathbf Q(i)}(A_0)\subset H^4(A_0,\mathbf Q)\) whose complexification is \(\bigwedge^4V_\sigma\oplus\bigwedge^4V_{\bar\sigma}\) for the two four-dimensional eigenspaces of the quadratic action on \(H^1(A_0,\mathbf C)\). A rational Weil class is a rational vector in this plane.
+
+For a perfect complex \(E\) on a smooth projective complex variety \(X\), write \(\sigma_E:\operatorname{Ext}^2_X(E,E)\to\bigoplus_{j\geq0}H^{j+2}(X,\Omega_X^j)\) for the full Buchweitz--Flenner trace--Atiyah semiregularity map, in the fixed Hochschild--Kostant--Rosenberg convention. Full semiregularity means injectivity of this entire map. For a specified coherent finite-group action, semiregularity of an equivariant lift refers to its full trace map in the equivariant category; a lift is an object with the compatible action isomorphisms for the prescribed functors.
+
+In this fourfold setting, let \(L\) be a polarization whose
 Rosati involution restricts to conjugation on \(\mathbf Q(i)\), and
 write \(\theta=c_1(L)\). If \(a\in\mathbf Z\), \(\lambda\in\mathbf Q^\times\),
 and \(t\ne0\) is a rational Weil class, no fully semiregular coherent
 sheaf \(F\) has
 \[\operatorname{ch}(F)=r e^{a\theta}+\lambda t+c[\mathrm{pt}]\]
-for any \(r,c\in\mathbf Q\).
+for any \(r,c\in\mathbf Q\). Here \([\mathrm{pt}]\) is the class of a point and \(e^{a\theta}\) is the finite cohomological exponential. The Rosati involution is the adjoint involution induced by the chosen polarization.
 \end{proposition}
 
 
@@ -174,8 +196,10 @@ Thus \(\operatorname{ch}_1(F')=\operatorname{ch}_3(F')=0\) and
 \(\operatorname{ch}_2(F')=\lambda t\ne0\), contradicting S-12.
 \end{proof}
 
-\begin{proposition}[S-15: Canonical source-cover equivariance retains a full kernel]
+\begin{proposition}[Canonical source-cover lifts retain a semiregularity kernel]
 \label{proposition-prop-semireg-cover-equivariance}
+For a perfect complex \(E\) on a smooth projective complex variety \(X\), write \(\sigma_E:\operatorname{Ext}^2_X(E,E)\to\bigoplus_{j\geq0}H^{j+2}(X,\Omega_X^j)\) for the full Buchweitz--Flenner trace--Atiyah semiregularity map, in the fixed Hochschild--Kostant--Rosenberg convention. Full semiregularity means injectivity of this entire map. For a specified coherent finite-group action, semiregularity of an equivariant lift refers to its full trace map in the equivariant category; a lift is an object with the compatible action isomorphisms for the prescribed functors.
+
 Let \(f:Y\to A\) be a proper morphism from a smooth projective
 variety to an abelian variety, and put \(E=Rf_*\mathcal O_Y\).
 
@@ -199,7 +223,7 @@ variety to an abelian variety, and put \(E=Rf_*\mathcal O_Y\).
 
 These assertions concern the canonical lifts supplied by the
 covers; they do not exclude every possible new equivariant
-structure on the underlying objects.
+structure on the underlying objects. Here \(A^{\vee}\) is the dual abelian variety, \(Rf_*\) is derived pushforward, and the tensor line bundles are the degree-zero character summands of the finite étale isogeny algebra \(q_*\mathcal O_{A'}\).
 \end{proposition}
 
 
@@ -243,8 +267,10 @@ Semiregularity of the canonical lift would make the latter
 kernel zero, proving the assertion.
 \end{proof}
 
-\begin{proposition}[S-19: The isolated-point genus-four secant seed fails at every parameter]
+\begin{proposition}[The isolated-point genus-four seed fails for every parameter]
 \label{proposition-prop-semireg-markman-genus-four-points}
+For a perfect complex \(E\) on a smooth projective complex variety \(X\), write \(\sigma_E:\operatorname{Ext}^2_X(E,E)\to\bigoplus_{j\geq0}H^{j+2}(X,\Omega_X^j)\) for the full Buchweitz--Flenner trace--Atiyah semiregularity map, in the fixed Hochschild--Kostant--Rosenberg convention. Full semiregularity means injectivity of this entire map. For a specified coherent finite-group action, semiregularity of an equivariant lift refers to its full trace map in the equivariant category; a lift is an object with the compatible action isomorphisms for the prescribed functors.
+
 Consider the first genus-four construction of Markman
 Example~8.2.3 in the supplied 31 May 2025 source. Thus \(X\) is
 a genus-four Jacobian with principal polarization \(\theta\),
@@ -262,7 +288,7 @@ In particular \(E\) is not fully semiregular. The original ideal
 \(\mathcal I_Z\) is not weakly \(G\)-semiregular for this translation
 action, for any choice of linearization. The same holds for
 \(\mathcal I_Z(\theta)\) under the action conjugated by tensoring
-with \(\mathcal O_X(\theta)\).
+with \(\mathcal O_X(\theta)\). In this construction \(W_2\subset\operatorname{Jac}(C)\) is the image of the second symmetric power of the genus-four curve under the Abel map, and \(\operatorname{ext}^i\) denotes the complex dimension of \(\operatorname{Ext}^i\).
 \end{proposition}
 
 
@@ -335,335 +361,17 @@ the last assertion; the conjugated action consists of target
 translations and tensoring by degree-zero line bundles.
 \end{proof}
 
-\begin{proposition}[S-20: The fourfold adjunction test excludes the partial-normalization seed]
+\begin{remark}[Result 195.20 of the results library]
 \label{proposition-prop-semireg-fourfold-partial-normalization}
-On an abelian fourfold \(Y\), let \(E\) be perfect and let
-\(c_E^2:HT^2(Y)\to H\Omega^{-2}(Y)\) be contraction with
-\(\operatorname{ch}(E)\), in the conventions of the supplied
-032 companion, \S{}5.1. If \(E\) is fully semiregular, then
-\[\operatorname{ext}^2(E,E)=\operatorname{rank}c_E^2.
- \qquad(\text{S20.1})\]
-For the cyclic partial-normalization construction in Markman
-Example~8.2.3, let \(\bar E\) be the descended complex
-\[[\mathcal O_Y\longrightarrow
-       \bar\nu_*\mathcal O_{\widetilde Z/G}]\]
-in degrees zero and one, where four of the six transverse
-meeting points for each pair of translated \(W_2\) surfaces
-are normalized, and the collection of choices is \(G\)-invariant.
-Then, for every \(d\ge1\),
-\[\operatorname{rank}c_{\bar E}^2=12,
- \qquad
- \operatorname{ext}^2(\bar E,\bar E)\ge8d+6>12.
- \qquad(\text{S20.2})\]
-Thus this complex is not fully semiregular, and its pullback
-is not weakly \(G\)-semiregular for the specified free translation
-action, with any linearization. In fact
-\[\dim\ker\sigma_{\bar E}\ge4d-3.
- \qquad(\text{S20.3})\]
-\end{proposition}
+This result did not typeset in this edition; it is on \href{https://kokunoyumeto.github.io/results-library/c/0195/index.html#e-deg-l-prop-semireg-fourfold-partial-normalization}{its page in the results library}.
+\end{remark}
 
-
-\begin{proof}
-The adjunction criterion is the previously known CY4 test
-(rStation paper~37, version~4, Theorem~A). In the conventions
-used here, 032 equations (5.20)--(5.24) identify \(\sigma_E\)
-with the Serre transpose of \(\operatorname{ob}_E\), and
-Proposition~5.1, equation (5.9), gives
-\(\sigma_E\operatorname{ob}_E=c_E^2\). The Todd correction is
-one on an abelian variety. Thus injectivity of \(\sigma_E\)
-forces surjectivity of \(\operatorname{ob}_E\) and proves
-(S20.1).
-
-The imaginary-quadratic rank calculation is likewise the
-one used in that prior criterion. For the character
-\(w=\alpha+\beta\) of S-19, put \(U=H^1(\mathcal O_Y)\),
-\(A=M\mathbin{\lrcorner}\theta\),
-\(B=\tfrac12\nu\mathbin{\lrcorner}\theta^2\), and
-\(D=\eta-dB\), where
-\((\eta,M,\nu)\in\wedge^2U\oplus(U\otimes H^0(T_Y))
-\oplus\wedge^2H^0(T_Y)\).
-The first two output blocks are
-\(D+A\) and \(\theta\wedge(D-dA)\).
-Their coefficient determinant is \(-(d+1)\), and every output
-factors through the two six-dimensional variables \((D,A)\);
-hence the rank is twelve. Multiplication of the character
-by \(e^{b\theta}\) conjugates this calculation by the invertible
-shear \(\eta'=\eta+bA+b^2B\), \(A'=A+2bB\).
-This verifies the convention needed for the rational
-polarization on the quotient. The complete convention
-verification is retained in the working report.
-
-It remains to verify the actual object. Write
-\(D_0=\bar\nu_*\mathcal O_{\widetilde Z/G}\).
-It is a pure sheaf of dimension two: it injects into the
-finite pushforward of the structure sheaves of the smooth
-normalization components. The map \(\mathcal O_Y\to D_0\)
-has kernel \(I=\mathcal I_{\bar Z_{\mathrm{surf}}}\) and
-zero-dimensional cokernel \(Q\). Thus \(\bar E\) has cohomology
-\(I\) in degree zero and \(Q\) in degree one.
-Since \(I\) is torsion free,
-\(\operatorname{Hom}(Q,I)=0\). The truncation triangles show
-that this implies
-\(\operatorname{Ext}^{j}(\bar E,\bar E)=0\) for \(j<0\).
-They also give
-\(\operatorname{Hom}(\bar E,D_0[-1])=0\), because
-\(\operatorname{Hom}(Q,D_0)=0\) by purity.
-Codimension two of \(\operatorname{Supp}D_0\) on the smooth
-fourfold gives
-\(\operatorname{Hom}(D_0,\mathcal O_Y)
-=\operatorname{Ext}^1(D_0,\mathcal O_Y)=0\).
-Applying \(\operatorname{Hom}(-,\mathcal O_Y)\) to
-\(\bar E\to\mathcal O_Y\to D_0\) therefore yields
-\(\operatorname{Hom}(\bar E,\mathcal O_Y)=\mathbf C\).
-Applying \(\operatorname{Hom}(\bar E,-)\) and using the other
-vanishing embeds \(\operatorname{End}(\bar E)\) into this
-one-dimensional space. The identity is nonzero, so
-\(\bar E\) is simple.
-
-Normalizing a transverse meeting point of two smooth
-surfaces adds one skyscraper class to the structure sheaf.
-The chosen four points for each of the \(\binom\ell2\) pairs
-therefore add \(4\binom\ell2=2d\ell\) point classes upstairs.
-This is exactly the number of isolated points in S-19.
-Consequently the partial-normalization complex has the same
-K-character as that first ideal seed, as asserted in
-Markman Example~8.2.3. The quotient has
-\(\chi(\bar E,\bar E)=8d\), virtual rank one, and character
-\(e^{-\theta}w\) in the rational quotient polarization.
-The preceding linear calculation gives
-\(\operatorname{rank}c_{\bar E}^2=12\).
-The unit--trace composite is again rank one, so it injects
-\(H^1(\mathcal O_Y)\) into
-\(\operatorname{Ext}^1(\bar E,\bar E)\).
-The negative-Ext vanishing, Serre duality, and simplicity
-now give
-\[\operatorname{ext}^2(\bar E,\bar E)
- =8d-2+2\operatorname{ext}^1(\bar E,\bar E)
- \ge8d+6>12.\]
-This contradicts (S20.1) if semiregularity is assumed.
-
-For the quantitative assertion, put
-\(m=\operatorname{ext}^2(\bar E,\bar E)\) and
-\(a=\operatorname{rank}\sigma_{\bar E}
-=\operatorname{rank}\operatorname{ob}_{\bar E}\).
-The rank inequality for the composition gives
-\(12\ge2a-m\). Hence
-\[\dim\ker\sigma_{\bar E}=m-a
- \ge\frac{m-12}{2}\ge4d-3.\]
-The argument proving simplicity also applies upstairs.
-All linearizations therefore differ by characters of \(G\),
-and their descents by torsion line bundles, as in S-19.
-Tensor equivalence preserves the nonzero full kernel,
-proving the weak-equivariant assertion for this action.
-\end{proof}
-
-\begin{proposition}[S-21: All finite target actions obey the fourfold secant obstruction]
+\begin{remark}[Result 195.21 of the results library]
 \label{proposition-prop-semireg-all-finite-target-actions}
-Let \(A\) be a complex abelian fourfold, \(\mathcal C=
-\operatorname{Perf}(A)\), and let a finite subgroup
-\(G\subset A\times\widehat A\) have a specified coherent action
-on \(\mathcal C\) by the corresponding translations and
-tensor products with degree-zero line bundles. In particular,
-no nonidentity group element represents the pair \((0,\mathcal O_A)\).
-For a lift \(\widetilde E\in\mathcal C^G\) of a perfect object
-\(E\in\mathcal C\), suppose
-\(\operatorname{Ext}^{j}_{\mathcal C^G}(\widetilde E,
-\widetilde E)=0\) for \(j<0\). Suppose further that
-\[e^B\operatorname{ch}(E)=a\alpha+b\beta,
- \quad
- \alpha=\frac{e^{s\theta}+e^{-s\theta}}2,
- \quad
- \beta=\frac{e^{s\theta}-e^{-s\theta}}{2s},
- \quad s^2=-d,
- \qquad(\text{S21.1})\]
-where \(d>0\), \(\theta\) is a rational ample class,
-\(B\) is a rational algebraic divisor class, and
-\(a,b\in\mathbf Q\) are not both zero.
-If \(\widetilde E\) is semiregular in \(\mathcal C^G\), then
-\[\operatorname{ext}^2_{\mathcal C^G}(\widetilde E,
-              \widetilde E)=12,
- \qquad
- \operatorname{ext}^0_{\mathcal C^G}(\widetilde E,
-              \widetilde E)
- \ge 2+\frac{\chi_A(E,E)}{2|G|}>2,
- \qquad(\text{S21.2})\]
-where
-\[\chi_A(E,E)=8d(da^2+b^2)\frac{\int_A\theta^4}{24}>0.
- \qquad(\text{S21.3})\]
-Consequently no such lift that is simple in the equivariant
-category is semiregular. In particular, an underlying simple
-perfect object with (S21.1) and no negative self-Ext admits no
-weakly semiregular lift for any such finite target action.
-The conclusion allows arbitrary mixtures of translations
-and degree-zero tensor operations; it does not require a
-Fourier--Mukai model on which the whole group acts freely
-by translations.
-\end{proposition}
+This result did not typeset in this edition; it is on \href{https://kokunoyumeto.github.io/results-library/c/0195/index.html#e-deg-l-prop-semireg-all-finite-target-actions}{its page in the results library}.
+\end{remark}
 
-
-\begin{proof}
-Write \(\phi_g\) for the functor associated to \(g=(x,P)\).
-The invariant category is smooth and proper in characteristic
-zero; see Perry 2026, \S{}5, opening paragraph, p.~12,
-and Bayer--Perry Proposition~3.15, author PDF pp.~20--21.
-First we verify that all nonidentity coefficient sectors vanish:
-\[HH^*(\mathcal C,\phi_g)=0\qquad(g\ne1).
- \qquad(\text{S21.4})\]
-The coefficient space is the derived Hom from the diagonal
-kernel to the kernel on the graph of translation by \(x\),
-with its line-bundle coefficient. This is the kernel
-description in Perry, \emph{Hochschild cohomology and group
-actions}, arXiv:1807.09268v2, Remark~4.1 and the proof of
-Corollary~4.8, pp.~9 and~12. If \(x\ne0\), the graph is
-disjoint from the diagonal, so the derived Hom is zero.
-If \(x=0\) and \(g\ne1\), then \(P\ne\mathcal O_A\) and
-the sheafified HKR decomposition identifies the coefficient
-groups with sums of
-\(H^q(A,\wedge^pT_A\otimes P)\).
-They vanish, because \(T_A\) is trivial and a nontrivial
-degree-zero line bundle on an abelian variety has no
-cohomology. The latter also follows from the transform of
-\(\mathcal O_A\) in Mukai Theorem~2.2, p.~156, by derived
-base change away from the origin.
-
-Translations and degree-zero tensor operations act trivially
-on \(HH^*(A)\) and \(HH_*(A)\): under HKR the former fix invariant
-forms and vector fields, and the latter have zero Atiyah
-class and Chern character one. Perry's Theorem~4.4 and
-Remark~4.5, pp.~10--12, now give
-\[HH^*(\mathcal C^G)\cong HH^*(\mathcal C).
- \qquad(\text{S21.5})\]
-The identity-sector inclusion is compatible with the
-Hochschild algebra and with evaluation on equivariant objects.
-This conclusion uses the specified coherent action, not
-merely an unlinearized list of isomorphic functors.
-
-The invariant category has Serre functor \([4]\).
-To check this directly, the ordinary Serre trace pairing on
-\(\operatorname{Perf}(A)\) is invariant under translations
-and degree-zero tensor products: translations preserve the
-chosen invariant volume form, and tensoring preserves
-perfect trace. Conjugation by the linearizations also
-preserves trace. Taking \(G\)-invariants in the Serre duality
-isomorphism remains a perfect duality, since \(|G|\) is
-invertible. This is exactly the invariant-duality argument
-in the proof of Perry Lemma~6.5, equations (6.1)--(6.3),
-p.~17; the proof there treats the general finite-group
-Serre descent before its stated cyclic specialization.
-
-Perry Definition~6.1 and Remark~6.2, p.~16, identify
-Hochschild homology with Serre-coefficient Hochschild
-cohomology. Converting his cohomological grading to the
-usual homological convention, a category with Serre functor
-\([4]\) has \(HH_j\cong HH^{4-j}\) as vector spaces.
-Thus (S21.5) gives equal finite dimensions for
-\(HH_j(\mathcal C^G)\) and \(HH_j(\mathcal C)\), in particular
-for \(j=0,-2\).
-
-Let \(F:\mathcal C^G\to\mathcal C\) be forgetting and
-\(I:\mathcal C\to\mathcal C^G\) induction. These functors
-are mutually left and right adjoint by Perry Lemma~3.3,
-p.~7, and \(FI\cong\bigoplus_{g\in G}\phi_g\).
-Functoriality and additivity of Hochschild homology imply
-\[F_*I_*=|G|\operatorname{id}_{HH_*(\mathcal C)}.\]
-One may read this additivity from Shklyarov, arXiv:0710.1937v3,
-Proposition~3.2 and Theorem~3.4, pp.~14--16, by applying
-the latter to a sum of functor kernels.
-Equal dimensions then show that \(F_*\) is an isomorphism
-in degrees zero and minus two, and that
-\[I_*F_*=|G|\operatorname{id}_{HH_j(\mathcal C^G)}
-       \qquad(j=0,-2).
- \qquad(\text{S21.6})\]
-In particular, forgetting cannot hide a semiregularity
-kernel in a nonidentity Hochschild sector.
-
-We also need the exact Euler scaling, not an estimate by
-averaging dimensions. Hochschild Chern characters commute
-with functors, so (S21.6) implies
-\(\operatorname{ch}_{HH}(IF\widetilde E)
-=|G|\operatorname{ch}_{HH}(\widetilde E)\).
-The categorical Riemann--Roch formula makes the Euler
-pairing linear in these characters: its precise source is
-Shklyarov Theorem~3.5, p.~17, and its Hom formulation
-equations (3.7) and (3.9), pp.~18--19.
-The formula applies here via a proper DG-algebra model:
-induction of a generator of \(\operatorname{Perf}(A)\) is
-a generator of \(\mathcal C^G\), by adjunction and the
-averaging retraction; its endomorphism algebra is proper.
-Using the right adjunction \(F\dashv I\), we obtain
-\[\chi_A(E,E)
- =\chi_{\mathcal C^G}(\widetilde E,IF\widetilde E)
- =|G|\chi_{\mathcal C^G}(\widetilde E,\widetilde E).
- \qquad(\text{S21.7})\]
-
-Write \(V_i=\operatorname{Ext}^i_A(E,E)^G\), which is the
-degree-\(i\) self-Ext in \(\mathcal C^G\).
-Perry 2026 Remarks~2.3 and~2.5, p.~5, give the commuting
-semiregularity diagram for forgetting. Since \(F_*\) in
-degree minus two is an isomorphism, semiregularity of the
-lift is equivalent to injectivity of
-\(\sigma_E|_{V_2}\).
-The ordinary evaluation maps
-\(\operatorname{ob}_E^i:HH^i(A)\to\operatorname{Ext}^i(E,E)\)
-have image in \(V_i\), because \(G\) acts trivially on
-\(HH^i(A)\) and evaluation is natural.
-The fourfold adjunction of S-20 restricts to the perfect
-invariant Serre pairing on \(V_2\). Consequently, if the
-lift is semiregular, evaluation in degree two is onto
-\(V_2\) and
-\[\dim V_2=\operatorname{rank}c_E^2.
- \qquad(\text{S21.8})\]
-Similarly \(\dim V_1\ge\operatorname{rank}c_E^1\).
-For clarity, the latter needs only the degree-one trace
-identity. For \(\gamma:\mathcal O_\Delta\to
-\mathcal O_\Delta[1]\), naturality of the same adjunction
-unit as in 032 equation (5.23) gives
-\[(1_E\otimes L\Delta^*\gamma)AH_E
-     =AH_E[1]\chi_E(\gamma).\]
-Take perfect trace with coefficients and apply HKR as in
-(5.20)--(5.24). This gives
-\(\sigma_E^1\operatorname{ob}_E^1=c_E^1\),
-so the claimed rank bound follows in the invariant image.
-
-We calculate both contraction ranks explicitly. A
-\(B\)-field factor \(e^{-B}\) does not change them:
-conjugation by \(e^B\) replaces the degree-one contraction
-operator \(\iota_v\) by \(\iota_v+\iota_vB\wedge\) and fixes
-wedge operators. Since \(B\) has type \((1,1)\), this is an
-invertible shear of \(HT^1(A)=U\oplus T\) and hence of its
-exterior algebra, while \(e^B\) preserves each Hodge-difference
-space on the target.
-For \(w=a\alpha+b\beta\), the degree-two calculation in S-20
-has first two blocks
-\[aD+bA,\qquad\theta\wedge(bD-adA).\]
-The determinant is \(-(a^2d+b^2)\ne0\), giving
-\(\operatorname{rank}c_E^2=12\).
-In degree one, put \(L=v\mathbin{\lrcorner}\theta\in U\)
-for \((\eta,v)\in U\oplus T\).
-The first two blocks are
-\[a\eta+bL,\qquad\theta\wedge(b\eta-adL).\]
-The same determinant is nonzero, and wedge by \(\theta\)
-is injective on \(U\). Thus \(\operatorname{rank}c_E^1=8\).
-
-Finally, \(B\) cancels from \(\operatorname{ch}(E)^\vee
-\operatorname{ch}(E)\). If
-\(c_\pm=(a\pm b/s)/2\), then
-\(c_+c_-=(a^2+b^2/d)/4\).
-The top term of \(w^\vee w\) is
-\(2c_+c_-(2s)^4\theta^4/24\), proving (S21.3).
-Put \(h=\dim V_0\). The assumed negative-Ext vanishing and
-invariant Serre duality imply vanishing above degree four,
-\(\dim V_4=h\), and \(\dim V_3=\dim V_1\).
-Equations (S21.7)--(S21.8) therefore imply
-\[12=\dim V_2
- =\frac{\chi_A(E,E)}{|G|}-2h+2\dim V_1
- \ge\frac{\chi_A(E,E)}{|G|}-2h+16.\]
-Rearranging gives (S21.2), including its contradiction
-when \(h=1\). The proof applies separately to every coherent
-linearization; none was assumed canonical.
-\end{proof}
-
-\begin{proposition}[S-22: The balanced real-multiplication character has no rank-one torsion-free realization]
+\begin{proposition}[Effective cycles and balanced real-multiplication characters]
 \label{proposition-prop-semireg-rm-balanced-obstruction}
 Let \(A\) be an abelian fourfold with a Rosati-invariant action
 of a real quadratic field \(F\), of multiplicity two at each
@@ -697,6 +405,9 @@ Here only integer group orders are possible. In particular,
 when \(G=1\), \(q=1\), and \(\theta\) is integral, a simple pure
 coherent sheaf with normalized character \(Nv_1\) cannot be
 fully semiregular, for any \(N>0\).
+Here a perfect object is simple when its endomorphism space is \(\mathbb C\), and gluable when its self-\(\operatorname{Ext}^j\) vanishes for \(j<0\). Its full semiregularity map is the Hochschild trace \(\sigma_E^2:\operatorname{Ext}^2(E,E)\to HH_{-2}(A)\); full semiregularity means that this map is injective. The notation \(e_j\) or \(\operatorname{ext}^j\) denotes the complex dimension of the corresponding self-Ext space, and \(e^B\operatorname{ch}(E)\) is the character normalized by the indicated rational algebraic divisor class \(B\).
+An effective coherent finite target action is a finite subgroup \(G\subset A\times\widehat A\), where \(\widehat A=\operatorname{Pic}^0(A)\), acting coherently on \(\operatorname{Perf}(A)\) by translations and tensor products with degree-zero line bundles, with no nonidentity element representing \((0,\mathcal O_A)\). Its equivariant category is \(\mathcal C^G=\operatorname{Perf}(A)^G\); simplicity, gluability, Ext dimensions and semiregularity for a lift are computed there, with trace target \(HH_{-2}(\mathcal C^G)\).
+For a character \(v\in HH_0(A)\), \(c_v^j:HH^j(A)\to HH_{-j}(A)\) is the Hochschild action on \(v\), identified by Hochschild--Kostant--Rosenberg with wedge and contraction on Hodge cohomology; \(\chi(E,E)=\sum_j(-1)^j\dim\operatorname{Ext}^j(E,E)\).
 \end{proposition}
 
 
@@ -793,7 +504,7 @@ torsion free, so the first part rules out this remaining
 case.
 \end{proof}
 
-\begin{proposition}[S-23: A nonsimple semiregular control on an abelian fourfold]
+\begin{proposition}[A nonsimple fully semiregular object]
 \label{proposition-prop-semireg-nonsimple-control}
 For every abelian fourfold \(A\) and point \(p\in A\), the
 perfect sheaf
@@ -805,6 +516,7 @@ with self-Ext dimensions
 Its endomorphism algebra is triangular and contains a
 nonzero nilpotent. Hence full semiregularity does not
 imply simplicity or a semisimple endomorphism algebra.
+Here a perfect object is simple when its endomorphism space is \(\mathbb C\), and gluable when its self-\(\operatorname{Ext}^j\) vanishes for \(j<0\). Its full semiregularity map is the Hochschild trace \(\sigma_E^2:\operatorname{Ext}^2(E,E)\to HH_{-2}(A)\); full semiregularity means that this map is injective. The notation \(e_j\) or \(\operatorname{ext}^j\) denotes the complex dimension of the corresponding self-Ext space, and \(e^B\operatorname{ch}(E)\) is the character normalized by the indicated rational algebraic divisor class \(B\).
 \end{proposition}
 
 
@@ -841,9 +553,9 @@ Their direct sum is injective. This proves full
 semiregularity of \(E\).
 \end{proof}
 
-\begin{proposition}[S-24: Iterated self-extensions do not repair the positive-Euler secant seed]
+\begin{proposition}[Self-extensions of the positive-Euler secant object]
 \label{proposition-prop-semireg-iterated-extensions}
-Let \(A\), \(G\) and \(\mathcal C^G\) be as in S-21, and let
+Let \(A\) be a complex abelian fourfold with an effective coherent finite target action \(G\) by translations and degree-zero tensor products, and put \(\mathcal C^G=\operatorname{Perf}(A)^G\). Let
 \(\mathcal H\) be the heart of a bounded t-structure on
 \(\mathcal C^G\). Let \(\widetilde F\in\mathcal H\) satisfy
 \(\operatorname{End}_{\mathcal C^G}(\widetilde F)=\mathbf C\),
@@ -857,6 +569,9 @@ of length \(m>0\) whose every successive quotient is
 In particular no iterated self-extension of the quotient
 ideal in S-19, in its equivariant coherent heart, repairs
 its semiregularity failure: there \(k=8d\).
+The imaginary-quadratic secant character means \(e^B\operatorname{ch}(F_0)=a\alpha+b\beta\) with \(\alpha=(e^{s\theta}+e^{-s\theta})/2\), \(\beta=(e^{s\theta}-e^{-s\theta})/(2s)\), \(s^2=-d\), \(d>0\), a rational ample divisor class \(\theta\), a rational algebraic divisor class \(B\), and \(a,b\in\mathbb Q\) not both zero. In this formula \(F_0\) is the underlying perfect object of \(\widetilde F\). The final example uses the genus-four secant parameter \(d\ge1\) and the quotient ideal sheaf for the free cyclic translation action of order \(d+1\) on the prescribed union of translated \(W_2\) surfaces and isolated points.
+Here a perfect object is simple when its endomorphism space is \(\mathbb C\), and gluable when its self-\(\operatorname{Ext}^j\) vanishes for \(j<0\). Its full semiregularity map is the Hochschild trace \(\sigma_E^2:\operatorname{Ext}^2(E,E)\to HH_{-2}(A)\); full semiregularity means that this map is injective. The notation \(e_j\) or \(\operatorname{ext}^j\) denotes the complex dimension of the corresponding self-Ext space, and \(e^B\operatorname{ch}(E)\) is the character normalized by the indicated rational algebraic divisor class \(B\).
+An effective coherent finite target action is a finite subgroup \(G\subset A\times\widehat A\), where \(\widehat A=\operatorname{Pic}^0(A)\), acting coherently on \(\operatorname{Perf}(A)\) by translations and tensor products with degree-zero line bundles, with no nonidentity element representing \((0,\mathcal O_A)\). Its equivariant category is \(\mathcal C^G=\operatorname{Perf}(A)^G\); simplicity, gluability, Ext dimensions and semiregularity for a lift are computed there, with trace target \(HH_{-2}(\mathcal C^G)\).
 \end{proposition}
 
 
@@ -892,7 +607,7 @@ injection of the original trace kernel into that of an
 extension, was assumed.
 \end{proof}
 
-\begin{proposition}[S-25: Correlated finite target actions do not repair a simple secant product]
+\begin{proposition}[Correlated target actions on secant products]
 \label{proposition-prop-semireg-correlated-products}
 Let \(X\) be an abelian fourfold and \(Y\) an abelian variety.
 Let \(F\in\operatorname{Perf}(X)\) and
@@ -919,6 +634,9 @@ factors are simple and gluable. The assertion also applies
 when the second factor has a different Chern character;
 only the first factor is required to lie in the ample
 imaginary-quadratic secant plane.
+The imaginary-quadratic secant character means \(e^B\operatorname{ch}(F)=a\alpha+b\beta\) with \(\alpha=(e^{s\theta}+e^{-s\theta})/2\), \(\beta=(e^{s\theta}-e^{-s\theta})/(2s)\), \(s^2=-d\), \(d>0\), a rational ample divisor class \(\theta\), a rational algebraic divisor class \(B\), and \(a,b\in\mathbb Q\) not both zero.
+Here a perfect object is simple when its endomorphism space is \(\mathbb C\), and gluable when its self-\(\operatorname{Ext}^j\) vanishes for \(j<0\). Its full semiregularity map is the Hochschild trace \(\sigma_E^2:\operatorname{Ext}^2(E,E)\to HH_{-2}(X)\); full semiregularity means that this map is injective. The notation \(e_j\) or \(\operatorname{ext}^j\) denotes the complex dimension of the corresponding self-Ext space, and \(e^B\operatorname{ch}(E)\) is the character normalized by the indicated rational algebraic divisor class \(B\).
+An effective coherent finite target action is a finite subgroup \(G\subset B\times\widehat B\), where \(\widehat B=\operatorname{Pic}^0(B)\), acting coherently on \(\operatorname{Perf}(B)\) by translations and tensor products with degree-zero line bundles, with no nonidentity element representing \((0,\mathcal O_B)\). Its equivariant category is \(\mathcal C^G=\operatorname{Perf}(B)^G\); simplicity, gluability, Ext dimensions and semiregularity for a lift are computed there, with trace target \(HH_{-2}(\mathcal C^G)\). A weakly semiregular lift means injectivity of the underlying full trace on the invariant degree-two self-Ext space.
 \end{proposition}
 
 
@@ -1049,7 +767,7 @@ naturality. The proof treats every possible coherent
 finite target action and lift separately.
 \end{proof}
 
-\begin{proposition}[S-26: An exact tangent-dimension and amplitude gate for the balanced RM character]
+\begin{proposition}[Tangent dimensions and cohomological amplitude]
 \label{proposition-prop-semireg-rm-tangent-gate}
 In the setting of S-22, let \(\widetilde E\) be an
 equivariantly simple gluable lift with normalized
@@ -1071,6 +789,9 @@ two; and those with positive even \(j\) have support of
 codimension at least three. In particular, the natural
 amplitude \([0,1]\) form with torsion-free \(H^0\) and
 codimension-two-or-more \(H^1\) cannot realize this character.
+The balanced real-multiplication datum is a complex abelian fourfold \(X\) with a Rosati-invariant action of a real quadratic field \(F\), whose two complex tangent eigenspaces have dimension two, and an \(F\)-compatible polarization \(\theta=\theta_1+\theta_2\). Put \(D=\int_X\theta^4/24\) and \(v_q=(1-q\theta_1^2/2)(1-q\theta_2^2/2)\).
+Here a perfect object is simple when its endomorphism space is \(\mathbb C\), and gluable when its self-\(\operatorname{Ext}^j\) vanishes for \(j<0\). Its full semiregularity map is the Hochschild trace \(\sigma_E^2:\operatorname{Ext}^2(E,E)\to HH_{-2}(X)\); full semiregularity means that this map is injective. The notation \(e_j\) or \(\operatorname{ext}^j\) denotes the complex dimension of the corresponding self-Ext space, and \(e^B\operatorname{ch}(E)\) is the character normalized by the indicated rational algebraic divisor class \(B\).
+An effective coherent finite target action is a finite subgroup \(G\subset X\times\widehat X\), where \(\widehat X=\operatorname{Pic}^0(X)\), acting coherently on \(\operatorname{Perf}(X)\) by translations and tensor products with degree-zero line bundles, with no nonidentity element representing \((0,\mathcal O_X)\). Its equivariant category is \(\mathcal C^G=\operatorname{Perf}(X)^G\); simplicity, gluability, Ext dimensions and semiregularity for a lift are computed there, with trace target \(HH_{-2}(\mathcal C^G)\).
 \end{proposition}
 
 
@@ -1099,10 +820,9 @@ terms contribute zero. Thus
 surface class, contrary to S-22.
 \end{proof}
 
-\begin{proposition}[S-28: The two-sheaf cone has an exact Yoneda tangent criterion]
+\begin{proposition}[The exact Yoneda tangent sequence for a cone]
 \label{proposition-prop-semireg-cone-exact-tangent}
-Retain the hypotheses and notation of S-27, and put
-\(B=T[-2]\). Define
+Let \(A,T\) be nonzero coherent sheaves on a smooth projective complex variety \(X\), with \(\operatorname{End}(A)=\operatorname{End}(T)=\mathbb C\) and \(\operatorname{Ext}^j(T,A)=0\) for \(0\le j\le2\). Put \(V=\operatorname{Ext}^3(T,A)\), choose \(0\ne e\in V\), and let \(A\xrightarrow{i}E_e\xrightarrow{p}T[-2]\xrightarrow{e}A[1]\) be the associated triangle; write \(B=T[-2]\). Define
 \[\delta_e:\operatorname{Ext}^1(A,A)\oplus
                  \operatorname{Ext}^1(B,B)
         \longrightarrow\operatorname{Ext}^2(B,A),
@@ -1146,6 +866,8 @@ the remaining conditions are exactly
  \qquad(\text{S28.6})\]
 No existence of sheaves satisfying these conditions and
 the balanced-RM character equation is asserted.
+The balanced real-multiplication datum is a complex abelian fourfold \(X\) with a Rosati-invariant action of a real quadratic field \(F\), whose two complex tangent eigenspaces have dimension two, and an \(F\)-compatible polarization \(\theta=\theta_1+\theta_2\). Put \(D=\int_X\theta^4/24\) and \(v_q=(1-q\theta_1^2/2)(1-q\theta_2^2/2)\). The principal nonequivariant case used here has \(D=1\), \(q=1\), and \(G=1\).
+Here a perfect object is simple when its endomorphism space is \(\mathbb C\), and gluable when its self-\(\operatorname{Ext}^j\) vanishes for \(j<0\). Its full semiregularity map is the Hochschild trace \(\sigma_E^2:\operatorname{Ext}^2(E,E)\to HH_{-2}(X)\); full semiregularity means that this map is injective. The notation \(e_j\) or \(\operatorname{ext}^j\) denotes the complex dimension of the corresponding self-Ext space, and \(e^{\mathfrak b}\operatorname{ch}(E)\) is the character normalized by the indicated rational algebraic divisor class \(\mathfrak b\).
 \end{proposition}
 
 
@@ -1199,7 +921,7 @@ eight, so S-26 gives full semiregularity. Setting \(h=0\)
 proves (S28.6).
 \end{proof}
 
-\begin{proposition}[S-29: The transverse-surface cone requires special cohomology]
+\begin{proposition}[Cohomology required by a transverse-surface cone]
 \label{proposition-prop-semireg-surface-cone-cohomology}
 Let \(X\) be a simple complex abelian fourfold, and let
 \(Z,S\subset X\) be smooth connected surfaces meeting
@@ -1219,7 +941,7 @@ The two sheaves have scalar endomorphisms, and each
 translation--tensor evaluation \(HH^1(X)\to\operatorname{Ext}^1\)
 is injective.
 
-Suppose that a cone of S-27 formed from these sheaves has
+Suppose that the triangle \(A\to E_e\to T[-2]\xrightarrow{e}A[1]\) for \(0\ne e\in\operatorname{Ext}^3_X(T,A)\) satisfies \(\operatorname{Ext}^{0,1,2}_X(T,A)=0\) and has
 the principal balanced-RM normalized character \(v_1\).
 If it is fully semiregular, then
 \[\begin{split}
@@ -1235,13 +957,15 @@ In fact the only possibilities are
 In the first case evaluation of \(N\) at \(D\) has
 one-dimensional cokernel; in the second it is an
 isomorphism. Together with the full character equation, the first two
-conditions and the rank condition (S28.6) are sufficient
+conditions and the rank condition \(\operatorname{rank}\delta_e=\operatorname{ext}^1(A,A)+\operatorname{ext}^1(T,T)-8\) are sufficient
 as well. In particular, choosing \(M'\) with
 \(H^{>0}(S,M')=0\) cannot give a fully semiregular cone.
 More precisely, for every such acyclic choice satisfying
 the character equation and every nonzero extension,
 \[\dim\ker\bigl(\sigma^2_{E_e}\bigr)\ge d-1\ge1.
  \qquad(\text{S29.3})\]
+The balanced real-multiplication datum is a complex abelian fourfold \(X\) with a Rosati-invariant action of a real quadratic field \(F\), whose two complex tangent eigenspaces have dimension two, and an \(F\)-compatible polarization \(\theta=\theta_1+\theta_2\). Put \(D=\int_X\theta^4/24\) and \(v_q=(1-q\theta_1^2/2)(1-q\theta_2^2/2)\). The principal nonequivariant case used here has \(D=1\), \(q=1\), and \(G=1\).
+Here a perfect object is simple when its endomorphism space is \(\mathbb C\), and gluable when its self-\(\operatorname{Ext}^j\) vanishes for \(j<0\). Its full semiregularity map is the Hochschild trace \(\sigma_E^2:\operatorname{Ext}^2(E,E)\to HH_{-2}(X)\); full semiregularity means that this map is injective. The notation \(e_j\) or \(\operatorname{ext}^j\) denotes the complex dimension of the corresponding self-Ext space, and \(e^{\mathfrak b}\operatorname{ch}(E)\) is the character normalized by the indicated rational algebraic divisor class \(\mathfrak b\). In the rank condition, \(B=T[-2]\) and \(\delta_e(a,b)=a[1]e+e[1]b\) maps \(\operatorname{Ext}^1(A,A)\oplus\operatorname{Ext}^1(T,T)\) to \(\operatorname{Ext}^4(T,A)\), using the even-shift identification. Here \(h^j\) denotes the dimension of sheaf cohomology, \(K_S\) is the canonical line bundle, and \(I_{D/S}\) is the ideal of the transverse intersection on \(S\).
 \end{proposition}
 
 
@@ -1347,9 +1071,9 @@ The sufficiency statement is exactly S-28 after (S29.1)
 has checked the S-27 hypotheses.
 \end{proof}
 
-\begin{proposition}[S-31: Rank-two and rank-three bundles cannot realize the balanced character]
+\begin{proposition}[Low-rank vector bundles and the balanced character]
 \label{proposition-prop-semireg-rm-low-rank-bundles}
-In the real-multiplication setting of S-30, no vector
+Let \((X,\theta)\) be a complex abelian fourfold with integral polarization and Rosati-invariant action of \(F=\mathbb Q(\sqrt{\Delta_0})\), where \(\Delta_0>1\) is squarefree and the two complex tangent eigenspaces have dimension two. Decompose \(\theta=\theta_1+\theta_2\), put \(D=\int_X\theta^4/24\) and \(v_q=(1-q\theta_1^2/2)(1-q\theta_2^2/2)\). No vector
 bundle of rank \(N\in\{1,2,3\}\) has normalized character
 \(e^B\operatorname{ch}(E)=Nv_q\) with \(q>0\).
 Consequently a nonequivariant simple gluable fully
@@ -1359,6 +1083,7 @@ For example, the smallest remaining ranks allowed by
 these two tests are four for \(F=\mathbf Q(\sqrt2)\),
 and six for \(F=\mathbf Q(\sqrt3)\).
 These are necessary conditions, not constructions.
+Here a perfect object is simple when its endomorphism space is \(\mathbb C\), and gluable when its self-\(\operatorname{Ext}^j\) vanishes for \(j<0\). Its full semiregularity map is the Hochschild trace \(\sigma_E^2:\operatorname{Ext}^2(E,E)\to HH_{-2}(X)\); full semiregularity means that this map is injective. The notation \(e_j\) or \(\operatorname{ext}^j\) denotes the complex dimension of the corresponding self-Ext space, and \(e^B\operatorname{ch}(E)\) is the character normalized by the indicated rational algebraic divisor class \(B\).
 \end{proposition}
 
 
@@ -1382,12 +1107,12 @@ nonzero fourth class contradicts degree at most \(N\).
 The final rank restrictions follow from S-30.
 \end{proof}
 
-\begin{theorem}[S-34: Determinant descent excludes every rank-one equivariant balanced seed]
+\begin{theorem}[Rank-one determinant descent for finite actions]
 \label{theorem-thm-semireg-rm-rank-one-equivariant}
 Let \((X,\theta)\) be a polarized complex abelian fourfold
 with Rosati-invariant real multiplication by a genuine
-real quadratic field \(F\), of type \((2,2)\). Write
-\(\theta=\theta_1+\theta_2\) and
+real quadratic field \(F\), with both complex tangent eigenspaces of dimension two. Write
+\(\theta=\theta_1+\theta_2\) for the orthogonal decomposition of the polarization along these eigenspaces, and
 \[v_q=\left(1-\frac q2\theta_1^2\right)
        \left(1-\frac q2\theta_2^2\right),\qquad q\in\mathbf Q_{>0}.
  \qquad(\text{S34.1})\]
@@ -1407,6 +1132,10 @@ Here simplicity means
 vanishing of its negative self-Ext groups. Neither condition
 is required of the underlying object \(E\). No maximal-order
 or minimal-divisor-space hypothesis is imposed.
+
+Here \(\widehat X=\operatorname{Pic}^0(X)\), and an effective finite coherent translation--tensor action means a finite subgroup \(G\subset X\times\widehat X\) with functors \(\Phi_g(K)=t_{a_g}^*K\otimes P_g\) and specified multiplication isomorphisms satisfying the cocycle identity; only the identity represents \((0,\mathcal O_X)\). Write \(\mathcal C^G=\operatorname{Perf}(X)^G\) for its category of coherently equivariant perfect objects. A lift \(\widetilde E\) is simple when \(\operatorname{End}_{\mathcal C^G}(\widetilde E)=\mathbf C\), gluable when its self-Ext groups in negative degrees vanish, and fully semiregular when the full Hochschild trace map
+\[\sigma^2_{\widetilde E}:\operatorname{Ext}^2_{\mathcal C^G}(\widetilde E,\widetilde E)\longrightarrow HH_{-2}(\mathcal C^G)\]
+is injective.
 \end{theorem}
 
 
@@ -1546,11 +1275,11 @@ polarization degree or an integral maximal-order action.
 This is the desired contradiction.
 \end{proof}
 
-\begin{theorem}[S-37: Split semihomogeneous replacements retain a trace kernel for every finite action]
+\begin{theorem}[Trace kernels in split exponential-character sums]
 \label{theorem-thm-semireg-rm-split-semihomogeneous}
-Let \((X,\theta,F)\) be a real-multiplication abelian
-fourfold of type \((2,2)\), with the balanced class \(v_q\)
-of S-22 and \(q>0\). Let
+Let \((X,\theta)\) be a polarized complex abelian fourfold with Rosati-invariant rational multiplication by a real quadratic field \(F\), whose two complex tangent eigenspaces each have dimension two. Write \(\theta=\theta_1+\theta_2\) for the polarization decomposition on these eigenspaces, set \(F\theta=\{\theta_r:r\in F\}\) with \(\theta_r(x,y)=\theta(rx,y)\) on rational homology, and put
+\[v_q=\left(1-\frac q2\theta_1^2\right)\left(1-\frac q2\theta_2^2\right),\qquad q>0.\]
+Let
 \[E=\bigoplus_{j=1}^{s}Q_j[n_j]
  \qquad(\text{S37.1})\]
 be a finite direct sum of shifts of simple vector bundles
@@ -1564,8 +1293,11 @@ bundles with slopes in \(F\theta\). Suppose \(E\) has
 positive virtual rank \(N\) and
 \(e^B\operatorname{ch}(E)=Nv_q\) for a rational algebraic
 divisor class \(B\).
-For any lift \(\widetilde E\) under any effective finite
-coherent translation--tensor action \(G\) as in S-21,
+Here \(\widehat X=\operatorname{Pic}^0(X)\), and an effective finite coherent translation--tensor action means a finite subgroup \(G\subset X\times\widehat X\) with functors \(\Phi_g(K)=t_{a_g}^*K\otimes P_g\) and specified multiplication isomorphisms satisfying the cocycle identity; only the identity represents \((0,\mathcal O_X)\). Write \(\mathcal C^G=\operatorname{Perf}(X)^G\) for its category of coherently equivariant perfect objects. A lift \(\widetilde E\) is simple when \(\operatorname{End}_{\mathcal C^G}(\widetilde E)=\mathbf C\), gluable when its self-Ext groups in negative degrees vanish, and fully semiregular when the full Hochschild trace map
+\[\sigma^2_{\widetilde E}:\operatorname{Ext}^2_{\mathcal C^G}(\widetilde E,\widetilde E)\longrightarrow HH_{-2}(\mathcal C^G)\]
+is injective.
+
+For any lift \(\widetilde E\) under any such action \(G\), write \(\operatorname{ext}^2\) for the complex dimension of the self-Ext group. Then
 \[\operatorname{ext}^2_{\operatorname{Perf}(X)^G}
                   (\widetilde E,\widetilde E)\ge24,
  \qquad
@@ -1596,7 +1328,7 @@ Since \(\theta_1^3=\theta_2^3=0\), comparing the
 coefficients of \(\theta_1^a\theta_2^b/(a!b!)\)
 for \(0\le a,b\le2\) gives the moment identity
 \[\sum_j w_j
- \begin{pmatrix}1\\x_j\\y_j\\x_jy_j\end{pmatrix}
+ \begin{pmatrix}1\\ x_j\\ y_j\\ x_jy_j\end{pmatrix}
  \begin{pmatrix}1&x_j&y_j&x_jy_j\end{pmatrix}
  =\operatorname{diag}(N,-Nq,-Nq,Nq^2).
  \qquad(\text{S37.4})\]
@@ -1688,12 +1420,14 @@ The rank inequality for a composition therefore gives
 As \(m\ge24\), this yields \(b\ge3\) and proves the theorem.
 \end{proof}
 
-\begin{lemma}[S-38: Split residual algebra for a mixed action]
+\begin{lemma}[Mixed actions after splitting the residual algebra]
 \label{lemma-cor-semireg-mixed-reduced-rank}
+Here \(\widehat X=\operatorname{Pic}^0(X)\), \(P_t\) is the degree-zero line bundle represented by \(t\), and a coherent equivariant lift means an object equipped with isomorphisms from its translated and tensored transforms satisfying the specified multiplication coherence. Virtual rank is the alternating sum of the ranks of cohomology sheaves. In the equivariant perfect category, simple means scalar endomorphisms and gluable means vanishing of negative self-Ext. Full semiregularity means injectivity of the degree-two categorical trace map to Hochschild homology of degree \(-2\); in the effective translation--tensor setting this is the full Buchweitz--Flenner trace--Atiyah map on invariant self-Ext, with target \(\bigoplus_{j\ge0}H^{j+2}(X,\Omega_X^j)\) in the fixed Hochschild--Kostant--Rosenberg convention. For the balanced real-multiplication data, the two real embeddings of \(F=\mathbb Q(\sqrt{\Delta_0})\) act on the complex tangent space with multiplicities \((2,2)\), and \(\theta=\theta_1+\theta_2\) is the orthogonal decomposition of the integral polarization along those eigenspaces. Put \(D=\int_X\theta^4/24\), \(C=(\theta_1^2+\theta_2^2)/2\), and \(v_q=1-qC+q^2\theta^4/24\), with \(q\in\mathbb Q_{>0}\); \(\Delta_0>1\) is squarefree. For the restricted pure tensor group \(T\), form the coherently multiplied algebra \(\mathcal{A}=\bigoplus_{t\in T}P_t\). Let \(b:T\times T\to\mathbb C^*\) be its scalar commutator and \(R=\{t:b(t,u)=1\text{ for all }u\in T\}\). Its center cover is \(p:B=\operatorname{Spec}_X(\bigoplus_{t\in R}P_t)\to X\), of degree \(r=|R|\), and the induced Azumaya algebra \(\mathcal{A}_B\) has degree \(d=\sqrt{|T|/r}\) and Brauer class \(\beta\). Write \(N=\operatorname{rk}(\mathcal E)>0\) and \(m=N/(rd)\).
+
 Let \(G\subset X\times\widehat X\) be an effective finite subgroup, equipped with a coherent action \(\Phi_g=t_{a_g}^*(-)\otimes P_g\). Let a positive-virtual-rank perfect object \(\mathcal E\) have a coherent \(G\)-equivariant lift. Define its pure tensor subgroup \[T=\ker(G\longrightarrow X),\qquad H=G/T.
  \qquad(\text{S38.16})\] Apply S-38(a) to the restricted \(T\)-action, giving the center isogeny \(p:B\to X\), its degree \(r\), the Azumaya degree \(d\), the reduced rank \(m=N/(rd)\), and the Brauer class \(\beta\in\operatorname{Br}(B)\).
 
-Assume \(\beta=0\). Then the ordinary object \(F\) constructed from cohomology sheaves in S-38(b) can be given a coherent action of \(H\) by translations and tensoring with line bundles in \(\operatorname{Pic}^0(B)\). This action is effective; its translation projection is itself injective. Its normalized character is precisely (S38.9).
+Assume \(\beta=0\). Then the ordinary object \(F\) constructed from cohomology sheaves in S-38(b) can be given a coherent action of \(H\) by translations and tensoring with line bundles in \(\operatorname{Pic}^0(B)\). This action is effective; its translation projection is itself injective. Its normalized character and polarization volume are \(e^{-c_1(F)/m}\operatorname{ch}(F)=m p^*v_q\) and \(D_B=\int_B(p^*\theta)^4/24=rD\).
 
 In the balanced real-quadratic fourfold setting, if the original \(G\)-equivariant lift is simple, gluable and fully semiregular, then \[k=\frac{4DN^2q^2}{|G|}\in\{2,4\}\] and the reduced rank satisfies \[\boxed{\Delta_0\mid m,\qquad k=2\Longrightarrow2\mid m.}
  \qquad(\text{S38.17})\] Consequently \textbf{reduced rank \(m=1\) is impossible for every effective finite coherent translation--tensor action}, because \(m=1\) already forces \(\beta=0\) in S-38(a). A nontrivial translation quotient cannot repair the excluded reduced-rank-one tensor case.
@@ -1753,8 +1487,10 @@ Put \(h=|H|\). Since \(|T|=rd^2\), \(|G|=hrd^2\) and \(N=rdm\), the original num
 Finally \(m=1\) forces \(\beta=0\) by the twisted determinant in S-38(a), so the argument applies and contradicts \(\Delta_0>1\). This proves the all-mixed-action reduced-rank-one exclusion.
 \end{proof}
 
-\begin{proposition}[S-39: Point summands cannot repair the balanced real-multiplication character]
+\begin{proposition}[Point-summand obstruction for the balanced character]
 \label{proposition-prop-semireg-rm-point-augmentation}
+Here \(\widehat X=\operatorname{Pic}^0(X)\), \(P_t\) is the degree-zero line bundle represented by \(t\), and a coherent equivariant lift means an object equipped with isomorphisms from its translated and tensored transforms satisfying the specified multiplication coherence. Virtual rank is the alternating sum of the ranks of cohomology sheaves. In the equivariant perfect category, simple means scalar endomorphisms and gluable means vanishing of negative self-Ext. Full semiregularity means injectivity of the degree-two categorical trace map to Hochschild homology of degree \(-2\); in the effective translation--tensor setting this is the full Buchweitz--Flenner trace--Atiyah map on invariant self-Ext, with target \(\bigoplus_{j\ge0}H^{j+2}(X,\Omega_X^j)\) in the fixed Hochschild--Kostant--Rosenberg convention. Here \(X\) is a polarized complex abelian fourfold with Rosati-invariant real-quadratic action of type \((2,2)\); \(\theta_i\) are its two polarization eigenspace components. An effective finite coherent translation--tensor action is given by a subgroup \(G\subset X\times\widehat X\) and functors \(\Phi_g=t_{a_g}^*(-)\otimes P_g\) with the specified coherent compositions. The class \(B\) in the exponential is a rational algebraic divisor class; \(\operatorname{ext}^2_G\) denotes the complex dimension of equivariant self-Ext, and \(\sigma^2\) is the full trace map defined above.
+
 Let \((X,\theta,F)\) be a real-multiplication abelian fourfold of type
 \((2,2)\) as in S-22. Put
 \[A_i=\theta_i^2/2,\qquad C=A_1+A_2,\qquad
@@ -1878,9 +1614,11 @@ Equation (S39.8) yields \(h\ge2\) in all cases, and gives the three stated
 refinements by (S39.4). This proves the proposition.
 \end{proof}
 
-\begin{theorem}[S-40: Pure tensor rank restrictions without a Brauer-splitting hypothesis]
+\begin{theorem}[Pure-tensor reduced-rank divisibility]
 \label{theorem-thm-semireg-pure-tensor-unsplit-rank}
-Use the balanced real-quadratic fourfold notation of S-38. Thus
+Here \(\widehat X=\operatorname{Pic}^0(X)\), \(P_t\) is the degree-zero line bundle represented by \(t\), and a coherent equivariant lift means an object equipped with isomorphisms from its translated and tensored transforms satisfying the specified multiplication coherence. Virtual rank is the alternating sum of the ranks of cohomology sheaves. In the equivariant perfect category, simple means scalar endomorphisms and gluable means vanishing of negative self-Ext. Full semiregularity means injectivity of the degree-two categorical trace map to Hochschild homology of degree \(-2\); in the effective translation--tensor setting this is the full Buchweitz--Flenner trace--Atiyah map on invariant self-Ext, with target \(\bigoplus_{j\ge0}H^{j+2}(X,\Omega_X^j)\) in the fixed Hochschild--Kostant--Rosenberg convention. For the balanced real-multiplication data, the two real embeddings of \(F=\mathbb Q(\sqrt{\Delta_0})\) act on the complex tangent space with multiplicities \((2,2)\), and \(\theta=\theta_1+\theta_2\) is the orthogonal decomposition of the integral polarization along those eigenspaces. Put \(D=\int_X\theta^4/24\), \(C=(\theta_1^2+\theta_2^2)/2\), and \(v_q=1-qC+q^2\theta^4/24\), with \(q\in\mathbb Q_{>0}\); \(\Delta_0>1\) is squarefree. For the restricted pure tensor group \(T\), form the coherently multiplied algebra \(\mathcal{A}=\bigoplus_{t\in T}P_t\). Let \(b:T\times T\to\mathbb C^*\) be its scalar commutator and \(R=\{t:b(t,u)=1\text{ for all }u\in T\}\). Its center cover is \(p:B=\operatorname{Spec}_X(\bigoplus_{t\in R}P_t)\to X\), of degree \(r=|R|\), and the induced Azumaya algebra \(\mathcal{A}_B\) has degree \(d=\sqrt{|T|/r}\) and Brauer class \(\beta\). Write \(N=\operatorname{rk}(\mathcal E)>0\) and \(m=N/(rd)\).
+
+In this balanced real-quadratic fourfold setting,
 \(\Delta_0>1\) is squarefree, \(D=\int_X\theta^4/24\), and an actual
 perfect object \(\mathcal E\) of positive virtual rank \(N\) satisfies
 \[e^{-c_1(\mathcal E)/N}\operatorname{ch}(\mathcal E)=Nv_q.\]
@@ -1995,8 +1733,10 @@ Now \(\operatorname{lcm}(\Delta_0,2)\mid m\) by (S40.2), proving
 the second assertion of (S40.3).
 \end{proof}
 
-\begin{theorem}[S-41: Reduced-rank divisibility without a split Brauer hypothesis]
+\begin{theorem}[Reduced-rank divisibility for mixed finite actions]
 \label{theorem-thm-semireg-reduced-rank-brauer-cover}
+Here \(\widehat X=\operatorname{Pic}^0(X)\), \(P_t\) is the degree-zero line bundle represented by \(t\), and a coherent equivariant lift means an object equipped with isomorphisms from its translated and tensored transforms satisfying the specified multiplication coherence. Virtual rank is the alternating sum of the ranks of cohomology sheaves. In the equivariant perfect category, simple means scalar endomorphisms and gluable means vanishing of negative self-Ext. Full semiregularity means injectivity of the degree-two categorical trace map to Hochschild homology of degree \(-2\); in the effective translation--tensor setting this is the full Buchweitz--Flenner trace--Atiyah map on invariant self-Ext, with target \(\bigoplus_{j\ge0}H^{j+2}(X,\Omega_X^j)\) in the fixed Hochschild--Kostant--Rosenberg convention. The symbols \(\theta_1,\theta_2\) are the orthogonal components of the polarization along the two real-multiplication eigenspaces, so \(\theta=\theta_1+\theta_2\). The coherent functor for \((a_g,P_g)\in G\) is \(t_{a_g}^*(-)\otimes P_g\) with its specified associative multiplication maps. The scalar commutator of the pure tensor subgroup is the ratio of the two coherent maps \(P_t\otimes P_u\to P_{t+u}\); its radical consists of the \(t\) with commutator1 against every \(u\in T\).
+
 Let \((X,\theta)\) be a polarized complex abelian fourfold with a Rosati-invariant rational action of \(\mathbf Q(\sqrt{\Delta_0})\), of type \((2,2)\), where \(\Delta_0>1\) is squarefree. Put \[D=\int_X\frac{\theta^4}{24},\qquad
  C=\frac{\theta_1^2+\theta_2^2}{2},\qquad
  v_q=1-qC+q^2\frac{\theta^4}{24},\qquad q\in\mathbf Q_{>0}.\] Let \(G\subset X\times\widehat X\) be a finite effective subgroup with a specified coherent translation--tensor action. Suppose a perfect object \(\mathcal E\) of positive virtual rank \(N\) has a coherent equivariant lift and \[e^{-c_1(\mathcal E)/N}\operatorname{ch}(\mathcal E)=Nv_q.
@@ -2062,11 +1802,18 @@ The order of \(H_0\) is coprime to \(m\). Apply the descent assertion of S-35 to
  \qquad(\text{S41.16})\] Every prime dividing \(a\) or \(|H_m|\) divides \(m\). If an odd prime dividing \(\Delta_0\) did not divide \(m\), the final expression would be a unit at that prime, contradicting (S41.15). If \(m\) is odd, \(a\) and \(|H_m|\) are odd. For \(k=2\) the expression is a half-integer, contradicting integrality. For \(k=4\) it is odd, contradicting divisibility by \(\Delta_0\) when \(2\mid\Delta_0\). Squarefreeness now proves (S41.4), and (S41.5) follows from \(N=rdm\).
 \end{proof}
 
-\section{Hodge conjecture, Weil classes, Mumford's classes, the 1964 programme, Jacobians}
-\label{section-hodge-conjecture-weil-classes-mumford-s--3}
+\section{Weil sixfold sources, Prym detectors and deformation obstructions}
+\label{section-weil-sixfold-sources-prym-detectors-and--3}
 
-\begin{proposition}[SF-CM01: semiregularity under a fixed isogeny]
+\noindent
+Results library, Chapter 216. This chapter connects actual Weil sixfold sources with equivariant semiregularity, cyclic Prym constructions, polarized transfer and explicit division bounds. The isogeny interface in 216.1 and the balanced CM construction in 216.15 preserve the latter’s precise stated Markman assumptions. Units 216.2, 216.5 and 216.13 calculate cyclic coefficient fields, split Hermitian data and the Gaussian principal-Prym detector bound, while 216.17–216.18 transfer detectors with their exact polarization factors. The standard-factor arguments 216.3–216.4, 216.10 and 216.16 retain the actual quotient covers, exact fields and minimal-source comparison classes from chapters 202 and 213. The local obstruction results 216.7, 216.9, 216.12 and 216.14 retain their omitted module presentation as an explicit extraction fault, and 216.11 records the elliptic-chain semiregularity defect. Units 216.19–216.21 give the exact Gaussian and Eisenstein division constants and lattice denominators, continuing the detector and complexity calculations of chapter 201. External inputs include Mumford (1974), Schoen (1988 and 1998), van Geemen (1996), Lange–Ortega (2011), and the precisely identified deformation and dominance inputs recorded in the rows. The supplied Stacks context includes Derived Categories of Varieties, Picard Schemes of Curves, Weil Cohomology Theories, Commutative Algebra, Deformation Problems, Deformation Theory, Moduli Stacks, and Chow Homology and Chern Classes; tag 02SU supplies the stated projection-formula input without a whole-result identification.
+
+\begin{proposition}[Canonical translation semiregularity under an isogeny]
 \label{proposition-sf-cm01}
+\emph{In its source, before it:} The linear and descent results in this section are independent of a conjectural cycle construction.
+
+Ordinary semiregularity means injectivity of the full trace--Atiyah map \(\sigma_E:\operatorname{Ext}^2(E,E)\to\bigoplus_{q\ge0}H^{q+2}(Y,\Omega_Y^q)\). The strong equivariant property proved here is injectivity of that full map on \(\operatorname{Ext}^2(F,F)^G\). A coherent translation action consists of the specified isomorphisms \(t_g^*F\simeq F\) satisfying the cocycle identity. The subgroup \(A\times\{0\}\) denotes translations with trivial line-bundle twist.
+
 Let \(f:A\to Y\) be an isogeny of complex abelian varieties and let
 \(\overline F\) be an ordinary semiregular coherent sheaf on \(Y\).
 Put \(G=\ker f\) and \(F=f^*\overline F\). Then \(F\) is a perfect
@@ -2101,8 +1848,12 @@ self-Ext vanishes for sheaves in degree zero. Naturality of rank and
 Chern character proves the final equality.
 \end{proof}
 
-\begin{theorem}[SF-CM03: a conditional balanced CM seed]
+\begin{theorem}[A balanced CM seed from semiregular sheaves]
 \label{theorem-sf-cm03}
+\emph{In its source, before it:} The linear and descent results in this section are independent of a conjectural cycle construction.
+
+Here \(\operatorname{End}_{\mathbf Q}(E)=\operatorname{End}(E)\otimes_{\mathbf Z}\mathbf Q\). Compatibility of the polarization with the imaginary quadratic action uses complex conjugation as its Rosati involution. Its determinant class is that of the corresponding rank-six \(K\)-Hermitian form in \(\mathbf Q^\times/\operatorname{Nm}_{K/\mathbf Q}(K^\times)\). The group \(G\subset A\times\{0\}\subset A\times\widehat A\) acts by coherent translations \(t_g^*F\simeq F\); strong \(G\)-semiregularity means injectivity of the full trace--Atiyah map on \(\operatorname{Ext}^2(F,F)^G\) into \(\bigoplus_qH^{q+2}(A,\Omega_A^q)\). The Weil plane \(W_K\subset H^6(A,\mathbf Q)\) has complexification \(\bigwedge^6H^1(A,\mathbf C)_\sigma\oplus\bigwedge^6H^1(A,\mathbf C)_{\bar\sigma}\).
+
 Assume the sheaf construction and semiregularity assertions of
 Markman [SF-Markman2502], specifically Theorem~1.4.1(2)--(4),
 Lemmas~9.1.4, 9.3.1, 9.3.5, 9.3.11 and Remark~9.3.7.

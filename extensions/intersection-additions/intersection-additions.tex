@@ -1,5 +1,5 @@
 % AI-written extension chapter, assembled by script (stacks_format_library/extensions_cut/cut_from_library.py,
-% main 84594201) from the project's results library v0 (https://kokunoyumeto.github.io/results-library/);
+% main 84594201) from the project's results library v1 (https://kokunoyumeto.github.io/results-library/);
 % statements and proofs as the research runs wrote them. A staging draft; a cleanup by GPT-6 Astra (OpenAI),
 % ChatGPT Pro mode, follows. Original text and proofs: CC0-1.0. The Stacks project's own text is neither
 % modified nor copied here. Provenance and checks: RECORDS.jsonl beside this file.
@@ -26,11 +26,16 @@
 \noindent
 This chapter is a suggested addition beside Chapter \ref{intersection-section-phantom}: results of this project's AI research runs that the project's sorting run placed beside that chapter, 20 of them, from 12 papers. Their statements and proofs are as the runs wrote them, with each paper's notation written out; a reference to a statement outside this chapter is given in brackets by the source paper's own name for it. Each result's producing model, its relation to the Stacks project and its checks are recorded in RECORDS.jsonl beside this file. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
 
-\section{An effective one-prime criterion for Weil classes over $\mathbf Q(i)$ and $\mathbf Q(\omega)$}
+\section{An effective one-prime criterion for Weil classes over the Gaussian and Eisenstein fields}
 \label{section-an-effective-one-prime-criterion-for-wei-1}
 
-\begin{proposition}[Image degree and the Baily--Borel comparison]
+\noindent
+Results library, Chapter 191. This chapter develops effective detectors for the two-dimensional Weil-class space in balanced Gaussian and Eisenstein abelian families. The one-prime and relative-flatness criteria in 191.4–191.5 propagate cycle data, while 191.1, 191.17 and 191.19–191.20 give theta, Chow and Baily–Borel degree certificates. Results 191.29–191.42 combine ordinary-reduction rigidity with explicit height and orbit bounds; the matching analytic premises are supplied by Alpöge (2026) and Axiom Math (2026), Theorem 1.4, with the precise field-scope calculations recorded in the units. The coordinate detector in 191.44 exhibits a concrete obstruction to the relative-flatness hypothesis. These constructions extend the Stacks chapters Relative Cycles, Chow Homology, Morphisms of Schemes, Étale Cohomology, Intersection Theory, Quot and Hilbert Spaces, and Deformation Problems through the stated specialization, parameter-space, and tangent-space arguments. The degree and detector questions continue the bounded-cycle program of Chapters 189–190 in the Weil-family setting.
+
+\begin{proposition}[Incidence degree and the Baily–Borel comparison]
 \label{proposition-prop-degree-certificate}
+Let \(S_0\) be the fine unitary family in its chosen projective coordinates, and let \(\mathcal D_D\) be its locus of fibres with a degree-at-most-\(D\) Weil detector. Let \(\Gamma_D\) be the corresponding closed projective cycle incidence space in a product of the base projective space and a projective cycle-parameter space. Let \(E_D\) be the sum of the degrees of the irreducible components of \(\Gamma_D\) in the Segre embedding; total degree, denoted \(\operatorname{tdeg}\), sums over geometric irreducible components of the reduced locus.
+
 Suppose that a projective realization of the Baily--Borel map on
 \(S_0\) is given by homogeneous forms of common degree \(r\) in the
 chosen coordinates, without a common zero on \(S_0\). Suppose its
@@ -73,8 +78,10 @@ Since \(0\leq j\leq s\), summing and using the first bound proves
 the assertion.
 \end{proof}
 
-\begin{proposition}[A bound using only equation degrees]
+\begin{proposition}[An incidence degree bound from equation degrees]
 \label{proposition-prop-bezout-degree}
+Let \(\Gamma_D\) be the projective cycle incidence space whose image is the degree-at-most-\(D\) detector locus in an \(s\)-dimensional fine component \(S_0\). Write \(E_D\) for the total Segre degree of its reduced geometric components. The projective Baily--Borel map on \(S_0\) is finite, is given without common zeros on \(S_0\) by forms of common degree \(r\), and pulls back the hyperplane bundle to \(\mathcal L_{\rm BB}^{\otimes e}\), with \(e\geq1\) and the fixed integral normalization.
+
 Suppose \(\Gamma_D\subset\mathbf P^M\times\mathbf P^N\)
 is cut out set-theoretically by bihomogeneous equations of
 bidegrees \((a_i,b_i)\), where \(a_i,b_i\leq e_D\).
@@ -84,8 +91,7 @@ Then
 \[E_D\leq(e_D^+)^{R_D},\qquad
  H(D)=\left\lceil\max\{1,(r/e)^s\}
                        (e_D^+)^{R_D}\right\rceil\]
-is an admissible degree certificate in
-Proposition~\ref{proposition-prop-degree-certificate}.
+is an admissible degree certificate for the total Baily--Borel degree of the detector image.
 \end{proposition}
 
 
@@ -122,12 +128,17 @@ components can only enlarge this upper estimate. This proves
 the total-degree bound and then both displayed assertions.
 \end{proof}
 
-\section{Bounded division on Hecke orbits Corrected reductions, explicit transport, and the split eightfold family}
+\section{Bounded division on Hecke orbits: corrected reductions, explicit transport, and the split eightfold family}
 \label{section-bounded-division-on-hecke-orbits-correct-2}
 
-\begin{proposition}[A3: positivity is not effective-cycle coercivity]
+\noindent
+Results library, Chapter 192. This chapter studies uniform effective representatives of rational Hodge classes in polarized abelian families and their Hecke orbits. The closed-locus criterion 192.2, polynomial Weil projector 192.10, and explicit transport estimates separate the algebraic parameter-space argument from the numerical bounds it uses. Results 192.26–192.34 construct an explicit cap for the split Eisenstein eightfold family from Severn’s supplier data, while 192.36–192.38 give an equidistribution criterion and exact degree, height and saturation calculations. The arguments use Kollár (2018) for bounded-degree Chow spaces, Severn’s 2026 construction, and the conductor-height formula identified in 192.37; missing bibliographic or defining data are recorded in the affected units. The chapter extends the Stacks treatments of Chow Homology, Weil Cohomology Theories, Cohomology of Schemes, Varieties, Duality for Schemes, and Chow Homology and Chern Classes through its cycle loci, regularity, duality and projector calculations. It continues the detector and degree questions of Chapters 189–191 with explicit Hecke transport and bounded division.
+
+\begin{proposition}[Effective-degree and saturation counterexamples]
 \label{proposition-a3}
 A fixed positive definite realization pairing and a fixed norm of a target do not formally bound its effective positive and negative degrees, even when the ambient integral lattice and the group generated by effective elements coincide. They also do not bound a varying integral saturation index.
+
+The first assertion is exhibited by the identity identification of the fixed lattice \(\mathbb Z^2\subset\mathbb Q^2\) with its Euclidean pairing, fixed target \(t=(1,0)\) and degree \(d(x,y)=x\). For \(m\ge1\), the effective monoid is \(\mathbb Z_{\ge0}(m,1)+\mathbb Z_{\ge0}(m+1,1)\). Its difference group is \(\mathbb Z^2\), yet the least maximum of the positive and negative degrees in a difference representing \(t\) is \(m+1\). The second assertion uses the inclusions \(m\mathbb Z\subset\mathbb Z\subset\mathbb Q\) with the square pairing and target \(1\): the least positive multiplier taking the target into \(m\mathbb Z\) is \(m\).
 \end{proposition}
 
 
@@ -441,6 +452,8 @@ claims, including independence in that case.
 
 \begin{proposition}[C44-W01]
 \label{proposition-c44-algebraic-bezout}
+\emph{In its source, before it:} The statements in this section distinguish an unconditional intersection estimate from the positivity and algebraicity inputs.
+
 Let \(A\) be an abelian variety of dimension \(2n\) over an algebraically
 closed field, and let \(h=c_1(L)\) be an integral ample class. Put
 \[D(Z)=\deg(h^n\cdot Z),\qquad
@@ -563,11 +576,18 @@ respectively. Equality holds. The cases \(r=0\) or \(r=g\) are given
 by a point and the whole variety.
 \end{proof}
 
-\section{Hodge conjecture, Weil classes, Mumford's classes, the 1964 programme, Jacobians}
-\label{section-hodge-conjecture-weil-classes-mumford-s--4}
+\section{Effective bounds and exact complexities of Weil classes}
+\label{section-effective-bounds-and-exact-complexities--4}
 
-\begin{proposition}[C15: correction of the unsigned display]
+\noindent
+Results library, Chapter 201. This chapter gives explicit algebraic-cycle bounds and exact degree complexities for Weil classes on abelian fourfolds and sixfolds. The graph-cycle constructions and period estimates in 201.26–35 lead to sharp complexity values, while the Hilbert-scheme searches and arithmetic specialization in 201.18–24 and 201.33–38 give finite procedures and eventual local constancy under the stated effective-input assumptions. The sixfold construction in 201.39 and the bound in 201.53 continue the cycle constructions of chapters 199–200 and supply an explicit polarization and isogeny for transporting fourfold classes, and the chapter records the resulting denominator and degree costs. The CM Hodge-conjecture and Dirichlet-GRH premises whose exact scopes are covered by van Hoften–Sempliner (2026, Theorem I) and Alpöge (2026) are removed with individual citations; broader realization and arithmetic-input premises remain stated. The relevant Stacks Project inputs are in Chow Homology, Varieties, Crystalline Cohomology, and Weil Cohomology Theories, including graph-correspondence pullback and pushforward in tag 0FG5; no matching tag for an entire quantitative bound is established by this review. Missing initial coordinate normalizations, arithmetic presentations, and supplied-program certificates are recorded at the affected units.
+
+\begin{proposition}[The sign of the primitive intersection form]
 \label{proposition-c15}
+\emph{In its source, before it:} The observations in this section distinguish a mathematical correction to a displayed formula, the quantitative scope of cited inputs, and the exact locations of historical source passages.
+
+Here \(g\) is the dimension, \(\xi\) is the polarization class, and \(a,b\) are codimension-\(r\) classes in the primitive Lefschetz range \(0\le2r\le g\). Primitiveness means annihilation by \(\xi^{g-2r+1}\), and \(ab\xi^{g-2r}\) denotes the degree of the resulting top intersection.
+
 With the usual intersection normalization, the positive primitive form is
 \[(a,b)\longmapsto(-1)^r ab\xi^{g-2r}.\]
 The unsigned displayed formula is false already for a primitive divisor on a product of two elliptic curves.
@@ -582,7 +602,7 @@ The first identities follow because the classes are pulled back from curves; the
 Any factorial normalization is a positive scalar and leaves this sign unchanged. The corrected value in the example is two.
 \end{proof}
 
-\begin{proposition}[C03: translation pullback estimate]
+\begin{proposition}[Translation pullback degree bounds]
 \label{proposition-prop-cm-pullback}
 Let \(A,B\) be abelian varieties over an algebraically closed field, of dimensions \(g,d\). Let \(h:A\to B\) be a homomorphism, \(H\) an ample integral divisor on \(A\), and \(L\) a symmetric ample integral divisor on \(B\). Let \(0\leq r\leq\min(g,d)\) and let \(Z\) be an effective codimension-\(r\) cycle on \(B\). Set
 \[J_r=H^{g-r}(h^*L)^r,\qquad
@@ -606,7 +626,7 @@ then also
 \beta(d,r)\frac{\binom dr}{\binom gr}
 \frac{\Delta_h}{L^d}\deg_L Z.
 \end{equation}
-No assertion of optimality among all geometric pullback estimates is made.
+No assertion of optimality among all geometric pullback estimates is made. Here the intersections defining \(J_r\) and \(L^d\) are their numerical top intersection degrees, \(\deg_HY=\int_A[Y]H^{g-r}\), \(\deg_LZ=\int_B[Z]L^{d-r}\), and \(H\mathchar\numexpr"2000+\symAMSa*"100+"01\relax  L=\operatorname{pr}_A^*H+\operatorname{pr}_B^*L\). The graph is \(\Gamma_h=\{(x,h(x)):x\in A\}\).
 \end{proposition}
 
 
@@ -650,9 +670,9 @@ Finally, all mixed intersections in
 are nonnegative. Hence \(\Delta_h\geq\binom grJ_r\), proving [eq:cm-graph-bound].
 \end{proof}
 
-\begin{proposition}[C31: the low-degree graph entry budget]
+\begin{proposition}[Graph entries under degree fourteen]
 \label{proposition-c31}
-Let \(h:E^2\to E^2\) be an isogeny with \(d=\deg h\in\{1,2\}\), and suppose its graph has product-polarization degree at most fourteen. Then every entry of \(h\) has norm at most three. In characteristic \(p\geq11\), all its entries belong to \(\mathcal O_K\).
+Let \(h:E^2\to E^2\) be an isogeny with \(d=\deg h\in\{1,2\}\), and suppose its graph has product-polarization degree at most fourteen. Then every entry of \(h\) has norm at most three. In characteristic \(p\geq11\), all its entries belong to \(\mathcal O_K\). Here \(E\) is the marked Eisenstein elliptic curve \(\mathbb C/\mathbb Z[\omega]\), or its geometric good reduction; \(\mathcal O_K=\mathbb Z[\omega]\subset\operatorname{End}(E)\) with \(\omega^2+\omega+1=0\). The norm of an elliptic endomorphism is its degree, including inseparable degree, and the graph degree is taken for the product of the principal polarizations on \(E^2\times E^2\).
 \end{proposition}
 
 
@@ -665,8 +685,12 @@ its degree is \(2(1+d+T)\). The middle identity follows from the projection form
 If all four entries are nonzero, their norms are positive integers, so each is at most two in the first case and at most one in the second. If an entry is zero, row and column permutations make the matrix triangular. Its degree is the product of the norms of its two nonzero diagonal entries. For \(d=1\), both norms are one, leaving at most three for the off-diagonal entry. For \(d=2\), their norms are one and two, leaving at most one. This covers every zero pattern of an isogeny matrix. Proposition C30 gives the final assertion.
 \end{proof}
 
-\begin{proposition}[P14: the unrestricted positive-characteristic inequality is false]
+\begin{proposition}[A supersingular graph violates the unrestricted period inequality]
 \label{proposition-prop-p14}
+\emph{In its source, before it:} Degrees in this section mean \(\deg_\theta V=\int_V\theta^2\) for a surface; no factorial is divided out.
+
+Here \(B=E^2\) and \(K=\mathbf Q(\omega)\) for the \(j=0\) elliptic curve with Eisenstein action. For a graph surface \(\Gamma_h\subset B\times B\), \(a,b\) are the degrees of its two projections, and the normalized Weil coordinate is given by the determinant of its \(K\)-projected endomorphism matrix, with the conjugation convention of the source. The counterexample in characteristic5 has \(h=\left(\begin{smallmatrix}2&j\\ -j&2\end{smallmatrix}\right)\), where \(j\) is Frobenius, \(j^2=-5\) and \(j\omega=\bar\omega j\); it has \(a=b=1\) and \(z(\Gamma_h)=4\).
+
 The inequality \(|z(V)|\leq\sqrt{ab}\) of Lemma~[lem:P08] does not hold for all supersingular surfaces.
 \end{proposition}
 
@@ -674,14 +698,19 @@ The inequality \(|z(V)|\leq\sqrt{ab}\) of Lemma~[lem:P08] does not hold for all 
 \begin{proof}
 At \(p=5\) let \(j\) be Frobenius of the trace-zero \(j=0\) elliptic curve. Then \(j^2=-5\) and \(j\omega=\bar\omega j\). The matrix
 \[h=\begin{pmatrix}2&j\\-j&2\end{pmatrix}\]
-is an automorphism: its product with \(\left(\begin{smallmatrix}2&-j\\j&2\end{smallmatrix}\right)\) is \(-I\). Its graph has both projection degrees one, while \(h_K=2I\) gives \(z(\Gamma_h)=4\). Its degree is \(2(1+1+4+5+5+4)=40\). Thus it refutes the unrestricted inequality, and leaves the low-degree argument of Theorem~[thm:P13] intact.
+is an automorphism: its product with \(\left(\begin{smallmatrix}2&-j\\ j&2\end{smallmatrix}\right)\) is \(-I\). Its graph has both projection degrees one, while \(h_K=2I\) gives \(z(\Gamma_h)=4\). Its degree is \(2(1+1+4+5+5+4)=40\). Thus it refutes the unrestricted inequality, and leaves the low-degree argument of Theorem~[thm:P13] intact.
 \end{proof}
 
-\section{Independent degree and lattice calculation for small Weil detectors}
-\label{section-independent-degree-and-lattice-calculati-5}
+\section{Small Weil detectors and integral Hermitian lattices}
+\label{section-small-weil-detectors-and-integral-hermit-5}
 
-\begin{lemma}
+\noindent
+Results library, Chapter 228. This chapter records small integral detector bounds for principally polarized Gaussian and Eisenstein Weil fourfolds. Unit 228.1 gives the bounds 48, 192 and 36 and the explicit Eisenstein identities placing three times the integral Weil lattice in algebraic classes. Unit 228.2 supplies the source degree and polarization-type calculation, while 228.3 classifies the unimodular Eisenstein Hermitian lattice of signature (2,2) using Meyer’s isotropy theorem and integral hyperbolic splitting. The extraction does not give a publication year for Meyer’s input. The chapter continues the detector and compensation work of chapters 224 and 227, and uses the Stacks chapters Chow Homology and Chern Classes, Weil Cohomology Theories and Intersection Theory for its cycle operations.
+
+\begin{lemma}[Degrees and polarization type of the product-surface cycles]
 \label{lemma-lem-degrees}
+These are the intersection computations on the source product of abelian surfaces. The symbols \(a,b\) are the factor polarization classes, \(T\) is the cycle \(C\times C\) appearing in the proof, and \(D,D_-\) are its two named diagonal cycles. The symbol \(P\) retains the source's cross-term convention. For a surface cycle \(Z\), \(\deg_H Z=\int H^2[Z]\). The exact construction and cross-term normalization remain the named source data.
+
 For \(\theta_G=a+b\) and \(L=2a-P+2b\), one has
 \[\deg_{\theta_G}(4T+D+D_-)=48,\qquad
  \deg_L(D+T)=36,\qquad \frac1{4!}\int L^4=9.\]
@@ -726,11 +755,17 @@ The restriction \(Z\to f(Z)\) has generic degree
 \(e\deg_L f(Z)=\int_Zf^*c_1(L)^r=q^r\deg_{L_0}Z\).
 \end{proof}
 
-\section{inertia characters, Frobenius ranks, good reduction, PD triples and their automorphisms}
-\label{section-inertia-characters-frobenius-ranks-good--7}
+\section{Divided-power triples, inertia characters and Frobenius monodromy}
+\label{section-divided-power-triples-inertia-characters-7}
+
+\noindent
+Results library, Chapter 229. This chapter relates divided-power triples, finite-level inertia characters of Barsotti–Tate groups, and Frobenius unit local systems in positive characteristic. The exact three-power elliptic range is given in 229.167 and the minimal-cyclotomic comparison bound in 229.324, alongside higher-ramification constructions and obstructions. Hypersurface monodromy appears in 229.176 and 229.186, while 229.330, 229.335, 229.546, 229.554 and 229.762 treat surface ranks and full images in the specified polarization families. The proofs use the source Fontaine comparison dictionary, generic-Hom bounds of Bondarko (2006), Tate torsion uniformization (1995), and the transvection classification of Kantor–Seress (2001), with precise source locators retained in the affected units. The chapter extends the Stacks project chapters Commutative Algebra, Divided Power Algebra, Crystalline Cohomology, Étale Cohomology, Fundamental Groups of Schemes, Algebraic Curves, Varieties, More on Morphisms and Duality for Schemes through the particular tag inputs recorded in its rows. Its cross-references continue the library companion results; source dependencies outside this package are explicitly marked. The missing initial B.4 comparison class, absent certificate artifacts and the explicit arbitrary-field projection fault in 229.161 are recorded at their affected statements.
 
 \begin{lemma}[Three sections force a degree-six intersection]
 \label{lemma-lem-de-three-section-divisor-degree}
+Work geometrically over an algebraically closed field \(k\) of characteristic two. For a line bundle \(L\), the map \(\phi_L(a)\) means \(t_a^*L\otimes L^{-1}\in\operatorname{Pic}^0\). Superscript \((2)\) denotes relative Frobenius twist. Invariant volume forms identify relative Cartier targets with the displayed twisted line bundles. Nonordinary means geometric two-rank zero or one.Intersection numbers are those of divisor classes on the stated abelian surface.
+
+Source status: Proved; full independent proof, source and code audits passed..
 Let \(H\) be an ample globally generated line bundle of type
 \((1,3)\) on an abelian surface. If a line bundle \(D\) has
 at least three independent sections, then
@@ -843,7 +878,10 @@ The cup-product projection onto \(W\) is the metric projection: for \(w\in W\), 
 \section{Grothendieck's generic Frobenius ranks for primitive odd polarizations, after Cartier, Sun, and Karpenko}
 \label{section-grothendieck-s-generic-frobenius-ranks-f-9}
 
-\begin{lemma}[Divisor bound]
+\noindent
+Results library, Chapter 282. This chapter studies characteristic-two curve systems on nonordinary abelian surfaces with odd primitive polarization, separating generic invertibility from stable corank on the determinant divisor. The basic tools are Frobenius-direct-image stability 282.8, Cartier surjectivity 282.11, prime-degree incompressibility 282.20 and the birational radical construction 282.22. Theorems 282.3–282.4 prove dual and original determinant irreducibility under their stated rank and dominance hypotheses; the later cyclic, support and finite-field arguments establish stable corank one in the listed ranges. The discriminant theorem 282.43 and the different-degree argument 282.44 then place smooth curves on the Frobenius rank-drop divisor. The source invokes Sun’s Frobenius filtration, Karpenko’s incompressibility context, theta-group theory and integral intersection theory; publication years are not supplied in the extracted units. Related Stacks subjects include Crystalline Cohomology, Algebraic Curves, Brauer Groups and Chow Homology, and the chapter links the primitive systems 310 with the product and ordinary-surface calculations 284,286 and 308. The larger-prime exhaustive certificate claims are carried with their supplied algorithms and counts; the omitted witness files in 282.15 are recorded explicitly.
+
+\begin{lemma}[A section-count intersection bound]
 \label{lemma-lem-divisor}
 Let \(H\) be ample and globally generated on an abelian surface, with odd \(N=h^0(H)>1\). If \(h^0(D)\ge N\) for a line bundle \(D\), then \(D\cdot H\ge2N\).
 \end{lemma}
@@ -855,10 +893,13 @@ Choose an effective representative of \(D\). Every effective divisor on an abeli
 If \(D^2=0\), write \(D=\sum n_iC_i\) with integral components. Nefness forces \(C_i^2=C_i\cdot C_j=0\). Adjunction gives \(p_a(C_i)=1\). An abelian variety contains no rational curve; hence the normalization of \(C_i\) has genus one, its delta invariant is zero, and \(C_i\) is smooth. After translation it is an elliptic subgroup. Different elliptic subgroup directions have positive intersection, since their addition map onto the surface is an isogeny. All components are therefore fibres of one elliptic quotient \(q:A\to E\). We have \(D=q^*D_0\) with \(D_0\) effective, and connected fibres give \(h^0(D)=h^0(D_0)=\deg D_0\). The restriction of \(H\) to a fibre is globally generated and has positive degree. It cannot have degree one, whose sole section vanishes. Thus \(H\) has degree at least two on each fibre, and \(D\cdot H\ge2\deg D_0\ge2N\).
 \end{proof}
 
-\section{Grothendieck's generic Frobenius-rank question on mixed abelian surfaces}
-\label{section-grothendieck-s-generic-frobenius-rank-qu-10}
+\section{Grothendieck's generic Frobenius ranks on mixed abelian surfaces}
+\label{section-grothendieck-s-generic-frobenius-ranks-o-10}
 
-\begin{lemma}
+\noindent
+Results library, Chapter 287. This chapter determines exact and eventual stable Frobenius ranks for ample curves on abelian surfaces of 2-rank one. Results 287.1–287.7 give sharp ranges, integral polarization roots, a specialization bound and an obstruction to the existence of an ordinary-index-zero ample class; 287.20–287.36 describe the remaining determinant-direction problem without claiming its uniform solution. The integral block arguments use the Dieudonné theory cited as Oda (1969), while the supplied proofs cite abelian-variety, genus-two monodromy and Artin–Schreier results without a complete bibliography in the package. It develops the mixed-surface part of chapter 268 and the principal-cubic constructions associated with chapters 282–286, with this specific-paper chapter retained as the canonical location for repeated statements. Its Stacks context is Crystalline Cohomology, Cohomology of Schemes, More on Groupoid Schemes and Algebraic Curves; the explicit mixed-surface ranks and variation criteria are additional results.
+
+\begin{lemma}[Positive-square ampleness on an abelian surface]
 \label{lemma-lem-ample-positive-square}
 Let \(M\) be ample on an abelian surface. A line bundle \(R\) with \(R^2>0\) and \(M\cdot R>0\) is ample. If \(N\) is also ample, then
 \[(M\cdot N)^2\ge M^2N^2.\]
@@ -880,9 +921,12 @@ One of \(R,R^{-1}\) would have a nonzero effective divisor of intersection zero 
 \section{Primitive monodromy in Grothendieck's crystalline programme, after Cartier and Sun}
 \label{section-primitive-monodromy-in-grothendieck-s-cr-11}
 
-\begin{lemma}[Three sections and an intersection bound]
+\noindent
+Results library, Chapter 310. This chapter computes geometric monodromy of characteristic-two curve systems on nonordinary abelian surfaces. The type(1,3) theorem 310.1 obtains the full rank-two linear group from explicit Kummer and Artin–Schreier slices of the relative matrix 310.7. For the supersingular product family,310.8–310.11 identify the branch labels with a complete elliptic series; the fuller theorem 268.388 then gives the exact symmetric-group image and every nonzero-cover component degree. The Cartier-tensor argument uses the Frobenius-direct-image stability calculation 282.8, following Sun, together with theta descent as developed by Edixhoven, van der Geer and Moonen; publication years are not supplied in the extraction. The geometric trace and branch arguments connect to Stacks chapters Crystalline Cohomology, Algebraic Curves and Étale Cohomology, with tag0A3L supplying the semilinear fixed-vector ingredient. The comparison with 304 and 308 separates this nonordinary primitive behavior from ordinary-surface invariant quotients and inertia.
+
+\begin{lemma}[Three sections force an intersection bound]
 \label{lemma-lem-divisor-2}
-Let \(H\) be ample and globally generated of type \((1,3)\) on an abelian surface. If \(h^0(D)\ge3\) for a line \(D\), then \(D\cdot H\ge6\).
+Here a line means a line bundle. Let \(H\) be ample and globally generated of type \((1,3)\) on an abelian surface. If \(h^0(D)\ge3\) for a line \(D\), then \(D\cdot H\ge6\).
 \end{lemma}
 
 
@@ -892,8 +936,11 @@ Choose an effective divisor for \(D\). It is nef. If \(D^2>0\), Hodge index excl
 If \(D^2=0\), write \(D=\sum a_iC_i\). Nefness forces every \(C_i^2\) and every \(C_i\cdot C_j\) to vanish. Adjunction gives arithmetic genus one. The normalization cannot be rational; hence every \(C_i\) is a smooth elliptic translate. Different elliptic subgroup directions have positive intersection, since their addition map is an isogeny onto the surface. All components are therefore fibres of one elliptic quotient \(\pi:A\to E'\). We have \(D=\pi^*D_0\) with \(D_0\) effective. Connected fibres give \(h^0(D)=h^0(D_0)=\deg D_0\ge3\). The restriction of \(H\) to an elliptic fibre is globally generated and of positive degree, hence has degree at least two. Therefore \(D\cdot H\ge2\deg D_0\ge6\).
 \end{proof}
 
-\section{Picard schemes, very ample surfaces and metabelian local groups After Grothendieck, Raynaud and Suzuki}
-\label{section-picard-schemes-very-ample-surfaces-and-m-12}
+\section{Surface projection and small-characteristic Picard bounds}
+\label{section-surface-projection-and-small-characteris-12}
+
+\noindent
+Results library, Chapter 391. This chapter records a surface projection formula and two small-characteristic consequences for Picard restriction. Result 391.1 retains the finite off-diagonal scheme in the double-point calculation, 391.2 gives characteristic-two strictness, and 391.3 imposes a stronger degree bound in the characteristic-three rational-normalization case. The projection comparison cites Catanese and Oguiso (2020), while the proofs also use Stacks refined intersection theory and the cited Bombieri–Mumford ruledness input. Related Stacks chapters are Chow Homology and Chern Classes, Algebraic Curves and Resolution of Surfaces. Chapters 380 and 390 supply the conductor and rational-cover arguments, and 381 gives the later all-characteristic strictness theorem.
 
 \begin{lemma}[The surface projection inequality]
 \label{lemma-lem-surface-projection-double-point}

@@ -1,5 +1,5 @@
 % AI-written extension chapter, assembled by script (stacks_format_library/extensions_cut/cut_from_library.py,
-% main 84594201) from the project's results library v0 (https://kokunoyumeto.github.io/results-library/);
+% main 84594201) from the project's results library v1 (https://kokunoyumeto.github.io/results-library/);
 % statements and proofs as the research runs wrote them. A staging draft; a cleanup by GPT-6 Astra (OpenAI),
 % ChatGPT Pro mode, follows. Original text and proofs: CC0-1.0. The Stacks project's own text is neither
 % modified nor copied here. Provenance and checks: RECORDS.jsonl beside this file.
@@ -29,9 +29,12 @@ This chapter is a suggested addition beside Chapter \ref{duality-section-phantom
 \section{From Grothendieck's manuscripts (Montpellier archive), cote 58}
 \label{section-from-grothendieck-s-manuscripts-montpell-1}
 
-\begin{proposition}
+\noindent
+Results library, Chapter 181. This chapter organizes the connectedness, Picard restriction and formal comparison results extracted from Grothendieck’s Montpellier dossiers and subsequent work. The Picard results 181.12–181.27 distinguish geometric point groups, torsion Néron–Severi classes and infinitesimal information; 181.39–181.74 develop formal functions, local depth and neighborhood algebraization. The counterexamples explicitly delimit several historical formulations, while 181.75–181.90 give later geometric consequences and 181.91–181.92 record the separate abelian arithmetic bound and its source audit. The arguments rely principally on Grothendieck’s EGA III (1961–1963), SGA 2 (1968), SGA 6 (1971) and the cited later inputs, including Langer (2011), Deligne (1974) and Tate (1966). Relevant Stacks chapters are Cohomology of Schemes, Local Cohomology, Dualizing Complexes, Algebraic and Formal Geometry, Descent and Fundamental Groups of Schemes; verified tags below often serve as dependencies rather than complete homes. The chapter develops the parafactorial themes of chapter 178, uses the Picard-kernel results of chapter 326 and the surface results of chapter 381, and is complemented by the related dossier entries in chapter 388.
+
+\begin{proposition}[Local duality for a finite projective boundary]
 \label{proposition-h0a2-1-65}
-The localization sequence and its global/\allowbreak{}local duality transpose have the displayed negative twists and Ext indices r\ensuremath{-}i, r\ensuremath{-}i\ensuremath{-}1.
+The localization sequence and its global/local duality transpose have the displayed negative twists and Ext indices r\ensuremath{-}i, r\ensuremath{-}i\ensuremath{-}1.
 \end{proposition}
 
 
@@ -42,18 +45,25 @@ These are k-linear duals with the completed-stalk topology; no identification of
 
 Here \(X=\mathbb P^r_k\), \(Z=X-U\) is a finite set of closed points, \(F\) is coherent, and \(E^j=\mathcal Ext^j_X(F,\omega_X)\). Localization gives
 \[\cdots\to H^i_Z(X,F(-m))\xrightarrow{\alpha_i}H^i(X,F(-m))\to H^i(U,F(-m))\to H^{i+1}_Z(X,F(-m))\to\cdots.\]
-Serre duality, the local-to-global Ext spectral sequence and positive Serre vanishing identify the dual of the middle group, for \(m\gg0\), with \(\Gamma(X,E^{r-i}(m))\). Local duality identifies the continuous dual of the supported group with \(\prod_{z\in Z}\widehat E^{r-i}_z(m)\). The transpose of \(\alpha_i\) is the restriction/\allowbreak{}completion map between these two modules; these are the maps in the manuscript diagram. Local duality is SGA~2 V.2.1; the graded negative-twist criterion is XII.1.4. The completed stalk on the right is finite-dimensional precisely when \(z\) is isolated in \(\operatorname{Supp}E^{r-i}\cup\{z\}\). In that case positive twisting makes global sections onto those finite jets. Conversely a quotient of the finite-dimensional space of global sections is finite-dimensional. Therefore \(\alpha_i\) is injective for large \(m\) exactly under that isolation condition. It is bijective for large \(m\) exactly when \(\operatorname{Supp}E^{r-i}\subset Z\):\allowbreak{} once the stalks at \(Z\) are isolated, a nonzero residual coherent summand away from \(Z\) has nonzero globally generated sections after large twisting and gives a kernel to the transpose. This checks both arrow directions, without replacing the overwritten word on 58:\allowbreak{}56.
+Serre duality, the local-to-global Ext spectral sequence and positive Serre vanishing identify the dual of the middle group, for \(m\gg0\), with \(\Gamma(X,E^{r-i}(m))\). Local duality identifies the continuous dual of the supported group with \(\prod_{z\in Z}\widehat E^{r-i}_z(m)\). The transpose of \(\alpha_i\) is the restriction/completion map between these two modules; these are the maps in the manuscript diagram. Local duality is SGA~2 V.2.1; the graded negative-twist criterion is XII.1.4. The completed stalk on the right is finite-dimensional precisely when \(z\) is isolated in \(\operatorname{Supp}E^{r-i}\cup\{z\}\). In that case positive twisting makes global sections onto those finite jets. Conversely a quotient of the finite-dimensional space of global sections is finite-dimensional. Therefore \(\alpha_i\) is injective for large \(m\) exactly under that isolation condition. It is bijective for large \(m\) exactly when \(\operatorname{Supp}E^{r-i}\subset Z\): once the stalks at \(Z\) are isolated, a nonzero residual coherent summand away from \(Z\) has nonzero globally generated sections after large twisting and gives a kernel to the transpose. This checks both arrow directions, without replacing the overwritten word on 58:56.
 
 SGA 2 V.2.1, XII.1.4 and XII.5 provide the duality and finiteness framework.
 
-High:\allowbreak{} hypotheses and indicated proof or counterexample checked.
+High: hypotheses and indicated proof or counterexample checked.
 \end{proof}
 
-\section{explicit equations, bounded excess, heights as counting problems}
-\label{section-explicit-equations-bounded-excess-height-2}
+\section{Explicit equations, bounded excess, and heights as counting problems}
+\label{section-explicit-equations-bounded-excess-and-he-2}
+
+\noindent
+Results library, Chapter 513. Results 513.1 and 513.14 encode Boolean witness counts in coherent Frobenius and explicit cubic varieties. The all-heights construction 513.54 supplies the seeds for the exact-height and threshold complexity theorems 513.63 and 513.74. Sparse algorithms 513.16,513.82 and 513.96 distinguish bounded degree excess in an actual input ideal from the weaker assertion that its saturation defines the desired variety. The supplied arguments use the counting constructions of Valiant (1979), the finite-field construction of Shoup (1990), and the matrix-space methods attributed to Kiefer (2020). The geometric background lies in the Stacks chapters The Trace Formula, Cohomology of Schemes, Commutative Algebra and Varieties; 513.37 is a checked specialization of 03V0, while 513.92 corrects an erroneous placement at 06AA in Morphisms of Schemes. This chapter complements the finite-field algorithmic questions of chapter 92, and the final support and projection bounds explain limits and alternatives to compact equation presentations.
 
 \begin{lemma}[The Frobenius adjoint on an arbitrary complete intersection]
 \label{lemma-sci-lem-trace}
+Here \(S=\mathbb F_p[x_0,\ldots,x_N]\) has its standard grading, \(S_a\) is its degree-\(a\) homogeneous part and is zero for \(a<0\), and saturation is with respect to the irrelevant ideal \((x_0,\ldots,x_N)\). An anticanonical complete intersection has minimal defining degrees summing to \(N+1\), so its top coherent cohomology in dimension \(n=N-c\ge1\) is a one-dimensional \(\mathbb F_p\)-space. Its coherent Frobenius scalar is the scalar of the \(p\)-power map on that line. Sparse input lists record coefficients, coordinate labels and exponents explicitly in binary. The colon ideal is \(J:q=\{f:qf\in J\}\). Let \(K\subset S\) be the homogeneous input ideal with \(K^{\mathrm{sat}}=I_X\), where \(X\) is a smooth geometrically integral anticanonical global complete intersection of codimension \(c\). Let \(f_1,\ldots,f_c\in K\) be a homogeneous regular sequence, put \(J=(f_1,\ldots,f_c)\), \(Y=\operatorname{Proj}(S/J)\), \(n=N-c\ge1\), and \(e=\sum_i\deg f_i-(N+1)\ge0\). The ideal quotient is \(J:K=\{a:aK\subset J\}\), and the subscript \(e\) denotes its degree-\(e\) part.
+
+The prime-field Cartier coefficient map is \(\mathcal T(x^a)=x^{(a-(p-1)\mathbf1)/p}\) if every coordinate of \(a\) is congruent to \(p-1\) modulo \(p\), and is zero otherwise, extended \(\mathbb F_p\)-linearly.
+
 Let \(f_1,\ldots,f_c\) be a homogeneous regular sequence with
 \(d_j=\deg f_j\), let \(\sum_jd_j=N+1+e\) with \(e\geq0\), and
 suppose \(N-c\geq1\).
@@ -124,6 +134,8 @@ and rescaling the nonzero generator do not change that scalar.
 
 \begin{proposition}[Frobenius splitting]
 \label{proposition-prop-splitting}
+Let \(p\) be a prime, and let \(X\) be a smooth geometrically connected projective variety over \(\mathbb F_p\) of dimension \(n\), with trivial canonical bundle and \(H^n(X,\mathcal O_X)\simeq\mathbb F_p\). A Frobenius splitting is an \(\mathcal O_X\)-linear retraction of \(\mathcal O_X\to F_*\mathcal O_X\) for absolute Frobenius \(F\). The circuit hypersurface promise consists of degree-\(d\) homogeneous equations in \(d\ge3\) variables defining smooth geometrically integral hypersurfaces in \(\mathbb P^{d-1}\), with dimension allowed to grow.
+
 For a smooth geometrically connected projective variety \(X\) over \(\mathbb F_p\) with \(\omega_X\simeq\mathcal O_X\) and \(H^{\dim X}(X,\mathcal O_X)\) a line, nonvanishing of its coherent Frobenius is equivalent to Frobenius splitting. Thus the nonvanishing hardness applies to Frobenius splitting on the same smooth circuit hypersurfaces.
 \end{proposition}
 
@@ -135,10 +147,13 @@ Here \(F_X:X\to X\) denotes the absolute Frobenius morphism. A splitting of \(\m
 given by composing with \(\mathcal O_X\to (F_X)_*\mathcal O_X\), after choosing a trivialization of \(\omega_X\). The target is \(\mathbb F_p\), since \(X\) is proper and geometrically connected. If coherent Frobenius is nonzero, this map is onto; a homomorphism mapping to \(1\) is a splitting. This is the rank-one form of the criterion in [core-hlyy, Corollary 2.5 and Remark 2.6].
 \end{proof}
 
-\section{Degrees, theta norms, and semiregularity in the 032 construction}
+\section{Degrees, theta norms, and semiregularity in cycle constructions}
 \label{section-degrees-theta-norms-and-semiregularity-i-3}
 
-\begin{proposition}[S-02: The exact conormal gate]
+\noindent
+Results library, Chapter 195. This chapter connects the degree and theta-norm calculations of Chapters 193–194 with semiregularity tests for cycle and derived-category constructions on abelian varieties. The early results describe full trace maps, their transport through Fourier–Mukai equivalences and finite actions, while 195.19–195.20 test the specified ideal-sheaf and partial-normalization seeds. Results 195.22–195.37 compute balanced real-multiplication characters, obstruction dimensions and integral rank restrictions; 195.38–195.42 give the center-cover, Azumaya and Morita constructions that extend those restrictions to coherent mixed finite actions. The proofs use the stated Buchweitz–Flenner, Markman and Hochschild–Kostant–Rosenberg inputs, and the Brauer-group calculation of Orr–Skorobogatov–Valloni–Zarhin identified by arXiv:2007.05473v3; unavailable bibliographic details remain explicitly recorded in the unit references. The chapter extends the Stacks treatments of Derived Categories of Varieties, Duality for Schemes, Descent, Étale Cohomology, Brauer groups, and Chow Homology and Chern Classes by applying their trace, duality, descent and module constructions to the specified cycle characters. Chapters 196–197 continue the Gaussian-eightfold construction questions.
+
+\begin{proposition}[The dual conormal criterion for Bloch semiregularity]
 \label{proposition-prop-semireg-dual-gate}
 For a smooth closed immersion \(i:Y\hookrightarrow A\) of a surface in
 an abelian \(g\)-fold, \(g\geq3\), write \(N=N_{Y/A}\) and
@@ -147,7 +162,7 @@ surjectivity of
 \[H^1(A,\mathcal O_A)\otimes\bigwedge^3W
  \longrightarrow H^1(Y,N^\vee\otimes K_Y).\]
 The map is restriction followed by the natural morphism
-\(\bigwedge^3 i^*\Omega_A^1\to N^\vee\otimes K_Y\).
+\(\bigwedge^3 i^*\Omega_A^1\to N^\vee\otimes K_Y\). Here \(K_Y=\Omega_Y^2\) and \(N_{Y/A}\) is the normal bundle. Bloch semiregularity means injectivity of \(H^1(Y,N_{Y/A})\to H^{g-1}(A,\Omega_A^{g-3})\).
 \end{proposition}
 
 

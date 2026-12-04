@@ -1,5 +1,5 @@
 % AI-written extension chapter, assembled by script (stacks_format_library/extensions_cut/cut_from_library.py,
-% main 84594201) from the project's results library v0 (https://kokunoyumeto.github.io/results-library/);
+% main 84594201) from the project's results library v1 (https://kokunoyumeto.github.io/results-library/);
 % statements and proofs as the research runs wrote them. A staging draft; a cleanup by GPT-6 Astra (OpenAI),
 % ChatGPT Pro mode, follows. Original text and proofs: CC0-1.0. The Stacks project's own text is neither
 % modified nor copied here. Provenance and checks: RECORDS.jsonl beside this file.
@@ -50,10 +50,13 @@ On an open set containing infinity, the extension by zero consists of the finite
 The map to the tail class on neighborhoods of infinity, and the zero map on other opens, is compatible with restriction. Its stalk kernel is \(j_!\mathcal F\) by Proposition~[prop:tail]; its stalk map at infinity is surjective, and all other target stalks vanish. This proves exactness. Both \(j_*\mathcal F\) and \(i_{\infty*}T\) are flasque, since their restriction maps are coordinate projections or identity and zero maps. Flasque sheaves are acyclic Lemma \ref{cohomology-lemma-flasque-acyclic}. Their long exact cohomology sequence gives the required vanishing in degrees at least two. In degree one it remains to observe that the global map \(\prod V_z\to T\) is surjective by the definition of \(T\). This proves the degree-one assertion as well.
 \end{proof}
 
-\section{inertia characters, Frobenius ranks, good reduction, PD triples and their automorphisms}
-\label{section-inertia-characters-frobenius-ranks-good--2}
+\section{Strict divided-power cochains and their homotopy obstructions}
+\label{section-strict-divided-power-cochains-and-their--2}
 
-\begin{proposition}[D013: \textnormal{\textbf{(Known, used and rechecked)}}; hypotheses]
+\noindent
+Results library, Chapter 296. This chapter studies strict divided-power cochain theories, numerical filtrations, homotopy operations and their integral obstructions. The enhanced recovery theorem 296.3 reconstructs ordinary E-infinity cochains after a precisely defined weight quotient, while 296.5 and 296.28 obstruct stronger numerical lifts. Results 296.11–296.19 and 296.58 develop finite bar repairs, and 296.47 and 296.76 prove arithmetic uniqueness under their stated coefficient hypotheses. The convolution classification 296.32 and the counterexamples 296.55 and 296.65 distinguish flat existence and uniqueness from the nonflat situation. The source invokes Melançon and Reutenauer (1989), Richter (2009), Lundkvist (2008), Breen, Berger and Fresse, Christensen and Holm, and Mandell; complete publication years for the last four references are absent from the extracted package. It belongs with the Stacks chapters Divided Power Algebra, Differential Graded Algebra, Simplicial Methods and Derived Categories, and is continued by chapter 297 rather than by the neighboring arithmetic-geometry chapter 295.
+
+\begin{proposition}[Polynomial topos hypotheses and additive endomorphisms]
 \label{proposition-sa08-d013}
 Breen's theorems use a ring object \(\mathcal O\) of characteristic
 \(p>0\) in a topos, with \(R=\Gamma(\mathcal O)\), and hypotheses
@@ -88,10 +91,9 @@ local-to-global spectral sequence, not the same unrestricted
 global Ext formula.
 \end{proof}
 
-\begin{theorem}[D018: \textnormal{\textbf{(Refuted printed exponent; known correction)}};
- the Ext calculation]
+\begin{theorem}[The Frobenius exponent in the additive Ext groups]
 \label{theorem-sa08-d018}
-Under D013, Breen's Theorem~1.3 gives
+Let \(\mathcal O\) be a characteristic-\(p\) ring object in a topos, \(R=\Gamma(\mathcal O)\), and \(G_a\) its additive \(\mathbf F_p\)-module sheaf. Assume (A1) every map of underlying objects \(\mathcal O^d\to\mathcal O\) is uniquely a polynomial over \(R\), and (A2) \(H^q(\mathcal O^d,\mathcal O)=0\) for finite \(d\ge0\) and \(q>0\). Write \(F\) for coefficient Frobenius \(a\mapsto a^p\) and \(H=R[F]=\operatorname{End}(G_a)\) with \(Fa=a^pF\). Under these hypotheses, Breen's Theorem~1.3 gives
 \begin{align*}
  \operatorname{Ext}^{2j+1}_{\mathbb F_p}(G_a,G_a)&=0
        &&(j\geq0),\\
@@ -129,16 +131,15 @@ Conjecture~7.14, pp.~117--118. Neither algebra computation is
 being inferred from the stated Ext groups.
 \end{proof}
 
-\begin{proposition}[D019: \textnormal{\textbf{(Known, with categories checked)}};
- Frobenius torsion and perfection]
+\begin{proposition}[Frobenius torsion and perfect-site vanishing]
 \label{proposition-sa08-d019}
-Every positive \(\operatorname{Ext}_{\mathbb F_p}\) in D018 is
+Let \(\mathcal O\) be a characteristic-\(p\) ring object in a topos, \(R=\Gamma(\mathcal O)\), and \(G_a\) its additive \(\mathbf F_p\)-module sheaf. Assume (A1) every map of underlying objects \(\mathcal O^d\to\mathcal O\) is uniquely a polynomial over \(R\), and (A2) \(H^q(\mathcal O^d,\mathcal O)=0\) for finite \(d\ge0\) and \(q>0\). Write \(F\) for coefficient Frobenius \(a\mapsto a^p\) and \(H=R[F]=\operatorname{End}(G_a)\) with \(Fa=a^pF\). Every positive \(\operatorname{Ext}_{\mathbf F_p}^i(G_a,G_a)\) is
 \(F\)-torsion. In degree \(2j\) its uniform annihilator is
 \(F^{v_p(j)+1}\). On the perfect site over a perfect field, with
 etale or Zariski topology, Breen's perfect-site corollary is
 \[\operatorname{Ext}_{\mathbb Z}^i(G_a^{\mathrm{perf}},
               G_a^{\mathrm{perf}})=0\qquad(i>1).\]
-The attribution on scan 375 is to be refined to Breen's theorem,
+The attribution in the source manuscript is to be refined to Breen's theorem,
 with Milne as an early application and printed witness.
 \end{proposition}
 
@@ -163,10 +164,9 @@ preview were opened. We do not cite that unopened full chapter
 as the sole evidence for the corollary.
 \end{proof}
 
-\begin{proposition}[D020: \textnormal{\textbf{(Proved under the stated range)}};
- the spectral sequence and the two lemmas]
+\begin{proposition}[Universal coefficients in the stable homology range]
 \label{proposition-sa08-d020}
-The universal-coefficient spectral sequence on scans 375--376 is
+Let \(\mathcal O\) be a characteristic-\(p\) ring object in a topos, \(R=\Gamma(\mathcal O)\), and \(G_a\) its additive \(\mathbf F_p\)-module sheaf. Assume (A1) every map of underlying objects \(\mathcal O^d\to\mathcal O\) is uniquely a polynomial over \(R\), and (A2) \(H^q(\mathcal O^d,\mathcal O)=0\) for finite \(d\ge0\) and \(q>0\). Write \(F\) for coefficient Frobenius \(a\mapsto a^p\) and \(H=R[F]=\operatorname{End}(G_a)\) with \(Fa=a^pF\). The universal-coefficient spectral sequence on scans 375--376 is
 \[E_2^{a,b}=\operatorname{Ext}_{\mathbb F_p}^a
           (H_b(C(X)),G_a)
  \Longrightarrow H^{a+b}(X,G_a),\]

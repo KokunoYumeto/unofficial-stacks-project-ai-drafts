@@ -1,5 +1,5 @@
 % AI-written extension chapter, assembled by script (stacks_format_library/extensions_cut/cut_from_library.py,
-% main 84594201) from the project's results library v0 (https://kokunoyumeto.github.io/results-library/);
+% main 84594201) from the project's results library v1 (https://kokunoyumeto.github.io/results-library/);
 % statements and proofs as the research runs wrote them. A staging draft; a cleanup by GPT-6 Astra (OpenAI),
 % ChatGPT Pro mode, follows. Original text and proofs: CC0-1.0. The Stacks project's own text is neither
 % modified nor copied here. Provenance and checks: RECORDS.jsonl beside this file.
@@ -26,22 +26,21 @@
 \noindent
 This chapter is a suggested addition beside Chapter \ref{perfect-section-phantom}: results of this project's AI research runs that the project's sorting run placed beside that chapter, 5 of them, from 4 papers. Their statements and proofs are as the runs wrote them, with each paper's notation written out; a reference to a statement outside this chapter is given in brackets by the source paper's own name for it. Each result's producing model, its relation to the Stacks project and its checks are recorded in RECORDS.jsonl beside this file. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
 
-\section{Grothendieck's question on symmetric-group lattices over local rings}
-\label{section-grothendieck-s-question-on-symmetric-gro-1}
+\section{Symmetric-group lattices over local coefficient rings}
+\label{section-symmetric-group-lattices-over-local-coef-1}
 
-\begin{lemma}
+\noindent
+Results library, Chapter 744. This chapter studies the polynomial map from symmetric functions to the graded exact Grothendieck ring of symmetric-group lattices, with generators given by trivial representations and products by induction. The summary theorem (thm:answers) collects positive coefficient-ring classes and counterexamples, while individual results describe exact torsion orders, split subgroups and detectors annihilating Young permutation lattices. The completion theorem (thm:completion-generic-kernel) separates full-group injectivity from the identification of generic-specialization kernels. The regular-local, curvilinear and distinguished-monic results compare generation with coefficient-ring regularity, and the truncation and vertical constructions retain their exact ramification restrictions. Homological tools include exact-category cofinality as in Weibel, the singularity-category constructions cited to Orlov (2011) and Burke and Walker (2012), and the Stacks chapters Commutative Algebra, More on Algebra, Divisors and Derived Categories of Schemes. The longer lattice treatment in chapter0756 supplies related formulations whose whole statements are compared individually.
+
+\begin{lemma}[Length modulo N on a supported singularity category]
 \label{lemma-lem-singular-monic-supported-length}
-Let \(T\) be a complete regular local ring of dimension two, let
-\(S=T[t]/(t^N)\), and let \(Z\) be its closed point. Put
-\[\mathcal Q_Z=
- \left(D^b_Z(\operatorname{coh}S)/\operatorname{Perf}_Z(S)\right)^{\mathrm{ic}}.\]
+Let \(N\ge2\) be an integer, let \(T\) be a complete regular local ring of dimension two, let \(S=T[t]/(t^N)\), and let \(Z\) be the closed point of \(\operatorname{Spec}S\). Write \(D^b_Z(\operatorname{coh}S)\) for the bounded derived category of finite \(S\)-modules whose cohomology is supported at \(Z\), and \(\operatorname{Perf}_Z(S)\) for its full subcategory of perfect complexes. Superscript \(\mathrm{ic}\) denotes idempotent completion, and
+\[D_{\mathrm{sg}}(S)=D^b(\operatorname{coh}S)/\operatorname{Perf}(S).\]
+Put
+\[\mathcal Q_Z=\left(D^b_Z(\operatorname{coh}S)/\operatorname{Perf}_Z(S)\right)^{\mathrm{ic}}.\]
 There is a homomorphism
 \[\lambda_N:K_0(\mathcal Q_Z)\longrightarrow\mathbb Z/N\]
-which sends a finite-length \(S\)-module \(L\) to
-\(\operatorname{length}_T(L)\bmod N\).
-Moreover \(\mathcal Q_Z\) is equivalent to the idempotent completion
-of the full subcategory of \(D_{\mathrm{sg}}(S)\) consisting of objects
-perfect outside \(Z\).
+which sends each finite-length \(S\)-module \(L\) to \(\operatorname{length}_T(L)\bmod N\). Moreover \(\mathcal Q_Z\) is equivalent to the idempotent completion of the full subcategory of \(D_{\mathrm{sg}}(S)\) consisting of objects perfect outside \(Z\). Here \(K_0\) is the Grothendieck group with distinguished-triangle relations.
 \end{lemma}
 
 
@@ -141,8 +140,10 @@ Thus the fully faithful functor has dense image, and becomes an
 equivalence after idempotent completion.
 \end{proof}
 
-\begin{lemma}
+\begin{lemma}[Restriction from a supported formal disc]
 \label{lemma-lem-prime-to-p-formal-disc}
+For a Noetherian ring \(D\), \(D_{\mathrm{sg}}(D)=D^b(\operatorname{mod}_{\mathrm{fg}}D)/\operatorname{Perf}(D)\) is the bounded derived category of finite modules modulo perfect complexes; a perfect complex is locally represented by a bounded complex of finite projective modules. The superscript \(\mathrm{ic}\) means idempotent completion, adjoining images of idempotent endomorphisms. A local hypersurface is a quotient of a regular local ring by one nonzerodivisor. The module \(N\) in the conclusion is finite over \(S_0\).
+
 Let \(S_0\) be a complete Noetherian local hypersurface, put
 \(B_0=S_0[[w]]\), and let \(\mathcal T_w\) be the full subcategory
 of \(D_{\mathrm{sg}}(B_0)\) consisting of objects perfect after
@@ -203,10 +204,13 @@ On a module killed by \(w\) this functor is exactly the asserted
 restriction of scalars.
 \end{proof}
 
-\section{cote 66: algebraic cycles and the thesis subjects}
-\label{section-cote-66-algebraic-cycles-and-the-thesis--2}
+\section{Henselian comparison, determinants and Grothendieck’s anabelian thesis subjects}
+\label{section-henselian-comparison-determinants-and-gr-2}
 
-\begin{proposition}[The sharp affine criterion and Tor-independent repair]
+\noindent
+Results library, Chapter 709. This chapter collects comparison theorems and counterexamples arising from Grothendieck’s thesis subjects, with a final sequence on anabelian compactification and nodal tensors. The henselian closed-point criterion and trait comparison (C:henselian-noetherian-closedpoint-criterion and C:henselian-trait-comparison) use the finite-clopen criterion of Hall and Rydh (2023), while the finite Greenberg and piecewise constructions use Bertapelle and González-Avilés (2022) and Ferrand (2003). The determinant results give graded signs, the precise trace-splitting obstruction, and Tor-independent base change, in relation to Knudsen and Mumford (1976). The coarse and intrinsic compactification theorems (A:polycurve-coarse-compactification and A:intrinsic-anabelian-compactification) use Mochizuki (1999) and the interior reconstruction theorem of Schmidt and Stix (2016). The tensor-log and tangential reconstruction results (A:tensor-log-comparison and A:tangential-anabelian) additionally use Mochizuki (2007), Hoshi and Mochizuki (2012), and the cited June 2026 tangential-functor preprint of Hoshi, Matsumoto, and Nakayama. Primary Stacks comparisons concern More on Morphisms, More on Algebra, Morphisms of Schemes, Derived Categories of Schemes, Resolution of Surfaces, and Simplicial Methods; the tagged results are generally inputs to the broader conclusions. The chapter continues the descent and henselian themes of chapters 0699 and 0702 and leads into the further geometric and equivalence investigations of chapter 0710.
+
+\begin{proposition}[Tor-independent base change and its affine determinant criterion]
 \label{proposition-c-determinant-basechange-repair}
 Let \(R\to S\) and \(R\to A\) be homomorphisms of commutative rings,
 and put \(B=A\otimes_R S\). For a perfect \(S\)-complex \(F\), consider
@@ -231,6 +235,8 @@ either \(p\) or \(g\) supplies the Tor-independence hypothesis.
 When \(p\) is proper of finite Tor dimension, \(Y\) is noetherian and
 \(E\) is perfect, \(Rp_*E\) is perfect, so this is a corrected version
 of the printed determinant comparison.
+
+Here \(D(A)\) is the derived category of \(A\)-modules, a perfect \(S\)-complex is one quasi-isomorphic to a bounded complex of finite projective \(S\)-modules, and \(D_{\mathrm{QCoh}}(\mathcal O_X)\) is the derived category of complexes with quasi-coherent cohomology. The scheme comparison is the Tor-independent base-change theorem of the Stacks Project, Lemma 36.22.5 (Tag 08IB). A graded determinant is the determinant line together with its virtual rank, computed as the alternating sum of ranks in a perfect local model.
 \end{proposition}
 
 
@@ -311,10 +317,13 @@ in the opened perfect-pushforward proof
 Lemma \ref{more-morphisms-lemma-perfect-proper-perfect-direct-image}, Lemma \ref{perfect-lemma-perfect-direct-image}.
 \end{proof}
 
-\section{Degrees, theta norms, and semiregularity in the 032 construction}
+\section{Degrees, theta norms, and semiregularity in cycle constructions}
 \label{section-degrees-theta-norms-and-semiregularity-i-3}
 
-\begin{proposition}[S-27: A two-sheaf cone gives a concrete gluable derived candidate]
+\noindent
+Results library, Chapter 195. This chapter connects the degree and theta-norm calculations of Chapters 193–194 with semiregularity tests for cycle and derived-category constructions on abelian varieties. The early results describe full trace maps, their transport through Fourier–Mukai equivalences and finite actions, while 195.19–195.20 test the specified ideal-sheaf and partial-normalization seeds. Results 195.22–195.37 compute balanced real-multiplication characters, obstruction dimensions and integral rank restrictions; 195.38–195.42 give the center-cover, Azumaya and Morita constructions that extend those restrictions to coherent mixed finite actions. The proofs use the stated Buchweitz–Flenner, Markman and Hochschild–Kostant–Rosenberg inputs, and the Brauer-group calculation of Orr–Skorobogatov–Valloni–Zarhin identified by arXiv:2007.05473v3; unavailable bibliographic details remain explicitly recorded in the unit references. The chapter extends the Stacks treatments of Derived Categories of Varieties, Duality for Schemes, Descent, Étale Cohomology, Brauer groups, and Chow Homology and Chern Classes by applying their trace, duality, descent and module constructions to the specified cycle characters. Chapters 196–197 continue the Gaussian-eightfold construction questions.
+
+\begin{proposition}[Simple gluable cones of two sheaves]
 \label{proposition-prop-semireg-two-sheaf-cone}
 Let \(A,T\) be nonzero coherent sheaves on a smooth projective
 variety, with
@@ -338,6 +347,8 @@ case of S-26, such a cone with the required character is
 fully semiregular precisely when
 \(\operatorname{ext}^1(E_e,E_e)=8\); in particular it requires
 \(\dim V\le9\).
+Here a perfect object is simple when its endomorphism space is \(\mathbb C\), and gluable when its self-\(\operatorname{Ext}^j\) vanishes for \(j<0\). Its full semiregularity map is the Hochschild trace \(\sigma_E^2:\operatorname{Ext}^2(E,E)\to HH_{-2}(X)\); full semiregularity means that this map is injective. The notation \(e_j\) or \(\operatorname{ext}^j\) denotes the complex dimension of the corresponding self-Ext space, and \(e^B\operatorname{ch}(E)\) is the character normalized by the indicated rational algebraic divisor class \(B\).
+The balanced real-multiplication datum is a complex abelian fourfold \(X\) with a Rosati-invariant action of a real quadratic field \(F\), whose two complex tangent eigenspaces have dimension two, and an \(F\)-compatible polarization \(\theta=\theta_1+\theta_2\). Put \(D=\int_X\theta^4/24\) and \(v_q=(1-q\theta_1^2/2)(1-q\theta_2^2/2)\). The principal nonequivariant case used here has \(D=1\), \(q=1\), and \(G=1\). In the last assertion ``required character'' means \(e^B\operatorname{ch}(E_e)=v_1\) on that principal balanced real-multiplication fourfold.
 \end{proposition}
 
 

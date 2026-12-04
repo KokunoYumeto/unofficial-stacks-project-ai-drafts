@@ -1,5 +1,5 @@
 % AI-written extension chapter, assembled by script (stacks_format_library/extensions_cut/cut_from_library.py,
-% main 84594201) from the project's results library v0 (https://kokunoyumeto.github.io/results-library/);
+% main 84594201) from the project's results library v1 (https://kokunoyumeto.github.io/results-library/);
 % statements and proofs as the research runs wrote them. A staging draft; a cleanup by GPT-6 Astra (OpenAI),
 % ChatGPT Pro mode, follows. Original text and proofs: CC0-1.0. The Stacks project's own text is neither
 % modified nor copied here. Provenance and checks: RECORDS.jsonl beside this file.
@@ -26,11 +26,18 @@
 \noindent
 This chapter is a suggested addition beside Chapter \ref{topology-section-phantom}: results of this project's AI research runs that the project's sorting run placed beside that chapter, 51 of them, from 14 papers. Some of them are statements of Grothendieck from his manuscripts (Montpellier archive), with this project's reconstruction of the precise statement and of the proof; each says so beside it, with its cote. Their statements and proofs are as the runs wrote them, with each paper's notation written out; a reference to a statement outside this chapter is given in brackets by the source paper's own name for it. Each result's producing model, its relation to the Stacks project and its checks are recorded in RECORDS.jsonl beside this file. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
 
-\section{Effective and ineffective lifts of Mulmuley's rank-three algebra, after Forsberg}
+\section{Effective and ineffective lifts of Mulmuley’s rank-three algebra, after Forsberg}
 \label{section-effective-and-ineffective-lifts-of-mulmu-1}
 
-\begin{proposition}
+\noindent
+Results library, Chapter 716. This chapter separates signed Laurent coefficients from their occupied supports and studies when associative algebra structures lift to nonnegative positive and negative multiplicities. The effective-lift theorem (thm:lifts-main) records five specified rank-three constructions and their cancellation counts, while thm:no-bottom-main and the bottom-support obstructions distinguish unrestricted support changes from rescalings or shifts of a fixed basis. The obstruction thm:nonliftable-main uses the output relation attributed to Forsberg (2015), and thm:minimal-basis-rank-main identifies basis rank three as the first obstruction. The dimension criterion (prop:criterion) reduces effectivity to associative dimension tables, coefficientwise domination and parity, while prop:unimodality corrects the displayed rank-three normalization of Mulmuley (2008). The word-descent and rank-four minor results retain the dimension bound attributed to Blasiak, Mulmuley, and Sohoni (2013), with missing generator displays and certificate inputs explicitly recorded. Further results treat adelic support, the measured defect transform, monomial symmetries and local systems, split Higgs coefficients, and the simple-pole obstruction for fixed trace representations. The checked Stacks comparisons concern Commutative Algebra and Categories, with additional new placements in Fields, Topology, Cohomology of Schemes, and The Trace Formula; supplied placements that identified only general background are corrected at the level of the complete result. The chapter continues the finite-algebra and trace distinctions of chapters 0703 and 0711 and is continued by the later split-zero and module-structure chapters.
+
+\begin{proposition}[Monomial local systems and finite covers]
 \label{proposition-prop-cover-local-system}
+For a commutative ring \(R\), let \(R_0=R\sqcup\{\tau\}\) be the semiring obtained by adjoining a new additive zero \(\tau\): it is an additive identity and a multiplicative absorbing element, while operations on the old elements of \(R\) are unchanged. Thus the old ring zero \(0_R\) is distinct from absence \(\tau\). The support map \(R_0\to\mathbb B=\{0,1\}\) sends \(\tau\) to \(0\) and every old ring element to \(1\), with join as Boolean addition and meet as multiplication.
+
+Use local systems on a connected space in the category stated in the source, with compatible isomorphisms as morphisms. A monomial transition has one invertible scalar in each row and column. For a loop, its induced permutation has cycles; a cycle of length \(r\) whose scalar multipliers have product \(w\) contributes \(t^r-w\) to the ordinary characteristic polynomial, and the determinant of \(1-tA\) is the product of \(1-wt^r\) over these cycles. A degree-\(n\) covering local system means a locally constant \(n\)-element sheet system with its associated finite cover.
+
 In the usual local-system category of a connected space, rank \(n\) local
 systems with monomial transition maps are equivalent to degree \(n\) finite
 covering local systems equipped with a rank-one local system on the cover.
@@ -50,15 +57,19 @@ linear-group calculation, and the loop determinant is the cycle formula
 in Proposition~[prop:lattice-cycles].
 \end{proof}
 
-\section{Grothendieck's tensor divided-power categories and cellwise dessins after Mulase and Penkava}
+\section{Grothendieck’s tensor divided-power categories and cellwise dessins after Mulase and Penkava}
 \label{section-grothendieck-s-tensor-divided-power-cate-2}
 
-\begin{example}
+\noindent
+Results library, Chapter 749. This chapter compares divided-power structures, polynomial-law composition and reconstruction from additive test functors, then develops exact-category and fibrewise rank criteria. The full-action theorem (thm:reconstruction) and recovery corollary (cor:homotopy-recovery) apply Horel’s binomial-ring model(2025, first version2022) and Mandell’s integral cochain theorems(2006); the distinction between their mapping spaces is essential. Other results give exact Kummer images and a general number-field index bound, classify cellwise automorphisms of clean dessins, and count pinning orbits. The algebraic comparisons extend the Stacks Project chapters Categories, Divided Power Algebra, Simplicial Methods, Derived Categories and More on Algebra; whole-result comparisons distinguish the relevant cone and perfection ingredients. It continues the package’s polynomial-law and lattice themes, while the extracted test-action and bare-axiom definitions that cannot be recovered are explicitly identified in the corresponding records.
+
+\begin{example}[Lens spaces not distinguished by plain integral cochains]
 \label{example-ex-lens}
-The connected nilpotent finite CW spaces \(L(5,1)\) and \(L(5,2)\) have
-quasi-isomorphic integral cochain complexes and isomorphic graded
-cohomology rings, including every degree-compatible divided power on
-the positive even cohomology ideal. They are not homotopy equivalent.
+Let \(S^3=\{(z,w)\in\mathbb C^2:|z|^2+|w|^2=1\}\), choose a primitive fifth root of unity \(\zeta_5\), and define
+\[L(5,q)=S^3/\bigl((z,w)\sim(\zeta_5z,\zeta_5^q w)\bigr),\qquad q=1,2.\]
+These are connected nilpotent finite CW spaces. Their integral cochain complexes, viewed as complexes of abelian groups, are quasi-isomorphic, and their integral graded cohomology rings are isomorphic. These isomorphisms include every divided-power structure compatible with cohomological degree on the positive even cohomology ideal: that ideal is \(H^2\simeq\mathbb Z/5\), and every divided power of order at least two is zero. The unit is not placed in this divided-power ideal.
+
+Nevertheless \(L(5,1)\) and \(L(5,2)\) are not homotopy equivalent. Thus the asserted agreement of complexes and graded operations does not include the full natural multiplicative structure used in a homotopy-reconstruction theorem.
 \end{example}
 
 
@@ -139,7 +150,10 @@ intersection, as required by the polarity construction.
 \section{From Grothendieck's manuscripts (Montpellier archive), cote 100}
 \label{section-from-grothendieck-s-manuscripts-montpell-4}
 
-\begin{proposition}
+\noindent
+Results library, Chapter 180. This chapter collects mathematical assertions from the H037 historical dossier, with the original historical discussion retained in their proofs. The principal results are the curve tests for algebraization in 180.2 and 180.9, the extension theorem with finite normalization in 180.56, and its conditional finite-cover version in 180.67. Supporting results concern polarization loci, proper descent of homomorphisms, geometric quotients, and fixed-rank semiabelian reduction; 180.50–180.53 explain the finite-field and CM arithmetic links. The arguments cite EGA and SGA, Katz (1981), Raynaud (1967/68), de Jong (1998), Ferrand (2003), Rydh (2010), Brion (2015), and Laurent–Schröer (2024). Their Stacks homes include Algebraic and Formal Geometry, Cohomology of Schemes, Descent, Groupoid Schemes, More on Groupoid Schemes, Quotients of Groupoids, Divisors, Limits of Schemes, Morphisms of Schemes, More on Morphisms, More on Algebra, and Commutative Algebra. The chapter continues the descent and representability themes of chapters 177–179; its cited results and some numbered historical assertions are outside the supplied package. The specified-isomorphism conclusion of 180.60 has a recorded counterexample, and the named Hecke-function dependencies of 180.68–180.69 remain explicitly incomplete.
+
+\begin{proposition}[Kolmogorov quotient and the lattice of open sets (special case of Stacks 0A2N)]
 \label{proposition-h037-108}
 The topological argument of EGA IV 15.5.6.1 is unchanged after the Kolmogorov quotient identifying points with equal closures.
 \end{proposition}
@@ -166,13 +180,15 @@ alternative space of irreducible closed subsets is
 not conflated with this published quotient.
 \end{proof}
 
-\section{exit categories of moduli: compactifications, codimension levels}
-\label{section-exit-categories-of-moduli-compactificati-5}
+\section{Exit categories, boundary links and compactifications of moduli spaces}
+\label{section-exit-categories-boundary-links-and-compa-5}
 
-\begin{proposition}[Rooting a fixed boundary cannot repair a lattice kernel;
-\textnormal{\textbf{Proved}}]
+\noindent
+Results library, Chapter 109. For a complex normal-crossings pair, 109.19 characterizes when its exit paths form an ordinary category through asphericity and a full meridian-lattice test. Result 109.13 gives the sharp depth cutoff for recovering a link’s homotopy groups, while 109.42 identifies the two modular levels needed for mapping class group presentations. The constructions use Fadell and Neuwirth (1962) on configuration fibrations, Harer (1988) on curve complexes, and Jansen (2024) on exit paths for stacks. The distinction between abstract peripheral data and the full system of incidence maps also appears in the anabelian questions of Chapter 104. Stacks background includes Topology, Simplicial Methods, Sheaves on Spaces, Resolution of Surfaces, Moduli of Curves, More on Morphisms, Fundamental Groups of Schemes, Varieties and Weil Cohomology Theories.
+
+\begin{proposition}[Rooting a fixed boundary cannot repair a lattice kernel]
 \label{proposition-p1e-roots}
-Suppose the normal-meridian map \(\rho:\mathbb Z^r\to\pi _1(U)\) of a
+Let \(X\) be a smooth complex manifold or smooth analytic Deligne--Mumford stack, \(D\) a normal-crossings divisor, \(U=X\setminus D\), and \(\mathcal E\) the exit-path infinity-category for the incidence stratification. Suppose the normal-meridian map \(\rho:\mathbb Z^r\to\pi _1(U)\) of a
 normal-crossing pair has nonzero kernel. Taking arbitrary finite roots
 of those same boundary components does not make this map injective
 on a root-stack atlas. The assertion holds both discretely and
@@ -220,8 +236,7 @@ fails.
 
 \begin{theorem}[The normal-link mapping-space formula]
 \label{theorem-p1a1}
-.
-Let \(S,T\) be distinct incident strata, of depths \(d>e\).
+Let \(X\) be a smooth complex manifold or smooth analytic Deligne--Mumford stack, \(D\) a normal-crossings divisor, \(U=X\setminus D\), and \(\mathcal E\) the exit-path infinity-category for the incidence stratification. The depth counts the local branches through a point. Let \(S,T\) be distinct incident strata, of depths \(d>e\).
 There is a finite incidence cover \(F_{ST}\to S\) selecting the local
 branches that remain zero in \(T\), and a torus bundle
 \[(S^1)^{d-e}\longrightarrow L_{ST}\longrightarrow F_{ST}.\]
@@ -271,7 +286,7 @@ No coarse quotient is substituted.
 
 \begin{proposition}[The two-level reading of (246)]
 \label{proposition-p5a1}
-The bicategorical colimit in groupoids of the depth-one/depth-two
+Let \(L=\partial X^{\log}\) be the boundary of the real oriented blow-up, \(U_\infty\) its collared boundary end, and \(\Delta_D\) the coarse dual complex built from normalized branch intersections. The two-level span uses only connected oriented faces of depths one and two and their incidences. The bicategorical colimit in groupoids of the depth-one/depth-two
 incidence span displayed in (246) need not be \(\Pi_1(L)\).
 For the three coordinate hyperplanes in \(\mathbb C^3\), that colimit has vertex
 group \(\mathbb Z^4\), whereas \(\pi_1(L)=\mathbb Z^3\). The depth-three object and its
@@ -342,7 +357,7 @@ the sphere. In particular, goodness does not imply that the ambient
 compactification is aspherical.
 \end{proof}
 
-\begin{proposition}[The resolved affine cusp; \textnormal{\textbf{Proved}}]
+\begin{proposition}[The resolved affine cusp]
 \label{proposition-p1e-cusp}
 Let \(f(x,y)=y^2-x^3\), let \(U=\mathbb C^2\setminus f^{-1}(0)\), and resolve
 the reduced cusp divisor minimally to normal crossings. The resulting
@@ -412,8 +427,7 @@ strata have the claimed asphericity directly.
 
 \begin{theorem}[The normal-bundle and coherent-flag model]
 \label{theorem-p1a2}
-.
-On a branch-labelled open incidence stratum \(D_J^\circ\), let \(N_j\)
+Let \(X\) be a smooth complex manifold or smooth analytic Deligne--Mumford stack, \(D\) a normal-crossings divisor, \(U=X\setminus D\), and \(\mathcal E\) the exit-path infinity-category for the incidence stratification. On a branch-labelled open incidence stratum \(D_J^\circ\), let \(N_j\)
 be its normal lines and put
 \[P_J^\times=\prod_{j\in J,D_J^\circ}N_j^\times,\qquad
  P_J=P_J^\times/(\mathbb R_{>0})^J .\]
@@ -494,7 +508,7 @@ link. The examples below exhibit this distinction.
 
 \begin{theorem}[Sharp codimension truncation]
 \label{theorem-p5a2}
-For every \(r\geq1\), the inclusion
+Let \(X\) be a smooth complex manifold or smooth analytic Deligne--Mumford stack, \(D\) a normal-crossings divisor, \(U=X\setminus D\), and \(\mathcal E\) the exit-path infinity-category for the incidence stratification. Let \(L=\partial X^{\log}\) be the boundary of the real oriented blow-up, \(U_\infty\) its collared boundary end, and \(\Delta_D\) the coarse dual complex built from normalized branch intersections. \(L_{\le r}\) is the portion lying over strata of depth at most \(r\). For every \(r\geq1\), the inclusion
 \[L_{\leq r}\longrightarrow L\]
 is \((r-1)\)-connected. Consequently depths at most \(k+2\), with the
 full flag diagram, determine \(\tau_{\leq k}L\). The uniform bound is
@@ -564,7 +578,7 @@ operation.
 
 \begin{proposition}[What a boundary maquette can model]
 \label{proposition-p4b}
-. If every connected component of each closed normalized branch intersection has contractible stack homotopy type, then \(q_D\) is a homotopy equivalence. In contrast, if \(X\) is a smooth compact complex manifold of pure dimension \(n>0\), or a proper smooth analytic orbifold with finite stabilizers, and \(D\ne\emptyset\), then
+Let \(X\) be a smooth complex manifold or smooth analytic Deligne--Mumford stack, \(D\) a normal-crossings divisor, \(U=X\setminus D\), and \(\mathcal E\) the exit-path infinity-category for the incidence stratification. Let \(L=\partial X^{\log}\) be the boundary of the real oriented blow-up, \(U_\infty\) its collared boundary end, and \(\Delta_D\) the coarse dual complex built from normalized branch intersections. \(q_D:D\to\Delta_D\) is the projection from the normalized incidence-flag resolution. If every connected component of each closed normalized branch intersection has contractible stack homotopy type, then \(q_D\) is a homotopy equivalence. In contrast, if \(X\) is a smooth compact complex manifold of pure dimension \(n>0\), or a proper smooth analytic orbifold with finite stabilizers, and \(D\ne\emptyset\), then
 \[U_\infty\not\simeq\Delta_D.\]
 This obstruction includes ineffective finite generic stabilizers.
 \end{proposition}
@@ -572,7 +586,7 @@ This obstruction includes ineffective finite generic stabilizers.
 
 \begin{proof}
 Each flag component is a component of a finite covering of a normalized deepest intersection. A covering of a contractible homotopy type has contractible connected components. Thus every \(Y_D(a)\) is contractible, and the objectwise equivalence \(Y_D\to *\) induces
-\[D\simeq\operatorname*{hocolim} Y_D\simeq\operatorname*{hocolim} *\simeq\Delta_D.\]
+\[D\simeq\operatorname{hocolim} Y_D\simeq\operatorname{hocolim} *\simeq\Delta_D.\]
 The hypothesis is about the closed normalized intersections, not merely their open strata or their coarse moduli spaces.
 
 For the second assertion, rounding corners turns the nonempty boundary of \(X^{\log}\) into a closed oriented real \((2n-1)\)-manifold. Its orientation is induced by the complex orientation and the outward normal. At least one component therefore has a nonzero rational fundamental class, so
@@ -626,7 +640,7 @@ two-cones; that of \(\mathbb F_n\) has one, four and four.
 
 \begin{lemma}[The corrected fundamental-group conclusion]
 \label{lemma-p5a3}
-Coherent fundamental-groupoid data from depths one, two, and three
+Let \(L=\partial X^{\log}\) be the boundary of the real oriented blow-up, \(U_\infty\) its collared boundary end, and \(\Delta_D\) the coarse dual complex built from normalized branch intersections. Coherent fundamental-groupoid data from depths one, two, and three
 always determine \(\Pi_1(L)\). Depths one and two suffice if there
 are no triple crossings. If the collar inclusion
 \(L\to X^*=X\setminus D\) is a \(1\)-type equivalence, the conclusion
@@ -651,7 +665,7 @@ as \(X^*\).
 
 \begin{theorem}[The ordinary-exit criterion]
 \label{theorem-p1b1}
-. The following are equivalent:
+Let \(X\) be a smooth complex manifold or smooth analytic Deligne--Mumford stack, \(D\) a normal-crossings divisor, \(U=X\setminus D\), and \(\mathcal E\) the exit-path infinity-category for the incidence stratification. A normal-crossings pair is good if its connected open strata are aspherical and the full lattice of local normal meridians injects into the fundamental group of the open complement at each boundary point. \(\Lambda_x\) is the free abelian group on the local branches at \(x\) and \(\mu_x\) sends each basis vector to its positive meridian. The following are equivalent:
 
 \begin{enumerate}
 \item
@@ -706,7 +720,7 @@ The next example refutes the adjacent shortcut.
 
 \begin{proposition}[Products of marked curves]
 \label{proposition-p1e5}
-Let \(X=\prod_{i=1}^m C_i\) be a product of connected smooth compact
+Conditions (i) and (ii) mean respectively asphericity of all open strata and injectivity of all full normal-meridian lattices. Let \(X=\prod_{i=1}^m C_i\) be a product of connected smooth compact
 curves, with \(g_i=\operatorname{genus}(C_i)\), and let
 \[D=\bigcup_i\operatorname{pr}_i^{-1}(D_i),\qquad r_i=|D_i|.\]
 The full exit infinity-category is the product of the curve exit
@@ -725,7 +739,7 @@ off-diagonal mapping spaces are empty. If \(r_i=0\), the factor is
 Condition (i) holds exactly when no factor has \((g_i,r_i)=(0,0)\).
 Condition (ii) holds exactly when no factor has \((g_i,r_i)=(0,1)\).
 Consequently the product exit category is ordinary exactly when both
-types are absent. Formula~[eq:curve-exit-general], products of
+types are absent. The displayed curve mapping-space formula, products of
 mapping spaces, and coordinatewise compositions give all remaining
 cases, including the nonordinary ones.
 \end{proposition}
@@ -760,10 +774,9 @@ injective, proving the assertion about (ii). An unmarked sphere has
 no normal coordinate and hence does not itself violate (ii).
 \end{proof}
 
-\begin{proposition}[The projective Weierstrass interpretation;
-\textnormal{\textbf{Proved}}]
+\begin{proposition}[The projective Weierstrass interpretation]
 \label{proposition-p1e-cusp-proper}
-For the projective family \(y^2z=x^3+tz^3\), the same resolution has
+For the affine cusp family \(y^2=x^3+t\), set \(F=\{Y^2=X^3+1\}\), \(G=\langle a,b\mid a^2=b^3\rangle\), \(h=a^2\), and \(m=ab^{-1}\), the strict-branch meridian. The exceptional tail meridians are \(b,a\) and the central meridian is \(h\). For the projective family \(y^2z=x^3+tz^3\), the same resolution has
 \(C^\circ=\mathbb A^1\) instead of \(\mathbb C^*\); all three leaves are affine lines.
 Its open fundamental group is
 \[G_{\rm pr}=\mathbb Z^2\mathchar\numexpr"2000+\symAMSb*"100+"6F\relax _A\mathbb Z,\qquad
@@ -772,7 +785,7 @@ It is the quotient of \(G\) by the normal closure of
 \(\lambda=hm^{-6}\). The three node kernels, in the leaf-central
 ordering, are now \(\mathbb Z(-3,1)\), \(\mathbb Z(-2,1)\), and \(\mathbb Z(-6,1)\).
 Every stratum is still aspherical, but all three full node lattices
-fail injectivity. In the previous category replace \(G\) by
+fail injectivity. In the exit category of the resolved affine cusp, with three nodes joining the central exceptional component to the strict transform and the two exceptional leaves, replace \(G\) by
 \(G_{\rm pr}\), replace the \(C^\circ\) endomorphism group by \(1\),
 replace \(\operatorname{Map}(\nu_C,C^\circ)=*\) by \(S^1\), and replace
 \(\operatorname{Map}(\nu_C,U)\) by \(\coprod_{G_{\rm pr}/\langle m\rangle}S^1\).
@@ -809,8 +822,7 @@ calculation of the preceding paragraph gives all the replacements.
 
 \begin{example}[Adjacent injections with a full kernel]
 \label{example-p1b2}
-.
-Even when every stratum is aspherical, injectivity for all adjacent
+Let \(X\) be a smooth complex manifold or smooth analytic Deligne--Mumford stack, \(D\) a normal-crossings divisor, \(U=X\setminus D\), and \(\mathcal E\) the exit-path infinity-category for the incidence stratification. A normal-crossings pair is good if its connected open strata are aspherical and the full lattice of local normal meridians injects into the fundamental group of the open complement at each boundary point. Even when every stratum is aspherical, injectivity for all adjacent
 pairs does not imply goodness.
 \end{example}
 
@@ -836,9 +848,9 @@ with kernel \(\mathbb Z(1,-1)\). Individual cyclic injection
 cannot replace independence of the full lattice.
 The integer check is in \texttt{criterion\_checks.py}.
 
-\begin{proposition}[The good orbifold replacement; \textnormal{\textbf{Proved}}]
+\begin{proposition}[The good orbifold replacement]
 \label{proposition-p1e-cusp-stack}
-Let \(\zeta\) be a primitive sixth root of unity and let
+A normal-crossings pair is good if its connected open strata are aspherical and the full lattice of local normal meridians injects into the fundamental group of the open complement at each boundary point. For the affine cusp family \(y^2=x^3+t\), set \(F=\{Y^2=X^3+1\}\), \(G=\langle a,b\mid a^2=b^3\rangle\), \(h=a^2\), and \(m=ab^{-1}\), the strict-branch meridian. The exceptional tail meridians are \(b,a\) and the central meridian is \(h\). \(G_{\rm pr}=\mathbb Z^2\mathchar\numexpr"2000+\symAMSb*"100+"6F\relax _A\mathbb Z\) is the open group after filling the puncture of \(F\), with \(A\) the order-six monodromy on elliptic homology. Let \(\zeta\) be a primitive sixth root of unity and let
 \[\mathcal X=[F\times\Delta_s/\mu _6],\qquad
  \zeta\cdot(X,Y,s)=(\zeta^{-2}X,\zeta^{-3}Y,\zeta s).\]
 Its boundary is \(\mathcal F=[F/\mu _6]\) at \(s=0\), and its open
@@ -901,8 +913,7 @@ resolved boundary cannot have the same effect.
 
 \begin{proposition}[The missing normal transgression]
 \label{proposition-p1b3}
-.
-For a rank-\(r\) normal torus bundle over a branch-labelled stratum,
+Let \(X\) be a smooth complex manifold or smooth analytic Deligne--Mumford stack, \(D\) a normal-crossings divisor, \(U=X\setminus D\), and \(\mathcal E\) the exit-path infinity-category for the incidence stratification. For a rank-\(r\) normal torus bundle over a branch-labelled stratum,
 \[\pi_2(S)\xrightarrow{\partial}\mathbb Z^r
  \longrightarrow\pi_1(P_S)\longrightarrow\pi_1(S)\longrightarrow1.
  \qquad(\text{4})\]
@@ -940,10 +951,9 @@ the correction to (37) and its later reminder in
 MPL 149, scan 134.
 \end{proof}
 
-\begin{proposition}[What finite monodromy does and does not imply;
-\textnormal{\textbf{Proved}}]
+\begin{proposition}[What finite monodromy does and does not imply]
 \label{proposition-p1e-finite}
-Finite nontrivial monodromy does not by itself force failure of
+A normal-crossings pair is good if its connected open strata are aspherical and the full lattice of local normal meridians injects into the fundamental group of the open complement at each boundary point. Finite nontrivial monodromy does not by itself force failure of
 meridian injectivity. For example, let a finite cyclic group act
 freely on an aspherical smooth curve \(F\) and act on a disc by
 rotation. Then \((F\times\Delta)/\mu_n\) is a smooth manifold,
@@ -973,7 +983,7 @@ the fixed-boundary root obstruction.
 
 \begin{proposition}[What the coarse maquette forgets]
 \label{proposition-p4e}
-. The coarse dual complex does not determine the homotopy type of \(U_\infty\), even among good smooth projective SNC pairs. It forgets both the topology of the normalized strata and the angular normal-bundle data. Conversely, homeomorphic links of analytic compactifications need not determine the same coarse dual homotopy type.
+Let \(X\) be a smooth complex manifold or smooth analytic Deligne--Mumford stack, \(D\) a normal-crossings divisor, \(U=X\setminus D\), and \(\mathcal E\) the exit-path infinity-category for the incidence stratification. A normal-crossings pair is good if its connected open strata are aspherical and the full lattice of local normal meridians injects into the fundamental group of the open complement at each boundary point. Let \(L=\partial X^{\log}\) be the boundary of the real oriented blow-up, \(U_\infty\) its collared boundary end, and \(\Delta_D\) the coarse dual complex built from normalized branch intersections. The coarse dual complex does not determine the homotopy type of \(U_\infty\), even among good smooth projective SNC pairs. It forgets both the topology of the normalized strata and the angular normal-bundle data. Conversely, homeomorphic links of analytic compactifications need not determine the same coarse dual homotopy type.
 \end{proposition}
 
 
@@ -998,8 +1008,7 @@ For the converse, P4c3 gives homeomorphic links \(T^3\) of the same analytic ope
 
 \begin{example}[The separate roles of the two hypotheses]
 \label{example-p1c2}
-.
-Asphericity alone does not identify the ordinary constructible
+Let \(X\) be a smooth complex manifold or smooth analytic Deligne--Mumford stack, \(D\) a normal-crossings divisor, \(U=X\setminus D\), and \(\mathcal E\) the exit-path infinity-category for the incidence stratification. A normal-crossings pair is good if its connected open strata are aspherical and the full lattice of local normal meridians injects into the fundamental group of the open complement at each boundary point. Asphericity alone does not identify the ordinary constructible
 shape with \(X\). Full meridian injection alone does not recover
 \(X\) from its fundamental-groupoid diagram.
 \end{example}
@@ -1030,8 +1039,7 @@ Thus those groupoid data cannot distinguish them.
 
 \begin{proposition}[Explicit comparison fibres]
 \label{proposition-p1d2}
-.
-The comparison fibres in (5) for
+Let \(X\) be a smooth complex manifold or smooth analytic Deligne--Mumford stack, \(D\) a normal-crossings divisor, \(U=X\setminus D\), and \(\mathcal E\) the exit-path infinity-category for the incidence stratification. The comparison is \(B\mathcal E\to B(h\mathcal E)\) from the classifying space of the exit-path infinity-category to that of its homotopy category. The comparison fibres in (5) for
 \((\mathbb P^1,\{\infty\})\), \((\mathbb P^n,\mathbb P^{n-1})\),
 with \(n\ge1\), and the product of two copies of
 \((\mathbb P^1,\{\infty\})\) are respectively
@@ -1065,10 +1073,9 @@ The cellular Betti-number checks are in
 \texttt{criterion\_checks.py}.
 \end{proof}
 
-\begin{theorem}[Horizontal inertia over an arbitrary base;
-\textnormal{\textbf{Proved}}]
+\begin{theorem}[Horizontal inertia over an arbitrary base]
 \label{theorem-p3b-discrete}
-For an elementary hyperbolic fibration \(F\to U\to B\) with connected
+An elementary hyperbolic fibration here has smooth affine hyperbolic curve fibres. A horizontal meridian encircles a puncture of a fibre. For an elementary hyperbolic fibration \(F\to U\to B\) with connected
 base, the fibre map \(\pi _1(F)\to\pi _1(U)\) is injective. Every
 horizontal puncture meridian has infinite order in \(\pi _1(U)\).
 Neither assertion requires \(B\) to be aspherical. An iterated
@@ -1100,10 +1107,9 @@ asphericity of its total space. Induction proves the tower
 assertion.
 \end{proof}
 
-\begin{theorem}[The corrected vertical statement;
-\textnormal{\textbf{Proved}}]
+\begin{theorem}[The corrected vertical statement]
 \label{theorem-p3b-vertical}
-Suppose the fibration extends to a compatible stable pointed
+A normal-crossings pair is good if its connected open strata are aspherical and the full lattice of local normal meridians injects into the fundamental group of the open complement at each boundary point. An elementary hyperbolic fibration here has smooth affine hyperbolic curve fibres. A horizontal meridian encircles a puncture of a fibre. Suppose the fibration extends to a compatible stable pointed
 family over an NC base completion, after the indicated finite
 root or quotient base changes, and take a smooth toroidal model
 of the total boundary. Assume:
@@ -1192,21 +1198,19 @@ it does not silently assert that every arbitrarily chosen
 completion of a tower is compatible.
 \end{proof}
 
-\section{Les Derivateurs / categories: localizers, asphericity, finite categories and monoids, gluing}
-\label{section-les-derivateurs-categories-localizers-as-6}
+\section{Finite coefficient diagrams and realization of finiteness obstructions}
+\label{section-finite-coefficient-diagrams-and-realizat-6}
 
-\begin{lemma}[The coefficient matrices and their controlled homotopies]
+\noindent
+Results library, Chapter 599. This chapter constructs finite categorical models for finite homotopy-coherent coefficient data over a connected base. Lemma 599.1 represents the specified maps and higher homotopies by finite retractive categories and carries them through tensor products and finite homotopy colimits. Lemma 599.2 realizes integral group-ring matrices with controlled degree-m chain homotopies. Theorem 599.3 combines these constructions with the parity monoids and alternating-projector calculation in chapter 592 to realize prescribed reduced projective classes as Wall finiteness obstructions. The proof invokes Wall’s (1965) finite-domination criterion and extends the background of the Stacks chapters Topology, Simplicial Methods and More on Algebra; the source’s separate question label D1 is documented as an unresolved source reference in the corresponding row.
+
+\begin{lemma}[Realizing group-ring matrices with controlled nullhomotopies]
 \label{lemma-d-coefficient-matrices}
-Let \(K\) be a finite connected CW complex of dimension \(k\), with
-fundamental group \(\pi\), and take \(m>k+1\), \(m\geq3\).
-Put \(Y=K\vee\bigvee_{j=1}^N S^m\), as a retractive space over \(K\).
-Every endomorphism of the free \(\mathbb Z\pi\)-module on the sphere
-cells is represented by a map \(Y\to Y\) in the derived retractive
-homotopy category. In particular, for \(q=1-e\), choose coefficient maps representing
-\(e\) and \(q\) and one derived nullhomotopy for each of \(eq=0\) and
-\(qe=0\). These two nullhomotopies have finite coefficient
-representatives, including their specified over-\(K\) homotopies.
-Their cellular chain homotopies in degree \(m\) can be taken zero.
+Let \(K\) be a finite connected CW complex of dimension \(k\), choose a base point, and write \(\pi=\pi_1(K)\). Let \(m\) be an integer with \(m>k+1\) and \(m\geq3\). Form \(Y\) by wedging \(K\) with a finite family of \(N\) copies of \(S^m\) at that base point. Regard \(Y\) as a retractive space \(K\xrightarrow{i}Y\xrightarrow{r}K\), where \(i\) is the inclusion and \(r\) collapses the spheres, so \(ri=\operatorname{id}_K\). A map under and derived-over \(K\) fixes the section and is equipped with a specified homotopy \(rf\simeq r\) relative to that section; homotopies between such maps include the corresponding coherence over \(K\).
+
+Let \(E=(\mathbb Z\pi)^N\) be the free group-ring module on the sphere cells, using a fixed consistent left or right module convention. Every \(\mathbb Z\pi\)-linear endomorphism of \(E\) is represented by a map \(Y\to Y\) in the derived retractive homotopy category over \(K\).
+
+In particular, let \(e:E\to E\) be idempotent, \(e^2=e\), and put \(q=1_E-e\). Choose coefficient maps representing \(e\) and \(q\), and choose one derived nullhomotopy for each of \(eq=0\) and \(qe=0\), where the zero retractive map is \(ir:Y\to Y\). Both specified nullhomotopies have finite coefficient representatives, including their specified over-\(K\) homotopies and coherence: their maps and parameter homotopies can be represented by finite CW coefficient data with finitely many interval parameters. Their induced cellular chain-homotopy components out of degree \(m\) can be taken to be zero.
 \end{lemma}
 
 
@@ -1251,16 +1255,15 @@ zero relative chain homotopy, since it acts on the coefficient
 factor and is the identity on the parity factor.
 \end{proof}
 
-\section{FINMON: proof investigations for classifying spaces of finite monoids and finite categories}
-\label{section-finmon-proof-investigations-for-classify-7}
+\section{Classifying spaces of finite monoids and finite categories}
+\label{section-classifying-spaces-of-finite-monoids-and-7}
+
+\noindent
+Results library, Chapter 592. This chapter studies finite categories and monoids through their classifying spaces, minimal ideals, module homology and explicit finite models. Result 592.175 identifies the finite universal group and the role of minimal corners, while 592.442 relates bounded integral homology to finite CW homotopy type. Results 592.284 and 592.329 classify the smallest stated models of the real projective plane and the three-sphere; the many adjacent obstruction results develop the corresponding size bounds. Result 592.345 addresses global representability by filtered diagrams and groupoids. These arguments use categorical homotopy-colimit comparisons, including Thomason (1979) and Chacholski and Scherer (2002), as cited in 592.325. The chapter extends the Stacks chapters Categories, Simplicial Methods and Homological Algebra, connects to the overview in chapter 591, and supplies methods used by the later projective-plane investigations.
 
 \begin{lemma}[The no-small-quotients resolution used by INDLOCAL]
 \label{lemma-f-large-resolution}
-For a connected CW complex \(W\) and an infinite cardinal \(\lambda\) at
-least its number of cells, there is an acyclic map \(t:BG\to W\) with
-\(|G|\leq\lambda\) such that every homomorphism from \(G\) to a group of
-cardinality less than \(\lambda\) kills \(\ker\pi_1(t)\). Here acyclic means
-an isomorphism in homology with every local coefficient system on \(W\).
+Let \(W\) be a connected CW complex and let \(\lambda\) be an infinite cardinal at least the number of cells of \(W\). There exist a group \(G\) with \(|G|\leq\lambda\) and a map \(t:BG\to W\), where \(BG\) is the classifying space of \(G\), such that \(t\) induces homology isomorphisms for every local coefficient system on \(W\). Moreover, every homomorphism \(G\to H\) to a group with \(|H|<\lambda\) vanishes on \(\ker(\pi_1(t):G\to\pi_1W)\). Thus acyclicity here means homology equivalence for all local systems, not merely for constant coefficients.
 \end{lemma}
 
 
@@ -1350,12 +1353,9 @@ The number of stages and every stage size are at most \(\lambda\).
 This completes all induction and cardinal steps of the asserted resolution.
 \end{proof}
 
-\begin{lemma}[A vertex-fixing scalar map of a double-cover graph]
+\begin{lemma}[Odd scalar maps of a graph double cover can fix every vertex]
 \label{lemma-c-double-cover-graph-scalar}
-Let a connected finite graph \(A\) have a free cellular \(C_2\)-action
-on vertices and edges. For every odd positive integer \(d\), there
-is a \(C_2\)-equivariant self-map fixing every vertex and inducing
-\(d\) times the identity on \(H_1(A;\mathbb Z)\).
+Let \(A\) be a connected finite graph with a free cellular action of the cyclic group \(C_2\) of order two on its vertices and edges. For every odd positive integer \(d\), there is a \(C_2\)-equivariant self-map \(f:A\to A\) that fixes every vertex and satisfies \(f_*=d\,\operatorname{id}\) on \(H_1(A;\mathbb Z)\).
 \end{lemma}
 
 
@@ -1382,10 +1382,9 @@ also multiplied by \(d\). This is exactly the claimed action
 on the cover's first homology.
 \end{proof}
 
-\begin{proposition}[A1.3: the K-theory proof independently of Miller]
+\begin{proposition}[A map from the classifying space of a torsion group to a finite-dimensional CW complex kills fundamental group]
 \label{proposition-a-atiyah}
-If \(G\) is a torsion group, \(X\) is a finite-dimensional CW complex, and
-\(f:BG\to X\) is a map, then \(f_*=0\).
+Let \(G\) be a torsion group, meaning that every element has finite order, let \(X\) be a finite-dimensional CW complex, and let \(f:BG\to X\) be a map. Then the induced homomorphism \(f_*:\pi_1(BG)\cong G\to\pi_1(X)\) is trivial, with basepoints taken in the image component.
 \end{proposition}
 
 
@@ -1410,17 +1409,9 @@ Miller's Section 10, without relying on the corrected portions of his paper
 [atiyah1961].
 \end{proof}
 
-\begin{lemma}[A free second-homology complement]
+\begin{lemma}[A free complement in second homology is realized by wedging 2-spheres]
 \label{lemma-c-free-second-homology-wedge}
-Let \(f:X\to Y\) be a map of simply connected CW complexes.
-Suppose \(f_*\) is an isomorphism on integral homology in every
-degree at least three, and fits into an exact sequence
-\[0\longrightarrow H_2(X;\mathbb Z)
- \xrightarrow{f_*}H_2(Y;\mathbb Z)
- \longrightarrow\mathbb Z^r\longrightarrow0.\]
-There is a homotopy equivalence
-\(X\vee\bigvee_rS^2\to Y\) whose restriction to \(X\) is \(f\),
-up to homotopy. No finiteness assumption on \(X\) or \(Y\) is needed.
+Let \(f:X\to Y\) be a map of simply connected CW complexes. Suppose \(f_*\) is an isomorphism on integral homology in every degree at least three and that \(0\to H_2(X;\mathbb Z)\xrightarrow{f_*}H_2(Y;\mathbb Z)\to\mathbb Z^r\to0\) is exact. Let \(W\) be the wedge of \(r\) copies of \(S^2\). There is a homotopy equivalence \(X\vee W\to Y\) whose restriction to \(X\) is homotopic to \(f\). No finiteness assumption on \(X\) or \(Y\) is needed.
 \end{lemma}
 
 
@@ -1438,16 +1429,11 @@ and one. Both spaces are simply connected CW complexes, so
 homological Whitehead makes it a homotopy equivalence.
 \end{proof}
 
-\begin{theorem}[A2.2: representation obstruction]
+\begin{theorem}[Finite-group images lie in the complex representation radical]
 \label{theorem-a-representation}
-Let \(X\) be connected with \(H^q(X;\mathbb Z)=0\) for \(q>n\), and let \(G\) be finite.
-For every map \(f:BG\to X\), the subgroup \(f_*(G)\) lies in
-\[R_{\mathbb C}(\pi_1X)=
- \bigcap_{d\geq1}\ \bigcap_{\rho:\pi_1X\to\operatorname{GL}_d(\mathbb C)}
- \ker\rho.\]
-In particular \(f_*=0\) if \(\pi_1X\) is finite, residually finite, or a complex
-linear group. If \(\pi_1X\) is finite and \(H^q(X;\mathbb Z_{(p)})=0\) for \(q>n\),
-then \(|f_*(G)|\) is prime to \(p\).
+Let \(X\) be connected, suppose \(H^q(X;\mathbb Z)=0\) for all \(q>n\), and let \(G\) be a finite group. Define the complex representation radical by
+\[R_{\mathbb C}(\pi_1X)=\bigcap_{d\ge1}\ \bigcap_{\rho:\pi_1X\to\operatorname{GL}_d(\mathbb C)}\ker\rho.\]
+For every map \(f:BG\to X\), the image \(f_*(G)\) is contained in \(R_{\mathbb C}(\pi_1X)\). In particular \(f_*\) is trivial if \(\pi_1X\) is finite, residually finite, or a complex linear group. There is also the following localized assertion: if \(p\) is prime, \(X\) is connected with finite \(\pi_1X\), and \(H^q(X;\mathbb Z_{(p)})=0\) for \(q>n\), where \(\mathbb Z_{(p)}\) denotes the integers localized at \(p\), then for every finite group \(G\) and map \(f:BG\to X\), the order of \(f_*(G)\) is prime to \(p\).
 \end{theorem}
 
 
@@ -1487,7 +1473,7 @@ required contradiction. All uses of finite skeleta, rather than an unproved
 identification of localized infinite K-groups, are essential here.
 \end{proof}
 
-\begin{lemma}[Relative cell trading]
+\begin{lemma}[Relative cell trading above dimension one]
 \label{lemma-d-relative-cell-trading}
 For a map \(f:T\to X\) between finite connected simply connected CW
 complexes, there is a finite relative CW complex \(Z\) built from \(T\) using
@@ -1518,12 +1504,9 @@ the homotopy type under \(T\). Only the old cells of dimension at least two
 and the new three-cells remain.
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[Infinitely many sphere retracts give uncountably many maps to spheres]
 \label{proposition-prop-e-r10-audit}
-Let \(X\) be a connected CW complex with \(H^1(X;\mathbb Z)=0\). If \(S^n\) is a
-homotopy retract of \(X\) for infinitely many distinct \(n\) with
-\(\pi_n(S^3)\ne0\), then both \([X,S^3]\) and \([X,S^2]\) are uncountable.
-The proof of \emph{OWN\_RESULTS}, Proposition 4.1, is correct.
+Let \(X\) be a connected CW complex with \(H^1(X;\mathbb Z)=0\). Suppose that for infinitely many distinct integers \(n\) with \(\pi_n(S^3)\ne0\), there are maps \(s_n:S^n\to X\) and \(r_n:X\to S^n\) satisfying \(r_ns_n\simeq\operatorname{id}_{S^n}\). Then both sets \([X,S^3]\) and \([X,S^2]\) of unpointed homotopy classes are uncountable.
 \end{proposition}
 
 
@@ -1566,11 +1549,9 @@ Multiplication by a null-homotopic map gives homotopic lifts. Therefore
 the supplied argument, and completes its audit.
 \end{proof}
 
-\begin{lemma}[A graph as the one-skeleton]
+\begin{lemma}[A finite CW model with a rose-and-spheres two-skeleton]
 \label{lemma-d-rose-skeleton}
-If \(X\) is a finite connected CW complex with fundamental group \(F_r\),
-then \(X\) has a finite CW model whose two-skeleton is
-\(R_r\vee\bigvee_{j=1}^a S^2\), where \(R_r\) is a rose with \(r\) petals.
+Let \(X\) be a finite connected CW complex with fundamental group isomorphic to the free group \(F_r\) on \(r\) generators. Then \(X\) is homotopy equivalent to a finite CW complex whose two-skeleton is the wedge of a rose \(R_r\) with finitely many copies of \(S^2\). Here \(R_r\) is the graph with one vertex and \(r\) loop edges; the number of two-sphere summands may be zero.
 \end{lemma}
 
 
@@ -1593,12 +1574,9 @@ maps by constant maps, and transporting the higher attaching maps through
 the resulting equivalence of two-skeleta, gives the asserted model.
 \end{proof}
 
-\begin{lemma}[Enlarging pieces over a tree]
+\begin{lemma}[Attaching higher cells preserves a finite graph-of-spaces model over a rose]
 \label{lemma-d-tree-enlargement}
-Let \(Z\) be a finite graph of finite connected simply connected CW spaces
-over the rose \(R_r\), and let \(n\geq3\). For any map
-\(\alpha:S^{n-1}\to Z\), the space \(Z\cup_\alpha D^n\) again has a model of
-this form over the same rose.
+Let \(R_r\) be the rose graph with one vertex and \(r\) loop edges. Let \(Z\) be the total space of a finite graph of finite connected simply connected CW spaces over \(R_r\): to the vertex and each edge assign such a CW space, and form the total space by gluing the edge mapping cylinders along their two endpoint maps into the vertex space. For every \(n\ge3\) and every map \(\alpha:S^{n-1}\to Z\), the cell attachment \(Z\cup_\alpha D^n\) is homotopy equivalent to the total space of another graph of finite connected simply connected CW spaces over the same rose \(R_r\).
 \end{lemma}
 
 
@@ -1671,12 +1649,9 @@ gives a finite graph of the simply connected spaces \(D'_1\) and
 equivalence from its total space to \(Z\cup_\alpha D^n\).
 \end{proof}
 
-\begin{theorem}[A3.4: no unrestricted-fundamental-group version of R4]
+\begin{theorem}[Integral acyclicity permits arbitrary embedded fundamental groups]
 \label{theorem-a-acyclic}
-There is a connected integrally acyclic CW complex \(X\) and a map
-\(BC_2\to X\) inducing an injection on fundamental groups. Thus R4 is false
-without its hypothesis on the target fundamental group. In fact any given
-group embeds in the fundamental group of such an acyclic \(X\).
+There exists a connected integrally acyclic CW complex \(X\), meaning \(\widetilde H_k(X;\mathbb Z)=0\) for every \(k\), and a map \(BC_2\to X\) inducing an injection on fundamental groups, where \(C_2\) is the cyclic group of order two and \(BC_2\) its classifying space. Thus acyclicity of a connected target alone does not force such a map to induce the trivial fundamental-group homomorphism. More generally, every group embeds in the fundamental group of some connected integrally acyclic CW complex.
 \end{theorem}
 
 
@@ -1724,17 +1699,15 @@ The preceding argument verifies the hypotheses and derives the particular
 counterexample. Replacing \(C_2\) by any group gives the final assertion.
 \end{proof}
 
-\section{Les Derivateurs / categories: localizers, asphericity, finite categories and monoids, gluing}
-\label{section-les-derivateurs-categories-localizers-as-8}
+\section{Finite-category models and size obstructions for the complex projective plane}
+\label{section-finite-category-models-and-size-obstruct-8}
 
-\begin{lemma}[Integral recognition of a retracted subspace]
+\noindent
+Results library, Chapter 600. This chapter studies finite categories whose nerve realizations have the homotopy type of the complex projective plane, counting all morphisms including identities. Its lower-bound arguments combine rational cup products, minimal ideals, retracts and precise support-graph budgets; results 600.4 and 600.17 give successive global bounds, while more specialized statements retain their original corner and state restrictions. Results 600.63 and 600.68 give actual act-cone comparisons, and result 600.81 repeats the sharp three-state minimum retained in 592.494. The explicit acyclic constructions in 600.36, 600.70, 600.87 and 600.91 have five objects with successively smaller morphism counts; their supplied proofs describe integral homology, primitive cup squares and simple-connectivity certificates. The proofs invoke Quillen (1973), Theorem A, and Hatcher (2002), Proposition 4C.3, while the categorical and module arguments extend the background of the Stacks chapters Categories, Simplicial Methods, Homological Algebra, Derived Categories and Topology. This chapter continues the finite-monoid and collage calculations of chapters 592 and 597, with historical computation reports retained at the level actually checked in this cleanup.
+
+\begin{lemma}[Recognizing a projective-plane retract from relative products or rational homology]
 \label{lemma-cp2-a-retract-relative-products}
-Let \(i:Y\hookrightarrow X\) be a CW-subcomplex inclusion with a
-continuous retraction \(r:X\to Y\), and suppose \(X\simeq\mathbb{C}P^2\).
-If every product of positive-degree integral relative cohomology
-classes in \(H^*(X,Y;\mathbb Z)\) is zero, then \(i\) is a homotopy
-equivalence. The same conclusion holds if \(i\) is a rational
-homology equivalence.
+Let \(i:Y\hookrightarrow X\) be the inclusion of a CW subcomplex and let \(r:X\to Y\) be a continuous retraction, so \(r\circ i=\operatorname{id}_Y\). Suppose \(X\simeq\mathbb{CP}^2\). If every cup product of positive-degree classes in \(H^*(X,Y;\mathbb Z)\) is zero, then \(i\) is a homotopy equivalence. The same conclusion holds under the alternative assumption that \(i\) induces isomorphisms on rational homology in every degree.
 \end{lemma}
 
 
@@ -1767,11 +1740,16 @@ in degrees two and four to be integral isomorphisms. The same
 Whitehead argument applies.
 \end{proof}
 
-\section{Les Derivateurs / categories: localizers, asphericity, finite categories and monoids, gluing}
-\label{section-les-derivateurs-categories-localizers-as-9}
+\section{Finite monoid classifying spaces and finite simply connected CW types}
+\label{section-finite-monoid-classifying-spaces-and-fin-9}
 
-\begin{theorem}[R9 Theorems 1.1 and 1.2]
+\noindent
+Results library, Chapter 603. This chapter connects bounded integral homology of finite-monoid classifying spaces with finite simply connected CW homotopy type. Its K-theoretic nilpotence argument and finite-group comparison results support the monoid equivalences and the obstruction from nontrivial fundamental group. The realization direction explicitly uses Ben-Bassat’s Theorem C (2026), as cited in the supplied proof. The final result gives the real projective plane as a counterexample to a finite-fundamental-group criterion and states the corrected simple-connectivity criterion. These results extend the contextual background of the Stacks chapters Topology and Simplicial Methods; the specialized K-theory assertions are not assigned an unsupported equivalent tag.
+
+\begin{theorem}[Maps from finite groups into cohomologically bounded spaces have trivial finite fundamental-group image]
 \label{theorem-cp2-c-finite-group-maps}
+\emph{In its source, before it:} In this subsection, a finite monoid is regarded as a category with one object.
+
 Let \(X\) be a connected CW complex with finite fundamental group
 \(\pi\), let \(G\) be a finite group, and let \(f:BG\to X\) be a continuous
 map. If \(H^q(X;\mathbb Z)=0\) in all sufficiently high degrees, then
@@ -1824,11 +1802,16 @@ conjugates the induced group homomorphism and does not change either
 conclusion.
 \end{proof}
 
-\section{Les Derivateurs / categories: localizers, asphericity, finite categories and monoids, gluing}
-\label{section-les-derivateurs-categories-localizers-as-10}
+\section{Finite monoids, collage obstructions and the projective-plane minimum}
+\label{section-finite-monoids-collage-obstructions-and--10}
 
-\begin{lemma}[Relative classes in a cofiber annihilate extending classes]
+\noindent
+Results library, Chapter 608. This chapter gives finite-monoid and two-object-category obstructions for complex projective-plane homotopy type. It develops actual induced-biset comparisons, minimal-group and band quotients, rational cup-product obstructions, local-algebra Tor constraints and finite actor-image classifications. It distinguishes analytical reductions and historical finite-search completions, and preserves their chosen source orientations and precise state bounds. The chapter proves minimum monoid order 23 with two ordinary isomorphism classes and supplies a two-object 22-morphism construction; those conclusions are separate from lower bounds for arbitrary categories. Finite CW type, bounded rational homology and low-degree comparison are not interchanged. Its contextual Stacks background is Categories, Simplicial Methods, Homological Algebra and Derived Categories.
+
+\begin{lemma}[Relative cofiber classes annihilate every degree-two class]
 \label{lemma-cp2-a-cofiber-relative-annihilator}
+\emph{In its source, before it:} All cohomology in this subsection has rational coefficients.
+
 Let \(Y\) be the homotopy cofiber of a map \(E\to A\). If
 \(z\in H^2(Y)\) restricts to zero in \(H^2(A)\), then
 \[z\smile\beta=0\qquad\text{for every }\beta\in H^2(Y).\]
@@ -1850,8 +1833,11 @@ is an exact relative cochain. This proves the claim, including
 the case \(\beta=z\).
 \end{proof}
 
-\section{Named}
-\label{section-named-11}
+\section{Finite-corner reductions and rational cohomology obstructions}
+\label{section-finite-corner-reductions-and-rational-co-11}
+
+\noindent
+Results library, Chapter 622. This chapter develops reductions for finite monoids, their actions and collages, with emphasis on rational second homology and degree-two cup products. It distinguishes maps of the original categories from action quotients, contracted-algebra calculations and component comparisons. The small-state and original-corner classifications retain their exact order, action, detection and Betti-number assumptions; unrestricted conclusions are not inferred from numerical profiles alone. It continues the finite-monoid and original-ideal work of chapters 608 and 620, with Categories, Simplicial Methods, Homological Algebra, Derived Categories and Topology as contextual Stacks background. Historical computations are carried as source reports unless an event expressly records a new execution.
 
 \begin{lemma}[A surviving single cycle has a permutation support]
 \label{lemma-cp2-a-single-cycle-permutation-support}
@@ -1867,7 +1853,7 @@ by every actor.
 
 
 \begin{proof}
-\par\noindent\textit{A one-cycle obstruction in the right-zero leaf graph.}
+\textit{A one-cycle obstruction in the right-zero leaf graph}
 
 \begin{lemma}[A surviving single cycle has a permutation support]
 Let a finite monoid \(M\) act on a finite graph by maps
@@ -2187,21 +2173,21 @@ because its nerve has finitely many simplices in each degree.
 Apply the connected assertion to its finitely many components.
 \end{proof}
 
-\section{Les Derivateurs / categories: localizers, asphericity, finite categories and monoids, gluing}
-\label{section-les-derivateurs-categories-localizers-as-13}
+\section{Totality, affine exactness and cyclic attachment obstructions}
+\label{section-totality-affine-exactness-and-cyclic-att-13}
+
+\noindent
+Results library, Chapter 612. This chapter compares totality of set-action categories with exactness of abelian and ring-module colimits, using affine equalizers, derived-colimit obstructions, strict ordered predimension categories and repaired cyclic attachments. It gives explicit finite witnesses, stabilizer and inverse-limit criteria, and distinguishes conditional local attachment lemmas, selected constructions and claims about all admissible repaired AKR constructions. Missing standing definitions of the last construction are recorded at the affected results. The chapter extends the contextual material of the Stacks project in Categories, Homological Algebra and Simplicial Methods; its compact inverse-limit criterion generalizes Topology tag0A2R, and Categories tag002P supplies the general colimit presentation used in the zero normal form. Author-year references actually supplied include Gabriel and Ulmer (1971), Isbell and Mitchell (1973, 1976), Adamek, Koubek and Reiterman (1981), Goerss and Jardine (2009), Evans, Hubicka and Nesetril (2019), and Hubicka and Nesetril (2019). Historical finite computations remain historical check reports.
 
 \begin{theorem}[Compact inverse limits and finite-pattern Ramsey]
 \label{theorem-cd-compact-ramsey}
-Let \(A\) be a small nonempty category with common successors. The following
-are equivalent.
+Let \(A\) be a small nonempty category with common successors: any two objects admit arrows to one common target. The following conditions are equivalent.
 
 \begin{enumerate}
 \item
-  Every contravariant diagram \(X:A^{\mathrm{op}}\to
-  \mathrm{CompHaus}\) of nonempty compact Hausdorff spaces has a nonempty
-  strict inverse limit.
+  Every contravariant diagram \(X:A^{\mathrm{op}}\to\mathrm{CompHaus}\) of nonempty compact Hausdorff spaces and continuous maps has a nonempty strict inverse limit.
 \item
-  \(A\) has the finite-pattern morphism Ramsey property.
+  For any objects \(p,q\), any finite subset \(S\subseteq A(p,q)\), and any positive integer \(c\), there is an object \(r\) such that every colouring \(\chi:A(p,r)\to\{1,\ldots,c\}\) admits an arrow \(g:q\to r\) for which \(\chi\) is constant on \(gS=\{gf:f\in S\}\).
 \end{enumerate}
 
 No bound on the hom-sets is assumed.
@@ -2276,15 +2262,12 @@ over all such entourages is exactly the equality condition. Compactness
 therefore supplies a point satisfying every equation. This proves (1).
 \end{proof}
 
-\begin{theorem}[Totality guarantees compact convex limits]
+\begin{theorem}[Totality does not force compact convex inverse limits]
 \label{theorem-cc-convex-counterexample}
-There is a nonempty connected quasi-filtered small category \(A\) and
-a contravariant diagram of nonempty finite-dimensional compact convex
-sets, with continuous affine transition maps, whose strict inverse
-limit is empty. One may take \(A=K^*\) as above, or the countable
-category \(A=\mathcal C_\delta\), which is total by
-Theorem~[A:predimension-total]. Thus the proposed implication
-fails even under totality.
+Let \(\mathcal C_\delta\) have the nonempty finite ordered \(3\)-uniform hypergraphs with \(\delta(U)=2|U|-3|E(U)|>0\) for every nonempty induced vertex subset, and increasing induced embeddings whose images \(B\) are strictly closed: \(\delta(U)>\delta(B)\) whenever \(B\mathchar\numexpr"3000+\symAMSb*"100+"28\relax  U\) lies in the target. Use one representative on each finite ordered vertex set. There is a nonempty connected quasi-filtered small category \(A\) and a contravariant diagram of nonempty finite-dimensional compact convex sets with continuous affine transition maps and empty strict inverse limit. One may take the countable category \(A=\mathcal C_\delta\), which is total, or the source's fixed repaired AKR union \(A=K^*\). Here total means that every connected component of the category of elements of every covariant set-valued action is weakly contractible. An explicit diagram is as follows. Let \(V\) be the singleton, \(W\) the ordered three-point single-edge object, and \(v_i:V\to W\) its three point maps. For \(P_X=A(V,X)\) and \(E_X=A(W,X)\), set
+\[\mathcal C(X)=\left\{(\phi_1,\phi_2)\in[-1,1]^{2P_X}:\ 
+\phi_1(gv_2)-\phi_1(gv_1)+\phi_2(gv_3)-\phi_2(gv_1)\geq1\text{ for every }g\in E_X\right\}.\]
+For \(u:X\to Y\), the map \(\mathcal C(Y)\to\mathcal C(X)\) restricts each function along \(P_X\to P_Y\), \(v\mapsto uv\). These sets are nonempty compact convex sets, but the diagram has no compatible family. Thus totality does not guarantee nonempty inverse limits of such compact convex diagrams.
 \end{theorem}
 
 
@@ -2340,13 +2323,11 @@ the corresponding properties and totality of \(\mathcal C_\delta\)
 are proved in Theorem~[A:predimension-total].
 \end{proof}
 
-\begin{lemma}[The proposed compact strengthening of totality]
+\begin{lemma}[Totality does not force compact inverse-limit existence or finite-pattern Ramsey]
 \label{lemma-cd-unresolved}
-Totality does not imply either equivalent compact-limit or
-finite-pattern Ramsey condition of Theorem~\ref{theorem-cd-compact-ramsey}.
-In particular there is a countable total category with common
-successors admitting a contravariant diagram of nonempty compact
-Hausdorff spaces whose inverse limit is empty.
+A category is total if each connected component of the category of elements of every covariant set-valued functor has weakly contractible nerve. For \(X:A\to\mathbf{Set}\), this category has objects \((a,x)\), \(x\in X(a)\), and arrows \(f:(a,x)\to(b,y)\) satisfying \(X(f)x=y\). Write \(B\) for nerve realization. Totality implies neither the condition that every contravariant diagram of nonempty compact Hausdorff spaces and continuous maps have a nonempty strict inverse limit, nor its equivalent finite-pattern morphism Ramsey condition. The latter asks, for each finite \(S\subseteq A(p,q)\) and finite number of colours, for a target \(r\) such that every colouring of \(A(p,r)\) is constant on \(gS\) for some \(g:q\to r\).
+
+In particular there is a countable total category with common successors and a contravariant diagram of nonempty compact Hausdorff spaces with empty inverse limit. A witness is a countable skeleton of the following category. Let \(\mathcal C_\delta\) have nonempty finite linearly ordered three-uniform hypergraphs \(X\) with \(\delta_X(U)=2|U|-3|E_X(U)|>0\) for every nonempty vertex subset \(U\). Here \(E_X(U)\) is the induced edge set. A substructure \(B\leq X\) is strong if it is induced and \(\delta_X(U)>\delta_X(B)\) for every \(B\mathchar\numexpr"3000+\symAMSb*"100+"28\relax  U\subseteq X\); arrows are increasing induced embeddings with strong image. Let \(V\) be the singleton and \(W\) the ordered three-vertex one-edge object, with increasing vertex embeddings \(v_1,v_2,v_3:V\to W\).
 \end{lemma}
 
 
@@ -2367,6 +2348,8 @@ have unbounded fiber cardinalities.
 
 \begin{lemma}[Low homology of Eilenberg--MacLane spaces]
 \label{lemma-d-em-low}
+\emph{In its source, before it:} An assertion is labelled open when the arguments and computations in this paper do not settle it; this label is not a claim that the published literature contains no solution.
+
 For an abelian group \(M\) and \(n\geq2\), the space \(K(M,n)\) is
 \((n-1)\)-connected, \(H_n(K(M,n);\mathbb Z)=M\), and
 \(H_{n+1}(K(M,n);\mathbb Z)=0\). The pointed self-equivalence space of

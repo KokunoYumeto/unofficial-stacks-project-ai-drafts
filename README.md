@@ -52,9 +52,11 @@ beside Crystalline Cohomology. Errors in the Stacks text found on the way are pr
 
 ## Tags of the additions (since 1 December 2026)
 
-Every addition of this edition has a permanent tag of its own, such as Tag AS 0001: 534 of them, in [tags/AS](tags/AS), each
-with its address in the [reader of the Stacks project](https://kokunoyumeto.github.io/stacks-reader/) under Suggestions (AI)
+The additions of this edition have permanent tags of their own, such as Tag AS 0001: 5438 of them, in [tags/AS](tags/AS),
+each with its address in the [reader of the Stacks project](https://kokunoyumeto.github.io/stacks-reader/) under Suggestions (AI)
 ([Tag AS 0001](https://kokunoyumeto.github.io/stacks-reader/en/suggestions/as/0001/)). They are not tags of the Stacks project.
+A result of the additions chapters ([extensions/ADDITIONS.md](extensions/ADDITIONS.md)) gets its tag once the cleanup
+of the results library has read its chapter: 4904 have theirs (4 December 2026), 538 wait for the cleanup.
 The codes `0HB4` to `0HLR`, which this edition had given after the Stacks project's last tag, are withdrawn as names, because
 the Stacks project will give them to labels of its own; [tags/README.md](tags/README.md) says what takes their place.
 

@@ -1,5 +1,5 @@
 % AI-written extension chapter, assembled by script (stacks_format_library/extensions_cut/cut_from_library.py,
-% main 84594201) from the project's results library v0 (https://kokunoyumeto.github.io/results-library/);
+% main 84594201) from the project's results library v1 (https://kokunoyumeto.github.io/results-library/);
 % statements and proofs as the research runs wrote them. A staging draft; a cleanup by GPT-6 Astra (OpenAI),
 % ChatGPT Pro mode, follows. Original text and proofs: CC0-1.0. The Stacks project's own text is neither
 % modified nor copied here. Provenance and checks: RECORDS.jsonl beside this file.
@@ -24,18 +24,26 @@
 \label{section-introduction}
 
 \noindent
-This chapter is a suggested addition beside Chapter \ref{algebraization-section-phantom}: results of this project's AI research runs that the project's sorting run placed beside that chapter, 93 of them, from 23 papers. Some of them are statements of Grothendieck from his manuscripts (Montpellier archive), with this project's reconstruction of the precise statement and of the proof; each says so beside it, with its cote. Their statements and proofs are as the runs wrote them, with each paper's notation written out; a reference to a statement outside this chapter is given in brackets by the source paper's own name for it. Each result's producing model, its relation to the Stacks project and its checks are recorded in RECORDS.jsonl beside this file. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
+This chapter is a suggested addition beside Chapter \ref{algebraization-section-phantom}: results of this project's AI research runs that the project's sorting run placed beside that chapter, 88 of them, from 22 papers. Some of them are statements of Grothendieck from his manuscripts (Montpellier archive), with this project's reconstruction of the precise statement and of the proof; each says so beside it, with its cote. Their statements and proofs are as the runs wrote them, with each paper's notation written out; a reference to a statement outside this chapter is given in brackets by the source paper's own name for it. Each result's producing model, its relation to the Stacks project and its checks are recorded in RECORDS.jsonl beside this file. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
 
-\section{Grothendieck's question on symmetric-group lattices over local rings}
-\label{section-grothendieck-s-question-on-symmetric-gro-1}
+\section{Symmetric-group lattices over local coefficient rings}
+\label{section-symmetric-group-lattices-over-local-coef-1}
 
-\begin{lemma}
+\noindent
+Results library, Chapter 744. This chapter studies the polynomial map from symmetric functions to the graded exact Grothendieck ring of symmetric-group lattices, with generators given by trivial representations and products by induction. The summary theorem (thm:answers) collects positive coefficient-ring classes and counterexamples, while individual results describe exact torsion orders, split subgroups and detectors annihilating Young permutation lattices. The completion theorem (thm:completion-generic-kernel) separates full-group injectivity from the identification of generic-specialization kernels. The regular-local, curvilinear and distinguished-monic results compare generation with coefficient-ring regularity, and the truncation and vertical constructions retain their exact ramification restrictions. Homological tools include exact-category cofinality as in Weibel, the singularity-category constructions cited to Orlov (2011) and Burke and Walker (2012), and the Stacks chapters Commutative Algebra, More on Algebra, Divisors and Derived Categories of Schemes. The longer lattice treatment in chapter0756 supplies related formulations whose whole statements are compared individually.
+
+\begin{lemma}[Algebraization of completed lattices with free generic module]
 \label{lemma-lem-completion-generic-free-algebraization}
-Let \(M\in\operatorname{Lat}_{\widehat A}(G)\). If
-\(M[1/\pi]\cong\widehat D[G]^s\), then there exists
-\(L\in\operatorname{Lat}_A(G)\) with
-\[\widehat A\otimes_A L\cong M,
- \qquad L[1/\pi]\cong D[G]^s.\]
+For a commutative ring \(A\) and finite group \(G\), \(\operatorname{Lat}_A(G)\) is the exact category of finite free \(A\)-modules with \(G\)-action; admissible short exact sequences are equivariant sequences that split as \(A\)-modules. Its Grothendieck group imposes the relations \([E]=[E']+[E'']\) for these sequences.
+
+Let \(O\) be a characteristic-zero discrete valuation ring with uniformizer \(\pi\), fraction field \(K\), completion \(\widehat O\) and completed fraction field \(\widehat K\). Let \(A\) be a nonzero commutative \(O\)-algebra finite free over \(O\), let \(G\) be a finite group, and put
+\[\widehat A=A\otimes_O\widehat O,\qquad D=A[1/\pi],\qquad \widehat D=\widehat A[1/\pi].\]
+For an \(A\)-lattice \(L\), write \(\widehat L=\widehat A\otimes_A L\).
+
+If \(M\in\operatorname{Lat}_{\widehat A}(G)\) and
+\[M[1/\pi]\cong\widehat D[G]^s\]
+for an integer \(s\ge0\), then there is \(L\in\operatorname{Lat}_A(G)\) such that
+\[\widehat A\otimes_A L\cong M,\qquad L[1/\pi]\cong D[G]^s.\]
 \end{lemma}
 
 
@@ -70,11 +78,15 @@ are invertible over \(A\). Thus \(L\) is a coefficient-free
 chosen standard \(D[G]^s\).
 \end{proof}
 
-\begin{lemma}
+\begin{lemma}[Completion reflects lattice isomorphisms and exact triples]
 \label{lemma-lem-completion-reflects-triples}
-For coefficient-free \(A\)-lattices, completion reflects
-isomorphisms and the existence of coefficient-split short exact
-sequences with three prescribed isomorphism classes.
+For a commutative ring \(A\) and finite group \(G\), \(\operatorname{Lat}_A(G)\) is the exact category of finite free \(A\)-modules with \(G\)-action; admissible short exact sequences are equivariant sequences that split as \(A\)-modules. Its Grothendieck group imposes the relations \([E]=[E']+[E'']\) for these sequences.
+
+Let \(O\) be a characteristic-zero discrete valuation ring with uniformizer \(\pi\), fraction field \(K\), completion \(\widehat O\) and completed fraction field \(\widehat K\). Let \(A\) be a nonzero commutative \(O\)-algebra finite free over \(O\), let \(G\) be a finite group, and put
+\[\widehat A=A\otimes_O\widehat O,\qquad D=A[1/\pi],\qquad \widehat D=\widehat A[1/\pi].\]
+For an \(A\)-lattice \(L\), write \(\widehat L=\widehat A\otimes_A L\).
+
+For finite-free \(A\)-lattices, completion reflects isomorphisms: \(\widehat L\cong\widehat N\) as \(\widehat A[G]\)-modules implies \(L\cong N\) as \(A[G]\)-modules. It also reflects the existence of admissible short exact sequences with three prescribed isomorphism classes. Thus if the completions of \(L,N,M\in\operatorname{Lat}_A(G)\) fit into a coefficient-split short exact sequence with endpoints \(\widehat L,\widehat N\) and middle term isomorphic to \(\widehat M\), there is such a sequence over \(A\) with endpoints \(L,N\) and middle term isomorphic to \(M\).
 \end{lemma}
 
 
@@ -133,7 +145,10 @@ of exact triples. Preservation follows from flat base change.
 \section{From Grothendieck's manuscripts (Montpellier archive), cote 100}
 \label{section-from-grothendieck-s-manuscripts-montpell-2}
 
-\begin{theorem}
+\noindent
+Results library, Chapter 180. This chapter collects mathematical assertions from the H037 historical dossier, with the original historical discussion retained in their proofs. The principal results are the curve tests for algebraization in 180.2 and 180.9, the extension theorem with finite normalization in 180.56, and its conditional finite-cover version in 180.67. Supporting results concern polarization loci, proper descent of homomorphisms, geometric quotients, and fixed-rank semiabelian reduction; 180.50–180.53 explain the finite-field and CM arithmetic links. The arguments cite EGA and SGA, Katz (1981), Raynaud (1967/68), de Jong (1998), Ferrand (2003), Rydh (2010), Brion (2015), and Laurent–Schröer (2024). Their Stacks homes include Algebraic and Formal Geometry, Cohomology of Schemes, Descent, Groupoid Schemes, More on Groupoid Schemes, Quotients of Groupoids, Divisors, Limits of Schemes, Morphisms of Schemes, More on Morphisms, More on Algebra, and Commutative Algebra. The chapter continues the descent and representability themes of chapters 177–179; its cited results and some numbered historical assertions are outside the supplied package. The specified-isomorphism conclusion of 180.60 has a recorded counterexample, and the named Hecke-function dependencies of 180.68–180.69 remain explicitly incomplete.
+
+\begin{theorem}[Algebraization of a formal abelian scheme on curves]
 \label{theorem-h037-32}
 For a formal abelian scheme over a complete noetherian local ring, algebraizability is equivalent to algebraizability after a proper surjection, and to algebraizability on the normalized integral closed curves.
 \end{theorem}
@@ -200,10 +215,10 @@ complete ring. It is effective as a scheme by Raynaud
 over \(R'\) are finite and have affine neighborhoods
 by the application on p.~5-15. The descended abelian
 scheme has the prescribed completion. This proves (i).
-\hfill\(\square\)
+\(\square\)
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[Finite unramified polarization-lifting loci]
 \label{proposition-h037-34}
 Polarization lifting loci of a formal abelian scheme are a countable family of finite unramified schemes; curve coverage forces a finite surjective subfamily.
 \end{proposition}
@@ -240,7 +255,7 @@ If their images cover all points with closure dimension
 at most one, H037.37 gives a finite surjective subfamily.
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[Algebraization from reduced irreducible components]
 \label{proposition-h037-35}
 For complete noetherian local reduced R and proper formal X/Spf R, algebraizability on every reduced irreducible component implies algebraizability.
 \end{proposition}
@@ -316,10 +331,10 @@ The kernel \(\mathcal K=I\mathcal O_{\mathfrak X}
 \cap J\mathcal O_{\mathfrak X}\) has square zero, since
 \(IJ=0\). Apply the nilpotent algebraization lemma once more.
 This supplies precisely the term that the naive pushout
-would miss when \(\mathfrak X\) is not flat. \hfill\(\square\)
+would miss when \(\mathfrak X\) is not flat. \(\square\)
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[Algebraization across a smooth nilpotent thickening]
 \label{proposition-h037-36}
 A proper smooth formal scheme over a complete noetherian local ring is algebraizable if its reduction modulo the nilradical is algebraizable.
 \end{proposition}
@@ -350,7 +365,7 @@ lifting. Properness is invariant under nilpotent thickening.
 Induction on the base nilradical proves the assertion.
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[A finite subcover from countably many formal loci]
 \label{proposition-h037-37}
 A countable closed family in a complete noetherian local spectrum covering every point whose closure has dimension at most one has a finite subcover.
 \end{proposition}
@@ -387,10 +402,10 @@ every \(n\). The curve \(x_i=a_i\) is \(\operatorname{Spec}V\).
 A prime of \(R\) above its generic point has one-dimensional
 closure, by finiteness and integrality, and belongs to
 none of the \(Z_n\), a contradiction. This also treats
-dimension one (\(r=0\)). \hfill\(\square\)
+dimension one (\(r=0\)). \(\square\)
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[Four projective algebraization tests]
 \label{proposition-h037-39}
 Let \(R\) be complete noetherian local, with residue field \(k\), and
 let \(\mathfrak X/\operatorname{Spf}R\) be proper and flat, with
@@ -477,7 +492,7 @@ thickenings. This last assertion does not assert that the whole
 pullback is projective. \(\square\)
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[Algebraization tests for a para-abelian closed fibre]
 \label{proposition-h037-41}
 Let \(R\) be complete noetherian local, \(S=\operatorname{Spec}R\),
 and let \(\mathfrak X\) be a proper flat formal scheme over
@@ -516,7 +531,7 @@ smoothness assumption is needed beyond the para-abelian
 closed-fibre condition. \(\square\)
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[Three algebraization tests for a para-abelian deformation]
 \label{proposition-h037-73}
 For a proper flat formal scheme over a complete noetherian local ring with para-abelian closed fibre, algebraizability is equivalent to algebraizability after a proper surjection and on all normalized integral closed curves.
 \end{proposition}
@@ -568,7 +583,7 @@ base change. This also proves the version with an abelian closed
 fibre but no chosen origin.
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[An ample formal Picard class has an ample multiple]
 \label{proposition-h037-114}
 A compatible ample section of the formal Neron--Severi quotient of a proper flat formal scheme with flat Artinian Pic0 components has a positive multiple represented by an ample formal line bundle.
 \end{proposition}
@@ -646,12 +661,15 @@ larger base, its composite cover need not be flat over
 that larger base. \(\square\)
 \end{proof}
 
-\section{From Grothendieck's manuscripts (Montpellier archive), cotes 57, 58}
+\section{From Grothendieck's manuscripts (Montpellier archive), cotes 57, 58, part 1}
 \label{section-from-grothendieck-s-manuscripts-montpell-3}
 
-\begin{proposition}
+\noindent
+Results library, Chapter 181. This chapter organizes the connectedness, Picard restriction and formal comparison results extracted from Grothendieck’s Montpellier dossiers and subsequent work. The Picard results 181.12–181.27 distinguish geometric point groups, torsion Néron–Severi classes and infinitesimal information; 181.39–181.74 develop formal functions, local depth and neighborhood algebraization. The counterexamples explicitly delimit several historical formulations, while 181.75–181.90 give later geometric consequences and 181.91–181.92 record the separate abelian arithmetic bound and its source audit. The arguments rely principally on Grothendieck’s EGA III (1961–1963), SGA 2 (1968), SGA 6 (1971) and the cited later inputs, including Langer (2011), Deligne (1974) and Tate (1966). Relevant Stacks chapters are Cohomology of Schemes, Local Cohomology, Dualizing Complexes, Algebraic and Formal Geometry, Descent and Fundamental Groups of Schemes; verified tags below often serve as dependencies rather than complete homes. The chapter develops the parafactorial themes of chapter 178, uses the Picard-kernel results of chapter 326 and the surface results of chapter 381, and is complemented by the related dossier entries in chapter 388.
+
+\begin{proposition}[Picard restriction under negative H1 vanishing]
 \label{proposition-h0a2-1-1}
-For a smooth connected projective X over an algebraically closed field, dim X\textgreater=3, and a smooth ample divisor Y, vanishing of H1(Y,O\_\allowbreak{}Y(-mY)) for every m\textgreater0 gives injectivity of Pic(X)-\textgreater Pic(Y).
+For a smooth connected projective X over an algebraically closed field, dim X\textgreater=3, and a smooth ample divisor Y, vanishing of H1(Y,O\_Y(-mY)) for every m\textgreater0 gives injectivity of Pic(X)-\textgreater Pic(Y).
 \end{proposition}
 
 
@@ -661,16 +679,16 @@ This is a special case of \ref{more-morphisms-lemma-picard-group-first-order-thi
 \noindent\textit{Source.} Stated by Grothendieck in his manuscripts (Montpellier archive), cote 57/097.5–6 (first Pic row) (stated; Undated; cote 57 catalogue: 1962–c.1968). The run records the statement as known; the proof is the run's.
 
 \begin{proof}
-The smoothness and field conventions are those at the head of 57:\allowbreak{}97. Ampleness is the published extension of the very ample setup.
+The smoothness and field conventions are those at the head of 57:97. Ampleness is the published extension of the very ample setup.
 
-SGA~2 XII.3.6(i), in the supplied LaTeX edition, applies:\allowbreak{} the section is regular, the invertible sheaf is ample, and all closed-point depths of the smooth X are at least two. Its formal comparison gives injectivity. Equivalently apply the successive unit sequence in the proof below; each H1 obstruction to uniqueness is zero. No H2 vanishing is used.
+SGA~2 XII.3.6(i), in the supplied LaTeX edition, applies: the section is regular, the invertible sheaf is ample, and all closed-point depths of the smooth X are at least two. Its formal comparison gives injectivity. Equivalently apply the successive unit sequence in the proof below; each H1 obstruction to uniqueness is zero. No H2 vanishing is used.
 
 SGA 2 XII.3.6(i).
 
-High:\allowbreak{} XII.3.6(i) opened and its regular-section, depth and H1 hypotheses matched.
+High: XII.3.6(i) opened and its regular-section, depth and H1 hypotheses matched.
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[Finite p-primary Picard kernels and generic injectivity]
 \label{proposition-h0a2-1-2}
 For smooth X of dimension \textgreater=3 in characteristic p, a smooth ample Y has finite p-primary restriction kernel. For a general smooth member of a fixed very ample system it is zero.
 \end{proposition}
@@ -684,92 +702,40 @@ This is a special case of \ref{moduli-theorem-picard-ample-divisor-restriction-f
 \begin{proof}
 General refers to the chosen very ample system; no assertion about every member is inserted.
 
-Put \(I=\mathcal O_X(-Y)\), \(Y_m=V(I^{m+1})\), and \(L=\mathcal O_X(Y)\). Smoothness gives the closed-point depth hypotheses in SGA~2 XII.3.4, so every formal invertible sheaf algebraizes on a neighborhood \(U\) of \(Y\). The closed complement is finite:\allowbreak{} a positive-dimensional projective component disjoint from an ample divisor would have a curve on which \(L\) has degree zero. Since \(X\) is regular and has dimension at least three, closure of Cartier divisors extends line bundles across this complement, uniquely. Thus \(\operatorname{Pic}(X)\simeq\operatorname{Pic}(\widehat X_Y)\).
+Put \(I=\mathcal O_X(-Y)\), \(Y_m=V(I^{m+1})\), and \(L=\mathcal O_X(Y)\). Smoothness gives the closed-point depth hypotheses in SGA~2 XII.3.4, so every formal invertible sheaf algebraizes on a neighborhood \(U\) of \(Y\). The closed complement is finite: a positive-dimensional projective component disjoint from an ample divisor would have a curve on which \(L\) has degree zero. Since \(X\) is regular and has dimension at least three, closure of Cartier divisors extends line bundles across this complement, uniquely. Thus \(\operatorname{Pic}(X)\simeq\operatorname{Pic}(\widehat X_Y)\).
 The successive unit kernels are \(I^m/I^{m+1}\simeq L^{-m}|Y\). Their \(H^0\) is zero, so \(H^0(Y_m,\mathcal O)=k\) and the global unit transition maps are onto. There is consequently no inverse-limit ambiguity in the Picard groups. Serre duality and Serre vanishing on \(Y\) give eventual \(H^1(L^{-m}|Y)=0\) in dimension at least three for \(X\), and eventual \(H^2=0\) when \(\dim X\geq4\). Choose \(N\) beyond both thresholds in the latter range. With \(U_N=1+I/I^{N+1}\) one obtains
 \[0\longrightarrow H^1(Y,U_N)\longrightarrow\operatorname{Pic}(X)
 \longrightarrow\operatorname{Pic}(Y)\longrightarrow H^2(Y,U_N).\]
-The last arrow is not asserted onto. In characteristic \(p\), \((1+a)^{p^e}=1\) in this sheaf when \(p^e\geq N+1\). Kernel and cokernel therefore have bounded \(p\)-power exponent. The kernel is finite because the \(p^e\)-torsion of the Picard group has finitely many geometric points. The cokernel is finite because the divisible group \(\operatorname{Pic}^0(Y)(k)\) maps to zero in a bounded-exponent group, leaving a quotient of the finitely generated Neron--Severi group. For \(\dim X=3\), only the injectivity into a sufficiently thick neighborhood is needed for the same kernel argument. These are the arguments checked in SA14 A4/\allowbreak{}A4b, indexed as E:\allowbreak{}RESEARCH\_\allowbreak{}SA14\_\allowbreak{}SA19:\allowbreak{}a:\allowbreak{}finite and :\allowbreak{}a:\allowbreak{}pgroups. No vanishing of the first finitely many negative cohomology groups is inferred.
+The last arrow is not asserted onto. In characteristic \(p\), \((1+a)^{p^e}=1\) in this sheaf when \(p^e\geq N+1\). Kernel and cokernel therefore have bounded \(p\)-power exponent. The kernel is finite because the \(p^e\)-torsion of the Picard group has finitely many geometric points. The cokernel is finite because the divisible group \(\operatorname{Pic}^0(Y)(k)\) maps to zero in a bounded-exponent group, leaving a quotient of the finitely generated Neron--Severi group. For \(\dim X=3\), only the injectivity into a sufficiently thick neighborhood is needed for the same kernel argument. These are the arguments checked in SA14 A4/A4b, indexed as E:RESEARCH\_SA14\_SA19:a:finite and :a:pgroups. No vanishing of the first finitely many negative cohomology groups is inferred.
 Let \(\Omega=\overline{k(|L|)}\). Normality and Bertini give an integral geometric generic hyperplane. A fixed nonzero rational differential on \(X\) that is regular on \(X_{\rm sm}\) remains nonzero on that hyperplane. Indeed, on the integral smooth incidence variety of pairs \((x,H)\) the asserted vanishing on the geometric generic fibre would hold identically. At a smooth point where the form is nonzero, the tangent hyperplanes through that point range over all codimension-one subspaces of \(T_xX\), by the specified projective embedding. In dimension at least two some such subspace is not annihilated by the form, a contradiction.
 For \(M\in\operatorname{Pic}(X)[p]\), local trivializations of \(M^p\) define a rational \(d\log\) form. A zero form implies that their units have \(p\)th roots in \(k(X)\). A root and its inverse are integral over each normal local ring, hence regular; they trivialize \(M\). Thus this \(d\log\) map is injective. Triviality of \(M|Y_\Omega\) makes its restricted logarithmic form zero. The incidence argument excludes this for nonzero \(M\). The same argument with \(d\) treats \(\alpha_p\) torsors, using the flat exact sequence of Frobenius and the surjectivity of Frobenius on the constant field. Prime-to-\(p\) torsors are detected by the surjection on etale fundamental groups (SGA~2 XII.3.5); higher \(p\)-power torsion is reduced to order \(p\) by taking a suitable power.
-For \(H^1(X,\mathcal O_X)\) in characteristic \(p\), let \(W\) be the kernel on original-field classes. It is a finite-dimensional \(k\)-space stable under semilinear Frobenius. A nonzero nilpotent part contains a nonzero Frobenius-killed vector, already excluded. On a nonzero bijective part the additive polynomial map \(F-1\) is finite etale of degree \(p^{\dim W}\):\allowbreak{} in coordinates it is \(A(x_i^p)-(x_i)\) with \(A\) invertible and Jacobian \(-1\). It has a nonzero fixed vector over the algebraically closed field. Artin--Schreier identifies this with a nonzero \(\mathbb Z/p\) torsor, excluded by fundamental-group surjectivity. Thus \(W=0\).
+For \(H^1(X,\mathcal O_X)\) in characteristic \(p\), let \(W\) be the kernel on original-field classes. It is a finite-dimensional \(k\)-space stable under semilinear Frobenius. A nonzero nilpotent part contains a nonzero Frobenius-killed vector, already excluded. On a nonzero bijective part the additive polynomial map \(F-1\) is finite etale of degree \(p^{\dim W}\): in coordinates it is \(A(x_i^p)-(x_i)\) with \(A\) invertible and Jacobian \(-1\). It has a nonzero fixed vector over the algebraically closed field. Artin--Schreier identifies this with a nonzero \(\mathbb Z/p\) torsor, excluded by fundamental-group surjectivity. Thus \(W=0\).
 In characteristic zero, the normal proper Picard identity component is proper (FGA, Bourbaki expose 236, Theorem 2.1(ii)). The kernel of restriction has no positive-dimensional abelian part, since its prime torsion would violate the fundamental-group surjection. Its identity component is therefore zero; group schemes of finite type in characteristic zero are smooth, so its tangent space is zero. The tangent map is exactly restriction on \(H^1(\mathcal O)\), as follows from transition functions \(1+\epsilon a_{ij}\). This proves the original-field assertion without supplying the unwritten specialization proof.
 The word general can be taken to mean a nonempty open subset here. The kernel lies in Pic(X){[}p\^{}e{]} for an exponent uniform over the smooth hyperplane parameter space after a uniform Serre-vanishing bound; this is a finite set of k-points. Each nonzero fixed class is excluded on an open subset by the incidence argument, so their finite intersection is open and nonempty.
 
-Bhatt--de Jong 2014 Theorem 0.2 gives the global p-power restriction theorem; the finite and generic forms are in SA14 A4b/\allowbreak{}R3g.
+Bhatt--de Jong 2014 Theorem 0.2 gives the global p-power restriction theorem; the finite and generic forms are in SA14 A4b/R3g.
 
-High:\allowbreak{} hypotheses and indicated proof or counterexample checked.
+High: hypotheses and indicated proof or counterexample checked.
 \end{proof}
 
-\begin{proposition}
+\begin{remark}[Result 181.14 of the results library]
 \label{proposition-h0a2-1-5}
-For smooth projective X and smooth ample Y, restriction on Pic\^{}tau(k) has finite p-primary kernel when n\textgreater=2, and finite p-primary cokernel when n\textgreater=3. In characteristic zero these groups vanish.
-\end{proposition}
+This result did not typeset in this edition; it is on \href{https://kokunoyumeto.github.io/results-library/c/0181/index.html#e-obj-h0a2-1-statement-5}{its page in the results library}.
+\end{remark}
 
-
-\noindent
-This is a special case of \ref{pione-proposition-lefschetz-fully-faithful}.
-
-\noindent\textit{Source.} Stated by Grothendieck in his manuscripts (Montpellier archive), cote 57/097.9 (Pic\textasciicircum{}\ensuremath{\tau} row) (stated; Undated; cote 57 catalogue: 1962–c.1968). The precise statement and the proof are this project's reconstruction.
-
-\begin{proof}
-Pic\^{}tau means torsion modulo algebraic equivalence, not only torsion line bundles. The comparison on points is written explicitly.
-
-Write Pic\^{}tau(k) for line bundles with torsion Neron--Severi class. Its identity component is an abelian variety on k-points and its component group is finite. SGA~2 XII.3.5 gives surjectivity on fundamental groups for n\textgreater=2 and an isomorphism for n\textgreater=3. Kummer theory for every prime ell distinct from p therefore gives the corresponding injection or bijection on ell-primary torsion. A positive-dimensional kernel or cokernel abelian variety would have nonzero ell-adic Tate module. Thus the kernel is finite and the map on reduced identity components is an isogeny onto its image; in n\textgreater=3 it is onto. Over the algebraically closed field that isogeny is onto on points. The remaining kernel and cokernel are finite, and their prime-to-p parts vanish by Kummer and the component-group exact sequence. This proves exactly the exc. p assertion for groups.
-
-SGA 2 XII.3.5; Kweon 2022 Theorem 7.2 treats the finite scheme kernel.
-
-High:\allowbreak{} hypotheses and indicated proof or counterexample checked.
-\end{proof}
-
-\begin{proposition}
+\begin{remark}[Result 181.15 of the results library]
 \label{proposition-h0a2-1-6}
-The Pic\^{}tau point restriction is injective for a general smooth member of a fixed very ample system on smooth projective X of dimension \textgreater=2.
-\end{proposition}
+This result did not typeset in this edition; it is on \href{https://kokunoyumeto.github.io/results-library/c/0181/index.html#e-obj-h0a2-1-statement-6}{its page in the results library}.
+\end{remark}
 
-
-\noindent
-This is a special case of \ref{pione-proposition-lefschetz-fully-faithful}.
-
-\noindent\textit{Source.} Stated by Grothendieck in his manuscripts (Montpellier archive), cote 57/097.10 (Pic\textasciicircum{}\ensuremath{\tau} row) (stated; Undated; cote 57 catalogue: 1962–c.1968). The precise statement and the proof are this project's reconstruction.
-
-\begin{proof}
-The statement concerns geometric points; the kernel group scheme may remain infinitesimal.
-
-Let \(\Omega=\overline{k(|L|)}\). Normality and Bertini give an integral geometric generic hyperplane. A fixed nonzero rational differential on \(X\) that is regular on \(X_{\rm sm}\) remains nonzero on that hyperplane. Indeed, on the integral smooth incidence variety of pairs \((x,H)\) the asserted vanishing on the geometric generic fibre would hold identically. At a smooth point where the form is nonzero, the tangent hyperplanes through that point range over all codimension-one subspaces of \(T_xX\), by the specified projective embedding. In dimension at least two some such subspace is not annihilated by the form, a contradiction.
-For \(M\in\operatorname{Pic}(X)[p]\), local trivializations of \(M^p\) define a rational \(d\log\) form. A zero form implies that their units have \(p\)th roots in \(k(X)\). A root and its inverse are integral over each normal local ring, hence regular; they trivialize \(M\). Thus this \(d\log\) map is injective. Triviality of \(M|Y_\Omega\) makes its restricted logarithmic form zero. The incidence argument excludes this for nonzero \(M\). The same argument with \(d\) treats \(\alpha_p\) torsors, using the flat exact sequence of Frobenius and the surjectivity of Frobenius on the constant field. Prime-to-\(p\) torsors are detected by the surjection on etale fundamental groups (SGA~2 XII.3.5); higher \(p\)-power torsion is reduced to order \(p\) by taking a suitable power.
-For \(H^1(X,\mathcal O_X)\) in characteristic \(p\), let \(W\) be the kernel on original-field classes. It is a finite-dimensional \(k\)-space stable under semilinear Frobenius. A nonzero nilpotent part contains a nonzero Frobenius-killed vector, already excluded. On a nonzero bijective part the additive polynomial map \(F-1\) is finite etale of degree \(p^{\dim W}\):\allowbreak{} in coordinates it is \(A(x_i^p)-(x_i)\) with \(A\) invertible and Jacobian \(-1\). It has a nonzero fixed vector over the algebraically closed field. Artin--Schreier identifies this with a nonzero \(\mathbb Z/p\) torsor, excluded by fundamental-group surjectivity. Thus \(W=0\).
-In characteristic zero, the normal proper Picard identity component is proper (FGA, Bourbaki expose 236, Theorem 2.1(ii)). The kernel of restriction has no positive-dimensional abelian part, since its prime torsion would violate the fundamental-group surjection. Its identity component is therefore zero; group schemes of finite type in characteristic zero are smooth, so its tangent space is zero. The tangent map is exactly restriction on \(H^1(\mathcal O)\), as follows from transition functions \(1+\epsilon a_{ij}\). This proves the original-field assertion without supplying the unwritten specialization proof.
-Finiteness of the geometric kernel follows from the previous row. Its finite-order geometric points belong to the finite group scheme Pic\^{}tau(X){[}a{]} for some a and hence, as points, are defined over the algebraically closed ground field. The generic fixed-class calculation eliminates them. Openness follows from the kernel group scheme over the smooth hyperplane parameter space:\allowbreak{} it is proper and generically finite, hence finite after shrinking; the locus with only one geometric point is open after the generic fibre has that property.
-
-SA14 R3g and R3u; Kweon separates point injectivity from closed immersion.
-
-High:\allowbreak{} hypotheses and indicated proof or counterexample checked.
-\end{proof}
-
-\begin{proposition}
+\begin{remark}[Result 181.17 of the results library]
 \label{proposition-h0a2-1-7}
-The map on Pic\^{}0(k) has finite p-primary kernel for n\textgreater=2 and is onto for n\textgreater=3.
-\end{proposition}
+This result did not typeset in this edition; it is on \href{https://kokunoyumeto.github.io/results-library/c/0181/index.html#e-obj-h0a2-1-statement-7}{its page in the results library}.
+\end{remark}
 
-
-\noindent
-This is a special case of \ref{pione-proposition-lefschetz-fully-faithful}.
-
-\noindent\textit{Source.} Stated by Grothendieck in his manuscripts (Montpellier archive), cote 57/097.11–12 (Pic\textasciicircum{}0 row) (stated; Undated; cote 57 catalogue: 1962–c.1968). The precise statement and the proof are this project's reconstruction.
-
-\begin{proof}
-Pic\^{}0 here is the group of k-points of the identity component.
-
-Apply the identity-component portion of the proof of H0A2.1.5. The fundamental-group comparison gives injectivity, respectively equality, on all prime-to-p Tate modules. Hence the reduced abelian-variety map has finite kernel, respectively is an isogeny. An isogeny over an algebraically closed field is surjective on points. The finite kernel has no prime-to-p torsion. Nilpotents do not change k-points, and no isomorphism of the nonreduced Picard schemes is inferred.
-
-Classical Picard/\allowbreak{}Lefschetz comparison, SGA 2 XII.3.5 and FGA 236, Theorem 2.1.
-
-High:\allowbreak{} hypotheses and indicated proof or counterexample checked.
-\end{proof}
-
-\begin{proposition}
+\begin{proposition}[Restriction on torsion Neron–Severi groups]
 \label{proposition-h0a2-1-9}
-Let k be algebraically closed, X smooth connected projective of dimension n, L ample and Y a smooth member of \textbar L\textbar. With NS=Pic/\allowbreak{}Pic\^{}0 and TN=NS\_\allowbreak{}tors, restriction TN(X)-\textgreater TN(Y) has p-primary kernel and cokernel in dimension \textgreater=3, and its kernel is the image of the Pic\^{}tau restriction kernel.
+Let k be algebraically closed, X smooth connected projective of dimension n, L ample and Y a smooth member of \textbar L\textbar. With NS=Pic/Pic\^{}0 and TN=NS\_tors, restriction TN(X)-\textgreater TN(Y) has p-primary kernel and cokernel in dimension \textgreater=3, and its kernel is the image of the Pic\^{}tau restriction kernel.
 \end{proposition}
 
 
@@ -785,10 +751,10 @@ Use the commutative diagram of exact sequences 0-\textgreater Pic\^{}0-\textgrea
 
 The table's quotient deductions remain valid in this point-group sense.
 
-High:\allowbreak{} hypotheses and indicated proof or counterexample checked.
+High: hypotheses and indicated proof or counterexample checked.
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[Generic restriction is injective on torsion Neron–Severi classes]
 \label{proposition-h0a2-1-10}
 Let k be algebraically closed, X smooth connected projective of dimension n, L ample and Y a smooth member of \textbar L\textbar. General smooth very ample sections give injectivity on TN for n\textgreater=3.
 \end{proposition}
@@ -806,12 +772,12 @@ In the exact diagram of H0A2.1.9 the TN kernel is the image of the Pic\^{}tau ke
 
 Consequence of generic Picard injectivity.
 
-High:\allowbreak{} hypotheses and indicated proof or counterexample checked.
+High: hypotheses and indicated proof or counterexample checked.
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[Injectivity on the free Neron–Severi quotient]
 \label{proposition-h0a2-1-12}
-For LN=NS/\allowbreak{}NS\_\allowbreak{}tors, smooth ample restriction is injective when dim X\textgreater=3.
+For LN=NS/NS\_tors, smooth ample restriction is injective when dim X\textgreater=3.
 \end{proposition}
 
 
@@ -827,10 +793,10 @@ By H0A2.1.14 the kernel of NS restriction is torsion. More precisely if a class 
 
 Follows from the finite Picard kernel and surjectivity on Pic\^{}0.
 
-High:\allowbreak{} hypotheses and indicated proof or counterexample checked.
+High: hypotheses and indicated proof or counterexample checked.
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[Finite p-primary Neron–Severi restriction kernels]
 \label{proposition-h0a2-1-14}
 Let k be algebraically closed, X smooth connected projective of dimension n, L ample and Y a smooth member of \textbar L\textbar. With N=NS, restriction has finite p-primary kernel for n\textgreater=3; that kernel vanishes for a general very ample section.
 \end{proposition}
@@ -848,10 +814,10 @@ Use 0-\textgreater Pic\^{}0-\textgreater Pic-\textgreater NS-\textgreater0. The 
 
 A formal consequence of the point-group Picard comparisons.
 
-High:\allowbreak{} hypotheses and indicated proof or counterexample checked.
+High: hypotheses and indicated proof or counterexample checked.
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[Finite p-primary Picard cokernels from formal thickenings]
 \label{proposition-h0a2-1-18}
 The cokernel is a finite p-primary group, with an exponent bound from the finite thickening tower.
 \end{proposition}
@@ -865,18 +831,18 @@ This is a special case of \ref{more-morphisms-lemma-picard-group-first-order-thi
 \begin{proof}
 Individual additive layers are killed by p; the total bound is p\^{}e\textgreater=N+1, not necessarily p.
 
-Put \(I=\mathcal O_X(-Y)\), \(Y_m=V(I^{m+1})\), and \(L=\mathcal O_X(Y)\). Smoothness gives the closed-point depth hypotheses in SGA~2 XII.3.4, so every formal invertible sheaf algebraizes on a neighborhood \(U\) of \(Y\). The closed complement is finite:\allowbreak{} a positive-dimensional projective component disjoint from an ample divisor would have a curve on which \(L\) has degree zero. Since \(X\) is regular and has dimension at least three, closure of Cartier divisors extends line bundles across this complement, uniquely. Thus \(\operatorname{Pic}(X)\simeq\operatorname{Pic}(\widehat X_Y)\).
+Put \(I=\mathcal O_X(-Y)\), \(Y_m=V(I^{m+1})\), and \(L=\mathcal O_X(Y)\). Smoothness gives the closed-point depth hypotheses in SGA~2 XII.3.4, so every formal invertible sheaf algebraizes on a neighborhood \(U\) of \(Y\). The closed complement is finite: a positive-dimensional projective component disjoint from an ample divisor would have a curve on which \(L\) has degree zero. Since \(X\) is regular and has dimension at least three, closure of Cartier divisors extends line bundles across this complement, uniquely. Thus \(\operatorname{Pic}(X)\simeq\operatorname{Pic}(\widehat X_Y)\).
 The successive unit kernels are \(I^m/I^{m+1}\simeq L^{-m}|Y\). Their \(H^0\) is zero, so \(H^0(Y_m,\mathcal O)=k\) and the global unit transition maps are onto. There is consequently no inverse-limit ambiguity in the Picard groups. Serre duality and Serre vanishing on \(Y\) give eventual \(H^1(L^{-m}|Y)=0\) in dimension at least three for \(X\), and eventual \(H^2=0\) when \(\dim X\geq4\). Choose \(N\) beyond both thresholds in the latter range. With \(U_N=1+I/I^{N+1}\) one obtains
 \[0\longrightarrow H^1(Y,U_N)\longrightarrow\operatorname{Pic}(X)
 \longrightarrow\operatorname{Pic}(Y)\longrightarrow H^2(Y,U_N).\]
-The last arrow is not asserted onto. In characteristic \(p\), \((1+a)^{p^e}=1\) in this sheaf when \(p^e\geq N+1\). Kernel and cokernel therefore have bounded \(p\)-power exponent. The kernel is finite because the \(p^e\)-torsion of the Picard group has finitely many geometric points. The cokernel is finite because the divisible group \(\operatorname{Pic}^0(Y)(k)\) maps to zero in a bounded-exponent group, leaving a quotient of the finitely generated Neron--Severi group. For \(\dim X=3\), only the injectivity into a sufficiently thick neighborhood is needed for the same kernel argument. These are the arguments checked in SA14 A4/\allowbreak{}A4b, indexed as E:\allowbreak{}RESEARCH\_\allowbreak{}SA14\_\allowbreak{}SA19:\allowbreak{}a:\allowbreak{}finite and :\allowbreak{}a:\allowbreak{}pgroups. No vanishing of the first finitely many negative cohomology groups is inferred.
+The last arrow is not asserted onto. In characteristic \(p\), \((1+a)^{p^e}=1\) in this sheaf when \(p^e\geq N+1\). Kernel and cokernel therefore have bounded \(p\)-power exponent. The kernel is finite because the \(p^e\)-torsion of the Picard group has finitely many geometric points. The cokernel is finite because the divisible group \(\operatorname{Pic}^0(Y)(k)\) maps to zero in a bounded-exponent group, leaving a quotient of the finitely generated Neron--Severi group. For \(\dim X=3\), only the injectivity into a sufficiently thick neighborhood is needed for the same kernel argument. These are the arguments checked in SA14 A4/A4b, indexed as E:RESEARCH\_SA14\_SA19:a:finite and :a:pgroups. No vanishing of the first finitely many negative cohomology groups is inferred.
 
-Bhatt--de Jong concerns the kernel; the cokernel argument here is the finite formal-obstruction calculation rechecked in SA14 A4/\allowbreak{}A4b.
+Bhatt--de Jong concerns the kernel; the cokernel argument here is the finite formal-obstruction calculation rechecked in SA14 A4/A4b.
 
-High:\allowbreak{} hypotheses and indicated proof or counterexample checked.
+High: hypotheses and indicated proof or counterexample checked.
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[Characteristic-zero Picard restriction]
 \label{proposition-h0a2-1-19}
 In characteristic zero, smooth ample restriction is injective for n\textgreater=3 and bijective for n\textgreater=4.
 \end{proposition}
@@ -891,10 +857,10 @@ Kodaira vanishing and Serre duality on the smooth projective Y of dimension n-1 
 
 SGA 2 XII.3.6; Kodaira vanishing supplies the characteristic-zero hypotheses.
 
-High:\allowbreak{} hypotheses and indicated proof or counterexample checked.
+High: hypotheses and indicated proof or counterexample checked.
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[Picard-number bounds under ample restriction]
 \label{proposition-h0a2-1-20}
 For smooth connected projective X of dimension n\textgreater=3 over an algebraically closed field and a smooth ample divisor Y, rho(X)\textless=rho(Y); for n\textgreater=4 equality holds.
 \end{proposition}
@@ -909,10 +875,10 @@ The injective map LN(X)-\textgreater LN(Y) from H0A2.1.12 gives the inequality. 
 
 SGA 2 formal comparison and modern finite obstruction; Tate comparisons where proved give the indicated eigenvalue interpretation.
 
-High:\allowbreak{} hypotheses and indicated proof or counterexample checked.
+High: hypotheses and indicated proof or counterexample checked.
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[Grothendieck existence over an adically complete base (Stacks tag 088C)]
 \label{proposition-h0a2-1-56}
 For a proper scheme over an adic complete noetherian ring, completion gives the coherent-category equivalence and the formal-functions comparison.
 \end{proposition}
@@ -930,10 +896,10 @@ EGA~III 5.1.4 gives the equivalence with proper support for a separated finite-t
 
 EGA III 5.1.4--5.1.6.
 
-High:\allowbreak{} hypotheses and indicated proof or counterexample checked.
+High: hypotheses and indicated proof or counterexample checked.
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[Formal section comparison needs less than B1]
 \label{proposition-h0a2-1-71}
 Depth at least two at closed points of U gives H\ensuremath{^{0}} comparison; B\ensuremath{_{1}} can fail despite this comparison for every twist.
 \end{proposition}
@@ -951,10 +917,10 @@ The finiteness criterion SGA~2 VIII.2.1, applied to \(j:U\hookrightarrow\mathbb 
 
 SGA 2 VIII.2.1 and XII.2.1--2.5.
 
-High:\allowbreak{} hypotheses and indicated proof or counterexample checked.
+High: hypotheses and indicated proof or counterexample checked.
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[Relative projective algebraization under fiberwise depth]
 \label{proposition-h0a2-1-75}
 The complete projective relative existence theorem is SGA 2 XII.3.1, with fibrewise regularity, base flatness, depth\ensuremath{\geq}2 of F\ensuremath{_{0}}s at closed points, and an ample invertible sheaf on the noetherian base.
 \end{proposition}
@@ -965,14 +931,14 @@ The complete projective relative existence theorem is SGA 2 XII.3.1, with fibrew
 \begin{proof}
 The complete setup is our identification with the published theorem, not text visible on either partial sheet.
 
-SGA~2 XII.3.1 was opened with its full setup:\allowbreak{} \(f:X\to S\) projective, \(S\) noetherian with an ample invertible sheaf, \(\mathcal O_X(1)\) relatively ample, \(X_0=V(t)\), formal coherent \(\mathfrak F\) base-flat, \(t_s\) regular on each \(\mathfrak F_s\), and \(F_{0s}\) of closed-point depth at least two. The theorem algebraizes \(\mathfrak F\) to a coherent sheaf on \(X\). The two partial typescripts give the tail of this statement, with stronger ambient-flatness assumptions. The missing beginning and missing comparison sign are not reconstructed as ink:\allowbreak{} the modern hypotheses are explicitly the published version. Corollary XII.3.2 provides the coherent sections and large-twist generation used in the proof.
+SGA~2 XII.3.1 was opened with its full setup: \(f:X\to S\) projective, \(S\) noetherian with an ample invertible sheaf, \(\mathcal O_X(1)\) relatively ample, \(X_0=V(t)\), formal coherent \(\mathfrak F\) base-flat, \(t_s\) regular on each \(\mathfrak F_s\), and \(F_{0s}\) of closed-point depth at least two. The theorem algebraizes \(\mathfrak F\) to a coherent sheaf on \(X\). The two partial typescripts give the tail of this statement, with stronger ambient-flatness assumptions. The missing beginning and missing comparison sign are not reconstructed as ink: the modern hypotheses are explicitly the published version. Corollary XII.3.2 provides the coherent sections and large-twist generation used in the proof.
 
 SGA 2 XII.3.1--3.2; the two copies are draft predecessors of this statement.
 
 High for the published theorem; moderate for identifying the incomplete typescript with that exact setup.
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[Formal section comparisons and Lefschetz conditions]
 \label{proposition-h0a2-1-84}
 For a locally noetherian scheme X and closed Y, the stated conditions define the comparison functors; weak LG is full faithfulness on vector bundles, LG is Lef, and strict LG is Leff.
 \end{proposition}
@@ -984,41 +950,18 @@ This is a special case of \ref{modules-example-dual}.
 \noindent\textit{Source.} Stated by Grothendieck in his manuscripts (Montpellier archive), cote 58/033.t3–58 (stated; Undated; cote 58 catalogue: from 1964). The run records the statement as known; the proof is the run's.
 
 \begin{proof}
-The duplicated LG in the supplied reading is not silently replaced in the historical words; effective/\allowbreak{}strict is identified by its explicitly stated essential-surjectivity property.
+The duplicated LG in the supplied reading is not silently replaced in the historical words; effective/strict is identified by its explicitly stated essential-surjectivity property.
 
 Write \(\widehat X\) for completion along \(Y\). The finite-rank locally free convention is the one used in SGA~2 X.2.1. The identity
-\(\operatorname{Hom}(E,F)=H^0(X,E^\vee\otimes F)\) identifies weak \(LG\) with full faithfulness on vector bundles. The same identity on every neighborhood identifies \(LG\) with \(\operatorname{Lef}(X,Y)\). Adding essential surjectivity from some neighborhood identifies strict/\allowbreak{}effective \(LG\) with \(\operatorname{Leff}(X,Y)\). These are explicit identifications of the functors, including their morphisms, not just a comparison of names.
+\(\operatorname{Hom}(E,F)=H^0(X,E^\vee\otimes F)\) identifies weak \(LG\) with full faithfulness on vector bundles. The same identity on every neighborhood identifies \(LG\) with \(\operatorname{Lef}(X,Y)\). Adding essential surjectivity from some neighborhood identifies strict/effective \(LG\) with \(\operatorname{Leff}(X,Y)\). These are explicit identifications of the functors, including their morphisms, not just a comparison of names.
 An extension \(0\to F\to E\to\mathcal O_X\to0\) of vector bundles that splits formally has a formal section of \(E\to\mathcal O\). Weak \(LG\) lifts that section to \(s\in H^0(X,E)\). Its composite with \(E\to\mathcal O\) is \(1\), since the difference is formally zero and \(H^0(X,\mathcal O)\to H^0(\widehat X,\mathcal O)\) is injective. Thus the extension splits on \(X\). By the extension description of \(H^1(X,F)\) this proves its injectivity, including the assertion marked ``inutile'' at degree one.
 
-SGA 2 X.2.1--2.2 fixes the published Lef/\allowbreak{}Leff terminology.
+SGA 2 X.2.1--2.2 fixes the published Lef/Leff terminology.
 
-High:\allowbreak{} hypotheses and indicated proof or counterexample checked.
+High: hypotheses and indicated proof or counterexample checked.
 \end{proof}
 
-\begin{proposition}
-\label{proposition-h0a2-1-85}
-Isomorphism on H0 for every finite-rank vector bundle implies injectivity on H1 for every such bundle.
-\end{proposition}
-
-
-\noindent
-This is a special case of Lemma \ref{cohomology-lemma-h1-extensions}.
-
-\noindent\textit{Source.} Stated by Grothendieck in his manuscripts (Montpellier archive), cote 58/034.t3–11 (proved on the page; Undated; cote 58 catalogue: from 1964). The precise statement and the proof are this project's reconstruction.
-
-\begin{proof}
-No injective resolution inside the category of vector bundles is needed.
-
-Write \(\widehat X\) for completion along \(Y\). The finite-rank locally free convention is the one used in SGA~2 X.2.1. The identity
-\(\operatorname{Hom}(E,F)=H^0(X,E^\vee\otimes F)\) identifies weak \(LG\) with full faithfulness on vector bundles. The same identity on every neighborhood identifies \(LG\) with \(\operatorname{Lef}(X,Y)\). Adding essential surjectivity from some neighborhood identifies strict/\allowbreak{}effective \(LG\) with \(\operatorname{Leff}(X,Y)\). These are explicit identifications of the functors, including their morphisms, not just a comparison of names.
-An extension \(0\to F\to E\to\mathcal O_X\to0\) of vector bundles that splits formally has a formal section of \(E\to\mathcal O\). Weak \(LG\) lifts that section to \(s\in H^0(X,E)\). Its composite with \(E\to\mathcal O\) is \(1\), since the difference is formally zero and \(H^0(X,\mathcal O)\to H^0(\widehat X,\mathcal O)\) is injective. Thus the extension splits on \(X\). By the extension description of \(H^1(X,F)\) this proves its injectivity, including the assertion marked ``inutile'' at degree one.
-
-The extension argument is also the elementary first-degree mechanism behind SGA 2 X.2.1.
-
-High:\allowbreak{} hypotheses and indicated proof or counterexample checked.
-\end{proof}
-
-\begin{proposition}
+\begin{proposition}[Testing Lefschetz comparison on positive twists]
 \label{proposition-h0a2-1-89}
 For noetherian quasi-projective X, weak LG is equivalent to Lef, and it is tested on all sufficiently positive twists of one ample invertible sheaf.
 \end{proposition}
@@ -1032,14 +975,14 @@ This is a special case of \ref{properties-proposition-characterize-ample}.
 \begin{proof}
 We make finite-rank and noetherian conventions explicit and give the extension of a bundle on U through a coherent extension on X.
 
-Assume \(X\) is noetherian and quasi-projective. Weak \(LG\) implies that every associated point \(x\) of \(\mathcal O_X\) has closure meeting \(Y\):\allowbreak{} otherwise a coherent nonzero subsheaf of \(\mathcal O_X\) supported on \(\overline{\{x\}}\) has a nonzero section after a sufficiently positive twist, giving a nonzero section of a vector bundle whose completion is zero. For a neighborhood \(U\) and a vector bundle \(F\) on \(U\), a section with zero completion has support disjoint from \(Y\), by Krull intersection at points of \(Y\). A nonzero section has an associated point in \(\operatorname{Ass}\mathcal O_U\); its closure meets \(Y\) by the preceding result, a contradiction. This proves injectivity of comparison on every \(U\). Extend \(F^\vee\) to a coherent sheaf on \(X\) and generate it by finitely many negative twists. Dualizing over \(U\) gives \(0\to F\to E|U\to G\to0\), with \(E\) a vector bundle on \(X\) and \(G\) locally free on \(U\). A formal section of \(F\) is a formal section of \(E\), hence lifts to a section of \(E\) on \(X\). Its image in \(G\) has zero completion, so is zero by the injectivity just proved. The lift therefore lies in \(F\) on \(U\). This proves Lef. The converse follows by taking \(U=X\). The test-family argument of H0A2.1.131 identifies the same property using sufficiently positive twists.
+Assume \(X\) is noetherian and quasi-projective. Weak \(LG\) implies that every associated point \(x\) of \(\mathcal O_X\) has closure meeting \(Y\): otherwise a coherent nonzero subsheaf of \(\mathcal O_X\) supported on \(\overline{\{x\}}\) has a nonzero section after a sufficiently positive twist, giving a nonzero section of a vector bundle whose completion is zero. For a neighborhood \(U\) and a vector bundle \(F\) on \(U\), a section with zero completion has support disjoint from \(Y\), by Krull intersection at points of \(Y\). A nonzero section has an associated point in \(\operatorname{Ass}\mathcal O_U\); its closure meets \(Y\) by the preceding result, a contradiction. This proves injectivity of comparison on every \(U\). Extend \(F^\vee\) to a coherent sheaf on \(X\) and generate it by finitely many negative twists. Dualizing over \(U\) gives \(0\to F\to E|U\to G\to0\), with \(E\) a vector bundle on \(X\) and \(G\) locally free on \(U\). A formal section of \(F\) is a formal section of \(E\), hence lifts to a section of \(E\) on \(X\). Its image in \(G\) has zero completion, so is zero by the injectivity just proved. The lift therefore lies in \(F\) on \(U\). This proves Lef. The converse follows by taking \(U=X\). The test-family argument of H0A2.1.131 identifies the same property using sufficiently positive twists.
 
 SGA 2 XII uses precisely these positive-twist comparison criteria.
 
-High:\allowbreak{} hypotheses and indicated proof or counterexample checked.
+High: hypotheses and indicated proof or counterexample checked.
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[Formal detection of finite locally free algebra structures]
 \label{proposition-h0a2-1-92}
 Under weak LG, finite locally free algebras and their algebra homomorphisms are detected by completion.
 \end{proposition}
@@ -1057,10 +1000,10 @@ The multiplication is a homomorphism \(F\otimes F\to F\), hence lifts uniquely b
 
 SGA 2 X.2.4--2.5 gives the finite-etale consequence.
 
-High:\allowbreak{} hypotheses and indicated proof or counterexample checked.
+High: hypotheses and indicated proof or counterexample checked.
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[Picard groups of formal completions and neighborhoods]
 \label{proposition-h0a2-1-94}
 Lef gives injectivity from the neighborhood Picard group to the formal Picard group; Leff makes it an isomorphism. Subsequent restriction to Pic(Y) is governed by the conormal unit sequences.
 \end{proposition}
@@ -1078,10 +1021,10 @@ An isomorphism of formal line bundles algebraizes uniquely as a vector-bundle mo
 
 SGA 2 XI.2 and XII.3.4--3.6.
 
-High:\allowbreak{} hypotheses and indicated proof or counterexample checked.
+High: hypotheses and indicated proof or counterexample checked.
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[Conormal vanishing controls formal Picard classes]
 \label{proposition-h0a2-1-95}
 For an effective Cartier divisor with conormal powers \ensuremath{\Lambda}\^{}-m, the stated H1 vanishings give injectivity of formal Picard restriction, and adding H2 vanishings gives an isomorphism.
 \end{proposition}
@@ -1101,10 +1044,10 @@ Its long exact sequence makes the kernel of \(\operatorname{Pic}(Y_m)\to\operato
 
 SGA 2 XI.1 and XII.3.6 use these conormal obstruction groups.
 
-High:\allowbreak{} hypotheses and indicated proof or counterexample checked.
+High: hypotheses and indicated proof or counterexample checked.
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[Relative formal comparison for properly supported flat sheaves]
 \label{proposition-h0a2-1-97}
 The cohomology comparison and full-faithfulness assertions hold with the stated proper-support and flatness hypotheses over a noetherian quasi-projective base.
 \end{proposition}
@@ -1118,15 +1061,15 @@ This is a special case of Lemma \ref{perfect-lemma-flat-proper-perfect-direct-im
 \begin{proof}
 The doubtful relative letter is read as the base X, as specified by the displayed formal base; the supplied transcription is the only witness for this page.
 
-Let \(f:X'\to X\) be quasi-projective, \(X\) noetherian quasi-projective, and \(F\) coherent, flat over \(X\), with support proper over \(X\). Extend by zero into a projective compactification of \(X'\) over \(X\); properness of its support makes this a coherent extension. SGA~6 III.4.8(a),(b), pp.~257--258, makes \(Rf_*F\) perfect over \(X\), of Tor amplitude in \([0,N]\) for a finite cohomological bound \(N\). SGA~6 II.2.2.9(b), pp.~174--175, represents it globally by a finite complex of vector bundles in those nonnegative degrees. Derived base change and EGA~III 4.1.5 identify its completed cohomology with the cohomology of \(\widehat F\) on \(\widehat {X'}\). Apply \((LG)_n\) term by term to that complex. Each term's comparison cone has no cohomology in degrees \(\leq n\):\allowbreak{} the degree-\(n\) isomorphism and degree-\((n+1)\) monomorphism both enter this assertion. Since the complex begins in degree zero, the total comparison cone has the same vanishing. The long exact sequence proves isomorphisms through \(n\) and a monomorphism at \(n+1\).
+Let \(f:X'\to X\) be quasi-projective, \(X\) noetherian quasi-projective, and \(F\) coherent, flat over \(X\), with support proper over \(X\). Extend by zero into a projective compactification of \(X'\) over \(X\); properness of its support makes this a coherent extension. SGA~6 III.4.8(a),(b), pp.~257--258, makes \(Rf_*F\) perfect over \(X\), of Tor amplitude in \([0,N]\) for a finite cohomological bound \(N\). SGA~6 II.2.2.9(b), pp.~174--175, represents it globally by a finite complex of vector bundles in those nonnegative degrees. Derived base change and EGA~III 4.1.5 identify its completed cohomology with the cohomology of \(\widehat F\) on \(\widehat {X'}\). Apply \((LG)_n\) term by term to that complex. Each term's comparison cone has no cohomology in degrees \(\leq n\): the degree-\(n\) isomorphism and degree-\((n+1)\) monomorphism both enter this assertion. Since the complex begins in degree zero, the total comparison cone has the same vanishing. The long exact sequence proves isomorphisms through \(n\) and a monomorphism at \(n+1\).
 For full faithfulness with target \(G\) flat and properly supported, EGA~III 7.7.8 represents \(\operatorname{Hom}_{X'}(F,G\otimes M)\) by \(\operatorname{Hom}_X(Q,M)\) for a coherent \(Q\); quasi-projectivity gives the required finite vector-bundle presentation of \(F\). Present \(Q\) by \(E_1\to E_0\to Q\to0\) on \(X\). Both ordinary and formal Hom groups with \(M=\mathcal O\) are the kernels of the maps on global sections of \(E_0^\vee\to E_1^\vee\). Lef identifies these kernels on each neighborhood. This proves full faithfulness, with no flatness needed on the source \(F\).
 
 EGA III.4.1.5, III.7.7.8; SGA 6 II.2.2.9(b), III.4.8.
 
-High:\allowbreak{} hypotheses and indicated proof or counterexample checked.
+High: hypotheses and indicated proof or counterexample checked.
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[Relative algebraization with proper formal support]
 \label{proposition-h0a2-1-98}
 With proper formal support retained, every coherent formal sheaf flat over the formal base algebraizes after shrinking the base around Y.
 \end{proposition}
@@ -1146,7 +1089,7 @@ The uniform generation follows on all thickenings from generation and higher-coh
 For a projective flat formal scheme, choose a formal closed immersion into \(\mathbb P^r_{\widehat X}\) and apply this construction to its structure sheaf. The quotient map from \(\mathcal O_{\mathbb P^r}\), multiplication, and unit algebraize by H0A2.1.97; their identities follow by faithfulness. Surjectivity of the quotient holds after removing the proper image of its cokernel support. Its kernel defines the required closed projective flat scheme on a neighborhood. This is an explicit construction of the corrected neighborhood effectivity statement.
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[Projective flat permanence of formal Lefschetz properties]
 \label{proposition-h0a2-1-100}
 For a noetherian quasi-projective base and a projective flat morphism, the three asserted permanence properties hold.
 \end{proposition}
@@ -1160,35 +1103,13 @@ This is a special case of Lemma \ref{perfect-lemma-flat-proper-perfect-direct-im
 \begin{proof}
 The cancelled early version and the later retained corollary have the same precise hypotheses, now all spelled out.
 
-Let \(f:X'\to X\) be quasi-projective, \(X\) noetherian quasi-projective, and \(F\) coherent, flat over \(X\), with support proper over \(X\). Extend by zero into a projective compactification of \(X'\) over \(X\); properness of its support makes this a coherent extension. SGA~6 III.4.8(a),(b), pp.~257--258, makes \(Rf_*F\) perfect over \(X\), of Tor amplitude in \([0,N]\) for a finite cohomological bound \(N\). SGA~6 II.2.2.9(b), pp.~174--175, represents it globally by a finite complex of vector bundles in those nonnegative degrees. Derived base change and EGA~III 4.1.5 identify its completed cohomology with the cohomology of \(\widehat F\) on \(\widehat {X'}\). Apply \((LG)_n\) term by term to that complex. Each term's comparison cone has no cohomology in degrees \(\leq n\):\allowbreak{} the degree-\(n\) isomorphism and degree-\((n+1)\) monomorphism both enter this assertion. Since the complex begins in degree zero, the total comparison cone has the same vanishing. The long exact sequence proves isomorphisms through \(n\) and a monomorphism at \(n+1\).
+Let \(f:X'\to X\) be quasi-projective, \(X\) noetherian quasi-projective, and \(F\) coherent, flat over \(X\), with support proper over \(X\). Extend by zero into a projective compactification of \(X'\) over \(X\); properness of its support makes this a coherent extension. SGA~6 III.4.8(a),(b), pp.~257--258, makes \(Rf_*F\) perfect over \(X\), of Tor amplitude in \([0,N]\) for a finite cohomological bound \(N\). SGA~6 II.2.2.9(b), pp.~174--175, represents it globally by a finite complex of vector bundles in those nonnegative degrees. Derived base change and EGA~III 4.1.5 identify its completed cohomology with the cohomology of \(\widehat F\) on \(\widehat {X'}\). Apply \((LG)_n\) term by term to that complex. Each term's comparison cone has no cohomology in degrees \(\leq n\): the degree-\(n\) isomorphism and degree-\((n+1)\) monomorphism both enter this assertion. Since the complex begins in degree zero, the total comparison cone has the same vanishing. The long exact sequence proves isomorphisms through \(n\) and a monomorphism at \(n+1\).
 For full faithfulness with target \(G\) flat and properly supported, EGA~III 7.7.8 represents \(\operatorname{Hom}_{X'}(F,G\otimes M)\) by \(\operatorname{Hom}_X(Q,M)\) for a coherent \(Q\); quasi-projectivity gives the required finite vector-bundle presentation of \(F\). Present \(Q\) by \(E_1\to E_0\to Q\to0\) on \(X\). Both ordinary and formal Hom groups with \(M=\mathcal O\) are the kernels of the maps on global sections of \(E_0^\vee\to E_1^\vee\). Lef identifies these kernels on each neighborhood. This proves full faithfulness, with no flatness needed on the source \(F\).Retain the hypotheses on \(X,f\) in H0A2.1.97 and suppose Leff. Let \(\mathfrak F\) be a coherent formal sheaf, flat over \(\widehat X\), whose support is proper over \(\widehat X\). Embed \(X'\) into a projective space over \(X\) and extend \(\mathfrak F\) by zero to the formal projective space, using its proper support. For a sufficiently positive relative twist, relative Serre generation and flat cohomology-and-base-change give a vector bundle \(\mathfrak E_0\) on \(\widehat X\) and a surjection \(\pi^*\mathfrak E_0(-a)\mathchar\numexpr"3000+\symAMSa*"100+"10\relax \mathfrak F\). The kernel is flat over \(\widehat X\). Applying the same construction once more gives a presentation
 \(\pi^*\mathfrak E_1(-b)\to\pi^*\mathfrak E_0(-a)\to\mathfrak F\to0\) with \(b\geq a\).
 The uniform generation follows on all thickenings from generation and higher-cohomology vanishing on the special fiber and the flat square-zero sequences; the noetherian quasi-compact formal base permits one common twist. Leff algebraizes the two vector bundles on a neighborhood \(U\) of \(Y\). The presentation map is a section of the vector bundle \(E_1^\vee\otimes E_0\otimes\operatorname{Sym}^{b-a}(\mathcal O_U^{r+1})\), so Lef algebraizes it too. Its cokernel has the required completion. The nonflat locus and the part of its support outside \(X'\) have proper images in \(U\), disjoint from \(Y\); remove these images. The resulting sheaf is flat, properly supported on \(X'\times_XU\), and has the prescribed completion. Flatness along the formal fiber descends through the faithfully flat completed local rings; openness of flatness then gives the stated removal. This proves the precise proper-support version.
 \end{proof}
 
-\begin{proposition}
-\label{proposition-h0a2-1-101}
-Under Leff on the noetherian quasi-projective base, projective flat formal schemes algebraize on a neighborhood.
-\end{proposition}
-
-
-\noindent
-This is a special case of Lemma \ref{perfect-lemma-resolution-property-ample}.
-
-\noindent\textit{Source.} Stated by Grothendieck in his manuscripts (Montpellier archive), cote 58/043.t18–29 (stated; Undated; cote 58 catalogue: from 1964). The precise statement and the proof are this project's reconstruction.
-
-\begin{proof}
-This is a neighborhood statement from the outset; no global extension is added.
-
-Retain the hypotheses on \(X,f\) in H0A2.1.97 and suppose Leff. Let \(\mathfrak F\) be a coherent formal sheaf, flat over \(\widehat X\), whose support is proper over \(\widehat X\). Embed \(X'\) into a projective space over \(X\) and extend \(\mathfrak F\) by zero to the formal projective space, using its proper support. For a sufficiently positive relative twist, relative Serre generation and flat cohomology-and-base-change give a vector bundle \(\mathfrak E_0\) on \(\widehat X\) and a surjection \(\pi^*\mathfrak E_0(-a)\mathchar\numexpr"3000+\symAMSa*"100+"10\relax \mathfrak F\). The kernel is flat over \(\widehat X\). Applying the same construction once more gives a presentation
-\(\pi^*\mathfrak E_1(-b)\to\pi^*\mathfrak E_0(-a)\to\mathfrak F\to0\) with \(b\geq a\).
-The uniform generation follows on all thickenings from generation and higher-cohomology vanishing on the special fiber and the flat square-zero sequences; the noetherian quasi-compact formal base permits one common twist. Leff algebraizes the two vector bundles on a neighborhood \(U\) of \(Y\). The presentation map is a section of the vector bundle \(E_1^\vee\otimes E_0\otimes\operatorname{Sym}^{b-a}(\mathcal O_U^{r+1})\), so Lef algebraizes it too. Its cokernel has the required completion. The nonflat locus and the part of its support outside \(X'\) have proper images in \(U\), disjoint from \(Y\); remove these images. The resulting sheaf is flat, properly supported on \(X'\times_XU\), and has the prescribed completion. Flatness along the formal fiber descends through the faithfully flat completed local rings; openness of flatness then gives the stated removal. This proves the precise proper-support version.
-For a projective flat formal scheme, choose a formal closed immersion into \(\mathbb P^r_{\widehat X}\) and apply this construction to its structure sheaf. The quotient map from \(\mathcal O_{\mathbb P^r}\), multiplication, and unit algebraize by H0A2.1.97; their identities follow by faithfulness. Surjectivity of the quotient holds after removing the proper image of its cokernel support. Its kernel defines the required closed projective flat scheme on a neighborhood. This is an explicit construction of the corrected neighborhood effectivity statement.
-
-The construction is Grothendieck existence by projective presentations, EGA III.5.1.4--5.1.6, with Leff replacing completeness of the global base.
-\end{proof}
-
-\begin{proposition}
+\begin{proposition}[Exact completion and its Serre quotient on a punctured local scheme]
 \label{proposition-h0a2-1-103}
 Completion of coherent sheaves is exact; its kernel is exactly the sheaves with support disjoint from Y\ensuremath{'}. The induced functor from the Serre quotient is exact, faithful and conservative. Such closed supports are finite sets in this punctured local setting.
 \end{proposition}
@@ -1200,16 +1121,16 @@ This is a special case of Lemma \ref{coherent-lemma-exact}.
 \noindent\textit{Source.} Stated by Grothendieck in his manuscripts (Montpellier archive), cote 58/046.t3–29 (stated; Undated; cote 58 catalogue: from 1964). The precise statement and the proof are this project's reconstruction.
 
 \begin{proof}
-The exact-kernel assertion is separate from the ambiguous full-faithfulness/\allowbreak{}equivalence refinement.
+The exact-kernel assertion is separate from the ambiguous full-faithfulness/equivalence refinement.
 
 Exactness is the noetherian completion theorem, applied on affine opens; Artin--Rees identifies completed kernels and images. A coherent sheaf has zero completion precisely when its stalk vanishes at each point of \(Y'\), by Nakayama and faithful flatness of completed local rings. This is exactly the support condition. Thus the kernel is a Serre subcategory. The induced exact functor on the Serre quotient has zero kernel; an exact functor with zero kernel is faithful (the image of a nonzero morphism is a nonzero object) and conservative (apply it to kernel and cokernel). To check finiteness of a closed support disjoint from \(Y'\), take a component with generic point corresponding to a prime \(\mathfrak p\) of \(A\). In \(A/\mathfrak p\), the zero locus of \(t\) is supported only at the maximal ideal. The principal ideal theorem gives \(\dim A/\mathfrak p\leq1\). Its punctured spectrum is zero-dimensional, so the component in \(X'\) is one closed point. Noetherianity gives finitely many components. This verifies the manuscript's ``i.e. finies'' in its local setting.
 
 SGA 2 IX.1.4--1.5 gives the subsequent depth comparison, while exact completion is EGA III.4.1.
 
-High:\allowbreak{} hypotheses and indicated proof or counterexample checked.
+High: hypotheses and indicated proof or counterexample checked.
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[Numerical triviality detected by an ample Cartier divisor]
 \label{proposition-h0a2-1-105}
 For a projective scheme over a field whose component intersections with the ample Cartier divisor have dimension at least two, numerical triviality on the divisor implies numerical triviality on X; in the Picard-functor setting this is the asserted inverse-image equality for Pic\^{}tau.
 \end{proposition}
@@ -1223,16 +1144,16 @@ This is a special case of \ref{moduli-theorem-picard-ample-divisor-restriction-f
 \begin{proof}
 Located by searching the complete cote 57 transcription; no image of this page was supplied.
 
-SGA~6 XIII.7.5, pp.~665--666, states that restriction on numerical divisor classes is injective under the component-intersection dimension bound. The manuscript's component dimensions at least three give that bound for a hyperplane divisor. SGA~6 XIII.4.6, pp.~645--647, identifies numerically trivial invertible sheaves with those having a positive power algebraically equivalent to zero. This is exactly membership in \(\operatorname{Pic}^{\tau}\). Pullback always preserves that membership; the numerical injectivity supplies the converse. The actual quotient map \(\operatorname{Pic}\to\operatorname{Pic}/\operatorname{Pic}^{\tau}\) is the comparison, so this statement supplies the free numerical injectivity of 57:\allowbreak{}97 without asserting full integral Picard injectivity.
+SGA~6 XIII.7.5, pp.~665--666, states that restriction on numerical divisor classes is injective under the component-intersection dimension bound. The manuscript's component dimensions at least three give that bound for a hyperplane divisor. SGA~6 XIII.4.6, pp.~645--647, identifies numerically trivial invertible sheaves with those having a positive power algebraically equivalent to zero. This is exactly membership in \(\operatorname{Pic}^{\tau}\). Pullback always preserves that membership; the numerical injectivity supplies the converse. The actual quotient map \(\operatorname{Pic}\to\operatorname{Pic}/\operatorname{Pic}^{\tau}\) is the comparison, so this statement supplies the free numerical injectivity of 57:97 without asserting full integral Picard injectivity.
 
 SGA 6 XIII.4.6 and XIII.7.5.
 
-High:\allowbreak{} hypotheses and indicated proof or counterexample checked.
+High: hypotheses and indicated proof or counterexample checked.
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[H2 vanishing suffices for Picard surjectivity]
 \label{proposition-h0a2-1-106}
-For smooth projective X of dimension at least four and a smooth ample divisor Y, vanishing of all H2(Y,O\_\allowbreak{}Y(-mY)) suffices for Picard surjectivity.
+For smooth projective X of dimension at least four and a smooth ample divisor Y, vanishing of all H2(Y,O\_Y(-mY)) suffices for Picard surjectivity.
 \end{proposition}
 
 
@@ -1248,10 +1169,10 @@ The unit sequence in H0A2.1.95 gives a lift of any line bundle on \(Y_{m-1}\) to
 
 SGA 2 XII.3.4 and the square-zero obstruction sequence; XII.3.6 gives the combined bijectivity theorem.
 
-High:\allowbreak{} hypotheses and indicated proof or counterexample checked.
+High: hypotheses and indicated proof or counterexample checked.
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[Tame root covers transfer universal Picard restriction questions]
 \label{proposition-h0a2-1-107}
 In each fixed dimension n\textgreater=3 universal ample-divisor injectivity is equivalent to universal very-ample-divisor injectivity; for n\textgreater=4 the same holds for surjectivity.
 \end{proposition}
@@ -1262,15 +1183,15 @@ In each fixed dimension n\textgreater=3 universal ample-divisor injectivity is e
 \begin{proof}
 This entire row is ours; its historical anchor identifies the question it advances.
 
-Choose \(m\geq2\) prime to \(p\) such that \(L^m\) is very ample. A general basis \(s_i\) has divisors with simple normal crossings together with the fixed smooth \(Y\). Form the tensor product of the algebras \(\bigoplus_{j=0}^{m-1}L^{-j}\), with multiplication across exponent \(m\) given by \(s_i\). It is finite locally free of degree a power of \(m\). At a point of a crossing, replacing the independent local branch parameters by their \(m\)th roots gives a regular local ring; the other root extensions are etale. The same calculation modulo the extra parameter defining \(Y\) proves smoothness of its inverse image. The tautological roots generate the pullback \(Q\) of \(L\). All negative summands of the pushforward structure sheaf have zero global sections on \(X\) and on \(Y\), so both covers have \(H^0(\mathcal O)=k\), hence are connected. The pullback \(Q\) is ample and globally generated. Apply P90a\_\allowbreak{}note\_\allowbreak{}v3, Theorem~3 (\texttt{thm:}\allowbreak{}\texttt{roots}), to it. That theorem's point- and tangent-separation proof has been rechecked; its branch-basis choices can also be transverse to the already smooth inverse image of \(Y\). This second finite flat cover makes the pullback very ample, keeps both varieties smooth connected, and has degree prime to \(p\). The composition \(f\) therefore has all the promised properties.
-Define \(\operatorname{Nm}_f(M)=\det(f_*M)\otimes\det(f_*\mathcal O)^{-1}\). Norm commutes with base change and \(\operatorname{Nm}_f(f^*M)=M^{\deg f}\). On both the restriction kernel and the restriction cokernel the composite of pullback and norm is consequently multiplication by \(\deg f\). This is invertible on every \(p\)-primary group. By the finite obstruction theorem, the entire kernel in dimensions at least three, and the entire cokernel in dimensions at least four, are such groups. Pullback thus preserves every nonzero obstruction. Inclusion of very ample pairs among ample pairs and this construction prove the universal equivalences in each fixed dimension. The two-stage idea already occurs in SA14, \texttt{work/}\allowbreak{}\texttt{root/}\allowbreak{}\texttt{notes.md}, line~95; no priority claim is made.
+Choose \(m\geq2\) prime to \(p\) such that \(L^m\) is very ample. A general basis \(s_i\) has divisors with simple normal crossings together with the fixed smooth \(Y\). Form the tensor product of the algebras \(\bigoplus_{j=0}^{m-1}L^{-j}\), with multiplication across exponent \(m\) given by \(s_i\). It is finite locally free of degree a power of \(m\). At a point of a crossing, replacing the independent local branch parameters by their \(m\)th roots gives a regular local ring; the other root extensions are etale. The same calculation modulo the extra parameter defining \(Y\) proves smoothness of its inverse image. The tautological roots generate the pullback \(Q\) of \(L\). All negative summands of the pushforward structure sheaf have zero global sections on \(X\) and on \(Y\), so both covers have \(H^0(\mathcal O)=k\), hence are connected. The pullback \(Q\) is ample and globally generated. Apply P90a\_note\_v3, Theorem~3 (\texttt{thm:roots}), to it. That theorem's point- and tangent-separation proof has been rechecked; its branch-basis choices can also be transverse to the already smooth inverse image of \(Y\). This second finite flat cover makes the pullback very ample, keeps both varieties smooth connected, and has degree prime to \(p\). The composition \(f\) therefore has all the promised properties.
+Define \(\operatorname{Nm}_f(M)=\det(f_*M)\otimes\det(f_*\mathcal O)^{-1}\). Norm commutes with base change and \(\operatorname{Nm}_f(f^*M)=M^{\deg f}\). On both the restriction kernel and the restriction cokernel the composite of pullback and norm is consequently multiplication by \(\deg f\). This is invertible on every \(p\)-primary group. By the finite obstruction theorem, the entire kernel in dimensions at least three, and the entire cokernel in dimensions at least four, are such groups. Pullback thus preserves every nonzero obstruction. Inclusion of very ample pairs among ample pairs and this construction prove the universal equivalences in each fixed dimension. The two-stage idea already occurs in SA14, \texttt{work/root/notes.md}, line~95; no priority claim is made.
 
-Uses E:\allowbreak{}hexagon-2611.00936:\allowbreak{}thm:\allowbreak{}roots and the two-stage suggestion in SA14/\allowbreak{}work/\allowbreak{}root/\allowbreak{}notes.md:\allowbreak{}95.
+Uses E:hexagon-2611.00936:thm:roots and the two-stage suggestion in SA14/work/root/notes.md:95.
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[Necessary Frobenius and determinantal conditions for a Picard kernel]
 \label{proposition-h0a2-1-109}
-A nonzero order-p class trivial on a smooth very ample Y forces the checked determinantal bound, Cartier leading order divisible by p, a nonzero Frobenius-killed negative H1 class and a nonzero Frobenius-killed class in H1(O\_\allowbreak{}Y). It is excluded when all global one-forms on X are closed or when Y lifts smoothly to W2.
+A nonzero order-p class trivial on a smooth very ample Y forces the checked determinantal bound, Cartier leading order divisible by p, a nonzero Frobenius-killed negative H1 class and a nonzero Frobenius-killed class in H1(O\_Y). It is excluded when all global one-forms on X are closed or when Y lifts smoothly to W2.
 \end{proposition}
 
 
@@ -1279,14 +1200,14 @@ A nonzero order-p class trivial on a smooth very ample Y forces the checked dete
 \begin{proof}
 This row is an input audit and consequence, not a newly attributed manuscript claim.
 
-Exact inputs are SA14 \texttt{sections/}\allowbreak{}\texttt{K.tex}, entries K.207, K.219, K.220 and K.225, with the proofs named there in \texttt{work/}\allowbreak{}; ledger ids E:\allowbreak{}RESEARCH\_\allowbreak{}SA14\_\allowbreak{}SA19:\allowbreak{}a:\allowbreak{}determinantal, :\allowbreak{}A2V, :\allowbreak{}A2W, :\allowbreak{}A2Y. Their targeted checks are recorded in \texttt{research/}\allowbreak{}\texttt{CHECK\_}\allowbreak{}\texttt{JOURNAL.md}. In particular the leading vanishing order is \(m=pa\) with \(a\geq1\), not an arbitrarily iterable divisibility conclusion. The nonzero class \(\alpha\in H^1(Y,L^{-a})\) is killed by Frobenius. A general smooth connected member \(E\) of \(|L^a|_Y\) gives an injection \(H^1(Y,L^{-a})\to H^1(Y,\mathcal O_Y)\), because \(H^0(\mathcal O_Y)\to H^0(\mathcal O_E)\) is an isomorphism. Naturality preserves the Frobenius-killed property. Langer 2011, Corollary~11.2, p.~2116, with indices \((i,j)=(0,1)\), gives the needed negative H1 vanishing for a smooth \(W_2\) lift; \(1<\min(p,\dim Y)\) in the dimensions at issue. This verifies the exact numerical range without adding a requirement \(\dim Y<p\). None of these necessary conditions eliminates the remaining general-type fourfold region.
+Exact inputs are SA14 \texttt{sections/K.tex}, entries K.207, K.219, K.220 and K.225, with the proofs named there in \texttt{work/}; ledger ids E:RESEARCH\_SA14\_SA19:a:determinantal, :A2V, :A2W, :A2Y. Their targeted checks are recorded in \texttt{research/CHECK\_JOURNAL.md}. In particular the leading vanishing order is \(m=pa\) with \(a\geq1\), not an arbitrarily iterable divisibility conclusion. The nonzero class \(\alpha\in H^1(Y,L^{-a})\) is killed by Frobenius. A general smooth connected member \(E\) of \(|L^a|_Y\) gives an injection \(H^1(Y,L^{-a})\to H^1(Y,\mathcal O_Y)\), because \(H^0(\mathcal O_Y)\to H^0(\mathcal O_E)\) is an isomorphism. Naturality preserves the Frobenius-killed property. Langer 2011, Corollary~11.2, p.~2116, with indices \((i,j)=(0,1)\), gives the needed negative H1 vanishing for a smooth \(W_2\) lift; \(1<\min(p,\dim Y)\) in the dimensions at issue. This verifies the exact numerical range without adding a requirement \(\dim Y<p\). None of these necessary conditions eliminates the remaining general-type fourfold region.
 
 The precise prior-run statements remain credited by their existing ledger ids; Langer 2011 Corollary 11.2 supplies the published lifting input.
 
-High:\allowbreak{} hypotheses and indicated proof or counterexample checked.
+High: hypotheses and indicated proof or counterexample checked.
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[Frobenius splitting or a Witt lift removes Picard obstructions]
 \label{proposition-h0a2-1-111}
 For smooth projective X of dimension \textgreater=4 and smooth ample Y, Pic(X)-\textgreater Pic(Y) is an isomorphism when Y is Frobenius split; it is also an isomorphism when p\textgreater=3 and Y has a smooth W2 lift.
 \end{proposition}
@@ -1301,12 +1222,12 @@ Langer, Corollary~11.2, p.~2116, applied to \(Y\), its ample normal bundle and \
 
 Langer 2011 Corollary 11.2 and SGA 2 XII.3.4--3.6.
 
-High:\allowbreak{} hypotheses and indicated proof or counterexample checked.
+High: hypotheses and indicated proof or counterexample checked.
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[Lefschetz comparison forces depth two off the closed subset]
 \label{proposition-h0a2-1-122}
-For every locally noetherian pair (X,Y) satisfying Lef(X,Y), and every point x whose closure is disjoint from Y, depth O\_\allowbreak{}X,x is at least two.
+For every locally noetherian pair (X,Y) satisfying Lef(X,Y), and every point x whose closure is disjoint from Y, depth O\_X,x is at least two.
 \end{proposition}
 
 
@@ -1322,16 +1243,16 @@ Put \(Z=\overline{\{x\}}\), choose a noetherian affine open \(W\) containing \(x
 The local-cohomology localization sequence now gives
 \[H^0_{Z\cap V}(V,\mathcal O_V)=H^1_{Z\cap V}(V,\mathcal O_V)=0.\]
 The open \(W\subset V\) contains all of \(Z\cap V=Z\cap W\). Excision identifies these groups with \(H^i_{Z\cap W}(W,\mathcal O_W)\) for \(i=0,1\) (SGA~2 I.2.2, excision, and I.2, localization). On the affine noetherian scheme \(W=\operatorname{Spec}B\) these are the ordinary local-cohomology modules for the ideal defining \(Z\cap W\). Localizing at the prime of \(x\) gives \(H^0_{\mathfrak m_x}(\mathcal O_{X,x})=H^1_{\mathfrak m_x}(\mathcal O_{X,x})=0\). The local-cohomology depth criterion SGA~2 III.3.3, with definitions III.2.3 and III.2.8, yields the asserted depth at least two.
-The argument uses the full neighborhood quantifier in Lef, not an extension of a bundle from \(W\) to \(X\). It therefore applies to every locally noetherian \(X\) in the stated question. A second check starts with \(V-(Z\cap V)=U\):\allowbreak{} this equality validates localization; \(W\) contains the entire removed support in \(V\), validating excision; and its ideal at \(x\) has radical \(\mathfrak m_x\), validating the final depth calculation. No quasi-projectivity is used.
+The argument uses the full neighborhood quantifier in Lef, not an extension of a bundle from \(W\) to \(X\). It therefore applies to every locally noetherian \(X\) in the stated question. A second check starts with \(V-(Z\cap V)=U\): this equality validates localization; \(W\) contains the entire removed support in \(V\), validating excision; and its ideal at \(x\) has radical \(\mathfrak m_x\), validating the final depth calculation. No quasi-projectivity is used.
 
 SGA 2 I.2.2 supplies excision and III.3.3 the depth criterion (definitions III.2.3 and III.2.8); the direct neighborhood argument here resolves the manuscript question in its full Lef sense.
 
-High:\allowbreak{} the complete localization/\allowbreak{}excision proof and a second hypothesis-first check are recorded.
+High: the complete localization/excision proof and a second hypothesis-first check are recorded.
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[Quasi-projective specialization of the Lefschetz depth bound]
 \label{proposition-h0a2-1-129}
-For noetherian quasi-projective X with Lef(X,Y), every x with closure disjoint from Y has depth O\_\allowbreak{}X,x\textgreater=2.
+For noetherian quasi-projective X with Lef(X,Y), every x with closure disjoint from Y has depth O\_X,x\textgreater=2.
 \end{proposition}
 
 
@@ -1343,11 +1264,11 @@ This is a special case of Lemma \ref{dualizing-lemma-depth}.
 \begin{proof}
 The quasi-projective hypothesis is stated in this precise version; the unrestricted question remains H0A2.1.122.
 
-Let \(Z=\overline{\{x\}}\) be disjoint from \(Y\) and \(U=X-Z\). Lef gives \(H^0(X,L^m)\simeq H^0(U,L^m)\) for every twist, by comparison with the same formal completion. It also gives injectivity \(H^1(X,L^m)\to H^1(U,L^m)\):\allowbreak{} weak \(LG\) gives injectivity into the formal H1 by H0A2.1.85, and that map factors through \(U\). The localization sequence therefore gives \(H_Z^0(X,L^m)=H_Z^1(X,L^m)=0\) for all integers \(m\). The spectral sequence of sheaf local cohomology first shows \(\mathcal H_Z^0(\mathcal O_X)=0\):\allowbreak{} a nonzero quasi-coherent subsheaf has a coherent subsheaf with a nonzero section after a positive ample twist. With that sheaf zero, the same argument and the low-degree spectral sequence give \(\mathcal H_Z^1(\mathcal O_X)=0\). The local-cohomology characterization of depth, SGA~2 III.3.3 (definitions III.2.3 and III.2.8), now gives depth at least two at every point of \(Z\), in particular at \(x\). Every passage uses an explicit localization or twisting map; no unrestricted resolution property is presumed.
+Let \(Z=\overline{\{x\}}\) be disjoint from \(Y\) and \(U=X-Z\). Lef gives \(H^0(X,L^m)\simeq H^0(U,L^m)\) for every twist, by comparison with the same formal completion. It also gives injectivity \(H^1(X,L^m)\to H^1(U,L^m)\): weak \(LG\) gives injectivity into the formal H1 by H0A2.1.85, and that map factors through \(U\). The localization sequence therefore gives \(H_Z^0(X,L^m)=H_Z^1(X,L^m)=0\) for all integers \(m\). The spectral sequence of sheaf local cohomology first shows \(\mathcal H_Z^0(\mathcal O_X)=0\): a nonzero quasi-coherent subsheaf has a coherent subsheaf with a nonzero section after a positive ample twist. With that sheaf zero, the same argument and the low-degree spectral sequence give \(\mathcal H_Z^1(\mathcal O_X)=0\). The local-cohomology characterization of depth, SGA~2 III.3.3 (definitions III.2.3 and III.2.8), now gives depth at least two at every point of \(Z\), in particular at \(x\). Every passage uses an explicit localization or twisting map; no unrestricted resolution property is presumed.
 
 SGA 2 III.2.3, III.2.8 and the Lef definition X.2.1.
 
-High:\allowbreak{} hypotheses and indicated proof or counterexample checked.
+High: hypotheses and indicated proof or counterexample checked.
 \end{proof}
 
 \section{primitive signs, special axes, and the 1964 programme}
@@ -1443,6 +1364,8 @@ everywhere. Their restrictions have the required classes.
 
 \begin{theorem}[Restricted relative analytic effectivity]
 \label{theorem-thm-relative-cohesive-effectivity}
+\emph{In its source, before it:} Assume that it defines an integrable family \(X_S\to S\) of complex tori.
+
 Suppose that a smooth-coefficient formal series
 \(\widehat a\in\mathfrak m L^1[[t_1,\ldots,t_m]]\) satisfies
 \begin{equation}
@@ -1820,11 +1743,18 @@ Artin level and is the identity on the central fibre, so it
 preserves the indicated derived isomorphism class and marking.
 \end{proof}
 
-\section{inertia characters, Frobenius ranks, good reduction, PD triples and their automorphisms}
-\label{section-inertia-characters-frobenius-ranks-good--6}
+\section{Divided-power triples, inertia characters and Frobenius monodromy}
+\label{section-divided-power-triples-inertia-characters-6}
 
-\begin{proposition}[C-RD3: nilpotent invariance when $p$ is locally nilpotent]
+\noindent
+Results library, Chapter 229. This chapter relates divided-power triples, finite-level inertia characters of Barsotti–Tate groups, and Frobenius unit local systems in positive characteristic. The exact three-power elliptic range is given in 229.167 and the minimal-cyclotomic comparison bound in 229.324, alongside higher-ramification constructions and obstructions. Hypersurface monodromy appears in 229.176 and 229.186, while 229.330, 229.335, 229.546, 229.554 and 229.762 treat surface ranks and full images in the specified polarization families. The proofs use the source Fontaine comparison dictionary, generic-Hom bounds of Bondarko (2006), Tate torsion uniformization (1995), and the transvection classification of Kantor–Seress (2001), with precise source locators retained in the affected units. The chapter extends the Stacks project chapters Commutative Algebra, Divided Power Algebra, Crystalline Cohomology, Étale Cohomology, Fundamental Groups of Schemes, Algebraic Curves, Varieties, More on Morphisms and Duality for Schemes through the particular tag inputs recorded in its rows. Its cross-references continue the library companion results; source dependencies outside this package are explicitly marked. The missing initial B.4 comparison class, absent certificate artifacts and the explicit arbitrary-field projection fault in 229.161 are recorded at their affected statements.
+
+\begin{proposition}[Nilpotent invariance of the abelian-scheme and p-divisible-group gluing functor]
 \label{proposition-prop-c-rd3}
+The triple consists of an abelian scheme \(A_U\) over \(U\), a \(p\)-divisible group \(M\) over \(S\), and an identification \(\varphi:A_U[p^\infty]\simeq M|_U\). The functor \(F_S\) sends an abelian scheme \(A/S\) to its restriction, its \(p\)-divisible group and their canonical identification; morphisms of triples respect that identification. These are the objects and identifications used explicitly in the proof.
+
+Source-authored status: Proved.
+
 Let \(S\) be locally noetherian, suppose \(p\) is locally nilpotent on \(S\), and
 let \(U\subset S\) be open. Write \(S_0=S_{\mathrm{red}}\) and
 \(U_0=U\times_SS_0\). A triple \((A_U,M,\varphi)\) lies in the essential image
@@ -1849,8 +1779,12 @@ using full faithfulness of \(F_{S_0}\) and then apply full faithfulness of
 Serre--Tate. This proves every assertion.
 \end{proof}
 
-\begin{proposition}[C-RD5: an explicit failure of 100:3(2)]
+\begin{proposition}[A characteristic-zero infinitesimal obstruction to abelian-scheme gluing]
 \label{proposition-prop-c-rd5}
+The triple uses the gluing convention of unit 15: an abelian scheme over \(U\), a \(5\)-divisible group over \(S\), and their specified identification on \(U\). Here \(D(5)\) is the locus where \(5\) is invertible, and reduction means reduction modulo \(\epsilon\).
+
+Source-authored status: Proved counterexample; R4 rechecked.
+
 Let
 \[S=\operatorname{Spec}\mathbf Z_5[\epsilon]/(\epsilon^2),\quad U=D(5),
  \quad E/\mathbf Z_5:\ y^2=x^3+x+1.\]
@@ -1887,8 +1821,12 @@ isomorphism between these two characteristic-zero infinitesimal
 abelian-scheme deformations.
 \end{proof}
 
-\begin{theorem}[C-RD6: the normal case]
+\begin{theorem}[Normal-base extension for abelian-scheme and p-divisible-group triples]
 \label{theorem-thm-c-rd6}
+The functor is the triple functor of unit 15: \(A/S\) maps to \((A|_U,A[p^\infty],\varphi)\) with its canonical identification; a target triple specifies an abelian scheme on \(U\), a \(p\)-divisible group on \(S\), and their identification over \(U\). The present theorem has its own normal-base and missing-locus hypotheses, exactly as stated below.
+
+Source-authored status: Proved by the checked normal-base extension theorem.
+
 Let \(S\) be a locally noetherian normal scheme, let \(U\subset S\) be a dense
 open, and suppose every point of \(S\setminus U\) has residue
 characteristic \(p\). The functor \(F\) of Part C is an equivalence.
@@ -1936,8 +1874,12 @@ normalization issue that cannot be omitted by imposing an unstated
 excellence assumption.
 \end{proof}
 
-\begin{theorem}[C-RD11: the reduced assertion fails without finite normalization]
+\begin{theorem}[Failure of abelian-scheme and Barsotti–Tate gluing over a reduced nonnormal local base]
 \label{theorem-thm-c-rd11}
+The functor \(F\) sends an abelian scheme over \(S\) to its restriction on \(U\), its p-divisible group over \(S\), and their canonical identification on \(U\). Its target consists of such compatible triples. In this construction \(S=\operatorname{Spec}R\), \(U=D(5)=\operatorname{Spec}F\), and the compatible isomorphism on \(U\) is part of the triple, even though the elliptic curve itself has a good model over \(R\).
+
+Source-authored status: Proved; independent audit of the construction recorded.
+
 There is a reduced, one-dimensional, geometrically unibranch,
 noetherian local domain \(R\) of mixed characteristic \((0,5)\), with
 nonfinite normalization, for which hypotheses a) and b) of 100:3
@@ -2029,8 +1971,12 @@ BT deformations are identified with the same constant group
 therefore be \(t\). This contradicts \(j(A\bmod5)=t+\epsilon\).
 \end{proof}
 
-\begin{theorem}[C-RD12: exact nilpotent correction to the extension assertion]
+\begin{theorem}[A punctured-completion criterion for nilpotent lifting of a fixed abelian–BT triple]
 \label{theorem-thm-c-rd12}
+The triple consists of an abelian scheme \(A_U/U\), a p-divisible group \(M/S\), and the specified isomorphism \(\varphi:A_U[p^\infty]\simeq M|_U\). A realization includes these identifications and the prescribed reduction \(A_0\). Completion is I-adic for the explicitly chosen finitely generated ideal containing \(p\).
+
+Source-authored status: Proved; independently audited against the original sources.
+
 Let \(S\) be locally noetherian, let \(T\subset V(p)\) be closed, and put
 \(U=S\setminus T\). Let \(S_0\hookrightarrow S\) be a nilpotent closed
 immersion. Fix a triple \((A_U,M,\varphi)\) as in C.1 and a specified
@@ -2106,8 +2052,12 @@ At each stage the two prescribed restrictions are the reductions of
 differences. This proves sufficiency globally.
 \end{proof}
 
-\begin{lemma}[C-RD14: the exact elliptic criterion]
+\begin{lemma}[The elliptic punctured-completion extension criterion]
 \label{lemma-cor-c-rd14}
+The triple consists of \(A_U/U\), the height-two p-divisible group M on the base, and their specified comparison on U, as in unit 125. The symbols \(T_r\), affine completions \(\widehat V_i\) and overlap maps refer to the source's chosen Serre--Tate tower. All overlap isomorphisms must be actual elliptic-scheme isomorphisms compatible with the specified BT data and reduction.
+
+Source-authored status: Proved; independent root audit passed.
+
 Suppose \(A_U\) has relative dimension one and \(M\) has height two. In Theorem~[thm:C-RD13], conditions 2 and 4 may be
 removed. More explicitly, choose an elliptic scheme \(A_1/T_1\) with
 \(A_1[p^\infty]\simeq M_{T_1}\). On each affine completion the
@@ -2153,120 +2103,17 @@ structure, BT identification and global gluing follow as in the
 proof of Theorem~[thm:C-RD13]. Necessity remains restriction.
 \end{proof}
 
-\section{Local families and formal extension of abelian schemes, after Grothendieck and Moret–Bailly}
-\label{section-local-families-and-formal-extension-of-a-7}
+\section{Picard groups, generalized Jacobians and local fundamental groups}
+\label{section-picard-groups-generalized-jacobians-and--7}
 
-\begin{theorem}[Formal models and compatible open charts]
-\label{theorem-thm-formal}
-The triple [eq:triple] is realizable if and only if the following data exist.
+\noindent
+Results library, Chapter 385. This chapter studies hyperplane Picard comparison, generalized Jacobians, residual endomorphism algebras and local surface fundamental groups. Results 385.5 and 385.27 give higher-extension vanishing in Serre's proalgebraic category and on the perfect étale site; 385.20 gives Picard invariance under completion with finite-length first cohomology. The surface presentations 385.10 and 385.32 allow arbitrary jointly continuous complete topology, while the all-dimensional theorem 385.46 requires a basis of open left ideals. The local-group results retain their specific pro-p, tame and metabelian hypotheses, and 385.68 remains a conditional degree-linear tame-generator criterion. The arguments use Serre (1960), SGA 2, SGA 3, SGA 6, Suzuki (2023), and the cited refined-Swan results of Krishna–Majumder (2026) and Kato–Saito (2019). Related Stacks chapters are Algebraic and Formal Geometry, Dualizing Complexes, Étale Cohomology, Fundamental Groups of Schemes, and Picard Schemes of Curves; the verified tags here support individual proof steps. The chapter continues the dossiers in chapters 0181 and 0324, has complementary conductor statements in chapter 0378, and is continued by the reorganized results in chapters 0390 and 0396.
 
-\begin{enumerate}
-\item
-  An abelian scheme \(A_1/T_1\) with an isomorphism \(A_1[p^\infty]\simeq M_{T_1}\). Let \((A_r)_{r\geq1}\) be its compatible Serre--Tate liftings to \(T_r\) with the prescribed groups \(M_{T_r}\).
-\item
-  An affine cover \(S=\bigcup_i V_i\), where \(V_i=\operatorname{Spec}R_i\), and an abelian scheme \(B_i\) over \(\widehat V_i=\operatorname{Spec}\widehat{R_i}_{I_i}\), where \(I_i=\mathcal I(V_i)\), whose reductions are the specified \(A_r|_{T_r\cap V_i}\). The compatible formal group identifications then give a unique isomorphism
-  \[\widehat\eta_i:B_i[p^\infty]\xrightarrow{\sim}M_{\widehat V_i}.\]
-\item
-  Writing \(\widehat U_i=\widehat V_i\times_S U\), an isomorphism of abelian schemes
-  \begin{equation}
-   \beta_i:B_i|_{\widehat U_i}\xrightarrow{\sim}A_U|_{\widehat U_i}
-  \end{equation}
-  whose induced map on \(p\)-divisible groups is \(\varphi\widehat\eta_i\).
-\item
-  Finite open covers \(B_i=\bigcup_a W_{ia}\) and \(A_U|_{U\cap V_i}=\bigcup_a Z_{ia}\) with the same index set, such that \(W_{ia}\to\widehat V_i\) and \(Z_{ia}\to U\cap V_i\) are quasi-affine and \(\beta_i\) identifies their restrictions to \(\widehat U_i\). Empty members are allowed.
-\end{enumerate}
-
-Existence for one choice of ideal and affine cover is equivalent to existence for every choice. No excellence or normalization hypothesis is required.
-\end{theorem}
-
-
-\begin{proof}
-Suppose first that a realization \(A/S\) exists. Its restrictions give \(A_1\), the formal tower and the algebraizations \(B_i\). Its restriction to the punctured completions gives \(\beta_i\). On each affine base \(V_i\), choose a finite affine open cover of \(A|_{V_i}\) and restrict it to \(\widehat V_i\) and \(U\cap V_i\). These restrictions are affine over their respective bases and give condition~4. This also proves necessity for any choice of ideal and affine cover.
-
-Conversely, fix \(i\) and abbreviate the open-completion pair by \((U,\widehat V,\widehat U)\) over \(V_i\). Moret--Bailly's Theorem~1.1 [MoretBailly, p.~565] gives an equivalence for quasi-affine schemes on this pair. Thus each identified pair \((Z_{ia},W_{ia})\) glues to a quasi-affine scheme \(Q_{ia}/V_i\).
-
-Intersections of two quasi-affine open subschemes in a separated scheme are quasi-affine. Apply the same equivalence to \(Z_{ia}\cap Z_{ib}\) and \(W_{ia}\cap W_{ib}\). Their maps to the corresponding \(Q_{ia}\) and \(Q_{ib}\) are open immersions, since this may be checked after the faithfully flat cover \(U\amalg\widehat V\to V_i\). Full faithfulness gives the usual symmetry and triple-overlap identities. Hence the \(Q_{ia}\) glue along these open subschemes to a scheme \(A_i/V_i\). Its restrictions are \(A_U|_U\) and \(B_i\).
-
-Properness, smoothness and finite presentation are fpqc-local on the base, so they hold for \(A_i\). The identity, multiplication and inverse maps glue by Moret--Bailly's full faithfulness for schemes, applied also to products. Their identities hold after the cover and hence globally. The fibres are geometrically connected because this holds after a faithfully flat field extension. Thus \(A_i\) is an abelian scheme.
-
-The prescribed comparisons of the finite locally free group schemes \(A_i[p^n]\) and \(M[p^n]\) agree on \(\widehat U\) by condition~3. The quasi-coherent gluing equivalence [eq:module-patching] glues their Hopf algebras and the isomorphisms, compatibly in \(n\). Hence \(A_i[p^\infty]\simeq M|_{V_i}\) with the required open identification.
-
-It remains to glue in the base index \(i\). Let \(V\subset V_i\cap V_j\) be affine and complete it along \(\mathcal I|_V\). The completions of \(A_i|_V\) and \(A_j|_V\) have canonically isomorphic reductions at every level: both realize the specified Serre--Tate tower. Proper formal full faithfulness [EGAIII, Theorem~5.4.1, pp.~156--157] gives a unique isomorphism on this completion, with its group structure and torsion comparison. On \(U\cap V\), use their given identifications with \(A_U\). On the punctured completion these two isomorphisms agree by faithfulness of \(A\mapsto A[p^\infty]\). Moret--Bailly's full faithfulness glues them over \(V\). These comparisons are unique, agree on smaller affine opens, and satisfy the cocycle identity. The \(A_i\) therefore glue to the desired \(A/S\).
-
-Once a realization exists, the necessity argument applies to every ideal and every affine cover. This proves the last assertion.
-\end{proof}
-
-\begin{theorem}[A prescribed nilpotent reduction]
-\label{theorem-thm-nilpotent}
-Let \(S_0\hookrightarrow S\) be a nilpotent closed immersion, and suppose a realization \(A_0/S_0\) of the reduced triple has been specified. On each affine \(V=\operatorname{Spec}R\subset S\), choose an ideal \(I\) containing \(p\) with \(V(I)=T\cap V\). Over \(\widehat V=\operatorname{Spec}\widehat R_I\) there is a unique abelian scheme \(\widehat A\) lifting the specified \(A_0\) with the prescribed group \(M_{\widehat V}\), up to the unique isomorphism respecting both comparisons.
-
-The triple is realizable over \(S\), inducing this \(A_0\), if and only if, on an affine cover, there is an isomorphism
-\[\widehat A|_{\widehat U}\simeq A_U|_{\widehat U},\qquad
- \widehat U=\widehat V\times_S U,\]
-inducing the specified reduction and \(p\)-divisible-group comparisons. No polarization or additional algebraization hypothesis is needed.
-\end{theorem}
-
-
-\begin{proof}
-The completion lifting exists and is unique by Lemma~\ref{lemma-lem-complete}. Necessity of the overlap isomorphism follows by completing a realization.
-
-For sufficiency work first on an affine \(V=\operatorname{Spec}R\) and assume the ideal \(J\) of \(S_0\) is square-zero. Choose an abelian-scheme lifting \(B/R\) of \(A_0\), using Messing's lemma. Relative to \(B|_U\), the given \(A_U\) is represented by a difference section \(d_U\) of the deformation module \(\mathcal F\) in [eq:deformation]. Relative to \(B_{\widehat R_I}\), the canonical completed lifting \(\widehat A\) is represented by a section \(d_\wedge\) of \(\mathcal F_{\widehat R_I}\). The assumed overlap isomorphism respects the reductions, so the two sections agree on \(U^\wedge\). By [eq:module-patching] they come from \(d\in\Gamma(V,\mathcal F)\). Translate \(B\) by \(d\) to obtain an abelian scheme \(A/V\) whose open and completed restrictions are the required ones.
-
-The prescribed isomorphism \(A[p^\infty]\simeq M\) glues as well. At each finite level the coordinate algebras are finite locally free; their comparison on \(U\) and \(V^\wedge\) agrees on \(U^\wedge\). Full faithfulness in [eq:module-patching] glues the algebra maps and their inverses. It also glues the Hopf-algebra identities and compatibility in the level. The resulting group isomorphism has the specified reduction and induces \(\varphi\).
-
-For a general nilpotent \(J\), use successive square-zero quotients. At each stage the prescribed completed lifting is the unique one in Lemma~\ref{lemma-lem-complete}; hence the overlap comparisons descend compatibly to the quotient and lift at the next step. This proves existence on each affine open.
-
-To glue affine realizations, compare them on an affine open inside their intersection. Their restrictions to \(U\) coincide. On its completion they are the unique liftings of the same reduced abelian scheme with the same group, so they have a unique comparison respecting these data. The two comparisons agree on the punctured completion: they have the same map on \(p\)-divisible groups, and the functor from abelian schemes to \(p\)-divisible groups is faithful. Moret--Bailly's full faithfulness for schemes [MoretBailly, Theorem~1.2, p.~565] glues the comparison. Uniqueness gives the cocycle identity. The realizations therefore glue on \(S\) and induce the specified \(A_0\).
-\end{proof}
-
-\begin{lemma}
-\label{lemma-lem-complete}
-Let \(R\) be noetherian and \(p\)-adically complete, with \(p\) in its Jacobson radical. Let \(J\subset R\) be nilpotent and put \(R_0=R/J\). Given an abelian scheme \(A_0/R_0\), a \(p\)-divisible group \(M/R\), and an isomorphism \(A_0[p^\infty]\simeq M_{R_0}\), there exists an abelian scheme \(A/R\) with these prescribed comparisons. It is unique up to the unique isomorphism respecting them.
-\end{lemma}
-
-
-\begin{proof}
-Induct on the nilpotence exponent, reducing first to \(J^2=0\). By Messing's lifting lemma there is an abelian scheme \(B/R\) lifting \(A_0\). For each \(n\geq1\), Serre--Tate theory over \(R/p^nR\) gives a lifting \(C_n\) of
-\(A_0\bmod p^n\) with group \(M\bmod p^n\). These liftings and their group identifications are compatible, uniquely with their fixed reductions.
-
-Let
-\[J_n=J/(J\cap p^nR),\qquad
- P=\operatorname{Lie}(A_0)\otimes_{R_0}\operatorname{Lie}(A_0^\vee),\qquad F=P\otimes_{R_0}J.\]
-The difference between \(C_n\) and \(B\bmod p^n\) is an element
-\(d_n\in P\otimes_{R_0}J_n\), by [eq:deformation]. These elements are compatible. Since \(P\) is finite projective and \(J\) is finite, completeness and Artin--Rees give
-\[F\xrightarrow{\sim}\varprojlim_n P\otimes_{R_0}J_n.\]
-Indeed the filtration \(J\cap p^nR\) is cofinal with the \(p\)-adic filtration of \(J\), and every finite module over a complete noetherian ring is complete. Let \(d\in F\) lift the \(d_n\), and translate the lifting \(B\) by \(d\). This is an abelian scheme \(A/R\), by the deformation torsor, whose reductions are the \(C_n\) with their given identifications.
-
-For fixed \(r\), the coordinate modules of \(A[p^r]\) and \(M[p^r]\) are finite projective over \(R\). Their compatible isomorphisms modulo every \(p^n\) therefore lift uniquely to an isomorphism over \(R\). Completeness also preserves multiplication, comultiplication and the transition maps in \(r\). Thus \(A[p^\infty]\simeq M\) with the specified reduction.
-
-If two liftings are given, Serre--Tate theory supplies compatible isomorphisms between their reductions modulo all \(p^n\). Proper formal full faithfulness [EGAIII, Theorem~5.4.1, pp.~156--157] algebraizes them to a unique isomorphism. Its group structure and compatibility with \(M\) follow from the same full faithfulness and from finite-module completeness. For a higher nilpotence exponent, apply the square-zero case successively to the quotients by powers of \(J\). These quotients remain noetherian and \(p\)-adically complete.
-\end{proof}
-
-\section{Grothendieck's Picard and Jacobian dossiers}
-\label{section-grothendieck-s-picard-and-jacobian-dossi-8}
-
-\begin{theorem}[A4: exact finite description; Proved]
+\begin{theorem}[Finite multiplicative obstruction to hyperplane Picard comparison]
 \label{theorem-a-finite}
-Suppose \(\dim X=n\geq4\). Choose \(N\geq0\) such that
-\[H^i(Y,L^{-m}|_Y)=0\qquad(i=1,2;\ m>N).\]
-Such an \(N\) exists. On the topological space \(Y\) put
-\[U_N=\ker(\mathcal O_{Y_N}^{\times}\longrightarrow\mathcal O_Y^{\times})
-     =1+I/I^{N+1}.\]
-For \(N=0\) this is the zero group sheaf. Restriction gives a canonical
-identification \(\mathop{\mathrm{Pic}}(X)\simeq\mathop{\mathrm{Pic}}(Y_N)\) and an exact sequence
-\begin{equation}
- 0\longrightarrow H^1(Y,U_N)\longrightarrow\mathop{\mathrm{Pic}}(X)
- \longrightarrow\mathop{\mathrm{Pic}}(Y)\xrightarrow{\delta_N}H^2(Y,U_N).
-\end{equation}
-Consequently the complete answers for this particular pair are
-\[\ker(\mathop{\mathrm{Pic}}(X)\to\mathop{\mathrm{Pic}}(Y))=H^1(Y,U_N),\qquad
- \operatorname{coker}(\mathop{\mathrm{Pic}}(X)\to\mathop{\mathrm{Pic}}(Y))=\operatorname{im}(\delta_N).\]
-The sheaf \(U_N\), with its actual multiplication, has the filtration
-\[U_N^{(m)}=1+I^m/I^{N+1},\qquad
- U_N^{(m)}/U_N^{(m+1)}\simeq L^{-m}|_Y\quad(1\leq m\leq N).\]
-Thus a finite tower with the additive layers of R4 determines both groups
-and all obstruction maps. Replacing this tower by the direct sum of the
-cohomology of its layers is not justified.
+Let \(k\) be an algebraically closed field, let \(X/k\) be a smooth projective integral variety of dimension \(n\), let \(L\) be a very ample line bundle, and let \(Y\in|L|\) be a smooth hyperplane section. Put \(I=\mathcal O_X(-Y)=L^{-1}\) and \(Y_N=V(I^{N+1})\). Suppose \(n\geq4\). Choose \(N\geq0\) such that \(H^i(Y,L^{-m}|_Y)=0\) for \(i=1,2\) and all \(m>N\); such \(N\) exists. Let \(U_N=\ker(\mathcal O_{Y_N}^{\times}\to\mathcal O_Y^{\times})=1+I/I^{N+1}\), the multiplicative sheaf on \(Y\), with \(U_0=0\). There is an isomorphism \(\operatorname{Pic}(X)\simeq\operatorname{Pic}(Y_N)\) and an exact sequence
+\[0\longrightarrow H^1(Y,U_N)\longrightarrow\operatorname{Pic}(X)\longrightarrow\operatorname{Pic}(Y)\xrightarrow{\delta_N}H^2(Y,U_N).\]
+Hence the restriction kernel is \(H^1(Y,U_N)\) and its cokernel is \(\operatorname{im}\delta_N\). The filtration \(1+I^m/I^{N+1}\) of \(U_N\) has successive quotients \(L^{-m}|_Y\) for \(1\leq m\leq N\); \(U_N\) is the actual multiplicative sheaf, not the direct sum of these quotients.
 \end{theorem}
 
 
@@ -2275,7 +2122,7 @@ This is a special case of \ref{more-morphisms-lemma-picard-group-first-order-thi
 
 \begin{proof}
 We first check algebraization. The effective Lefschetz theorem
-[SGA2, Expos\'e XII, Corollary 3.4, pp.~119--120] applies: closed
+[SGA2, Exposé XII, Corollary 3.4, pp.~119--120] applies: closed
 points of \(Y\) have depth \(n-1\geq2\), those of \(X\) have depth \(n\geq3\),
 and \(Y\) is an effective ample Cartier divisor. Every line bundle on
 \(\widehat X_Y\) algebraizes on an open neighborhood \(V\) of \(Y\);
@@ -2289,7 +2136,7 @@ to \(X\), by local factoriality. We obtain
  \mathop{\mathrm{Pic}}(X)\simeq\mathop{\mathrm{Pic}}(\widehat X_Y).
 \end{equation}
 
-By [SGA2, Expos\'e XII, Corollary 3.5, p.~120], \(Y\) is connected.
+By [SGA2, Exposé XII, Corollary 3.5, p.~120], \(Y\) is connected.
 Hence \(H^0(Y,\mathcal O_Y)=k\). The anti-ample sheaves \(L^{-m}|_Y\) have no
 nonzero section for \(m>0\). Induction using
 \(0\to L^{-m}|_Y\to\mathcal O_{Y_m}\to\mathcal O_{Y_{m-1}}\to0\) gives
@@ -2319,17 +2166,9 @@ gives the stated filtration. These are the actual restriction maps of
 the given thickening, so no extension or obstruction has been discarded.
 \end{proof}
 
-\begin{theorem}
+\begin{theorem}[Picard invariance under completion with finite-length first cohomology]
 \label{theorem-c2-g}
-\textit{Theorem C2.G.}
-
-Let \(A\) be an excellent henselian local ring, \(f:X\to\operatorname{Spec}A\)
-a proper morphism, and suppose \(H^1(X,\mathcal O_X)\) has finite length.
-Then
-\[\operatorname{Pic}(X)\xrightarrow{\sim}
- \operatorname{Pic}(X_{\widehat A}).                 \qquad(\text{C2.G.1})\]
-In particular this includes every henselization in Part C, in positive,
-zero, and mixed characteristic, without assuming \(X/A\) flat.
+Let \((A,\mathfrak m)\) be an excellent henselian local ring, let \(\widehat A\) be its \(\mathfrak m\)-adic completion, and let \(f:X\to\operatorname{Spec}A\) be proper. If \(H^1(X,\mathcal O_X)\) has finite length over \(A\), then \(\operatorname{Pic}(X)\longrightarrow\operatorname{Pic}(X\times_A\operatorname{Spec}\widehat A)\) is an isomorphism. This applies in positive, zero and mixed characteristic, including henselizations, and requires neither flatness of \(X/A\) nor finite length of \(H^2(X,\mathcal O_X)\).
 \end{theorem}
 
 
@@ -2446,12 +2285,9 @@ then gives algebraization in that case, and (C2.G.3) gives it in general.
 Together with injectivity, this proves (C2.G.1).
 \end{proof}
 
-\begin{lemma}[A4b: bounded finite $p$-groups; Proved]
+\begin{lemma}[Bounded finite p-primary hyperplane Picard obstructions]
 \label{lemma-a-pgroups}
-In characteristic \(p>0\), for \(n\geq4\), both groups in
-Statement~\ref{theorem-a-finite} are finite and killed by \(p^e\) whenever
-\(p^e\geq N+1\). For \(n=3\) the kernel is still finite and killed by a
-power of \(p\).
+Let \(k\) be an algebraically closed field, let \(X/k\) be a smooth projective integral variety of dimension \(n\), let \(L\) be a very ample line bundle, and let \(Y\in|L|\) be a smooth hyperplane section. Put \(I=\mathcal O_X(-Y)=L^{-1}\) and \(Y_N=V(I^{N+1})\). Suppose \(\operatorname{char}k=p>0\). If \(n\geq4\), choose \(N\geq0\) with \(H^i(Y,L^{-m}|_Y)=0\) for \(i=1,2\) and \(m>N\). Both the kernel and cokernel of \(\operatorname{Pic}(X)\to\operatorname{Pic}(Y)\) are finite and are killed by \(p^e\) whenever \(p^e\geq N+1\). For \(n=3\) the kernel is still finite and killed by a power of \(p\); one may choose \(N\) with \(H^1(Y,L^{-m}|_Y)=0\) for all \(m>N\) and any \(p^e\geq N+1\).
 \end{lemma}
 
 
@@ -2477,11 +2313,9 @@ the exponent and finiteness arguments apply unchanged. No surjectivity
 of the transitions has been asserted in dimension three.
 \end{proof}
 
-\begin{lemma}[A4c: vanishing criterion; Known, hypotheses checked]
+\begin{lemma}[Negative-twist criterion for hyperplane Picard comparison]
 \label{lemma-a-vanishing}
-If \(n\geq3\) and \(H^1(Y,L^{-m}|_Y)=0\) for all \(m>0\), restriction
-\(\mathop{\mathrm{Pic}}(X)\to\mathop{\mathrm{Pic}}(Y)\) is injective. If \(n\geq4\) and also all the
-groups \(H^2(Y,L^{-m}|_Y)\) vanish, restriction is an isomorphism.
+Let \(k\) be an algebraically closed field, let \(X/k\) be a smooth projective integral variety of dimension \(n\), let \(L\) be a very ample line bundle, and let \(Y\in|L|\) be a smooth hyperplane section. Put \(I=\mathcal O_X(-Y)=L^{-1}\) and \(Y_N=V(I^{N+1})\). If \(n\geq3\) and \(H^1(Y,L^{-m}|_Y)=0\) for every \(m>0\), restriction \(\operatorname{Pic}(X)\to\operatorname{Pic}(Y)\) is injective. If \(n\geq4\) and also \(H^2(Y,L^{-m}|_Y)=0\) for every \(m>0\), restriction is an isomorphism.
 \end{lemma}
 
 
@@ -2491,16 +2325,14 @@ This is a special case of \ref{more-morphisms-lemma-picard-group-first-order-thi
 \begin{proof}
 Each transition in [a:layer] is injective in the first case and an
 isomorphism in the second; we use [a:formal]. This also checks
-the smooth case of [SGA2, Expos\'e XII, Corollary 3.6, p.~121]:
+the smooth case of [SGA2, Exposé XII, Corollary 3.6, p.~121]:
 its local depth and parafactoriality conditions follow from regularity.
 The vanishing assumptions are absent from the unrestricted question A1.
 \end{proof}
 
-\begin{proposition}[A1r: reduction to fourfolds; Proved]
+\begin{proposition}[Reduction of the universal hyperplane Picard assertion to dimension four]
 \label{proposition-a-fourfold}
-The universal assertion A1 is equivalent to its dimension-four case.
-A failure of injectivity in any dimension \(n\geq4\) also gives one in
-dimension four.
+For algebraically closed fields \(k\), smooth projective integral varieties \(X/k\), very ample \(L\) and smooth \(Y\in|L|\), consider the universal assertion that \(\operatorname{Pic}(X)\to\operatorname{Pic}(Y)\) is an isomorphism whenever \(\dim X\geq4\). This assertion is equivalent to its dimension-four case. Any failure of injectivity in dimension \(n\geq4\) also produces a failure in dimension four; the successive auxiliary high-degree smooth cuts preserve both kernel and cokernel, and the final hyperplane remains a member of the restriction of the original \(L\).
 \end{proposition}
 
 
@@ -2518,7 +2350,7 @@ gives both vanishings on \(Y\cap D\) for its normal powers in \(Y\).
 Corollary~\ref{lemma-a-vanishing} gives vertical isomorphisms in
 \[\begin{matrix}
  \mathop{\mathrm{Pic}}(X)&\longrightarrow&\mathop{\mathrm{Pic}}(Y)\\
- \big\downarrow\wr&&\big\downarrow\wr\\
+ \big\downarrow{\scriptstyle\cong}&&\big\downarrow{\scriptstyle\cong}\\
  \mathop{\mathrm{Pic}}(D)&\longrightarrow&\mathop{\mathrm{Pic}}(Y\cap D).
  \end{matrix}\]
 Here \(Y\cap D\) is a smooth hyperplane for \(L|_D\), the restriction of the
@@ -2526,10 +2358,9 @@ Here \(Y\cap D\) is a smooth hyperplane for \(L|_D\), the restriction of the
 Both rows have the same kernel and cokernel. Iteration proves the claim.
 \end{proof}
 
-\begin{proposition}[A2b: dimension two fails; Proved]
+\begin{proposition}[A noninjective hyperplane Picard restriction on a surface]
 \label{proposition-a-segre}
-In every characteristic, a smooth hyperplane section of a smooth
-projective surface can have a nonzero restriction kernel.
+Over every algebraically closed field, let \(X=\mathbf P^1\times\mathbf P^1\) with its Segre embedding and \(L=\mathcal O(1,1)\). The diagonal \(Y\), cut out by \(x_0y_1-x_1y_0=0\), is a smooth hyperplane section in every characteristic. Restriction \(\operatorname{Pic}(X)=\mathbf Z^2\to\operatorname{Pic}(Y)=\mathbf Z\) is \((a,b)\mapsto a+b\) and has nonzero kernel \(\mathbf Z(1,-1)\). Thus a universal smooth-hyperplane injectivity threshold, if it exists, is at least three.
 \end{proposition}
 
 
@@ -2546,11 +2377,9 @@ exists, is at least three. No dimension-three or dimension-four
 injectivity assertion follows from this example.
 \end{proof}
 
-\begin{proposition}[R3g: geometric generic kernel; Proved]
+\begin{proposition}[Connectedness of the geometric generic Picard kernel]
 \label{proposition-a-generic}
-For the geometric generic hyperplane, the kernel on \(\mathbf{Pic}^\tau\)
-is finite and connected. Thus the equivalence in R3 is valid for smooth
-\(X\): this kernel is nontrivial if and only if \(H^1(X,L^{-1})\ne0\).
+Let \(k\) be an algebraically closed field, let \(X/k\) be a smooth projective integral variety of dimension \(n\), let \(L\) be a very ample line bundle, and suppose \(n\geq2\). Let \(\Omega=\overline{k(|L|)}\) and let \(Y\subset X_\Omega\) be the geometric generic hyperplane. Write \(\mathbf{Pic}^\tau\) for the union of Picard-scheme components that are torsion modulo the identity component. The kernel of \(\mathbf{Pic}^\tau_{X/k}\otimes_k\Omega\to\mathbf{Pic}^\tau_{Y/\Omega}\) is finite and connected. It is nontrivial if and only if \(H^1(X,L^{-1})\ne0\).
 \end{proposition}
 
 
@@ -2570,7 +2399,7 @@ abelian variety and would have nonzero \(\ell\)-torsion points for a prime
 theory identifies prime-to-characteristic torsion line bundles with
 \(H^1(\mu_\ell)\), and the surjectivity of the fundamental-group map for
 an ample divisor gives injectivity of restriction on that group
-[SGA2, Expos\'e XII, Corollary 3.5]. Thus the kernel is finite.
+[SGA2, Exposé XII, Corollary 3.5]. Thus the kernel is finite.
 
 We prove that it has no nonzero geometric point. Every point of a finite
 group has finite order. For each integer \(a>0\), the \(a\)-torsion points
@@ -2600,7 +2429,7 @@ all \(a\). The finite kernel has just its identity as a geometric point
 and is connected. Proposition~[a:tangent] finishes the proof.
 \end{proof}
 
-\begin{proposition}[R3u/SA14-H1: generic kernel is infinitesimal unipotent; Proved]
+\begin{proposition}[Unipotence of the geometric generic Picard kernel]
 \label{proposition-a-generic-unipotent}
 Let \(X\) be a normal connected projective variety of dimension at least
 two over an algebraically closed field \(k\) of characteristic \(p>0\).
@@ -2608,7 +2437,7 @@ For a specified very ample sheaf \(L\), let \(Y\) be the geometric generic
 hyperplane section. Then the kernel
 \[G=\ker\bigl(\mathbf{Pic}^{\tau}_{X/k}\otimes_k\overline{k(|L|)}
           \longrightarrow\mathbf{Pic}^{\tau}_{Y/\overline{k(|L|)}}\bigr)\]
-is finite, connected, and unipotent.
+is finite, connected, and unipotent. Here \(\mathbf{Pic}^\tau\) denotes the subgroup of numerically trivial line-bundle classes, and the geometric generic hyperplane is taken over \(\overline{k(|L|)}\).
 \end{proposition}
 
 
@@ -2671,10 +2500,13 @@ this to the faithful regular representation embeds \(G\) in a group
 of upper unitriangular matrices. This is unipotence.
 \end{proof}
 
-\section{From Grothendieck's manuscripts (Montpellier archive), cotes 57, 58}
-\label{section-from-grothendieck-s-manuscripts-montpell-9}
+\section{From Grothendieck's manuscripts (Montpellier archive), cotes 57, 58, part 2}
+\label{section-from-grothendieck-s-manuscripts-montpell-8}
 
-\begin{proposition}
+\noindent
+Results library, Chapter 388. This chapter records Picard restriction, infinitesimal torsor formulas and formal Lefschetz comparison. Results 388.1–388.2 relate thick hyperplane neighborhoods to Picard and Néron–Severi restriction, while 388.3–388.6 distinguish Frobenius, Artin–Schreier and multiplicative torsor formulas. The depth comparison and finite test-family arguments in 388.7–388.11 culminate in the necessary neighborhood qualification for projective morphisms in 388.12. The proofs use Grothendieck’s SGA 2, especially Exposé XII, together with Serre duality and Serre vanishing; relevant Stacks chapters are Algebraic and Formal Geometry, More on Algebra, Cohomology of Sheaves and Homological Algebra. This continues the historical dossier in chapter 0181 and the Picard and cohomological results in chapter 0385.
+
+\begin{proposition}[Equivalent surjectivity tests for hyperplane Picard restriction]
 \label{proposition-h0a2-1-17}
 In dimension \textgreater=4, the surjectivity of Pic restriction is equivalent to NS surjectivity, to joint surjectivity on TN and LN, and to surjectivity from a sufficiently thick neighborhood.
 \end{proposition}
@@ -2695,7 +2527,7 @@ The finite obstruction description makes these equivalences explicit.
 High: hypotheses and indicated proof or counterexample checked.
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[Formal comparison from closed-point depth]
 \label{proposition-h0a2-1-57}
 For a projective scheme with an ample Cartier divisor and a coherent sheaf regular along it, closed-point depth at least d gives formal comparison in degrees i\ensuremath{\leq}d\ensuremath{-}2. The nonproper form uses coherent higher direct images in the stated range.
 \end{proposition}
@@ -2716,7 +2548,7 @@ SGA 2 IX.1.5, XII.1.4, XII.2.1 and XII.2.4.
 High: hypotheses and indicated proof or counterexample checked.
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[Finite embedding families test formal cohomology comparison]
 \label{proposition-h0a2-1-87}
 For a finite test-family embedding property, comparison through degree n and injectivity at n+1 on the test bundles imply the same for all vector bundles.
 \end{proposition}
@@ -2737,7 +2569,7 @@ This is the elementary comparison argument used in the Lefschetz criteria of SGA
 High: hypotheses and indicated proof or counterexample checked.
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[Weak Lefschetz comparison detects associated points and extends to neighborhoods]
 \label{proposition-h0a2-1-90}
 Every associated-point closure of a noetherian quasi-projective X satisfying weak LG meets Y.
 \end{proposition}
@@ -2758,7 +2590,7 @@ The argument is coherent ample generation plus injectivity on H0.
 High: hypotheses and indicated proof or counterexample checked.
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[Formal global sections control connected components]
 \label{proposition-h0a2-1-91}
 For locally noetherian X, injectivity on functions forces every connected component to meet Y; an isomorphism on functions gives a bijection on connected components.
 \end{proposition}
@@ -2779,10 +2611,13 @@ SGA 2 X.2.1--2.4 applies this idempotent mechanism to finite algebras.
 High: hypotheses and indicated proof or counterexample checked.
 \end{proof}
 
-\section{cohomological dimension, Picard group schemes, fundamental groups, Kodaira vanishing}
-\label{section-cohomological-dimension-picard-group-sch-10}
+\section{Picard restriction for special divisors and Frobenius multisections}
+\label{section-picard-restriction-for-special-divisors--9}
 
-\begin{proposition}[A1Q: quasi-F-split and Fano targets; Known deduction]
+\noindent
+Results library, Chapter 326. This chapter gives three tests for injectivity or bijectivity of Picard restriction to a specified smooth ample divisor. Result 326.1 uses quasi-F-splitting or the Fano threefold vanishing theorems of Petrov (2025) and Kawakami–Tanaka (2025–2026); 326.2 obstructs a relative-Frobenius multisection construction; and 326.3 bounds its determinantal exceptional locus. The chapter continues the Picard-kernel results of chapter 385, including its vanishing and geometric-generic-kernel arguments. Its Stacks settings are Algebraic and Formal Geometry, Duality for Schemes, and Commutative Algebra.
+
+\begin{proposition}[Picard restriction for quasi-F-split and Fano divisors]
 \label{proposition-a-known-targets}
 Let \(X\) be a smooth connected projective \(n\)-fold over an algebraically
 closed field of characteristic \(p>0\), and let \(Y\) be a smooth effective
@@ -2802,7 +2637,7 @@ Here quasi-F-split means that, for some integer \(r\geq1\), the natural
 \(\mathcal O_{Y^{(1)}}\)-linear map
 \(\mathcal O_{Y^{(1)}}\to F_*W_r(\mathcal O_Y)/p\) has an
 \(\mathcal O_{Y^{(1)}}\)-linear retraction, with the Frobenius module structure
-as in [RootPetrov2025, \S1, p.~1].
+as in [RootPetrov2025, \S1, p.~1]. Here \(\operatorname{Pic}\) is the group of isomorphism classes of line bundles, \(Y^{(1)}\) is the Frobenius twist, \(F\) is relative Frobenius, and \(W_r\) denotes p-typical Witt vectors of length \(r\). A Fano variety has ample anticanonical line bundle.
 \end{proposition}
 
 
@@ -2832,7 +2667,7 @@ that the ambient variety lift, that the given divisor lift, or that
 \(p\) exceed its dimension.
 \end{proof}
 
-\begin{proposition}[A2P: the relative Frobenius multisection obstruction]
+\begin{proposition}[A Frobenius multisection obstruction to p-torsion kernels]
 \label{proposition-a2p}
 Let \(S\) be a smooth projective integral variety of positive dimension
 over an algebraically closed field of characteristic \(p>0\).
@@ -2844,8 +2679,7 @@ fibre. Let \(Y\subset P\) be the inverse image of the section
 defined by that quotient, and suppose \(Y\) is smooth and integral.
 If \(Y\) is ample, then
 \[\Pic(S)[p](k)\longrightarrow\Pic(Y)[p](k)\]
-is injective. Thus this construction cannot give an A2 example
-by normalizing a nontrivial \(\mu_p\)-torsor on \(S\).
+is injective. Thus normalizing a nontrivial \(\mu_p\)-torsor on \(S\) cannot produce such a smooth ample \(Y\) with nonzero restriction kernel on p-torsion line bundles. Here \(F_S\) is absolute Frobenius, \(E\) is a rank-two vector bundle, and \(\operatorname{Pic}(S)[p](k)\) denotes the isomorphism classes of line bundles whose pth tensor power is trivial.
 \end{proposition}
 
 
@@ -2887,7 +2721,7 @@ degree is positive on the former and nonpositive on the latter.
 This contradiction proves injectivity.
 \end{proof}
 
-\begin{proposition}[A2D; Proved]
+\begin{proposition}[A determinantal bound on exceptional smooth divisors]
 \label{proposition-a-determinantal}
 Let \(X/k\) be smooth projective and integral of dimension at least two,
 where \(k\) is algebraically closed of characteristic \(p>0\).
@@ -2906,8 +2740,7 @@ We have \(a\leq b\). If this finite locus is nonempty, then \(a>0\) and
 \end{equation}
 In dimension at least three, it follows that restriction on geometric
 Picard groups is injective for every smooth member of \(|L|\) if, for
-each nontrivial \(M\in\Pic(X)[p]\), either \(a=0\) or the reverse strict
-inequality to [a:determinantal-bound] holds.
+each nontrivial \(M\in\Pic(X)[p]\), either \(a=0\) or \(b-a<h^0(X,L)-2\) holds. Here \(h^i\) denotes cohomology dimension and \(\operatorname{Pic}(X)[p]\) consists of p-torsion line-bundle classes.
 \end{proposition}
 
 
@@ -2949,7 +2782,7 @@ locally to \(b-a+1\) functions, the entries of its remaining column.
 The bad locus has dimension zero in the smooth-member open subset
 of the regular variety \(\mathbb P^r\). The height theorem for an ideal
 generated by \(b-a+1\) elements therefore gives \(r\leq b-a+1\),
-which is [a:determinantal-bound].
+which is \(b-a\ge h^0(X,L)-2\).
 
 In dimension at least three the point kernel is a finite \(p\)-group
 by the already proved A2 reduction. Any nonzero such group contains
@@ -2957,12 +2790,17 @@ an element of order \(p\). Applying the preceding exclusion to every
 nonzero \(p\)-torsion line bundle proves the last assertion.
 \end{proof}
 
-\section{cohomological dimension, Picard group schemes, fundamental groups, Kodaira vanishing}
-\label{section-cohomological-dimension-picard-group-sch-11}
+\section{Ramification bounds and representation growth on local punctures}
+\label{section-ramification-bounds-and-representation-g-10}
 
-\begin{lemma}[Exact realization of relative Artin module data]
+\noindent
+Results library, Chapter 329. This chapter develops uniform quadratic bounds for finite-field representations of punctured complete local schemes and their consequences for selected simple quotients. The principal count is 329.20, extended to all dimensions in 329.21; its proof uses relative Artin module realization, bounded-degree Frobenius witnesses, and a complete-local Lang argument. Results 329.3–329.6 and 329.12–329.16 turn hereditary representation bounds and finite central obstructions into finite generation for specified products of simple groups, without asserting finite generation of the full fundamental group. The geometric results 329.1, 329.2, 329.7 and 329.17 distinguish divisorial different bounds, arithmetic genus and unbounded rational chains. Outside inputs include Dao–Takahashi (2015), Auslander–Ding–Solberg (1993), Beke (2011), Langer (2026), Sun (2008), Mehta–Pauly (2007), Taylor (1992), and Lucchini–Marion–Tracey (2020). The chapter continues the fixed-surface bounds of chapters 328 and 358 and uses the local reduction results of chapter 344. Relevant Stacks chapters are Discriminants and Differents, Resolution of Surfaces, Algebraic Curves, Deformation Theory, Cohomology of Schemes, Quot and Hilbert Spaces, and Moduli Stacks.
+
+\begin{lemma}[Exact relative Artin module realization]
 \label{lemma-d-relative-artin-module-realization}
-Set \(S=k[[x,y]]\), let \(d=\operatorname{rank}_S R\), and fix \(L\geq3\).
+\emph{In its source, before it:} Throughout this subsection, \(R\) is a complete excellent normal local domain of dimension two, of equal characteristic \(p>0\), with an algebraically closed coefficient field \(k\) and maximal ideal \(\mathfrak m\).
+
+Let \((R,\mathfrak m,k)\) be a complete excellent normal local domain of dimension two and equal characteristic \(p>0\), with algebraically closed residue field \(k\), and fix a coefficient-field embedding \(k\subset R\). Put \(U=\operatorname{Spec}R\setminus\{\mathfrak m\}\). A reflexive module is a finite \(R\)-module equal to its double dual. For a local Artinian \(k\)-algebra \(A\) with residue field \(k\), put \(R_A=R\otimes_kA\) and \(U_A=U\times_k\operatorname{Spec}A\). A relative maximal Cohen--Macaulay module means a finite \(R_A\)-module flat over \(A\) whose closed fibre has depth two over \(R\). Choose a system of parameters \(x,y\) in the sum of the Noether differents of \(R\) over its finite power-series Noether normalizations, as in the relative prescribed-jet lemma. Put \(S=k[[x,y]]\subset R\), \(S_A=S\otimes_kA\) and \(I_b=(x^b,y^b)R_A\). Let \(d=\operatorname{rank}_S R\) and fix \(L\ge3\).
 Put \(J_L=(x^L,y^L)\subset S\).
 An action of
 \[R_A/I_L^2 \quad\hbox{on}\quad
@@ -3035,16 +2873,19 @@ in \(O(r^2)\) scalar coordinates. No determinant inversion of
 rank-dependent degree is needed.
 \end{proof}
 
-\section{cohomological dimension, Picard group schemes, fundamental groups, Kodaira vanishing}
-\label{section-cohomological-dimension-picard-group-sch-12}
+\section{Uniform canonical jets and sparse charts for complete discrete valuation rings}
+\label{section-uniform-canonical-jets-and-sparse-charts-11}
+
+\noindent
+Results library, Chapter 332. This chapter gives two finite-level constructions: recovery of reflexive-module jets uniformly across punctured surface covers, and sparse polynomial charts for complete discrete valuation ring extensions. Results 332.1 and 332.4 bound saturation loss and recover actual module jets from the image between two proper parameter-ideal thickenings. Result 332.3 constructs flat charts and exact existence witnesses for continuous isomorphism over arbitrary coefficient rings; 332.5 bounds their complexity when the different divided by the ramification index is bounded. The one-variable residue lemma 332.2 also allows inseparable residue extensions. The proofs use the fixed Noether-different and canonical-defect results of chapter 344, continue the local chart methods of chapter 331, and use the explicit component bound of chapter 329. Their outside foundation is the Stacks treatment of Noether differents, regular sequences, finite syntomic morphisms and properness, in the chapters Discriminants and Differents, Commutative Algebra, Fields, Morphisms of Schemes, and More on Morphisms.
 
 \begin{lemma}[Uniform saturation loss for canonical pullbacks]
 \label{lemma-d-canonical-pullback-uniform-jet-loss}
 Let \(R\) be a fixed complete excellent normal local surface domain
 over an algebraically closed coefficient field \(k\) of characteristic
-\(p>0\). Fix the ideal \(J\) of
-Propositions~[D:cover-uniform-canonical-defect] and
-[D:cover-uniform-Noether-different]. Choose once a generically
+\(p>0\). Choose finitely many generically separable finite Noether normalizations \(S_i\subset R\), each isomorphic to \(k[[u_i,v_i]]\), and a fixed \(\mathfrak m_R\)-primary ideal \(J\subset\sum_i\mathfrak N(R/S_i)\). Here the Noether different is
+\[\mathfrak N(R/S_i)=\mu\bigl(\operatorname{Ann}_{R\otimes_{S_i}R}(\ker\mu)\bigr),\qquad \mu:R\otimes_{S_i}R\to R.\]
+These are the fixed normalizations and ideal for which the canonical-defect and first-power different bounds hold for all finite normal covers étale on the puncture. Choose once a generically
 separable finite Noether normalization
 \[S=k[[x,y]]\subset R,\qquad x,y\in J,
  \qquad \mathfrak q=(x,y)\subset S.
@@ -3062,7 +2903,7 @@ Then, for \(b\ge2c\),
                                                         \qquad(\text{D.CJ.2})\]
 In particular, if \(\ell\ge1\) and \(b\ge2\ell-1+2c\), then
 \(K_b\subset I_\ell M\). The constants do not depend on \(A\), \(M\),
-its rank, or the resolution.
+its rank, or the resolution. Double duals defining \(F\) are taken over \(\mathcal O_Y\), and the displayed containment uses \(H^0(Y,F)=M\). A finite normal cover domain means a finite integral domain \(A\) containing \(R\), normal, with generic field degree \(n\).
 \end{lemma}
 
 
@@ -3143,10 +2984,14 @@ actual ideal \(I_b\mathcal O_Y\); no principalization of that
 ideal on \(Y\) was assumed.
 \end{proof}
 
-\begin{proposition}[Exact two-level recovery of canonical module jets]
+\begin{proposition}[Two-level recovery of canonical module jets]
 \label{proposition-d-canonical-module-two-level-recovery}
-In the setting of Lemma~\ref{lemma-d-canonical-pullback-uniform-jet-loss},
-put \(r=\operatorname{rank}_A M\) and define the proper parameter-ideal
+Let \(R\) be a complete excellent normal local domain of dimension two with an algebraically closed coefficient field \(k\) of characteristic \(p>0\). Choose finitely many generically separable finite Noether normalizations \(S_i\subset R\), each isomorphic to \(k[[u_i,v_i]]\), and a fixed \(\mathfrak m_R\)-primary ideal \(J\subset\sum_i\mathfrak N(R/S_i)\). Here the Noether different is
+\[\mathfrak N(R/S_i)=\mu\bigl(\operatorname{Ann}_{R\otimes_{S_i}R}(\ker\mu)\bigr),\qquad \mu:R\otimes_{S_i}R\to R.\]
+These are the fixed normalizations and ideal for which the canonical-defect and first-power different bounds hold for all finite normal covers étale on the puncture. Choose a generically separable finite normalization \(S=k[[x,y]]\subset R\) with \(x,y\in J\), put \(\mathfrak q=(x,y)S\), choose nonzero \(z\in\mathfrak N(R/S)\) and nonzero \(c_0\in S\cap zR\), and put \(c=\operatorname{ord}_{\mathfrak q}(c_0)\). Let \(A\) be a finite normal domain containing \(R\), of generic degree \(n\), étale over the punctured spectrum of \(R\). Let \(\pi:Y\to\operatorname{Spec}A\) be a projective regular resolution which is an isomorphism on the puncture, and let \(M\) be a reflexive \(A\)-module. Set
+\[F=(\pi^*M)^{\vee\vee},\qquad I_b=(x^b,y^b)A,\qquad
+ K_b=H^0(Y,I_b\mathcal O_Y\cdot F)\subset M,\]
+where double duals are taken over \(\mathcal O_Y\). Put \(r=\operatorname{rank}_A M\) and define the proper parameter-ideal
 thickenings and their spaces of sections by
 \[T_b=V(I_b\mathcal O_Y),\qquad
  V_b(M)=H^0(T_b,F|_{T_b}),\qquad
@@ -3165,8 +3010,7 @@ parameter-ideal thickenings, with a level independent of the cover
 degree and module rank.
 
 Write \(d_0=\operatorname{rank}_S R\) and choose \(c_R\) such that
-\(p_g(A)\le c_Rn\), as in
-Proposition~[D:cover-uniform-canonical-defect]. Then
+\(p_g(A)\le c_Rn\), where \(p_g(A)=\dim_kH^1(Y,\mathcal O_Y)\); such a cover-independent constant exists, and one may take \(\operatorname{length}_R(R/(x,y))\). Then
 \[\begin{split}
  h^0(T_b,F|_{T_b})&\le (d_0b^2+2c_R)nr,\\
  h^1(T_b,F|_{T_b})&\le c_Rnr.
@@ -3253,17 +3097,20 @@ and \(H^2(Y,I_b\mathcal O_Y\cdot F)=0\) give a surjection
 \(H^1(Y,F)\to H^1(T_b,F|_{T_b})\). These are exactly (D.CJ.8).
 \end{proof}
 
-\section{cohomological dimension, Picard group schemes, fundamental groups, Kodaira vanishing}
-\label{section-cohomological-dimension-picard-group-sch-13}
+\section{Artinian realization of full bundles and canonical module jets}
+\label{section-artinian-realization-of-full-bundles-and-12}
 
-\begin{theorem}[Cohomologically flat full-neighbourhood realization]
+\noindent
+Results library, Chapter 333. This chapter realizes suitable vector-bundle data on the second neighbourhood of an exceptional cycle as actual flat families of maximal Cohen–Macaulay modules. The main theorem 333.1 retains cohomological freeness, every specified Artinian base change, and split injectivity of the actual boundary map; it gives relative Hartogs, full pullback and base change for the module of sections. Result 333.2 recovers canonical module jets from adjacent parameter-ideal thickenings for these realized families. The proofs use the Stacks vector-bundle obstruction and Grothendieck existence theorems, in Deformation Theory and Cohomology of Schemes, together with the Noether-different and canonical-defect results of chapters 332 and 344. Chapter 368 supplies a full proof under explicitly weaker cycle hypotheses, while chapter 347 constructs cycles with stronger global-generation properties. The source’s named reduction-cycle correspondence is absent from the package, so its exact additional cycle convention remains an explicit extraction fault rather than an invented definition.
+
+\begin{theorem}[Artinian realization of full second-neighbourhood data]
 \label{theorem-d-artinian-full-neighbourhood-realization}
 Let \(A\) be a complete excellent normal local surface with
 algebraically closed coefficient and residue field \(k\). Let
 \(\pi:Y\to\operatorname{Spec}A\) be a projective regular resolution,
 an isomorphism on the puncture, and let \(Z\) be a reduction cycle
 of full exceptional support in the sense of
-Theorem~[D:reduction-cycle-full-module-correspondence].
+the source's named reduction-cycle correspondence. In particular \(Z\) is an effective exceptional Cartier divisor, \(\mathcal O_Z(-Z)\) is generated by its global sections at the generic points of its support, and \(H^1(Z,\mathcal O_Z(-Z))=0\). The exact additional reduction-cycle convention of that missing source is recorded in the extraction fault.
 The characteristic of \(k\) is arbitrary.
 
 Let \(T\) be a finite-dimensional local Artinian \(k\)-algebra with
@@ -3310,7 +3157,7 @@ The hypotheses retain the second neighbourhood and the
 cohomology base-change conditions. The theorem does not
 assert that arbitrary families of bundles on \(Z\) satisfy them,
 that a prescribed map on \(Z\) lifts, or that a choice of
-extension \(\mathcal F_T\) is functorial in \(V_2\).
+extension \(\mathcal F_T\) is functorial in \(V_2\). Here \((jZ)_T\) is the base change to \(T\) of the closed subscheme defined by \(\mathcal O_Y(-jZ)\), twists by \(Z\) use \(\mathcal O_Y(Z)\), and maximal Cohen--Macaulay means that the finite closed-fibre module has depth two over \(A\).
 \end{theorem}
 
 
@@ -3468,21 +3315,15 @@ coefficient base change. It never invokes a prescribed
 \(H^0\)-isomorphism lift from Kahn's tangent-space comparison.
 \end{proof}
 
-\begin{lemma}[Exact two-level recovery for the realized Artinian families]
+\begin{lemma}[Two-level jets for realized Artinian families]
 \label{lemma-d-artinian-canonical-two-level-jets}
-Use the fixed \(R\), \(J\), separating normalization
-\(S=k[[x,y]]\), scalar \(c_0\), and integer \(c\) of
-Lemma~[D:canonical-pullback-uniform-jet-loss].
-Let \(A/R\) be a finite normal cover domain, étale on the
-puncture, and let \(Y\) be a projective regular resolution.
-Let \((M_T,\mathcal F_T)\) be one of the realized families
-constructed in
-Theorem~\ref{theorem-d-artinian-full-neighbourhood-realization}
-on this resolution. In particular its evaluation map is
-surjective at every exceptional generic point, its closed
-fibre is the canonical full pullback of \(M_0\), and
-(D.AR.2)--(D.AR.3) hold.
-
+Let \(R\) be a complete excellent normal local domain of dimension two with an algebraically closed coefficient and residue field \(k\) of characteristic \(p>0\). Fix finitely many generically separable finite Noether normalizations \(S_i\subset R\), isomorphic to \(k[[u_i,v_i]]\), and an \(\mathfrak m_R\)-primary ideal \(J\subset\sum_i\mathfrak N(R/S_i)\), where
+\[\mathfrak N(R/S_i)=\mu\bigl(\operatorname{Ann}_{R\otimes_{S_i}R}(\ker\mu)\bigr)\]
+for multiplication \(\mu:R\otimes_{S_i}R\to R\). These are the fixed canonical-defect and first-power different data. Choose a generically separable finite normalization \(S=k[[x,y]]\subset R\) with \(x,y\in J\), nonzero \(z\in\mathfrak N(R/S)\), nonzero \(c_0\in S\cap zR\), and put \(c=\operatorname{ord}_{(x,y)}c_0\).
+Let \(A\) be a finite normal domain containing \(R\), étale over its punctured spectrum, and let \(\pi:Y\to\operatorname{Spec}A\) be a projective regular resolution, an isomorphism on the puncture. Let \(Z\) be an effective Cartier divisor of full exceptional support satisfying the source's reduction-cycle hypothesis; in particular \(\mathcal O_Z(-Z)\) is generically generated and \(H^1(Z,\mathcal O_Z(-Z))=0\), with the exact additional convention subject to the recorded extraction fault.
+Let \(T\) be a finite-dimensional local Artinian \(k\)-algebra with residue field \(k\), put \(A_T=A\otimes_kT\) and \(Y_T=Y\times_kT\), and let \(V_2\) be a vector bundle on \((2Z)_T\). Write \(V=V_2|_{Z_T}\) and assume that \(V\otimes_Tk\) is generically generated, that \(H^0\) and \(H^1\) of both \(V\) and \(V(Z)\) on \(Z_T\) are finite free over \(T\) and commute with every homomorphism \(T\to T'\) to a finite local Artinian \(k\)-algebra with residue field \(k\), and that the actual boundary
+\[H^0(Z_T,V(Z))\longrightarrow H^1(Z_T,V)\]
+from \(0\to V\to V_2(Z)\to V(Z)\to0\) is split injective. Choose any vector-bundle extension \(\mathcal F_T\) of \(V_2\) to \(Y_T\) and put \(M_T=H^0(Y_T,\mathcal F_T)\). Thus \(M_T\) is finite and \(T\)-flat with maximal Cohen--Macaulay closed fibre, has relative Hartogs and section-module base change, and \((\pi_T^*M_T)^{\vee\vee}=\mathcal F_T\); its evaluation map is onto at every exceptional generic point.
 Set
 \[I_b=(x^b,y^b)A_T,\qquad
  Q_{b,T}=V(I_b\mathcal O_{Y_T}),\qquad
@@ -3492,8 +3333,7 @@ For \(b\ge2\ell-1+2c\) there is a canonical isomorphism
 \[W_b(T)/I_\ell W_b(T)\ \simeq\
                          M_T/I_\ell M_T.              \qquad(\text{D.AR.12})\]
 It is functorial for actual module maps and commutes with
-every Artinian coefficient change in
-Theorem~\ref{theorem-d-artinian-full-neighbourhood-realization}.
+every homomorphism \(T\to T^{\prime}\) to a finite local Artinian \(k\)-algebra with residue field \(k\).
 The individual spaces \(V_b(T)\) and the raw images \(W_b(T)\)
 are not asserted to commute with base change.
 \end{lemma}
@@ -3583,10 +3423,13 @@ assertion for the recovered quotient even when the raw
 cohomology spaces and images do not.
 \end{proof}
 
-\section{cohomological dimension, Picard group schemes, fundamental groups, Kodaira vanishing}
-\label{section-cohomological-dimension-picard-group-sch-14}
+\section{Determinant lists and prescribed Hom jets on hereditary Cartier cycles}
+\label{section-determinant-lists-and-prescribed-hom-jet-13}
 
-\begin{proposition}[Fixed-loss lifting of intrinsic Hom jets]
+\noindent
+Results library, Chapter 339. This chapter gives degree-linear determinant lists for ordinary Frobenius unit bundles and finite presentations of objects and maps on whole exceptional Cartier cycles. The determinant enumeration 339.2 and quotient-Hom construction 339.5 give 339.1 on the generation cycle itself, while 339.3–339.4 lift prescribed lower-cycle maps with explicit losses of three or p+2. The arguments use absolute purity from Illusie, Laszlo, and Orgogozo (2014), Grothendieck’s SGA 1 (1971), and the Stacks Project chapters Cohomology of Schemes, Algebraic and Formal Geometry, and Discriminants and Differents. They continue the fixed-different and canonical-jet results of 329, 332–333, 344 and 368. The all-complete-cover model construction in 339.2 retains a recorded gap because its fixed henselian algebraization lemma is absent from the package; the finite-cycle and map-lifting assertions keep their actual-model and realization hypotheses.
+
+\begin{proposition}[Fixed-loss lifting of prescribed intrinsic Hom jets]
 \label{proposition-d-intrinsic-hom-fixed-loss-jets}
 Let \(\pi:Y\to\operatorname{Spec}A\) be a projective regular
 resolution of a complete normal local surface over an
@@ -3630,7 +3473,7 @@ commutes with coefficient change.
 
 When \(a=b=1\) and \(d=0\), the loss is three. If a given higher-cycle
 map is an isomorphism, its global lift matching the lower cycle
-is an isomorphism on \(Y_T\).
+is an isomorphism on \(Y_T\). Here \(Y_T=Y\times_{\operatorname{Spec}k}\operatorname{Spec}T\), \(C_T\) is its pulled-back Cartier divisor, and \(H_T(dC)\) denotes tensoring by \(\mathcal O_{Y_T}(dC_T)\). The letter \(k\) used as an integer in the displayed jet levels is independent of its use for the coefficient field.
 \end{proposition}
 
 
@@ -3705,16 +3548,13 @@ the local base and misses that fibre, so is empty. The
 global map is therefore an isomorphism.
 \end{proof}
 
-\begin{lemma}[Canonical and Frobenius arrow windows on arbitrary covers]
+\begin{lemma}[Canonical and Frobenius Hom arrow windows]
 \label{lemma-d-hereditary-canonical-hom-arrow-window}
-Use the fixed Noether-different and Cartier data for the
-finite punctured covers \(A/R\) of the preceding hereditary
-budget theorems. Let \(F_T,G_T\) be the canonical full pullbacks
+Let \((R,\mathfrak m,k)\) be a fixed complete equicharacteristic normal local surface with algebraically closed coefficient and residue field \(k\) of characteristic \(p>0\). Fix finitely many generically separable regular Noether normalizations \(S_i=k[[u_i,v_i]]\subset R\) and a maximal-ideal-primary ideal \(J\subset\sum_i\mathfrak N(R/S_i)\), where \(\mathfrak N(R/S_i)\) is the image under multiplication \(R\otimes_{S_i}R\to R\) of the annihilator of its kernel. Let \(A/R\) be a finite normal local domain cover of degree \(t\), étale on the puncture. Choose a projective regular resolution \(\pi:Y\to\operatorname{Spec}A\), an isomorphism on that puncture, with a nonzero full-support exceptional Cartier divisor \(C\) and fixed separating parameters \(x,y\in J\) such that \((x,y)\mathcal O_Y=\mathcal O_Y(-C)\) and \(JH^1(Y,\mathcal O_Y)=0\). For the quantitative clause, use the following simultaneous generation-cycle model. Fix a regular model \(Y_0\) of \(R\) with \((x,y)\mathcal O_{Y_0}=\mathcal O_{Y_0}(-C_0)\); let the chosen \(Y\) dominate its normalization over \(A\) and the minimal resolution \(Y_{\min}\) of \(A\). With \(f:Y\to Y_0\) and \(\rho:Y\to Y_{\min}\), take \(C=f^*C_0\) and \(W=\rho^*Z_0+C\), where \(Z_0\) is full-support and anti-nef, \(-Z_0\cdot B\ge2p_a(B)\) for every nonzero effective exceptional cycle \(B\), and \(-Z_0^2+|K_{Y_{\min}}\cdot Z_0|=O(t)\); take \(Z_0=0\) if the minimal exceptional set is empty. On this same model, the number of exceptional primes, \(h^1(Y,\mathcal O_Y)\), \(-C^2+|K_Y\cdot C|\) and \(-W^2+|K_Y\cdot W|\) are \(O(t)\), and \(-W\cdot B\ge2p_a(B)\) for every such \(B\). Here \(p_a(B)=1-\chi(\mathcal O_B)\), anti-nef means nonpositive intersection with each exceptional component, and the constants depend only on \(R\) and the fixed base choices. These are retained model hypotheses in the quantitative clause, not a new assertion that arbitrary models or modules have those bounds. Let \(T\) be a finite local Artinian \(k\)-algebra with residue field \(k\), and write \(Y_T=Y\times_k\operatorname{Spec}T\). A realized relative maximal Cohen--Macaulay module means a finite \(A\otimes_kT\)-module flat over \(T\) whose closed fibre has depth two. Let \(F_T,G_T\) be the canonical full pullbacks
 of already realized relative maximal Cohen--Macaulay modules,
 for example the families satisfying the retained hypotheses
 of Proposition~[D:hereditary-weak-cycle-relative-realization].
-Then (D.HJ.3) holds with loss three for their ordinary Hom
-maps. If their closed fibres are the ordinary-unit bundles
+For \(H_T=\mathcal Hom(F_T,G_T)\) and every \(k\ge1\), the image of \(H^0((k+3)C_T,H_T|_{(k+3)C_T})\) in \(H^0(kC_T,H_T|_{kC_T})\) equals the image of \(H^0(Y_T,H_T)\). Thus each higher-cycle map has a global lift with exactly the prescribed lower-cycle restriction. If their closed fibres are the ordinary-unit bundles
 in the preceding determinant theorem and the families carry
 its fixed-determinant quotient presentations at the retained
 levels, then at each fixed pair \(k,k+3\) the actual finite-cycle
@@ -3730,7 +3570,7 @@ for \(k\ge p\). Here \(F_{Y_T}\) is the absolute \(p\)-Frobenius,
 including its action on the Artinian coefficient ring.
 These are actual prescribed lower-jet lifts of the indicated
 arrows. No unit-compatibility equation or arbitrary object
-realization is asserted by this corollary.
+realization is asserted by this corollary. The canonical full pullback of a module \(M_T\) is \((\pi_T^*M_T)^{\vee\vee}\), assumed here to be an actual vector bundle. In the quantitative clause the closed fibres are canonical bundles obtained from ordinary \(\mathbb F_q\) local systems as \(j_*(F_{U_A}^{a*}\mathcal E)\) and full pullback, for \(q=p^f\) and \(0\le a<f\). At each retained cycle \(D=bC\), their twists by \(-W\) have fixed determinant lines \(L_i\) and actual quotient presentations \(0\to(L_i^{-1})_T\to\mathcal O_{D_T}^{r_i+1}\to V_i\to0\); \(r_F,r_G\) are their ranks. The Frobenius loss assertion means the analogous image equality from \((k+p+2)C_T\) to \(kC_T\), using \(\mathcal Hom(F_{Y_T}^*F_T,G_T)\) for \(k\ge1\), or \(\mathcal Hom(G_T,F_{Y_T}^*F_T)(pC)\) for \(k\ge p\). The proof and prescribed restrictions persist after allowed Artinian coefficient changes without asserting that either raw image commutes with change of coefficients.
 \end{lemma}
 
 
@@ -3763,10 +3603,13 @@ assuming that their Frobenius or composition relations
 lift automatically.
 \end{proof}
 
-\section{cohomological dimension, Picard group schemes, fundamental groups, Kodaira vanishing}
-\label{section-cohomological-dimension-picard-group-sch-15}
+\section{Infinitesimal Picard rigidity and unit-class openness}
+\label{section-infinitesimal-picard-rigidity-and-unit-c-14}
 
-\begin{lemma}[The infinitesimal Picard kernel of a surface resolution]
+\noindent
+Results library, Chapter 343. Result 343.1 controls exceptional divisors of specified line-bundle comparisons through arbitrary Artinian coefficient extensions. Result 343.2 uses this control to show that effective formal unit families have open and closed isomorphism-class loci without fixing determinant lines in their object charts. The first argument uses negative definiteness and Riemann–Roch on nonreduced exceptional cycles; the second uses Grothendieck existence, ample generation and nilpotent invariance of finite étale covers as recorded in the Stacks chapters Cohomology of Schemes, Properties of Schemes and Fundamental Groups of Schemes. This chapter builds on the cycle estimates of chapter 344 and the intrinsic comparison machinery of chapters 369 and 371. Its class-count conclusion bounds classes by irreducible components of an already supplied finite-type chart.
+
+\begin{lemma}[Infinitesimal Picard kernels on surface resolutions]
 \label{lemma-d-exceptional-infinitesimal-picard-kernel}
 Let \(A\) be a complete excellent normal local surface algebra
 over an algebraically closed coefficient and residue field \(k\).
@@ -3890,10 +3733,13 @@ nonzerodivisor on \(Y_T\) and on every invertible sheaf
 there. This proves the final assertion.
 \end{proof}
 
-\section{cohomological dimension, Picard group schemes, fundamental groups, Kodaira vanishing}
-\label{section-cohomological-dimension-picard-group-sch-16}
+\section{Surface cohomology, representation bounds and pointed finite torsors}
+\label{section-surface-cohomology-representation-bounds-15}
 
-\begin{proposition}[A persistent first neighborhood: proved obstruction]
+\noindent
+Results library, Chapter 344. This chapter develops local and global bounds for surface covers and clarifies the hypotheses governing pointed finite torsors. Results 344.3–344.12 control annihilators and exceptional curves; 344.17, 344.21 and 344.32 give cohomological and representation bounds without turning these into an unsupported full finite-generation claim. Results 344.19 and 344.24–344.40 distinguish equalizer closure, permitted group homomorphisms and rational versus geometric pointing, while 344.41–344.44 separate the representing stack from a class functor and exhibit failures of separatedness and the sheaf condition. The arguments use Artin (1962), SGA 1 (1971), SGA 3 (1970), Nori (1982), Langer (2004, 2025, 2026), Illusie, Laszlo and Orgogozo (2014), Borne and Vistoli (2015), and Hall and Rydh (2019), with two source definitions explicitly recorded as missing from the extraction. Relevant Stacks chapters are Local Cohomology, Resolution of Surfaces, Discriminants and Differents, Duality for Schemes, Deformation Theory, Properties of Algebraic Spaces, Étale Cohomology, and Quot and Hilbert Spaces. The chapter develops the surface and Frobenius inputs of chapters 340–343 and supplies hypotheses used by the following surface-cover chapters.
+
+\begin{proposition}[A persistent first-neighborhood obstruction]
 \label{proposition-d-persistent-first-neighborhood}
 Let \(k\) be algebraically closed of characteristic \(p>0\), and let
 \(C\) be a smooth connected projective curve of genus \(g\geq2\) in a smooth
@@ -3998,10 +3844,13 @@ All successive Frobenius pullbacks are therefore injective, so a
 nonzero \(e_Y\) survives every one of them.
 \end{proof}
 
-\section{cohomological dimension, Picard group schemes, fundamental groups, Kodaira vanishing}
-\label{section-cohomological-dimension-picard-group-sch-17}
+\section{Finite Frobenius data, hereditary representation growth and wreath-tower cover counts}
+\label{section-finite-frobenius-data-hereditary-represe-16}
 
-\begin{proposition}[Finite Frobenius data and formal object correction]
+\noindent
+Results library, Chapter 354. This chapter constructs formal Frobenius objects from finite data and uses those objects to count representations uniformly over finite covers of a local surface puncture. The effectivity statement 354.1 retains a specified finite jet, and 354.2 claims a representation bound linear in cover degree and quadratic in rank. Results 354.3 and 354.4 translate that hereditary bound into counts for imprimitive wreath towers and selected alternating quotients, extending chapters 352–353. The effectivity proof uses Grothendieck existence and affine-thickening results from the Stacks Project chapters Cohomology of Schemes and More on Morphisms; its subject also belongs to Algebraic and Formal Geometry. The all-cover argument invokes a fixed henselian algebraization input absent from this package, and the affected dependency is recorded explicitly. No certificate rerun or independent reconstruction of that missing input is claimed.
+
+\begin{proposition}[Effectivity of finite Frobenius data]
 \label{proposition-d-finite-frobenius-object-effectivity}
 Let \(A\) be a complete Noetherian local \(k\)-algebra, where \(k\)
 is an algebraically closed field of characteristic \(p>0\).
@@ -4057,6 +3906,7 @@ data on \(NC\); it does not claim to retain the entire
 input bundle on \(LC\). It does not assert that the
 constructed lattices are canonical full pullbacks or
 that their punctured pushforwards are coefficient flat.
+The completed coefficient base is the \(\mathfrak m_A\)-adic completion of \(A\otimes_kB\), and the formal coefficient change is the compatible system \(jC\times_k\Spec B\). An integral unit morphism is a tuple of regular bundle maps commuting with the Frobenius arrows; an integral unit isomorphism is such a tuple with regular inverse.
 \end{proposition}
 
 
@@ -4181,10 +4031,13 @@ Full faithfulness preserves the two inverse identities.
 No arbitrary-ring algebraization is used.
 \end{proof}
 
-\section{cohomological dimension, Picard group schemes, fundamental groups, Kodaira vanishing}
-\label{section-cohomological-dimension-picard-group-sch-18}
+\section{Cartier parameters, residual gerbes and uniform twisted depth}
+\label{section-cartier-parameters-residual-gerbes-and-u-17}
 
-\begin{lemma}[Fixed Cartier-cycle recovery on etale resolution covers]
+\noindent
+Results library, Chapter 362. This chapter develops uniform geometric inputs for projective representation counts on complete local surfaces with one smooth exceptional curve. Results 362.1 and 362.5 choose separating parameters with fixed Cartier pullback and recover module jets uniformly on étale resolution covers. Results 362.2–362.4 describe composite-order spectral categories, mixed-band anchors, minimal slopes, and the final torsor translation in a Frobenius cycle; 362.6 supplies a rank- and period-independent ordinary depth with quadratic Hom cohomology. The arguments use Lieblich (2011), Langer (2026), Sun (2008), Mehta and Pauly (2007), and the Stacks Project chapters Properties of Schemes, Varieties, Limits of Schemes, Cohomology of Schemes, Fundamental Groups of Schemes, Étale Cohomology, and Étale Morphisms of Schemes. It continues the single-curve Brauer geometry of chapter 0361 and provides the twisted geometric inputs for chapter 0363; its canonical module comparison is continued in chapters 0367–0369.
+
+\begin{lemma}[Uniform module jets on étale resolution covers]
 \label{lemma-d-single-curve-cartier-module-jet-recovery}
 Use the preceding proposition with the fixed canonical-defect
 and Noether-different ideal \(J\) of
@@ -4210,6 +4063,7 @@ dimensions on \(baC'\) are \(O(nr)\), with constants depending
 only on \(R,Y,J,a,b\). In particular the multiple of \(C'\)
 needed to recover a fixed module jet is independent of \(n,r\)
 and of the Brauer period of a splitting cover.
+Here \((R,\mathfrak m,k)\) is a complete excellent normal local domain of dimension two with algebraically closed coefficient and residue field \(k\) of characteristic \(p>0\), and \(\pi:Y\to\operatorname{Spec}R\) is a projective regular resolution, an isomorphism off \(\mathfrak m\), whose reduced exceptional fibre is one smooth connected curve \(C\). Write \(g=g(C)\) and \(C^2=-d<0\). Fix one \(\mathfrak m\)-primary ideal \(J\) that uniformly annihilates the canonical defect \(\omega_A/\pi'_*\omega_{Y'}\) and \(H^1(Y',\mathcal O_{Y'})\) on finite normal covers étale on the puncture, and is contained in the sum of the Noether differents of fixed regular parameter normalizations; its extension makes multiplication on maximal Cohen--Macaulay modules factor through finite free modules. Choose \(a>0\) and \(f,g\in J\) as in 362.1: \(k[[f,g]]\subset R\) is finite and generically separable and \((f,g)\mathcal O_Y=\mathcal O_Y(-aC)\). The preceding-proposition reference means this fixed Cartier parameter choice. Here \(\ell\ge1\), double duals are taken with respect to the structure sheaf, and \(c\) is the fixed trace-clearing integer for this parameter normalization in the canonical-pullback saturation lemma. Thus no new parameter choice is made for a cover or a module.
 \end{lemma}
 
 
@@ -4233,8 +4087,10 @@ stated cohomology bounds. No new principalization, changing
 parameters, or base change of a section image is performed.
 \end{proof}
 
-\begin{proposition}[Uniform normal depth and quadratic Hom cohomology]
+\begin{proposition}[Period-independent normal depth and Hom cohomology]
 \label{proposition-d-twisted-period-independent-normal-depth}
+\emph{In its source, before it:} Throughout this subsection, \(R\) is a complete excellent normal local surface ring containing its algebraically closed residue field \(k\) of characteristic \(p>0\).
+
 Use the preceding setting. Allow scalar characters in a fixed
 Frobenius orbit, and suppose the associated spectral torsors are
 connected. Normalize their universal lines to rational degrees
@@ -4273,6 +4129,10 @@ following properties whenever the scalar weights of a Hom agree.
   list. This is a cohomology budget, not an asserted presentation
   by equations of uniformly bounded degree.
 \end{enumerate}
+
+Here \((R,\mathfrak m,k)\) is a complete excellent normal local domain of dimension two with algebraically closed coefficient and residue field \(k\) of characteristic \(p>0\), and \(\pi:Y\to\operatorname{Spec}R\) is a projective regular resolution, an isomorphism off \(\mathfrak m\), whose reduced exceptional fibre is one smooth connected curve \(C\). Write \(g=g(C)\) and \(C^2=-d<0\). For positive integers \(m,n\) prime to \(p\), let \(\mathcal X=\sqrt[m]{(Y,C)}\) be the stack of \(m\)th roots of the line with section defining \(C\), let \(\mathcal D\) be its reduced root divisor, so \(m\mathcal D=C\), and let \(\mathcal G\to\mathcal X\) be a banded \(\mu_n\)-gerbe. The scalar band is this \(\mu_n\); scalar weight \(u\) means it acts through its character \(u\in\mathbb Z/n\). Write \(\mathcal G_{\mathcal D}\) for its restriction and \(\widehat{\mathcal G}\) for its completion along that restriction. Meromorphic bundles and maps here allow finite-order poles along the exceptional divisor. The spectral bundle on \(R_u\) is obtained by tensoring the pullback with \(\Lambda_u^{-1}\) and taking invariant pushforward; the inverse is finite pushforward of \(\Lambda_u\) tensored with that bundle. The quantities \(\mu_{\min}\) and \(\mu_{\max}\) are the extreme Harder--Narasimhan slopes, with slope equal to degree divided by rank.
+The minimal lattices used here minimize the explicitly defined nonnegative integer \(e(F)=\operatorname{length}_R(M/\Gamma(Y,H_F))+\dim_kH^1(Y,H_F)\), where \(q:\widehat{\mathcal G}\to\widehat Y\), \(H_F=q_*\mathcal Hom(A_u,F)\) is algebraized to \(Y\), and \(M\) is the reflexive extension to \(\operatorname{Spec}R\) of its common punctured restriction. Their spectral slopes lie in \([m(g-1),m(g-1)+d]\). For each permitted scalar character the torsor \(R_u\to C\) is connected of degree \(m\), so \(g(R_u)-1=m(g-1)\) and a bundle of rank \(r\) on the gerbe has spectral rank \(r/m\). An ordinary thickening \(aC\) consists of \(am\) successive root-divisor layers; \(\mathcal G_{aC}\) denotes the restriction to it. Universal-line rational degrees are defined by descending the \(mn\)th power and dividing its degree by \(mn\).
+For each scalar character \(u\), the relative stack of scalar-weight-\(u\) lines on \(\mathcal G_{\mathcal D}\) is a \(\mathbb G_m\)-gerbe over the finite étale \(\mathbb Z/m\)-torsor \(h:R_u\to C\). Choose a universal line \(\Lambda_u\) on \(\mathcal G_{\mathcal D}\times_C R_u\). Lift \(R_u\to C\) uniquely to a finite étale cover \(Y_u\to Y\) and lift \(\Lambda_u\) to the formal gerbe after this cover. The anchor \(A_u\) is the finite étale pushforward of this chosen formal line to \(\widehat{\mathcal G}\); it has rank \(m\) and residual spectral bundle \(\mathcal O_{R_u}\). These are the \(R_u,\Lambda_u,A_u\) used in the spectral equivalence and Euler defect above.
 \end{proposition}
 
 
@@ -4365,10 +4225,13 @@ inequalities over the \(ma\) layers gives
 This proves (D.TD.12).
 \end{proof}
 
-\section{cohomological dimension, Picard group schemes, fundamental groups, Kodaira vanishing}
-\label{section-cohomological-dimension-picard-group-sch-19}
+\section{Weighted components and projective counts for one exceptional curve}
+\label{section-weighted-components-and-projective-count-18}
 
-\begin{lemma}[A unit isomorphism is determined by a uniform finite jet]
+\noindent
+Results library, Chapter 363. This chapter proves a uniform quadratic bound for projective representations of a complete local surface whose exceptional locus is one smooth connected curve (363.4). The proof retains the actual coefficient gerbe and controls its references (363.2–363.3), then counts components of weighted polynomial presentations using 363.1, 363.5 and 363.6. Results 363.7–363.8 identify genuine unit isomorphisms with finite jets and make represented unit classes open and closed. The external inputs include Lieblich (2011), Mondal (2021), and the Stacks Project chapters Étale Cohomology, Cohomology of Schemes, Quot and Hilbert Spaces, Fundamental Groups of Schemes, More on Morphisms, and Commutative Algebra. This continues the spectral geometry of chapter 0362 and is extended to tree and general normal-crossings exceptional divisors in chapters 0364–0366; it also uses the package results on moving determinants and weighted normal presentations.
+
+\begin{lemma}[Uniform finite-jet contraction for unit isomorphisms]
 \label{lemma-d-meromorphic-unit-jet-contraction}
 Let \(\widehat{\mathcal G}\) be the formal root gerbe above,
 \(I=\mathcal O(-\mathcal D)\), and let the coefficient algebra
@@ -4403,6 +4266,7 @@ are congruent to the identity to order \(M-c\). If
 then the corrected collections are mutually inverse.
 Thus simultaneous finite jets of a map and its inverse
 recover exactly an actual meromorphic unit isomorphism.
+Here \((R,\mathfrak m,k)\) is a complete excellent normal local domain of dimension two with algebraically closed coefficient and residue field \(k\) of characteristic \(p>0\), and \(\pi:Y\to\operatorname{Spec}R\) is a projective regular resolution, an isomorphism off \(\mathfrak m\), whose reduced exceptional fibre is one smooth connected curve \(C\). Write \(g=g(C)\) and \(C^2=-d<0\). For positive integers \(m,n\) prime to \(p\), let \(\mathcal X=\sqrt[m]{(Y,C)}\) be the stack of \(m\)th roots of the line with section defining \(C\), let \(\mathcal D\) be its reduced root divisor, so \(m\mathcal D=C\), and let \(\mathcal G\to\mathcal X\) be a banded \(\mu_n\)-gerbe. The scalar band is this \(\mu_n\); scalar weight \(u\) means it acts through its character \(u\in\mathbb Z/n\). Write \(\mathcal G_{\mathcal D}\) for its restriction and \(\widehat{\mathcal G}\) for its completion along that restriction. Meromorphic bundles and maps here allow finite-order poles along the exceptional divisor. The spectral bundle on \(R_u\) is obtained by tensoring the pullback with \(\Lambda_u^{-1}\) and taking invariant pushforward; the inverse is finite pushforward of \(\Lambda_u\) tensored with that bundle. The quantities \(\mu_{\min}\) and \(\mu_{\max}\) are the extreme Harder--Narasimhan slopes, with slope equal to degree divided by rank. The coefficient algebra is any algebra of characteristic \(p\), and completions, bundles and Frobenius are taken after that coefficient extension. The maps around a cycle include any prescribed final torsor automorphism; \(F^*\) acts on coefficients as well as on the geometric structure sheaf.
 \end{lemma}
 
 
@@ -4443,10 +4307,13 @@ both products equal the identity exactly. This also shows
 that the corrected maps retain inverse pole bound \(c\).
 \end{proof}
 
-\section{cohomological dimension, Picard group schemes, fundamental groups, Kodaira vanishing}
-\label{section-cohomological-dimension-picard-group-sch-20}
+\section{Semilinear counts, crown bounds and exceptional-tree geometry}
+\label{section-semilinear-counts-crown-bounds-and-excep-19}
 
-\begin{proposition}[Fixed ordinary depth for marked tree lattices]
+\noindent
+Results library, Chapter 364. This chapter combines index-linear semilinear representation counts with the geometry of coefficient gerbes on exceptional trees. Results 364.2, 364.3 and 364.5 keep the cyclic deck descent and allow field images of unbounded order, under the stated tame or unramified hypotheses; 364.6 and 364.9 turn those counts into bounds for specified finite-group crowns. Results 364.1, 364.4, 364.7 and 364.8 establish tree residues, marked spectral categories, minimal slope windows and fixed formal depth. The external inputs include Illusie, Laszlo and Orgogozo (2014), Lieblich (2011), Lucchini, Marion and Tracey (2020), and the Stacks Project chapters Étale Cohomology, Fundamental Groups of Schemes, and Cohomology of Schemes. It continues chapters 0361–0363 and supplies the tree geometry and semilinear models used by chapters 0365–0366; the finite-group crown input retains its classification dependence.
+
+\begin{proposition}[Uniform Hom depth for marked tree lattices]
 \label{proposition-d-snc-tree-uniform-hom-depth}
 Choose once a positive integral exceptional divisor
 \(A=\sum_i a_iE_i\) with \(c_i=-A\cdot E_i>0\), and
@@ -4479,6 +4346,8 @@ The residual bundles in the second and third assertions
 are required to satisfy (D.TW.2). This statement supplies
 formal lifting and a size bound; it asserts neither a
 polynomial object atlas nor a tree representation count.
+Here \(R\) is a complete excellent normal local domain of dimension two with algebraically closed coefficient and residue field \(k\) of characteristic \(p>0\), \(Y\to\operatorname{Spec}R\) is a projective regular resolution, and \(U=\operatorname{Spec}R\setminus\{\mathfrak m\}\) is its isomorphism locus. Its reduced exceptional divisor \(E=\bigcup_{i=1}^vE_i\) has strict normal crossings and tree dual graph; write \(g_i=g(E_i)\) and \(b_i=-E_i^2\). Fix \(n\) prime to \(p\), \(\alpha\in H^2_{\mathrm{et}}(U,\mu_n)\), and its geometric Brauer image \(\beta\in H^2_{\mathrm{et}}(U,\mathbb G_m)\). Let \(m_i\) be the exact order of the residue of \(\beta\) on \(E_i\), with \(m_i=1\) for zero. Let \(\mathcal X=\prod_Y\sqrt[m_i]{(Y,E_i)}\) be the product of the indicated root stacks, and \(\mathcal G\to\mathcal X\) the banded \(\mu_n\)-gerbe extending the actual class \(\alpha\). The reduced root components \(\mathcal D_i\) satisfy \(m_i\mathcal D_i=E_i\). Scalar weight one means that the central \(\mu_n\) acts through its standard character. The coefficient gerbe is completed along the union of its exceptional root components when formal bundles are used. The composite coarse map is denoted \(q\).
+The connected residue cover \(h_i:R_i\to E_i\) is finite étale of degree \(m_i\), with genus \(\gamma_i=1+m_i(g_i-1)\). For each node with \(E_j\), its inverse image \(P_{ij}\) consists of \(m_i\) marked points; set \(\eta_i=\sum_{j\sim i}|P_{ij}|\). The root-marked spectral curve is \(\mathcal R_i=\sqrt[m_j]{(R_i,P_{ij})}_{j\sim i}\), with coarse map \(\pi_i:\mathcal R_i\to R_i\). After choosing a neutralizing universal line, scalar-weight-one bundles on component \(i\) correspond to bundles \(W_i\) on \(\mathcal R_i\). Set \(W_{i,0}=(\pi_i)_*W_i\); its rank is \(r/m_i\) for gerbe rank \(r\). Slopes are ordinary Harder--Narasimhan slopes on \(R_i\). The marked parabolic degree is the degree of the coarse bundle plus the sum of its normalized character weights in \([0,1)\), with multiplicities, at the marked points. The minimal coarse windows are \(\gamma_i-1-\eta_i\leq\mu_{\min}(W_{i,0})\leq\mu_{\max}(W_{i,0})\leq\gamma_i-1+b_i+2\eta_i\). The map \(q\) in \(\mathcal A=q^*A\) is the composite to \(Y\), and \(a\mathcal A\) is the actual Cartier thickening defined by \(\mathcal O(-a\mathcal A)\). Meromorphic maps allow finite poles along this exceptional support.
 \end{proposition}
 
 
@@ -4565,16 +4434,15 @@ coordinates for arbitrary deformations or prove
 polynomial equations for them.
 \end{proof}
 
-\section{cohomological dimension, Picard group schemes, fundamental groups, Kodaira vanishing}
-\label{section-cohomological-dimension-picard-group-sch-21}
+\section{Cartier jet recovery and relative realization on exceptional surface cycles}
+\label{section-cartier-jet-recovery-and-relative-realiz-20}
+
+\noindent
+Results library, Chapter 368. This chapter recovers reflexive-module jets from adjacent Cartier thickenings in 368.1 and gives a weak-cycle Artinian realization criterion in 368.2. The degree-linear geometric budgets of 368.3 feed the generation and determinant estimates of 368.4 and the conditional relative jet realization in 368.5. The proofs use surface resolution, formal functions, and Grothendieck existence through the cited Stacks Project results; the extracted statements do not supply fuller bibliographic years for these inputs. They develop the Algebraic and Formal Geometry and Resolution of Surfaces chapters of The Stacks Project, and continue the canonical-defect and Noether-different arguments in the preceding local-surface chapters. Chapters 369–372 develop subsequent cycle and representation constructions. The missing fixed-henselian-algebraization lemma is recorded where it prevents recovery of the exact scope of the all-complete-cover assertions.
 
 \begin{proposition}[Cartier two-level recovery on arbitrary complete covers]
 \label{proposition-d-hereditary-cartier-parameter-jets}
-Let \(R\) be a fixed complete excellent normal local surface over an
-algebraically closed coefficient and residue field \(k\) of characteristic
-\(p>0\). Fix the ideal \(J\) and a separating parameter normalization
-\(S=k[[x,y]]\subset R\), with \(x,y\in J\), as in
-Lemma~[D:canonical-pullback-uniform-jet-loss]. Put
+Let \((R,\mathfrak m,k)\) be a fixed complete excellent normal local surface domain, with \(k\) an algebraically closed coefficient and residue field of characteristic \(p>0\). Fix an \(\mathfrak m\)-primary first-power canonical-defect and Noether-different ideal \(J\), and a generically separable finite normalization \(S=k[[x,y]]\subset R\) with \(x,y\in J\). Here \(J\) is chosen uniformly for finite normal covers étale on the puncture: it annihilates their first resolution cohomology and the quotient of their canonical module by the resolution canonical module, and multiplication by its elements on maximal Cohen--Macaulay modules factors through finite free modules. Put
 \(Q=(x,y)R\). There is one fixed regular projective modification
 \(Y_0\to\operatorname{Spec}R\) and an effective exceptional Cartier
 cycle \(C_0\) of full support such that
@@ -4593,7 +4461,7 @@ For a reflexive \(A\)-module \(M\) of rank \(r\), put
 \[V_b=H^0(bC,F|_{bC}),\quad
  W_b=\operatorname{im}(V_{b+1}\longrightarrow V_b),\quad
  K_b=H^0(Y,F(-bC)).\]
-With the same constant \(c\) as in the cited saturation lemma,
+With the fixed scalar-clearing constant \(c\),
 \[W_b=M/K_b,\qquad
  W_b/(x^\ell,y^\ell)W_b\simeq M/(x^\ell,y^\ell)M
                  \quad(b\ge2\ell-1+2c).                \qquad(\text{D.HC.3})\]
@@ -4604,7 +4472,7 @@ cover rings. In particular
                          h^1(\mathcal O_{bC})=O_b(t).  \qquad(\text{D.HC.4})\]
 The jet identifications are functorial for actual module maps.
 They do not assert effectiveness or cohomology-and-base-change for
-arbitrary parameter families.
+arbitrary parameter families. The fixed integer \(c\) is the scalar-clearing loss characterized by \(H^0(Y,(x^b,y^b)\mathcal O_Y F)\subset (x,y)^{b-2c}M\) for \(b\geq2c\), uniformly for these covers, resolutions and reflexive modules. Here \(h^i\) denotes \(k\)-dimension and \(K_Y\) a canonical divisor; anti-nef means having nonpositive intersection with every exceptional irreducible curve.
 \end{proposition}
 
 
@@ -4658,34 +4526,7 @@ covering resolution.
 
 \begin{proposition}[Weak-cycle full-neighbourhood realization]
 \label{proposition-d-weak-cycle-artinian-full-realization}
-In Theorem~[D:Artinian-full-neighbourhood-realization], replace
-the hypothesis that \(Z\) is a reduction cycle by the following
-weaker conditions: \(Z\) is an effective Cartier divisor of full
-exceptional support, \(\mathcal O_Z(-Z)\) is generically generated,
-and
-\[H^1(Z,\mathcal O_Z(-Z))=0.
-                                                        \qquad(\text{D.WR.1})\]
-Retain exactly its three hypotheses on the actual bundle \(V_2\)
-on \((2Z)_T\): generic generation of the closed first restriction,
-cohomological freeness and all Artinian base changes for \(V\)
-and \(V(Z)\), and the split injectivity of its actual boundary
-\[H^0(Z_T,V(Z))\longrightarrow H^1(Z_T,V).
-                                                        \qquad(\text{D.WR.2})\]
-Then all conclusions of that theorem hold. In particular every
-vector-bundle extension \(\mathcal F_T\) is the full pullback of
-the \(T\)-flat finite module \(M_T=H^0(Y_T,\mathcal F_T)\), its
-closed fibre is maximal Cohen--Macaulay, and its section module
-has relative Hartogs and the asserted Artinian base changes.
-The extension may also be required to retain any already given
-bundle on \((dZ)_T\), for a fixed \(d\ge2\), whose restriction to
-\(2Z\) satisfies these conditions. No generation assumption on
-\(\omega_Z^{-1}\) is needed.
-
-When the fixed Noether-different data of
-Corollary~[D:Artinian-canonical-two-level-jets] are available,
-that corollary applies to these realized families as well,
-with the same integer loss and the same qualification about
-the raw cohomology spaces and images.
+Let \(A\) be a complete excellent normal local surface with algebraically closed coefficient and residue field \(k\), of arbitrary characteristic. Let \(\pi:Y\to\operatorname{Spec}A\) be a projective regular resolution which is an isomorphism on the puncture. Let \(Z\) be an effective Cartier divisor with full exceptional support, with \(\mathcal O_Z(-Z)\) generically generated and \(H^1(Z,\mathcal O_Z(-Z))=0\). Let \(T\) be a finite-dimensional local Artinian \(k\)-algebra with residue field \(k\), put \(A_T=A\otimes_kT\) and \(Y_T=Y\times_k\operatorname{Spec}T\), and let \(V_2\) be a vector bundle on \((2Z)_T\). Write \(V=V_2|_{Z_T}\) and \(V_0=V\otimes_T k\). Require that \(V_0\) be generically generated by its global sections; that for \(L=V\) and \(L=V(Z)\) the modules \(H^0(Z_T,L)\) and \(H^1(Z_T,L)\) be finite free over \(T\) and commute with every homomorphism to a finite local Artinian \(k\)-algebra with residue field \(k\); and that the boundary of \(0\to V\to V_2(Z)\to V(Z)\to0\) be split injective from \(H^0(Z_T,V(Z))\) to \(H^1(Z_T,V)\). There exists an extension \(\mathcal F_T\) to a vector bundle on \(Y_T\). Every such extension has a section module \(M_T=H^0(Y_T,\mathcal F_T)\) finite over \(A_T\) and flat over \(T\), with maximal Cohen--Macaulay closed fibre, and satisfies \(M_T=H^0(Y_T\setminus Z_T,\mathcal F_T)\) and \((\pi_T^*M_T)^{\vee\vee}\simeq\mathcal F_T\), with the double dual over \(\mathcal O_{Y_T}\). For every stated coefficient change \(T\to T^\prime\), \(M_T\otimes_TT^\prime\simeq H^0(Y_{T^\prime},\mathcal F_T\otimes_TT^\prime)\). The extension can retain an already prescribed vector bundle on \((dZ)_T\) for any fixed \(d\geq2\), provided its restriction to \((2Z)_T\) satisfies those three hypotheses. No generation hypothesis on \(\omega_Z^{-1}\) is required. When fixed Noether-different and separating-parameter data \(x,y,c\) are available with the uniform scalar-clearing bound, set \(Q_{b,T}=V((x^b,y^b)\mathcal O_{Y_T})\) and \(W_b(T)=\operatorname{im}[H^0(Q_{b+1,T},\mathcal F_T|_{Q_{b+1,T}})\to H^0(Q_{b,T},\mathcal F_T|_{Q_{b,T}})]\). Then for \(b\geq2\ell-1+2c\), \(W_b(T)/(x^\ell,y^\ell)W_b(T)\simeq M_T/(x^\ell,y^\ell)M_T\), functorially for actual module maps and compatibly with the stated Artinian coefficient changes. This does not assert base change for the raw section spaces or transition images.
 \end{proposition}
 
 
@@ -4777,16 +4618,15 @@ the same source factorizations, scalar clearing and adjacent
 cohomology transition apply without alteration.
 \end{proof}
 
-\begin{lemma}[Conditional realization on the uniform generation cycle]
+\begin{lemma}[Realization on the uniform generation cycle]
 \label{lemma-d-hereditary-weak-cycle-relative-realization}
-Fix the complete normal local surface \(R\) and the data of
+Let \((R,\mathfrak m,k)\) be a fixed complete excellent normal local surface domain, with \(k\) an algebraically closed coefficient and residue field of characteristic \(p>0\). Fix an \(\mathfrak m\)-primary first-power canonical-defect and Noether-different ideal \(J\), and a generically separable finite normalization \(S=k[[x,y]]\subset R\) with \(x,y\in J\). Here \(J\) is chosen uniformly for finite normal covers étale on the puncture: it annihilates their first resolution cohomology and the quotient of their canonical module by the resolution canonical module, and multiplication by its elements on maximal Cohen--Macaulay modules factors through finite free modules. Choose a regular projective modification \(Y_0\to\operatorname{Spec}R\) with \((x,y)\mathcal O_{Y_0}=\mathcal O_{Y_0}(-C_0)\) for a full-support exceptional Cartier cycle \(C_0\). For a finite normal local cover domain \(A/R\) of degree \(t\), étale on the puncture, choose a regular projective resolution \(\pi:Y\to\operatorname{Spec}A\) dominating the normalization over \(Y_0\), and put \(C=f^*C_0\) for the resulting \(f:Y\to Y_0\). Fix the complete normal local surface \(R\) and the data of
 Proposition~[D:hereditary-Cartier-generation-budget].
 For every finite normal punctured cover \(A/R\) of degree \(t\),
 choose its model and cycles \(C\le W\) as in that proposition
 and Proposition~[D:all-complete-cover-geometric-budgets].
 They may be chosen independently of every representation.
-Then \(W\) satisfies (D.WR.1) and the weak generic-generation
-condition. Consequently any finite local Artinian bundle on
+Then \(W\) is a full-support effective Cartier cycle, \(\mathcal O_W(-W)\) is generically generated, and \(H^1(W,\mathcal O_W(-W))=0\). Consequently any finite local Artinian bundle on
 \((dW)_T\), \(d\ge2\), satisfying the three retained hypotheses
 on \((2W)_T\), realizes an actual relative maximal
 Cohen--Macaulay module with all the conclusions of
@@ -4804,7 +4644,7 @@ The exact formula is
 Here \(b,c,d\) depend only on the fixed base and \(\ell\), not on
 \(t\), the module rank, or the Artinian coefficient algebra.
 The recovered quotient commutes with the stated coefficient
-changes; the raw cohomology spaces and images need not do so.
+changes; the raw cohomology spaces and images need not do so. The cycle is \(W=\rho^*Z_0+C\), where \(\rho\) maps to the minimal resolution and \(Z_0\) is its full-support anti-nef generation cycle satisfying \(-Z_0\cdot B\geq2p_a(B)\) and \(-Z_0^2+|K\cdot Z_0|=O(t)\). In the following description set \(Z=W\). Let \(T\) be a finite-dimensional local Artinian \(k\)-algebra with residue field \(k\), put \(A_T=A\otimes_kT\) and \(Y_T=Y\times_k\operatorname{Spec}T\), and let \(V_2\) be a vector bundle on \((2Z)_T\). Write \(V=V_2|_{Z_T}\) and \(V_0=V\otimes_T k\). Require that \(V_0\) be generically generated by its global sections; that for \(L=V\) and \(L=V(Z)\) the modules \(H^0(Z_T,L)\) and \(H^1(Z_T,L)\) be finite free over \(T\) and commute with every homomorphism to a finite local Artinian \(k\)-algebra with residue field \(k\); and that the boundary of \(0\to V\to V_2(Z)\to V(Z)\to0\) be split injective from \(H^0(Z_T,V(Z))\) to \(H^1(Z_T,V)\). There exists an extension \(\mathcal F_T\) to a vector bundle on \(Y_T\). Every such extension has a section module \(M_T=H^0(Y_T,\mathcal F_T)\) finite over \(A_T\) and flat over \(T\), with maximal Cohen--Macaulay closed fibre, and satisfies \(M_T=H^0(Y_T\setminus Z_T,\mathcal F_T)\) and \((\pi_T^*M_T)^{\vee\vee}\simeq\mathcal F_T\), with the double dual over \(\mathcal O_{Y_T}\). For every stated coefficient change \(T\to T^\prime\), \(M_T\otimes_TT^\prime\simeq H^0(Y_{T^\prime},\mathcal F_T\otimes_TT^\prime)\). The fixed integer \(c\) is the scalar-clearing loss characterized by \(H^0(Y,(x^b,y^b)\mathcal O_Y F)\subset (x,y)^{b-2c}M\) for \(b\geq2c\), uniformly for these covers, resolutions and reflexive modules. Here \(h^i\) denotes \(k\)-dimension and \(K_Y\) a canonical divisor; anti-nef means having nonpositive intersection with every exceptional irreducible curve.
 \end{lemma}
 
 
@@ -4829,8 +4669,11 @@ Thus the exact relative two-level formula uses only the
 stated finite neighbourhood and proves the assertion.
 \end{proof}
 
-\section{cohomological dimension, Picard group schemes, fundamental groups, Kodaira vanishing}
-\label{section-cohomological-dimension-picard-group-sch-22}
+\section{Finite unit morphism equations and hereditary semilinear representation growth}
+\label{section-finite-unit-morphism-equations-and-hered-21}
+
+\noindent
+Results library, Chapter 369. This chapter gives intrinsic finite equations for formal Frobenius unit morphisms in 369.1 and openness of represented unit classes in 369.6–369.7. It applies the surface-cycle budgets to arbitrary-cover semilinear representation counts in 369.5 and faithful-linear crown estimates in 369.3. The surface arguments use Grothendieck existence and minimal resolution, while the crown bound uses Lucchini, Marion, and Tracey (2020) as cited in the source. They develop the Moduli Stacks, More on Morphisms, Algebraic and Formal Geometry, Resolution of Surfaces and Fundamental Groups of Schemes chapters of The Stacks Project. In particular, Stacks 0C6R supplies the first-order Picard sequence used in 369.2, rather than the whole formal lifting statement. The chapter continues 368 and supplies comparison and equivariance inputs for the representation arguments of 370–372.
 
 \begin{lemma}[Generation and determinants from one weak cycle]
 \label{lemma-d-weak-cycle-generated-determinant-lifting}
@@ -4860,7 +4703,7 @@ not be unique. After choosing them over \(B\), their pullbacks
 have the same properties over every coefficient \(B\)-algebra.
 For finite-type or finite local Artinian coefficient algebras,
 these assertions algebraize on the proper Noetherian
-completed base.
+completed base. Here \(Z_B=Z\times_k\operatorname{Spec}B\), the formal coefficient base change is the compatible system of all thickenings \((jZ)_B\), and \(L_B\) denotes the pullback of \(L\) to that formal system.
 \end{lemma}
 
 
@@ -4913,14 +4756,15 @@ as Proposition~[D:intrinsic-integral-unit-Hom-jets],
 using Theorem \ref{coherent-theorem-grothendieck-existence}.
 \end{proof}
 
-\section{cohomological dimension, Picard group schemes, fundamental groups, Kodaira vanishing}
-\label{section-cohomological-dimension-picard-group-sch-23}
+\section{Morita effectivity and bounded-period projective semilinear counts}
+\label{section-morita-effectivity-and-bounded-period-pr-22}
+
+\noindent
+Results library, Chapter 371. This chapter constructs actual formal objects from finite Morita–Frobenius data in 371.1–371.2 and proves the corresponding unit-class openness in 371.6. These constructions yield the bounded-period hereditary projective semilinear count 371.5 and the crown bounds 371.3–371.4 for specified finite simple groups. The group recognition uses Steinberg (1960) and Taylor (1992), and the crown estimate uses Lucchini, Marion, and Tracey (2020), as cited in the source. The algebraization and comparison arguments develop the Algebraic and Formal Geometry, Moduli Stacks and Fundamental Groups of Schemes chapters of The Stacks Project. Chapters 368–370 supply comparable cycles, full orders and intrinsic unit comparison; chapter 372 continues these constructions. The finite-field, scalar-period and coefficient-base restrictions are retained throughout.
 
 \begin{theorem}[Finite Morita--Frobenius object effectivity]
 \label{theorem-d-finite-morita-frobenius-object-effectivity}
-Use the original comparable-cycle model \(Y\to\operatorname{Spec}A\)
-and \(C\le Z\le\alpha C\) of
-Proposition~[D:uniform-comparable-reduction-cycle].
+Let \((R,\mathfrak m,k)\) be a fixed complete excellent normal local surface with algebraically closed coefficient and residue field of characteristic \(p>0\). Use a fixed first-power Noether-different ideal \(J\) and a base resolution \(Y_0\) completed from a fixed henselian algebraic resolution, with separating parameters \(x,y\in J\) generating the ideal of a full-support Cartier cycle \(C_0\). For a finite normal cover domain \(A/R\), étale on the puncture \(U\), let \(g:Y\to Y_0\) be the normalization, resolution and contraction of all smooth rational \((-1)\)-curves mapped to points. Retain the uniform comparable-cycle constants \(\beta\geq3\), \(\alpha\geq1\) and cycles \(C=g^*C_0\), \(Z=\alpha C-\beta(K_Y-g^*K_{Y_0})\), satisfying \(C\leq Z\leq\alpha C\), generation of their negative line bundles, and \(H^1(Z,\mathcal O_Z(-jZ))=0\) for \(j\geq1\).
 The same statement holds for their actual point-blowup pullbacks.
 Fix \(q=p^f\), \(n=q-1\), and a banded \(\mu_n\)-gerbe
 \(\mathcal G\to U\) on the puncture. Suppose fixed rank-\(h\)
@@ -4950,8 +4794,7 @@ unital right \(P_a\)-actions, and balanced intertwining maps
                                                         \qquad(\text{D.MF.3})\]
 Restriction of Frobenius pullback from \(pLC_T\) is understood.
 The actions and the balance and intertwining relations hold on
-\(LC_T\). Require also the two finite right-inverse equations
-(D.MF.6) below, for the fixed pencil elements \(x,y\).
+\(LC_T\). Require also the two finite right-inverse equations specified below for the fixed pencil elements \(x,y\).
 
 These data have an actual formal realization on the
 \(C\)-adic completion, retaining their specified \(NC_T\) marking.
@@ -4965,7 +4808,7 @@ on \(U\) then gives an actual scalar-weight-one \(f\)-stage
 unit bundle on \(\mathcal G\) and its finite-field frames.
 If two actual realizations have identical marked data on
 \(NC_T\), they are isomorphic on the puncture. No assertion
-that a reconstructed root-stack lattice is flat is used.
+that a reconstructed root-stack lattice is flat is used. For a reflexive module \(M\) on \(\operatorname{Spec}A\), \(\operatorname{full}(M)=(\pi^*M)^{\vee\vee}\) for \(\pi:Y\to\operatorname{Spec}A\). A scalar weight is the character through which the gerbe band acts, and weight-zero Hom bundles descend to \(U\) before their reflexive extension by \(j:U\hookrightarrow\operatorname{Spec}A\) and full pullback. More explicitly, put \(b=p+1\) and fix actual tensors \(c_{a,u}=\sum_i r_{a,u,i}\otimes k_{a,u,i}\in R_a\otimes K_a\) whose composition is \(u^b1_{P_{a+1}}\) for \(u=x,y\). The required finite right-inverse equations are \(\sum_i\mu_a(\nu_a(v\otimes r_{a,u,i})\otimes k_{a,u,i})=u^bv\) on \(LC_T\), for both \(u=x,y\). These are equations of ordinary bundle maps, without inverting the Cartier equation on the finite thickening.
 \end{theorem}
 
 
@@ -5147,7 +4990,7 @@ nilpotent coefficients.
 
 \begin{lemma}[Coherent skew Morita--Frobenius effectivity]
 \label{lemma-d-skew-morita-frobenius-effectivity}
-Let \(U_V\to U_H\) be the cyclic field cover attached to a
+Let \((R,\mathfrak m,k)\) be a fixed complete excellent normal local surface with algebraically closed coefficient and residue field of characteristic \(p>0\). Use a fixed first-power Noether-different ideal \(J\) and a base resolution \(Y_0\) completed from a fixed henselian algebraic resolution, with separating parameters \(x,y\in J\) generating the ideal of a full-support Cartier cycle \(C_0\). For a finite normal cover domain \(A/R\), étale on the puncture \(U\), let \(g:Y\to Y_0\) be the normalization, resolution and contraction of all smooth rational \((-1)\)-curves mapped to points. Retain the uniform comparable-cycle constants \(\beta\geq3\), \(\alpha\geq1\) and cycles \(C=g^*C_0\), \(Z=\alpha C-\beta(K_Y-g^*K_{Y_0})\), satisfying \(C\leq Z\leq\alpha C\), generation of their negative line bundles, and \(H^1(Z,\mathcal O_Z(-jZ))=0\) for \(j\geq1\). Let \(U_H\) be a punctured finite normal cover of the fixed surface puncture. Let \(U_V\to U_H\) be the cyclic field cover attached to a
 continuous character
 \(\chi:\pi_1(U_H)\to\operatorname{Gal}(\mathbb F_q/\mathbb F_p)\),
 where \(q=p^f\), \(a=|\operatorname{im}\chi|\), \(\nu=f/a\) and
@@ -5176,7 +5019,7 @@ anchor. Thus
 Here all scalar-weight-zero sheaves descend before their
 full pullback, and \(F\) is absolute \(p\)-Frobenius.
 
-Take \(b,N,L\) exactly as in (D.MF.2). On \(LC_T\) over any
+Take \(b=p+1\), \(N\geq\max\{\lceil\alpha\rceil,4p+10\}\) and \(L=N+3p+5\). On \(LC_T\) over any
 coefficient algebra \(T\), take the same finite data and
 actual action, balance, intertwining and two right-inverse
 equations (D.MF.3), (D.MF.6), for \(0\le j<\nu\), except that
@@ -5202,7 +5045,7 @@ open and closed. The punctured objects are exactly the
 twisted projective-semilinear frame objects on the specified
 coefficient gerbe. No gerbe extension to \(Y\), root-lattice
 flatness, averaging by the order \(a\), or order-\(a\) matrix
-equation is assumed.
+equation is assumed. For a reflexive module \(M\) on \(\operatorname{Spec}A\), \(\operatorname{full}(M)=(\pi^*M)^{\vee\vee}\) for \(\pi:Y\to\operatorname{Spec}A\). A scalar weight is the character through which the gerbe band acts, and weight-zero Hom bundles descend to \(U\) before their reflexive extension by \(j:U\hookrightarrow\operatorname{Spec}A\) and full pullback. Explicitly, \(P_j=\operatorname{full}(j_*\mathcal End\mathcal A_j)\); the finite data are rank-\(hr\) vector bundles \(E_j\) with unital right \(P_j\)-actions and balanced intertwining maps \(\mu_j:F^*E_j\otimes K_j\to E_{j+1}\) and \(\nu_j:E_{j+1}\otimes R_j\to F^*E_j\), obeying the action, balance and intertwining identities on \(LC_T\). More explicitly, put \(b=p+1\) and fix actual tensors \(c_{a,u}=\sum_i r_{a,u,i}\otimes k_{a,u,i}\in R_j\otimes K_j\) whose composition is \(u^b1_{P_{j+1}}\) for \(u=x,y\). The required finite right-inverse equations are \(\sum_i\mu_j(\nu_j(v\otimes r_{a,u,i})\otimes k_{a,u,i})=u^bv\) on \(LC_T\), for both \(u=x,y\). These are equations of ordinary bundle maps, without inverting the Cartier equation on the finite thickening. The band \(\mathbb F_q^\times(\chi)\) is the multiplicative finite-field group with the action prescribed by \(\chi\); an actual lifting gerbe retains that coefficient class and its coherent descent, not merely its Brauer image.
 \end{lemma}
 
 

@@ -1,5 +1,5 @@
 % AI-written extension chapter, assembled by script (stacks_format_library/extensions_cut/cut_from_library.py,
-% main 84594201) from the project's results library v0 (https://kokunoyumeto.github.io/results-library/);
+% main 84594201) from the project's results library v1 (https://kokunoyumeto.github.io/results-library/);
 % statements and proofs as the research runs wrote them. A staging draft; a cleanup by GPT-6 Astra (OpenAI),
 % ChatGPT Pro mode, follows. Original text and proofs: CC0-1.0. The Stacks project's own text is neither
 % modified nor copied here. Provenance and checks: RECORDS.jsonl beside this file.
@@ -24,14 +24,17 @@
 \label{section-introduction}
 
 \noindent
-This chapter is a suggested addition beside Chapter \ref{derham-section-phantom}: results of this project's AI research runs that the project's sorting run placed beside that chapter, 39 of them, from 11 papers. Some of them are statements of Grothendieck from his manuscripts (Montpellier archive), with this project's reconstruction of the precise statement and of the proof; each says so beside it, with its cote. Their statements and proofs are as the runs wrote them, with each paper's notation written out; a reference to a statement outside this chapter is given in brackets by the source paper's own name for it. Each result's producing model, its relation to the Stacks project and its checks are recorded in RECORDS.jsonl beside this file. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
+This chapter is a suggested addition beside Chapter \ref{derham-section-phantom}: results of this project's AI research runs that the project's sorting run placed beside that chapter, 37 of them, from 9 papers. Some of them are statements of Grothendieck from his manuscripts (Montpellier archive), with this project's reconstruction of the precise statement and of the proof; each says so beside it, with its cote. Their statements and proofs are as the runs wrote them, with each paper's notation written out; a reference to a statement outside this chapter is given in brackets by the source paper's own name for it. Each result's producing model, its relation to the Stacks project and its checks are recorded in RECORDS.jsonl beside this file. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
 
-\section{accessible categories and the relative classifying topos}
+\section{Accessible categories and the relative classifying topos}
 \label{section-accessible-categories-and-the-relative-c-1}
 
-\begin{proposition}[The finite-order and derived formal Poincare lemma]
+\noindent
+Results library, Chapter 702. This chapter collects foundational results and counterexamples in commutative algebra, relative geometry, accessible categories, formal groupoids, and crystalline comparison. Its categorical core identifies accessible categories through presentable generators and Ind reconstruction (I1 and I5), proves the functor-extension criterion (I12), and constructs the relative classifying topos (I6) using the geometric-logic framework of Makkai and Reyes (1977). Using Raynaud (1967) and Hall and Rydh (2019), the geometric results distinguish fieldwise classification from descent over an arbitrary base, while the formal-category results relate conormal coalgebras, Lie algebroids, and connections. The final analytic results recover nuclear determinant and trace identities from Grothendieck’s Fredholm theory (1956), retaining counterexamples to insufficient continuity arguments. The chapter develops material organized in the Stacks chapters Categories, Commutative Algebra, More on Algebra, Local Cohomology, Stacks, and More on Morphisms. Its algebraic examples are developed further in chapters 0727 and 0761, its degree-zero and stalk corrections in chapters 0773 and 0774, and its trace identities in chapters 0703 and 0777.
+
+\begin{proposition}[Finite-order formal Poincare resolution and derived completion]
 \label{proposition-cat-l7}
-Filter the relative de Rham complex of the source map by total order,
+Let \(A\) be a commutative \(\mathbb Q\)-algebra. An adic formal category here has object scheme \(\operatorname{Spec}A\) and arrow formal scheme \(\operatorname{Spf}B\), source and target maps \(s,t:A\to B\), identity augmentation \(\epsilon:B\to A\), and associative unital composition given by \(\Delta:B\to B\widehat\otimes_{A,t,s}B\). Put \(I=\ker\epsilon\) and \(P=I/I^2\), and require \(B\simeq\varprojlim B/I^{n+1}\), with this separated complete topology. The two induced \(A\)-module structures on \(P\) coincide. Assume that this is a formal groupoid and that \(P\) is flat over \(A\); sheaf statements below use the chosen topology on the base. Filter the relative de Rham complex of the source map by total order,
 where an augmentation-ideal factor and a one-form both have order one.
 Let \(K_n\) be its quotient by total order greater than \(n\).
 The augmentation \(K_n\to A\) is a quasi-isomorphism for every \(n\).
@@ -88,7 +91,10 @@ we have expressly avoided using it there.
 \section{From Grothendieck's manuscripts (Montpellier archive), cote 57}
 \label{section-from-grothendieck-s-manuscripts-montpell-2}
 
-\begin{proposition}
+\noindent
+Results library, Chapter 181. This chapter organizes the connectedness, Picard restriction and formal comparison results extracted from Grothendieck’s Montpellier dossiers and subsequent work. The Picard results 181.12–181.27 distinguish geometric point groups, torsion Néron–Severi classes and infinitesimal information; 181.39–181.74 develop formal functions, local depth and neighborhood algebraization. The counterexamples explicitly delimit several historical formulations, while 181.75–181.90 give later geometric consequences and 181.91–181.92 record the separate abelian arithmetic bound and its source audit. The arguments rely principally on Grothendieck’s EGA III (1961–1963), SGA 2 (1968), SGA 6 (1971) and the cited later inputs, including Langer (2011), Deligne (1974) and Tate (1966). Relevant Stacks chapters are Cohomology of Schemes, Local Cohomology, Dualizing Complexes, Algebraic and Formal Geometry, Descent and Fundamental Groups of Schemes; verified tags below often serve as dependencies rather than complete homes. The chapter develops the parafactorial themes of chapter 178, uses the Picard-kernel results of chapter 326 and the surface results of chapter 381, and is complemented by the related dossier entries in chapter 388.
+
+\begin{proposition}[The additive Zariski Frobenius quotient sequence]
 \label{proposition-h0a2-1-28}
 On the Zariski site of an integral characteristic-p scheme, Frobenius is injective and its sheaf cokernel gives the displayed exact sequence of additive sheaves.
 \end{proposition}
@@ -99,14 +105,14 @@ On the Zariski site of an integral characteristic-p scheme, Frobenius is injecti
 \begin{proof}
 The topology and the quotient sheaf are made explicit.
 
-On every open, a\^{}p=0 implies a=0 because the structure sheaf is reduced. The quotient sheaf is defined as the cokernel, so exactness follows. This is the Zariski sequence used to realize locally trivial additive quotients. It is related to the fppf sequence 0-\textgreater alpha\_\allowbreak{}p-\textgreater Ga-\textgreater Ga-\textgreater0 by the natural change-of-site map and the pth-root equations, not by calling the two sequences identical.
+On every open, a\^{}p=0 implies a=0 because the structure sheaf is reduced. The quotient sheaf is defined as the cokernel, so exactness follows. This is the Zariski sequence used to realize locally trivial additive quotients. It is related to the fppf sequence 0-\textgreater alpha\_p-\textgreater Ga-\textgreater Ga-\textgreater0 by the natural change-of-site map and the pth-root equations, not by calling the two sequences identical.
 
 Cartier exact-differential description.
 
-High:\allowbreak{} hypotheses and indicated proof or counterexample checked.
+High: hypotheses and indicated proof or counterexample checked.
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[The multiplicative Zariski Frobenius quotient sequence]
 \label{proposition-h0a2-1-29}
 The multiplicative Frobenius sequence with Zariski quotient sheaf on an integral characteristic-p scheme.
 \end{proposition}
@@ -117,14 +123,14 @@ The multiplicative Frobenius sequence with Zariski quotient sheaf on an integral
 \begin{proof}
 Topology is stated beside the formula.
 
-An integral ring has no nontrivial pth root of unity in characteristic p:\allowbreak{} (u-1)\^{}p=u\^{}p-1=0 forces u=1. Thus F is injective on the Zariski unit sheaf, and its sheaf quotient gives the exact sequence. The fppf Kummer sequence instead has kernel mu\_\allowbreak{}p and is onto locally in the fppf topology. Local pth-root equations give the relation of its torsors with this quotient.
+An integral ring has no nontrivial pth root of unity in characteristic p: (u-1)\^{}p=u\^{}p-1=0 forces u=1. Thus F is injective on the Zariski unit sheaf, and its sheaf quotient gives the exact sequence. The fppf Kummer sequence instead has kernel mu\_p and is onto locally in the fppf topology. Local pth-root equations give the relation of its torsors with this quotient.
 
 Kummer and Cartier descriptions.
 
-High:\allowbreak{} hypotheses and indicated proof or counterexample checked.
+High: hypotheses and indicated proof or counterexample checked.
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[Differentials detect Frobenius quotient classes on a normal variety]
 \label{proposition-h0a2-1-32}
 The differential and logarithmic-differential maps from the two Zariski quotient sheaves inject into rational differentials on a normal variety over perfect k.
 \end{proposition}
@@ -135,14 +141,14 @@ The differential and logarithmic-differential maps from the two Zariski quotient
 \begin{proof}
 The sheaf tilde-Omega is interpreted as rational differentials regular on the smooth locus; this is our explicit reconstruction.
 
-For the function field K of a normal variety over a perfect field, ker(d:\allowbreak{}K-\textgreater Omega1\_\allowbreak{}K/\allowbreak{}k)=K\^{}p, as is seen from a separating transcendence basis and the p-basis derivations. A local regular function a whose differential vanishes has a pth root b in K. Since b satisfies T\^{}p-a, normality makes b regular. If a is a unit, apply the same argument to b\^{}-1. Thus the local kernels are precisely O\^{}p and O*\^{}p. The induced quotient maps are injective and hence so are global sections. This spells out the divisor argument by valuations:\allowbreak{} a divisor with pD=0 has every integer coefficient zero.
+For the function field K of a normal variety over a perfect field, ker(d:K-\textgreater Omega1\_K/k)=K\^{}p, as is seen from a separating transcendence basis and the p-basis derivations. A local regular function a whose differential vanishes has a pth root b in K. Since b satisfies T\^{}p-a, normality makes b regular. If a is a unit, apply the same argument to b\^{}-1. Thus the local kernels are precisely O\^{}p and O*\^{}p. The induced quotient maps are injective and hence so are global sections. This spells out the divisor argument by valuations: a divisor with pD=0 has every integer coefficient zero.
 
 Cartier differential description; used in the generic torsor proof.
 
-High:\allowbreak{} hypotheses and indicated proof or counterexample checked.
+High: hypotheses and indicated proof or counterexample checked.
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[Generic hyperplanes detect original-field rational one-forms]
 \label{proposition-h0a2-1-33}
 Original-field rational differential forms regular on the smooth locus are detected by the geometric generic hyperplane of a normal embedded projective variety of dimension \textgreater=2.
 \end{proposition}
@@ -157,7 +163,7 @@ Let \(\Omega=\overline{k(|L|)}\). Normality and Bertini give an integral geometr
 
 The incidence proof is the exact geometric step used in SA14 R3u.
 
-High:\allowbreak{} hypotheses and indicated proof or counterexample checked.
+High: hypotheses and indicated proof or counterexample checked.
 \end{proof}
 
 \section{primitive signs, special axes, and the 1964 programme}
@@ -2793,11 +2799,18 @@ This argument concerns the original summands, not every
 possible nonzero edge at an arbitrary finite pole bound.
 \end{proof}
 
-\section{inertia characters, Frobenius ranks, good reduction, PD triples and their automorphisms}
-\label{section-inertia-characters-frobenius-ranks-good--4}
+\section{Divided-power triples, inertia characters and Frobenius monodromy}
+\label{section-divided-power-triples-inertia-characters-4}
 
-\begin{theorem}
+\noindent
+Results library, Chapter 229. This chapter relates divided-power triples, finite-level inertia characters of Barsotti–Tate groups, and Frobenius unit local systems in positive characteristic. The exact three-power elliptic range is given in 229.167 and the minimal-cyclotomic comparison bound in 229.324, alongside higher-ramification constructions and obstructions. Hypersurface monodromy appears in 229.176 and 229.186, while 229.330, 229.335, 229.546, 229.554 and 229.762 treat surface ranks and full images in the specified polarization families. The proofs use the source Fontaine comparison dictionary, generic-Hom bounds of Bondarko (2006), Tate torsion uniformization (1995), and the transvection classification of Kantor–Seress (2001), with precise source locators retained in the affected units. The chapter extends the Stacks project chapters Commutative Algebra, Divided Power Algebra, Crystalline Cohomology, Étale Cohomology, Fundamental Groups of Schemes, Algebraic Curves, Varieties, More on Morphisms and Duality for Schemes through the particular tag inputs recorded in its rows. Its cross-references continue the library companion results; source dependencies outside this package are explicitly marked. The missing initial B.4 comparison class, absent certificate artifacts and the explicit arbitrary-field projection fault in 229.161 are recorded at their affected statements.
+
+\begin{theorem}[Kähler de Rham cohomology of reduced locally planar affine complex curves]
 \label{theorem-thm-de-curves}
+Here \(b_1\) is the first Betti number of the analytic curve. At a completed planar singularity \(f(x,y)=0\), the Milnor and Tjurina numbers are \(\mu_x=\dim_{\mathbf C}\mathbf C[[x,y]]/(f_x,f_y)\) and \(\tau_x=\dim_{\mathbf C}\mathbf C[[x,y]]/(f,f_x,f_y)\). The cohomology is that of the ordinary Kähler complex, computed by global sections on this affine curve.
+
+Source-authored status: Proved under stated hypotheses
+
 Let \(C\) be a reduced affine complex curve with locally planar singularities. For its ordinary Kähler de Rham complex,
 \[\dim_{\mathbb C}H^1(\Omega_C^\bullet)
        =b_1(C^{\mathrm{an}})+\sum_{x\in C_{\mathrm{sing}}}(\mu_x-\tau_x),
@@ -2823,8 +2836,14 @@ We verify global surjectivity of \(d:\Gamma\Omega_C^1\to\Gamma\Omega_C^2\); surj
 is exact and \(H^2=0\). Taking dimensions subtracts \(\sum\tau_x\) and gives the formula.
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[Lubin–Tate tangent-lattice equality and an integral full-lattice counterexample]
 \label{proposition-prop-de-lt}
+\emph{In its source, before it:} Throughout this subsection \(\Omega^\vee=\Hom_{\mathbb Z_p}(\Omega,\mathbb Z_p)\), with its induced \(A\)-module structure; it is not the \(A\)-linear dual.
+
+The coefficient ring \(A\), special-fibre identification and invariant \(\alpha(A)\) are those of the referenced Lubin--Tate question. In the proof \(\pi\) is the acting or base uniformizer as explicitly distinguished, \(E(u)\) its Eisenstein relation, \(f\) the residue-embedding cycle length and \(q=p^f\). The comparison is the normalized Frobenius-equivariant multiplication by \(c(u)=h(u)/g(u)\) displayed in the proof, with its covariant-to-contravariant change retained.
+
+Source-authored status: Proved under stated hypotheses
+
 With the normalization of the crystalline comparison in the question,
 \[\alpha(A)=0\]
 for every \(A\). Nevertheless the integral de Rham Dieudonné lattice of the Lubin--Tate group need not equal the scalar extension of the special-fibre Dieudonné lattice. A counterexample, for every prime \(p\), is
@@ -2867,8 +2886,12 @@ The factors with \(n\geq2\) are units of \(R\): writing
 and the image of \(\pi_{\rm base}^{p}\) is nonzero. Hence \(g(\pi)\notin R\), while all the remaining factors and \(h(\pi)\) are units of \(R\). It follows that \(c(\pi)^{-1}R\ne R\). Dualizing preserves inequality of the two full lattices, proving the assertion for the contravariant crystal \(D^*(G)\) as well.
 \end{proof}
 
-\begin{lemma}[Norm factorization and the actual ordinary differential]
+\begin{lemma}[The norm factorization of the toral pencil]
 \label{lemma-lem-de-a3-positive-norm-pencil-candidate}
+Work over an algebraically closed field of characteristic two. Let \(B\) be a mixed abelian surface (of \(2\)-rank one), \(H=M^{3d}\) ample with positive ordinary polarization index, \(T=B^{(2)}\), \(L=H^{(2)}\), and \(b=h^0(B,H)\). Factor relative Frobenius as \(B\xrightarrow{\rho}C=B/\mu_2\xrightarrow{\nu}T\), with \(H=\rho^*J\) and \(\nu\) an \(\alpha_2\)-torsor. Write \(\rho_*\mathcal O_B=\mathcal O_C\oplus Q\), \(E_0=\nu_*J\) and \(E_1=E_0P=\nu_*(JQ)\), with \(P,Q\) the nontrivial two-torsion line bundles and a fixed trivialization of \(P^2\). For a general pair \(s_0,s_1\) with disjoint zero schemes \(Z_i\), put \(D=(s_0\wedge s_1=0)\), let \(R_0\subset E_0|_D\) be their common line, and put \(A=R_0^2\). Its squared pencil sections are \(a_0,a_1\), with divisors \(2Z_0,2Z_1\). The determinant-curve cokernel is \(R_s=\omega_D A^{-1}\), with \(p_a(D)=b+1\) and \(\deg A=b\). Sharpness means that the first and stable Cartier ranks are both \(b-2\).
+
+Source-authored status (retained verbatim): ``Proved; complete independent root and reduction/descent proof audits passed.''
+
 With the same general pair, the norm of the \(\alpha_2\)-quotient
 \(\nu:C\to T\) gives a section
 \[\sigma\in H^0(D,R_sP)\]
@@ -2938,10 +2961,13 @@ so its logarithmic differential is \(d\log u\). This proves
 \section{A counterexample and a dimension formula for Grothendieck's strong transcendence conjecture}
 \label{section-a-counterexample-and-a-dimension-formula-5}
 
-\begin{proposition}
+\noindent
+Results library, Chapter 400. This chapter studies the dimensions of motivated comparison images and the failure of the strong period predictions, with the dimension table in 400.1 and the real elliptic example in 400.2. Its elliptic results identify splitting coefficients, analytic quotients and arithmetic leaf obstructions; its later results concern integral Betti diagrams, Hodge realizations and separation of complex places. The supplied arguments use Katz (1976), Masser (1975), Nesterenko (1996) and the other precisely identified source references, whose complete bibliography is not included in the extraction. Chapters 425, 429, 459, 466, 467 and 507 develop overlapping parts of these themes. The descent counterexample 400.62 complements the Stacks chapters Fundamental Groups of Schemes and Étale Cohomology, clarifying the continuity boundary of Tags 03QR and 03QT. Source-setup limitations are recorded in the affected rows.
+
+\begin{proposition}[Horizontal jets of a CM initial Hodge vector]
 \label{proposition-prop-cm-horizontal-jets}
-In the Legendre family with unshifted basis \(\omega=dx/y\), \(\eta=x\,dx/y\), the Gauss--Manin matrix, whose columns give the derivatives of the basis, is
-\[C(t)=\begin{pmatrix}A&A\\B&-A\end{pmatrix},\qquad
+Let \(E_t:y^2=4x(x-1)(x-t)\) for \(t\ne0,1\), and let the derivative in the Gauss--Manin matrix be \(\nabla_{\partial_t}\). In the Legendre family with unshifted basis \(\omega=dx/y\), \(\eta=x\,dx/y\), the Gauss--Manin matrix, whose columns give the derivatives of the basis, is
+\[C(t)=\begin{pmatrix}A&A\\ B&-A\end{pmatrix},\qquad
  A=\frac1{2(1-t)},\quad B=-\frac1{2t(1-t)}.\]
 At \(t=1/2\), the antiholomorphic class is \(\eta-\omega/2\). Put \(s=t-1/2\). Its horizontal extension \(F(s)\omega+G(s)\eta\) is
 \[G(s)=\sum_{m\ge0}\frac{\prod_{j=0}^{m-1}(4j+1)^2}{(2m)!}s^{2m},\qquad
@@ -2970,31 +2996,15 @@ The coefficient recurrence is
 which proves the series. For \(m=(p+1)/2\), its numerator factors \(4j+1\) lie strictly below \(2p\) and none equals \(p\), because \(p\equiv3\pmod4\). The denominator \((p+1)!\) has valuation one. Hence the claimed coefficient has valuation \(-1\). There are infinitely many primes congruent to three modulo four: a prime factor congruent to three modulo four of four times any proposed finite product minus one is new. Finally \(p+1\le\omega(p)\) for all sufficiently large \(p\), so the same coefficients contradict \(\omega(p)\)-integrality.
 \end{proof}
 
-\section{Grothendieck's Frobenius-stable Lefschetz formula for every smooth ample divisor, after Ogus}
-\label{section-grothendieck-s-frobenius-stable-lefschet-6}
+\section{Grothendieck's Hasse and ordinary determinant duality}
+\label{section-grothendieck-s-hasse-and-ordinary-determ-6}
 
-\begin{lemma}
-\label{lemma-lem-edge}
-For every smooth proper \(k\)-scheme \(Z\), the natural edge map induces an isomorphism
-\[H^j_{\mathrm{dR}}(Z/k)_{\mathrm{s}}\xrightarrow{\sim}H^j(Z,\mathcal O_Z)_{\mathrm{s}}.\]
-The isomorphisms are natural for pullbacks and also apply to the cohomology of the cones of such pullbacks.
-\end{lemma}
+\noindent
+Results library, Chapter 288. This chapter compares the Hasse invariants of dual abelian schemes and constructs a polarization-independent integral determinant isomorphism on their ordinary étale Tate lattices. Theorem 288.1 includes nonreduced characteristic-p bases, and theorem 288.2 determines the biduality and product signs, including p=2 and polarizations of p-divisible degree. Its trace calculation uses the source-cited work of Ogus (1979), with formal deformation, canonical-lift and Hasse-duality inputs cited by source keys whose full bibliographic years are not supplied. It complements the crystalline and polarization calculations of chapters 263 and 287 and lies alongside the Stacks chapters Crystalline Cohomology, de Rham Cohomology and Commutative Algebra. The proposed Stacks tag 00DP supplies an exterior-algebra presentation, not the explicit determinant identity of 288.10.
 
-
-\begin{proof}
-As complexes of abelian sheaves, there are maps
-\[a:\Omega^\bullet_{Z/k}\longrightarrow\mathcal O_Z[0],
- \qquad b:\mathcal O_Z[0]\longrightarrow\Omega^\bullet_{Z/k},
- \quad f\longmapsto f^p.\]
-The first is the projection in degree zero and the second is semilinear. The second is a chain map because \(d(f^p)=0\). Absolute Frobenius acts as \(ba\) on the de Rham complex and as \(ab\) on functions. On stable cohomology the inverse of \(a\) is \(bF^{-1}\). Indeed these identities give both compositions equal to the identity, with the appropriate scalar twists. Both maps commute with restriction. They therefore give maps on the two restriction cones with the same two composition identities. Applying the identical argument proves the cone assertion. No degeneration of the Hodge-to-de Rham spectral sequence is used.
-\end{proof}
-
-\section{Grothendieck's Hasse and ordinary determinant duality, after Bijakowski and Serre–Tate}
-\label{section-grothendieck-s-hasse-and-ordinary-determ-7}
-
-\begin{lemma}[The mixed Chern class]
+\begin{lemma}[Mixed Chern class and its sign]
 \label{lemma-lem-chern}
-Let \(L\) induce \(\lambda\) on the canonical lift, locally if necessary. In the rational de Rham exterior algebra one has
+Let \(A/S\) be an abelian scheme of relative dimension \(g\) in characteristic \(p\), with dual \(A^*\) under positive Poincaré biduality. Put \(W_A=e^*\Omega^1_{A/S}\) and use the Hodge exact sequence \(0\to W_A\to H^1_{\mathrm{dR}}(A/S)\to W_{A^*}^{\vee}\to0\), with the Hodge factors ordered first. The top cup-product trace defines \(\beta_A:\det W_A\xrightarrow{\sim}\det W_{A^*}\). Write \(\sigma_A\in(\det W_A)^{\otimes(p-1)}\) for the determinant Hasse section of Verschiebung. When \(A\) is ordinary, let \(L_A=T_p(A)_{\mathrm{et}}\) be its rank-\(g\) étale Tate local system. For a polarization \(\lambda:A\to A^*\) put \(\delta_\lambda=\sqrt{\deg\lambda}>0\) and \(\alpha_{A,\lambda}=\delta_\lambda^{-1}\det T_p(\lambda)_{\mathrm{et}}\) on rational determinant lines. The ordinary \(d\log\) identifications are \(W_A\simeq L_{A^*}\otimes\mathcal O_S\) and \(W_{A^*}\simeq L_A\otimes\mathcal O_S\), and a bar denotes reduction modulo \(p\). At an algebraically closed ordinary point, use the canonical lift over \(W(k)\), with fraction field \(K\). Choose compatible étale Tate bases and their \(d\log\) Hodge bases \(w_1,\ldots,w_g\) and unit-root quotient bases \(q_1,\ldots,q_g\), in the order \((w_1,\ldots,w_g,q_1,\ldots,q_g)\). Let \(B\) be the matrix of \(T_p(\lambda)_{\mathrm{et}}\) in these bases. Let \(L\) induce \(\lambda\) on the canonical lift, locally if necessary. In the rational de Rham exterior algebra one has
 \begin{equation}
  c_1(L)=-\sum_{i,j}B_{ij}w_i\wedge q_j,
 \end{equation}
@@ -3016,9 +3026,9 @@ on \v{C}ech degree \(q\). The product of bidegrees \((a,q)\) and \((a',q')\), wi
 There are no other components over \(K=\operatorname{Frac}W\). The crystalline first Chern class has Frobenius slope one, since Frobenius pulls a line bundle back to its \(p\)th tensor power. In the canonical splitting, \(\bigwedge^2W_A\) has slope two and \(\bigwedge^2\) of the unit-root summand has slope zero. A slope-one class has zero projection to these two summands. The mixed tensor already computed is therefore the entire class. The needed polarization and its line bundle can be chosen on the canonical lift by [DworkOgus, Theorem~1.4 and following paragraph, p.~115]; making a local choice of the line does not affect its Chern class or the determinant identity.
 \end{proof}
 
-\begin{lemma}[The divided exterior power]
+\begin{lemma}[Divided exterior power determinant sign]
 \label{lemma-lem-wedge}
-For the ordered basis [eq:hodge-first] and \(B\) as above,
+Let \(A/S\) be an abelian scheme of relative dimension \(g\) in characteristic \(p\), with dual \(A^*\) under positive Poincaré biduality. Put \(W_A=e^*\Omega^1_{A/S}\) and use the Hodge exact sequence \(0\to W_A\to H^1_{\mathrm{dR}}(A/S)\to W_{A^*}^{\vee}\to0\), with the Hodge factors ordered first. The top cup-product trace defines \(\beta_A:\det W_A\xrightarrow{\sim}\det W_{A^*}\). Write \(\sigma_A\in(\det W_A)^{\otimes(p-1)}\) for the determinant Hasse section of Verschiebung. When \(A\) is ordinary, let \(L_A=T_p(A)_{\mathrm{et}}\) be its rank-\(g\) étale Tate local system. For a polarization \(\lambda:A\to A^*\) put \(\delta_\lambda=\sqrt{\deg\lambda}>0\) and \(\alpha_{A,\lambda}=\delta_\lambda^{-1}\det T_p(\lambda)_{\mathrm{et}}\) on rational determinant lines. The ordinary \(d\log\) identifications are \(W_A\simeq L_{A^*}\otimes\mathcal O_S\) and \(W_{A^*}\simeq L_A\otimes\mathcal O_S\), and a bar denotes reduction modulo \(p\). At an algebraically closed ordinary point, use the canonical lift over \(W(k)\), with fraction field \(K\). Choose compatible étale Tate bases and their \(d\log\) Hodge bases \(w_1,\ldots,w_g\) and unit-root quotient bases \(q_1,\ldots,q_g\), in the order \((w_1,\ldots,w_g,q_1,\ldots,q_g)\). Let \(B\) be the matrix of \(T_p(\lambda)_{\mathrm{et}}\) in these bases. For the Hodge-first ordered basis and matrix \(B\) just specified,
 \begin{equation}
  \frac{c_1(L)^g}{g!}
  =\epsilon_g\det(B)\,
@@ -3040,12 +3050,15 @@ Ordering the remaining \(q\)'s contributes \(\operatorname{sgn}(\pi)\).
 Summing over \(\pi\) gives \(\det B\), and the two other signs multiply to \(\epsilon_g\). The calculation is in characteristic zero; it does not divide by \(g!\) in the residue field.
 \end{proof}
 
-\section{Grothendieck's two Lubin–Tate lattices and their elementary divisors}
-\label{section-grothendieck-s-two-lubin-tate-lattices-a-8}
+\section{The two Lubin–Tate lattices and their elementary divisors}
+\label{section-the-two-lubin-tate-lattices-and-their-el-7}
 
-\begin{theorem}[The complete relative position]
+\noindent
+Results library, Chapter 293. This chapter separates the normalized tangent-lattice comparison from equality of the full de Rham and special-fibre lattices. Results 293.1–293.5 assert zero tangent exponent, the sharp full-lattice threshold e\ensuremath{\leq}p, and the complete symmetric elementary-divisor multiset; 293.13–293.14 provide the valuation algebra behind that multiset. The proofs use the source-cited Lubin–Tate formal-module criterion, Lau crystalline comparison and Macdonald tableau identities; complete publication years are not included in the package. This result-bearing chapter follows the empty companion 292 and is canonical for the duplicated results in chapter 294, whose final two algebra lemmas are additional. Its Stacks contexts are Crystalline Cohomology, de Rham Cohomology, Divided Power Algebra and More on Algebra; the missing defining window in 293.6 is explicitly flagged.
+
+\begin{theorem}[Complete elementary-divisor multiset]
 \label{theorem-thm-elementary-divisors}
-On the unramified factor whose comparison product has indices \(n\equiv i\pmod f\), with \(i=f\) representing the zero class, the nonzero relative elementary exponents of the two covariant lattices are
+Let \(A=\mathcal O_K\) for a finite extension \(K/\mathbf Q_p\), let \(\pi\) be its chosen uniformizer, let \(e=v_K(p)\) with \(v_K(\pi)=1\), and let \(f\) be its residue degree; put \(W=W(\mathbf F_{p^f})\). Write \(A_{\mathrm{act}}\) and \(A_{\mathrm{base}}\) for the acting and scalar copies of \(A\), \(a=\pi\otimes1\), \(b=1\otimes\pi\), and \(R=A_{\mathrm{act}}\otimes_{\mathbf Z_p}A_{\mathrm{base}}\). The unramified idempotents \(e_j\), indexed cyclically modulo \(f\), are chosen so Frobenius sends \(e_j\) to \(e_{j-1}\). The normalized special contravariant Lubin--Tate coefficient lattice is denoted \(\Omega\), its integral tensor-dual by \(L=\Omega^\vee\), and its constant full lattice by \(M_{\mathrm{const}}=\Omega\otimes_{\mathbf Z_p}A\). The rational crystalline comparison is normalized to the identity on the special fibre; \(M_{\mathrm{dR}}\) denotes the transported full contravariant de Rham lattice and \(t_G\) the transported tangent lattice of the Lubin--Tate group \(G\). The tangent exponent is defined by \(t_G=b^{\alpha(A)}\Omega^\vee\). For \(1\le i\le f\) and \(j\ge1\), put \(b_{i,j}=p^{i+(j-1)f}\), \(S_{i,j}=\sum_{h=1}^j b_{i,h}\), \(S_{i,0}=0\), and \(d_{i,j}=\max\{0,e-S_{i,j-1}-j b_{i,j}\}\). A relative elementary exponent is the valuation of a Smith diagonal factor for the lattice comparison. On the unramified factor whose comparison product has indices \(n\equiv i\pmod f\), with \(i=f\) representing the zero class, the nonzero relative elementary exponents of the two covariant lattices are
 \[-d_{i,j},\quad d_{i,j}\qquad(d_{i,j}>0),\]
 each with its displayed multiplicity. All other exponents are zero, making \(e\) exponents on that factor. The full comparison has the union of these multisets over \(i=1,\ldots,f\) and therefore \(ef\) exponents. The same multiset gives the contravariant comparison. The formula holds for every Eisenstein equation and every prime, including \(2\).
 \end{theorem}
@@ -3057,9 +3070,9 @@ The decomposition by the unramified idempotents writes \(R\) as \(f\) finite fre
 These valuations are strictly increasing and at least \(2^j\). The scalar denominator \(\Delta\) in~[eq:C-b] is an integral unit and changes no elementary divisor. The proposition therefore computes the covariant comparison on every factor. Perfect base-ring duality negates the relative exponents for the contravariant comparison, and the computed multiset is invariant under negation. This proves the full statement.
 \end{proof}
 
-\begin{lemma}[Sharp containment in both directions]
+\begin{lemma}[Sharp mutual containment exponents]
 \label{lemma-cor-sharp-containments}
-Put \(\delta=\max\{0,e-p\}\). For the two contravariant lattices in~[eq:comparison-intro],
+Let \(A=\mathcal O_K\) for a finite extension \(K/\mathbf Q_p\), let \(\pi\) be its chosen uniformizer, let \(e=v_K(p)\) with \(v_K(\pi)=1\), and let \(f\) be its residue degree; put \(W=W(\mathbf F_{p^f})\). Write \(A_{\mathrm{act}}\) and \(A_{\mathrm{base}}\) for the acting and scalar copies of \(A\), \(a=\pi\otimes1\), \(b=1\otimes\pi\), and \(R=A_{\mathrm{act}}\otimes_{\mathbf Z_p}A_{\mathrm{base}}\). The unramified idempotents \(e_j\), indexed cyclically modulo \(f\), are chosen so Frobenius sends \(e_j\) to \(e_{j-1}\). The normalized special contravariant Lubin--Tate coefficient lattice is denoted \(\Omega\), its integral tensor-dual by \(L=\Omega^\vee\), and its constant full lattice by \(M_{\mathrm{const}}=\Omega\otimes_{\mathbf Z_p}A\). The rational crystalline comparison is normalized to the identity on the special fibre; \(M_{\mathrm{dR}}\) denotes the transported full contravariant de Rham lattice and \(t_G\) the transported tangent lattice of the Lubin--Tate group \(G\). The tangent exponent is defined by \(t_G=b^{\alpha(A)}\Omega^\vee\). Put \(\delta=\max\{0,e-p\}\). For the two contravariant lattices defined here,
 \[\min\{a\geq0:b^aM_{\mathrm{dR}}\subseteq M_{\mathrm{const}}\}
  =\min\{a\geq0:b^aM_{\mathrm{const}}\subseteq M_{\mathrm{dR}}\}
  =\delta.\]
@@ -3071,9 +3084,9 @@ The same equalities hold for their covariant duals. In particular each lattice c
 The largest positive and negative magnitudes are both \(d_{1,1}=\max\{0,e-p\}\), since every other \(S_{i,j-1}+j b_{i,j}\) is at least \(p\). A scalar multiplication by \(b^a\) adds \(a\) to each relative exponent; the two inclusions are therefore equivalent to \(a\geq\delta\). Finally \(\delta\leq e=v(p)\) gives the stated inclusions by \(p\).
 \end{proof}
 
-\begin{lemma}
+\begin{lemma}[Integral comparison numerator for e at most p]
 \label{lemma-lem-sufficiency}
-If \(e\le p\), then \(N\in R^\times\).
+Let \(A=\mathcal O_K\) for a finite extension \(K/\mathbf Q_p\), let \(\pi\) be its chosen uniformizer, let \(e=v_K(p)\) with \(v_K(\pi)=1\), and let \(f\) be its residue degree; put \(W=W(\mathbf F_{p^f})\). Write \(A_{\mathrm{act}}\) and \(A_{\mathrm{base}}\) for the acting and scalar copies of \(A\), \(a=\pi\otimes1\), \(b=1\otimes\pi\), and \(R=A_{\mathrm{act}}\otimes_{\mathbf Z_p}A_{\mathrm{base}}\). The unramified idempotents \(e_j\), indexed cyclically modulo \(f\), are chosen so Frobenius sends \(e_j\) to \(e_{j-1}\). The normalized special contravariant Lubin--Tate coefficient lattice is denoted \(\Omega\), its integral tensor-dual by \(L=\Omega^\vee\), and its constant full lattice by \(M_{\mathrm{const}}=\Omega\otimes_{\mathbf Z_p}A\). The rational crystalline comparison is normalized to the identity on the special fibre; \(M_{\mathrm{dR}}\) denotes the transported full contravariant de Rham lattice and \(t_G\) the transported tangent lattice of the Lubin--Tate group \(G\). The tangent exponent is defined by \(t_G=b^{\alpha(A)}\Omega^\vee\). Choose the normalized Eisenstein equation \(E(u)=p(1+c_1u+\cdots+c_{e-1}u^{e-1})+c_eu^e\) for \(b\), with \(c_e\) a unit, let \(S\) be the p-adically completed divided-power envelope of this equation in \(W[u]\), and put \(H(u)=E(u)/p\). Extend Witt Frobenius by \(\sigma(u)=u^p\) and let \(U(u)=1-e_0u/a\). Define \(C(u)=\prod_{n\ge1}\sigma^n(U(u))/\sigma^n(H(u))\), \(N=\prod_{n\ge1}(1-e_{-n}b^{p^n}/a)\) and \(\Delta=\prod_{n\ge1}\sigma^n(H)(b)\), so \(C(b)=N/\Delta\). If \(e\le p\), then \(N\in R^\times\).
 \end{lemma}
 
 
@@ -3089,9 +3102,9 @@ Both \(a\) and \(b\) belong to the Jacobson radical of \(R\). In fact, \(R\) is 
 The valuations of \(b^{p^n}/p\) tend to infinity. The product of these units and its inverse converge in the finite, \(b\)-adically complete algebra \(R\). Therefore \(N\in R^\times\). This proves the endpoint \(e=p\) as well.
 \end{proof}
 
-\begin{lemma}[The noncancelling coefficient]
+\begin{lemma}[Noncancelling coefficient beyond the threshold]
 \label{lemma-lem-necessity}
-If \(e>p\), then
+Let \(A=\mathcal O_K\) for a finite extension \(K/\mathbf Q_p\), let \(\pi\) be its chosen uniformizer, let \(e=v_K(p)\) with \(v_K(\pi)=1\), and let \(f\) be its residue degree; put \(W=W(\mathbf F_{p^f})\). Write \(A_{\mathrm{act}}\) and \(A_{\mathrm{base}}\) for the acting and scalar copies of \(A\), \(a=\pi\otimes1\), \(b=1\otimes\pi\), and \(R=A_{\mathrm{act}}\otimes_{\mathbf Z_p}A_{\mathrm{base}}\). The unramified idempotents \(e_j\), indexed cyclically modulo \(f\), are chosen so Frobenius sends \(e_j\) to \(e_{j-1}\). The normalized special contravariant Lubin--Tate coefficient lattice is denoted \(\Omega\), its integral tensor-dual by \(L=\Omega^\vee\), and its constant full lattice by \(M_{\mathrm{const}}=\Omega\otimes_{\mathbf Z_p}A\). The rational crystalline comparison is normalized to the identity on the special fibre; \(M_{\mathrm{dR}}\) denotes the transported full contravariant de Rham lattice and \(t_G\) the transported tangent lattice of the Lubin--Tate group \(G\). The tangent exponent is defined by \(t_G=b^{\alpha(A)}\Omega^\vee\). Choose the normalized Eisenstein equation \(E(u)=p(1+c_1u+\cdots+c_{e-1}u^{e-1})+c_eu^e\) for \(b\), with \(c_e\) a unit, let \(S\) be the p-adically completed divided-power envelope of this equation in \(W[u]\), and put \(H(u)=E(u)/p\). Extend Witt Frobenius by \(\sigma(u)=u^p\) and let \(U(u)=1-e_0u/a\). Define \(C(u)=\prod_{n\ge1}\sigma^n(U(u))/\sigma^n(H(u))\), \(N=\prod_{n\ge1}(1-e_{-n}b^{p^n}/a)\) and \(\Delta=\prod_{n\ge1}\sigma^n(H)(b)\), so \(C(b)=N/\Delta\). Let \(R_*\) be the unramified tensor factor containing the indices \(n\equiv1\pmod f\), put \(\mathcal S_f=\{1,1+f,1+2f,\ldots\}\) and \(N_*=\prod_{n\in\mathcal S_f}(1-b^{p^n}/a)\) in that factor. Let \(\ell\) take the coefficient of \(a^{e-1}\) in the acting power basis \(1,a,\ldots,a^{e-1}\); \(v_b(b)=1\). If \(e>p\), then
 \begin{equation}
  v_b\bigl(\ell(N_*)\bigr)=p-e<0.
 \end{equation}
@@ -3140,59 +3153,15 @@ In each finite partial product containing the first factor, all other contributi
 The leading coefficient is a unit times \(b^p/p\). The ultrametric inequality proves [eq:exact-valuation]. Membership in \(R_*\) would require every coefficient in [eq:acting-basis] to be integral, so \(N_*\notin R_*\). Projection of \(R\) lands in \(R_*\), giving \(N\notin R\).
 \end{proof}
 
-\section{Integral and rational cohomology of Grothendieck's weak-formal site}
-\label{section-integral-and-rational-cohomology-of-grot-9}
+\section{The characteristic-two positive boundary}
+\label{section-the-characteristic-two-positive-boundary-8}
 
-\begin{lemma}
-\label{lemma-lem-nolift-horizontal}
-Let \(U=\mathop{\mathrm{Spec}}A_0\) be nonempty, smooth and integral, let \(l\) be the algebraic closure of \(k\) in \(k(U)\), and let \(D=A^\dagger\) for any smooth algebraic \(W\)-lift \(A\) of \(A_0\). Then \(l/k\) is finite separable, it is contained in \(A_0\), and its canonical finite étale lift \(R=W(l)\) embeds in \(D\). Moreover,
-\[\ker\bigl(d:D[1/p]\longrightarrow
-           \Omega^1_{D/W}[1/p]\bigr)=R[1/p].\]
-\end{lemma}
+\noindent
+Results library, Chapter 394. This chapter isolates the characteristic-two equality boundary for a two-torsion line bundle trivial on a positive curve in a normal projective surface. Result 394.1 gives necessary alternatives for the degree-zero discrepancy line, and 394.6 excludes equality when the curve has no actual two-torsion classes. The intermediate results construct a fourth-order root, a local square approximation, an even leading divisor and a degree-zero normal line after an explicit blowup. They use the Picard-variety facts cited to Brion and the larger boundary argument in 381.17, which supplies the omitted local construction and a stronger final classification; full publication metadata for the cited Brion input is absent from the extraction. Chapter 0395 treats the related strict endpoint in general characteristic; relevant Stacks chapters are Algebraic Curves and Resolution of Surfaces, although no actual tag was supplied as a home for these units.
 
-
-\begin{proof}
-Choose a transcendence basis \(t\) of \(k(U)/k\) such that \(k(U)\) is finite over \(k(t)\). For any finite algebraic subextension \(l_0/k\) in \(k(U)\),
-\[[l_0:k]=[l_0(t):k(t)]\leq[k(U):k(t)].\]
-A finite subextension of maximal degree consequently contains every algebraic constant. Thus \(l/k\) is finite; it is separable because \(k\) is perfect. Every element of \(l\) is integral over \(k\), hence over \(A_0\), and belongs to \(A_0\) by normality.
-
-The weak-completion facts retained from the affine proof give that \(D\) is Noetherian, \(p\)-flat and separated, that \(D/p^rD=A/p^rA\), that \((D,pD)\) is Henselian, and that \(\Omega^1_{D/W}\) is finite projective. Finite étale lifting for this Henselian pair gives the canonical map \(R\to D\) lifting \(l\to A_0\). Explicitly, lift a separable defining polynomial of a primitive element of \(l/k\) to \(W\), and take its unique Hensel root with the prescribed residue. The resulting finite unramified \(W\)-algebra is canonically \(W(l)\). The map is injective: a nonzero element of \(R\) is a power of \(p\) times an element with nonzero residue, and flatness prevents its image from vanishing. Its image is horizontal because \(\Omega^1_{R/W}=0\).
-
-The ring \(D\) is a domain. Every nonzero element has finite \(p\)-adic order by separatedness. For nonzero elements of orders \(a,b\), divide by these powers of \(p\); their nonzero reductions have nonzero product in the domain \(A_0\). Their product therefore has order \(a+b\).
-
-Choose a closed point of \(U\), with residue field \(k'\), finite separable over \(k\), and let \(\mathfrak n\) be its inverse-image maximal ideal in \(D\). Localization is injective because \(D\) is a domain, and Krull intersection makes the map from \(D_{\mathfrak n}\) to its completion injective. The complete local ring is
-\begin{equation}
- \widehat{D_{\mathfrak n}}\simeq W(k')[[t_1,\ldots,t_d]].
-\end{equation}
-To justify this identification, \(\mathfrak n^r\) contains \(p^rD\) and \(D/p^rD=A/p^rA\), so the local completions of \(D\) and \(A\) at the corresponding point agree. Smoothness of \(A/W\) supplies étale coordinates. Finite étale lifting of the separable residue field then identifies the completed étale coordinate ring with the right-hand side of [eq:nolift-completion]. The subring \(R\) maps into its coefficient ring \(W(k')\) by uniqueness of finite étale lifting of \(l\to k'\).
-
-Let \(f\in D[1/p]\) be horizontal and choose \(N\) with \(g=p^Nf\in D\). Since the differential module is \(p\)-torsion-free, \(dg=0\) integrally. In [eq:nolift-completion] every formal partial derivative of \(g\) vanishes. Characteristic zero and torsion-freeness of \(W(k')\) force every nonconstant monomial coefficient to be zero. Thus the image of \(g\) is a constant \(c\in W(k')\).
-
-Its residue \(c_0\in k'\) is algebraic over \(k\). The minimal polynomial \(P\) of \(c_0\) satisfies \(P(g\bmod p)=0\) in the completed local ring of \(A_0\). The map from the integral ring \(A_0\) to that local completion is injective, so the equality holds in \(A_0\). Hence \(g\bmod p\) belongs to \(l\).
-
-Subtract its Teichmüller lift \([a_0]\in R\) and write \(g-[a_0]=pg_1\). The element \(g_1\in D\) is again horizontal. Repeating gives \(a_i\in l\) and horizontal \(g_r\in D\) with
-\[g=\sum_{i=0}^{r-1}p^i[a_i]+p^r g_r \qquad(r\geq1).\]
-In the complete local ring, \(c\) is the sum \(\sum_{i\geq0}p^i[a_i]\). This sum belongs to the finite complete ring \(R\), already embedded in \(D\). Its image in the complete local ring equals \(g\); injectivity therefore gives \(g\in R\). Dividing by \(p^N\) proves the assertion. No arbitrary infinite series has been asserted to belong to a dagger ring.
-\end{proof}
-
-\section{The positive boundary in characteristic two An isolated statement-only reconstruction}
-\label{section-the-positive-boundary-in-characteristic--10}
-
-\begin{lemma}
+\begin{lemma}[Local square approximation along the boundary curve]
 \label{lemma-lem-approx}
-After refining the covering, choose a local equation \(t_i\) of \(C\).
-There are a unit \(h_i\) and a regular function \(b_i\) such that
-\begin{equation}
- u_i=h_i^2+t_i^{2a}b_i.
-\end{equation}
-On overlaps,
-\begin{equation}
- h_i-g_{ij}^2h_j\in I^a.
-\end{equation}
-Moreover
-\begin{equation}
- \alpha=t_i^{2a}\frac{db_i}{u_i}.
-\end{equation}
+Let \(k\) be algebraically closed of characteristic two, let \(X\) be a normal integral projective surface, and let \(C\subset X_{\mathrm{reg}}\) be a smooth integral Cartier divisor with \(d=C^2>0\). Let \(M\) be a nontrivial line bundle of exact order two, trivial on \(C\), and fix a trivialization of \(M^2\). Let \(\alpha\) be its regular logarithmic one-form on the regular locus. Suppose \(\operatorname{ord}_C(\alpha)=2a\), where \(a>0\) is odd, \([M]\in2\operatorname{NS}(X)\), and \(\delta=2g(C)-2-2ad=d\). Here \(\operatorname{NS}(X)=\operatorname{Pic}(X)/\operatorname{Pic}^0(X)(k)\). Put \(N=\mathcal O_C(C)\) and \(T=\omega_C\otimes N^{-(2a+1)}\). Choose a line bundle \(K\) with \(K^2\simeq M\), and local frames with transition functions \(g_{ij}\) for \(K\). Write \(u_i\) for the units defining the fixed trivialization of \(K^4=M^2\), so \(u_i=g_{ij}^4u_j\) and \(\alpha=du_i/u_i\). Put \(I=I_C\) and let \(t_i\) be local equations of \(C\). After refining the covering near \(C\), there are units \(h_i\) and regular functions \(b_i\) with \(u_i=h_i^2+t_i^{2a}b_i\), \(h_i-g_{ij}^2h_j\in I^a\), and \(\alpha=t_i^{2a}db_i/u_i\).
 \end{lemma}
 
 
@@ -3215,22 +3184,15 @@ Finally differentiating [eq:approx] proves [eq:alpha-b];
 both \(d(h_i^2)\) and \(d(t_i^{2a})\) vanish.
 \end{proof}
 
-\section{Two strict endpoint assertions A separate statement-only attack with declared prior input}
-\label{section-two-strict-endpoint-assertions-a-separat-11}
+\section{Strict endpoint and conormal vanishing estimates}
+\label{section-strict-endpoint-and-conormal-vanishing-e-9}
 
-\begin{lemma}
+\noindent
+Results library, Chapter 395. This chapter refines the positive-excess endpoint for a torsion line bundle trivial on a positive curve in a normal projective surface. Result 395.1 gives the characteristic-two alternatives, and 395.2–395.4 expose the local pth-root approximation, explicit resolution loss and conormal vanishing estimate used at the strict endpoint. The root-divisibility and cover conventions are supplied by the complete Picard and resolution arguments in 381.19 and 381.32, including the Picard-variety input cited there to Kleiman and the surjectivity of multiplication on abelian varieties. It continues chapter 0394 and the broader surface-kernel results in chapter 0381. The relevant Stacks chapters are de Rham Cohomology, Algebraic Curves and Resolution of Surfaces; no actual tag is provided as a home for these isolated units.
+
+\begin{lemma}[Local pth-power approximation for a rooted torsion line bundle]
 \label{lemma-lem-approx-2}
-For local equations \(t_i\) of \(C\), after refining the covering one can
-write
-\begin{equation}
- u_i=h_i^p+t_i^{pa}b_i,
-\end{equation}
-with \(h_i\) a unit and \(b_i\) regular.
-Moreover
-\begin{equation}
- h_i-g_{ij}^{p}h_j\in I^a,\qquad
- \alpha=t_i^{pa}\frac{db_i}{u_i}.
-\end{equation}
+Let \(k\) be algebraically closed of characteristic \(p>0\), let \(X\) be a normal integral projective surface, and let \(C\subset X_{\mathrm{reg}}\) be a smooth integral Cartier divisor with \(C^2>0\). Let \(M\) have exact order \(p\), with \(M|_C\simeq\mathcal O_C\), and choose a line bundle \(K\) with \(K^p\simeq M\). Fix a trivialization of \(M^p=K^{p^2}\) and let \(\alpha\) be its logarithmic one-form. Suppose \(\operatorname{ord}_C(\alpha)=pa\) for \(a>0\) with \(p\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax  a\). Put \(I=I_C\) and \(N=\mathcal O_C(C)\). For local frames of \(K\) with transitions \(g_{ij}\), let \(u_i\) be the units for the trivialization, so \(u_i=g_{ij}^{p^2}u_j\) and \(\alpha=du_i/u_i\). After refining the covering near \(C\), there are units \(h_i\) and regular functions \(b_i\) such that \(u_i=h_i^p+t_i^{pa}b_i\), \(h_i-g_{ij}^ph_j\in I^a\), and \(\alpha=t_i^{pa}db_i/u_i\).
 \end{lemma}
 
 

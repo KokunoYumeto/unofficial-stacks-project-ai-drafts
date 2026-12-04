@@ -1,5 +1,5 @@
 % AI-written extension chapter, assembled by script (stacks_format_library/extensions_cut/cut_from_library.py,
-% main 84594201) from the project's results library v0 (https://kokunoyumeto.github.io/results-library/);
+% main 84594201) from the project's results library v1 (https://kokunoyumeto.github.io/results-library/);
 % statements and proofs as the research runs wrote them. A staging draft; a cleanup by GPT-6 Astra (OpenAI),
 % ChatGPT Pro mode, follows. Original text and proofs: CC0-1.0. The Stacks project's own text is neither
 % modified nor copied here. Provenance and checks: RECORDS.jsonl beside this file.
@@ -24,16 +24,19 @@
 \label{section-introduction}
 
 \noindent
-This chapter is a suggested addition beside Chapter \ref{morphisms-section-phantom}: results of this project's AI research runs that the project's sorting run placed beside that chapter, 11 of them, from 7 papers. Some of them are statements of Grothendieck from his manuscripts (Montpellier archive), with this project's reconstruction of the precise statement and of the proof; each says so beside it, with its cote. Their statements and proofs are as the runs wrote them, with each paper's notation written out; a reference to a statement outside this chapter is given in brackets by the source paper's own name for it. Each result's producing model, its relation to the Stacks project and its checks are recorded in RECORDS.jsonl beside this file. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
+This chapter is a suggested addition beside Chapter \ref{morphisms-section-phantom}: results of this project's AI research runs that the project's sorting run placed beside that chapter, 10 of them, from 7 papers. Some of them are statements of Grothendieck from his manuscripts (Montpellier archive), with this project's reconstruction of the precise statement and of the proof; each says so beside it, with its cote. Their statements and proofs are as the runs wrote them, with each paper's notation written out; a reference to a statement outside this chapter is given in brackets by the source paper's own name for it. Each result's producing model, its relation to the Stacks project and its checks are recorded in RECORDS.jsonl beside this file. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
 
-\section{Grothendieck's conformal surgery, thesis questions, and algebra Verification of cotes 66, 67, and 68}
-\label{section-grothendieck-s-conformal-surgery-thesis--1}
+\section{Conformal surgery, algebraic reconstruction and cohomological comparison}
+\label{section-conformal-surgery-algebraic-reconstructi-1}
 
-\begin{proposition}[Globalization and the meaning of local nilpotence]
+\noindent
+Results library, Chapter 735. This chapter develops conformal surgery and categorical reconstruction alongside algebraic-cycle, étale-cohomological and descent questions from Grothendieck’s cotes66–68. The cap-energy and exact-image results (C:A2b-energy and C:A2b-image), graph-radius theorem (A:graph-radius-domain) and full-cap comparisons retain the geometric data needed for inverse constructions, continuing chapter0710 and the collar analysis of chapter0733. The algebraic sequence treats nilpotent exponential and logarithm, filtered operations, differential operators, monoid filtrations and exact criteria for transported functor structures. The cycle results compare numerical and homological equivalence in the stated fourfold classes, isolate the precise primitive-positivity criterion, and give explicit failures of tau-triviality and rational triviality on elliptic products. Further results identify the supported-cohomology obstruction to comparison, prove closed-point properness over henselian local bases, and give counterexamples for full fundamental-group specialization, Picard scheme representability, unrestricted descent and local Hurewicz. The arguments use the works cited to Ahlfors and Bers (1960), Mondello (2011), Mumford (1969), Ceresa and Collino (1983), Rond (2005), Gabber (1994), and Haine, Holzschuh and Wolf (2024), with the source’s specific dependency omissions retained in the individual records. Geometric Stacks comparisons concern Algebraic Curves, Moduli of Curves, Morphisms of Schemes, More on Morphisms, More on Morphisms of Stacks, Algebraic Spaces, Properties of Algebraic Spaces, Picard Schemes of Curves, Chow Homology and Chern Classes, Weil Cohomology Theories, Étale Cohomology and Fundamental Groups of Schemes. The remaining placements concern Commutative Algebra, Categories, Functors and Morphisms, Descent, Sites and Sheaves, Smoothing Ring Maps and The Trace Formula; tagged ingredients are distinguished from the complete results built from them.
+
+\begin{proposition}[Globalizing locally uniformly nilpotent derivations]
 \label{proposition-c-sheaf-globalization}
 Let \(X\) be a scheme over \(\mathbb Q\), and let \(D\) be a derivation of the sheaf \(\mathcal O_X\). Suppose each point has an open neighborhood \(V\) and an integer \(r\) such that \(D^r=0\) as an endomorphism of \(\mathcal O_X|_V\). The local finite exponentials glue to an automorphism \(E_D\) of \(X\) inducing the identity on \(X_{\mathrm{red}}\). If \(X\to S\) is a morphism and \(D\) is an \(S\)-derivation, this is an \(S\)-automorphism. If \(D,D'\) satisfy this hypothesis and commute, then \(D+D'\) satisfies it and
 \[E_0=\operatorname{id}_X,\qquad E_{D+D'}=E_D\circ E_{D'}.\]
-Thus the plus sign between automorphisms in the transcription of scan~044 must be composition. Elementwise local nilpotence on the ring of one affine open is a weaker hypothesis and does not imply identity on its reduction.
+Thus addition of commuting derivations corresponds to composition of their exponential automorphisms. Elementwise local nilpotence on the ring of one affine open is a weaker hypothesis and does not imply identity on its reduction.
 \end{proposition}
 
 
@@ -43,11 +46,18 @@ On each such neighborhood, the exponential is an automorphism of sheaves of \(\m
 Locally choose bounds \(D^r=0\), \((D')^s=0\). Commutativity and the binomial formula give \((D+D')^{r+s-1}=0\), while multiplication of the finite exponential series gives \(\exp(D+D')=\exp D\,\exp D'\). Pullbacks reverse compositions, but these two pullbacks commute, giving the displayed scheme identity. Finally \(d/dx\) on \(\mathbb Q[x]\) is elementwise locally nilpotent and exponentiates to \(f(x)\mapsto f(x+1)\), a nontrivial automorphism of the reduced affine line. It is not nilpotent with a uniform bound, nor does its exponential define a sheaf automorphism on the identity topological map. This supplies the precise distinction required in scan~044.
 \end{proof}
 
-\section{cote 66: algebraic cycles and the thesis subjects}
-\label{section-cote-66-algebraic-cycles-and-the-thesis--2}
+\section{Henselian comparison, determinants and Grothendieck’s anabelian thesis subjects}
+\label{section-henselian-comparison-determinants-and-gr-2}
 
-\begin{lemma}[Piecewise morphisms and graphs]
+\noindent
+Results library, Chapter 709. This chapter collects comparison theorems and counterexamples arising from Grothendieck’s thesis subjects, with a final sequence on anabelian compactification and nodal tensors. The henselian closed-point criterion and trait comparison (C:henselian-noetherian-closedpoint-criterion and C:henselian-trait-comparison) use the finite-clopen criterion of Hall and Rydh (2023), while the finite Greenberg and piecewise constructions use Bertapelle and González-Avilés (2022) and Ferrand (2003). The determinant results give graded signs, the precise trace-splitting obstruction, and Tor-independent base change, in relation to Knudsen and Mumford (1976). The coarse and intrinsic compactification theorems (A:polycurve-coarse-compactification and A:intrinsic-anabelian-compactification) use Mochizuki (1999) and the interior reconstruction theorem of Schmidt and Stix (2016). The tensor-log and tangential reconstruction results (A:tensor-log-comparison and A:tangential-anabelian) additionally use Mochizuki (2007), Hoshi and Mochizuki (2012), and the cited June 2026 tangential-functor preprint of Hoshi, Matsumoto, and Nakayama. Primary Stacks comparisons concern More on Morphisms, More on Algebra, Morphisms of Schemes, Derived Categories of Schemes, Resolution of Surfaces, and Simplicial Methods; the tagged results are generally inputs to the broader conclusions. The chapter continues the descent and henselian themes of chapters 0699 and 0702 and leads into the further geometric and equivalence investigations of chapter 0710.
+
+\begin{lemma}[Piecewise regular maps and constructible graphs]
 \label{lemma-c-piecewise-graph-category}
+\emph{In its source, before it:} An algebraic group in this subsection is a separated reduced finite-type group scheme over \(k\), and is not assumed affine or connected.
+
+Let \(k\) be an algebraically closed field. The category \(\mathcal P_k\) has separated reduced finite-type \(k\)-schemes as objects. A morphism \(X\to Y\) is a map \(X(k)\to Y(k)\) which is induced by a \(k\)-scheme morphism on each member of some finite partition of \(X\) into locally closed reduced subschemes; partitions may be refined into affine strata. Two descriptions are identified when they give the same map of \(k\)-points, equivalently after a common refinement. A graph is constructible when it is the set of \(k\)-points of a constructible subset \(\Gamma\subset X\times_kY\). For the assertion involving all scheme points, use a finite stratification of \(\Gamma\) by locally closed reduced subschemes, with the projection induced by \(X\times_kY\to X\).
+
 A piecewise regular map has constructible graph. Conversely, in
 characteristic zero every map with constructible graph is piecewise regular.
 In arbitrary characteristic, a constructible graph whose projection to the
@@ -96,12 +106,16 @@ radicial maps and birational open isomorphisms are precisely Stacks,
 Lemmas 29.10.2 and 29.51.5 (tags 01S4 and 0BAC)Lemma \ref{morphisms-lemma-universally-injective}, Lemma \ref{morphisms-lemma-birational-birational}.
 \end{proof}
 
-\section{Research on Grothendieck's Descentes Cotes 126–133}
-\label{section-research-on-grothendieck-s-descentes-cot-3}
+\section{Descent in Grothendieck's cotes 126–133}
+\label{section-descent-in-grothendieck-s-cotes-126-133-3}
 
-\begin{lemma}[Flat factorization through a schematic open interior]
+\noindent
+Results library, Chapter 699. This chapter studies descent and representability, symmetric-group induction rings, equivariant symmetric forms, and integral crystalline comparisons arising from Grothendieck's cotes 126–133. Part A supplies explicit failures of proposed representability and descent criteria, together with the finite-type, overlap, and polarization hypotheses used in their corrected forms. Part C classifies the induction comparison on regular coherent rings and valuation domains, constructs mixed-characteristic kernel witnesses, and gives the affine special-lambda criterion (C.3.15). Its form classifications distinguish finite effective procedures from inverse-limit descriptions whose stabilization cannot be recognized from arbitrary formal input. Parts B and D treat divided-power torsion and crystalline comparisons, and the fixed part, rank, and height of a pencil of curves, including the reducible-fibre correction. The arguments use Grothendieck's SGA 1 (1971), hermitian transfer of Quebbemann, Scharlau, and Schulte (1979), and the cited field-arithmetic and Grothendieck–Witt results; the chapter extends material organized in the Stacks chapters Commutative Algebra, More on Algebra, Homological Algebra, Schemes, Descent, Groupoid Schemes, Divided Power Algebra, Crystalline Cohomology, and Examples. Chapters 0744 and 0756 develop the symmetric-group lattice comparison further, while chapter 0715 treats related divided-power envelopes.
+
+\begin{lemma}[Flat maps factor through the schematic open interior]
 \label{lemma-a-fpqc-schematic-interior}
-\textbf{Status: Proved.}~
+For the defining ideal sheaf \(\mathcal I\) of \(Z\), let \(Z^{\mathrm{oi}}\) denote the union of open subschemes \(U\subseteq T\) on which \(\mathcal I|_U=0\), viewed as an open subscheme of \(T\) contained scheme-theoretically in \(Z\).
+
 Let \(Z\subset T\) be a closed subscheme defined by a locally finitely
 generated ideal sheaf. Every flat morphism \(f:Y\to T\) which factors
 through \(Z\) factors through \(Z^{\mathrm{oi}}\).
@@ -124,7 +138,7 @@ This holds for every \(y\), so \(f\) factors through that open subscheme.
 The argument does not assert that an arbitrary flat morphism is open.
 \end{proof}
 
-\begin{lemma}[A finiteness fact for local isomorphisms]
+\begin{lemma}[Quasi-compactness of finite-fibre separated local isomorphisms]
 \label{lemma-a-localiso-qc}
 \textbf{Status: Proved.}~
 A separated local isomorphism \(P\to T\) with finite fibres is
@@ -163,7 +177,10 @@ over each affine open of the noetherian \(T\).
 \section{From Grothendieck's manuscripts (Montpellier archive), cote 100}
 \label{section-from-grothendieck-s-manuscripts-montpell-4}
 
-\begin{proposition}
+\noindent
+Results library, Chapter 180. This chapter collects mathematical assertions from the H037 historical dossier, with the original historical discussion retained in their proofs. The principal results are the curve tests for algebraization in 180.2 and 180.9, the extension theorem with finite normalization in 180.56, and its conditional finite-cover version in 180.67. Supporting results concern polarization loci, proper descent of homomorphisms, geometric quotients, and fixed-rank semiabelian reduction; 180.50–180.53 explain the finite-field and CM arithmetic links. The arguments cite EGA and SGA, Katz (1981), Raynaud (1967/68), de Jong (1998), Ferrand (2003), Rydh (2010), Brion (2015), and Laurent–Schröer (2024). Their Stacks homes include Algebraic and Formal Geometry, Cohomology of Schemes, Descent, Groupoid Schemes, More on Groupoid Schemes, Quotients of Groupoids, Divisors, Limits of Schemes, Morphisms of Schemes, More on Morphisms, More on Algebra, and Commutative Algebra. The chapter continues the descent and representability themes of chapters 177–179; its cited results and some numbered historical assertions are outside the supplied package. The specified-isomorphism conclusion of 180.60 has a recorded counterexample, and the named Hecke-function dependencies of 180.68–180.69 remain explicitly incomplete.
+
+\begin{proposition}[Flat and equidimensional criteria for universal openness]
 \label{proposition-h037-84}
 Flat locally finitely presented morphisms are universally open; the displayed dominant-component constant-fibre-dimension group over a normal noetherian irreducible base is universally open by Chevalley.
 \end{proposition}
@@ -186,30 +203,13 @@ in EGA IV 6.15.1--6.15.2. The finite-presentation correction
 is not silently deleted.
 \end{proof}
 
-\begin{proposition}
-\label{proposition-h037-104}
-The specified openness criteria hold with local finiteness of base irreducible components and finite presentation as corrected.
-\end{proposition}
-
-
-\noindent\textit{Source.} Stated by Grothendieck in his manuscripts (Montpellier archive), cote 100/044.24–last; left cancelled. The run records the statement as known; the proof is the run's.
-
-\begin{proof}
-EGA IV errata list 3, Errata IV 42--43, make the exact
-scan-44 changes to 14.4.8 and 14.4.10: local finiteness
-of the base's irreducible components in the stated
-alternatives, and finite presentation in place of
-finite type in 14.4.10(i). The printed statements and
-their corrections, read together, are the precise
-modern claim. This is a hypothesis correction in the
-literature, not a blanket inference that finite type
-and finite presentation coincide over arbitrary bases.
-\end{proof}
-
 \section{From Grothendieck's manuscripts (Montpellier archive), cote 58}
 \label{section-from-grothendieck-s-manuscripts-montpell-5}
 
-\begin{proposition}
+\noindent
+Results library, Chapter 181. This chapter organizes the connectedness, Picard restriction and formal comparison results extracted from Grothendieck’s Montpellier dossiers and subsequent work. The Picard results 181.12–181.27 distinguish geometric point groups, torsion Néron–Severi classes and infinitesimal information; 181.39–181.74 develop formal functions, local depth and neighborhood algebraization. The counterexamples explicitly delimit several historical formulations, while 181.75–181.90 give later geometric consequences and 181.91–181.92 record the separate abelian arithmetic bound and its source audit. The arguments rely principally on Grothendieck’s EGA III (1961–1963), SGA 2 (1968), SGA 6 (1971) and the cited later inputs, including Langer (2011), Deligne (1974) and Tate (1966). Relevant Stacks chapters are Cohomology of Schemes, Local Cohomology, Dualizing Complexes, Algebraic and Formal Geometry, Descent and Fundamental Groups of Schemes; verified tags below often serve as dependencies rather than complete homes. The chapter develops the parafactorial themes of chapter 178, uses the Picard-kernel results of chapter 326 and the surface results of chapter 381, and is complemented by the related dossier entries in chapter 388.
+
+\begin{proposition}[Lower bounds for dimensions of fiber components]
 \label{proposition-h0a2-1-47}
 For a proper finite-type morphism to an integral locally noetherian base with every total-space component dominating, a lower bound d on generic-fibre component dimensions gives the same lower bound on every fibre component.
 \end{proposition}
@@ -227,12 +227,12 @@ Apply EGA~IV 13.1.1 separately to every irreducible component of \(X\) dominatin
 
 EGA IV.13.1.1; related Chevalley semicontinuity is IV.13.1.3.
 
-High:\allowbreak{} hypotheses and indicated proof or counterexample checked.
+High: hypotheses and indicated proof or counterexample checked.
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[The dimension formula over a universally catenary base (special case of Stacks 02JU)]
 \label{proposition-h0a2-1-118}
-For a dominant locally finite-type map of integral locally noetherian schemes with universally catenary base, dim O\_\allowbreak{}X,x + trdeg\_\allowbreak{}\{k(y)\}k(x) = dim O\_\allowbreak{}Y,y + dim X\_\allowbreak{}eta; at a point closed in the fibre the transcendence term is zero.
+For a dominant locally finite-type map of integral locally noetherian schemes with universally catenary base, dim O\_X,x + trdeg\_\{k(y)\}k(x) = dim O\_Y,y + dim X\_eta; at a point closed in the fibre the transcendence term is zero.
 \end{proposition}
 
 
@@ -248,7 +248,7 @@ This is exactly EGA~IV 5.6.5, equations (5.6.5.1) and (5.6.5.3), in the supplied
 
 EGA IV.5.6.5, equations (5.6.5.1)--(5.6.5.3).
 
-High:\allowbreak{} hypotheses and indicated proof or counterexample checked.
+High: hypotheses and indicated proof or counterexample checked.
 \end{proof}
 
 \section{primitive signs, special axes, and the 1964 programme}
@@ -424,13 +424,17 @@ for the full space of maps (A31p.8).
 No separability or characteristic-zero tensor decomposition is used.
 \end{proof}
 
-\section{Degrees, theta norms, and semiregularity in the 032 construction}
+\section{Degrees, theta norms, and semiregularity in cycle constructions}
 \label{section-degrees-theta-norms-and-semiregularity-i-7}
 
-\begin{proposition}[S-01: Allowed source covers do not preserve an embedding premise]
+\noindent
+Results library, Chapter 195. This chapter connects the degree and theta-norm calculations of Chapters 193–194 with semiregularity tests for cycle and derived-category constructions on abelian varieties. The early results describe full trace maps, their transport through Fourier–Mukai equivalences and finite actions, while 195.19–195.20 test the specified ideal-sheaf and partial-normalization seeds. Results 195.22–195.37 compute balanced real-multiplication characters, obstruction dimensions and integral rank restrictions; 195.38–195.42 give the center-cover, Azumaya and Morita constructions that extend those restrictions to coherent mixed finite actions. The proofs use the stated Buchweitz–Flenner, Markman and Hochschild–Kostant–Rosenberg inputs, and the Brauer-group calculation of Orr–Skorobogatov–Valloni–Zarhin identified by arXiv:2007.05473v3; unavailable bibliographic details remain explicitly recorded in the unit references. The chapter extends the Stacks treatments of Derived Categories of Varieties, Duality for Schemes, Descent, Étale Cohomology, Brauer groups, and Chow Homology and Chern Classes by applying their trace, duality, descent and module constructions to the specified cycle characters. Chapters 196–197 continue the Gaussian-eightfold construction questions.
+
+\begin{proposition}[Source covers preserve periods and multiply the cycle]
 \label{proposition-prop-semireg-cover-domain}
-Let \(f:Y\to A\) be a surface morphism obtained from the four rational
-Hodge maps in 032, Proposition~3.1. If \(\pi:Y'\to Y\) is a connected finite
+The four-map surface construction used here consists of a smooth compact congruence quotient \(Y\) of the complex two-ball, four maps \(h_i:Y\to B_i\) to labelled CM abelian varieties, and holomorphic Betti eigenforms \(\alpha_i\) such that \(\int_Y h_1^*\alpha_1\wedge h_2^*\alpha_2\wedge\overline{h_3^*\alpha_3\wedge h_4^*\alpha_4}\ne0\). Let \(f=(h_1,h_2,h_3,h_4):Y\to A=\prod_iB_i\) be the resulting morphism after clearing the rational homomorphism denominators.
+
+For this surface morphism \(f\), if \(\pi:Y'\to Y\) is a connected finite
 étale cover of degree \(d>1\), the pulled-back maps still satisfy its
 nonzero-period criterion, but \(f\pi\) is not a closed immersion.
 Moreover \((f\pi)_*[Y']=d f_*[Y]\).

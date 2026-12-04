@@ -1,5 +1,5 @@
 % AI-written extension chapter, assembled by script (stacks_format_library/extensions_cut/cut_from_library.py,
-% main 84594201) from the project's results library v0 (https://kokunoyumeto.github.io/results-library/);
+% main 84594201) from the project's results library v1 (https://kokunoyumeto.github.io/results-library/);
 % statements and proofs as the research runs wrote them. A staging draft; a cleanup by GPT-6 Astra (OpenAI),
 % ChatGPT Pro mode, follows. Original text and proofs: CC0-1.0. The Stacks project's own text is neither
 % modified nor copied here. Provenance and checks: RECORDS.jsonl beside this file.
@@ -29,7 +29,10 @@ This chapter is a suggested addition beside Chapter \ref{properties-section-phan
 \section{From Grothendieck's manuscripts (Montpellier archive), cote 58}
 \label{section-from-grothendieck-s-manuscripts-montpell-1}
 
-\begin{proposition}
+\noindent
+Results library, Chapter 181. This chapter organizes the connectedness, Picard restriction and formal comparison results extracted from Grothendieck’s Montpellier dossiers and subsequent work. The Picard results 181.12–181.27 distinguish geometric point groups, torsion Néron–Severi classes and infinitesimal information; 181.39–181.74 develop formal functions, local depth and neighborhood algebraization. The counterexamples explicitly delimit several historical formulations, while 181.75–181.90 give later geometric consequences and 181.91–181.92 record the separate abelian arithmetic bound and its source audit. The arguments rely principally on Grothendieck’s EGA III (1961–1963), SGA 2 (1968), SGA 6 (1971) and the cited later inputs, including Langer (2011), Deligne (1974) and Tate (1966). Relevant Stacks chapters are Cohomology of Schemes, Local Cohomology, Dualizing Complexes, Algebraic and Formal Geometry, Descent and Fundamental Groups of Schemes; verified tags below often serve as dependencies rather than complete homes. The chapter develops the parafactorial themes of chapter 178, uses the Picard-kernel results of chapter 326 and the surface results of chapter 381, and is complemented by the related dossier entries in chapter 388.
+
+\begin{proposition}[Local punctured criteria for connectedness in dimension]
 \label{proposition-h0a2-1-44}
 For a noetherian connected scheme X with all irreducible components of dimension at least h, the stated local punctured connectedness criterion implies connectedness in dimension at least h.
 \end{proposition}
@@ -40,14 +43,14 @@ For a noetherian connected scheme X with all irreducible components of dimension
 \begin{proof}
 We count dimension in the underlying noetherian topological space. The inserted component bound and the already present word connexe are both retained.
 
-Let \(Z\subset X\) be closed of dimension \(<h\). No irreducible component of \(X\) is contained in \(Z\), so \(X-Z\) is dense. A separation \(X-Z=U_1\amalg U_2\) gives closed unions of irreducible components \(A=\overline U_1\), \(B=\overline U_2\), with \(A\cup B=X\). Connectedness gives \(A\cap B\ne\emptyset\), and \(A\cap B\subset Z\). At a closed point \(x\) of this intersection the two local branches survive outside \(Z_x\). Removing \(Z_x-\{x\}\), which has dimension \(<h\), disconnects the punctured local spectrum. This contradicts the stated hypothesis. For the sharpened version, take a generic point \(x\) of an irreducible component of \(A\cap B\). Then \(\dim\overline{\{x\}}<h\), and the two branches in \(\operatorname{Spec}\mathcal O_{X,x}\) meet only at its closed point, contradicting the weaker local connectedness hypothesis. The case \(h=0\) is the original connectedness of \(X\). This proof retains both assumptions printed on the page:\allowbreak{} \(X\) connected and its component-dimension bound.
+Let \(Z\subset X\) be closed of dimension \(<h\). No irreducible component of \(X\) is contained in \(Z\), so \(X-Z\) is dense. A separation \(X-Z=U_1\amalg U_2\) gives closed unions of irreducible components \(A=\overline U_1\), \(B=\overline U_2\), with \(A\cup B=X\). Connectedness gives \(A\cap B\ne\emptyset\), and \(A\cap B\subset Z\). At a closed point \(x\) of this intersection the two local branches survive outside \(Z_x\). Removing \(Z_x-\{x\}\), which has dimension \(<h\), disconnects the punctured local spectrum. This contradicts the stated hypothesis. For the sharpened version, take a generic point \(x\) of an irreducible component of \(A\cap B\). Then \(\dim\overline{\{x\}}<h\), and the two branches in \(\operatorname{Spec}\mathcal O_{X,x}\) meet only at its closed point, contradicting the weaker local connectedness hypothesis. The case \(h=0\) is the original connectedness of \(X\). This proof retains both assumptions printed on the page: \(X\) connected and its component-dimension bound.
 
 SGA 2 III.3.8 supplies the terminology; the local-to-global argument is retained.
 
-High:\allowbreak{} hypotheses and indicated proof or counterexample checked.
+High: hypotheses and indicated proof or counterexample checked.
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[A sharper punctured-local connectedness criterion]
 \label{proposition-h0a2-1-45}
 The same conclusion follows from punctured-local connectedness at every point whose closure has dimension less than h.
 \end{proposition}
@@ -58,11 +61,11 @@ The same conclusion follows from punctured-local connectedness at every point wh
 \begin{proof}
 The assumptions on X from Lemme 4 remain in force.
 
-Let \(Z\subset X\) be closed of dimension \(<h\). No irreducible component of \(X\) is contained in \(Z\), so \(X-Z\) is dense. A separation \(X-Z=U_1\amalg U_2\) gives closed unions of irreducible components \(A=\overline U_1\), \(B=\overline U_2\), with \(A\cup B=X\). Connectedness gives \(A\cap B\ne\emptyset\), and \(A\cap B\subset Z\). At a closed point \(x\) of this intersection the two local branches survive outside \(Z_x\). Removing \(Z_x-\{x\}\), which has dimension \(<h\), disconnects the punctured local spectrum. This contradicts the stated hypothesis. For the sharpened version, take a generic point \(x\) of an irreducible component of \(A\cap B\). Then \(\dim\overline{\{x\}}<h\), and the two branches in \(\operatorname{Spec}\mathcal O_{X,x}\) meet only at its closed point, contradicting the weaker local connectedness hypothesis. The case \(h=0\) is the original connectedness of \(X\). This proof retains both assumptions printed on the page:\allowbreak{} \(X\) connected and its component-dimension bound.
+Let \(Z\subset X\) be closed of dimension \(<h\). No irreducible component of \(X\) is contained in \(Z\), so \(X-Z\) is dense. A separation \(X-Z=U_1\amalg U_2\) gives closed unions of irreducible components \(A=\overline U_1\), \(B=\overline U_2\), with \(A\cup B=X\). Connectedness gives \(A\cap B\ne\emptyset\), and \(A\cap B\subset Z\). At a closed point \(x\) of this intersection the two local branches survive outside \(Z_x\). Removing \(Z_x-\{x\}\), which has dimension \(<h\), disconnects the punctured local spectrum. This contradicts the stated hypothesis. For the sharpened version, take a generic point \(x\) of an irreducible component of \(A\cap B\). Then \(\dim\overline{\{x\}}<h\), and the two branches in \(\operatorname{Spec}\mathcal O_{X,x}\) meet only at its closed point, contradicting the weaker local connectedness hypothesis. The case \(h=0\) is the original connectedness of \(X\). This proof retains both assumptions printed on the page: \(X\) connected and its component-dimension bound.
 
 The strengthened criterion follows by taking a generic point of the intersection of the two branch closures.
 
-High:\allowbreak{} hypotheses and indicated proof or counterexample checked.
+High: hypotheses and indicated proof or counterexample checked.
 \end{proof}
 
 \bibliography{properties-additions}
