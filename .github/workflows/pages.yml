@@ -1,0 +1,51 @@
+# GitHub Pages for the website of this AI-integrated Stacks edition (https://kokunoyumeto.github.io/unofficial-stacks-project-ai-drafts/).
+#
+# The site is built locally from this repository's own text at a given commit (the build of the Stacks project reader,
+# adapted: pandoc, MathJax, Pagefind) and handed over as a release asset site-YYYY-MM-DD[-n].tar.gz on a release whose tag
+# starts with "site-" (created with --latest=false, so that the latest release stays the one with the PDFs); the workflow is
+# run on main with that tag (gh workflow run pages.yml --ref main -f tag=TAG). It deploys that tarball as a Pages artifact
+# and then deletes the release and its tag, so no built site is kept in the repository or its releases: each deploy
+# replaces the previous one. Repository setting: Settings > Pages > Source = "GitHub Actions". Pages deploys each commit
+# once: a new deployment needs a new commit on main.
+name: Publish the site
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag that holds site-*.tar.gz
+        required: true
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: startsWith(inputs.tag, 'site-')
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ inputs.tag }}
+    steps:
+      - name: Download the built site
+        run: |
+          gh release download "$TAG" -R "$GITHUB_REPOSITORY" -p 'site-*.tar.gz' -D dl
+          mkdir site
+          tar -xzf dl/site-*.tar.gz -C site
+          test -f site/index.html && test -f site/404.html && test -f site/COPYING
+          echo "$(find site -type f | wc -l) files, $(du -sh site | cut -f1)"
+          du -s site/* | sort -rn | head -8
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+          retention-days: 1
+      - id: deploy
+        uses: actions/deploy-pages@v4
+      - name: Delete the release, so the built site is not kept
+        if: success()
+        run: gh release delete "$TAG" -R "$GITHUB_REPOSITORY" --yes --cleanup-tag
