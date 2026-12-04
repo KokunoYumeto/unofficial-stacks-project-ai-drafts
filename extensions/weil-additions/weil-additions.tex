@@ -399,12 +399,15 @@ The cohomological push--pull identity
 invertible in \({\ensuremath{\mathbb{Q}}}_\ell\). The reverse implication always holds.
 \end{proof}
 
-\section{Thakur's descent bound and Grothendieck's finite-field realization question An abelian threefold, Kummer surfaces, and cubic fourfolds}
+\section{Frobenius descent for abelian varieties and motivic realization over finite fields}
 \label{section-library-0785}
 
-\begin{proposition}
+\noindent
+Results library, Chapter 785. The central-Frobenius descent formula in 785.1 relates the least field of definition in a geometric isogeny class to ideal classes and unit norms. The threefold in 785.2 addresses Thakur’s proposed bound. A second set of results, 785.9–14, constructs motives for Kummer surfaces and split cubic fourfolds and reduces ordinary realization to algebraicity on mixed products. These arguments use Honda–Tate theory, the Shioda–Katsura construction (1979), and the Stacks Project chapters Brauer Groups, Chow Homology and Weil Cohomology Theories for the subfield-degree, correspondence and blowup arguments. Chapter 869 treats the divisor Tate conjecture for surfaces over finite fields.
+
+\begin{proposition}[The least central Frobenius exponent]
 \label{proposition-prop-central-cm}
-Let \(A/\overline{\mathbf F}_p\) be a geometrically simple abelian variety, with geometric
+Here a model exponent \(n\) means that some variety over \(\mathbf F_{p^n}\) belongs to the given geometric isogeny class; it is central if its Frobenius in \(D\) lies in the center. Write \(\mathfrak p_v\) for the prime ideal at \(v\) and \(h_K\) for the class number of \(K\). Let \(A/\overline{\mathbf F}_p\) be a geometrically simple abelian variety, with geometric
 endomorphism division algebra \(D\) of degree \(d\) over a CM field
 \(K\). Choose a model over \(\mathbf F_{p^N}\) on which all geometric
 endomorphisms are defined, with Frobenius \(\pi_0\in K\). For
@@ -431,7 +434,7 @@ Moreover
 \[a\mid d\operatorname{lcm}_{v\mid p}f_v,
  \qquad n_{\mathrm{cent}}\mid 2h_Ka
                \mid 2h_Kd\operatorname{lcm}_{v\mid p}f_v.\]
-If \(D=K\), formula [eq:cm-central-min] is the minimum among
+If \(D=K\), \(n_{\mathrm{cent}}=ats\) is the minimum among
 all models in the geometric isogeny class.
 \end{proposition}
 
@@ -485,9 +488,9 @@ the two remaining divisibilities. If \(D=K\), every transported
 Frobenius is central, so there are no additional models to consider.
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[Central descent over a split imaginary quadratic center]
 \label{proposition-prop-central}
-Let \(X\) be a geometrically simple abelian variety over a finite
+An exponent \(n\) refers to a model over \(\mathbf F_{p^n}\). Write \(h_K\) for the class number. Let \(X\) be a geometrically simple abelian variety over a finite
 field of characteristic \(p\). Suppose its geometric endomorphism
 algebra is a central division algebra \(D\) of degree \(d>1\) over an
 imaginary quadratic field \(K\), and \(p\) splits as
@@ -551,9 +554,9 @@ Honda--Tate. This proves sufficiency. Since \(n_0\mid dt\) and
 \(t\mid h_K\), the two stated fields are available.
 \end{proof}
 
-\begin{lemma}
+\begin{lemma}[Generically finite retractions and codimension-two blowups]
 \label{lemma-lem-retractions}
-Let \(X\) and \(V\) be smooth projective varieties of the same dimension.
+Use rational Chow motives over the indicated field, writing \(\mathsf h\) for the motive of a smooth projective variety and \(\mathbb L\) for the Lefschetz motive. In the blowup formula \(Y\) is smooth projective. Let \(X\) and \(V\) be smooth projective varieties of the same dimension.
 If \(\phi:V\to X\) is a proper generically finite morphism of degree \(a\),
 then \(\mathsf h(X)\) is a Chow summand of \(\mathsf h(V)\), with inclusion
 \(\phi^*\) and retraction \(a^{-1}\phi_*\). If \(Z\subset Y\) is smooth of
@@ -580,13 +583,13 @@ are inverse motivic maps. See [Jiang2023, Theorem 2.8(3), p.~1472,
 and Corollary 3.10, p.~1484].
 \end{proof}
 
-\begin{lemma}
+\begin{lemma}[Descent of abelian-type retractions over finite fields]
 \label{lemma-lem-chow-descent}
-Let \(k'/k\) be a finite extension of finite fields. Suppose that
+Use rational Chow motives over the indicated field, writing \(\mathsf h\) for the motive of a smooth projective variety and \(\mathbb L\) for the Lefschetz motive. Let \(k'/k\) be a finite extension of finite fields. Suppose that
 \(\mathsf h(X_{k'})\) is a summand of a finite direct sum of motives
 \(\mathsf h(A_j)\otimes\mathbb L^{r_j}\), where the \(A_j\) are abelian
 varieties over \(k'\) and \(r_j\ge0\). Then \(\mathsf h(X)\) is a summand
-of a finite direct sum of abelian, Artin, and Lefschetz motives over
+of a finite direct sum of tensor products of abelian, Artin, and Lefschetz motives over
 \(k\). This holds for Chow retractions and also for correspondences
 whose retraction identities hold in every \(\ell\)-adic realization.
 \end{lemma}
@@ -615,9 +618,9 @@ claim. All identities used are correspondence identities, so the
 same argument applies to realization-level retractions.
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[Kummer motives, Tate cycles and formal Brauer heights]
 \label{proposition-prop-kummer}
-Let \(A\) be an abelian surface over a finite field of characteristic
+Use rational Chow motives over the indicated field, writing \(\mathsf h\) for the motive of a smooth projective variety and \(\mathbb L\) for the Lefschetz motive. Let \(A\) be an abelian surface over a finite field of characteristic
 different from two, and let \(K=\operatorname{Km}(A)\) be its Kummer
 surface. There is a Chow retraction
 \[\mathsf h(K)\ \mid\
@@ -666,9 +669,9 @@ see [Huybrechts2016, Chapter 18, \S3.2--3.3, author draft pp.~399--401].
 Thus the displayed heights are respectively one and two.
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[Motives and Tate cycles of split cubic fourfolds]
 \label{proposition-prop-cubic-join}
-Let \(k\) be a finite field of characteristic different from three.
+Use rational Chow motives over the indicated field, writing \(\mathsf h\) for the motive of a smooth projective variety and \(\mathbb L\) for the Lefschetz motive. Let \(k\) be a finite field of characteristic different from three.
 Let \(f\) and \(g\) be ternary cubic forms defining smooth plane cubic
 curves \(E_f,E_g\), and set
 \[X:\quad f(x_0,x_1,x_2)+g(y_0,y_1,y_2)=0\ \subset\mathbf P^5.\]
@@ -678,7 +681,7 @@ summand of
  (\mathbf1\oplus\mathbb L^{\oplus7}\oplus\mathbb L^2)^{\otimes2}
        \ \oplus\ \mathsf h(E_f\times E_g)\otimes\mathbb L.
 \end{equation}
-Over \(k\), it is a summand of abelian, Artin, and Lefschetz motives.
+Over \(k\), it is a summand of a sum of tensor products of abelian, Artin, and Lefschetz motives.
 Every power of \(X\) satisfies the Tate conjecture in every codimension
 over every finite extension.
 \end{proposition}
@@ -719,9 +722,9 @@ The Tate assertion follows from the elliptic-product theorem exactly
 as in Proposition~\ref{proposition-prop-kummer}.
 \end{proof}
 
-\begin{theorem}
+\begin{theorem}[A mixed cycle criterion for realizing a target]
 \label{theorem-thm-mixed-condition}
-Let \(X/k\) be a finite-height K3 surface or a smooth cubic fourfold,
+We work over a finite field \(k\) of characteristic \(p\). The full Tate property requires that for every finite extension the cycle class map span the Frobenius invariants in each codimension on all products of the generating varieties. Let \(X/k\) be a finite-height K3 surface or a smooth cubic fourfold,
 and let \(d=\dim X\). Suppose that a target with the full Tate property
 has a finite presentation
 \[M=(T,e),\qquad T=\bigoplus_{\nu=1}^s\mathsf h(Y_\nu),\]
@@ -751,7 +754,7 @@ as \(X\) in every cohomological degree. The following are equivalent.
   \(X\times Y_\nu\).
 \end{enumerate}
 
-Here the maps on the right of [eq:mixed-map] preserve degree
+Here the maps on the right of the displayed cycle map preserve degree
 and commute with Frobenius. If these conditions hold at one prime,
 they hold at every prime different from \(p\).
 \end{theorem}
@@ -808,7 +811,7 @@ codimension-\(d\) Tate classes on \(X\times Y_\nu\). Thus (1) implies
 (3) at every prime. Finally (3) implies (2) by projection with \(e\).
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[An abelian realization of an ordinary Frobenius packet]
 \label{proposition-prop-ordinary-packet}
 Let \(f(T)\in\mathbf Z[T]\) be a nonconstant monic polynomial whose roots
 are algebraic integers of complex absolute value \(q\), where
@@ -905,17 +908,16 @@ The asserted idempotences hold modulo homological equivalence;
 no lifting to Chow idempotents is asserted here.
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[The abelian target for ordinary K3 surfaces and cubic fourfolds]
 \label{proposition-prop-ordinary-target}
-Let \(X/\mathbf F_q\) be an ordinary K3 surface or an ordinary smooth cubic
+We work over a finite field \(k\) of characteristic \(p\). The full Tate property requires that for every finite extension the cycle class map span the Frobenius invariants in each codimension on all products of the generating varieties. Let \(X/\mathbf F_q\) be an ordinary K3 surface or an ordinary smooth cubic
 fourfold, in any characteristic. After a finite extension, there is
 an explicitly specified homological motive \(M\) with the full Tate
 property whose graded Frobenius realization equals that of \(X\).
 It is built from powers of a single abelian variety, Lefschetz
 motives, and direct summands. For this target the remaining
 assertion that \(\mathsf h(X)\simeq M\) by rational algebraic
-correspondences is exactly the mixed condition of
-Theorem~\ref{theorem-thm-mixed-condition}.
+correspondences is exactly surjectivity, for one \(\ell\ne p\), of the projected rational cycle class map in codimension \(\dim X\) on the products \(X\times Y_\nu\) onto graded Frobenius-equivariant maps from \(H^*_{\ell}(X)\) to \(H^*_{\ell}(M)\), where \(M\) is presented as a projector on \(\bigoplus_\nu\mathsf h(Y_\nu)\).
 \end{proposition}
 
 
@@ -984,9 +986,9 @@ and are isogenous, so this descent does not introduce an
 unproved mixed Tate assertion among unrelated abelian varieties.
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[A finite polynomial test for geometric isogeny]
 \label{proposition-prop-finite-test}
-Let \(A/\mathbf F_{p^n}\) and \(B/\mathbf F_{p^e}\) have the same positive dimension
+For a monic polynomial \(P\), let \(P^{[m]}\) have as roots the \(m\)th powers of the roots of \(P\), with multiplicities; \(\varphi\) is Euler's totient. Let \(A/\mathbf F_{p^n}\) and \(B/\mathbf F_{p^e}\) have the same positive dimension
 \(g\), with Frobenius polynomials \(P\) and \(Q\). Define
 \[M_g=\operatorname{lcm}\{r\ge1:\varphi(r)\le4g^2\},
  \qquad l=\operatorname{lcm}(n,e).\]
@@ -12677,14 +12679,15 @@ individual character lines. No assertion is made that an
 unbalanced character determinant is itself a Hodge class.
 \end{proof}
 
-\section{JAC1964: primitive incidence polarizations, pencil heights, and the arithmetic complement}
+\section{Primitive incidence polarizations, heights in Lefschetz pencils and Fermat cycles}
 \label{section-library-0232}
 
-\begin{theorem}[JAC-P15]
+\noindent
+Results library, Chapter 232. The incidence Picard variety records the part of algebraic equivalence detected by divisorial correspondences. Results 232.11–15 polarize its primitive summand, and 232.23–31 determine how the geometric height changes under covers of a pencil. The later results identify a rank-two summand of the Fermat quartic Jacobian and separate a Selmer dimension bound from the injectivity needed for a height conclusion. The arguments use Grothendieck’s SGA 7, Katz’s monodromy and Fourier results and Kahn’s finite-field theorem. They extend the Stacks Project chapters Picard Schemes of Curves, Algebraic Curves, Chow Homology and Weil Cohomology Theories, and continue the library’s study of Grothendieck’s cote 44.
+
+\begin{theorem}[Rational and numerical equivalence for finite-field motives of abelian type]
 \label{theorem-jac-p15}
-Accept the Tate consequence of 032, Corollary~8.3, printed
-pp.~49--50, as also formulated in the supplied Milne report,
-Theorem~3.1, printed p.~6. Let \(k\) be a finite field
+Let \(k\) be a finite field
 or an algebraic closure of a finite field. Let \(X/k\) be smooth and
 projective, and suppose that its geometric rational Chow motive is
 of abelian type: it belongs to the thick rigid tensor category
@@ -12806,15 +12809,12 @@ trivial multiple vanish, and integer intersection numbers have
 no nonzero torsion. This proves (JAC.P15.2).
 \end{proof}
 
-\begin{theorem}[JAC-P16]
+\begin{theorem}[Lefschetz lowering for varieties with geometric motives of abelian type]
 \label{theorem-jac-p16}
 Let \(k\) be any field and let \(X/k\) be smooth projective of dimension
 \(d\). Suppose that \(h(X_{\bar k})\) belongs to the thick rigid
 category of rational Chow motives generated by abelian varieties
-and Artin motives. Accept the equality of numerical and
-\(\ell\)-adic homological equivalence on every abelian variety over
-an algebraically closed field, for every invertible prime \(\ell\),
-as stated in 032, Corollary~8.4, printed p.~50.
+and Artin motives.
 
 Then numerical and homological equivalence agree on \(X^a\) in
 every codimension, for every \(a\ge1\). In particular this assertion
@@ -12985,11 +12985,11 @@ surjectivity. No change to its cycle-spread or imperfect-pencil-field
 argument is needed.
 \end{proof}
 
-\begin{lemma}[JAC-T4.2: transfer of the curve test to an abelian product]
+\begin{lemma}[A Jacobian transfer for the primitive curve test]
 \label{lemma-lem-curve-test}
 \emph{In its source, before it:} All varieties in this section are over an algebraically closed field \(k\).
 
-Let \(C\) be a smooth projective pointed curve of positive genus \(b\), and
+Here \(A\) is an abelian variety, \(h\) is a rational ample class, and \(L_h\) is cup product with \(h\). Let \(C\) be a smooth projective pointed curve of positive genus \(b\), and
 let \(A\) have dimension \(2m-1\). Suppose a rational algebraic class
 \(\xi\in H^1(C)\otimes H^{2m-1}(A)\) satisfies
 \((1\otimes L_h)\xi=0\). Let \(J=J(C)\), let
@@ -13044,9 +13044,9 @@ The factor \((b-1)!\) is positive. The equality assertion follows from
 positive definiteness and the injectivity of \(a^*\) in degree one.
 \end{proof}
 
-\begin{proposition}[JAC-P09]
+\begin{proposition}[A geometric generic axis has no variable algebraic middle classes]
 \label{proposition-jac-p09}
-Let \(X\subset\mathbf P^N_k\) be an abelian variety of dimension
+\(\operatorname{Alg}^i\) denotes the image of rational codimension-\(i\) classes in \(\ell\)-adic cohomology. Let \(X\subset\mathbf P^N_k\) be an abelian variety of dimension
 \(2m\ge4\) over an algebraically closed field \(k\) of arbitrary
 characteristic. Fix \(d\ge3\). Let \((H_1,H_2)\) be a geometric generic
 ordered pair of degree-\(d\) hypersurfaces, and put
@@ -13061,8 +13061,7 @@ prime \(\ell\),
 Equivalently, the variable middle cohomology of this geometric generic
 axis contains no nonzero rational algebraic cycle class.
 
-The pencil generated by \((H_1,H_2)\) is Lefschetz. Accepting 032,
-Corollary~8.4, its signed geometric height on the entire group
+The pencil generated by \((H_1,H_2)\) is Lefschetz. Its signed geometric height on the entire group
 \(\operatorname{CH}^{m}(Y/K)_{\mathrm{hom},\mathbf Q}\), where
 \(K=k'(\mathbf P^1)\) and \(Y/K\) is its generic fibre, is positive
 semidefinite. Its radical is exactly
@@ -13151,9 +13150,9 @@ H9-T7 then gives (JAC.P09.2)--(JAC.P09.3) and the asserted
 semipositivity.
 \end{proof}
 
-\begin{proposition}[H9-T11]
+\begin{proposition}[Incidence positivity on a product with an elliptic curve implies the primitive sign]
 \label{proposition-h9-t11}
-Let \(X/k\) be smooth projective of dimension \(2m\) over an algebraically
+Write \(P^p(V)\) for the abelian variety, up to isogeny, obtained from algebraically trivial codimension-\(p\) cycles by quotienting by the common kernel of all divisorial incidence tests. Let \(X/k\) be smooth projective of dimension \(2m\) over an algebraically
 closed field, let \(h\) be an ample class, and let \(E/k\) be an elliptic
 curve with origin \(0\). Suppose that the primitive projector for the
 middle odd cohomology of \(V=X\times E\), for the ample class
@@ -13227,14 +13226,17 @@ this quotient is exactly the space of primitive algebraic cohomology
 classes, which proves the final assertion.
 \end{proof}
 
-\section{Obstructions to cycle constructions and criteria for Mumford's exceptional classes}
+\section{Obstructions to constructing Weil cycles and criteria for Mumford exceptional classes}
 \label{section-library-0238}
 
-\begin{lemma}
+\noindent
+Results library, Chapter 238. Finite-cover representations producing a full Gaussian eightfold period domain have degree at least 78 (238.29). The chapter also tests which cycle and derived-category constructions can detect a Weil class, and gives criteria using surface correspondences and Clifford representations for the exceptional classes of Mumford fourfolds (238.74 and 238.78). It continues the degree questions of chapters 231 and 233. The isogeny degree calculation uses the projection formula from the Stacks Project chapters Intersection Theory and Chow Homology. The finite-group arguments use Guralnick and Saxl and the corrected tables of Hiss and Malle.
+
+\begin{lemma}[The Gaussian sign character isolates the two Weil lines]
 \label{lemma-lem-gaussian-trace-character}
 \emph{In its source, before it:} The Gaussian action in this section is diagonal with four entries \(i\) and four entries \(-i\) on \(E_i^8\), with product principal polarization.
 
-The \(\chi\)-isotypic subspace of
+Use the product of eight CM elliptic curves with the balanced action on two blocks of four, product polarization \(\theta\), and the blockwise monomial group \(H=((\mu_k^3\mathchar\numexpr"2000+\symAMSb*"100+"6F\relax  S_4)\times(\mu_k^3\mathchar\numexpr"2000+\symAMSb*"100+"6F\relax  S_4))\) where the diagonal phases in each block have product one. Put \(Z\) equal to its scalar subgroup and \(\chi\) equal to the product of the two permutation signs. Here \(k=4\), \(K=\mathbf Q(i)\) and \(W_K\) is the rational plane of determinant classes. The \(\chi\)-isotypic subspace of
 \(\bigoplus_p H^{p,p}(A)\) is exactly \(W_K(A)_\mathbb C\), in
 degree \((4,4)\).
 \end{lemma}
@@ -13257,9 +13259,9 @@ opposite choices in the two blocks, giving exactly the two Weil
 summands.
 \end{proof}
 
-\begin{lemma}
+\begin{lemma}[The Eisenstein sign character isolates the two Weil lines]
 \label{lemma-eisenstein-trace-lem-gate}
-The \(\chi\)-isotypic subspace of \(\bigoplus_pH^{p,p}(A)\) is exactly
+Use the product of eight CM elliptic curves with the balanced action on two blocks of four, product polarization \(\theta\), and the blockwise monomial group \(H=((\mu_k^3\mathchar\numexpr"2000+\symAMSb*"100+"6F\relax  S_4)\times(\mu_k^3\mathchar\numexpr"2000+\symAMSb*"100+"6F\relax  S_4))\) where the diagonal phases in each block have product one. Put \(Z\) equal to its scalar subgroup and \(\chi\) equal to the product of the two permutation signs. Here \(k=6\), \(K=\mathbf Q(\sqrt{-3})\). The \(\chi\)-isotypic subspace of \(\bigoplus_pH^{p,p}(A)\) is exactly
 the two-dimensional complexification of the rational Weil plane,
 in bidegree \((4,4)\).
 \end{lemma}
@@ -13285,9 +13287,9 @@ This proof also applies to fourth roots, and in fact to any phase
 order at least three.
 \end{proof}
 
-\begin{lemma}
+\begin{lemma}[The trace-zero exceptional plane on a Mumford fourfold square]
 \label{lemma-lem-mumford-plane}
-The primitive space \(P\) has dimension \(27\) and
+Let \(A\) be a Hodge-generic polarized Mumford abelian fourfold with \(V=H^1(A,\mathbf Q)\), whose derived Hodge group over \(\mathbf C\) acts through the tensor product of three standard two-dimensional representations. Let \(F\) be the totally real cubic field indexing the three factors, \(P=H^2(A,\mathbf Q)_{\mathrm{prim}}\) for the polarization \(\theta\), and \(Q_2(x,y)=\int_Axy\theta^2\) its pairing. The exceptional plane \(E\) on \(A^2\) is the trace-zero part of \(\operatorname{End}_{\rm HS}(P)=F\) in \(P\otimes P\). The primitive space \(P\) has dimension \(27\) and
 \(\operatorname{End}_{\mathrm{HS}}(P)=F\). The rational Hodge classes
 of codimension two on \(A^2\) form the direct sum of the six-dimensional
 space of divisor products and a two-dimensional space
@@ -13336,7 +13338,7 @@ line is \(\mathbf Q\operatorname{id}_P\). Its complement is \(F^0\).
 
 \begin{theorem}[One surface correspondence suffices]
 \label{theorem-thm-mumford-surface}
-Suppose there is an algebraic cycle
+Let \(A\) be a Hodge-generic polarized Mumford abelian fourfold with \(V=H^1(A,\mathbf Q)\), whose derived Hodge group over \(\mathbf C\) acts through the tensor product of three standard two-dimensional representations. Let \(F\) be the totally real cubic field indexing the three factors, \(P=H^2(A,\mathbf Q)_{\mathrm{prim}}\) for the polarization \(\theta\), and \(Q_2(x,y)=\int_Axy\theta^2\) its pairing. The exceptional plane \(E\) on \(A^2\) is the trace-zero part of \(\operatorname{End}_{\rm HS}(P)=F\) in \(P\otimes P\).For a smooth curve \(C\) whose Jacobian is isogenous to the given Mumford fourfold \(A\), write \(T\) for the multiplicity-one adjoint Hodge summand in \(H^1(C)^{\otimes2}\), with reference form \(q_0\). Let \(S_\lambda\) be a K3 surface with transcendental Hodge structure \(T\) and form \(q_\lambda(x,y)=q_0(\lambda x,y)\) for \(\lambda\in F^\times\). Assume \(\lambda\notin\mathbf Q^\times F^{\times2}\) so that \(c^2/\lambda\) is nonrational for every \(c\in F^\times\). Suppose there is an algebraic cycle
 \[Z\in\mathrm{CH}^2(S_\lambda\times C\times C)_{\mathbf Q}\]
 whose correspondence action has a nonzero component
 \begin{equation}
@@ -13443,7 +13445,7 @@ with that property, which explains the final formulation.
 \label{lemma-clifford-lem-k3-realization}
 \emph{In its source, before it:} Let \(\mathcal M_{0,1}\) denote the moduli stratum of pairs \((S,\sigma)\) consisting of a K3 surface and a non-symplectic automorphism of order three whose fixed locus is one smooth curve of genus four and has no isolated points [clifford-AS, Theorem~2.2, Table~1 and \S5].
 
-Let \(F\) be a totally real cubic field and let \(D/F\) be a quaternion
+Here \(\mathcal M_{0,1}\) is the order-three K3 moduli component with invariant lattice the hyperbolic plane scaled by three. Let \(F\) be a totally real cubic field and let \(D/F\) be a quaternion
 algebra split at precisely one real place and ramified at the other two.
 Put \(K=\mathbb Q(\sqrt{-3})\) and \(E=FK\).
 Assume that \(D\otimes_FE\) and \(\operatorname{Cor}_{F/\mathbb Q}D\)
@@ -13594,9 +13596,9 @@ structures and complex abelian varieties up to isogeny gives
 the asserted abelian isogeny factor.
 \end{proof}
 
-\begin{lemma}
+\begin{lemma}[Algebraic realization of the CM field and Lie algebra projectors]
 \label{lemma-clifford-lem-field-projectors}
-Every element of \(E\) acts on \(U\) by an algebraic correspondence. Moreover,
+Use a totally real cubic field \(F\), a quaternion algebra \(D/F\) split at exactly one real place, \(K=\mathbf Q(\sqrt{-3})\), \(E=FK\), with \(D\otimes_F E\) and \(\operatorname{Cor}_{F/\mathbf Q}D\) split. For the chosen Hodge-generic Mumford fourfold \(A\) take its order-three K3 realization \(S\) with \(U=T(S)_\mathbf Q\) of rank twelve, an \(E/F\)-Hermitian plane of signatures \((1,1),(0,2),(0,2)\). Put \(V=H^1(A,\mathbf Q)\) and let \(\mathfrak g\) be the Lie algebra of \(\operatorname{Res}_{F/\mathbf Q}\operatorname{SU}(U)\). Every element of \(E\) acts on \(U\) by an algebraic correspondence. Moreover,
 \(\mathfrak g\), its trace pairing, its inverse trace tensor, and the maps
 \(X\mapsto aX\) for \(a\in F\) admit algebraic realizations in tensor powers
 of the transcendental motive of \(S\).
@@ -13628,7 +13630,7 @@ algebraic endomorphism of \(U\).
 
 \begin{theorem}[Quadratic-block criterion for all powers]
 \label{theorem-clifford-thm-quadratic-all-powers}
-Under the preceding hypotheses, assume [clifford-eq:lie-block] is
+Use a totally real cubic field \(F\), a quaternion algebra \(D/F\) split at exactly one real place, \(K=\mathbf Q(\sqrt{-3})\), \(E=FK\), with \(D\otimes_F E\) and \(\operatorname{Cor}_{F/\mathbf Q}D\) split. For the chosen Hodge-generic Mumford fourfold \(A\) take its order-three K3 realization \(S\) with \(U=T(S)_\mathbf Q\) of rank twelve, an \(E/F\)-Hermitian plane of signatures \((1,1),(0,2),(0,2)\). Put \(V=H^1(A,\mathbf Q)\) and let \(\mathfrak g\) be the Lie algebra of \(\operatorname{Res}_{F/\mathbf Q}\operatorname{SU}(U)\). Assume the map \(\rho:\mathfrak g\to\operatorname{End}(V)\) giving the differential of the Mumford representation is
 algebraic. Then the rational Hodge conjecture holds for \(A^m\) for every
 \(m\ge1\). In particular the entire exceptional plane in
 \(H^4(A^2,\mathbb Q)\) is algebraic.
@@ -13735,8 +13737,7 @@ degree and for every \(m\).
 
 \begin{lemma}[Specified Clifford input]
 \label{lemma-clifford-cor-canonical-all-powers}
-Algebraicity of [clifford-eq:canonical] implies the conclusion of
-Theorem~\ref{theorem-clifford-thm-quadratic-all-powers}.
+Use a totally real cubic field \(F\), a quaternion algebra \(D/F\) split at exactly one real place, \(K=\mathbf Q(\sqrt{-3})\), \(E=FK\), with \(D\otimes_F E\) and \(\operatorname{Cor}_{F/\mathbf Q}D\) split. For the chosen Hodge-generic Mumford fourfold \(A\) take its order-three K3 realization \(S\) with \(U=T(S)_\mathbf Q\) of rank twelve, an \(E/F\)-Hermitian plane of signatures \((1,1),(0,2),(0,2)\). Put \(V=H^1(A,\mathbf Q)\) and let \(\mathfrak g\) be the Lie algebra of \(\operatorname{Res}_{F/\mathbf Q}\operatorname{SU}(U)\). Let \(H=H^1(\operatorname{KS}(U),\mathbf Q)\) in the regular Clifford realization. If the canonical Kuga--Satake correspondence \(\kappa\), acting by left Clifford multiplication by the variable and right multiplication by a fixed auxiliary Clifford vector \(e\) with \(q(e,e)\ne0\), is algebraic, the rational Hodge conjecture holds for all powers of \(A\), including its exceptional plane on \(A^2\).
 \end{lemma}
 
 
@@ -13765,7 +13766,7 @@ the spin representation on \(V\), which is precisely
 
 \begin{lemma}[Consequence of the published canonical statement]
 \label{lemma-clifford-cor-published-input}
-If [clifford-BL, Theorem~4.4 and Proposition~6.2] is invoked as
+Use a totally real cubic field \(F\), a quaternion algebra \(D/F\) split at exactly one real place, \(K=\mathbf Q(\sqrt{-3})\), \(E=FK\), with \(D\otimes_F E\) and \(\operatorname{Cor}_{F/\mathbf Q}D\) split. For the chosen Hodge-generic Mumford fourfold \(A\) take its order-three K3 realization \(S\) with \(U=T(S)_\mathbf Q\) of rank twelve, an \(E/F\)-Hermitian plane of signatures \((1,1),(0,2),(0,2)\). Put \(V=H^1(A,\mathbf Q)\) and let \(\mathfrak g\) be the Lie algebra of \(\operatorname{Res}_{F/\mathbf Q}\operatorname{SU}(U)\). If [clifford-BL, Theorem~4.4 and Proposition~6.2] is invoked as
 algebraicity of the specified canonical Kuga--Satake correspondence,
 then the Hodge conjecture holds for all powers of every Hodge-generic
 Mumford fourfold with the arithmetic datum above.
@@ -13779,13 +13780,13 @@ order-three family and the Mumford isogeny factor.
 Apply Remark~[clifford-rem:all-powers].
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[The half-twist correspondence misses the quadratic Mumford block]
 \label{proposition-clifford-prop-half-twist-obstruction}
-Let \(H_0\) be the CM elliptic block and \(H_1=U_{1/2}\) the half-twist
+Use a totally real cubic field \(F\), a quaternion algebra \(D/F\) split at exactly one real place, \(K=\mathbf Q(\sqrt{-3})\), \(E=FK\), with \(D\otimes_F E\) and \(\operatorname{Cor}_{F/\mathbf Q}D\) split. For the chosen Hodge-generic Mumford fourfold \(A\) take its order-three K3 realization \(S\) with \(U=T(S)_\mathbf Q\) of rank twelve, an \(E/F\)-Hermitian plane of signatures \((1,1),(0,2),(0,2)\). Put \(V=H^1(A,\mathbf Q)\) and let \(\mathfrak g\) be the Lie algebra of \(\operatorname{Res}_{F/\mathbf Q}\operatorname{SU}(U)\). Let \(H_0\) be the CM elliptic block and \(H_1=U_{1/2}\) the half-twist
 block in the Kuga--Satake Hodge structure. The half-twist embedding
 \(\nu:U\to H_0\otimes H_1\), followed by the polarization identification
 with endomorphisms and extension by zero, does not give
-[clifford-eq:lie-block] by taking commutators and projecting to \(V\).
+the nonzero Lie action \(\mathfrak g\to\operatorname{End}(V)\) by taking commutators and projecting to \(V\).
 This remains true after arbitrary Hodge endomorphisms on its abelian
 tensor factors and after passing to isogenous powers.
 \end{proposition}
@@ -13815,9 +13816,9 @@ pass through other spin blocks. The half-twist support has no such
 arrows incident to \(V\).
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[Pure Weil supports supply a direct summand in their middle cohomologies]
 \label{proposition-prop-weil-support-middle}
-If a nonzero rational pure Weil class \(w\in H^6(B,\mathbf Q)\) is
+For the auxiliary split Weil sixfold \(B\) let \(P\subset H^3(B,\mathbf Q)\) be the algebraically projected rank-sixteen summand, consisting over \(\mathbf C\) of the two conjugate triple wedges with one vector from each cubic-field block. Its Tate twist is two copies of the Mumford fourfold's first cohomology. If a nonzero rational pure Weil class \(w\in H^6(B,\mathbf Q)\) is
 represented by a rational combination of integral threefolds \(Y_i\),
 then \(P\) is an algebraic direct summand of
 \(\bigoplus_i H^3(\widetilde Y_i,\mathbf Q)\), where the tildes are
@@ -13855,11 +13856,11 @@ determinant. Composing this inverse with the factorization gives
 an algebraic splitting, as asserted.
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[Tate classes on the square of an ordinary Mumford reduction]
 \label{proposition-prop-mumford-ordinary-count}
 \emph{In its source, before it:} Let \(A_v\) be a good ordinary reduction, defined over \(\mathbf F_q\).
 
-For every such ordinary reduction,
+Let \(A\) be a Hodge-generic polarized Mumford abelian fourfold with \(V=H^1(A,\mathbf Q)\), whose derived Hodge group over \(\mathbf C\) acts through the tensor product of three standard two-dimensional representations. Let \(F\) be the totally real cubic field indexing the three factors, \(P=H^2(A,\mathbf Q)_{\mathrm{prim}}\) for the polarization \(\theta\), and \(Q_2(x,y)=\int_Axy\theta^2\) its pairing. The exceptional plane \(E\) on \(A^2\) is the trace-zero part of \(\operatorname{End}_{\rm HS}(P)=F\) in \(P\otimes P\). Use a good ordinary reduction \(A_v\) in Noot's Mumford Galois setting, where the three derived factors are cyclically permuted and the normalized Frobenius weights are the eight sign triples. Write \(T^j\) for the geometric degree-\(j\) Tate classes, after finite residue extension. For this reduction,
 \[\dim T^2(A_v^2)=16,\qquad \dim T^4(A_v^2)=132.\]
 The subspace of \(T^4(A_v^2)\) generated by products of divisor classes
 has dimension \(100\). Thus its quotient in \(T^4(A_v^2)\) has dimension
@@ -13936,12 +13937,15 @@ different weights of one of the two tetrahedra; each tetrahedron gives
 the complementary dimension \(32\).
 \end{proof}
 
-\section{The Hodge conjecture for abelian varieties as a uniform bound over finite fields}
+\section{Uniform cycle degrees, good reduction and Weil detectors on abelian varieties}
 \label{section-library-0246}
 
-\begin{lemma}[Every class occurs in a special family]
+\noindent
+Results library, Chapter 246. For a rational Hodge class, the cost of an algebraic representative bounds both its multiplier and the degrees of its two effective parts. Results 246.1–12 characterize algebraicity by uniform costs on a complex family or by numerator degrees on reductions of its CM fibres. Later results bound detecting cycles for imaginary-quadratic Weil classes and give an equivariant semiregularity test. The chapter uses the Stacks Project chapters Relative Cycles, Chow Homology and Morphisms of Schemes.
+
+\begin{lemma}[Realizing a Hodge class on a connected Shimura component]
 \label{lemma-lem-shimura}
-Every nonzero rational Hodge class on a complex abelian variety is, after pullback by an isogeny from a principally polarized abelian variety, the value of a section in Definition~[def:special]. CM points are dense in each connected Shimura variety, and a rational Hecke orbit in a fixed connected component is dense.
+A special family is the principally polarized abelian family on a connected Hodge-type Shimura variety at neat level with a nonzero flat rational section \(t\) of \(R^{2p}f_*\mathbf Q(p)\) of Hodge type on every fibre. Every nonzero rational Hodge class on a complex abelian variety is, after pullback by an isogeny from a principally polarized abelian variety, the value of the section in such a special family. CM points are dense in each connected Shimura variety, and a rational Hecke orbit in a fixed connected component is dense.
 \end{lemma}
 
 

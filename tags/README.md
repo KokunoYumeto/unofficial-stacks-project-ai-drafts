@@ -5,14 +5,14 @@
   **Those 373 codes are withdrawn as names.** They are not tags of the Stacks project, and the Stacks project will give the
   same codes to labels of its own. Do not cite them. The lines stay in the file only because this edition's frozen builds
   and its validators read them.
-- `AS`: the permanent tags of this edition's own additions: 6444 of them, 488 labels in the chapters and 5123 units of the
-  extension chapters (46 of the stratifications chapter, 5077 of the additions chapters assembled from the results library),
+- `AS`: the permanent tags of this edition's own additions: 6807 of them, 488 labels in the chapters and 5486 units of the
+  extension chapters (46 of the stratifications chapter, 5440 of the additions chapters assembled from the results library),
   and 833 for the chapters and sections of the extension chapters, so that each has a permanent address.
   Namespace AS, written "Tag AS 0001", and cited as [AI-integrated Stacks edition, Tag AS 0001]. A tag is never changed or
   reused.
 - A result of the additions chapters (`extensions/<chapter>-additions`) gets its tag once the cleanup of the results library
   (GPT-6 Astra, OpenAI, ChatGPT Pro mode) has read its chapter, because that reading still merges repeats and drops what is
-  not a result; 365 results there wait for it. The tag belongs to the result (its entry in the results library) and stays
+  not a result; it has read every chapter, so none waits. The tag belongs to the result (its entry in the results library) and stays
   with it if a later assembly gives it another label or places it beside another chapter.
 - `AS-withdrawn`: for each withdrawn code, the AS tag that takes its place. Nine of the codes stood for labels of the Stacks
   project itself that had no tag on 28 July 2026; they get no AS tag, since their tags are the Stacks project's to give.

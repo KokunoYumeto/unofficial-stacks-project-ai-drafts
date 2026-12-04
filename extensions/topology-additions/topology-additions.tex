@@ -24,7 +24,7 @@
 \label{section-introduction}
 
 \noindent
-This chapter is a suggested addition beside Chapter \ref{topology-section-phantom}: results of this project's AI research runs that the project's sorting run placed beside that chapter, 51 of them, from 14 papers. Some of them are statements of Grothendieck from his manuscripts (Montpellier archive), with this project's reconstruction of the precise statement and of the proof; each says so beside it, with its cote. Their statements and proofs are as the runs wrote them, with each paper's notation written out; a reference to a statement outside this chapter is given in brackets by the source paper's own name for it. Each result's producing model, its relation to the Stacks project and its checks are recorded in RECORDS.jsonl beside this file. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
+This chapter is a suggested addition beside Chapter \ref{topology-section-phantom}: results of this project's AI research runs that the project's sorting run placed beside that chapter, 52 of them, from 14 papers. Some of them are statements of Grothendieck from his manuscripts (Montpellier archive), with this project's reconstruction of the precise statement and of the proof; each says so beside it, with its cote. Their statements and proofs are as the runs wrote them, with each paper's notation written out; a reference to a statement outside this chapter is given in brackets by the source paper's own name for it. Each result's producing model, its relation to the Stacks project and its checks are recorded in RECORDS.jsonl beside this file. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
 
 \section{Effective and ineffective lifts of Mulmuley’s rank-three algebra, after Forsberg}
 \label{section-library-0716}
@@ -109,12 +109,15 @@ Consequently an equivalence between these two spaces would require
 \(2\equiv\pm u^2\pmod5\). The nonzero squares modulo five are
 \(1,4\), and changing the sign gives the same set. This is impossible.
 
-\section{supports and the orthomodular law; finite figures, event structures}
+\section{Support lattices of ordered sets and orthogonality spaces}
 \label{section-library-0784}
 
-\begin{proposition}[The faithful case, R1 rechecked]
+\noindent
+Results library, Chapter 784. The support of a family of strata is its double orthogonal. Result 784.1 identifies the support lattice of the interval construction with a quotient-interval lattice, and 784.5 characterizes its orthomodularity for finite posets. Results 784.7 and 784.15 separate Sumner’s finite graph condition (1974) from orthomodularity and from the identities for a specified family of figures. The quotient-space argument uses Jen\v{c}a (2022).
+
+\begin{proposition}[Regular opens in a faithful refinement preorder]
 \label{proposition-sa21-a12}
-Let \((M,\rho,\perp)\) be a magasin whose interior refinement \(\rho\) is
+In an orthoset (a set with symmetric irreflexive orthogonality), \(N(A)=A^\perp\) is the set of points orthogonal to every member of \(A\), \(N(x)=N(\{x\})\), \(\operatorname{cl}A=N^2(A)\), and \(\Sigma\) is the complete ortholattice of double-orthogonal closed sets ordered by inclusion. Let \((M,\rho,\perp)\) be a magasin whose interior refinement \(\rho\) is
 a preorder and whose faithfulness means
 \[x\perp y\quad\Longleftrightarrow\quad
  \text{there is no }z\text{ with }z\rho x\text{ and }z\rho y.\]
@@ -2006,10 +2009,13 @@ No numerical census, physical inventory update, or complete
 seven-state obstruction is asserted.
 \end{proof}
 
-\section{S2COUNT: finite categories, sphere-valued maps, and dimension-two resolutions}
+\section{Finite categories, wedges of spheres and countability of homotopy classes}
 \label{section-library-0644}
 
-\begin{proposition}[B1: the checked sphere criterion and its extension]
+\noindent
+Results library, Chapter 644. The classifying space of the monoid in 644.3 splits as a wedge of spheres indexed by words. It gives a six-arrow obstruction to sequential representation of maps to the two-sphere in 644.9, and 644.31 classifies the finite representatives. The proofs use Quillen’s Theorem A (1973), Thomason’s categories and simplicial sets comparison (1980), and Sweeney’s projective resolution. The placements concern the Stacks Project chapters Simplicial Methods, Topology and Homological Algebra, without a matching tag in the supplied index.
+
+\begin{proposition}[Infinitely many sphere retracts detect uncountable mapping sets]
 \label{proposition-b-spherecriterion}
 Let \(X\) be a connected CW complex. Suppose that for an infinite set
 \(D\subseteq\{2,3,\ldots\}\) there are pointed maps
@@ -2052,12 +2058,11 @@ This checks every step of the supplied Proposition~4.1 and proves
 the requested weaker hypothesis.
 \end{proof}
 
-\begin{proposition}[B1a: finite domination]
+\begin{proposition}[Countability for finitely dominated sources]
 \label{proposition-b-finitedomination}
 If \(X\) is homotopy dominated by a finite CW complex and \(Y\) has
 countably many components and countable homotopy groups, then
-\([X,Y]\) is countable. In particular the finite-domination remark in R4
-is correct for \(Y=S^2\).
+\([X,Y]\) is countable. In particular this applies to \(Y=S^2\).
 \end{proposition}
 
 
@@ -2073,7 +2078,7 @@ group choices on the finite one-skeleton are also countable.
 
 \begin{lemma}[The wedge detects every unbounded Postnikov tower]
 \label{lemma-cd-wedgecriterion}
-Let \(W=\bigvee_{j\ge2}S^j\), with its CW wedge topology, and let \(Y\)
+Let \(W=\mathop{\vee}_{j\ge2}S^j\), with its CW wedge topology, and let \(Y\)
 be connected. If \(\pi_j(Y)\ne0\) for infinitely many \(j\), then
 \(|[W,Y]|\ge2^{\aleph_0}\). This assertion makes no countability
 assumption on \(\pi_1Y\).
@@ -2171,6 +2176,34 @@ and the acting group is countable. This proves countability.
 For a finite category, homology is finitely generated in each degree
 because its nerve has finitely many simplices in each degree.
 Apply the connected assertion to its finitely many components.
+\end{proof}
+
+\begin{lemma}[Homology of a normal closure in dimension two]
+\label{lemma-e-16a}
+\emph{In its source, before it:} In this section a bound-\(\mu\) resolution of a simply connected space \(W\) means a group \(G\), an actual two-dimensional CW model \(X=K(G,1)\), and a map \(t:X\to W\) inducing integral homology isomorphisms, with every homomorphism from \(G\) to a group of cardinality at most \(\mu\) trivial. Suppose that \[H_2(N;\mathbb Z)\cong\mathbb Z^r, \qquad 0<r<\infty.\] Then the quotient \(Q=G/N\) acts faithfully on \(H_2(N;\mathbb Z)\), is finite, and satisfies \[|Q|\mid r+1.\] In particular \(r=1\) implies \([G:N]\leq2\), and a perfect \(G\) then equals \(N\).
+
+Let \(Y\subseteq X\) be an actual subcomplex of a two-dimensional
+classifying space, with injective \(H=\pi_1Y\leq G=\pi_1X\),
+and suppose \(Y\) is aspherical, \(H\) is perfect, and
+\(H_2(Y;\mathbb Z)\cong\mathbb Z^{(\kappa)}\).
+Put \(N=\langle\!\langle H\rangle\!\rangle_G\) and \(Q=G/N\).
+Then \(N\) is perfect and there is an injective \(\mathbb ZQ\)-module map
+\[(\mathbb ZQ)^{(\kappa)}\hookrightarrow H_2(N;\mathbb Z).\]
+In particular \(\operatorname{rank}H_2(N)\geq\kappa\,|Q|\).
+\end{lemma}
+
+
+\begin{proof}
+The normal closure is generated by conjugates of the perfect
+subgroup \(H\), so its abelianization is zero. In the regular
+\(N\)-cover \(X_N\to X\), the inverse image of \(Y\) is the disjoint
+union of copies \(Y_q\) indexed by \(q\in Q\): the restricted
+covering has trivial monodromy because \(H\leq N\). Their cellular
+two-cycles inject into those of \(X_N\). There are no three-cells
+in either space, so the same inclusion is injective on second
+homology. Deck transformations permute the copies regularly,
+giving exactly the displayed \(\mathbb ZQ\)-module injection.
+Finally \(X_N\) is a classifying space for \(N\).
 \end{proof}
 
 \section{Totality, affine exactness and cyclic attachment obstructions}
@@ -2343,10 +2376,13 @@ a finite-valued obstruction in this quasi-filtered category must
 have unbounded fiber cardinalities.
 \end{proof}
 
-\section{Total asphericity and exact abelian colimits Proof audit, obstruction calculations, and truncation tests}
+\section{Total asphericity, exact colimits and truncation of spaces}
 \label{section-library-0651}
 
-\begin{lemma}[Low homology of Eilenberg--MacLane spaces]
+\noindent
+Results library, Chapter 651. For a small indexing category, total asphericity controls the homotopy types of its categories of elements. Results 651.17–23 characterize filteredness and the indexing categories that preserve positive truncations. Results 651.2–13 treat the obstruction to simultaneous integral equalization, and 651.39–42 construct a family from colored words. The chapter extends the Stacks Project discussions of filtered categories and Homological Algebra, using Isbell–Mitchell (1973), Adámek–Koubek–Reiterman (1981) and the Artin-group calculation of Charney–Davis (1995).
+
+\begin{lemma}[Low homology and pointed automorphisms of Eilenberg–MacLane spaces]
 \label{lemma-d-em-low}
 \emph{In its source, before it:} An assertion is labelled open when the arguments and computations in this paper do not settle it; this label is not a claim that the published literature contains no solution.
 

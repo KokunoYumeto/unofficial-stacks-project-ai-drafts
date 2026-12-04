@@ -24,7 +24,7 @@
 \label{section-introduction}
 
 \noindent
-This chapter is a suggested addition beside Chapter \ref{homology-section-phantom}: results of this project's AI research runs that the project's sorting run placed beside that chapter, 157 of them, from 22 papers. Their statements and proofs are as the runs wrote them, with each paper's notation written out; a reference to a statement outside this chapter is given in brackets by the source paper's own name for it. Each result's producing model, its relation to the Stacks project and its checks are recorded in RECORDS.jsonl beside this file. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
+This chapter is a suggested addition beside Chapter \ref{homology-section-phantom}: results of this project's AI research runs that the project's sorting run placed beside that chapter, 158 of them, from 22 papers. Their statements and proofs are as the runs wrote them, with each paper's notation written out; a reference to a statement outside this chapter is given in brackets by the source paper's own name for it. Each result's producing model, its relation to the Stacks project and its checks are recorded in RECORDS.jsonl beside this file. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
 
 \section{Definable collars, concordances and algebraic reconstruction}
 \label{section-library-0734}
@@ -361,12 +361,15 @@ precisely the chain-null-homotopic maps, proving the stable-quotient
 statement.
 \end{proof}
 
-\section{Projective semimodules over inverse semirings, after Faul, Goswami, Joubert and Manuell}
+\section{Projective semimodules over inverse semirings}
 \label{section-library-0768}
 
-\begin{proposition}[The idempotent part of the canonical ideal]
+\noindent
+Results library, Chapter 768. An inverse semiring separates additive support from the coefficient groups over each support value. Result 768.24 characterizes finite projectives by projectivity of both parts and an additional ideal-generation condition. Results 768.4 and 768.9 describe quotients that preserve projective isomorphism classes, while 768.37 gives an undecidability result even over Boolean support. The constructions use Faul, Goswami, Joubert and Manuell on inverse semirings, Clifford on inverse monoids, and Bokut’s finite-presentation construction. The labelled-poset classifications in 768.17, 768.22 and 768.45 specialize the common criterion.
+
+\begin{proposition}[The largest idempotent subideal of an ideal]
 \label{proposition-prop-canonical-ideal-core}
-For a small preadditive category \(\mathcal A\) and a two-sided ideal
+In the application, \(\mathcal J_L\) is the ideal of coefficient arrows represented by admissible functionals. For a small preadditive category \(\mathcal A\) and a two-sided ideal
 \(J\), there is a largest idempotent two-sided ideal \(C(J)\subseteq J\).
 It is the stable value of the transfinite sequence
 \[J_0=J,\qquad J_{\alpha+1}=J_\alpha^2,\qquad
@@ -376,7 +379,7 @@ For every finitely generated projective covariant \(\mathcal A\)-module
 \(P\),
 \[JP=P\quad\Longleftrightarrow\quad C(J)P=P.\]
 Every finite idempotent matrix with typed entries in \(J\) already has
-all its entries in \(C(J)\). Thus Theorem~[thm:canonical-ideal]
+all its entries in \(C(J)\). Thus Theorem~768.24
 remains unchanged if \(\mathcal J_L\) is replaced by
 \(C(\mathcal J_L)\).
 \end{proposition}
@@ -415,7 +418,7 @@ and consequently \(CP=P\). The converse follows from \(C\subseteq J\).
 Apply this equivalence to the action category and its canonical ideal.
 \end{proof}
 
-\begin{lemma}[Projective diagrams on a finite poset]
+\begin{lemma}[Projective module diagrams on a finite poset]
 \label{lemma-lem-projective-poset-diagrams}
 \emph{In its source, before it:} Throughout this section \(C\) is a finite poset, \(L=\mathop{\mathrm{Id}}(C)\), and \(T=G_L(R)\) for a unital ring \(R\), possibly noncommutative.
 
@@ -11187,13 +11190,22 @@ and the \(168\) natural orders of \(Q\), and gives
 \(\mu_P(h_P)=2/3\) and \(\mu_Q(h_Q)=7/6\).
 \end{proof}
 
-\section{S2COUNT: finite categories, sphere-valued maps, and dimension-two resolutions}
+\section{Finite categories, wedges of spheres and countability of homotopy classes}
 \label{section-library-0644}
 
-\begin{proposition}[Audit of the supplied periodic resolution]
+\noindent
+Results library, Chapter 644. The classifying space of the monoid in 644.3 splits as a wedge of spheres indexed by words. It gives a six-arrow obstruction to sequential representation of maps to the two-sphere in 644.9, and 644.31 classifies the finite representatives. The proofs use Quillen’s Theorem A (1973), Thomason’s categories and simplicial sets comparison (1980), and Sweeney’s projective resolution. The placements concern the Stacks Project chapters Simplicial Methods, Topology and Homological Algebra, without a matching tag in the supplied index.
+
+\begin{proposition}[Exactness of Sweeney’s repeating integral resolution]
 \label{proposition-prop-mr-sweeney-resolution}
-For \(r=1\), Sweeney's displayed repeating resolution in Example 5.2 is
-exact over \(\mathbb Z\), including its periodic kernel identifications.
+For \(r\ge0\) let \(M_r\) have identity \(1\), four rectangular-band elements \(x_{ij}\) (\(i,j\in\{0,1\}\)), and \(r\) further elements \(y_s\). To multiply two nonidentity elements, replace each \(y_s\) by \(e=x_{00}\) and use \(x_{ij}x_{kl}=x_{il}\). Write \(B\) for classifying space, \(R=\mathbb Z[M_r]\) and \(u=1-e\). For \(r=1\), Sweeney's displayed repeating resolution in Example 5.2 is
+exact over \(\mathbb Z\), including its periodic kernel identifications. With \(y=y_1\), its three maps, before zero insertion, are \[\begin{aligned}
+ D_1:R&\longrightarrow Re,& D_1(\rho)&=\rho(e-x_{10}),\\
+ D_2:Re\oplus R&\longrightarrow R,&
+ D_2(\xi,\rho)&=\xi x_{01}+\rho y,\\
+ D_3:Re\oplus R&\longrightarrow R,&
+ D_3(\xi,\rho)&=\xi(x_{10}-x_{11})+\rho(e-y).
+ \end{aligned}\] The kernels satisfy \(\ker D_1=\operatorname{im}D_2\), \(\ker D_2=0\oplus\operatorname{im}D_3\), \(\ker D_3=0\oplus\operatorname{im}D_2\).
 \end{proposition}
 
 
@@ -11230,12 +11242,43 @@ Finally, the kernel of the augmentation \(Re\to\mathbb Z\) is generated by
 assertion in the periodic resolution, with saturated integral images.
 \end{proof}
 
-\section{TOTASPH: Total Asphericity, Final Images, and Dwyer-Type Immersions}
+\begin{lemma}[Faithful deck action on second homology]
+\label{lemma-e-18a}
+\emph{In its source, before it:} In this section a bound-\(\mu\) resolution of a simply connected space \(W\) means a group \(G\), an actual two-dimensional CW model \(X=K(G,1)\), and a map \(t:X\to W\) inducing integral homology isomorphisms, with every homomorphism from \(G\) to a group of cardinality at most \(\mu\) trivial.
+
+Let \(X\) be a two-dimensional classifying space for a group \(G\), let \(N\) be a normal subgroup and \(X_N\) its regular cover with deck group \(Q=G/N\). Suppose \(M=H_2(X_N;\mathbb Z)\) is free abelian of nonzero rank \(\kappa\). If \(N\) is perfect, then \(Q\) acts faithfully on \(M\).
+\end{lemma}
+
+
+\begin{proof}
+For any nonzero \(m\in M\), its stabilizer in \(Q\) permutes
+the finite nonempty support of \(m\) in the free \(Q\)-set
+\(\mathcal E\), and is therefore finite. In particular the
+kernel \(K\) of the action on \(M\) is finite. If \(K\ne1\),
+Cauchy's theorem supplies a cyclic subgroup \(C_p\leq K\).
+Since \(N\) is perfect, the cellular sequence
+\[0\longrightarrow M\longrightarrow C_2(X_N)
+  \longrightarrow C_1(X_N)\longrightarrow C_0(X_N)
+  \longrightarrow\mathbb Z\longrightarrow0\]
+is exact. Restriction to \(C_p\) leaves all the \(C_j\) free,
+of possibly infinite rank. The usual two-periodic
+resolution of \(C_p\), whose terms are finitely generated,
+shows that these free modules have zero positive
+cohomology even at infinite rank. Dimension shifting gives
+\[H^4(C_p;M)\cong H^1(C_p;\mathbb Z)=0.\]
+But the action on the nonzero free abelian group \(M\) is
+trivial, so \(H^4(C_p;M)=M/pM\ne0\), a contradiction.
+\end{proof}
+
+\section{Total asphericity, final functors and Dwyer-type sieves}
 \label{section-library-0653}
 
-\begin{theorem}[The affine exact-colimit criterion]
+\noindent
+Results library, Chapter 653. Results 653.12 and 653.28 characterize total asphericity through connected components of categories of elements, and 653.19 shows why the presheaf converse fails. Result 653.22 extends the filtered-colimit calculation in the Stacks Project chapter Homological Algebra via the affine criterion of Isbell and Mitchell (1973, 1976), and 653.31 concerns the Stacks Project chapter Categories. Results 653.79–653.85 compare one-object extensions, pushout stability and discrete flatness in Grothendieck’s manuscript, using the gluing methods of Batanin and Berger (2017).
+
+\begin{theorem}[Exact colimits via the affine category]
 \label{theorem-d-affine-exactness}
-For every small category \(A\), including the empty category, and every nonzero commutative ring \(R\), the following conditions are equivalent:
+\(\operatorname{Aff}_R(A)\) has the objects of \(A\). Its arrows are finite \(R\)-linear combinations of arrows with fixed endpoints and coefficient sum one, composed bilinearly. For every small category \(A\), including the empty category, and every nonzero commutative ring \(R\), the following conditions are equivalent:
 
 \begin{enumerate}
 \item
@@ -12565,14 +12608,17 @@ coefficients in \(K\), or equivalently the connecting class in
 the latter is contractible for a total category.
 \end{proof}
 
-\section{Total asphericity and exact abelian colimits Proof audit, obstruction calculations, and truncation tests}
+\section{Total asphericity, exact colimits and truncation of spaces}
 \label{section-library-0651}
 
-\begin{proposition}[The formulas in R7]
+\noindent
+Results library, Chapter 651. For a small indexing category, total asphericity controls the homotopy types of its categories of elements. Results 651.17–23 characterize filteredness and the indexing categories that preserve positive truncations. Results 651.2–13 treat the obstruction to simultaneous integral equalization, and 651.39–42 construct a family from colored words. The chapter extends the Stacks Project discussions of filtered categories and Homological Algebra, using Isbell–Mitchell (1973), Adámek–Koubek–Reiterman (1981) and the Artin-group calculation of Charney–Davis (1995).
+
+\begin{proposition}[A Tor quotient detecting failure of triple equalization]
 \label{proposition-b-r7}
 \emph{In its source, before it:} An assertion is labelled open when the arguments and computations in this paper do not settle it; this label is not a claim that the published literature contains no solution.
 
-Assume that every finite set of objects in the component of \(q\) has a
+For a small category \(A\), put \(P_x=\mathbb Z[A(x,-)]\), write \(\epsilon\) for coefficient sum and \(T_i=L_i\operatorname{colim}_A\) for the derived abelian colimit. Fix three parallel arrows \(a_0,a_1,a_2:p\to q\). Assume that every finite set of objects in the component of \(q\) has a
 common successor. Put
 \[\begin{gathered}
  K_i(x)=\{t\in P_q(x):t(a_i-a_0)=0\}\quad(i=1,2),\\
@@ -12612,11 +12658,11 @@ intersection has lifts of opposite augmentations. This proves
 surjectivity.
 \end{proof}
 
-\begin{proposition}[Coefficient classes actually tested by totality]
+\begin{proposition}[Acyclic permutation coefficients over a total shape]
 \label{proposition-main-tested}
 \emph{In its source, before it:} An assertion is labelled open when the arguments and computations in this paper do not settle it; this label is not a claim that the published literature contains no solution.
 
-Suppose that \(A\) is totally \(W_\infty\)-aspherical. For every commutative ring
+A small category is called total if it is nonempty and connected and each component of the category of elements of every covariant set-valued functor on it has weakly contractible nerve. Here \(R[H]\) denotes the objectwise free module on \(H\). Suppose that \(A\) is totally \(W_\infty\)-aspherical. For every commutative ring
 \(R\), every covariant \(H:A\to\mathrm{Set}\), and every \(i>0\),
 \[L_i\operatorname{colim}_A R[H]=0.\]
 The same vanishing holds for direct sums, direct summands, and filtered
@@ -12635,7 +12681,7 @@ commutes with direct sums and filtered colimits in \(R\)-modules, and it
 preserves retract decompositions, proving the remaining assertions.
 \end{proof}
 
-\begin{proposition}[The affine criterion with specified coefficients]
+\begin{proposition}[The affine criterion for exact module colimits over a commutative ring]
 \label{proposition-main-ring-affine}
 \emph{In its source, before it:} An assertion is labelled open when the arguments and computations in this paper do not settle it; this label is not a claim that the published literature contains no solution.
 
@@ -12683,11 +12729,11 @@ The extension preserves short exact sequences objectwise, and
 filtered colimits of \(R\)-modules are exact. This proves sufficiency.
 \end{proof}
 
-\begin{proposition}[An intrinsic finite-chain criterion]
+\begin{proposition}[A chain criterion for discreteness of a reflected presheaf]
 \label{proposition-main-reflection-criterion}
 \emph{In its source, before it:} An assertion is labelled open when the arguments and computations in this paper do not settle it; this label is not a claim that the published literature contains no solution. We use homological grading throughout, so \(\pi_i\) corresponds to \(H_i\).
 
-For any set-valued presheaf \(G:\mathcal C^{\mathrm{op}}\to\mathrm{Set}\),
+Let \(\mathcal C\) be a skeleton of the finite free abelian groups and \(L\) the reflection of space-valued presheaves on \(\mathcal C\) into those taking finite sums to products, identified with connective derived abelian groups. For any set-valued presheaf \(G:\mathcal C^{\mathrm{op}}\to\mathrm{Set}\),
 let \(E_G\) have objects \((P,x)\) with \(x\in G(P)\) and arrows
 \(f:(P,x)\to(Q,y)\) the homomorphisms \(f:P\to Q\) satisfying
 \(G(f)(y)=x\). Put \(V_G(P,x)=P\). Define the explicit chain complex
@@ -12721,11 +12767,11 @@ have finite support, so the stated cycle-filling criterion is exactly
 vanishing of its positive homology groups.
 \end{proof}
 
-\begin{theorem}[Exactness and totality of the colored-word families]
+\begin{theorem}[Colored-word categories have exact abelian colimits]
 \label{theorem-e-word-exact}
 \emph{In its source, before it:} An assertion is labelled open when the arguments and computations in this paper do not settle it; this label is not a claim that the published literature contains no solution.
 
-For every finite \(m\geq1\), \(\operatorname{Aff}_{\mathbb Z}(W_m)\) is filtered.
+\(W_m\) is the category of finite words, including the empty word, on \(m\) colors with increasing color-preserving injections. The category \(\Delta_{\mathrm{inj}}\) consists of nonempty finite ordinals and strictly increasing maps. A small category is called total if it is nonempty and connected and each component of the category of elements of every covariant set-valued functor on it has weakly contractible nerve. In \(\operatorname{Aff}_{\mathbb Z}\) arrows are integral formal combinations of coefficient sum one. For every finite \(m\geq1\), \(\operatorname{Aff}_{\mathbb Z}(W_m)\) is filtered.
 Consequently \(W_m\) is total. It is not filtered and is not sifted.
 In particular \(W_2,W_3,W_4\) provide three pairwise nonequivalent
 nonfiltered total categories with exact abelian colimits.
