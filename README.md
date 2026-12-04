@@ -8,6 +8,11 @@ corrections to the Stacks text, and comparisons of each source with Stacks. It i
 [Stacks Project repository](https://github.com/stacks/stacks-project), pinned at upstream commit
 [`a04446e`](https://github.com/stacks/stacks-project/tree/a04446e57ec1fbc252a871afcec7752fb2807b14).
 
+**English only, and not the Stacks project.** The Stacks project itself, unchanged, with AI translations into French,
+Chinese, Japanese and Korean, is in the [Stacks project reader](https://kokunoyumeto.github.io/stacks-reader/), a separate site. That reader shows
+this edition's corrections and additions only in its own section, Suggestions (AI), in English. A website for reading
+this edition as a whole is in preparation; until then it is read here, as LaTeX, and as PDFs.
+
 [Read the draft PDFs](https://github.com/KokunoYumeto/unofficial-stacks-project-ai-drafts/releases/latest) ·
 [Browse the source](chapters.tex) ·
 [Possible fixes](PROPOSED_CORRECTIONS.md) ·
