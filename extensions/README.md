@@ -18,7 +18,7 @@ instead.
 
 **Additions beside 67 chapters (4 December 2026).** [ADDITIONS.md](ADDITIONS.md): 5442 results of ours placed beside the
 Stacks chapters they extend, assembled by script from the project's results library. The cleanup has read the chapters of
-4904 of them, which have their permanent tags (namespace AS); the rest follow as it returns. Each chapter's PDF is in the
+5077 of them, which have their permanent tags (namespace AS); the rest follow as it returns. Each chapter's PDF is in the
 results library's release stack-2026-12-04-3. Results with no home in the Stacks project's chapters stay in the results
 library and its stack.
 
