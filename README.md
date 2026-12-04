@@ -10,8 +10,10 @@ corrections to the Stacks text, and comparisons of each source with Stacks. It i
 
 **English only, and not the Stacks project.** The Stacks project itself, unchanged, with AI translations into French,
 Chinese, Japanese and Korean, is in the [Stacks project reader](https://kokunoyumeto.github.io/stacks-reader/), a separate site. That reader shows
-this edition's corrections and additions only in its own section, Suggestions (AI), in English. A website for reading
-this edition as a whole is in preparation; until then it is read here, as LaTeX, and as PDFs.
+this edition's corrections and additions only in its own section, Suggestions (AI), in English.
+
+**Read it on the web: https://kokunoyumeto.github.io/unofficial-stacks-project-ai-drafts/** (the whole edition, one page per section; every statement by its Stacks tag
+or its tag AS; every AI-written part marked; the additions chapters after the Stacks chapters they stand beside; search)
 
 [Read the draft PDFs](https://github.com/KokunoYumeto/unofficial-stacks-project-ai-drafts/releases/latest) ·
 [Browse the source](chapters.tex) ·
