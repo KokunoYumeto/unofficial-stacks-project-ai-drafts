@@ -1,11 +1,8 @@
-% AI-written extension chapter, assembled by script (stacks_format_library/extensions_cut/cut_from_library.py,
-% main 84594201) from the project's results library v1 (https://kokunoyumeto.github.io/results-library/);
-% statements and proofs as the research runs wrote them. A staging draft; a cleanup by GPT-6 Astra (OpenAI),
-% ChatGPT Pro mode, follows. Original text and proofs: CC0-1.0. The Stacks project's own text is neither
-% modified nor copied here. Provenance and checks: RECORDS.jsonl beside this file.
-% The chapter builds with the Stacks project's own preamble: a symbol of the AMS fonts that the preamble does
-% not name (for instance a semidirect product) is written by its number, \mathchar\numexpr ... \symAMSb ...,
-% from the AMS symbol fonts that the Stacks class loads; script letters are written as calligraphic ones.
+% AI-written extension chapter of the AI-integrated Stacks edition, assembled by script
+% (stacks_format_library/extensions_cut/integrate_cut.py, main 84594201, Claude Opus 5.5 at effort max, 5 December 2026)
+% from the integration pass INTEGRATE_STACKS_ALGEBRAIC_GEOMETRY of GPT-6 Astra (OpenAI), ChatGPT Pro mode, over all the
+% additions of this edition (4-5 December 2026). Original text and proofs: CC0-1.0. The Stacks project's own text is
+% neither modified nor copied here. Provenance, literature and checks: RECORDS.jsonl beside this file.
 
 \input{preamble}
 
@@ -24,60 +21,19 @@
 \label{section-introduction}
 
 \noindent
-This chapter is a suggested addition beside Chapter \ref{sheaves-section-phantom}: results of this project's AI research runs that the project's sorting run placed beside that chapter, 5 of them, from 2 papers. Their statements and proofs are as the runs wrote them, with each paper's notation written out; a reference to a statement outside this chapter is given in brackets by the source paper's own name for it. Each result's producing model, its relation to the Stacks project and its checks are recorded in RECORDS.jsonl beside this file. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
-
-\section{Quotient counts, signed Tate coefficients and shifted zeta functions}
-\label{section-library-0769}
+This chapter is a suggested addition beside Chapter~\ref{sheaves-section-phantom}. It holds 5 results of this project's AI research runs. An integration pass by GPT-6 Astra (OpenAI), ChatGPT Pro mode, read all the additions of this edition on 4--5 December 2026: it merged repeats, placed each result beside the section of the Stacks project it extends, wrote its statement in the Stacks project's conventions, credited each result that the literature states to the earliest work it found, at the place, and completed proofs that had gaps. After each result: where it is from, its relation to the Stacks project, and the check the pass made. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
 
 \noindent
-Results library, Chapter 769. Adjoining a separate zero to a ring produces two quotient types and, for the integers, the series in 769.10. Chapters on zeta zeros can use the local continuation formula in 769.23 and the endpoint correction in 769.19. The coefficient comparison in 769.11 distinguishes effective from virtual sign-Tate data. The sheaf constructions in 769.13 and 769.17 use Sheaves on Spaces and Cohomology of Sheaves in the Stacks Project, including flasque acyclicity.
-
-\begin{proposition}[Invariant pushforward on a discrete orbit space]
-\label{proposition-prop-packet-stabilizer}
-The product sheaf has sections \(\prod_{z\in U}M_z\). Here \(\mathbf B=\{0,1\}\) is Boolean and \(J_m=\mathbf C[t]/(t^m)\) has its ideal chain represented by tails of \(\{1,\ldots,m\}\). Let a finite group \(G\) act on a discrete set \(Z\), and suppose pointed sets or algebraic objects \(M_z\) have compatible transport isomorphisms \(M_z\to M_{gz}\). Let \(q:Z\to Z/G\). For the product sheaf \(\mathcal F\) and an orbit \(O=Gz\),
-\[(q_*\mathcal F)^G_O\cong M_z^{G_z},
- \qquad G_z=\{g:gz=z\}.\]
-For permutation-only transport on \(\mathbb B^{m_z}\), with multiplicity constant on each orbit, this is the diagonal copy of \(\mathbb B^{m_z}\). The same statement holds for the chain of ideals of \(J_{m_z}\), and its two adjoints to the Boolean-cube inclusion descend coordinatewise.
-\end{proposition}
-
-
-\begin{proof}
-The quotient of a discrete space is discrete, so the stalk over \(O\) is the product of its fibres. A \(G\)-invariant tuple is determined by its \(z\)-coordinate, and invariance forces that coordinate to be fixed by \(G_z\). Conversely, given \(a\in M_z^{G_z}\), assign \(ga\) to the coordinate \(gz\). If \(gz=hz\), then \(h^{-1}g\in G_z\), so the assignment is independent of the representative. The two constructions are inverse and preserve every given operation. With permutation-only transport the stabilizers act trivially. The chain-cube maps depend only on \(m_z\), so they commute with transport and restrict to invariants.
-\end{proof}
-
-\begin{theorem}[Boolean multiplicity sheaves and the truncated ideal chain]
-\label{theorem-thm-divisor}
-Let \(Z\subset\mathbf C\) be closed discrete, let \(m_z\ge1\), and let \(\mathbf B=\{0,1\}\) be the Boolean semiring. The presheaf
-\[U\longmapsto\bigoplus_{z\in U\cap Z}\mathbb B^{m_z}\]
-of finite-support sections sheafifies to \(\mathcal V(U)=\prod_{z\in U\cap Z}\mathbb B^{m_z}\). Its stalk is \(\mathbb B^{m_z}\) at \(z\) and a singleton off \(Z\). The reduced sheaf \(\mathcal A(U)=\prod_{z\in U\cap Z}\mathbb B\) is a canonical retract of \(\mathcal V\), by the join and diagonal maps. It is isomorphic to \(\mathcal V\) precisely when every \(m_z=1\).
-
-For the truncated discrete valuation ring \(\mathbb C[t]/(t^m)\), the ideal lattice is a chain of \(m+1\) elements, whereas \(\mathbb B^m\) is a Boolean lattice of \(2^m\) elements. The chain embeds as the tails of \(\{1,\ldots,m\}\) and has both a left and a right order adjoint. Thus these two encodings recover \(m\) but are different when \(m>1\).
-\end{theorem}
-
-
-\begin{proof}
-A product of sections over points glues uniquely coordinate by coordinate, so \(\mathcal V\) is a sheaf. Every point of \(Z\) has a neighborhood meeting \(Z\) in that point alone, and every point off \(Z\) has a neighborhood avoiding \(Z\). The finite-support presheaf and the product sheaf have the same stalks on those neighborhoods; the indicated map therefore induces an isomorphism on sheafification.
-
-Identify \(\mathbb B^m\) with subsets of \(\{1,\ldots,m\}\), using union as addition. The join map sends a nonempty subset to \(1\) and the diagonal sends \(1\) to the full set. Their composite is the identity on \(\mathbb B\). Applying this coordinatewise gives the retract. If the sheaves are isomorphic, their stalk cardinalities give \(2^{m_z}=2\), hence \(m_z=1\); the converse is immediate.
-
-Every nonzero ideal of \(\mathbb C[t]/(t^m)\) has an element of least \(t\)-adic order \(k<m\). Its unit multiple generates \((t^k)\); every element of the ideal has order at least \(k\), proving the classification, including the zero ideal \((t^m)\). The chain of tails contains both endpoints. The least tail containing a subset is its left order adjoint, and the largest tail contained in a subset is its right order adjoint: these are exactly the defining containment equivalences. Cardinality proves the last distinction.
-\end{proof}
-
-\begin{proposition}[The compactification stalk]
-\label{proposition-prop-tail}
-Let \(j:\mathbb C\hookrightarrow\mathbf P^1(\mathbb C)\), and attach pointed sets \(M_z\) to a closed discrete set \(Z\). For the product sheaf \(\mathcal F(U)=\prod_{z\in U\cap Z}M_z\), the stalk of \(j_*\mathcal F\) at infinity consists of sequences modulo agreement outside a finite set. The stalk of \(j_!\mathcal F\) there is the one-point set. For abelian groups this is the quotient \(\prod M_z/\bigoplus M_z\).
-\end{proposition}
-
-
-\begin{proof}
-A compact subset of \(\mathbb C\) meets a closed discrete set in finitely many points. Conversely any finite subset of \(Z\) lies in a compact disc. Neighborhoods of infinity consequently form, on \(Z\), the cofinite filter. Taking the direct limit of the products over these neighborhoods identifies two sections exactly when they agree off a finite set. Extension by zero has zero stalk at every point of the complement by its definition. In groups, the equivalence relation has kernel precisely the finitely supported subgroup.
-\end{proof}
-
-\section{Exit categories, boundary links and compactifications of moduli spaces}
-\label{section-library-0109}
+Locally constant sheaves of sets and the stalks of analytified modules supply two basic comparison constructions. The connectedness hypotheses for constant sections are recorded in Lemma~\ref{sheaves-lemma-locally-constant-irreducible}. Serre’s scalar extension on passing from algebraic to analytic local rings yields Lemma~\ref{gaga-lemma-analytification-module-stalks} [Görtz and Wedhorn (2020), Serre (1956)].
 
 \noindent
-Results library, Chapter 109. For a complex normal-crossings pair, 109.19 characterizes when its exit paths form an ordinary category through asphericity and a full meridian-lattice test. Result 109.13 gives the sharp depth cutoff for recovering a link’s homotopy groups, while 109.42 identifies the two modular levels needed for mapping class group presentations. The constructions use Fadell and Neuwirth (1962) on configuration fibrations, Harer (1988) on curve complexes, and Jansen (2024) on exit paths for stacks. The distinction between abstract peripheral data and the full system of incidence maps also appears in the anabelian questions of Chapter 104. Stacks background includes Topology, Simplicial Methods, Sheaves on Spaces, Resolution of Surfaces, Moduli of Curves, More on Morphisms, Fundamental Groups of Schemes, Varieties and Weil Cohomology Theories.
+For a normal-crossings stratification, Theorem~\ref{theorem-p1c1} reconstructs with the full normal-face and link diagram under its asphericity and meridian hypotheses. The comparison in Theorem~\ref{theorem-p1d1} is the map from the realization of the exit-path infinity-category to the realization of its homotopy category. The second construction is what the ordinary topos of constructible sets sees [``Exit categories, meridian lattices, and boundary reconstruction A proof and counterexample audit of the...'']. An explicit boundary behaviour occurs in Proposition~\ref{proposition-prop-tail}. At the compactification point, the direct image of a product of skyscraper data identifies two sequences that agree off a finite set. Extension by zero has a single pointed germ there [``Quotient counts and sign-Tate zeta functions after Faul, Goswami, Joubert, Manuell, and Ramachandran''].
+
+\section{Sheaves}
+\label{section-beside-006s}
+
+\noindent
+This section stands beside Section~\ref{sheaves-section-sheaves} of the Stacks project.
 
 \begin{theorem}[Derived reconstruction and ordinary truncation]
 \label{theorem-p1c1}
@@ -107,7 +63,6 @@ it does not assert asphericity of closed branch intersections
 or identify its homotopy colimit with \(B(h\mathcal E)\).
 \end{theorem}
 
-
 \begin{proof}
 A normal-crossing collar glues open strata to their normal
 directions. Chartwise this is gluing coordinate cones
@@ -118,9 +73,9 @@ and stack homotopy-colimit reconstruction.
 Equivalently exodromy identifies the constructible
 space-valued sheaves with \(\operatorname{Fun}(\mathcal E,\mathrm{Spaces})\),
 and groupoid completion gives the homotopy type of \(X\);
-see [LurieHA2017, Appendix A.9] and
-[JansenToolbox2024, Proposition 3.24 and Corollary 3.23].
-The collar argument supplies the diagram used here.
+see Lurie, Higher Algebra, Theorem A.9.3 and Corollary A.9.4 and
+Jansen, Proposition 3.24 and Corollary 3.23.
+In the full flag model one retains the level spaces of composable exits and their face and degeneracy maps (not just their realization). On a chart the normal-link formula identifies the stratum-to-stratum arrow spaces, and the Segal condition gives the spaces of full strings by iterated homotopy fiber products over endpoints. The coherent normal-face model identifies these with the angular flag spaces. Descent gives the complete exit diagram and hence its category of space-valued functors.
 
 The fundamental-groupoid functor is left adjoint to
 the inclusion of one-types and preserves colimits
@@ -140,7 +95,7 @@ They remain equivalences after homotopy colimits.
 Deleting triangular homotopies is a different
 operation and can change even \(\Pi_1\), as Part 5 shows.
 
-Finally apply Theorem~[P1b1]. For any small category
+Finally apply the normal-lattice ordinary-exit criterion (topology-additions-theorem-p1b1). For any small category
 \(\mathcal C\), global sections of a constant space
 \(K\) in its presheaf infinity-topos are
 \(\lim_{\mathcal C}K=\operatorname{Map}(B\mathcal C,K)\).
@@ -150,6 +105,8 @@ Their shapes agree under goodness. The stronger
 ordinary-topos consequence requires this extra
 hypothesis and does not follow from item two alone.
 \end{proof}
+
+\noindent\textit{Source.} From ``Exit categories, meridian lattices, and boundary reconstruction A proof and counterexample audit of the...'', sections/criterion.tex, P1c1 (line 274). Check in the integration pass: targeted proof check.
 
 \begin{theorem}[The two shapes and their gluing data]
 \label{theorem-p1d1}
@@ -168,28 +125,82 @@ the ordinary crossing homotopy type uses
 \(\operatorname{im}(G\to A\times B)\) in place of \(G\).
 \end{theorem}
 
+\begin{proof}
+Exodromy (Jansen, Proposition 3.24) gives the constructible infinity-topos as space-valued functors on \(\mathcal E\). Set-valued functors factor through \(h\mathcal E\); passing from their presheaf topos to its associated infinity-topos therefore gives space-valued functors on \(h\mathcal E\). In either functor category the global sections of a constant object \(K\) are \(\operatorname{Map}(B\mathcal C,K)\). This identifies the shapes and the comparison induced by \(\mathcal E\to h\mathcal E\). Jansen, Corollary 3.23, identifies \(B\mathcal E\) with \(X\). For two strata a closed tubular collar is the mapping cylinder of \(L\to S\) and its punctured overlap with the complement retracts to \(L\), giving the stated homotopy pushout. For connected aspherical values, put \(K=\ker(G\to A\times B)\) and \(I=\operatorname{im}(G\to A\times B)\). The homotopy fiber splits into components indexed by cosets of \(I\), each equivalent to \(BK\). Replacing it by its components retains the transitive \((A\times B)\)-set with stabilizer \(I\). Its action groupoid is equivalent to \(BI\), with the two projections to the endpoint groups; with the full fiber its homotopy quotient is \(BG\). For disconnected links apply the calculation on each component with its endpoint basepoints. Longer chains require the corresponding incidence flags and their face maps.
+\end{proof}
+
+\noindent\textit{Source.} From ``Exit categories, meridian lattices, and boundary reconstruction A proof and counterexample audit of the...'', sections/criterion.tex, P1d1 (line 377). Check in the integration pass: independent re-proof.
+
+\section{Stalks}
+\label{section-beside-0078}
+
+\noindent
+This section stands beside Section~\ref{sheaves-section-stalks} of the Stacks project.
+
+\begin{proposition}[Invariant direct image over a discrete orbit]
+\label{proposition-prop-packet-stabilizer}
+The product sheaf has sections \(\prod_{z\in U}M_z\). Here \(\mathbf B=\{0,1\}\) is Boolean and \(J_m=\mathbf C[t]/(t^m)\) has its ideal chain represented by tails of \(\{1,\ldots,m\}\). Let a finite group \(G\) act on a discrete set \(Z\), and suppose pointed sets or algebraic objects \(M_z\) have compatible transport isomorphisms \(M_z\to M_{gz}\). Let \(q:Z\to Z/G\). For the product sheaf \(\mathcal F\) and an orbit \(O=Gz\),
+\[(q_*\mathcal F)^G_O\cong M_z^{G_z},
+ \qquad G_z=\{g:gz=z\}.\]
+When transport only permutes the point-indexed factors and preserves their specified internal coordinates on \(\mathbb B^{m_z}\), with multiplicity constant on each orbit, this is the diagonal copy of \(\mathbb B^{m_z}\). The same statement holds for the chain of ideals of \(J_{m_z}\), and its two adjoints to the Boolean-cube inclusion descend coordinatewise.
+\end{proposition}
 
 \begin{proof}
-The shape assertions follow from the constant
-global-sections calculation above. The closed
-stratum has a mapping-cylinder neighborhood with
-boundary \(L\); gluing to the open complement
-gives (6). Shrinking collars does not change
-the diagram over its endpoints.
-
-The crossing mapping space is the homotopy
-fibre of \(BG\to B(A\times B)\). Its components
-are cosets of the image, each with group
-the kernel. For the ordinary exit category
-only the component set remains, acted on
-by \(A\times B\). The homotopy quotient of
-this transitive action is the classifying
-space of its stabilizer, the image subgroup.
-Before truncation that quotient is \(BG\).
-This proves the precise change in the
-crossing data. More strata require the
-same operation coherently over full flags.
+The quotient of a discrete space is discrete, so the stalk over \(O\) is the product of its fibres. A \(G\)-invariant tuple is determined by its \(z\)-coordinate, and invariance forces that coordinate to be fixed by \(G_z\). Conversely, given \(a\in M_z^{G_z}\), assign \(ga\) to the coordinate \(gz\). If \(gz=hz\), then \(h^{-1}g\in G_z\), so the assignment is independent of the representative. The two constructions are inverse and preserve every given operation. Here permutation-only transport means that the action merely permutes the factors indexed by points and does not act within the factor at a fixed point. Under that hypothesis the stabilizer acts trivially. In general the formula retains stabilizer invariants. The chain-cube maps depend only on \(m_z\), so they commute with transport and restrict to invariants.
 \end{proof}
+
+\noindent\textit{Source.} From ``Quotient counts and sign-Tate zeta functions after Faul, Goswami, Joubert, Manuell, and Ramachandran'', workbench/papers/paper2/packet\_geometry.tex, prop:packet-stabilizer (line 56). Check in the integration pass: independent re-proof.
+
+\section{Sheafification}
+\label{section-beside-007x}
+
+\noindent
+This section stands beside Section~\ref{sheaves-section-sheafification} of the Stacks project.
+
+\begin{theorem}[Boolean multiplicity sheaves and the truncated ideal chain]
+\label{theorem-thm-divisor}
+Let \(Z\subset\mathbf C\) be closed discrete, let \(m_z\ge1\), and let \(\mathbf B=\{0,1\}\) be the Boolean semiring. The presheaf
+\[U\longmapsto\bigoplus_{z\in U\cap Z}\mathbb B^{m_z}\]
+of finite-support sections sheafifies to \(\mathcal V(U)=\prod_{z\in U\cap Z}\mathbb B^{m_z}\). Its stalk is \(\mathbb B^{m_z}\) at \(z\) and a singleton off \(Z\). The reduced sheaf \(\mathcal A(U)=\prod_{z\in U\cap Z}\mathbb B\) is, as a sheaf of pointed sets or Boolean semimodules, a canonical retract of \(\mathcal V\), by the join and diagonal maps. It is isomorphic to \(\mathcal V\) precisely when every \(m_z=1\).
+
+For the truncated discrete valuation ring \(\mathbb C[t]/(t^m)\), the ideal lattice is a chain of \(m+1\) elements, whereas \(\mathbb B^m\) is a Boolean lattice of \(2^m\) elements. The chain embeds as the tails of \(\{1,\ldots,m\}\) and has both a left and a right order adjoint. Thus these two encodings recover \(m\) but are different when \(m>1\).
+\end{theorem}
+
+\begin{proof}
+A product of sections over points glues uniquely coordinate by coordinate, so \(\mathcal V\) is a sheaf. Every point of \(Z\) has a neighborhood meeting \(Z\) in that point alone, and every point off \(Z\) has a neighborhood avoiding \(Z\). The finite-support presheaf and the product sheaf have the same stalks on those neighborhoods; the indicated map therefore induces an isomorphism on sheafification.
+
+Identify \(\mathbb B^m\) with subsets of \(\{1,\ldots,m\}\), using union as addition. The join map sends a nonempty subset to \(1\) and the diagonal sends \(1\) to the full set. Their composite is the identity on \(\mathbb B\). Applying this coordinatewise gives the retract. If the sheaves are isomorphic, their stalk cardinalities give \(2^{m_z}=2\), hence \(m_z=1\); the converse is immediate.
+
+Every nonzero ideal of \(\mathbb C[t]/(t^m)\) has an element of least \(t\)-adic order \(k<m\). Its unit multiple generates \((t^k)\); every element of the ideal has order at least \(k\), proving the classification, including the zero ideal \((t^m)\). The chain of tails contains both endpoints. The least tail containing a subset is its left order adjoint, and the largest tail contained in a subset is its right order adjoint: these are exactly the defining containment equivalences. Cardinality proves the last distinction.The retraction is a retraction of pointed sets and of join-semilattices (equivalently, Boolean semimodules). The map from a cube to its join need not preserve binary meets: at \(m=2\), disjoint singleton supports both map to \(1\) but their intersection maps to \(0\).
+\end{proof}
+
+\noindent\textit{Source.} From ``Quotient counts and sign-Tate zeta functions after Faul, Goswami, Joubert, Manuell, and Ramachandran'', workbench/papers/paper2/main.tex, thm:divisor (line 267). Check in the integration pass: independent re-proof.
+
+\section{Open immersions and (pre)sheaves}
+\label{section-beside-009z}
+
+\noindent
+This section stands beside Section~\ref{sheaves-section-open-immersions} of the Stacks project.
+
+\begin{proposition}[The compactification stalk]
+\label{proposition-prop-tail}
+Let \(j:\mathbb C\hookrightarrow\mathbf P^1(\mathbb C)\), and attach pointed sets \(M_z\) to a closed discrete set \(Z\). For the product sheaf \(\mathcal F(U)=\prod_{z\in U\cap Z}M_z\), the stalk of \(j_*\mathcal F\) at infinity consists of sequences modulo agreement outside a finite set. The stalk of \(j_!\mathcal F\) there is the one-point set. For abelian groups this is the quotient \(\prod M_z/\bigoplus M_z\).
+\end{proposition}
+
+\begin{proof}
+A compact subset of \(\mathbb C\) meets a closed discrete set in finitely many points. Conversely any finite subset of \(Z\) lies in a compact disc. Neighborhoods of infinity consequently form, on \(Z\), the cofinite filter. Taking the direct limit of the products over these neighborhoods identifies two sections exactly when they agree off a finite set. Extension by zero has zero stalk at every point of the complement by its definition. In groups, the equivalence relation has kernel precisely the finitely supported subgroup.A section defined off a finite subset extends to a full tuple using the distinguished points, so all germs are represented by global tuples; if \(Z\) is finite the resulting quotient is the singleton.
+\end{proof}
+
+\noindent\textit{Source.} From ``Quotient counts and sign-Tate zeta functions after Faul, Goswami, Joubert, Manuell, and Ramachandran'', workbench/papers/paper2/main.tex, prop:tail (line 284). Check in the integration pass: independent re-proof.
+
+\section{What was learned}
+\label{section-learned}
+
+\noindent
+The local calculation at a point at infinity involves a colimit of products. Computing each factor first can discard the entire quotient by eventual agreement. In the exit-path problem, forgetting the higher mapping spaces also changes the resulting shape. Both comparisons require a record of the gluing data actually retained.
+
+\noindent
+The chapter follows the Stacks project, Görtz and Wedhorn (2020), Serre (1956), ``Exit categories, meridian lattices, and boundary reconstruction A proof and counterexample audit of the...'', ``Quotient counts and sign-Tate zeta functions after Faul, Goswami, Joubert, Manuell, and Ramachandran''.
 
 \bibliography{sheaves-additions}
 \bibliographystyle{amsalpha}

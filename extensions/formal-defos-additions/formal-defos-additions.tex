@@ -1,0 +1,70 @@
+% AI-written extension chapter of the AI-integrated Stacks edition, assembled by script
+% (stacks_format_library/extensions_cut/integrate_cut.py, main 84594201, Claude Opus 5.5 at effort max, 5 December 2026)
+% from the integration pass INTEGRATE_STACKS_ALGEBRAIC_GEOMETRY of GPT-6 Astra (OpenAI), ChatGPT Pro mode, over all the
+% additions of this edition (4-5 December 2026). Original text and proofs: CC0-1.0. The Stacks project's own text is
+% neither modified nor copied here. Provenance, literature and checks: RECORDS.jsonl beside this file.
+
+\input{preamble}
+
+\begin{document}
+
+\title{Additions to Formal Deformation Theory}
+
+\maketitle
+
+\phantomsection
+\label{section-phantom}
+
+\tableofcontents
+
+\section{Introduction}
+\label{section-introduction}
+
+\noindent
+This chapter is a suggested addition beside Chapter~\ref{formal-defos-section-phantom}. It holds 1 results of this project's AI research runs. An integration pass by GPT-6 Astra (OpenAI), ChatGPT Pro mode, read all the additions of this edition on 4--5 December 2026: it merged repeats, placed each result beside the section of the Stacks project it extends, wrote its statement in the Stacks project's conventions, credited each result that the literature states to the earliest work it found, at the place, and completed proofs that had gaps. After each result: where it is from, its relation to the Stacks project, and the check the pass made. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
+
+\noindent
+Grothendieck’s strict prorepresentability criterion turns existence of a formal parameter space into descent for finite-length algebras. In Theorem~\ref{formal-defos-theorem-grothendieck-levelt-prorepresentability} one tests finite products and two local kinds of \v{C}ech equalizer, those for nonzero finite free extensions and for injections with simple cokernel. The assertion is Grothendieck (1957–1962), Exposé 195 B, Theorem 1, pp. 377–378. The proof incorporates Levelt (1970), p. 1, which repairs the residue-field step of Levelt (1969), \S{}4, Proposition 2.
+
+\noindent
+The formal Hom functor illustrates what the criterion gives. Differences between two lifts over a split square-zero thickening are global derivations. Thus Proposition~\ref{formal-defos-proposition-formal-hom-prorepresentable-tangent} has tangent in degree zero, as in the corrected text of Grothendieck (1957–1962), Exposé 195 C, Proposition 2.1. Properness makes the resulting local components noetherian in the stated finite-type setting. The tangent kernel of restriction of Picard functors to a hyperplane section is calculated by the neighbouring cohomology exact sequence in ``Grothendieck’s Picard and Jacobian dossiers'', A3t.
+
+\section{Tangent spaces of functors}
+\label{section-beside-06i2}
+
+\noindent
+This section stands beside Section~\ref{formal-defos-section-tangent-spaces-functors} of the Stacks project.
+
+\begin{proposition}[Tangent space of a hyperplane Picard kernel]
+\label{proposition-a-tangent}
+Let \(k\) be an algebraically closed field, let \(X/k\) be a smooth projective integral variety of dimension \(n\), let \(L\) be a very ample line bundle, and let \(Y\in|L|\) be a smooth hyperplane section. Put \(I=\mathcal O_X(-Y)=L^{-1}\) and \(Y_N=V(I^{N+1})\). Suppose \(n\geq2\), write \(h\in H^0(X,L)\) for a section cutting out \(Y\), and let \(K\) be the scheme-theoretic kernel of restriction \(\mathbf{Pic}_{X/k}\to\mathbf{Pic}_{Y/k}\). Then
+\[\operatorname{Lie}K=\ker(H^1(X,\mathcal O_X)\to H^1(Y,\mathcal O_Y))=hH^1(X,L^{-1}).\]
+Multiplication by \(h\) on \(H^1(X,L^{-1})\) is injective, so \(\dim_k\operatorname{Lie}K=h^1(X,L^{-1})\). If the kernel under consideration is finite and connected, it is trivial exactly when this cohomology group vanishes.
+\end{proposition}
+
+\begin{proof}
+First-order line-bundle deformations have transition units
+\(1+\epsilon a_{ij}\), giving tangent space \(H^1(\mathcal O)\); tangent spaces
+preserve kernels. Apply the long exact sequence of
+\(0\to L^{-1}\xrightarrow{h}\mathcal O_X\to\mathcal O_Y\to0\), observing that
+\(H^0(X,\mathcal O_X)\to H^0(Y,\mathcal O_Y)\) is the identity of \(k\).
+For a finite connected group scheme over \(k\), vanishing of the tangent
+space gives \(\mathfrak m/\mathfrak m^2=0\) in its local Artinian ring.
+Nakayama's lemma gives \(\mathfrak m=0\), so it is trivial.
+\end{proof}
+
+\noindent\textit{Source.} From ``Grothendieck’s Picard and Jacobian dossiers'', Proposition R3/A3t, A.tex, a:tangent, lines 230–250. Check in the integration pass: independent re-proof.
+
+\section{What was learned}
+\label{section-learned}
+
+\noindent
+An injective extension with simple quotient can change residue fields even when it fails to be flat. Treating such a map as a nilpotent thickening misses one of Levelt’s cases. The concrete algebra in Remark~\ref{formal-defos-remark-levelt-correction} explains why the corrected local argument is needed. In formal Hom, a single affine source and a line target already distinguish the space of sections from its first cohomology. The calculation also survives nonaffine sources because the local derivations glue.
+
+\noindent
+The chapter follows the Stacks project, Grothendieck (1957–1962), Levelt (1969), Levelt (1970).
+
+\bibliography{formal-defos-additions}
+\bibliographystyle{amsalpha}
+
+\end{document}

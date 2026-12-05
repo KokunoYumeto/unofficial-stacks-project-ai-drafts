@@ -1,11 +1,8 @@
-% AI-written extension chapter, assembled by script (stacks_format_library/extensions_cut/cut_from_library.py,
-% main 84594201) from the project's results library v1 (https://kokunoyumeto.github.io/results-library/);
-% statements and proofs as the research runs wrote them. A staging draft; a cleanup by GPT-6 Astra (OpenAI),
-% ChatGPT Pro mode, follows. Original text and proofs: CC0-1.0. The Stacks project's own text is neither
-% modified nor copied here. Provenance and checks: RECORDS.jsonl beside this file.
-% The chapter builds with the Stacks project's own preamble: a symbol of the AMS fonts that the preamble does
-% not name (for instance a semidirect product) is written by its number, \mathchar\numexpr ... \symAMSb ...,
-% from the AMS symbol fonts that the Stacks class loads; script letters are written as calligraphic ones.
+% AI-written extension chapter of the AI-integrated Stacks edition, assembled by script
+% (stacks_format_library/extensions_cut/integrate_cut.py, main 84594201, Claude Opus 5.5 at effort max, 5 December 2026)
+% from the integration pass INTEGRATE_STACKS_ALGEBRAIC_GEOMETRY of GPT-6 Astra (OpenAI), ChatGPT Pro mode, over all the
+% additions of this edition (4-5 December 2026). Original text and proofs: CC0-1.0. The Stacks project's own text is
+% neither modified nor copied here. Provenance, literature and checks: RECORDS.jsonl beside this file.
 
 \input{preamble}
 
@@ -24,17 +21,23 @@
 \label{section-introduction}
 
 \noindent
-This chapter is a suggested addition beside Chapter \ref{defos-section-phantom}: results of this project's AI research runs that the project's sorting run placed beside that chapter, 9 of them, from 3 papers. Their statements and proofs are as the runs wrote them, with each paper's notation written out; a reference to a statement outside this chapter is given in brackets by the source paper's own name for it. Each result's producing model, its relation to the Stacks project and its checks are recorded in RECORDS.jsonl beside this file. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
-
-\section{Degrees, theta norms, and semiregularity in cycle constructions}
-\label{section-library-0195}
+This chapter is a suggested addition beside Chapter~\ref{defos-section-phantom}. It holds 13 results of this project's AI research runs. An integration pass by GPT-6 Astra (OpenAI), ChatGPT Pro mode, read all the additions of this edition on 4--5 December 2026: it merged repeats, placed each result beside the section of the Stacks project it extends, wrote its statement in the Stacks project's conventions, credited each result that the literature states to the earliest work it found, at the place, and completed proofs that had gaps. After each result: where it is from, its relation to the Stacks project, and the check the pass made. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
 
 \noindent
-Results library, Chapter 195. This chapter connects the degree and theta-norm calculations of Chapters 193–194 with semiregularity tests for cycle and derived-category constructions on abelian varieties. The early results describe full trace maps, their transport through Fourier–Mukai equivalences and finite actions, while 195.19–195.20 test the specified ideal-sheaf and partial-normalization seeds. Results 195.22–195.37 compute balanced real-multiplication characters, obstruction dimensions and integral rank restrictions; 195.38–195.42 give the center-cover, Azumaya and Morita constructions that extend those restrictions to coherent mixed finite actions. The proofs use the stated Buchweitz–Flenner, Markman and Hochschild–Kostant–Rosenberg inputs, and the Brauer-group calculation of Orr–Skorobogatov–Valloni–Zarhin identified by arXiv:2007.05473v3; unavailable bibliographic details remain explicitly recorded in the unit references. The chapter extends the Stacks treatments of Derived Categories of Varieties, Duality for Schemes, Descent, Étale Cohomology, Brauer groups, and Chow Homology and Chern Classes by applying their trace, duality, descent and module constructions to the specified cycle characters. Chapters 196–197 continue the Gaussian-eightfold construction questions.
+For a smooth projective scheme, one must lift the scheme and its polarization together. The two obstruction groups are the second cohomology of the tangent sheaf and of the structure sheaf. When both obstructions vanish at each Artinian step, the lifted ample line algebraizes the formal system. This gives Lemma~\ref{defos-lemma-projective-lift-complete-local} and, by cohomological dimension, Lemma~\ref{defos-lemma-smooth-proper-curve-lift-complete-local} (Grothendieck (1957–1962), Exposé 182, Theorem 9 and Corollaries 3–4, p. 206).
 
-\begin{remark}[Result 195.4 of the results library]
+\noindent
+Obstructions for a subvariety or a complex can survive when the variation of a cohomology class looks favourable. A complete intersection in an abelian fourfold has a nonzero kernel for Bloch’s semiregularity map in Proposition~\ref{proposition-prop-semireg-ci-counterexample} (``Degrees, theta norms, and semiregularity in the 032 construction'', S-11). In Theorem~\ref{theorem-thm-localized-support}, a perfect complex with nonzero generic virtual multiplicity on a component cannot lift in a direction with nonzero normal restriction there, even after an infinitesimal gerbe twist (``Obstructions to cycle constructions and criteria for Mumford’s exceptional classes'', \S{}15, Theorem 15.1). Flat Poisson deformations meet a separate obstruction in the local complete-intersection algebra of Theorem~\ref{theorem-sf-e842} (``A socle-pair obstruction and arbitrary parameter-power point defects'', SF-E842).
+
+\section{Deformations of schemes}
+\label{section-beside-0d13}
+
+\noindent
+This section stands beside Section~\ref{defos-section-deformations-schemes} of the Stacks project.
+
+\begin{remark}
 \label{proposition-prop-semireg-rigid-source}
-This result did not typeset in this edition; it is on \href{https://kokunoyumeto.github.io/results-library/c/0195/index.html#e-deg-l-prop-semireg-rigid-source}{its page in the results library}.
+This result did not typeset in this edition; its text is in RECORDS.jsonl beside this chapter.
 \end{remark}
 
 \begin{proposition}[A quantitative kernel bound for ball-surface maps]
@@ -45,7 +48,6 @@ Let \(\tau_f\) be the Buchweitz--Flenner morphism semiregularity map.
 Then
 \[\dim\ker\tau_f\ \geq\ gq(Y)-\binom{2g}{g-2}.\] Here \(q(Y)=h^1(Y,\mathcal O_Y)\), \(N_f=\operatorname{coker}(df:T_Y\to f^*T_A)\), and \(\tau_f\) has source \(H^1(Y,N_f)\) and target \(\bigoplus_{r=0}^{g-2}H^{r+2}(A,\Omega_A^r)\).
 \end{proposition}
-
 
 \begin{proof}
 In characteristic zero \(df:T_Y\to f^*T_A=\mathcal O_Y^{\oplus g}\)
@@ -64,6 +66,8 @@ Its dimension is
 by Vandermonde. Rank--nullity proves the assertion.
 \end{proof}
 
+\noindent\textit{Source.} From ``Degrees, theta norms, and semiregularity in the 032 construction'', S-05, DEG\_L.tex, prop:semireg-map-dimension, lines 4524–4550. Check in the integration pass: independent re-proof.
+
 \begin{lemma}[Semiregularity fails at sufficiently deep source levels]
 \label{lemma-cor-semireg-level-failure}
 The four-map surface construction used here consists of a smooth compact congruence quotient \(Y\) of the complex two-ball, four maps \(h_i:Y\to B_i\) to labelled CM abelian varieties, and holomorphic Betti eigenforms \(\alpha_i\) such that \(\int_Y h_1^*\alpha_1\wedge h_2^*\alpha_2\wedge\overline{h_3^*\alpha_3\wedge h_4^*\alpha_4}\ne0\). Let \(f=(h_1,h_2,h_3,h_4):Y\to A=\prod_iB_i\) be the resulting morphism after clearing the rational homomorphism denominators.
@@ -74,7 +78,6 @@ four pulled-back Hodge maps and nonzero period, for which
 \(\tau_{f\pi_j}\) is not injective. Such covers may be chosen among
 a cofinal system of principal congruence levels. The map \(\tau_{f\pi_j}\) is the full morphism semiregularity map on \(H^1(Y_j,N_{f\pi_j})\); the target abelian variety \(A\) stays fixed.
 \end{lemma}
-
 
 \begin{proof}
 The nonzero period implies \(H^1(Y,\mathbf C)\ne0\).
@@ -93,15 +96,16 @@ congruence subgroups; principal subgroups are cofinal.
 Persistence of the period follows from the first proposition.
 \end{proof}
 
+\noindent\textit{Source.} From ``Degrees, theta norms, and semiregularity in the 032 construction'', S-06, DEG\_L.tex, cor:semireg-level-failure, lines 4553–4575. Check in the integration pass: independent re-proof.
+
 \begin{proposition}[A complete-intersection surface with a Bloch kernel]
 \label{proposition-prop-semireg-ci-counterexample}
 Let \(A\) be an abelian fourfold, \(L\) very ample, and
 \(Y=D_1\cap D_2\) a smooth transverse intersection of two members
 of \(|L|\). Then \(h^1(N_{Y/A})=24\), whereas
 \(h^3(A,\Omega_A^1)=16\). Thus its Bloch map has a kernel of
-dimension at least eight. Here \(N_{Y/A}\) is the normal bundle and the Bloch map is \(H^1(Y,N_{Y/A})\to H^3(A,\Omega_A^1)\).
+dimension at least eight. Here \(N_{Y/A}\) is the normal bundle and the Bloch map is \(H^1(Y,N_{Y/A})\to H^3(A,\Omega_A^1)\). It suffices that L be ample and that the two divisors meet in a smooth complete intersection.
 \end{proposition}
-
 
 \begin{proof}
 The twisted Koszul sequence is
@@ -114,165 +118,10 @@ The restriction sequence gives
 \(H^1(Y,L|_Y)=H^2(A,\mathcal I_Y\otimes L)\), of dimension twelve.
 Transversality identifies \(N_{Y/A}=(L|_Y)^{\oplus2}\).
 The Bloch target has dimension
-\(\binom43\binom41=16\), so rank--nullity finishes the proof.
+\(\binom43\binom41=16\), so rank--nullity finishes the proof. The Koszul and normal sequences only require a regular sequence of divisors. For an ample line on an abelian variety the higher cohomology vanishes, while Serre duality gives the requisite lower vanishing for its inverse. No very ample embedding is used.
 \end{proof}
 
-\section{Weil sixfold sources, Prym detectors and deformation obstructions}
-\label{section-library-0216}
-
-\noindent
-Results library, Chapter 216. This chapter connects actual Weil sixfold sources with equivariant semiregularity, cyclic Prym constructions, polarized transfer and explicit division bounds. The isogeny interface in 216.1 and the balanced CM construction in 216.15 preserve the latter’s precise stated Markman assumptions. Units 216.2, 216.5 and 216.13 calculate cyclic coefficient fields, split Hermitian data and the Gaussian principal-Prym detector bound, while 216.17–216.18 transfer detectors with their exact polarization factors. The standard-factor arguments 216.3–216.4, 216.10 and 216.16 retain the actual quotient covers, exact fields and minimal-source comparison classes from chapters 202 and 213. The local obstruction results 216.7, 216.9, 216.12 and 216.14 retain their omitted module presentation as an explicit extraction fault, and 216.11 records the elliptic-chain semiregularity defect. Units 216.19–216.21 give the exact Gaussian and Eisenstein division constants and lattice denominators, continuing the detector and complexity calculations of chapter 201. External inputs include Mumford (1974), Schoen (1988 and 1998), van Geemen (1996), Lange–Ortega (2011), and the precisely identified deformation and dominance inputs recorded in the rows. The supplied Stacks context includes Derived Categories of Varieties, Picard Schemes of Curves, Weil Cohomology Theories, Commutative Algebra, Deformation Problems, Deformation Theory, Moduli Stacks, and Chow Homology and Chern Classes; tag 02SU supplies the stated projection-formula input without a whole-result identification.
-
-\begin{theorem}[Socle obstruction to two Poisson deformations]
-\label{theorem-sf-e842}
-For the maximal ideal \(\mathfrak m\) of \(A\), \(\operatorname{Soc}(A)=\{a\in A:\mathfrak m a=0\}\). The socle-pair condition is \(0\ne pq\in\operatorname{Soc}(A)\) and \(pA\cap qA=\mathbb C pq\).
-
-\textit{Theorem SF-E842.}
-
-Suppose that for some \(ab\ne0\), two entries \(p,q\) of
-\(P=aP_++bP_-\) satisfy the socle-pair condition (E842.5).
-Then no module (E842.2) has flat first-order deformations for both
-\(\pi_+\) and \(\pi_-\).
-Here \(A\) is the local complex Artinian complete-intersection quotient of the referenced setup, \(\pi_\pm\) are its complementary decomposable constant Poisson bivectors, and \(P_\pm\) are their Jacobian transforms. The existing two-sided companion equations give \(CB_{ij}=B_{ij}C=P_{ij}I\) for \(C=aC_++bC_-\). The nontrivial module and its two multiplicities remain as specified by (E842.2), whose full presentation is absent from the extract.
-\end{theorem}
-
-
-\begin{proof}
-If a multiplicity is zero, the already proved supertrace equality
-contradicts \(m+n>0\). Otherwise use the common positive square size and
-\(C=aC_++bC_-\). Lemma E842a makes \(C\) invertible, whereas E842b
-forbids this. This proves the theorem. The socle-pair condition is a
-sufficient, explicitly testable criterion; it is not claimed for every
-complete intersection.
-\end{proof}
-
-\begin{theorem}[Poisson deformation obstruction for parameter powers]
-\label{theorem-sf-e843}
-\textit{Theorem SF-E843.}
-
-Let \(u_1,\ldots,u_4\) be any regular system of parameters of \(R\).
-They may be nonlinear formal functions mixing the two Poisson planes.
-For arbitrary positive integers \(a_i\), put
-\[I=(u_1^{a_1},u_2^{a_2},u_3^{a_3},u_4^{a_4}).
- \qquad(\text{E843.1})\]
-
-Then the conclusion of SF-E842 holds for every nontrivial module (E842.2).
-Here \(A=R/I\) is the Artinian quotient in the retained complete-intersection setup. The two complementary constant Poisson bivectors \(\pi_+\) and \(\pi_-\) and the module presentation are those referenced in SF-E842. Its conclusion is that a nontrivial module of that presentation cannot have flat first-order deformations for both bivectors. The proof uses \(\operatorname{Soc}(A)=\mathbb C\prod_i u_i^{a_i-1}\).
-\end{theorem}
-
-
-\begin{proof}
-Set \(v_i=u_i^{a_i-1}\in A\), and \(\tau=v_1v_2v_3v_4\).
-The monomial basis \(0\le r_i<a_i\) proves that \(A\) has length
-\(\prod_i a_i\) and socle \(\mathbb C\tau\), with \(\tau\ne0\).
-Put \(E_{ij}=v_iv_j\).
-
-Use the already existing pencil \(\pi=\pi_++\pi_-\), which is
-nondegenerate. Its coefficient matrix on the cotangent vectors \(du_i\)
-at the closed point is nondegenerate because those vectors form a basis.
-Its nonzero Pfaffian implies that at least one complementary pair of entries
-\(h_{ij}(0),h_{kl}(0)\) is nonzero, where
-\(\{i,j,k,l\}=\{1,2,3,4\}\). The actual entries of \(P\) are
-\[P_{ij}=a_i a_j E_{ij}h_{ij},\qquad
-                   h_{ij}=\pi(du_i,du_j)\pmod I.
- \qquad(\text{E843.2})\]
-
-For that complementary pair, both \(h_{ij}\) and \(h_{kl}\) are units.
-Hence the two principal ideals are \(E_{ij}A\) and \(E_{kl}A\).
-In the monomial basis, the first requires maximal exponent on \(i,j\)
-and the second on \(k,l\). Their intersection requires maximal exponents
-on every variable and is exactly \(\mathbb C\tau\).
-Their product is a nonzero constant multiple of \(\tau\).
-Thus these two actual entries satisfy (E842.5), and E842 proves the assertion.
-
-This proof handles every exponent and every nonlinear parameter change
-directly in \(A\). In particular, \(A\) is never replaced by its square
-quotient; no deformation, Ext group, or free module is improperly base changed.
-If some \(a_i=1\), the assertion includes cases already excluded by E836.
-The new scope includes all \(a_i\ge2\) in arbitrary mixed parameter coordinates.
-\end{proof}
-
-\section{Obstructions to constructing Weil cycles and criteria for Mumford exceptional classes}
-\label{section-library-0238}
-
-\noindent
-Results library, Chapter 238. Finite-cover representations producing a full Gaussian eightfold period domain have degree at least 78 (238.29). The chapter also tests which cycle and derived-category constructions can detect a Weil class, and gives criteria using surface correspondences and Clifford representations for the exceptional classes of Mumford fourfolds (238.74 and 238.78). It continues the degree questions of chapters 231 and 233. The isogeny degree calculation uses the projection formula from the Stacks Project chapters Intersection Theory and Chow Homology. The finite-group arguments use Guralnick and Saxl and the corrected tables of Hiss and Malle.
-
-\begin{theorem}[A localized support obstruction for perfect deformations]
-\label{theorem-thm-localized-support}
-Let \(Z_1,\ldots,Z_r\) be translates of abelian subvarieties of the same codimension \(c\) in a complex abelian variety \(A\). Suppose every pairwise intersection has codimension at least two in each component. Let \(E\) be a perfect complex whose cohomology sheaves are supported on \(\bigcup_iZ_i\). Write
-\[m_i(E)=\sum_j(-1)^j
- \operatorname{length}_{\mathcal O_{A,\eta_i}}
- \mathcal H^j(E)_{\eta_i}\]
-for its generic virtual multiplicity at \(Z_i\). For a first-order deformation \(\kappa\in H^1(A,T_A)\), let \(\nu_i(\kappa)\in H^1(Z_i,N_{Z_i/A})\) be its normal restriction. If \(m_i(E)\ne0\) and \(\nu_i(\kappa)\ne0\) for some \(i\), then \(E\) has no perfect deformation in direction \(\kappa\), even with an arbitrary infinitesimal gerbe twist.
-\end{theorem}
-
-
-\begin{proof}
-Remove the pairwise intersections and then the other components. On the resulting open neighborhood of \(Z_i^\circ\), the complex is supported on \(Z_i^\circ\) alone. Since the removed subset has codimension at least two in the smooth variety \(Z_i\), its local cohomology in degrees zero and one with coefficients in a locally free sheaf vanishes. The localization sequence gives an injection
-\[H^1(Z_i,N_{Z_i/A})\lhook\joinrel\longrightarrow
- H^1(Z_i^\circ,N_{Z_i/A}|_{Z_i^\circ}).\]
-For finite intersections in a four-dimensional graph this is an isomorphism; only injectivity is needed.
-
-Translate \(Z_i\) to the origin and write \(A=V/\Lambda\) and
-\(Z_i=W/\Lambda_i\), where \(\Lambda_i=\Lambda\cap W\). Choose a complex
-vector-space complement \(N\) to \(W\). A first-order deformation of a complex
-torus is a first-order change of its periods. On a lifted coordinate cover
-near \(Z_i\), its transition maps can therefore be written
-\[x_b=x_a+\lambda_{ab}+\epsilon a_{ab},\qquad
- z_b=z_a+\epsilon b_{ab},\qquad \epsilon^2=0.\]
-Here \(x\) is tangential, \(z\) is normal, \(\lambda_{ab}\in\Lambda_i\), and
-\(a_{ab},b_{ab}\) are constant on each connected overlap. The cocycle
-\((b_{ab})\) represents \(\nu_i(\kappa)\). The tangential transitions are
-independent of \(z\) and define a first-order deformation of \(Z_i\).
-These coordinates may be taken on formal neighborhoods: the lattice of
-the quotient torus is discrete, so only \(\Lambda_i\) identifies points in
-the completion along \(Z_i\).
-
-Suppose that a perfect lift \(\widetilde E\) exists, allowing an arbitrary
-gerbe whose central restriction is trivial. Trivialize the gerbe on the
-coordinate charts and push the resulting complexes along the local
-projection to the tangential chart. Denote the pushed complexes by \(F_a\).
-They are perfect. Indeed their cohomology is finite over the tangential
-ring, because the normal ideal acts nilpotently on the central
-cohomology and \(\epsilon\) is nilpotent. A bounded complex of finite free
-modules over the ambient formal power-series ring has finite Tor
-amplitude over the tangential ring, since that power-series ring is flat.
-Finite coherent cohomology and finite Tor amplitude imply perfection.
-This argument permits arbitrary cohomology and does not require a flat
-sheaf representative of \(\widetilde E\).
-
-The virtual rank of \(F_a\) is \(m=m_i(E)\). At the generic point of the
-central tangential chart this is precisely the alternating length in the
-statement, after forgetting the nilpotent normal-coordinate action.
-For each normal coordinate take the categorical trace
-\[t_a^\alpha=\operatorname{Tr}_{F_a}(z_a^\alpha).\]
-Modulo \(\epsilon\) this trace is zero: over the generic point,
-\(z_a^\alpha\) acts nilpotently on every finite-dimensional cohomology
-space, and its alternating trace vanishes. A holomorphic function on the
-reduced chart vanishing generically vanishes identically. Thus
-\(t_a^\alpha=\epsilon f_a^\alpha\) for a holomorphic function
-\(f_a^\alpha\) on the central chart.
-
-On an overlap, invariance of categorical trace under conjugation gives
-\[t_b^\alpha-t_a^\alpha
-   =\epsilon b_{ab}^\alpha\operatorname{Tr}_{F_a}(\operatorname{id})
-   =\epsilon m b_{ab}^\alpha.\]
-The scalar gerbe factor on a triple overlap cancels under conjugation.
-The tangential first-order translation changes \(\epsilon f_a^\alpha\)
-only to order \(\epsilon^2\). It follows that
-\(f_b^\alpha-f_a^\alpha=m b_{ab}^\alpha\). Hence
-\(m\nu_i(\kappa)|_{Z_i^\circ}=0\). The injection already proved and \(m\ne0\)
-contradict the hypothesis.
-
-The usual first-order obstruction theorem identifies this
-nonexistence with the nonvanishing of
-\(\kappa\mathbin{\mathord{\rfloor}}\operatorname{At}(E)+\beta\operatorname{id}_E\)
-for every \(\beta\); see [HT, Corollary~3.4]. The scalar term is also
-seen directly in the twisted \v{C}ech lifting equations. No simplicity
-or vanishing of negative self-extensions is needed for this square-zero
-obstruction.
-\end{proof}
+\noindent\textit{Source.} From ``Degrees, theta norms, and semiregularity in the 032 construction'', S-11, DEG\_L.tex, prop:semireg-ci-counterexample, lines 4693–4712. Check in the integration pass: independent re-proof.
 
 \begin{lemma}[A proper abelian subvariety has a nonzero Weil normal direction]
 \label{lemma-lem-proper-abelian-weil-normal}
@@ -284,7 +133,6 @@ subvariety \(B\subset A\) with \(0<\dim B<2n\), the normal restriction
 of the Kodaira--Spencer map is nonzero. The same holds for a translate
 of \(B\). In particular, \(B\) need not be \(K\)-stable.
 \end{lemma}
-
 
 \begin{proof}
 Put \(V_{\mathbf R}=H_1(A,\mathbf R)\), and let \(J\) be the complex
@@ -371,6 +219,500 @@ polarization is used. Replacing an isogeny parametrization of \(B\)
 by its image does not change the real subspace or the argument.
 \end{proof}
 
+\noindent\textit{Source.} From ``Obstructions to cycle constructions and criteria for Mumford’s exceptional classes'', \S{}15, Lemma 15.2, pp. 88–89, main.tex, lem:proper-abelian-weil-normal, lines 6281–6390. Check in the integration pass: independent re-proof.
+
+\begin{proposition}[A support-lifting shortcut is false]
+\label{proposition-c44-a31b}
+Let \(S\subset B\hookrightarrow X\) be a smooth projective surface contained in a smooth fourfold axis in an abelian sixfold, \(I=I_{S/B}\), and \(N=N_{S/B}\). Its primitive class is \(w=[S]_B-\kappa^*(L_h^2)^{-1}[S]_X\). Let \(p\equiv3\pmod4\) and \(k=\overline{\mathbf F}_p\).
+There are a complete mixed-characteristic DVR \(R\) with residue
+field \(k\), a smooth projective abelian fourfold \(\mathcal A/R\),
+and a smooth surface \(S\subset A=\mathcal A_k\) such that:
+
+\begin{enumerate}
+\item
+  the rational algebraic cohomology class \([S]\) is the
+  specialization of an explicit rational algebraic cycle on
+  \(\mathcal A_{\operatorname{Frac}R}\);
+\item
+  the ordinary Bloch semiregularity map
+  \[H^1(S,N_{S/A})\longrightarrow H^3(A,\Omega_A^1)
+  \qquad(\text{A31b.1})\]
+  is injective;
+\item
+  \(S\) has no flat closed lift inside \(\mathcal A\), even
+  after a finite extension of complete DVRs.
+\end{enumerate}
+
+One may take \(R\) of absolute ramification \(p+1\). For this
+choice there is already no flat closed lift of \(S\) inside
+\(\mathcal A\otimes_RR/(\varpi^2)\).
+
+This is a counterexample to a support-lifting shortcut, not a
+nonliftable rational class. The fourfold \(A\) here is abelian,
+not a Lefschetz axis, and \(S\) is not asserted to represent a
+nonzero class in an axis kernel \(A_B\).
+\end{proposition}
+
+\begin{proof}
+Put \(W=W(k)\) and let
+\[\mathcal E_0/W:\quad y^2=x^3-x.\]
+Its discriminant is a unit for our odd \(p\). Fix a square root
+\(\eta\) of \(-1\) in \(W\), and let
+\(\iota(x,y)=(-x,\eta y)\). The special elliptic curve \(E/k\)
+is supersingular, as checked in A14b. Since \(p\equiv3\pmod4\),
+\(\mathbf Z_p[\iota]\) is the integer ring \(\mathcal O\)
+of the unramified quadratic extension of \(\mathbf Q_p\).
+
+Choose a cyclic subgroup \(H\) of order \(p\) in
+\(\mathcal E_{0,\overline{\operatorname{Frac}W}}[p]\).
+No such subgroup is \(\iota\)-stable: on the two-dimensional
+\(\mathbf F_p\)-space of \(p\)-torsion, \(\iota\) satisfies the
+irreducible polynomial \(T^2+1\), so it has no invariant line.
+After a finite extension of the complete DVR, \(H\) is defined
+over the fraction field. Its schematic closure \(\mathcal H\)
+in \(\mathcal E_0[p]\) is finite flat of rank \(p\): the closure
+is finite and its coordinate ring is torsion-free over the
+DVR. It remains a subgroup by schematic closure of the
+generic subgroup identities.
+
+Form the quotient elliptic scheme
+\[q:\mathcal E_0\longrightarrow
+             \mathcal E'=\mathcal E_0/\mathcal H.
+\qquad(\text{A31b.2})\]
+The quotient exists as a scheme and \(q\) is a finite locally
+free torsor of degree \(p\), by Stacks, Tag~07S7. The quotient
+is proper and flat. Its generic fibre is an elliptic curve,
+and its special fibre is \(E/\ker F\simeq E^{(p)}=E\):
+a supersingular elliptic curve has a unique subgroup scheme
+of rank \(p\), namely \(\ker F\simeq\alpha_p\).
+The smooth-fibre criterion therefore makes the quotient
+smooth over \(R\), and its zero section makes it an elliptic
+scheme; three times the zero section supplies a relative
+projective embedding. We use the displayed identification of its special
+fibre, under which \(q_k=F\).
+
+Let \(\widehat q\) be the dual isogeny, and define the actual
+endomorphism
+\[f=q\circ(-\iota)\circ\widehat q\in
+                    \operatorname{End}_R(\mathcal E').
+\qquad(\text{A31b.3})\]
+The relative Frobenius satisfies \(F\iota=-\iota F\), since
+\(\eta^p=-\eta\). As \(F\widehat F=[p]\), we obtain
+\[f_k=p\iota.
+\qquad(\text{A31b.4})\]
+On the generic fibre the rational endomorphism
+\[v=f/p=q\circ(-\iota)\circ q^{-1}
+\qquad(\text{A31b.5})\]
+is not an integral endomorphism even over the algebraic
+closure of the fraction field. Indeed, if it were, the
+identity \(vq=q(-\iota)\) would imply
+\(\iota(H)\subset H\), contrary to the invariant-line
+calculation. This argument survives every field extension.
+Equivalently, the multiplier ring of the lattice
+\(\mathcal O+p^{-1}\mathbf Z_p t\), for a generator \(t\) of
+the chosen torsion direction, is
+\(\mathbf Z_p+p\mathcal O\). This is the conductor-\(p\)
+order of the quasi-canonical lift.
+
+There is consequently no endomorphism of \(\mathcal E'\),
+even after finite extension of \(R\), whose special fibre is
+\(\iota\). If \(g\) were such an endomorphism, then
+\(pg-f\) would reduce to zero. Milne's rigidity
+Proposition~20.1 makes this morphism factor through the
+base; because it preserves the zero section, it is zero.
+Thus \(pg=f\) and \(g=v\) on the generic
+fibre, which has just been excluded. No surjectivity of a
+specialization map on homomorphisms has been used.
+
+We now construct the surface and the rational cycle lift.
+Set
+\[\mathcal A=(\mathcal E')^4,\qquad
+ S=\{(x,\iota x,z,0):x,z\in E\}\subset E^4=A.
+\qquad(\text{A31b.6})\]
+Thus \(S\simeq E^2\) is a smooth abelian surface. On the first
+two factors write \(D_1=\{0\}\times E\) and
+\(D_2=E\times\{0\}\). For an elliptic endomorphism \(u\) define
+its cross class by
+\[R(u)=[\Gamma_u]-\deg(u)D_1-D_2.
+\qquad(\text{A31b.7})\]
+It lies in \(H^1(E)\otimes H^1(E)\) and is additive in \(u\).
+For example, pull back the point class by
+\((x,y)\mapsto y-u(x)\); the two pure Kunneth terms are
+\(\deg(u)D_1\) and \(D_2\), while the mixed term is linear in
+the induced map on \(H^1\). This proof gives the same identity
+in etale and crystalline cohomology. Hence
+\[[\Gamma_\iota]=D_1+D_2+\frac1pR(p\iota).
+\qquad(\text{A31b.8})\]
+Use the actual relative endomorphism \(f\) of (A31b.3) to
+define the rational relative divisor cycle
+\[\mathcal Z=D_1+D_2+\frac1p
+       \bigl([\Gamma_f]-p^2D_1-D_2\bigr)
+   =\frac1p[\Gamma_f]-(p-1)D_1+
+                       \frac{p-1}{p}D_2.
+\qquad(\text{A31b.9})\]
+The notation \(D_1,D_2\) on the right denotes their relative
+versions on \((\mathcal E')^2\). By (A31b.4)--(A31b.8), the
+specialization of its cohomology class is \([\Gamma_\iota]\).
+Taking its exterior product with the whole third elliptic
+factor and the zero section of the fourth gives an explicit
+rational relative codimension-two cycle whose special
+cohomology class is \([S]\). Its generic class is algebraic;
+in particular the rational crystalline class of \(S\) lies
+in \(\operatorname{Fil}^2\) for this model.
+
+For semiregularity, both \(N_{S/A}\) and \(K_S\) are trivial.
+The conormal sequence is the constant split sequence of
+vector spaces attached to the inclusion of the abelian
+subvariety \(S\). The dual of (A31b.1), with the local
+generalized-fraction normalization used in A22/A27, is
+\[H^1(A,\Omega_A^3)\longrightarrow
+                  H^1(S,N_{S/A}^{\vee}\otimes K_S).
+\qquad(\text{A31b.10})\]
+It is the tensor product of restriction
+\(H^1(A,\mathcal O_A)\mathchar\numexpr"3000+\symAMSa*"100+"10\relax 
+H^1(S,\mathcal O_S)\) and the surjection of constant
+coefficient spaces
+\[\bigwedge^3 H^0(A,\Omega_A^1)
+       \mathchar\numexpr"3000+\symAMSa*"100+"10\relax 
+ H^0(S,N_{S/A}^{\vee})\otimes H^0(S,K_S).
+\qquad(\text{A31b.11})\]
+Restriction is split by projection to factors one and three.
+For (A31b.11), split the cotangent space into the two tangent
+and two conormal directions and project its third exterior
+power onto the summand with two tangent directions and one
+conormal direction. Thus (A31b.10) is surjective. Serre
+duality proves the required injectivity of (A31b.1).
+
+Suppose now that a flat closed lift \(\mathcal S\subset
+\mathcal A\) exists, after any finite extension of complete
+DVRs if necessary. It is smooth, since its special fibre is
+smooth and properness excludes a nonsmooth locus supported
+only on the generic fibre. Project it to factors one and
+three:
+\[t:\mathcal S\longrightarrow(\mathcal E')^2.
+\qquad(\text{A31b.12})\]
+The special map is an isomorphism. The non-quasi-finite
+locus of the proper map \(t\) is closed and misses the special
+fibre, so properness over the DVR makes it empty. Hence \(t\)
+is finite. The map
+\(\mathcal O_{(\mathcal E')^2}\to t_*\mathcal O_{\mathcal S}\)
+is an isomorphism modulo the uniformizer. Its coherent
+cokernel vanishes by Nakayama and properness. Flatness over
+the DVR then makes its kernel vanish modulo the uniformizer,
+and the same argument kills that kernel. Therefore \(t\) is
+an isomorphism.
+
+The second coordinate of this graph, restricted along the
+zero section of the third factor, is a morphism
+\(g:\mathcal E'\to\mathcal E'\) reducing to \(\iota\).
+Subtracting \(g(0)\) gives a zero-preserving morphism with the
+same reduction. By rigidity it is a homomorphism of elliptic
+schemes (Milne, Corollary~20.2(a)), contrary to the
+nonintegrality established above. This proves the asserted
+failure of a support lift, including after finite extension.
+
+Finally one can make the ramification and the first failure
+explicit. The formal group of \(\mathcal E_0\) is the canonical
+height-two formal \(\mathbf Z_p\)-module with its unramified
+quadratic action. Quotienting by the cyclic direction \(H\)
+is precisely a level-one quasi-canonical lift. Gross,
+Proposition~5.3(1)--(3), gives its field of definition over
+the maximal unramified base with ramification degree \(p+1\),
+and says that its formal modulus is a uniformizer. In
+particular it is not isomorphic to the canonical lift
+modulo \(\varpi^2\).
+
+If \(\iota\) lifted as an endomorphism modulo \(\varpi^2\),
+rigidity would preserve its relation \(\iota^2=-1\) and so
+give the full \(\mathcal O=\mathbf Z_p[\iota]\) action on
+the formal group. The height-one \(\mathcal O\)-module has
+trivial deformation space, as used in the proof of Gross,
+Proposition~2.1. It would therefore be the canonical lift
+modulo \(\varpi^2\), a contradiction. The projection and
+Nakayama argument (A31b.12) works equally over the Artin
+ring \(R/(\varpi^2)\): its flatness supplies the required
+vanishing of the Tor term. Thus a flat surface lift to that
+ring is already impossible.
+\end{proof}
+
+\noindent\textit{Source.} From ``C44\_POS: primitive signs, special axes, and the 1964 programme'', C44\_POS.tex, C44-A31b, lines 9059–9291. Check in the integration pass: independent re-proof.
+
+\begin{proposition}[A nonzero period with a semiregularity kernel]
+\label{proposition-prop-semireg-period-counterexample}
+There is a smooth surface in a CM abelian threefold with a nonzero
+product of two holomorphic and two antiholomorphic one-forms for
+which the Bloch semiregularity kernel has dimension at least eight. The product means a nonzero integral \(\int_Y(\alpha\wedge\beta)\wedge\overline{\alpha\wedge\beta}\) for two holomorphic one-forms pulled back from the ambient variety. The Bloch map is \(H^1(Y,N_{Y/A})\to H^2(A,\mathcal O_A)\) for this divisor surface in a threefold.
+\end{proposition}
+
+\begin{proof}
+Let \(E\) be a CM elliptic curve, \(B=E^2\), and
+\(L=\mathcal O_E(3[0])\boxtimes\mathcal O_E(3[0])\).
+A general \(C\in|L|\) is smooth and connected. Since \(L^2=18\) and
+\(K_B=\mathcal O_B\), adjunction gives \(g(C)=10\) and
+\(N_{C/B}=K_C\). Put \(A=B\times E\) and \(Y=C\times E\).
+Then \(N_{Y/A}=K_C\boxtimes\mathcal O_E\), so Künneth gives
+\(h^1(Y,N)=1+10=11\). The divisor semiregularity target
+\(H^2(A,\mathcal O_A)\) has dimension three.
+The curve \(C\) dominates the first elliptic factor: otherwise its
+ample divisor class would be a fibre class. Hence a nonzero one-form
+from that factor restricts to a nonzero form \(\alpha\) on \(C\).
+For a nonzero one-form \(\beta\) on the last \(E\), the integral
+\(\int_Y(\alpha\wedge\beta)\wedge\overline{\alpha\wedge\beta}\)
+is nonzero, by the product formula and positivity of the two
+one-dimensional integrals.
+\end{proof}
+
+\noindent\textit{Source.} From ``Degrees, theta norms, and semiregularity in the 032 construction'', S-03, DEG\_L.tex, prop:semireg-period-counterexample, lines 4461–4482. Check in the integration pass: independent re-proof.
+
+\begin{proposition}[Artinian rigidity and finite-jet framing of full bundles]
+\label{proposition-d-rdp-artinian-full-bundle-framing}
+Let \(Y\) be the fixed minimal resolution of an algebraic henselian
+or complete rational double point over an algebraically closed field
+\(k\). Let \(\mathcal F,\mathcal G\) be full bundles of reflexive modules,
+of ranks \(r,s\). Let \(\Lambda\) be a local Artinian \(k\)-algebra with
+residue field \(k\), and write \(Y_\Lambda=Y\times_k\operatorname{Spec}\Lambda\).
+
+Every vector bundle \(\mathcal F_\Lambda\) on \(Y_\Lambda\) with
+identified closed fibre \(\mathcal F\) is isomorphic to
+\(\mathcal F\otimes_k\Lambda\), through an isomorphism inducing that
+identification. More generally, over a small extension
+\(\Lambda'\mathchar\numexpr"3000+\symAMSa*"100+"10\relax \Lambda\) with kernel \(J\) annihilated
+by the maximal ideal, a specified isomorphism between two such
+bundles over \(\Lambda\) lifts to an isomorphism over \(\Lambda'\).
+
+On an \(A_{N-1}\) block, use its minimal resolution of \(k[[u,v,w]]/(uv-w^N)\), with exceptional components numbered by \(v_{E_j}(u)=j\), \(v_{E_j}(v)=N-j\), \(v_{E_j}(w)=1\). For the fixed transverse branches \(B_i\) at distinct smooth nonnode points, let \(j_i\) be the component met, \(d_i=\min(j_i,N-j_i)\), and \(\ell_i=\sum_h\min(d_i,d_h)\). Put \(B=\coprod_iB_i\) and define \(T\subset B\) by the ideal \(\mathfrak m_{B_i}^{\ell_i}\) on each smooth formal branch.
+For any vector-bundle families \(\mathcal F_\Lambda,\mathcal G_\Lambda\)
+with the specified full closed fibres, the image
+\[H^0(Y_\Lambda,\mathcal Hom(\mathcal F_\Lambda,\mathcal G_\Lambda))
+ \longrightarrow
+ H^0(B_\Lambda,\mathcal Hom(\mathcal F_\Lambda,\mathcal G_\Lambda)|_{B_\Lambda})
+                                                        \qquad(\text{D.AF.1})\]
+contains all sections vanishing on \(T_\Lambda\).
+Its cokernel is a finite free \(\Lambda\)-module of rank at most
+\(rs\operatorname{length}_k(T)\); its identification with the
+scalar extension of the closed-fibre cokernel may depend on
+the chosen trivializations of the two families.
+
+For a small extension as above, a specified global map over
+\(\Lambda\) and a compatible boundary map over \(\Lambda'\)
+have a simultaneous global lift if and only if their difference
+class vanishes in
+\[\operatorname{coker}\!\left[
+ H^0(Y,\mathcal Hom(\mathcal F,\mathcal G))
+ \to H^0(B,\mathcal Hom(\mathcal F,\mathcal G)|_B)
+ \right]\otimes_k J.                                   \qquad(\text{D.AF.2})\]
+This class is determined by the fixed finite jets on \(T\).
+If the specified map over \(\Lambda\) is an isomorphism, any
+simultaneous lift is an isomorphism.
+
+These statements require actual vector bundles on the fixed
+\(Y_\Lambda\). They do not assert that a relative maximal
+Cohen--Macaulay module has a flat, locally free full pullback,
+and they do not allow the singularity or its resolution to vary. The full sheaf of a reflexive module \(M\) means \(\pi^*M\) modulo its torsion subsheaf.
+\end{proposition}
+
+\begin{proof}
+Lemma~\ref{resolve-additions-lemma-d-rdp-full-hom-vanishing} gives
+\[H^1(Y,\mathcal End(\mathcal F))=0,\qquad
+ H^1(Y,\mathcal Hom(\mathcal F,\mathcal G))=0.             \qquad(\text{D.AF.3})\]
+We recall the elementary deformation calculation explicitly.
+Take a finite affine cover of the quasi-compact separated
+scheme \(Y\) on which the closed-fibre bundles are free.
+All finite intersections are affine. On each member of
+the cover, a basis over a nilpotent quotient lifts to a
+basis of a vector bundle: lift its vectors and use
+Nakayama; the resulting map between equal-rank finite
+projective modules is invertible modulo a nilpotent ideal
+and therefore invertible.
+
+Consider a small extension \(\Lambda'\to\Lambda\) and a
+specified isomorphism between the two reductions.
+Choose local lifts of its matrices. They are automatically
+invertible. Their differences on pairwise overlaps lie
+in the square-zero kernel and, after using the specified
+closed-fibre identifications, form an additive Cech
+\(1\)-cocycle in
+\(\mathcal Hom(\mathcal F,\mathcal F)\otimes_kJ\)
+(or in the corresponding Hom between the two identified
+full closed fibres). Equation (D.AF.3) makes this a
+coboundary. Subtracting a \(0\)-cochain corrects the local
+lifts so that they glue to a global isomorphism.
+Applying this successively along a composition series
+of \(\Lambda\) proves the asserted constancy, with any
+specified closed-fibre identification retained.
+The same argument for arbitrary local matrix lifts,
+without the invertibility requirement, lifts global maps
+between the two bundle families.
+No properness over \(k\) or finite-dimensionality of the
+global Hom space is needed for this Cech argument.
+
+Choose the resulting isomorphisms of \(\mathcal F_\Lambda\)
+and \(\mathcal G_\Lambda\) with their constant families.
+Because \(\Lambda\) is finite-dimensional and flat over \(k\),
+the groups of sections on \(Y_\Lambda\) and \(B_\Lambda\)
+of their Hom bundles are the corresponding closed-fibre
+groups tensored with \(\Lambda\). This follows directly
+from the same finite affine Cech complex; on the branches
+it is the equality
+\(k[[w]]\otimes_k\Lambda=\Lambda[[w]]\).
+Tensoring the image inclusion in
+Proposition~\ref{resolve-additions-proposition-d-a-chain-finite-jet-framing}
+therefore proves (D.AF.1).
+Tensoring its finite-dimensional cokernel identifies
+the relative cokernel with a finite free \(\Lambda\)-module
+of the asserted rank. These conclusions are invariant
+under the chosen trivializations.
+
+Finally, lift the given global map from \(\Lambda\) to
+\(\Lambda'\) without its boundary constraint, using the
+second vanishing in (D.AF.3). Its boundary restriction
+differs from the prescribed boundary lift by a section
+of \(\mathcal Hom(\mathcal F,\mathcal G)|_B\otimes_kJ\).
+A different global lift changes this section by the
+image of a global Hom section tensored with \(J\).
+This proves that the well-defined obstruction is exactly
+(D.AF.2), and that its vanishing is necessary and sufficient.
+The image inclusion from the finite-jet proposition
+makes its class depend only on restriction to \(T\).
+A global map reducing to an isomorphism modulo a
+nilpotent ideal is an isomorphism on every affine chart,
+which proves the last assertion.
+\end{proof}
+
+\noindent\textit{Source.} From ``Grothendieck's questions on cohomological dimension, Picard schemes, pointed torsors, and fundamental...'', RDP Artinian framing result, D\_RDP\_Artinian\_framing.tex, D:RDP-Artinian-full-bundle-framing, lines 4–123. Check in the integration pass: independent re-proof.
+
+\section{Deformations of complexes}
+\label{section-beside-0dyq}
+
+\noindent
+This section stands beside Section~\ref{defos-section-deformations-complexes} of the Stacks project.
+
+\begin{theorem}[A socle-pair obstruction for flat Poisson deformations]
+\label{theorem-sf-e842}
+Let \(R=\mathbf C[[x_1,x_2,x_3,x_4]]\), and \(I=(f_1,f_2,f_3,f_4)\) a proper complete-intersection ideal of finite colength. Write \(A=R/I\). Let \(\pi_+,\pi_-\) be constant rank-two bivectors with complementary supports and \(P_{\pm,ij}=\pi_\pm(df_i,df_j)\bmod I\). Let \(M\) be a finite \(R\)-module fitting into an exact sequence \(0\to A^n\to M\to R^r\to A^m\to0\) with \(m+n>0\). If \(ab\ne0\) and two entries \(p,q\) of \(aP_++bP_-\) satisfy \(0\ne pq\in\operatorname{Soc}(A)\) and \(pA\cap qA=\mathbf Cpq\), then \(M\) cannot have flat first-order deformations for both multiplication classes \(\pi_+\) and \(\pi_-\).
+\end{theorem}
+
+\begin{proof}
+Two simultaneous deformations would force \(m=n>0\) and yield matrices \(C_\pm,B_{ij}\) with \(C_\pm B_{ij}=B_{ij}C_\pm=P_{\pm,ij}1_m\) by the hull and Koszul calculation of SF-E842, equations (1)--(4). Apply the two-sided socle-pair lemma E842a to the two entries of \(C=aC_++bC_-\): it forces \(C\) to be invertible. Lemma E842b shows that an invertible \(C\) would give proportionality factors for the two decomposable Poisson matrices, whose product contradicts the nonzero socle Pfaffian of their symplectic combination. The same source proves both companion lemmas for arbitrary matrix size.
+\end{proof}
+
+\noindent\textit{Source.} From ``A socle-pair obstruction and arbitrary parameter-power point defects'', SF-E842 including Lemmas E842a–b, equations E842.1–.5, lines 15–191. Check in the integration pass: independent re-proof.
+
+\begin{theorem}[The mixed-parameter power obstruction]
+\label{theorem-sf-e843}
+Let \(R=\mathbf C[[x_1,x_2,x_3,x_4]]\), and \(I=(f_1,f_2,f_3,f_4)\) a proper complete-intersection ideal of finite colength. Write \(A=R/I\). Let \(\pi_+,\pi_-\) be constant rank-two bivectors with complementary supports and \(P_{\pm,ij}=\pi_\pm(df_i,df_j)\bmod I\). Let \(M\) be a finite \(R\)-module fitting into an exact sequence \(0\to A^n\to M\to R^r\to A^m\to0\) with \(m+n>0\). For any regular parameters \(u_i\), even nonlinear ones mixing the two Poisson planes, and all positive \(a_i\), the ideal \(I=(u_1^{a_1},\ldots,u_4^{a_4})\) makes simultaneous flat first-order deformations of \(M\) for the two bivectors impossible.
+\end{theorem}
+
+\begin{proof}
+Set \(v_i=u_i^{a_i-1}\in A\), and \(\tau=v_1v_2v_3v_4\).
+The monomial basis \(0\le r_i<a_i\) proves that \(A\) has length
+\(\prod_i a_i\) and socle \(\mathbb C\tau\), with \(\tau\ne0\).
+Put \(E_{ij}=v_iv_j\).
+
+Use the already existing pencil \(\pi=\pi_++\pi_-\), which is
+nondegenerate. Its coefficient matrix on the cotangent vectors \(du_i\)
+at the closed point is nondegenerate because those vectors form a basis.
+Its nonzero Pfaffian implies that at least one complementary pair of entries
+\(h_{ij}(0),h_{kl}(0)\) is nonzero, where
+\(\{i,j,k,l\}=\{1,2,3,4\}\). The actual entries of \(P\) are
+\[P_{ij}=a_i a_j E_{ij}h_{ij},\qquad
+                   h_{ij}=\pi(du_i,du_j)\pmod I.
+ \qquad(\text{E843.2})\]
+
+For that complementary pair, both \(h_{ij}\) and \(h_{kl}\) are units.
+Hence the two principal ideals are \(E_{ij}A\) and \(E_{kl}A\).
+In the monomial basis, the first requires maximal exponent on \(i,j\)
+and the second on \(k,l\). Their intersection requires maximal exponents
+on every variable and is exactly \(\mathbb C\tau\).
+Their product is a nonzero constant multiple of \(\tau\).
+Thus these two actual entries satisfy (E842.5), and E842 proves the assertion.
+
+This proof handles every exponent and every nonlinear parameter change
+directly in \(A\). In particular, \(A\) is never replaced by its square
+quotient; no deformation, Ext group, or free module is improperly base changed.
+If some \(a_i=1\), the assertion includes cases already excluded by E836.
+The new scope includes all \(a_i\ge2\) in arbitrary mixed parameter coordinates.
+\end{proof}
+
+\noindent\textit{Source.} From ``A socle-pair obstruction and arbitrary parameter-power point defects'', SF-E843, equations E843.1–.4 and following calculation, lines 193–240. Check in the integration pass: independent re-proof.
+
+\begin{theorem}[A localized support obstruction for perfect deformations]
+\label{theorem-thm-localized-support}
+Let \(Z_1,\ldots,Z_r\) be translates of abelian subvarieties of the same codimension \(c\) in a complex abelian variety \(A\). Suppose every pairwise intersection has codimension at least two in each component. Let \(E\) be a perfect complex whose cohomology sheaves are supported on \(\bigcup_iZ_i\). Write
+\[m_i(E)=\sum_j(-1)^j
+ \operatorname{length}_{\mathcal O_{A,\eta_i}}
+ \mathcal H^j(E)_{\eta_i}\]
+for its generic virtual multiplicity at \(Z_i\). For a first-order deformation \(\kappa\in H^1(A,T_A)\), let \(\nu_i(\kappa)\in H^1(Z_i,N_{Z_i/A})\) be its normal restriction. If \(m_i(E)\ne0\) and \(\nu_i(\kappa)\ne0\) for some \(i\), then \(E\) has no perfect deformation in direction \(\kappa\), even with an arbitrary infinitesimal gerbe twist.
+\end{theorem}
+
+\begin{proof}
+Remove the pairwise intersections and then the other components. On the resulting open neighborhood of \(Z_i^\circ\), the complex is supported on \(Z_i^\circ\) alone. Since the removed subset has codimension at least two in the smooth variety \(Z_i\), its local cohomology in degrees zero and one with coefficients in a locally free sheaf vanishes. The localization sequence gives an injection
+\[H^1(Z_i,N_{Z_i/A})\lhook\joinrel\longrightarrow
+ H^1(Z_i^\circ,N_{Z_i/A}|_{Z_i^\circ}).\]
+For finite intersections in a four-dimensional graph this is an isomorphism; only injectivity is needed.
+
+Translate \(Z_i\) to the origin and write \(A=V/\Lambda\) and
+\(Z_i=W/\Lambda_i\), where \(\Lambda_i=\Lambda\cap W\). Choose a complex
+vector-space complement \(N\) to \(W\). A first-order deformation of a complex
+torus is a first-order change of its periods. On a lifted coordinate cover
+near \(Z_i\), its transition maps can therefore be written
+\[x_b=x_a+\lambda_{ab}+\epsilon a_{ab},\qquad
+ z_b=z_a+\epsilon b_{ab},\qquad \epsilon^2=0.\]
+Here \(x\) is tangential, \(z\) is normal, \(\lambda_{ab}\in\Lambda_i\), and
+\(a_{ab},b_{ab}\) are constant on each connected overlap. The cocycle
+\((b_{ab})\) represents \(\nu_i(\kappa)\). The tangential transitions are
+independent of \(z\) and define a first-order deformation of \(Z_i\).
+These coordinates may be taken on formal neighborhoods: the lattice of
+the quotient torus is discrete, so only \(\Lambda_i\) identifies points in
+the completion along \(Z_i\).
+
+Suppose that a perfect lift \(\widetilde E\) exists, allowing an arbitrary
+gerbe whose central restriction is trivial. Trivialize the gerbe on the
+coordinate charts and push the resulting complexes along the local
+projection to the tangential chart. Denote the pushed complexes by \(F_a\).
+They are perfect. Indeed their cohomology is finite over the tangential
+ring, because the normal ideal acts nilpotently on the central
+cohomology and \(\epsilon\) is nilpotent. A bounded complex of finite free
+modules over the ambient formal power-series ring has finite Tor
+amplitude over the tangential ring, since that power-series ring is flat.
+Finite coherent cohomology and finite Tor amplitude imply perfection.
+This argument permits arbitrary cohomology and does not require a flat
+sheaf representative of \(\widetilde E\).
+
+The virtual rank of \(F_a\) is \(m=m_i(E)\). At the generic point of the
+central tangential chart this is precisely the alternating length in the
+statement, after forgetting the nilpotent normal-coordinate action.
+For each normal coordinate take the categorical trace
+\[t_a^\alpha=\operatorname{Tr}_{F_a}(z_a^\alpha).\]
+Modulo \(\epsilon\) this trace is zero: over the generic point,
+\(z_a^\alpha\) acts nilpotently on every finite-dimensional cohomology
+space, and its alternating trace vanishes. A holomorphic function on the
+reduced chart vanishing generically vanishes identically. Thus
+\(t_a^\alpha=\epsilon f_a^\alpha\) for a holomorphic function
+\(f_a^\alpha\) on the central chart.
+
+On an overlap, invariance of categorical trace under conjugation gives
+\[t_b^\alpha-t_a^\alpha
+   =\epsilon b_{ab}^\alpha\operatorname{Tr}_{F_a}(\operatorname{id})
+   =\epsilon m b_{ab}^\alpha.\]
+The scalar gerbe factor on a triple overlap cancels under conjugation.
+The tangential first-order translation changes \(\epsilon f_a^\alpha\)
+only to order \(\epsilon^2\). It follows that
+\(f_b^\alpha-f_a^\alpha=m b_{ab}^\alpha\). Hence
+\(m\nu_i(\kappa)|_{Z_i^\circ}=0\). The injection already proved and \(m\ne0\)
+contradict the hypothesis.
+
+The usual first-order obstruction theorem identifies this
+nonexistence with the nonvanishing of
+\(\kappa\mathbin{\mathord{\rfloor}}\operatorname{At}(E)+\beta\operatorname{id}_E\)
+for every \(\beta\); see [HT, Corollary~3.4]. The scalar term is also
+seen directly in the twisted \v{C}ech lifting equations. No simplicity
+or vanishing of negative self-extensions is needed for this square-zero
+obstruction.
+\end{proof}
+
+\noindent\textit{Source.} From ``Obstructions to cycle constructions and criteria for Mumford’s exceptional classes'', \S{}15, Theorem 15.1, pp. 86–87, main.tex, thm:localized-support, lines 6180–6262. Check in the integration pass: independent re-proof.
+
 \begin{theorem}[The support obstruction in a full Weil family]
 \label{theorem-thm-proper-abelian-support}
 Let \(A\) be polarized of Weil type for an imaginary quadratic field \(K\) with dimension \(2n\), \(n\ge2\), and \(\mathcal D\) its full local polarized \(K\)-linear deformation space. The generic virtual multiplicity is the alternating sum of lengths of the cohomology sheaves at each generic support point. Let
@@ -390,7 +732,6 @@ In particular, \(E\) cannot deform over the full local Weil family,
 even with an infinitesimal gerbe twist.
 \end{theorem}
 
-
 \begin{proof}
 Choose \(i\) with \(m_i(E)\ne0\). The preceding lemma gives a Weil
 tangent direction \(\kappa\) with \(\nu_i(\kappa)\ne0\).
@@ -401,6 +742,93 @@ other components because their intersections have codimension at
 least two. Its proof also shows that a scalar gerbe term cannot
 cancel this normal component. This gives the stated nonvanishing.
 \end{proof}
+
+\noindent\textit{Source.} From ``Obstructions to cycle constructions and criteria for Mumford’s exceptional classes'', \S{}15, Theorem 15.3, pp. 89–90, main.tex, thm:proper-abelian-support, lines 6393–6422. Check in the integration pass: independent re-proof.
+
+\begin{proposition}[Semiregularity defect of elliptic chains]
+\label{proposition-sf-cm05}
+Let \(E_1,E_2,E_3\) be complex elliptic curves, with origins denoted by \(0\). The full semiregularity map of the ideal sheaf \(F\) is the Atiyah-class trace \(\operatorname{Ext}^2(F,F)\to\bigoplus_qH^{q+2}(A_3,\Omega^q_{A_3})\). For the stated translation action, the invariant category is identified by finite étale descent along \(A_3\to A_3/H\), as used in the proof. On \(A_3=E_1\times E_2\times E_3\), for \(b\in E_2\setminus\{0\}\),
+put
+\[C_b=(E_1\times\{0\}\times\{0\})
+ \cup(\{0\}\times E_2\times\{0\})
+ \cup(\{0\}\times\{b\}\times E_3).\]
+Its ideal sheaf is not semiregular. If a finite translation subgroup
+\(H\subset A_3\) gives pairwise disjoint translates of \(C_b\), the
+ideal of their union with its canonical \(H\)-linearization is not
+weakly \(H\)-semiregular. The defect persists for the natural product
+action on exterior products of two such orbit ideals, and under line
+bundle twists or derived equivalences.
+\end{proposition}
+
+\begin{proof}
+The curve is a connected genus-three chain with two ordinary nodes.
+At either node its ideal has local form \((z,xy)\) in the smooth
+threefold, so it is a local complete intersection. Its normal sheaf
+has at least four independent global sections: the three translations
+of \(A_3\), and the variation of \(b\). To verify independence, restrict
+to the smooth portions of the three components. A translation vector
+\((v_1,v_2,v_3)\) has normal components
+\[(v_2,v_3),\qquad(v_1,v_3),\qquad(v_1,v_2).\]
+The \(b\)-variation is zero on the first two components and nonzero
+only in the \(E_2\)-normal direction of the third. A translation
+matching its first two restrictions must be zero and cannot match
+the third. The same calculation shows that the three translation
+directions themselves are independent. These are Hilbert tangent
+vectors: \(C_b\) is a flat family locally in \(b\), with constant nodal
+local equations, component genera and incidence relations.
+
+Write \(I=\mathcal I_{C_b}\). In the exact sequence obtained by applying
+\(\operatorname{Hom}(I,-)\) to
+\(0\to I\to\mathcal O_{A_3}\to\mathcal O_{C_b}\to0\),
+the map \(\operatorname{Hom}(I,I)\to\operatorname{Hom}(I,\mathcal O_{A_3})\)
+is the isomorphism \(\mathbf C\to\mathbf C\). Consequently
+\[H^0(N_{C_b/A_3})=\operatorname{Hom}(I,\mathcal O_{C_b})
+ \hookrightarrow\operatorname{Ext}^1(I,I).\]
+Tensoring by \(\operatorname{Pic}^0(A_3)\) gives another
+three-dimensional subspace \(H^1(\mathcal O_{A_3})\). Its trace is
+the identity because \(I\) has rank one, whereas the embedded ideal
+deformations have trivial determinant. Thus the two subspaces are
+independent and \(\operatorname{ext}^1(I,I)\ge7\).
+Serre duality on the abelian threefold gives
+\(\operatorname{ext}^2(I,I)\ge7\). The full semiregularity target has
+dimension
+\[h^2(\mathcal O_{A_3})+h^3(\Omega^1_{A_3})=3+3=6,\]
+so the map is not injective.
+
+For the orbit union \(Z_b=\bigcup_{h\in H}(C_b+h)\), disjointness
+persists locally in \(b\). Its invariant normal directions contain the
+same four-dimensional diagonal subspace. The three trace directions
+from \(H^1(\mathcal O_{A_3})\) are invariant. Translation preserves
+the volume form, so equivariant Serre duality yields
+\(\dim\operatorname{Ext}^2(\mathcal I_{Z_b},\mathcal I_{Z_b})^H\ge7\).
+More decisively, descent identifies the invariant object with the
+ideal of the embedded image of \(C_b\) in the abelian threefold
+\(A_3/H\). That object's ordinary semiregularity target again has
+dimension six. It is therefore not semiregular in the invariant
+category, which is exactly failure of weak \(H\)-semiregularity.
+The automorphisms of the ideal are scalars; other linearizations
+only tensor its descent by a torsion line bundle and do not repair
+the kernel.
+
+On the exterior product, take a nonzero kernel element in one
+factor's \(\operatorname{Ext}^2\) and tensor it with the other
+factor's identity. The Kunneth summand is nonzero but its full trace
+is zero. Twisting by line bundles multiplies the trace by an
+invertible exponential; derived equivalence transports the
+categorical trace and its kernel. Thus the defect persists under
+the stated operations.
+\end{proof}
+
+\noindent\textit{Source.} From ``CM transport and the elliptic-chain boundary'', SF-CM05, the literal elliptic-chain boundary, cm\_transport\_section.tex, SF-CM05, lines 136–214. Check in the integration pass: independent re-proof.
+
+\section{What was learned}
+\label{section-learned}
+
+\noindent
+Each obstruction belongs to a particular deformation problem. A period calculation sees a cohomology class, whereas a localized trace also sees the virtual multiplicity on an individual supporting component. Removing pairwise intersections of codimension at least two keeps the relevant restriction in first cohomology injective. For the complete intersection one can compute the semiregularity defect directly from its two normal summands and the Koszul resolution. For the Poisson problem the obstruction comes from two matrix identities and a nonzero socle Pfaffian. These tests retain information that would disappear in a single global cohomological pairing.
+
+\noindent
+The chapter follows the Stacks project, Grothendieck (1957–1962), ``Degrees, theta norms, and semiregularity in the 032 construction'', ``Obstructions to cycle constructions and criteria for Mumford’s exceptional classes'', ``A socle-pair obstruction and arbitrary parameter-power point defects''.
 
 \bibliography{defos-additions}
 \bibliographystyle{amsalpha}

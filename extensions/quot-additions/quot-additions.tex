@@ -1,11 +1,8 @@
-% AI-written extension chapter, assembled by script (stacks_format_library/extensions_cut/cut_from_library.py,
-% main 84594201) from the project's results library v1 (https://kokunoyumeto.github.io/results-library/);
-% statements and proofs as the research runs wrote them. A staging draft; a cleanup by GPT-6 Astra (OpenAI),
-% ChatGPT Pro mode, follows. Original text and proofs: CC0-1.0. The Stacks project's own text is neither
-% modified nor copied here. Provenance and checks: RECORDS.jsonl beside this file.
-% The chapter builds with the Stacks project's own preamble: a symbol of the AMS fonts that the preamble does
-% not name (for instance a semidirect product) is written by its number, \mathchar\numexpr ... \symAMSb ...,
-% from the AMS symbol fonts that the Stacks class loads; script letters are written as calligraphic ones.
+% AI-written extension chapter of the AI-integrated Stacks edition, assembled by script
+% (stacks_format_library/extensions_cut/integrate_cut.py, main 84594201, Claude Opus 5.5 at effort max, 5 December 2026)
+% from the integration pass INTEGRATE_STACKS_ALGEBRAIC_GEOMETRY of GPT-6 Astra (OpenAI), ChatGPT Pro mode, over all the
+% additions of this edition (4-5 December 2026). Original text and proofs: CC0-1.0. The Stacks project's own text is
+% neither modified nor copied here. Provenance, literature and checks: RECORDS.jsonl beside this file.
 
 \input{preamble}
 
@@ -24,133 +21,340 @@
 \label{section-introduction}
 
 \noindent
-This chapter is a suggested addition beside Chapter \ref{quot-section-phantom}: results of this project's AI research runs that the project's sorting run placed beside that chapter, 1 of them, from 1 papers. Their statements and proofs are as the runs wrote them, with each paper's notation written out; a reference to a statement outside this chapter is given in brackets by the source paper's own name for it. Each result's producing model, its relation to the Stacks project and its checks are recorded in RECORDS.jsonl beside this file. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
-
-\section{An effective one-prime criterion for Weil classes over the Gaussian and Eisenstein fields}
-\label{section-library-0191}
+This chapter is a suggested addition beside Chapter~\ref{quot-section-phantom}. It holds 7 results of this project's AI research runs. An integration pass by GPT-6 Astra (OpenAI), ChatGPT Pro mode, read all the additions of this edition on 4--5 December 2026: it merged repeats, placed each result beside the section of the Stacks project it extends, wrote its statement in the Stacks project's conventions, credited each result that the literature states to the earliest work it found, at the place, and completed proofs that had gaps. After each result: where it is from, its relation to the Stacks project, and the check the pass made. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
 
 \noindent
-Results library, Chapter 191. This chapter develops effective detectors for the two-dimensional Weil-class space in balanced Gaussian and Eisenstein abelian families. The one-prime and relative-flatness criteria in 191.4–191.5 propagate cycle data, while 191.1, 191.17 and 191.19–191.20 give theta, Chow and Baily–Borel degree certificates. Results 191.29–191.42 combine ordinary-reduction rigidity with explicit height and orbit bounds; the matching analytic premises are supplied by Alpöge (2026) and Axiom Math (2026), Theorem 1.4, with the precise field-scope calculations recorded in the units. The coordinate detector in 191.44 exhibits a concrete obstruction to the relative-flatness hypothesis. These constructions extend the Stacks chapters Relative Cycles, Chow Homology, Morphisms of Schemes, Étale Cohomology, Intersection Theory, Quot and Hilbert Spaces, and Deformation Problems through the stated specialization, parameter-space, and tangent-space arguments. The degree and detector questions continue the bounded-cycle program of Chapters 189–190 in the Weil-family setting.
+For a flat quotient with kernel K and quotient F, its lifts across a square-zero ideal I form, when locally nonempty, a torsor under the sheaf of maps from K to F tensored with I. The retraction of a split thickening selects an origin and gives the tangent calculation in Lemma~\ref{quot-lemma-cotangent-space-quot} (Grothendieck (1957–1962), Exposé 221, Proposition 5.1 and Corollaries 5.2–5.3). In the Picard problem one instead lifts invertible sheaves modulo pullbacks from the base. A section supplies rigidification, and the square-zero units sequence gives the tangent in degree one. This yields Proposition~\ref{quot-proposition-formal-picard-prorepresentable-tangent} (Grothendieck (1957–1962), Exposé 195 C, Proposition 3.1, with the separability correction on p. 301).
 
-\begin{proposition}[The coordinate detector on a doubled abelian variety]
-\label{proposition-prop-doubling-nonflat}
-Let \(B\) be a principally polarized abelian variety of dimension
-\(n\geq2\) over an algebraically closed field \(k\) of characteristic
-zero or characteristic \(p\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax 6\). Put
-\[A=B_x\times B_y,\qquad I(x,y)=(-y,x),
- \qquad Z=\{0\}\times B_y,\]
-and give \(A\) the product principal polarization.
-Choose compatible level-three data and let \(s\) be the
-corresponding point of the smooth Gaussian unitary moduli
-scheme of signature \((n,n)\) and hyperbolic type \(U^n\).
-The cycle \(Z\) has degree \(n!\) and nonzero Weil projection.
-Let \(\mathcal{H}\to S\) be the relative Hilbert scheme for the
-Hilbert polynomial of \(Z\), using a fixed relatively very ample
-power of the polarization, and let \(h=[Z]\).
-Then
-\[\dim T_h\mathcal{H}=n+\frac{n(n+1)}2,
- \qquad
- \mathcal{H}_s\text{ is smooth of dimension }n\text{ at }h,
- \qquad \dim S=n^2.\]
-The image of \(T_h\mathcal{H}\to T_sS\) has codimension
-\(n(n-1)/2\). In particular \(\mathcal{H}\to S\) is not flat at
-\(h\). The same holds for the detecting union of Hilbert
-components containing \(h\). Here \(U\) is the rank-two hyperbolic Hermitian lattice with matrix \(\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)\) over \(\mathbb Z[i]\), and the Weil projection is the projection onto \(\bigwedge_{\mathbb Q(i)}^{2n}H^1(A,\mathbb Q)\), or its auxiliary \(\ell\)-adic counterpart in positive characteristic.
+\noindent
+Global geometry adds restrictions invisible to the tangent calculation. For a proper geometrically normal scheme over a field, a finite family of smooth curves detects its torsion Picard components by a closed immersion, as in Proposition~\ref{proposition-h0a2-1-37} (Grothendieck (1957–1962), Exposé 236, proof of Theorem 2.1(ii), p. 232, and ``Picard. Notes and correspondence, cote 57'', leaves 100–101). Over a one-dimensional base one also obtains generic affineness for the indicated pullbacks (``Grothendieck’s Picard and Jacobian dossiers'', Theorems H11.N and H11.G). A regular genus-one family with a double fibre supplies Proposition~\ref{proposition-b-picard-double-fibre}, where the relative Picard identity component fails to be schematic.
+
+\section{The Picard functor}
+\label{section-beside-0d24}
+
+\noindent
+This section stands beside Section~\ref{quot-section-picard-functor} of the Stacks project.
+
+\begin{proposition}[A regular double-fibre genus-one family with nonschematic Picard identity component]
+\label{proposition-b-picard-double-fibre}
+The relative Picard functor is the fppf sheaf associated to \(T\mapsto\operatorname{Pic}(X_T)/\operatorname{Pic}(T)\); its identity component is denoted \(\operatorname{Pic}^0_{X/R}\). Here \(C_2\) is the constant group of order two generated by the displayed involution, and all assertions about the generic fibre refer to the fraction field \(\mathbb C((t))\).
+
+Let \(R=\mathbb C[[t]]\), \(R'=\mathbb C[[s]]\) with \(t=s^2\), and let \(E/\mathbb C\) be the elliptic curve \(y^2=x^3-x\), with origin \(O\) and two-torsion point \(T=(0,0)\). The involution
+\[(P,s)\longmapsto(P+T,-s)\]
+on \(Y=E\times\operatorname{Spec}R'\) has a scheme quotient \(X=Y/C_2\). The morphism \(X\to\operatorname{Spec}R\) is proper, flat and finitely presented, its total space is regular, and its generic fibre is a smooth geometrically connected genus-one curve. Nevertheless \(\operatorname{Pic}^0_{X/R}\) is not separated and is not representable by a scheme. The full Picard functor is represented by an algebraic space. More generally let k be algebraically closed, let m\textgreater1 be prime to char(k), take any E/k and a point T of exact order m, and use (P,s)\ensuremath{\mapsto}(P+T,\ensuremath{\zeta}\ensuremath{_{m}}s), with t=s\ensuremath{^{m}}. The same conclusions hold, with multiplicity m.
 \end{proposition}
 
+\begin{proof}
+Let Y=E\ensuremath{\times}Spec k{[}{[}s{]}{]}. Every nonidentity element moves the E-coordinate at each geometric point. The constant group is étale, hence its action is free scheme-theoretically. Y is projective over k{[}{[}t{]}{]} and the quotient is a scheme and a finite étale torsor by 07S7. It is separated by 0BBM. Flatness and finite presentation descend, and universal closedness descends along the finite surjection. Regularity is étale local. Over k((s)) the generic fibre is E, so the generic fibre is a smooth proper geometrically connected genus-one curve. The reduced special fibre is C=E/\ensuremath{\langle}T\ensuremath{\rangle}. Étale pullback preserves divisor multiplicities, so div\_X(t)=mC. Raynaud, Théorème 8.2.1, applies over this strictly henselian trait with regular total space and perfect residue field: the multiplicity differs from one, so Pic\ensuremath{^{0}} is nonseparated and is not a scheme. For any k{[}{[}t{]}{]}-algebra A the global functions on Y\_A are \ensuremath{\oplus}\_{j=0}\^{}{m\ensuremath{-}1}As\ensuremath{^{j}}. On this module the summand j has character \ensuremath{\zeta}\ensuremath{_{m}}\ensuremath{^{j}}. The invariants are A because each nontrivial character minus one is a unit in k. Thus the universal-functions hypothesis of 0D2C holds, giving the Picard algebraic space. Taking k=\ensuremath{\mathbf{C}}, m=2 and (E,T) as displayed recovers the original example.
+\end{proof}
+
+\noindent\textit{Source.} Sharpens a result of ``Grothendieck's conformal surgery, thesis questions, and algebra Verification of cotes 66, 67, and 68'', Part B, Proposition B:Picard-double-fibre and Theorem B:subject17, characteristic-zero involution and regular double fibre. Check in the integration pass: targeted proof check.
+
+\begin{proposition}[Properness of normal Picard identity and torsion components]
+\label{proposition-h0a2-1-36}
+Let \(X\) be a geometrically normal proper scheme over a field \(k\). Then \(\operatorname{Pic}^0_{X/k}\), the identity component of its Picard scheme, is proper. If \(X\) is projective, then \(\operatorname{Pic}^{\tau}_{X/k}\), the union of components with torsion Neron--Severi class, is also proper.
+\end{proposition}
 
 \begin{proof}
-We first check the lattice type in characteristic zero.
-Choose a symplectic basis \(e_j,f_j\) for the principal lattice
-of \(B\), with \(E_B(e_j,f_l)=\delta_{jl}\). On the product use
-\[h(v,w)=E_A(Iv,w)+iE_A(v,w).\]
-The vectors \(a_j=(e_j,0)\) and \(b_j=(0,f_j)\) are a basis over
-\(\mathbf Z[I]\): together with their \(I\)-multiples they are a
-\(\mathbf Z\)-basis of the product lattice. Their pairings are
-\(h(a_j,a_l)=h(b_j,b_l)=0\) and
-\(h(a_j,b_l)=h(b_l,a_j)=\delta_{jl}\).
-Thus the Hermitian lattice is \(U^n\). The \(i\) and \(-i\)
-eigenspaces of \(I\) on the tangent space each have dimension
-\(n\), so the signature is \((n,n)\). In positive characteristic
-one may lift the principally polarized \(B\) and its prime-to-\(p\)
-level data locally to characteristic zero; smoothness of the
-Siegel moduli scheme gives this lift. The doubled construction
-therefore has the same prescribed integral type.
-
-Restriction of the polarization to \(Z\) is the principal
-polarization on \(B\), so \(\deg Z=\theta_B^n=n!\) by
-Riemann--Roch. For the Weil projection write
-\(H^1(A)=V_x\oplus V_y\). After adjoining \(i\), projection from
-\(V_x\) to either \(I\)-eigenspace is an isomorphism onto that
-eigenspace. The class of \(Z\) is a nonzero top exterior form
-on \(V_x\), and both of its determinant projections are therefore
-nonzero. This argument is valid in Betti cohomology and in
-\(\ell\)-adic cohomology for any auxiliary \(\ell\ne p\).
-It proves the detector assertion without an ordinary-reduction
-hypothesis.
-
-The normal bundle of \(Z\) in \(A\) is
-\(\mathcal O_B\otimes\operatorname{Lie}(B_x)\). Consequently
-\(h^0(N_{Z/A})=n\) and \(h^1(N_{Z/A})=n^2\).
-The translation orbit \(A/Z\) is an \(n\)-dimensional closed family
-in the Hilbert fibre, and its tangent space is exactly
-\(H^0(N_{Z/A})\). Since this is also the Hilbert tangent space,
-the local dimension and embedding dimension of the fibre at
-\(h\) are both \(n\). The fibre is regular, hence smooth over the
-algebraically closed field at \(h\).
-
-For completeness, the relative tangent sequence is
-\begin{equation}
- 0\longrightarrow H^0(N_{Z/A})
- \longrightarrow T_h\mathcal{H}
- \longrightarrow T_sS
- \xrightarrow{\mathrm{ob}} H^1(N_{Z/A}).
-\end{equation}
-It can be seen directly on an affine cover of \(Z\).
-Local lifts of its equations in a first-order deformation of
-\(A\) exist because the embedding is regular. Their differences
-on overlaps form the normal projection of the ambient
-Kodaira--Spencer cocycle. Its class is the obstruction
-\(\mathrm{ob}\); it vanishes exactly when the local lifts glue,
-and the choices of a gluing differ by a global normal section.
-This proves exactness and identifies the last map. This is
-also the embedded form of the deformation sequence in
-Section \ref{examples-defos-section-schemes-morphisms}.
-
-Use the principal polarization to identify the tangent space
-to the Siegel moduli scheme with symmetric \(2n\)-by-\(2n\)
-matrices. This is the Kodaira--Spencer description, valid in
-positive characteristic as well; see
-[KoblitzDeformation, Lemma~12(1), pp.~165--166; \S IV.6,
-pp.~178--181].
-In the two factor blocks the Gaussian action has matrix
-\[J=\begin{pmatrix}0&-1_n\\1_n&0\end{pmatrix}.\]
-The unitary tangent vectors are the symmetric matrices fixed
-by \(M\mapsto JMJ^{\mathsf t}\). Explicitly they are
-\[M=\begin{pmatrix}U&V\\-V&U\end{pmatrix},
- \qquad U^{\mathsf t}=U,\qquad V^{\mathsf t}=-V.\]
-There are \(n(n+1)/2+n(n-1)/2=n^2\) parameters.
-Equivalently, the forgetful map from the smooth unitary moduli
-scheme has injective differential, since endomorphisms of an
-abelian scheme are rigid; its image lies in this fixed space
-and has the same dimension. Thus the description is exact.
-The restriction and normal projection in
-[eq:doubling-hilbert-tangent] send \(M\) to its off-diagonal
-block \(V\), up to a harmless transpose sign. The obstruction
-map has rank \(n(n-1)/2\), its kernel has dimension \(n(n+1)/2\),
-and exactness gives the asserted Hilbert tangent dimension.
-All these computations are over \(k\); the skew-symmetric count
-uses \(2\ne0\).
-
-If \(\mathcal{H}\to S\) were flat at \(h\), its finite presentation
-and geometrically regular fibre there would make it smooth at
-\(h\). Its tangent map would be surjective, contradicting the
-positive rank \(n(n-1)/2\) just computed. This step uses the
-smooth fibre, not tangent failure alone. Nonzero Weil
-projection is locally constant on the chosen cycle-parameter
-components, so selecting the detecting union does not alter
-the germ at \(h\). The nonflatness persists there.
+Grothendieck's notes on image 101 state properness for normal proper X, with an indistinct superscript on the Picard functor. FGA 236, Théorème 2.1(ii), proves properness of the identity component by Chow's lemma and restriction to finitely many smooth curves (and also gives an affine-line invariance argument). Over an algebraic closure, the torsion in the finitely generated Néron--Severi group is finite. Thus Pic\^{}\ensuremath{\tau} is a finite disjoint union of translates of the proper identity component. Properness descends to the ground field. This accounts for both precise readings of the manuscript.
 \end{proof}
+
+\noindent\textit{Source.} Stated in Alexander Grothendieck, \emph{Fondements de la géométrie algébrique} (1957–1962), Exposé 236, Théorème 2.1(ii) and its proof pp. 231–232, properness for geometrically normal proper X. Check in the integration pass: targeted proof check.
+
+\begin{proposition}[Finite curve families detect Picard-tau by a closed immersion]
+\label{proposition-h0a2-1-37}
+Let \(X\) be a normal connected projective variety over an algebraically closed field. There is a finite family of smooth complete-intersection curves \(Y_i\subset X\) such that restriction induces a closed immersion \(\operatorname{Pic}^{\tau}_{X/k}\to\prod_i\operatorname{Pic}^{\tau}_{Y_i/k}\), where \(\operatorname{Pic}^{\tau}\) is the union of components having torsion Neron--Severi class.
+\end{proposition}
+
+\begin{proof}
+The manuscript, Montpellier 57 images 100--101, sketches successive restriction to normal hyperplane sections. In FGA 236, proof of Théorème 2.1(ii), after the projective reduction and over an algebraically closed field, the criterion for numerical triviality yields a finite family of nonsingular curves obtained by suitable linear sections. The restriction morphism from Pic\^{}\ensuremath{\tau} is a monomorphism, with the scheme-theoretic assertion as in the published proof. A finite-type monomorphism of group schemes over the field is a closed immersion (the proof on the same page uses this fact). This proves the stated closed detection, including infinitesimal group directions.
+\end{proof}
+
+\noindent\textit{Source.} Stated in Alexander Grothendieck, \emph{Fondements de la géométrie algébrique} (1957–1962), Exposé 236, proof of Théorème 2.1(ii), p. 232, finite family of nonsingular curves cut out by linear sections. Check in the integration pass: targeted proof check.
+
+\begin{theorem}[Generic affineness of Picard pullback for normal families over curves]
+\label{theorem-h11-n}
+The Picard functors below are the relative fppf Picard functors.
+Let \(S\) be integral noetherian of dimension at most one, and let
+\(f:X'\to X\) be a surjective morphism of projective \(S\)-schemes whose geometric
+generic fibres are normal. After replacing \(S\) by a nonempty open, the map
+\(f^*:\operatorname{Pic}_{X/S}\to\operatorname{Pic}_{X'/S}\) is affine.
+In particular the finite normal-family counterexample suggested on 57:78
+cannot exist after further shrinking of the base.
+\end{theorem}
+
+\begin{proof}
+Shrink first so both families are flat with geometrically normal fibres,
+and so both Picard functors are separated group schemes locally of finite
+presentation and \(u=f^*\) is quasi-affine of finite presentation, as in
+SGA~6 XII Theorem~1.1 and Corollary~1.2 (also Kleiman, Theorem~4.18.5).
+Write \(P=\operatorname{Pic}_{X/S}\), \(P'=\operatorname{Pic}_{X'/S}\),
+\(H=P^\tau\), \(H'=P'^\tau\). These are open-and-closed group subschemes of
+finite presentation. Their generic fibres are proper, since the generic
+geometric fibres of \(X,X'\) are normal. Generic flatness and spreading out
+properness for a finitely presented morphism allow one more shrinking so
+that \(H,H'\) are proper and flat over \(S\).
+
+By H6 the quotients \(Q=P/H\), \(Q'=P'/H'\) are separated unramified schemes
+locally of finite presentation over \(S\). The projections \(P\to Q\) and
+\(P'\to Q'\) are fppf torsors under \(H,H'\), respectively, and hence are proper,
+flat, surjective, and of finite presentation. Pullback induces \(v:Q\to Q'\).
+
+First \(v\) is a monomorphism. On a geometric fibre, a line bundle whose
+pullback is numerically trivial is itself numerically trivial. In the finite
+case, for every integral curve \(C\subset X_s\) one takes a component
+\(C'\subset X'_s\) finite and surjective onto \(C\) and uses
+\[\deg_{C'}f^*L=[k(C'):k(C)]\deg_C L.\]
+For a proper surjection one can use Chow's lemma and successive hyperplane
+sections over \(C\) to obtain such a dominating proper curve, and the same
+degree formula applies. Numerical triviality is equivalent to membership
+in \(\operatorname{Pic}^\tau\) for a proper scheme over an algebraically closed
+field. Thus \(v\) is injective on geometric points. If two \(T\)-points of \(Q\)
+have the same image, their values agree on every geometric fibre of \(T\).
+Their equalizer is open, since \(Q/S\) is unramified, and contains all points
+of \(T\); therefore the two \(T\)-points are equal.
+
+Next \(v\) is quasi-compact. For any quasi-compact open \(V\subset Q'\), the
+scheme \(P'\times_{Q'}V\) is quasi-compact because \(P'\to Q'\) is proper.
+Its inverse image under the quasi-compact map \(u\) is quasi-compact, and maps
+surjectively to \(v^{-1}(V)\). Thus \(v^{-1}(V)\) is quasi-compact. The morphism
+\(v\) is consequently separated and quasi-finite. Every local ring of \(Q'\)
+has dimension at most one, since \(Q'/S\) is unramified and \(\dim S\le1\).
+Zariski's Main Theorem embeds \(v^{-1}(V)\), for affine \(V\), as a quasi-compact
+open in a finite \(V\)-scheme. Such a finite scheme is affine and noetherian
+of dimension at most one, and every quasi-compact open in it is affine
+(Stacks, Tag 09N9). Thus \(v\) is affine.
+
+Finally consider
+\[P\xrightarrow{\psi} P'\times_{Q'}Q\longrightarrow P'.\]
+Both \(P\to Q\) and \(P'\times_{Q'}Q\to Q\) are proper, and the latter is
+separated, so \(\psi\) is proper. It is quasi-affine: this follows by taking
+the graph over \(P'\) and using that \(u\) is quasi-affine and the second map
+is separated. A proper quasi-affine morphism is finite. The second map
+is affine as a base change of \(v\), so their composite \(u\) is affine.
+
+The proof keeps the finite-type hypothesis on \(H\) visible: normality alone
+does not make \(H\) proper over the original unshrunk base, as Theorem E4.N
+shows. The smooth birational case on 57:78 is covered by the same proof.
+One must not claim that the full Picard functor is unchanged by a blowup:
+exceptional divisor classes enlarge the Néron--Severi group. The familiar
+birational invariance concerns the neutral Picard variety, and pullback on
+the full Picard functor is injective when \(f_*\mathcal O_{X'}=\mathcal O_X\).
+The argument above does not address nonnormal fibres. The following theorem
+settles that branch by a different quotient, using the kernel itself.
+\end{proof}
+
+\noindent\textit{Source.} From ``Grothendieck’s Picard and Jacobian dossiers'', Section E, Theorem H11.N and its proof; entry K.162. Check in the integration pass: targeted proof check.
+
+\begin{theorem}[Generic affineness of Picard pullback over a one-dimensional base]
+\label{theorem-h11-g}
+The Picard functors below are the relative fppf Picard functors.
+Let \(S\) be an integral noetherian scheme of dimension at most one, and let
+\(f:X'\to X\) be a surjective morphism of proper \(S\)-schemes. After replacing
+\(S\) by a nonempty open subscheme, the pullback
+\[f^*:\operatorname{Pic}_{X/S}\longrightarrow\operatorname{Pic}_{X'/S}\]
+is affine. No normality or projectivity assumption is necessary.
+Thus the general one-dimensional question on 57:74 and 57:78 has an
+affirmative answer, extending Theorem H11.N above.
+\end{theorem}
+
+\begin{proof}
+SGA~6 XII Theorem~1.1 and Corollary~1.2,
+(p. 596), allow a first shrinking so that
+\(P=\operatorname{Pic}_{X/S}\) and \(P'=\operatorname{Pic}_{X'/S}\) are separated
+group schemes locally of finite presentation, and \(u=f^*:P\to P'\) is
+quasi-affine of finite presentation. Its kernel \(K\) is a quasi-affine group
+scheme of finite presentation over \(S\). The generic fibre \(K_\eta\) is an
+affine algebraic group, by SGA~3 VI\(_B\)~11.11. Affineness spreads out for a
+finitely presented scheme over the generic point: take an affine model of
+\(K_\eta\) over a nonempty open and spread out the generic isomorphism and
+its inverse. After further shrinking, \(K\) is therefore affine. Generic
+flatness permits a final shrinking making \(K/S\) flat.
+
+The free translation action of the flat finitely presented group \(K\) on
+\(P\) has a quotient algebraic space \(Q=P/K\) (Stacks tag~06PH). The quotient
+map \(p:P\to Q\) is an fppf \(K\)-torsor, hence affine and of finite presentation
+by descent. The map \(u\) factors through a monomorphism \(v:Q\to P'\).
+This map is locally of finite presentation, by fppf descent from \(u\) along
+\(p\), and is quasi-compact: over a quasi-compact open \(V\subset P'\), the
+quasi-compact scheme \(u^{-1}(V)\) maps surjectively to \(v^{-1}(V)\).
+Thus \(v\) is a quasi-finite separated morphism of finite presentation.
+Stacks tag~0418 shows that it is representable by schemes, so \(Q\) is a
+scheme as well.
+
+For every point \(s\in S\), the morphism \(v_s\) is a quasi-compact
+monomorphism of group schemes locally of finite type over the field
+\(\kappa(s)\). SGA~3 VI\(_B\), Corollary~1.4.2, original pp.325--326, says
+precisely that such a monomorphism is a closed immersion. In particular
+\(v_s\) is finite. Now apply SGA~3 XVI, Lemma~4.2, original pp.521--522
+(p.~19 of the opened retyped exposé): over a locally noetherian base
+of dimension at most one, a quasi-finite separated morphism between
+schemes locally of finite type, whose morphism on every fibre is finite,
+is affine. Therefore \(v\) is affine and so is \(u=v\circ p\).
+
+For clarity, the quoted lemma imposes no dimension bound on \(P'\) itself.
+Its proof passes to complete local bases and then a DVR. Zariski's Main
+Theorem splits the source over a complete local target into a finite part
+and a part missing its closed point. Fibrewise finiteness forces the latter
+part to lie in the generic fibre; that generic fibre is a principal affine
+open over the DVR. Both parts are affine over the target. This is the
+one-dimensional input that removes the earlier normality restriction.
+The statement does not assert the corresponding affineness over an
+arbitrary higher-dimensional base.
+\end{proof}
+
+\noindent\textit{Source.} From ``Grothendieck’s Picard and Jacobian dossiers'', Section E, Theorem H11.G and its proof; entry K.79. Check in the integration pass: targeted proof check.
+
+\begin{lemma}[The full Picard scheme of a schematic abelian torsor]
+\label{lemma-cor-picard-schematic-abelian-torsor}
+An abelian scheme here means a smooth proper group scheme of finite presentation with geometrically connected fibres; projectivity over the base is not included in this convention. For every scheme \(S\), every abelian \(S\)-scheme \(A\), and every fppf \(A\)-torsor \(T\) represented by a scheme, the full fppf Picard functor \(\operatorname{Pic}_{T/S}\) is a separated \(S\)-scheme locally of finite presentation. Here \(\operatorname{Pic}_{T/S}\) is the fppf sheafification of the relative line-bundle functor \(S\prime\mapsto\operatorname{Pic}(T_{S\prime})/\operatorname{Pic}(S\prime)\).
+\end{lemma}
+
+\begin{proof}
+The same approximation as in the theorem reduces to a noetherian
+base, since relative Picard sheaves commute with arbitrary base
+change. Write \(P_A=\operatorname{Pic}_{A/S}\) and \(B=A^\vee\).
+The Picard functor is a separated algebraic space locally of finite
+presentation [Stacks, Section~108.9, Lemmas~3--4]:
+the proper smooth morphism has geometrically integral fibres and
+its degree-zero direct image is universally the structure sheaf.
+Its open neutral subfunctor \(B\) is an abelian scheme; see,
+with the definition of abelian scheme used here,
+[LaurentSchroer, Corollary~4.6, author version pp.~14--15].
+Since \(B\) is proper over \(S\) and \(P_A\) is separated, \(B\) is also
+closed in \(P_A\).
+
+Form the quotient algebraic space \(N=P_A/B\) for the free action
+of the smooth group \(B\) Lemma \ref{bootstrap-lemma-quotient-free-action}. The map \(P_A\to N\) is a \(B_N\)-torsor.
+Local finite presentation of \(N\to S\) descends through this smooth
+surjection. The pullback of \(\Delta_{N/S}\) to \(P_A\times_S P_A\)
+is the inverse image of \(B\) under the difference map, so is closed.
+Thus \(N\) is separated over \(S\). Its geometric fibres are discrete,
+being the quotients of the geometric Picard groups by their open
+identity components. Hence \(N\to S\) is locally quasi-finite, and
+the separated locally quasi-finite algebraic-space theorem
+Proposition \ref{spaces-morphisms-proposition-locally-quasi-finite-separated-over-scheme} makes \(N\) a scheme. We do not assert
+that \(N\) is flat or that its ranks are locally constant.
+
+Regard \(Q_A=P_A\to N\) as the \(B_N\)-torsor of the universal class
+\(\delta\in N(N)\). Inversion \(\iota=[-1]^*\) acts by \(-1\) on \(B\)
+and by \(+1\) on \(N\)
+[PR, \S\S3.1--3.2, pp.~1311--1312].
+Its fixed subsheaf \(R\subset Q_A\) is a \(B[2]_N\)-torsor:
+if \(x\) is a local point of \(Q_A\) and \(d=\iota(x)-x\in B\), then
+\[\iota(x+b)-(x+b)=d-2b.\]
+The finite locally free surjection \([2]:B\to B\) therefore gives
+fixed points locally, whose differences lie in \(B[2]\).
+Consequently \(R\to N\) is finite locally free and surjective, and
+\(R\) is a scheme. It supplies a tautological section of \((Q_A)_R\),
+so \((Q_A)_R\simeq B_R\).
+
+For each affine open \(V\subset N\), the scheme \(R_V\) is affine and
+noetherian. An abelian scheme over an affine base is AF
+[RaynaudDescent, application after Corollary~3.8, p.~5-15].
+Raynaud's criterion, using \(R_V\to V\) for both covers, makes
+\((Q_A)_V\) a scheme. Hence \(Q_A\) is a scheme over \(N\).
+This proves schematicity of the component torsor; it does not
+replace that torsor by the trivial one.
+
+For a local section \(t\) of \(T\), let
+\(j_t:A\to T\) send \(a\) to \(t+a\).
+The induced identifications of \(\operatorname{Pic}_{T/S}\) with \(P_A\) identify
+the neutral parts with \(B\). Changing \(t\) acts by translation on
+\(A\), and translation fixes both \(B\) and \(N\). The quotient parameters
+therefore glue to a canonical map
+\[P_T=\operatorname{Pic}_{T/S}\longrightarrow N,\]
+which is a \(B_N\)-torsor. The universal class \(\delta\) defines
+a homomorphism
+\[\lambda_\delta:A_N\longrightarrow B_N,\qquad
+ a\longmapsto \tau_a^*L\otimes L^{-1},\]
+where \(L\) is any local representative of \(\delta\).
+The expression is independent of that representative because
+translation fixes \(B\), and is a homomorphism by the theorem of
+the square.
+
+The scheme \(U=T_N\times_N Q_A\) is a torsor under the abelian
+\(N\)-scheme \(A_N\times_N B_N\). On relative Picard classes define
+\[m:U\longrightarrow P_T,\qquad
+ (t,L)\longmapsto(j_t^{-1})^*L.\]
+There is no need to choose a universal line bundle in this formula.
+Since \(j_{t+a}^{-1}=\tau_{-a}\circ j_t^{-1}\), one has
+\[m(t+a,L+b)=m(t,L)+b-\lambda_\delta(a).\]
+Thus \(m\) is equivariant for
+\(h(a,b)=b-\lambda_\delta(a)\) and induces an isomorphism
+\(h_*U\simeq P_T\) of \(B_N\)-torsors. It is an isomorphism because,
+after choosing \(t\) and \(L\) fppf locally, it is the identity of \(B_N\).
+spaces-groupoids-additions-theorem-thm-schematic-abelian-pushout now makes \(P_T\) a
+scheme. Its separatedness and local finite presentation were
+already properties of the Picard algebraic space.
+\end{proof}
+
+\noindent\textit{Source.} From ``Picard schemes, very ample surfaces and metabelian local groups [0.3em]After Grothendieck, Raynaud and Suzuki'', Paper 02, main.tex, Corollary picard-schematic-abelian-torsor; abelian\_torsors.tex, proof after the schematic pushout theorem. Check in the integration pass: targeted proof check.
+
+\begin{lemma}[Projectivity of a relative Picard-class torsor]
+\label{lemma-lem-projective-picard-class-torsor}
+An abelian scheme here means a smooth proper group scheme of finite presentation with geometrically connected fibres; projectivity over the base is not included in this convention. Let \(T\) be a noetherian affine scheme and let \(C/T\) be an abelian
+scheme whose dual \(B=C^\vee\) is projective over \(T\). Put
+\(P=\operatorname{Pic}_{C/T}\), and let \(\delta\) be a section of the fppf quotient
+\(P/B\) over \(T\). Then
+\[P_\delta=P\times_{P/B,\delta}T\]
+is a projective \(T\)-scheme.
+\end{lemma}
+
+\begin{proof}
+The sheaf \(P_\delta\) is a \(B\)-torsor. In particular it is an
+algebraic space, smooth and proper of finite presentation over \(T\).
+No representability or local constancy assertion about the whole
+quotient \(P/B\) is needed. The Picard identities
+[PR, \S\S3.1--3.2] say that
+\(\iota=[-1]^*\) acts as \(-1\) on \(B\) and as \(+1\) on \(P/B\).
+Thus it preserves \(P_\delta\). If \(x\) is a local section of this
+torsor and \(b\) is a section of \(B\), then
+\[\iota(x+b)-(x+b)=\iota(x)-x-2b.\]
+Multiplication by \(2\) on \(B\) is finite locally free and surjective,
+including in characteristic \(2\)
+[LaurentSchroer, Corollary~4.6].
+The fixed subsheaf \(R_\delta\) is consequently a torsor under
+\(B[2]\). By descent of finite locally free affine morphisms,
+\(R_\delta\to T\) is a finite locally free surjective scheme. On
+a relative-dimension-\(g\) component its degree is \(2^{2g}\).
+
+The inclusion \(R_\delta\to P_\delta\) supplies a tautological
+section after base change, and hence an isomorphism
+\[(P_\delta)_{R_\delta}\simeq B_{R_\delta}.\]
+Only a relative Picard class is used here; a universal line bundle
+on \(C\times_TP_\delta\) is not required.
+The right side is projective over the affine scheme \(R_\delta\),
+and therefore every finite set in it has an affine neighborhood.
+Apply [RaynaudDescent, Theorem~4.2] with both the fpqc cover
+and the separate finite surjective cover equal to
+\(R_\delta\to T\). The pullback is a locally noetherian scheme
+with the required affine neighborhoods. It follows that
+\(P_\delta\) is a scheme.
+
+We can now apply the norm to schemes. Write
+\(g:(P_\delta)_{R_\delta}\to P_\delta\) for the finite locally free
+projection, and pull a \(T\)-ample invertible sheaf on \(B\) back to
+\(B_{R_\delta}\simeq(P_\delta)_{R_\delta}\). Denote the resulting
+sheaf by \(L'\). It is ample over \(T\), since \(B_{R_\delta}\to B\) is
+finite. Its norm is the invertible sheaf
+\[N_g(L')=
+ \det(g_*L')\otimes
+ \det\bigl(g_*\mathcal O_{(P_\delta)_{R_\delta}}\bigr)^{-1}.\]
+EGA II, 6.6.1, makes this sheaf ample over \(T\)
+(EGA II, Proposition 6.6.1). Since \(P_\delta\) is proper over \(T\), it is projective.
+\end{proof}
+
+\noindent\textit{Source.} From ``Picard schemes, very ample surfaces and metabelian local groups [0.3em]After Grothendieck, Raynaud and Suzuki'', Paper 02, projective\_bundles.tex, Lemma projective-picard-class-torsor, including the finite flat norm. Check in the integration pass: targeted proof check.
+
+\section{What was learned}
+\label{section-learned}
+
+\noindent
+The tangent torsor for Quot records differences of kernels. The tangent of Picard uses the cohomology of units and requires control of global invertible functions, including after change of residue field. In the curve-detection argument a proper monomorphism supplies the closed immersion. At a double fibre the group of fibre components and the functions in the family enter quite differently, so fieldwise normality or a calculation of tangent dimensions cannot substitute for the relative representability argument.
+
+\noindent
+The chapter follows the Stacks project, Grothendieck (1957–1962), ``Picard. Notes and correspondence, cote 57'', ``Grothendieck’s Picard and Jacobian dossiers'', ``Grothendieck's conformal surgery, thesis questions, and algebra Verification of cotes 66, 67, and 68''.
 
 \bibliography{quot-additions}
 \bibliographystyle{amsalpha}

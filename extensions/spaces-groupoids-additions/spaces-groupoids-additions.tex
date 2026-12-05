@@ -1,11 +1,8 @@
-% AI-written extension chapter, assembled by script (stacks_format_library/extensions_cut/cut_from_library.py,
-% main 84594201) from the project's results library v1 (https://kokunoyumeto.github.io/results-library/);
-% statements and proofs as the research runs wrote them. A staging draft; a cleanup by GPT-6 Astra (OpenAI),
-% ChatGPT Pro mode, follows. Original text and proofs: CC0-1.0. The Stacks project's own text is neither
-% modified nor copied here. Provenance and checks: RECORDS.jsonl beside this file.
-% The chapter builds with the Stacks project's own preamble: a symbol of the AMS fonts that the preamble does
-% not name (for instance a semidirect product) is written by its number, \mathchar\numexpr ... \symAMSb ...,
-% from the AMS symbol fonts that the Stacks class loads; script letters are written as calligraphic ones.
+% AI-written extension chapter of the AI-integrated Stacks edition, assembled by script
+% (stacks_format_library/extensions_cut/integrate_cut.py, main 84594201, Claude Opus 5.5 at effort max, 5 December 2026)
+% from the integration pass INTEGRATE_STACKS_ALGEBRAIC_GEOMETRY of GPT-6 Astra (OpenAI), ChatGPT Pro mode, over all the
+% additions of this edition (4-5 December 2026). Original text and proofs: CC0-1.0. The Stacks project's own text is
+% neither modified nor copied here. Provenance, literature and checks: RECORDS.jsonl beside this file.
 
 \input{preamble}
 
@@ -24,19 +21,21 @@
 \label{section-introduction}
 
 \noindent
-This chapter is a suggested addition beside Chapter \ref{spaces-groupoids-section-phantom}: results of this project's AI research runs that the project's sorting run placed beside that chapter, 1 of them, from 1 papers. Their statements and proofs are as the runs wrote them, with each paper's notation written out; a reference to a statement outside this chapter is given in brackets by the source paper's own name for it. Each result's producing model, its relation to the Stacks project and its checks are recorded in RECORDS.jsonl beside this file. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
-
-\section{Picard schemes, very ample surfaces and metabelian local groups}
-\label{section-library-0390}
+This chapter is a suggested addition beside Chapter~\ref{spaces-groupoids-section-phantom}. It holds 1 results of this project's AI research runs. An integration pass by GPT-6 Astra (OpenAI), ChatGPT Pro mode, read all the additions of this edition on 4--5 December 2026: it merged repeats, placed each result beside the section of the Stacks project it extends, wrote its statement in the Stacks project's conventions, credited each result that the literature states to the earliest work it found, at the place, and completed proofs that had gaps. After each result: where it is from, its relation to the Stacks project, and the check the pass made. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
 
 \noindent
-Results library, Chapter 390. This chapter combines schematic descent for abelian torsors, very ample Picard-restriction obstructions and local fundamental-group bounds. Its principal results are 390.3 on projective bundles, 390.4 on abelian-surface modifications, 390.11–390.12 on pushouts and Picard schemes, 390.19 on conductor equality, and 390.38 on the maximal metabelian quotient. The proofs use Grothendieck’s EGA and SGA 1, Raynaud’s schematic-descent theorem, the BLR affine-neighborhood theorem, Suzuki’s local finiteness input and the cited surface inequalities of Ekedahl, Shepherd-Barron and Gu–Sun–Zhou; bibliographic years are not supplied for these citation keys in the extracted packet. Related Stacks chapters are Morphisms of Schemes, More on Algebra, More on Morphisms of Spaces, Divisors on Algebraic Spaces and Étale Cohomology. Chapters 380 and 381 develop the logarithmic and endpoint inputs, 378 contains the fuller tame-generator proof, and 393 carries related torsor and polarization formulations. The conditional equality statements remain intact even where later strictness results exclude their premises.
+Changing the structure group of an abelian torsor preserves schematicity when the given torsor is a scheme. The group homomorphism in Theorem~\ref{theorem-thm-schematic-abelian-pushout} may have an arbitrary kernel and the abelian schemes need no chosen relative polarizations. The contracted product is an fppf torsor. Schematicity is the further conclusion of ``Picard schemes, very ample surfaces and metabelian local groups [0.3em]After Grothendieck, Raynaud and Suzuki'', Theorem 1.2 and \S{}3, pp. 12–14. The local argument uses ample opens and the descent theorem in Bosch et al. (1990), \S{}6.6, Theorem 2.
+
+\section{Actions of group algebraic spaces}
+\label{section-beside-043p}
+
+\noindent
+This section stands beside Section~\ref{spaces-groupoids-section-action-group-space} of the Stacks project.
 
 \begin{theorem}[Schematic pushout of an abelian torsor]
 \label{theorem-thm-schematic-abelian-pushout}
 An abelian scheme here means a smooth proper group scheme of finite presentation with geometrically connected fibres; projectivity over the base is not included in this convention. Let \(S\) be any scheme, let \(A\) and \(B\) be smooth proper group schemes of finite presentation over \(S\) with geometrically connected fibres, and let \(h:A\to B\) be a homomorphism. If an fppf \(A\)-torsor \(T\) is represented by a scheme, then its pushout \(h_*T\) is represented by a scheme. No condition on the kernel of \(h\) is imposed.
 \end{theorem}
-
 
 \begin{proof}
 Write \(Q=h_*T\). It is a \(B\)-torsor algebraic space, and
@@ -47,7 +46,7 @@ Choose an affine open \(U\subset T\) meeting the closed fibre.
 The map \(T\to S\) is smooth, so the image of \(U\) is open and contains
 the closed point of \(S\); it is all of \(S\). The \(A\)-action is transitive
 on geometric fibres, whence \(A\cdot U=T\).
-The affine-neighborhood theorem [BLR, \S6.6, Theorem~2(c)]
+The affine-neighborhood theorem {[}lit:BoschLutkebohmertRaynaud1990, \S{}6.6, Theorem 2(c){]}
 makes \(T\) an AF scheme. The same argument, starting with an affine
 neighborhood of the identity in \(B\), makes \(B\) AF.
 
@@ -61,12 +60,12 @@ Choose one point of \(T_W\) above each closed point of \(W\).
 A single affine open contains all these points. Its image in \(W\)
 is open by smoothness, contains every closed point and hence equals
 \(W\). Its saturation under \(A_W\) is all of \(T_W\).
-Normality of \(W\) and [BLR, \S6.6, Theorem~2(d)] now supply
+Normality of \(W\) and {[}lit:BoschLutkebohmertRaynaud1990, \S{}6.6, Theorem 2(d){]} now supply
 a relatively ample line bundle on \(T_W\); therefore \(T_W\) is
 projective over \(W\). The same argument makes \(B_W\) projective.
 The use of one affine open meeting all closed fibres is essential.
 
-By Lemma~[lem:semilocal-multisection], there is a finite locally
+By Lemma~``A finite flat multisection over a semilocal base'', there is a finite locally
 free surjective closed subscheme \(Z\subset T_W\). Its inclusion gives
 a section of \(T_Z\), and thus \(Q_Z\simeq B_Z\).
 Since \(B_W\) is projective and \(Z\) is affine, \(B_Z\) is AF.
@@ -81,7 +80,7 @@ projective over the affine scheme \(W\). Choose an ample line bundle
 \[\operatorname{Nm}_{q}(L)
  =\det(q_*L)\otimes\det(q_*\mathcal O_{Q_Z})^{-1}\]
 is an invertible sheaf on \(Q_W\), and is ample by
-[EGA, II, Proposition~6.6.1 and Corollary~6.6.4].
+{[}lit:EGAII, II, Proposition 6.6.1 and Corollary 6.6.4{]}.
 Properness of \(Q_W\to W\) follows by fpqc descent from the \(B\)-torsor
 structure. Hence \(Q_W\) is projective over \(W\), and in particular AF.
 The norm is used only after the target has been proved to be a scheme.
@@ -103,7 +102,7 @@ As \(W_s\) is the inverse limit of the \(W_U\) for affine neighborhoods
 some \(W_U\). After shrinking \(U\), the embeddings remain closed
 immersions and \(Z_U\to W_U\) is finite locally free and surjective.
 These are finite-presentation limit properties
-[EGA, IV$_3$, 8.8--8.10 and 11.2.6(ii)].
+{[}lit:EGAIV3, IV\(_3\), 8.8--8.10 and 11.2.6(ii){]}.
 The two applications of Raynaud's criterion then take place over
 the open neighborhood \(U\). Thus \(Q_U\) is a scheme. Such
 neighborhoods cover \(S\).
@@ -115,15 +114,26 @@ The schemes \(A,B,T\), their group laws, the action, the homomorphism
 They descend to a model over a finitely generated \(\mathbf Z\)-algebra.
 After increasing the model, the finitely many identities hold,
 and properness, smoothness and surjectivity hold as well
-[EGA, IV$_3$, 8.10.5; IV$_4$, 17.7.8(ii)].
+{[}lit:EGAIV3, IV\(_3\), 8.10.5; IV\(_4\), 17.7.8(ii){]}.
 For a proper smooth morphism the number of geometric connected
-components is locally constant [EGA, IV$_3$, 15.5.9(ii)];
+components is locally constant {[}lit:EGAIV3, IV\(_3\), 15.5.9(ii){]};
 restrict the model to the open and closed locus through which
 the original base factors. The fibres are then geometrically
 connected. The resulting base is excellent and noetherian.
 The pushout is compatible with base change, so the result there
-proves schematicity over the original base.
+proves schematicity over the original base. {[}lit:PolishAlgebraicGeometryPaper02Archive, Theorem 1.2, p. 2, and proof in \S{}3, pp. 12--14, main.tex:49.{]}
 \end{proof}
+
+\noindent\textit{Source.} From ``Picard schemes, very ample surfaces and metabelian local groups [0.3em]After Grothendieck, Raynaud and Suzuki'', Theorem 1.2, p. 2, and proof in \S{}3, pp. 12–14, main.tex:49. Check in the integration pass: targeted proof check.
+
+\section{What was learned}
+\label{section-learned}
+
+\noindent
+An fppf presentation gives an algebraic space immediately. Descending the affine neighbourhoods needed for a scheme requires control of finite sets in the fibres. A semilocal multisection and ample opens provide this control over an excellent local base. The torsor, both group laws, and their finite-presentation identities can all be approximated before taking the contracted product.
+
+\noindent
+The chapter follows the Stacks project, ``Picard schemes, very ample surfaces and metabelian local groups [0.3em]After Grothendieck, Raynaud and Suzuki'', Bosch et al. (1990).
 
 \bibliography{spaces-groupoids-additions}
 \bibliographystyle{amsalpha}

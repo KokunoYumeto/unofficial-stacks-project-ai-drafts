@@ -1,11 +1,8 @@
-% AI-written extension chapter, assembled by script (stacks_format_library/extensions_cut/cut_from_library.py,
-% main 84594201) from the project's results library v1 (https://kokunoyumeto.github.io/results-library/);
-% statements and proofs as the research runs wrote them. A staging draft; a cleanup by GPT-6 Astra (OpenAI),
-% ChatGPT Pro mode, follows. Original text and proofs: CC0-1.0. The Stacks project's own text is neither
-% modified nor copied here. Provenance and checks: RECORDS.jsonl beside this file.
-% The chapter builds with the Stacks project's own preamble: a symbol of the AMS fonts that the preamble does
-% not name (for instance a semidirect product) is written by its number, \mathchar\numexpr ... \symAMSb ...,
-% from the AMS symbol fonts that the Stacks class loads; script letters are written as calligraphic ones.
+% AI-written extension chapter of the AI-integrated Stacks edition, assembled by script
+% (stacks_format_library/extensions_cut/integrate_cut.py, main 84594201, Claude Opus 5.5 at effort max, 5 December 2026)
+% from the integration pass INTEGRATE_STACKS_ALGEBRAIC_GEOMETRY of GPT-6 Astra (OpenAI), ChatGPT Pro mode, over all the
+% additions of this edition (4-5 December 2026). Original text and proofs: CC0-1.0. The Stacks project's own text is
+% neither modified nor copied here. Provenance, literature and checks: RECORDS.jsonl beside this file.
 
 \input{preamble}
 
@@ -24,13 +21,16 @@
 \label{section-introduction}
 
 \noindent
-This chapter is a suggested addition beside Chapter \ref{spaces-divisors-section-phantom}: results of this project's AI research runs that the project's sorting run placed beside that chapter, 1 of them, from 1 papers. Their statements and proofs are as the runs wrote them, with each paper's notation written out; a reference to a statement outside this chapter is given in brackets by the source paper's own name for it. Each result's producing model, its relation to the Stacks project and its checks are recorded in RECORDS.jsonl beside this file. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
-
-\section{Picard schemes, very ample surfaces and metabelian local groups}
-\label{section-library-0390}
+This chapter is a suggested addition beside Chapter~\ref{spaces-divisors-section-phantom}. It holds 1 results of this project's AI research runs. An integration pass by GPT-6 Astra (OpenAI), ChatGPT Pro mode, read all the additions of this edition on 4--5 December 2026: it merged repeats, placed each result beside the section of the Stacks project it extends, wrote its statement in the Stacks project's conventions, credited each result that the literature states to the earliest work it found, at the place, and completed proofs that had gaps. After each result: where it is from, its relation to the Stacks project, and the check the pass made. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
 
 \noindent
-Results library, Chapter 390. This chapter combines schematic descent for abelian torsors, very ample Picard-restriction obstructions and local fundamental-group bounds. Its principal results are 390.3 on projective bundles, 390.4 on abelian-surface modifications, 390.11–390.12 on pushouts and Picard schemes, 390.19 on conductor equality, and 390.38 on the maximal metabelian quotient. The proofs use Grothendieck’s EGA and SGA 1, Raynaud’s schematic-descent theorem, the BLR affine-neighborhood theorem, Suzuki’s local finiteness input and the cited surface inequalities of Ekedahl, Shepherd-Barron and Gu–Sun–Zhou; bibliographic years are not supplied for these citation keys in the extracted packet. Related Stacks chapters are Morphisms of Schemes, More on Algebra, More on Morphisms of Spaces, Divisors on Algebraic Spaces and Étale Cohomology. Chapters 380 and 381 develop the logarithmic and endpoint inputs, 378 contains the fuller tame-generator proof, and 393 carries related torsor and polarization formulations. The conditional equality statements remain intact even where later strictness results exclude their premises.
+A family of torsion-free rank-one sheaves on smooth integral surfaces has a line bundle as its determinant and a zero-dimensional defect. In Lemma~\ref{lemma-lem-relative-surface-rank-one-defect} the sheaf embeds fibrewise in that line bundle and the quotient is its restriction to a closed subspace flat over the base. For a proper family the defect is finite locally free. This is ``Picard schemes, very ample surfaces and metabelian local groups [0.3em]After Grothendieck, Raynaud and Suzuki'', Lemma 4.3, pp. 16–17, with the fibrewise flatness criterion of Grothendieck and Dieudonné (1966), IV.11.3.8.
+
+\section{Effective Cartier divisors and invertible sheaves}
+\label{section-beside-0cpg}
+
+\noindent
+This section stands beside Section~\ref{spaces-divisors-section-effective-Cartier-invertible} of the Stacks project.
 
 \begin{lemma}[The relative rank-one defect on a smooth surface]
 \label{lemma-lem-relative-surface-rank-one-defect}
@@ -46,7 +46,6 @@ The first map remains injective on every fibre. If \(Y\to S\) is proper,
 then \(Z\to S\) is finite locally free.
 \end{lemma}
 
-
 \begin{proof}
 Let \(U\subset Y\) be the locus where \(\mathcal F\) is locally free of
 rank one. If \(\mathcal F_s\) is free at a point of \(Y_s\), the fibre
@@ -55,7 +54,7 @@ A torsion-free rank-one module over a regular local ring of dimension
 zero or one is free. Hence every point of \(Y_s\setminus U_s\) has local
 dimension two in \(Y_s\).
 
-By Lemma~[lem:smooth-surface-flat-perfect], \(\mathcal F\) has finite
+By Lemma~``Perfectness of a flat sheaf on smooth relative surfaces (special case of Stacks 09PC)'', \(\mathcal F\) has finite
 locally free resolutions on {étale} charts. The alternating
 determinant of such a resolution is a line bundle with a canonical
 identification with \(\mathcal F\) on \(U\). We explain both its gluing
@@ -65,7 +64,7 @@ At a point \(y\notin U\), choose a regular sequence of length two in
 the regular fibre local ring \(\mathcal O_{Y_s,y}\) and lift it to the local
 ring of an {étale} chart of \(Y\). Since \(Y\) is \(S\)-flat, the
 fibrewise regular-sequence criterion
-[EGA, IV$_3$, 11.3.8] makes the lifts a regular sequence in that
+{[}lit:EGAIV3, IV\(_3\), 11.3.8{]} makes the lifts a regular sequence in that
 local ring. Thus every invertible sheaf has depth at least two there.
 Similarly, choose a nonzero element of the maximal ideal of
 \(\mathcal O_{Y_s,y}\). It is a nonzerodivisor on the torsion-free module
@@ -78,7 +77,7 @@ associated point of \(\mathcal F\) lies outside \(U\), so
 \[\mathcal F\longrightarrow j_*(\mathcal F|_U)\]
 is injective. Indeed, a nonzero kernel would have an associated point
 of \(\mathcal F\) in the complement. The depth-two extension lemma
-Lemma \ref{divisors-lemma-depth-2-hartog} says that any invertible sheaf \(\mathcal L\)
+{[}lit:Stacks, Tag 0E9I{]} says that any invertible sheaf \(\mathcal L\)
 on a chart satisfies \(\mathcal L=j_*(\mathcal L|_U)\) there.
 This lemma requires no normality or reducedness.
 
@@ -102,7 +101,7 @@ zero. Let \(\mathcal C\) be the cokernel on \(Y\). Since \(\mathcal D\) is
 \[\operatorname{Tor}_1^{\mathcal O_{S,s}}
        (\mathcal C_y,\kappa(s))=0
  \quad\text{for every }y\text{ over }s.\]
-The local criterion for flatness Lemma \ref{algebra-lemma-local-criterion-flatness} applies to
+The local criterion for flatness {[}lit:Stacks, Tag 00MK{]} applies to
 the finite module \(\mathcal C_y\) over the noetherian local ring at
 \(y\), and shows that \(\mathcal C\) is \(S\)-flat.
 
@@ -111,8 +110,19 @@ Tensoring the inclusion by \(\mathcal D^{-1}\) gives an ideal
 \(\mathcal C=\mathcal D\otimes\mathcal O_Z\), so \(Z\) is flat over \(S\).
 Its fibres are supported in \(Y_s\setminus U_s\), which has dimension
 zero. If \(Y/S\) is proper, \(Z/S\) is proper and quasi-finite, hence
-finite Lemma \ref{spaces-more-morphisms-lemma-characterize-finite}. It is then finite locally free.
+finite {[}lit:Stacks, Tag 0A4X{]}. It is then finite locally free. {[}lit:PolishAlgebraicGeometryPaper02Archive, Lemma 4.3, pp. 16--17, modifications.tex:78.{]}
 \end{proof}
+
+\noindent\textit{Source.} From ``Picard schemes, very ample surfaces and metabelian local groups [0.3em]After Grothendieck, Raynaud and Suzuki'', Lemma 4.3, pp. 16–17, modifications.tex:78. Check in the integration pass: targeted proof check.
+
+\section{What was learned}
+\label{section-learned}
+
+\noindent
+The determinant is available because the sheaf has a bounded locally free resolution. Depth two on a relative surface extends its comparison map across the finite defect. Base flatness and fibrewise injectivity then give flatness of the quotient. Merely taking double duals separately on the fibres would leave the necessary base-change comparison unproved.
+
+\noindent
+The chapter follows the Stacks project, ``Picard schemes, very ample surfaces and metabelian local groups [0.3em]After Grothendieck, Raynaud and Suzuki'', Grothendieck and Dieudonné (1966).
 
 \bibliography{spaces-divisors-additions}
 \bibliographystyle{amsalpha}

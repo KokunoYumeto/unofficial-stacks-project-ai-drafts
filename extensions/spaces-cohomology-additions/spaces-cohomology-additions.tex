@@ -1,11 +1,8 @@
-% AI-written extension chapter, assembled by script (stacks_format_library/extensions_cut/cut_from_library.py,
-% main 84594201) from the project's results library v1 (https://kokunoyumeto.github.io/results-library/);
-% statements and proofs as the research runs wrote them. A staging draft; a cleanup by GPT-6 Astra (OpenAI),
-% ChatGPT Pro mode, follows. Original text and proofs: CC0-1.0. The Stacks project's own text is neither
-% modified nor copied here. Provenance and checks: RECORDS.jsonl beside this file.
-% The chapter builds with the Stacks project's own preamble: a symbol of the AMS fonts that the preamble does
-% not name (for instance a semidirect product) is written by its number, \mathchar\numexpr ... \symAMSb ...,
-% from the AMS symbol fonts that the Stacks class loads; script letters are written as calligraphic ones.
+% AI-written extension chapter of the AI-integrated Stacks edition, assembled by script
+% (stacks_format_library/extensions_cut/integrate_cut.py, main 84594201, Claude Opus 5.5 at effort max, 5 December 2026)
+% from the integration pass INTEGRATE_STACKS_ALGEBRAIC_GEOMETRY of GPT-6 Astra (OpenAI), ChatGPT Pro mode, over all the
+% additions of this edition (4-5 December 2026). Original text and proofs: CC0-1.0. The Stacks project's own text is
+% neither modified nor copied here. Provenance, literature and checks: RECORDS.jsonl beside this file.
 
 \input{preamble}
 
@@ -24,13 +21,16 @@
 \label{section-introduction}
 
 \noindent
-This chapter is a suggested addition beside Chapter \ref{spaces-cohomology-section-phantom}: results of this project's AI research runs that the project's sorting run placed beside that chapter, 1 of them, from 1 papers. Their statements and proofs are as the runs wrote them, with each paper's notation written out; a reference to a statement outside this chapter is given in brackets by the source paper's own name for it. Each result's producing model, its relation to the Stacks project and its checks are recorded in RECORDS.jsonl beside this file. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
-
-\section{Picard schemes, very ample surfaces and metabelian local groups}
-\label{section-library-0390}
+This chapter is a suggested addition beside Chapter~\ref{spaces-cohomology-section-phantom}. It holds 1 results of this project's AI research runs. An integration pass by GPT-6 Astra (OpenAI), ChatGPT Pro mode, read all the additions of this edition on 4--5 December 2026: it merged repeats, placed each result beside the section of the Stacks project it extends, wrote its statement in the Stacks project's conventions, credited each result that the literature states to the earliest work it found, at the place, and completed proofs that had gaps. After each result: where it is from, its relation to the Stacks project, and the check the pass made. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
 
 \noindent
-Results library, Chapter 390. This chapter combines schematic descent for abelian torsors, very ample Picard-restriction obstructions and local fundamental-group bounds. Its principal results are 390.3 on projective bundles, 390.4 on abelian-surface modifications, 390.11–390.12 on pushouts and Picard schemes, 390.19 on conductor equality, and 390.38 on the maximal metabelian quotient. The proofs use Grothendieck’s EGA and SGA 1, Raynaud’s schematic-descent theorem, the BLR affine-neighborhood theorem, Suzuki’s local finiteness input and the cited surface inequalities of Ekedahl, Shepherd-Barron and Gu–Sun–Zhou; bibliographic years are not supplied for these citation keys in the extracted packet. Related Stacks chapters are Morphisms of Schemes, More on Algebra, More on Morphisms of Spaces, Divisors on Algebraic Spaces and Étale Cohomology. Chapters 380 and 381 develop the logarithmic and endpoint inputs, 378 contains the fuller tame-generator proof, and 393 carries related torsor and polarization formulations. The conditional equality statements remain intact even where later strictness results exclude their premises.
+A proper map to an algebraic space with a relatively ample line bundle supplies a coherent sheaf that can be used uniformly in families. Over a noetherian affine base, with flat schematic source and the finiteness and separation assumptions of Lemma~\ref{lemma-lem-ample-pushforward-flat-basechange}, a sufficiently high power has a pushforward flat over the base, compatible with every change of base, and generated on the source by evaluation. The calculation is ``Picard schemes, very ample surfaces and metabelian local groups [0.3em]After Grothendieck, Raynaud and Suzuki'', Lemma 4.4, pp. 17–18, using relative Serre vanishing as in the Stacks project, Section 0GF9.
+
+\section{Ample invertible sheaves and cohomology}
+\label{section-beside-0gf9}
+
+\noindent
+This section stands beside Section~\ref{spaces-cohomology-section-ample-cohomology} of the Stacks project.
 
 \begin{lemma}[Flat pushforward and arbitrary base change for a large ample power]
 \label{lemma-lem-ample-pushforward-flat-basechange}
@@ -43,7 +43,6 @@ coherent sheaf
 is flat over \(S\), its formation commutes with arbitrary base change
 on \(S\), and the evaluation \(f^*\mathcal F\to L^n\) is surjective.
 \end{lemma}
-
 
 \begin{proof}
 Relative Serre vanishing and generation, applied on a finite affine
@@ -74,8 +73,19 @@ flatness and the base-change isomorphism
  (f_{S'})_*\bigl(L^n|_{X_{S'}}\bigr).\]
 The assertions glue across the {étale} cover of \(Y\) and
 across an affine cover of \(S'\). In particular \(S'\to S\) need not be
-flat or noetherian.
+flat or noetherian. {[}lit:PolishAlgebraicGeometryPaper02Archive, Lemma 4.4, pp. 17--18, modifications.tex:166.{]}
 \end{proof}
+
+\noindent\textit{Source.} From ``Picard schemes, very ample surfaces and metabelian local groups [0.3em]After Grothendieck, Raynaud and Suzuki'', Lemma 4.4, pp. 17–18, modifications.tex:166. Check in the integration pass: independent re-proof.
+
+\section{What was learned}
+\label{section-learned}
+
+\noindent
+Vanishing by itself computes degree zero on the original base. On an affine étale chart, a bounded \v{C}ech complex of flat base modules computes all the direct images. Exactness in positive degrees shows successively that its kernels are flat, so tensoring preserves the computation even for a nonflat test base. This is what permits the later surface modification theorem to identify its exceptional defect on each geometric fibre.
+
+\noindent
+The chapter follows the Stacks project, ``Picard schemes, very ample surfaces and metabelian local groups [0.3em]After Grothendieck, Raynaud and Suzuki''.
 
 \bibliography{spaces-cohomology-additions}
 \bibliographystyle{amsalpha}

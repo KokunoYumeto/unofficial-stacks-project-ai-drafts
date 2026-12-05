@@ -1,11 +1,8 @@
-% AI-written extension chapter, assembled by script (stacks_format_library/extensions_cut/cut_from_library.py,
-% main 84594201) from the project's results library v1 (https://kokunoyumeto.github.io/results-library/);
-% statements and proofs as the research runs wrote them. A staging draft; a cleanup by GPT-6 Astra (OpenAI),
-% ChatGPT Pro mode, follows. Original text and proofs: CC0-1.0. The Stacks project's own text is neither
-% modified nor copied here. Provenance and checks: RECORDS.jsonl beside this file.
-% The chapter builds with the Stacks project's own preamble: a symbol of the AMS fonts that the preamble does
-% not name (for instance a semidirect product) is written by its number, \mathchar\numexpr ... \symAMSb ...,
-% from the AMS symbol fonts that the Stacks class loads; script letters are written as calligraphic ones.
+% AI-written extension chapter of the AI-integrated Stacks edition, assembled by script
+% (stacks_format_library/extensions_cut/integrate_cut.py, main 84594201, Claude Opus 5.5 at effort max, 5 December 2026)
+% from the integration pass INTEGRATE_STACKS_ALGEBRAIC_GEOMETRY of GPT-6 Astra (OpenAI), ChatGPT Pro mode, over all the
+% additions of this edition (4-5 December 2026). Original text and proofs: CC0-1.0. The Stacks project's own text is
+% neither modified nor copied here. Provenance, literature and checks: RECORDS.jsonl beside this file.
 
 \input{preamble}
 
@@ -24,312 +21,21 @@
 \label{section-introduction}
 
 \noindent
-This chapter is a suggested addition beside Chapter \ref{morphisms-section-phantom}: results of this project's AI research runs that the project's sorting run placed beside that chapter, 10 of them, from 7 papers. Some of them are statements of Grothendieck from his manuscripts (Montpellier archive), with this project's reconstruction of the precise statement and of the proof; each says so beside it, with its cote. Their statements and proofs are as the runs wrote them, with each paper's notation written out; a reference to a statement outside this chapter is given in brackets by the source paper's own name for it. Each result's producing model, its relation to the Stacks project and its checks are recorded in RECORDS.jsonl beside this file. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
-
-\section{Conformal surgery, algebraic reconstruction and cohomological comparison}
-\label{section-library-0735}
+This chapter is a suggested addition beside Chapter~\ref{morphisms-section-phantom}. It holds 14 results of this project's AI research runs. An integration pass by GPT-6 Astra (OpenAI), ChatGPT Pro mode, read all the additions of this edition on 4--5 December 2026: it merged repeats, placed each result beside the section of the Stacks project it extends, wrote its statement in the Stacks project's conventions, credited each result that the literature states to the earliest work it found, at the place, and completed proofs that had gaps. After each result: where it is from, its relation to the Stacks project, and the check the pass made. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
 
 \noindent
-Results library, Chapter 735. This chapter develops conformal surgery and categorical reconstruction alongside algebraic-cycle, étale-cohomological and descent questions from Grothendieck’s cotes66–68. The cap-energy and exact-image results (C:A2b-energy and C:A2b-image), graph-radius theorem (A:graph-radius-domain) and full-cap comparisons retain the geometric data needed for inverse constructions, continuing chapter0710 and the collar analysis of chapter0733. The algebraic sequence treats nilpotent exponential and logarithm, filtered operations, differential operators, monoid filtrations and exact criteria for transported functor structures. The cycle results compare numerical and homological equivalence in the stated fourfold classes, isolate the precise primitive-positivity criterion, and give explicit failures of tau-triviality and rational triviality on elliptic products. Further results identify the supported-cohomology obstruction to comparison, prove closed-point properness over henselian local bases, and give counterexamples for full fundamental-group specialization, Picard scheme representability, unrestricted descent and local Hurewicz. The arguments use the works cited to Ahlfors and Bers (1960), Mondello (2011), Mumford (1969), Ceresa and Collino (1983), Rond (2005), Gabber (1994), and Haine, Holzschuh and Wolf (2024), with the source’s specific dependency omissions retained in the individual records. Geometric Stacks comparisons concern Algebraic Curves, Moduli of Curves, Morphisms of Schemes, More on Morphisms, More on Morphisms of Stacks, Algebraic Spaces, Properties of Algebraic Spaces, Picard Schemes of Curves, Chow Homology and Chern Classes, Weil Cohomology Theories, Étale Cohomology and Fundamental Groups of Schemes. The remaining placements concern Commutative Algebra, Categories, Functors and Morphisms, Descent, Sites and Sheaves, Smoothing Ring Maps and The Trace Formula; tagged ingredients are distinguished from the complete results built from them.
-
-\begin{proposition}[Globalizing locally uniformly nilpotent derivations]
-\label{proposition-c-sheaf-globalization}
-Let \(X\) be a scheme over \(\mathbb Q\), and let \(D\) be a derivation of the sheaf \(\mathcal O_X\). Suppose each point has an open neighborhood \(V\) and an integer \(r\) such that \(D^r=0\) as an endomorphism of \(\mathcal O_X|_V\). The local finite exponentials glue to an automorphism \(E_D\) of \(X\) inducing the identity on \(X_{\mathrm{red}}\). If \(X\to S\) is a morphism and \(D\) is an \(S\)-derivation, this is an \(S\)-automorphism. If \(D,D'\) satisfy this hypothesis and commute, then \(D+D'\) satisfies it and
-\[E_0=\operatorname{id}_X,\qquad E_{D+D'}=E_D\circ E_{D'}.\]
-Thus addition of commuting derivations corresponds to composition of their exponential automorphisms. Elementwise local nilpotence on the ring of one affine open is a weaker hypothesis and does not imply identity on its reduction.
-\end{proposition}
-
-
-\begin{proof}
-On each such neighborhood, the exponential is an automorphism of sheaves of \(\mathbb Q\)-algebras by Theorem~[C:unipotent], with inverse \(\exp(-D)\). The formulas agree on overlaps, because they are the same finite series with zero terms appended. For any smaller affine open \(W\subset V\), the induced endomorphism \(D_W\) of \(A=\mathcal O_X(W)\) has \(D_W^r=0\). Theorem~[C:differential] gives \(J_{\exp D_W}^r=0\), so the exponential induces the identity on \(A_{\mathrm{red}}\). In particular it preserves every prime ideal and its maps on local rings are local. It therefore defines a scheme automorphism on the identity underlying topological map and acts identically on the reduction. If \(D\) vanishes on the image of \(\mathcal O_S\), every nonconstant exponential term vanishes there as well.
-
-Locally choose bounds \(D^r=0\), \((D')^s=0\). Commutativity and the binomial formula give \((D+D')^{r+s-1}=0\), while multiplication of the finite exponential series gives \(\exp(D+D')=\exp D\,\exp D'\). Pullbacks reverse compositions, but these two pullbacks commute, giving the displayed scheme identity. Finally \(d/dx\) on \(\mathbb Q[x]\) is elementwise locally nilpotent and exponentiates to \(f(x)\mapsto f(x+1)\), a nontrivial automorphism of the reduced affine line. It is not nilpotent with a uniform bound, nor does its exponential define a sheaf automorphism on the identity topological map. This supplies the precise distinction required in scan~044.
-\end{proof}
-
-\section{Henselian comparison, determinants and Grothendieck’s anabelian thesis subjects}
-\label{section-library-0709}
+The size of a fibre is controlled by how components meet the generic fibre. If every component dominates an integral locally Noetherian base, a common lower bound on generic component dimensions persists on each component of every nonempty fibre (Proposition~\ref{proposition-h0a2-1-47}). This removes properness from the observation in ``Notes on connectedness and fibre dimensions, cote 58'', folio 22, by applying Grothendieck and Dieudonné (1966), IV (13.1.1), componentwise. For groups the identity meets the full fibre dimension. Thus Lemma~\ref{more-morphisms-lemma-group-scheme-fibre-dimension-upper-semicontinuous} gives upper semicontinuity, and Lemma~\ref{more-morphisms-lemma-identity-component-open-fibre-dimension} relates local constancy to universal openness along the identity component (Bertin (1970), VI B, Propositions 4.1–4.2).
 
 \noindent
-Results library, Chapter 709. This chapter collects comparison theorems and counterexamples arising from Grothendieck’s thesis subjects, with a final sequence on anabelian compactification and nodal tensors. The henselian closed-point criterion and trait comparison (C:henselian-noetherian-closedpoint-criterion and C:henselian-trait-comparison) use the finite-clopen criterion of Hall and Rydh (2023), while the finite Greenberg and piecewise constructions use Bertapelle and González-Avilés (2022) and Ferrand (2003). The determinant results give graded signs, the precise trace-splitting obstruction, and Tor-independent base change, in relation to Knudsen and Mumford (1976). The coarse and intrinsic compactification theorems (A:polycurve-coarse-compactification and A:intrinsic-anabelian-compactification) use Mochizuki (1999) and the interior reconstruction theorem of Schmidt and Stix (2016). The tensor-log and tangential reconstruction results (A:tensor-log-comparison and A:tangential-anabelian) additionally use Mochizuki (2007), Hoshi and Mochizuki (2012), and the cited June 2026 tangential-functor preprint of Hoshi, Matsumoto, and Nakayama. Primary Stacks comparisons concern More on Morphisms, More on Algebra, Morphisms of Schemes, Derived Categories of Schemes, Resolution of Surfaces, and Simplicial Methods; the tagged results are generally inputs to the broader conclusions. The chapter continues the descent and henselian themes of chapters 0699 and 0702 and leads into the further geometric and equivalence investigations of chapter 0710.
+Constructibility gives another kind of uniformity. On a fixed constructible space a finite alphabet of constructible correspondences with finite periodic loci admits a uniform exponential count in the length of a prescribed word (Lemma~\ref{lemma-d-constructible-periodic-count}, ``Grothendieck's questions on cohomological dimension, Picard schemes, pointed torsors, and fundamental...'', D:constructible-periodic-count). Arithmetic generic-flatness results locate vertical components on a fixed family of cycle parameters. In a proper birational map from normal source to regular target, the degree-one coherent direct image vanishes under the hypotheses of Theorem~\ref{theorem-b-l6-r1-vanishing}. For proper varieties its application to the torsion Picard scheme is recorded separately in Theorem~\ref{theorem-thm-birational} (``Birational invariance and stabilization of Picard schemes, after Grothendieck'', Theorems A and 3.4–3.5).
 
-\begin{lemma}[Piecewise regular maps and constructible graphs]
-\label{lemma-c-piecewise-graph-category}
-\emph{In its source, before it:} An algebraic group in this subsection is a separated reduced finite-type group scheme over \(k\), and is not assumed affine or connected.
-
-Let \(k\) be an algebraically closed field. The category \(\mathcal P_k\) has separated reduced finite-type \(k\)-schemes as objects. A morphism \(X\to Y\) is a map \(X(k)\to Y(k)\) which is induced by a \(k\)-scheme morphism on each member of some finite partition of \(X\) into locally closed reduced subschemes; partitions may be refined into affine strata. Two descriptions are identified when they give the same map of \(k\)-points, equivalently after a common refinement. A graph is constructible when it is the set of \(k\)-points of a constructible subset \(\Gamma\subset X\times_kY\). For the assertion involving all scheme points, use a finite stratification of \(\Gamma\) by locally closed reduced subschemes, with the projection induced by \(X\times_kY\to X\).
-
-A piecewise regular map has constructible graph. Conversely, in
-characteristic zero every map with constructible graph is piecewise regular.
-In arbitrary characteristic, a constructible graph whose projection to the
-source is bijective on all scheme points and induces isomorphisms on their
-residue fields is piecewise isomorphic over the source, and hence defines a
-piecewise regular map. Thus the last graph convention, interpreted on
-finite-type reduced schemes and finite stratifications, gives
-\(\mathcal P_k\).
-\end{lemma}
-
+\section{Families of ample invertible modules}
+\label{section-beside-0fxq}
 
 \noindent
-This is a special case of Lemma \ref{morphisms-lemma-birational-birational}.
+This section stands beside Section~\ref{morphisms-section-families-ample-invertible-modules} of the Stacks project.
 
-\begin{proof}
-The graph of a morphism to a separated scheme is closed in the product of
-its source with the target; a finite union over locally closed source
-strata is constructible. Composition is piecewise regular: refine the
-source strata by the inverse images of strata for the second map, then
-refine these constructible sets into locally closed strata.
-
-For the converse in characteristic zero, use noetherian induction on the
-closure of the source. It suffices to find a dense open regularity locus
-on each irreducible component. Restrict to an irreducible source \(V\) and
-to affine source and target charts meeting the generic graph. The graph
-has one point over each point of its source. The same uniqueness holds
-after algebraically closed field extension: a failure would define a
-nonempty constructible incidence set over \(k\), which would already have a
-\(k\)-point. Consequently the dominant irreducible component of the graph
-closure is generically finite over \(V\) with purely inseparable function
-field extension. There is only one such component, since two dominant
-components would give two points in a geometric generic fibre. In
-characteristic zero its function field is \(k(V)\). A birational morphism
-of varieties is an isomorphism on suitable dense opens. Shrinking further
-puts that open of the graph closure inside the actual graph and excludes
-the images of its remaining strata. Its inverse then supplies the
-required morphism on an open of \(V\). The complement has smaller dimension,
-so induction gives a finite stratification.
-
-Under the stated residue-field condition the same argument works in any
-characteristic: the generic extension is already trivial. Conversely, a
-finite graph stratification by sections identifies each graph stratum
-with its source stratum, so the projection is bijective on all scheme
-points with identical residue fields. The underlying facts about
-radicial maps and birational open isomorphisms are precisely Stacks,
-Lemmas 29.10.2 and 29.51.5 (tags 01S4 and 0BAC)Lemma \ref{morphisms-lemma-universally-injective}, Lemma \ref{morphisms-lemma-birational-birational}.
-\end{proof}
-
-\section{Descent in Grothendieck's cotes 126–133}
-\label{section-library-0699}
-
-\noindent
-Results library, Chapter 699. This chapter studies descent and representability, symmetric-group induction rings, equivariant symmetric forms, and integral crystalline comparisons arising from Grothendieck's cotes 126–133. Part A supplies explicit failures of proposed representability and descent criteria, together with the finite-type, overlap, and polarization hypotheses used in their corrected forms. Part C classifies the induction comparison on regular coherent rings and valuation domains, constructs mixed-characteristic kernel witnesses, and gives the affine special-lambda criterion (C.3.15). Its form classifications distinguish finite effective procedures from inverse-limit descriptions whose stabilization cannot be recognized from arbitrary formal input. Parts B and D treat divided-power torsion and crystalline comparisons, and the fixed part, rank, and height of a pencil of curves, including the reducible-fibre correction. The arguments use Grothendieck's SGA 1 (1971), hermitian transfer of Quebbemann, Scharlau, and Schulte (1979), and the cited field-arithmetic and Grothendieck–Witt results; the chapter extends material organized in the Stacks chapters Commutative Algebra, More on Algebra, Homological Algebra, Schemes, Descent, Groupoid Schemes, Divided Power Algebra, Crystalline Cohomology, and Examples. Chapters 0744 and 0756 develop the symmetric-group lattice comparison further, while chapter 0715 treats related divided-power envelopes.
-
-\begin{lemma}[Flat maps factor through the schematic open interior]
-\label{lemma-a-fpqc-schematic-interior}
-For the defining ideal sheaf \(\mathcal I\) of \(Z\), let \(Z^{\mathrm{oi}}\) denote the union of open subschemes \(U\subseteq T\) on which \(\mathcal I|_U=0\), viewed as an open subscheme of \(T\) contained scheme-theoretically in \(Z\).
-
-Let \(Z\subset T\) be a closed subscheme defined by a locally finitely
-generated ideal sheaf. Every flat morphism \(f:Y\to T\) which factors
-through \(Z\) factors through \(Z^{\mathrm{oi}}\).
-\end{lemma}
-
-
-\noindent
-This is a special case of Lemma \ref{algebra-lemma-local-flat-ff}.
-
-\begin{proof}
-Fix \(y\in Y\) and put \(v=f(y)\). The flat local homomorphism
-\(\mathcal O_{T,v}\to\mathcal O_{Y,y}\) is faithfully flat.
-The image of \(\mathcal I_v\) is zero because \(f\) factors through \(Z\).
-Faithful flatness therefore gives \(\mathcal I_v=0\).
-Choose finitely many local generators of \(\mathcal I\) near \(v\).
-Each generator vanishes on a neighborhood of \(v\), and the intersection
-of these finitely many neighborhoods is an open neighborhood on which
-\(\mathcal I\) is zero. Hence \(v\in Z^{\mathrm{oi}}\).
-This holds for every \(y\), so \(f\) factors through that open subscheme.
-The argument does not assert that an arbitrary flat morphism is open.
-\end{proof}
-
-\begin{lemma}[Quasi-compactness of finite-fibre separated local isomorphisms]
-\label{lemma-a-localiso-qc}
-\textbf{Status: Proved.}~
-A separated local isomorphism \(P\to T\) with finite fibres is
-quasi-compact if \(T\) is noetherian. Here a local isomorphism means
-that every point of \(P\) has an open neighbourhood mapped
-isomorphically onto an open of \(T\).
-\end{lemma}
-
-
-\noindent
-This is a special case of Lemma \ref{topology-lemma-Noetherian-quasi-compact}.
-
-\begin{proof}
-Suppose first that \(T\) is irreducible, with generic point \(\eta\).
-Every such neighbourhood in \(P\) contains a unique point above
-\(\eta\). Two neighbourhoods with the same point above \(\eta\)
-give two sections over the intersection of their images. Their
-equalizer is open because the morphism is a local isomorphism,
-and closed because it is separated. It contains the generic point
-of the irreducible intersection, so it is the entire intersection.
-Thus all neighbourhoods belonging to one generic point glue to
-a single open of \(P\) isomorphic to an open of \(T\). These opens
-are disjoint and cover \(P\). There are finitely many of them since
-the fibre over \(\eta\) is finite. Every open of a noetherian space
-is quasi-compact, proving the claim in this case.
-
-For general \(T\), choose a finite partition into irreducible locally
-closed subschemes. Such a partition exists by noetherian induction
-on closed subsets. The preceding argument makes the inverse image
-of each stratum quasi-compact. Their finitely many underlying
-subspaces cover \(P\), so every open cover of \(P\) has a finite
-subcover. Hence \(P\to T\) is quasi-compact: the same argument applies
-over each affine open of the noetherian \(T\).
-\end{proof}
-
-\section{From Grothendieck's manuscripts (Montpellier archive), cote 100}
-\label{section-library-0180}
-
-\noindent
-Results library, Chapter 180. This chapter collects mathematical assertions from the H037 historical dossier, with the original historical discussion retained in their proofs. The principal results are the curve tests for algebraization in 180.2 and 180.9, the extension theorem with finite normalization in 180.56, and its conditional finite-cover version in 180.67. Supporting results concern polarization loci, proper descent of homomorphisms, geometric quotients, and fixed-rank semiabelian reduction; 180.50–180.53 explain the finite-field and CM arithmetic links. The arguments cite EGA and SGA, Katz (1981), Raynaud (1967/68), de Jong (1998), Ferrand (2003), Rydh (2010), Brion (2015), and Laurent–Schröer (2024). Their Stacks homes include Algebraic and Formal Geometry, Cohomology of Schemes, Descent, Groupoid Schemes, More on Groupoid Schemes, Quotients of Groupoids, Divisors, Limits of Schemes, Morphisms of Schemes, More on Morphisms, More on Algebra, and Commutative Algebra. The chapter continues the descent and representability themes of chapters 177–179; its cited results and some numbered historical assertions are outside the supplied package. The specified-isomorphism conclusion of 180.60 has a recorded counterexample, and the named Hecke-function dependencies of 180.68–180.69 remain explicitly incomplete.
-
-\begin{proposition}[Flat and equidimensional criteria for universal openness]
-\label{proposition-h037-84}
-Flat locally finitely presented morphisms are universally open; the displayed dominant-component constant-fibre-dimension group over a normal noetherian irreducible base is universally open by Chevalley.
-\end{proposition}
-
-
-\noindent\textit{Source.} Stated by Grothendieck in his manuscripts (Montpellier archive), cote 100/022, inverted typescript .18–last; left stated. The run records the statement as known; the proof is the run's.
-
-\begin{proof}
-The live correction from local finite type to local finite
-presentation is the correct arbitrary-base flat criterion:
-a flat locally finitely presented morphism is universally
-open, EGA IV 2.4.6. The subsequent normal noetherian criterion
-is Chevalley's criterion, EGA IV 14.4.4: an equidimensional
-morphism locally of finite type to a geometrically unibranch
-locally noetherian base is universally open. In the page's
-group setting the components dominate the irreducible base
-and the constant geometric fibre dimension gives the required
-equidimensionality. Normality implies geometric unibranchness
-in EGA IV 6.15.1--6.15.2. The finite-presentation correction
-is not silently deleted.
-\end{proof}
-
-\section{From Grothendieck's manuscripts (Montpellier archive), cote 58}
-\label{section-library-0181}
-
-\noindent
-Results library, Chapter 181. This chapter organizes the connectedness, Picard restriction and formal comparison results extracted from Grothendieck’s Montpellier dossiers and subsequent work. The Picard results 181.12–181.27 distinguish geometric point groups, torsion Néron–Severi classes and infinitesimal information; 181.39–181.74 develop formal functions, local depth and neighborhood algebraization. The counterexamples explicitly delimit several historical formulations, while 181.75–181.90 give later geometric consequences and 181.91–181.92 record the separate abelian arithmetic bound and its source audit. The arguments rely principally on Grothendieck’s EGA III (1961–1963), SGA 2 (1968), SGA 6 (1971) and the cited later inputs, including Langer (2011), Deligne (1974) and Tate (1966). Relevant Stacks chapters are Cohomology of Schemes, Local Cohomology, Dualizing Complexes, Algebraic and Formal Geometry, Descent and Fundamental Groups of Schemes; verified tags below often serve as dependencies rather than complete homes. The chapter develops the parafactorial themes of chapter 178, uses the Picard-kernel results of chapter 326 and the surface results of chapter 381, and is complemented by the related dossier entries in chapter 388.
-
-\begin{proposition}[Lower bounds for dimensions of fiber components]
-\label{proposition-h0a2-1-47}
-For a proper finite-type morphism to an integral locally noetherian base with every total-space component dominating, a lower bound d on generic-fibre component dimensions gives the same lower bound on every fibre component.
-\end{proposition}
-
-
-\noindent
-This is a special case of Lemma \ref{morphisms-lemma-openness-bounded-dimension-fibres}.
-
-\noindent\textit{Source.} Stated by Grothendieck in his manuscripts (Montpellier archive), cote 58/023.15–19 (parenthetical dimension assertion) (stated; Undated; cote 58 catalogue: from 1964). The run records the statement as known; the proof is the run's.
-
-\begin{proof}
-Only the numerical component assertion is at issue in this row.
-
-Apply EGA~IV 13.1.1 separately to every irreducible component of \(X\) dominating the integral base. It states that all components of every fiber have dimension at least the generic-fiber dimension. A fiber component of \(X\) is a maximal component among these finitely many closed component fibers, so has the same lower bound. Properness is not needed. EGA~IV 13.1.3 is the related semicontinuity theorem, but 13.1.1 is the exact component-by-component statement used here.
-
-EGA IV.13.1.1; related Chevalley semicontinuity is IV.13.1.3.
-
-High: hypotheses and indicated proof or counterexample checked.
-\end{proof}
-
-\begin{proposition}[The dimension formula over a universally catenary base (special case of Stacks 02JU)]
-\label{proposition-h0a2-1-118}
-For a dominant locally finite-type map of integral locally noetherian schemes with universally catenary base, dim O\_X,x + trdeg\_\{k(y)\}k(x) = dim O\_Y,y + dim X\_eta; at a point closed in the fibre the transcendence term is zero.
-\end{proposition}
-
-
-\noindent
-This is a special case of Lemma \ref{morphisms-lemma-dimension-formula}.
-
-\noindent\textit{Source.} Stated by Grothendieck in his manuscripts (Montpellier archive), cote 58/025.18–22; numerical version (stated; 2026-11-26; explicit version, consequence, or audit in this run). The run records the statement as known; the proof is the run's.
-
-\begin{proof}
-Universal catenarity is an explicit hypothesis of this precise version, not an insertion into the handwritten lemma.
-
-This is exactly EGA~IV 5.6.5, equations (5.6.5.1) and (5.6.5.3), in the supplied source. The equality hypothesis is universal catenarity. At a point closed in a finite-type fiber, its residue field is finite over the base residue field by Zariski's lemma, so its transcendence degree is zero. The formula therefore becomes the display on the page. With an arbitrary locally noetherian base the source gives the inequality in (5.6.5.1); the page's proposed formal-equidimensional reduction has its own unresolved programme row. This computation does not yield the false local connectedness assertion.
-
-EGA IV.5.6.5, equations (5.6.5.1)--(5.6.5.3).
-
-High: hypotheses and indicated proof or counterexample checked.
-\end{proof}
-
-\section{Intersection signs and lifting obstructions for Lefschetz pencils, Fermat motives and Weil classes}
-\label{section-library-0241}
-
-\noindent
-Results library, Chapter 241. The axis of a Lefschetz pencil is the smooth common zero locus of its two generating sections. Results 241.1 and 241.11–241.27 isolate algebraic subspaces of its middle cohomology whose intersection form has the predicted sign; 241.67–241.96 address crystalline obstructions to lifting a surface class on such an axis. Results 241.112–241.140 study the Fermat-quartic projector and explicit Fermat correspondences, while 241.141–241.156 bound degrees of detecting cycles. The scope of each conditional application of the 2026 abelian standard-conjecture preprints is specified in its row. These results extend the Stacks Project chapters on Intersection Theory, Weil Cohomology Theories, Crystalline Cohomology, de Rham Cohomology, Étale Cohomology, Chow Homology, Algebraic and Formal Geometry, Local Cohomology, and their underlying results on morphisms, varieties, sheaf cohomology, deformations and moduli. The Gaussian Weil cycle estimates can also be compared with chapter 233.
-
-\begin{lemma}[Positive polynomial representations in rank two]
-\label{lemma-lemma-ae2bf599}
-Let \(Y\) be an integral projective variety of positive dimension over
-an algebraically closed field of characteristic \(p>0\), and let \(P\) be
-an ample vector bundle of rank two.
-For every nonzero finite-dimensional homogeneous polynomial
-\(\operatorname{GL}_2\)-representation \(R\) of positive degree,
-the associated bundle \(R(P)\) is ample.
-There is no semisimplicity assumption on \(R\).
-\end{lemma}
-
-
-\begin{proof}
-A simple constituent of a homogeneous polynomial representation of
-degree \(d\) has highest weight \((a,b)\) with
-\[a\geq b\geq0,\qquad a+b=d.
-\qquad(\text{A31p.1})\]
-Restriction to the diagonal matrix monoid has weights with
-nonnegative exponents and total degree \(d\); a highest weight is one
-of these weights. Highest-weight classification gives the indicated
-simple constituents. Write
-\[a-b=\sum_{i\geq0}m_i p^i,\qquad 0\leq m_i<p.\]
-The corresponding simple module is
-\[(\det)^b\otimes
-           \bigotimes_{i\geq0}(\operatorname{Sym}^{m_i} k^2)^{[i]},
-\qquad(\text{A31p.2})\]
-where \([i]\) means that the matrix entries in the action are raised
-to their \(p^i\)-th powers.
-
-The rank-two formula has a direct proof.
-For \(m=\sum m_i p^i\), multiplication embeds the tensor product in
-(A31p.2), without its determinant factor, into
-\(\operatorname{Sym}^m k^2\) as the span of
-\[x^{m-j}y^j,\qquad
-       j=\sum j_i p^i,\quad 0\leq j_i\leq m_i.
-\qquad(\text{A31p.3})\]
-The digit monomials are distinct, so the map is injective.
-It is equivariant by the characteristic-\(p\) binomial formula.
-The only vectors fixed by all substitutions \(y\mapsto y+tx\) in
-\(\operatorname{Sym}^m k^2\) are the multiples of \(x^m\):
-on \(x\ne0\) a fixed vector gives a polynomial in \(y/x\) invariant
-under every translation, hence a constant.
-Every nonzero subrepresentation of (A31p.3) has a nonzero fixed
-vector for this unipotent group, and therefore contains \(x^m\).
-The opposite-unipotent orbit of \(x^m\) spans (A31p.3).
-Indeed
-\((1+T)^m=\prod_i(1+T^{p^i})^{m_i}\) shows that its nonzero
-coefficients are exactly the digit monomials in (A31p.3).
-Evaluation at sufficiently many distinct \(t\in k\) extracts every
-coefficient. Thus (A31p.3) is simple, of highest weight \((m,0)\).
-Highest-weight uniqueness proves (A31p.2).
-
-For bundles, the factor with digit \(m_i\) is
-\(\operatorname{Sym}^{m_i}(F_Y^{i*}P)\), with the corresponding
-field twists understood. Finite Frobenius pullback preserves
-ampleness. Positive symmetric powers and the determinant of an
-ample bundle are ample: they are quotients of positive tensor
-powers, and tensor products of ample bundles on projective
-varieties are ample in arbitrary characteristic.
-The latter is Barton's published positive-characteristic theorem.
-At least one of \(b,m_0,m_1,\ldots\) is positive because \(d>0\).
-Consequently each simple constituent in (A31p.2) gives an ample
-bundle. A composition series of \(R\) gives an exact filtration
-by these bundles. Extensions of ample bundles on a projective
-variety are ample, so \(R(P)\) is ample.
-
-Divided powers will be used only as polynomial representations.
-No identification of \(\Gamma^dP\) with \(\operatorname{Sym}^dP\) is
-made, and no claim that every polynomial representation is a
-quotient of a tensor power is needed.
-\end{proof}
-
-\begin{lemma}[Generic ample cokernels on a surface in characteristic $p$]
+\begin{lemma}[Ample generic cokernels on a projective surface]
 \label{lemma-lemma-fd9b8c0c}
 Let \(Y\) be an integral projective surface over an algebraically
 closed field, let \(A\) be very ample, and let \(F_0\) have rank four.
@@ -339,7 +45,6 @@ For all sufficiently large integers \(d\), a nonempty open of maps
 has a locally free ample cokernel of rank two.
 This holds in arbitrary characteristic.
 \end{lemma}
-
 
 \begin{proof}
 We give the algebraic proof, including its amplification step.
@@ -420,34 +125,631 @@ the ample cokernel of the first map, hence is ample.
 We have produced one map (A31p.8) with ample locally free cokernel.
 Openness of ampleness in proper families proves the assertion
 for the full space of maps (A31p.8).
-No separability or characteristic-zero tensor decomposition is used.
+No separability or characteristic-zero tensor decomposition is used. This is the n=f=2 instance of Lazarsfeld, Theorem 6.3.65 (Generic cokernels II); Proposition 6.3.64 and Lemma 6.3.43 give its projective-space inputs. The direct amplification above establishes the arbitrary-characteristic range without an analytic ampleness argument.
 \end{proof}
 
-\section{Degrees, theta norms, and semiregularity in cycle constructions}
-\label{section-library-0195}
+\noindent\textit{Source.} From ``C44\_POS: primitive signs, special axes, and the 1964 programme'', A31p, Lemma “Generic ample cokernels on a surface in characteristic p”, equations (A31p.8)–(A31p.11). Check in the integration pass: used and rechecked in this run.
+
+\section{Constructible sets}
+\label{section-beside-054h}
 
 \noindent
-Results library, Chapter 195. This chapter connects the degree and theta-norm calculations of Chapters 193–194 with semiregularity tests for cycle and derived-category constructions on abelian varieties. The early results describe full trace maps, their transport through Fourier–Mukai equivalences and finite actions, while 195.19–195.20 test the specified ideal-sheaf and partial-normalization seeds. Results 195.22–195.37 compute balanced real-multiplication characters, obstruction dimensions and integral rank restrictions; 195.38–195.42 give the center-cover, Azumaya and Morita constructions that extend those restrictions to coherent mixed finite actions. The proofs use the stated Buchweitz–Flenner, Markman and Hochschild–Kostant–Rosenberg inputs, and the Brauer-group calculation of Orr–Skorobogatov–Valloni–Zarhin identified by arXiv:2007.05473v3; unavailable bibliographic details remain explicitly recorded in the unit references. The chapter extends the Stacks treatments of Derived Categories of Varieties, Duality for Schemes, Descent, Étale Cohomology, Brauer groups, and Chow Homology and Chern Classes by applying their trace, duality, descent and module constructions to the specified cycle characters. Chapters 196–197 continue the Gaussian-eightfold construction questions.
+This section stands beside Section~\ref{morphisms-section-constructible} of the Stacks project.
 
-\begin{proposition}[Source covers preserve periods and multiply the cycle]
-\label{proposition-prop-semireg-cover-domain}
-The four-map surface construction used here consists of a smooth compact congruence quotient \(Y\) of the complex two-ball, four maps \(h_i:Y\to B_i\) to labelled CM abelian varieties, and holomorphic Betti eigenforms \(\alpha_i\) such that \(\int_Y h_1^*\alpha_1\wedge h_2^*\alpha_2\wedge\overline{h_3^*\alpha_3\wedge h_4^*\alpha_4}\ne0\). Let \(f=(h_1,h_2,h_3,h_4):Y\to A=\prod_iB_i\) be the resulting morphism after clearing the rational homomorphism denominators.
+\begin{lemma}[Piecewise regular maps and constructible graphs]
+\label{lemma-c-piecewise-graph-category}
+Let \(k\) be an algebraically closed field. The category \(\mathcal P_k\) has separated reduced finite-type \(k\)-schemes as objects. A morphism \(X\to Y\) is a map \(X(k)\to Y(k)\) which is induced by a \(k\)-scheme morphism on each member of some finite partition of \(X\) into locally closed reduced subschemes; partitions may be refined into affine strata. Two descriptions are identified when they give the same map of \(k\)-points, equivalently after a common refinement. A graph is constructible when it is the set of \(k\)-points of a constructible subset \(\Gamma\subset X\times_kY\). For the assertion involving all scheme points, use a finite stratification of \(\Gamma\) by locally closed reduced subschemes, with the projection induced by \(X\times_kY\to X\).
 
-For this surface morphism \(f\), if \(\pi:Y'\to Y\) is a connected finite
-étale cover of degree \(d>1\), the pulled-back maps still satisfy its
-nonzero-period criterion, but \(f\pi\) is not a closed immersion.
-Moreover \((f\pi)_*[Y']=d f_*[Y]\).
-\end{proposition}
-
+A piecewise regular map has constructible graph. Conversely, in
+characteristic zero every map with constructible graph is piecewise regular.
+In arbitrary characteristic, a constructible graph whose projection to the
+source is bijective on all scheme points and induces isomorphisms on their
+residue fields is piecewise isomorphic over the source, and hence defines a
+piecewise regular map. Thus the last graph convention, interpreted on
+finite-type reduced schemes and finite stratifications, gives
+\(\mathcal P_k\).
+\end{lemma}
 
 \begin{proof}
-Pullback preserves rational Hodge maps and multiplies the integral of
-a top-degree class by \(d\). Every geometric point of \(Y\) has \(d\) distinct
-preimages with the same image under \(f\pi\), so this morphism is not
-injective on geometric points. The last assertion is the proper
-pushforward formula for a finite map. The deeper principal covers
-used here are explicitly permitted in 032, Corollary~6.7 and \S{}7.
+The graph of a morphism to a separated scheme is closed in the product of
+its source with the target; a finite union over locally closed source
+strata is constructible. Composition is piecewise regular: refine the
+source strata by the inverse images of strata for the second map, then
+refine these constructible sets into locally closed strata.
+
+For the converse in characteristic zero, use noetherian induction on the
+closure of the source. It suffices to find a dense open regularity locus
+on each irreducible component. Restrict to an irreducible source \(V\) and
+to affine source and target charts meeting the generic graph. The graph
+has one point over each point of its source. The same uniqueness holds
+after algebraically closed field extension: a failure would define a
+nonempty constructible incidence set over \(k\), which would already have a
+\(k\)-point. Consequently the dominant irreducible component of the graph
+closure is generically finite over \(V\) with purely inseparable function
+field extension. There is only one such component, since two dominant
+components would give two points in a geometric generic fibre. In
+characteristic zero its function field is \(k(V)\). A birational morphism
+of varieties is an isomorphism on suitable dense opens. Shrinking further
+puts that open of the graph closure inside the actual graph and excludes
+the images of its remaining strata. Its inverse then supplies the
+required morphism on an open of \(V\). The complement has smaller dimension,
+so induction gives a finite stratification.
+
+Under the stated residue-field condition the same argument works in any
+characteristic: the generic extension is already trivial. Conversely, a
+finite graph stratification by sections identifies each graph stratum
+with its source stratum, so the projection is bijective on all scheme
+points with identical residue fields. The underlying facts about
+radicial maps and birational open isomorphisms are precisely Stacks,
+Lemmas 29.10.2 and 29.51.5 (tags 01S4 and 0BAC).
 \end{proof}
+
+\noindent\textit{Source.} From ``Grothendieck's conformal surgery, thesis questions, and algebra Verification of cotes 66, 67, and 68'', Lemma 8.47, pp. 96–97, constructible graphs. Check in the integration pass: used and rechecked in this run.
+
+\begin{lemma}[Effective constructible quotients]
+\label{lemma-d-effective-constructible-quotient}
+Let \(k\) be algebraically closed, let \(T\) be a constructible set
+of finite type over \(k\), and let \(\mathcal R\subset T\times T\)
+be a constructible equivalence relation. There is a constructible
+set \(Q\) and a constructible surjection \(c:T\to Q\) whose fibres
+are exactly the equivalence classes. A constructible relation
+on \(T\) inducing a partially defined single-valued operation on
+classes descends to a partial function on \(Q\) with constructible
+graph. The ground field need not be algebraic over a finite field. All finite-arity constructible operations compatible with the equivalence relation descend simultaneously. Over an arbitrary ground field the resulting quotient and operations may be interpreted geometrically on every algebraically closed extension.
+\end{lemma}
+
+\begin{proof}
+The effective quotient assertion is
+[Beke2011FixedRankB, Theorem 2; constructive proof by Proposition 3.1, pp.~10--11]. Its scope is the constructible category over
+an arbitrary field; the finite-field hypothesis in that paper's
+zeta-function applications is not a hypothesis of the quotient
+theorem. One concrete construction chooses, uniformly in each
+nonempty constructible fibre, a nonempty finite subset of bounded
+cardinality, with equal fibres receiving equal subsets. Induction
+on the number of affine coordinates gives such a choice. Encoding
+an unordered finite tuple by symmetric polynomial invariants
+then distinguishes the disjoint equivalence classes.
+For the last assertion, the image of the given relation under
+\(c\times c\) is constructible by Chevalley's theorem. By the
+assumed compatibility and uniqueness it is the graph of the
+desired partial function. For an operation of arity \(j\) take its constructible graph in \(T^j\times T\) and apply the product quotient \(c^{j+1}\). Chevalley gives a constructible image and compatibility says exactly that it is single valued on its domain. Do this for every given operation using the same quotient. Theorem 2 of Beke is stated in the constructible category over arbitrary ground fields, where geometrically defined classes are tested on algebraically closed extensions.
+\end{proof}
+
+\noindent\textit{Source.} From ``Grothendieck's questions on cohomological dimension, Picard schemes, pointed torsors, and fundamental...'', parts/B/post09\_reconstruction/D\_fixed\_rank\_constructible\_B.tex, D:effective-constructible-quotient, lines 5–33. Check in the integration pass: independent re-proof.
+
+\begin{lemma}[Exponential counts for constructible periodic points]
+\label{lemma-d-constructible-periodic-count}
+Let \(Q\) be a constructible set over an algebraically closed field
+\(k\), and let \(\Phi\) be a partially defined function on \(Q(k)\)
+with constructible graph. Suppose that the set of points with a
+defined \(f\)-step orbit returning to the initial point is finite
+for each \(f\geq1\). There is a constant \(A\geq1\), depending on
+this one graph, such that
+\[\#\operatorname{Fix}(\Phi^f)\leq A^f\qquad(f\geq1).
+ \qquad(\text{F1})\]
+No finite field of definition is required. More generally take finitely many constructible binary correspondences on the same affine constructible realization. For a cyclic word \(h_1\cdots h_f\) in these correspondences, if its locus of marked geometric cycles is finite, its cardinality is at most \(\prod_{j=1}^f L_{h_j}D_{h_j}^{s_{h_j}+1}\), using the respective numbers of pieces, equations and degree bounds as in the proof. These bounds are independent of the length and of the word.
+\end{lemma}
+
+\begin{proof}
+A constructible set has a finite disjoint partition by affine
+locally closed sets. Adding finitely many coordinate tags embeds
+it, in the constructible category, in one affine space
+\(\mathbb A^a_k\). Write the graph as a union of \(L\) basic locally
+closed pieces
+\[\Gamma_i=\{(x,y):
+ F_{i1}(x,y)=\cdots=F_{is_i}(x,y)=0,\quad g_i(x,y)\ne0\}.\]
+The finite products of the inequalities defining a piece may be
+used for \(g_i\). Choose \(s\geq s_i\) and \(D\geq1\) bounding all
+degrees, including those of \(u g_i-1\).
+For a word \(\boldsymbol i=(i_0,\ldots,i_{f-1})\), impose the
+closed affine equations
+\[F_{i_jb}(x_j,x_{j+1})=0,\qquad
+ u_jg_{i_j}(x_j,x_{j+1})=1,\qquad x_f=x_0.\]
+Use only the \(f\) variables \(x_0,\ldots,x_{f-1}\), so the last
+equality is substituted rather than introducing more coordinates.
+There are at most \((s+1)f\) equations of degree at most \(D\).
+A solution is determined by \(x_0\): single-valuedness determines
+each successive \(x_j\), and every \(u_j\) is uniquely determined.
+The word scheme therefore has finitely many geometric points and
+is zero-dimensional.
+
+For clarity, the degree estimate needs no elimination of an
+iterated graph. Intersect affine space successively with the
+displayed equations. If an irreducible component is contained
+in the next hypersurface, retain its degree. Otherwise the
+hypersurface degree formula bounds the sum of the degrees of the
+new components by \(D\) times its old degree. This formula follows
+by projective closure and the exact sequence for multiplication
+by a homogeneous equation, or directly from Hilbert polynomials.
+Thus the word scheme has at most \(D^{(s+1)f}\) geometric points.
+Summing over its \(L^f\) possible words gives (F1) with
+\(A=LD^{s+1}\). A point may occur in several words, which only
+increases this upper bound. Partiality causes no change:
+a cycle solution uses only points where the next arrow is defined. Choose a basic graph piece for each position of the word and impose the same equations and invertibility variables. Each marked cycle with its positions fixed determines all the invertibility variables within a fixed piece word, regardless of how many next arrows a point admits. The finiteness assumption on the full marked-cycle locus therefore implies that the affine solution schemes are zero-dimensional. Intersect their equations successively: each retained component costs factor at most one, and each proper hypersurface intersection costs the degree of that particular equation. This gives \(\prod D_{h_j}^{s_{h_j}+1}\) points per choice. Sum over the \(\prod L_{h_j}\) choices. For a partial function the marked cycle is determined by its initial point.
+\end{proof}
+
+\noindent\textit{Source.} Sharpens a result of ``Grothendieck's questions on cohomological dimension, Picard schemes, pointed torsors, and fundamental...'', parts/B/post09\_reconstruction/D\_fixed\_rank\_constructible\_B.tex, D:constructible-periodic-count, lines 35–90. Check in the integration pass: independent re-proof.
+
+\section{Flat closed immersions}
+\label{section-beside-04pv}
+
+\noindent
+This section stands beside Section~\ref{morphisms-section-flat-closed-immersions} of the Stacks project.
+
+\begin{lemma}[Local injectivity and the schematic open interior of a closed subscheme]
+\label{lemma-a-fpqc-schematic-interior}
+Let Z\ensuremath{\subset}T have a quasi-coherent ideal I of finite type. Write U for the largest open of T on which I vanishes. Every f:Y\ensuremath{\to}T factoring through Z, for which O\_{T,f(y)}\ensuremath{\to}O\_{Y,y} is injective at each y, factors uniquely through U. This includes every flat f through Z. The finite-type ideal hypothesis cannot be removed even for a flat map.
+\end{lemma}
+
+\begin{proof}
+At t=f(y), the image of I\_t vanishes in O\_{Y,y}, so injectivity kills I\_t. Finitely many local generators then vanish on a common neighbourhood of t. The image of Y lies in U, giving unique factorization through this open immersion. For a flat map the local ring map is faithfully flat and injective (Stacks 00HR). For the boundary case take the ring A of eventually constant sequences over a field k, I its finite-support ideal, and t the kernel of evaluation at infinity. The evaluation A\ensuremath{\to}k is localization at t: an eventually nonzero constant sequence is invertible there, and any finite-support element is killed by the idempotent supported on the complementary cofinite set. Hence Spec k\ensuremath{\to}Spec A is flat and factors through V(I). Every basic neighbourhood D(g) of t includes some coordinate point because g is nonzero eventually. At each such point a coordinate idempotent of I is 1. Thus no open neighbourhood of t carries the zero ideal.
+\end{proof}
+
+\noindent\textit{Source.} Sharpens a result of ``Research on Grothendieck’s Descentes, cotes 126–133'', Lemma 1.24, p. 23, flat factorization through the schematic open interior. Check in the integration pass: independent re-proof.
+
+\section{Generic flatness}
+\label{section-beside-0529}
+
+\noindent
+This section stands beside Section~\ref{morphisms-section-generic-flatness} of the Stacks project.
+
+\begin{proposition}[The vertical-component primes of a fixed cycle parameter scheme]
+\label{proposition-prop-exact-exceptional}
+Let \(L\) be a number field, \(R=\mathcal O_L[1/b]\) with \(b\ne0\), and let \(X/R\) be a fixed smooth projective model with an ample line bundle. Let \(\mathcal{H}_D/R\) be the projective parameter space for pairs of effective cycles of degree at most \(D\), with universal classes, and cover it by the explicitly presented affine charts \(\operatorname{Spec}B_j\). Here \(\operatorname{Min}(B_j)\) is the set of minimal prime ideals, and a vertical irreducible component has image a closed point of \(\operatorname{Spec}R\).
+
+For this fixed arithmetic parameter space, write
+\(\mathcal{H}_D=\bigcup_j\operatorname{Spec}B_j\) and set
+\[\mathcal E_D^{\rm vert}
+ =\left\{\mathfrak p\ne0:\ \mathfrak p=
+           \mathfrak q\cap R\text{ for some }
+           \mathfrak q\in\operatorname{Min}(B_j),
+           \ \mathfrak q\cap R\ne0\right\}.\]
+This is precisely the set of places supporting a vertical
+irreducible component of \(\mathcal{H}_D\).
+Together with the bad-model places it is the component
+exceptional set used in the fixed-fibre lifting criterion.
+It is finite and computable by primary decomposition of the
+chart ideals and contraction to the number ring.
+It is contained in the support of every valid flatness
+denominator in the preceding flatness-denominator lemma.
+\end{proposition}
+
+\begin{proof}
+Irreducible components of an affine noetherian scheme are the
+closed sets of its minimal prime ideals. A component is
+vertical over a Dedekind base exactly when the contraction of
+its generic prime is a nonzero prime of the base. Every global
+component meets at least one chart, and its intersection with
+that chart is a component there. This proves the formula
+and finiteness. Primary decomposition and elimination over
+the explicitly presented number ring compute these
+contractions. After inversion of a flatness denominator,
+flatness over the integral base excludes a vertical component:
+a nonzero base element is then a nonzerodivisor on every chart.
+This proves the containment. {[}lit:HodgeEffectiveOnePrime, Proposition 8.2, pp. 24--25.{]}
+\end{proof}
+
+\noindent\textit{Source.} From ``An effective one-prime criterion for Weil classes over Q(i) and Q(\ensuremath{\omega})'', Proposition 8.2, pp. 24–25. Check in the integration pass: independent re-proof.
+
+\begin{proposition}[Computing generic flatness over a number ring on a finite affine cover]
+\label{proposition-prop-r44}
+The ring \(\mathcal O_K\) is the full ring of integers of the specified number field. For the bounded-cycle application, \(\mathcal Q_D\) is the projective bounded-degree parameter space of effective integral surface cycles of polarization degree at most \(D\), and \(\mathcal H_D=\mathcal Q_D\times\mathcal Q_D\) parametrizes pairs; these are constructed explicitly in the next result. The integer \(b_D\) excludes the residue characteristics of the chosen bad fibres in the source's one-prime criterion.
+
+Let \(R=\mathcal O_K[1/b_0]\), where \(K\) is an explicitly presented number
+field and \(b_0\) is a positive integer. Given a finite affine cover and
+equations for a finite-type \(R\)-scheme \(Y\), one can compute a positive
+integer \(b\) such that \(Y_{R[1/b]}\) is flat over \(R[1/b]\).
+
+In particular, apply this algorithm to the bounded cycle parameter space
+constructed from equations for the individual cycle parameter space and its square. The resulting \(b\), enlarged
+by \(b_0\) and the chosen coefficient characteristic, is a valid
+exceptional integer \(b_D\) for the fixed-fibre arithmetic component-lifting criterion. It depends on the arithmetic model,
+polarization and degree bound \(D\), and not on the target class or its
+multiplier.
+\end{proposition}
+
+\begin{proof}
+For each affine chart, take a presentation
+\[R[x_1,\ldots,x_s]/I,\qquad I=(f_1,\ldots,f_a).\]
+Fix a monomial order. Compute a monic Gröbner basis
+\(G=\{g_1,\ldots,g_c\}\) of \(I_K\subset K[x_1,\ldots,x_s]\),
+recording polynomial expressions
+\[g_i=\sum_j u_{ij}f_j,\qquad
+ f_j=\sum_i v_{ji}g_i\]
+over \(K\). A standard basis algorithm tracks the first expressions,
+and polynomial division supplies the second. All lists are finite.
+This is the usual effective polynomial-ideal computation; the
+monic standard-basis formalism over coefficient rings is discussed
+in {[}lit:HaimanSturmfels2004, \S{}3, Definitions 3.8--3.10 and Propositions 3.11--3.13{]}.
+
+Use an integral basis of \(\mathcal O_K\) to clear the coefficients of
+the \(g_i,u_{ij},v_{ji}\) by a positive rational integer \(b_Y\).
+Over \(R'=R[1/b_Y]\) the two displayed identities remain valid and
+\(I_{R'}=(G)\). Division by the monic \(G\) expresses every polynomial
+over \(R'\) as an \(R'\)-linear combination of standard monomials,
+modulo \(I_{R'}\). Those monomials are independent over \(R'\):
+any relation would become a relation between the standard monomials
+over the fraction field \(K\), where they form a basis. Since
+\(R'\hookrightarrow K\) is injective, every coefficient in the relation
+is zero. Hence \(R'[x]/I_{R'}\) is a free, possibly infinite-rank,
+\(R'\)-module, and in particular is flat.
+
+The generic empty-chart case is included: if \(I_K=(1)\), the recorded
+expression for \(1\) makes the localized chart empty. If \(I_K=(0)\),
+the empty standard basis gives the polynomial algebra and no additional
+denominator is needed.
+
+Take the product of the finitely many integers \(b_Y\) obtained from the
+charts. Flatness is local on the source, so this product works for \(Y\).
+One may apply the construction either to the pair space
+\(\mathcal H_D\) or to its individual-cycle factor \(\mathcal Q_D\);
+in the latter case its self-product is flat as well, by base change
+and composition of flat morphisms. The arithmetic component-lifting criterion now applies at the unexcluded places. The algorithm has made no reference to a class
+condition or a positive integer multiplier. {[}lit:GhostsArchive, Proposition 14.1 (R44), pp. 58--59; Proposition 13.1 for the bounded parameter space.{]}
+\end{proof}
+
+\noindent\textit{Source.} From ``GHOSTS: bounded cycle complexity, CM transport, and an exact Eisenstein Weil-class calculation'', Proposition 14.1 (R44), pp. 58–59; Proposition 13.1 for the bounded parameter space. Check in the integration pass: independent re-proof.
+
+\section{Morphisms and dimensions of fibres}
+\label{section-beside-02fw}
+
+\noindent
+This section stands beside Section~\ref{morphisms-section-dimension-fibres} of the Stacks project.
+
+\begin{proposition}[The minimum generic component dimension is a lower bound in every nonempty fibre]
+\label{proposition-h0a2-1-47}
+Let f:X\ensuremath{\to}Y be a finite-type morphism to an integral locally Noetherian scheme Y. Suppose all irreducible components of X dominate Y and all irreducible components of the generic fibre have dimension \ensuremath{\geq}d. Then every irreducible component of every nonempty fibre has dimension \ensuremath{\geq}d. This includes the proper case. No unibranchness hypothesis is required.
+\end{proposition}
+
+\begin{proof}
+Grothendieck's cote 58, image 023 (footer 22), lines 15--19, treats the dimension assertion parenthetically and separates it from the connectivity assertion using unibranchness. For the precise numerical formulation, apply EGA IV (13.1.1) to the reduced irreducible components of X after restricting to an affine neighbourhood in the base. Here X is Noetherian on the inverse image, so there are only finitely many components. Their generic fibres have the corresponding generic dimensions, and (13.1.1) bounds the dimension of each component of each nonempty component fibre. An irreducible component of the union of these finitely many closed fibres is an irreducible component of at least one of them, proving the bound. This argument is the integration run's passage from the irreducible lemma to several components.
+\end{proof}
+
+\noindent\textit{Source.} Sharpens a result of ``Notes on connectedness and fibre dimensions, cote 58'', PDF image 023, lines 15–19 (footer 22), dimension assertion in parentheses. Check in the integration pass: independent re-proof.
+
+\section{Sheaf of differentials of a morphism}
+\label{section-beside-01um}
+
+\noindent
+This section stands beside Section~\ref{morphisms-section-sheaf-differentials} of the Stacks project.
+
+\begin{proposition}[Exponentiating a locally uniformly nilpotent derivation of a scheme]
+\label{proposition-c-sheaf-globalization}
+Let \(X\) be a scheme over \(\mathbb Q\), and let \(D\) be a derivation of the sheaf \(\mathcal O_X\). Suppose each point has an open neighborhood \(V\) and an integer \(r\) such that \(D^r=0\) as an endomorphism of \(\mathcal O_X|_V\). The local finite exponentials glue to an automorphism \(E_D\) of \(X\) inducing the identity on \(X_{\mathrm{red}}\). If \(X\to S\) is a morphism and \(D\) is an \(S\)-derivation, this is an \(S\)-automorphism. If \(D,D'\) satisfy this hypothesis and commute, then \(D+D'\) satisfies it and
+\[E_0=\operatorname{id}_X,\qquad E_{D+D'}=E_D\circ E_{D'}.\]
+Thus addition of commuting derivations corresponds to composition of their exponential automorphisms. Elementwise local nilpotence on the ring of one affine open is a weaker hypothesis and does not imply identity on its reduction.
+\end{proposition}
+
+\begin{proof}
+On each such neighborhood, the exponential is an automorphism of sheaves of \(\mathbb Q\)-algebras by AS 00MJ, with inverse \(\exp(-D)\). The formulas agree on overlaps, because they are the same finite series with zero terms appended. For any smaller affine open \(W\subset V\), the induced endomorphism \(D_W\) of \(A=\mathcal O_X(W)\) has \(D_W^r=0\). AS 00ML gives \(J_{\exp D_W}^r=0\), so the exponential induces the identity on \(A_{\mathrm{red}}\). In particular it preserves every prime ideal and its maps on local rings are local. It therefore defines a scheme automorphism on the identity underlying topological map and acts identically on the reduction. If \(D\) vanishes on the image of \(\mathcal O_S\), every nonconstant exponential term vanishes there as well.
+
+Locally choose bounds \(D^r=0\), \((D')^s=0\). Commutativity and the binomial formula give \((D+D')^{r+s-1}=0\), while multiplication of the finite exponential series gives \(\exp(D+D')=\exp D\,\exp D'\). Pullbacks reverse compositions, but these two pullbacks commute, giving the displayed scheme identity. Finally \(d/dx\) on \(\mathbb Q[x]\) is elementwise locally nilpotent and exponentiates to \(f(x)\mapsto f(x+1)\), a nontrivial automorphism of the reduced affine line. It is not nilpotent with a uniform bound, nor does its exponential define a sheaf automorphism on the identity topological map. This supplies the precise distinction required in the local-uniform formulation in the cited primary source.
+\end{proof}
+
+\noindent\textit{Source.} From ``Grothendieck's conformal surgery, thesis questions, and algebra Verification of cotes 66, 67, and 68'', Proposition 9.15, p. 147; local uniform versus sectionwise nilpotence. Check in the integration pass: used and rechecked in this run.
+
+\section{Projective morphisms}
+\label{section-beside-01w7}
+
+\noindent
+This section stands beside Section~\ref{morphisms-section-projective} of the Stacks project.
+
+\begin{lemma}[Deciding projective points over effective henselian valued fields]
+\label{lemma-c-henselian-projective-decisions}
+Let \(F\) be a countable henselian discretely valued field, with
+decidable exact finite names, equality and arithmetic, a computable normalized
+valuation \(v:F^\times\to\mathbf Z\), a supplied uniformizer \(\pi\),
+and a supplied finite residue field with computable residue map and
+lifts. Let \(\widehat F\) be its completion.
+There is an ordinary terminating decision for \(X(F)\ne\emptyset\)
+for every explicitly presented smooth projective \(F\)-scheme \(X\).
+A positive answer constructs an exact point.
+If \(\widehat F/F\) is regular, the same assertion holds for every
+explicit projective \(F\)-scheme, without smoothness or reducedness.
+No bound for the running time or necessary congruence precision is asserted.
+\end{lemma}
+
+\begin{proof}
+Write \(\mathcal O=\{0\}\cup\{a:v(a)\ge0\}\).
+The supplied residue lifts give complete representatives
+\[\sum_{i=0}^{N-1}\widetilde a_i\pi^i,
+ \qquad a_i\in\kappa,
+ \qquad\hbox{for }\mathcal O/\pi^N\mathcal O.
+                                                               \qquad(\text{C.3.HP1})\]
+To reduce an integral element, successively take its residue,
+subtract its supplied lift and divide by \(\pi\).
+Thus each finite quotient and every polynomial congruence in it
+are computable; a coefficient-field section is unnecessary.
+
+We first verify the required point reflection.
+For a smooth \(F\)-scheme, a point over \(\widehat F\) lies in an
+affine chart on which a finite list of equations has a nonzero
+Jacobian minor and generates the ideal locally.
+These are the usual local coordinates for smoothness.
+Approximate its free coordinates and its dependent coordinates
+by elements of \(F\), keeping the minor and the chart denominator
+nonzero. After rescaling variables and equations, all coordinates
+and polynomial coefficients used in the implicit equation are integral.
+Let \(f\) be the square system in the dependent coordinates,
+\(a\) its sufficiently close approximation, \(M=f'(a)\) and
+\(d=\det M\ne0\). For any chosen large \(s\), put \(\delta=d\pi^s\).
+Taylor expansion gives
+\[f(a+\delta Z)=f(a)+\delta MZ+\delta^2Q(Z),
+ \qquad Q\in (Z)^2\mathcal O[Z]^c.\]
+Multiplying by \(\operatorname{adj}(M)/(\delta d)\) yields
+\[\frac{\operatorname{adj}(M)f(a)}{d^2\pi^s}
+       +Z+\pi^s\operatorname{adj}(M)Q(Z)=0.             \qquad(\text{C.3.HP2})\]
+By taking \(a\) sufficiently close, the constant vector is in the
+maximal ideal. The Jacobian at zero is the identity.
+The multivariable simple-root Hensel lemma gives a solution in
+that maximal ideal. The correction \(\delta Z\) can be made as
+small as prescribed by \(s\), so the resulting exact \(F\)-point
+remains in the chosen chart and satisfies all its original equations.
+This is the polynomial Hensel lemma for a henselian local ring,
+as stated in the multivariate Hensel lemma (the elementary étale lifting characterization of a henselian local ring); the scaling argument above gives the
+nonunit-Jacobian form needed here. Hence
+\[X(\widehat F)\ne\emptyset\quad\Longrightarrow\quad
+ X(F)\ne\emptyset
+                                                               \qquad(\text{C.3.HP3})\]
+for smooth \(X\). If \(\widehat F/F\) is regular, Jarden {[}lit:JardenHens1994, Lemma 2.3, pp. 6--7{]} proves that \(F\) is existentially closed in
+\(\widehat F\). Apply that statement to an affine chart of a
+projective point, including the inverse of its nonzero chart
+coordinate. It proves (C.3.HP3) for arbitrary projective schemes.
+
+Embed the given scheme in \(\mathbf P_F^m\) using its supplied
+homogeneous equations. Multiply each equation by a power of
+\(\pi\) to make its coefficients integral.
+In the positive search enumerate all exact vectors of \(F^{m+1}\)
+with one designated coordinate equal to one, and test every
+equation. These charts enumerate all projective \(F\)-points.
+
+In the negative search, for \(N=1,2,\ldots\), exhaust the finite
+set of vectors in \((\mathcal O/\pi^N)^{m+1}\) having at least
+one unit coordinate, and retain those satisfying every equation.
+An empty level proves that no point exists even over \(\widehat F\).
+Conversely, if every level is nonempty, reduction makes these
+finite sets into a finitely branching tree with vertices at every
+depth. An infinite branch gives a compatible primitive vector
+in \(\widehat{\mathcal O}^{m+1}\). Polynomial continuity and
+separatedness show that it satisfies every equation, and its
+unit coordinate makes it a projective point over \(\widehat F\).
+By (C.3.HP3) an exact \(F\)-point then exists.
+
+Dovetail the two searches in finite steps. If a point exists
+the positive search terminates. If none exists, point reflection
+and the preceding compactness argument force an empty finite
+congruence level, so the negative search terminates.
+Both answers are correct and one necessarily occurs.
+The zero-dimensional and empty-scheme cases use the same argument. {[}lit:SA17Archive, Lemma 3.164, pp. 247--248, finite projective-point decisions.{]}
+\end{proof}
+
+\noindent\textit{Source.} From ``Research on Grothendieck’s Descentes, cotes 126–133'', Lemma 3.164, pp. 247–248, finite projective-point decisions. Check in the integration pass: independent re-proof.
+
+\section{Finite locally free morphisms}
+\label{section-beside-02k9}
+
+\noindent
+This section stands beside Section~\ref{morphisms-section-finite-locally-free} of the Stacks project.
+
+\begin{lemma}[A finite flat multisection over a semilocal base]
+\label{lemma-lem-semilocal-multisection}
+Let \(R\) be a noetherian semilocal ring. Let \(Y\to\operatorname{Spec}R\) be projective,
+smooth and surjective, of pure relative dimension \(d\).
+There is a closed subscheme \(Z\subset Y\) that is finite locally free
+and surjective over \(\operatorname{Spec}R\). More generally, let \(Y\to S\) be flat, finitely presented and projective over any affine scheme, with every fibre of the same dimension \(d\ge0\) and Cohen--Macaulay. A finitely presented closed subscheme \(C\subset Y\) finite over \(S\) can be included in the finite locally free surjective multisection. If \(Y/S\) is a local complete intersection, the multisection can be chosen so as well.
+\end{lemma}
+
+\begin{proof}
+For \(d=0\) take \(Z=Y\). Suppose \(d>0\), and choose a very ample line
+bundle \(L\) on \(Y\). Write \(\mathfrak m_1,\ldots,\mathfrak m_r\) for the
+maximal ideals of \(R\) and \(Y_i\) for the corresponding fibres.
+Graded Noether normalization on each \(Y_i\) supplies \(d\) homogeneous
+sections of positive powers of \(L_i\) whose common zero scheme is
+nonempty and zero-dimensional: take \(d\) of the \(d+1\) homogeneous
+parameters of a finite map to \(\mathbf P^d_{\kappa(\mathfrak m_i)}\).
+This construction works over finite residue fields as well.
+Taking powers puts all the sections in a common degree without
+changing their common zero sets.
+
+Set \(I=\bigcap_i\mathfrak m_i\). For sufficiently large \(n\), Serre
+vanishing gives
+\[H^1(Y,I\mathcal O_Y\otimes L^n)=0.\]
+After taking further common powers, the chosen sections on the disjoint
+union of the \(Y_i\) therefore lift to \(d\) sections of \(L^n\) on \(Y\).
+Let \(Z\) be their common zero scheme. It is projective, and its closed
+fibres are nonempty and zero-dimensional.
+
+The locus where a fibre of \(Z\to\operatorname{Spec}R\) has positive local dimension
+is closed in \(Z\) by [EGA, IV$_3$, 13.1.3]. Its image is closed
+by properness and contains no closed point of \(\operatorname{Spec}R\), so is empty.
+Thus \(Z\to\operatorname{Spec}R\) is proper and quasi-finite, hence finite.
+
+At each point above a maximal ideal of \(R\), the chosen fibre sections
+form a system of parameters in a regular local ring of dimension \(d\).
+They form a regular sequence. Since \(Y\) is \(R\)-flat, the fibrewise
+regular-sequence criterion [EGA, IV$_3$, 11.3.8] makes \(Z\) flat
+at those points. The flat locus is open in \(Z\). The image of its
+closed complement under the finite map to \(\operatorname{Spec}R\) avoids every
+closed point, so that complement is empty. Therefore \(Z\) is finite
+locally free over \(R\). Its closed fibres are nonempty, and its rank
+is locally constant; the map is consequently surjective. In the semilocal proof the local complete intersection at the closed fibres is already ensured by the system of parameters in a Cohen--Macaulay local ring. For the asserted generality use Gabber--Liu--Lorenzini, Theorem 6.3(2),(3). Its hypersurface avoidance theorem with base locus \(C\) produces successive relative effective Cartier cuts on positive-dimensional fibre pieces, preserving flatness, the Cohen--Macaulay property and the prescribed closed subscheme. The union with the open-and-closed zero-dimensional piece is finite flat of finite presentation, hence finite locally free; the construction meets every fibre. Flat relative Cartier cuts preserve the fibrewise local complete intersection condition in (3). Stacks 02KB only identifies the resulting finite locally free morphism.
+\end{proof}
+
+\noindent\textit{Source.} Stated in Ofer Gabber, Qing Liu and Dino Lorenzini, \emph{Hypersurfaces in projective schemes and a moving lemma} (2015), Theorem 6.3(2)–(3), arXiv pp. 38–39; Corollary 5.5(a), p. 34, relative hypersurfaces. Check in the integration pass: independent re-proof.
+
+\section{Birational morphisms}
+\label{section-beside-01rn}
+
+\noindent
+This section stands beside Section~\ref{morphisms-section-birational} of the Stacks project.
+
+\begin{theorem}[Birational vanishing and invariance of the torsion Picard scheme]
+\label{theorem-thm-birational}
+Let \(f:X\to Y\) be a proper birational morphism of integral noetherian
+schemes of characteristic \(p>0\). If \(X\) is normal and \(Y\) is regular,
+then \(R^1f_*\mathcal O_X=0\).
+
+If, in addition, \(X\) and \(Y\) are proper varieties over an algebraically
+closed field \(k\), then pullback induces an isomorphism of group schemes
+\[\mathop{\mathrm{Pic}}^\tau_{Y/k}\xrightarrow{\sim}\mathop{\mathrm{Pic}}^\tau_{X/k}.\] Here \(\mathop{\mathrm{Pic}}^{\tau}_{Z/k}\) is the subgroup of the relative fppf Picard scheme consisting of line-bundle classes some positive tensor power of which is algebraically equivalent to zero. The vanishing holds in every characteristic. For the group-scheme isomorphism it suffices that \(k\) is any field of characteristic \(p>0\) and that the proper varieties are geometrically integral. Geometric normality of \(X\) and smoothness of \(Y\) over \(k\) are unnecessary.
+\end{theorem}
+
+\begin{proof}
+Put \(P=\mathop{\mathrm{Pic}}^\tau_{X/k}\) and \(Q=\mathop{\mathrm{Pic}}^\tau_{Y/k}\). These are
+proper group schemes of finite type: the identity component of
+the Picard scheme of a normal proper variety is proper, and the
+torsion subgroup of its Néron--Severi group is finite
+[Kleiman, Theorem 5.4, pp.~37--38; Remarks 5.6, p.~39, and 6.19,
+p.~59].
+The equality \(f_*\mathcal O_X=\mathcal O_Y\) persists after any base change
+over \(k\). The projection formula then shows that a line bundle
+whose pullback is trivial was already trivial. Applying this
+after fppf localization proves that \(Q\to P\) is a monomorphism
+of relative Picard sheaves. It is proper, hence a closed immersion.
+
+For any finite commutative group scheme \(H\), let \(H^D\) be its
+Cartier dual. Picard--torsor duality gives, naturally for \(Z=X,Y\),
+\[H^1_{\mathrm{fppf}}(Z,H^D)
+   =\mathop{\mathrm{Hom}}(H,\mathop{\mathrm{Pic}}_{Z/k})
+   =\mathop{\mathrm{Hom}}(H,\mathop{\mathrm{Pic}}^\tau_{Z/k})\]
+[RaynaudPicard, Proposition 6.2.1, pp.~50--51].
+The hypotheses include properness, flatness over \(k\), and
+\(H^0(Z,\mathcal O_Z)=k\) universally; all hold here. A \(k\)-point
+rigidifies the relative assertion, and finite torsors over the
+algebraically closed field are trivial. The final equality holds
+because a finite group has torsion image in the component group.
+Finite-flat torsor purity makes the two displayed Hom groups
+equal under pullback. Lemma~\ref{groupoids-additions-lemma-lem-detect} now gives \(Q=P\). For the asserted coherent vanishing apply Ishii and Yoshida, Corollary 1.4, after localization at each point of \(Y\). The regular local target has finite dimension, and flat coherent base change identifies the vanishing groups with the stalks of \(R^1 f_*\mathcal O_X\). For the Picard isomorphism over an arbitrary field, use Theorem 3.4 of BirationalPicard26. After a finite separable field extension, choose compatible rational points in the generically smooth source and target. Such an extension preserves normality and regularity, and the isomorphism of group schemes descends faithfully flatly. For every finite commutative \(H\) over the field the relative Raynaud identification, with the rational point, gives \(\operatorname{Hom}(H,\operatorname{Pic}_{Z/k})=H^1(Z,H^D)/H^1(k,H^D)\) in fppf cohomology. Purity and normal full faithfulness give an isomorphism on these quotients between \(X\) and \(Y\). A monomorphism on Picard group schemes follows from \(f_*\mathcal O_X=\mathcal O_Y\) after every field-base change and the projection formula. It is a closed immersion of finite-type group schemes. Every finite subgroup of the target lies in the image. Lemma 3.2 of the same source proves that this forces equality also over an imperfect field, using relative Frobenius and a finite subgroup surjecting onto a finite group quotient. The original algebraically closed proof given above is its proper-group special case.
+\end{proof}
+
+\noindent\textit{Source.} From ``Birational invariance and stabilization of Picard schemes, after Grothendieck'', Theorem A and Theorems 3.4–3.5, pp. 1–2 and 7–8, arbitrary-field torsion Picard comparison and local extension of the Ishii–Yoshida theorem. Check in the integration pass: independent re-proof.
+
+\begin{theorem}[First coherent direct-image vanishing]
+\label{theorem-b-l6-r1-vanishing}
+Let \(f:X\to Y\) be a proper birational morphism of integral Noetherian schemes of characteristic \(p>0\). Suppose that \(X\) is normal and \(Y\) is regular. Then
+\[R^1f_*\mathcal O_X=0.\]
+No dimension, projectivity, perfectness, or finite-type-over-a-field assumption is required. In particular, if \(X\) and \(Y\) are proper geometrically integral varieties over a field of characteristic \(p\), pullback is an isomorphism \(H^1(Y,\mathcal O_Y)\to H^1(X,\mathcal O_X)\) and an injection \(H^2(Y,\mathcal O_Y)\to H^2(X,\mathcal O_X)\). Thus the first- and second-cohomology hypotheses for the formal Picard comparison at the identity hold automatically for these morphisms. In every characteristic, for every finite locally free sheaf \(V\) on the regular target, \(R^1 f_*f^*V=0\), pullback induces an isomorphism on \(H^1(V)\) and an injection on \(H^2(V)\), with no proper-over-a-field assumption for these coherent comparisons.
+\end{theorem}
+
+\begin{proof}
+We first record the semilinear fact needed over an imperfect residue
+field. Let \(\kappa\) be separably closed of characteristic \(p\), and
+let \(M\ne0\) be a finite-dimensional \(\kappa\)-vector space with an
+injective additive map \(F\) satisfying \(F(av)=a^pF(v)\). Put
+\[V_n=\operatorname{span}_{\kappa}F^n(M).\]
+These are nonzero decreasing subspaces, and
+\(\operatorname{span}_{\kappa}F(V_n)=V_{n+1}\). Choose \(n\) after
+the dimensions stabilize and put \(V=V_n=V_{n+1}\). In a basis
+of \(V\), the restriction of \(F\) is \(v\mapsto A v^{[p]}\) with
+\(A\in\operatorname{GL}_r(\kappa)\) and \(r=\dim V>0\):
+its column span is precisely \(\operatorname{span}_{\kappa}F(V)=V\).
+The kernel of \(A v^{[p]}-v\) is finite \emph{étale} of degree
+\(p^r\). Indeed, multiplication by \(A^{-1}\) writes its equations
+as \(v_i^p-\sum_j(A^{-1})_{ij}v_j=0\); their pairwise relatively
+prime leading monomials show that the monomials
+\(v_1^{e_1}\cdots v_r^{e_r}\) with \(0\le e_i<p\) form a basis of
+the quotient ring. The Jacobian matrix of the original equations
+is \(-I_r\), so this finite scheme is \emph{étale}. Since \(\kappa\)
+is separably closed, it has \(p^r>1\) rational points. Consequently
+\(M\) has a nonzero element fixed by \(F\).
+This argument uses stabilized spans; injectivity of a semilinear
+map alone does not imply that its matrix is invertible over an
+imperfect field.
+
+Suppose now that \(\mathcal M=R^1f_*\mathcal O_X\) is nonzero.
+It is coherent. Choose a generic point of an irreducible
+component of its support, localize \(Y\) there, and then take a
+strict henselization \(A\). The ring \(A\) is Noetherian and regular,
+and its residue field \(\kappa\) is separably closed
+Lemma \ref{more-algebra-lemma-henselization-normal}, Lemma \ref{more-algebra-lemma-henselization-regular}. The resulting base change
+\(T\to\operatorname{Spec}A\) is proper and birational, and \(T\)
+is normal: normality is preserved by localization and by the
+ind-étale base change defining strict henselization. It is
+integral as well. For example, flat base change preserves the
+schematic density of the birational isomorphism locus, whose
+base change is a nonempty open in the integral regular scheme
+\(\operatorname{Spec}A\); normality then excludes any additional
+component.
+
+By flat base change for coherent cohomology
+Section \ref{coherent-section-cohomology-and-base-change},
+\[H^0(T,\mathcal O_T)=A,\qquad
+ M:=H^1(T,\mathcal O_T)\ne0,\]
+and \(M\) is a finite-length \(A\)-module. Finite length follows
+from the choice of a minimal support prime; nonvanishing follows
+from faithful flatness. The identity in degree zero also follows
+directly from proper birationality and normality of the base.
+
+We apply B.1b to the finite flat groups \(\alpha_p\) and
+\((\mathbf Z/p\mathbf Z)_A\). Its input applies exactly in this
+scope: [Marrama2026, Proposition 3, p.~432, and Theorem 6,
+pp.~433--434] require normality for full faithfulness
+and regularity of the base, with complement of codimension at
+least two, for torsor purity. They impose no perfectness or
+field-base hypothesis. Hence
+\[H^1_{\mathrm{fppf}}(A,G)
+       \xrightarrow{\ \sim\ } H^1_{\mathrm{fppf}}(T,G_T)
+       \quad(G=\alpha_p,\ \mathbf Z/p\mathbf Z).\]
+Quasi-coherent cohomology agrees in the Zariski and fppf
+topologies Proposition \ref{descent-proposition-same-cohomology-quasi-coherent}.
+The sequence
+\[0\longrightarrow\alpha_p\longrightarrow\mathbb G_a
+       \xrightarrow{F}\mathbb G_a\longrightarrow0\]
+and the equality of global functions therefore identify
+\(H^1(A,\alpha_p)=A/F(A)\) with the same subgroup of
+\(H^1(T,\alpha_p)\). The displayed torsor isomorphism forces
+\[\ker(F:M\to M)=0.\]
+Similarly, the Artin--Schreier sequence gives
+\[\ker(F-1:M\to M)=0,\]
+because every finite \emph{étale} torsor over the strictly
+henselian local ring \(A\) is trivial, so \(H^1(A,\mathbf Z/p\mathbf Z)=0\).
+
+Let \(\mathfrak m\) be the maximal ideal of \(A\) and choose \(N\)
+with \(\mathfrak m^N M=0\). For \(a\in\mathfrak m\), \(v\in M\),
+and \(p^e\ge N\), semilinearity gives
+\[F^e(av)=a^{p^e}F^e(v)=0.\]
+The injectivity of \(F\) implies \(av=0\). Thus \(\mathfrak mM=0\),
+so \(M\) is a nonzero finite-dimensional \(\kappa\)-vector space.
+The semilinear fact proved above now gives a nonzero fixed
+point of \(F\), contradicting \(\ker(F-1)=0\). This proves the
+vanishing of \(R^1f_*\mathcal O_X\).
+
+Finally, the low-degree Leray sequence, together with
+\(f_*\mathcal O_X=\mathcal O_Y\), gives the asserted
+\(H^1\) isomorphism and \(H^2\) injection. L6a then supplies
+the corresponding formal Picard isomorphism. In arbitrary characteristic the preceding birational vanishing result gives \(R^1 f_*\mathcal O_X=0\) by localization and Ishii--Yoshida. A local trivialization of \(V\) identifies \(R^1f_*f^*V\) with a finite direct sum of this zero sheaf, while \(f_*f^*V=V\) by the projection formula. The five-term Leray sequence gives the two claimed global comparisons. The preceding positive-characteristic semilinear proof supplies a second proof that retains the independent finite-flat and étale purity checks over imperfect residue fields.
+\end{proof}
+
+\noindent\textit{Source.} Sharpens a result of ``Grothendieck's questions on cohomological dimension, Picard schemes, pointed torsors, and fundamental...'', parts/B/L6\_R1\_vanishing.tex, Theorem B:L6-R1-vanishing and independent semilinear proof, lines 1–121. Check in the integration pass: independent re-proof.
+
+\section{The dimension formula}
+\label{section-beside-02jt}
+
+\noindent
+This section stands beside Section~\ref{morphisms-section-dimension-formula} of the Stacks project.
+
+\begin{proposition}[The dimension formula over a universally catenary base]
+\label{proposition-h0a2-1-118}
+Let \(f:X\to Y\) be a dominant locally finite-type morphism of integral locally Noetherian schemes, with \(Y\) universally catenary and generic point \(\eta\). For \(x\in X\) and \(y=f(x)\), \[\dim\mathcal O_{X,x}+\operatorname{trdeg}_{\kappa(y)}\kappa(x)=\dim\mathcal O_{Y,y}+\dim X_\eta.\] If \(x\) is closed in its fiber, the transcendence-degree term is zero.
+\end{proposition}
+
+\begin{proof}
+On cote 58, image 025, lines 18--22 (footer 24), Grothendieck writes the numerical equality at a fibre-closed point; the notes nearby include a crossed-out reduction. The stated general formula uses the explicit universal-catenarity hypothesis of EGA IV (5.6.5.1), equality clause, also Stacks 02JU. For an integral scheme locally of finite type over the field \ensuremath{\kappa}(\ensuremath{\eta}) its generic dimension is the transcendence degree of its function field. At a point closed in its fibre, the residue field is finite over \ensuremath{\kappa}(y) by the field form of the Nullstellensatz. This gives IV (5.6.5.3). The manuscript's dimension formula in its indicated case, the EGA hypothesis, and this deduction are distinct.
+\end{proof}
+
+\noindent\textit{Source.} Stated in Alexander Grothendieck and Jean Dieudonné, \emph{Éléments de géométrie algébrique IV, deuxième partie} (1965), IV (5.6.5), equations (5.6.5.1) and (5.6.5.3), universal catenarity equality. It is a special case of \ref{morphisms-lemma-dimension-formula} of the Stacks project. Check in the integration pass: used and rechecked in this run.
+
+\section{What was learned}
+\label{section-learned}
+
+\noindent
+Several superficially similar generic arguments use different hypotheses. In Lemma~\ref{lemma-a-fpqc-schematic-interior} local injectivity on stalks suffices for a map into a finite-type closed subscheme to land in its schematic open interior. Finite generation turns stalkwise vanishing of the ideal into vanishing on a neighbourhood; the counterexample shows why that step cannot simply be omitted (``Research on Grothendieck’s Descentes, cotes 126–133'', Lemma 1.24). In the dimension formula Proposition~\ref{proposition-h0a2-1-118} it is universal catenarity that gives equality, and a nonclosed point in a fibre contributes a residue-field transcendence degree (Grothendieck and Dieudonné (1965), IV (5.6.5)).
+
+\noindent
+The periodic-point argument keeps all intermediate orbit coordinates and bounds isolated solutions by a product of degrees. A bound for one fixed graph then extends uniformly over finite words. The birational argument works quite differently: after strict henselization and finite-length reduction it tests the stable and nilpotent Frobenius pieces by torsors. Leray then gives the degree-one isomorphism and the degree-two injection. Keeping these two cohomological conclusions distinct matters for the Picard comparison.
+
+\noindent
+The chapter follows the Stacks project, Grothendieck and Dieudonné (1966), Bertin (1970), ``Grothendieck's questions on cohomological dimension, Picard schemes, pointed torsors, and fundamental...'', ``Research on Grothendieck’s Descentes, cotes 126–133'', Grothendieck and Dieudonné (1965), ``Birational invariance and stabilization of Picard schemes, after Grothendieck''.
 
 \bibliography{morphisms-additions}
 \bibliographystyle{amsalpha}

@@ -1,11 +1,8 @@
-% AI-written extension chapter, assembled by script (stacks_format_library/extensions_cut/cut_from_library.py,
-% main 84594201) from the project's results library v1 (https://kokunoyumeto.github.io/results-library/);
-% statements and proofs as the research runs wrote them. A staging draft; a cleanup by GPT-6 Astra (OpenAI),
-% ChatGPT Pro mode, follows. Original text and proofs: CC0-1.0. The Stacks project's own text is neither
-% modified nor copied here. Provenance and checks: RECORDS.jsonl beside this file.
-% The chapter builds with the Stacks project's own preamble: a symbol of the AMS fonts that the preamble does
-% not name (for instance a semidirect product) is written by its number, \mathchar\numexpr ... \symAMSb ...,
-% from the AMS symbol fonts that the Stacks class loads; script letters are written as calligraphic ones.
+% AI-written extension chapter of the AI-integrated Stacks edition, assembled by script
+% (stacks_format_library/extensions_cut/integrate_cut.py, main 84594201, Claude Opus 5.5 at effort max, 5 December 2026)
+% from the integration pass INTEGRATE_STACKS_ALGEBRAIC_GEOMETRY of GPT-6 Astra (OpenAI), ChatGPT Pro mode, over all the
+% additions of this edition (4-5 December 2026). Original text and proofs: CC0-1.0. The Stacks project's own text is
+% neither modified nor copied here. Provenance, literature and checks: RECORDS.jsonl beside this file.
 
 \input{preamble}
 
@@ -24,62 +21,317 @@
 \label{section-introduction}
 
 \noindent
-This chapter is a suggested addition beside Chapter \ref{models-section-phantom}: results of this project's AI research runs that the project's sorting run placed beside that chapter, 3 of them, from 3 papers. Their statements and proofs are as the runs wrote them, with each paper's notation written out; a reference to a statement outside this chapter is given in brackets by the source paper's own name for it. Each result's producing model, its relation to the Stacks project and its checks are recorded in RECORDS.jsonl beside this file. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
-
-\section{Fermat’s theorem for Selmer sections of the punctured Fermat curve}
-\label{section-library-0111}
+This chapter is a suggested addition beside Chapter~\ref{models-section-phantom}. It holds 9 results of this project's AI research runs. An integration pass by GPT-6 Astra (OpenAI), ChatGPT Pro mode, read all the additions of this edition on 4--5 December 2026: it merged repeats, placed each result beside the section of the Stacks project it extends, wrote its statement in the Stacks project's conventions, credited each result that the literature states to the earliest work it found, at the place, and completed proofs that had gaps. After each result: where it is from, its relation to the Stacks project, and the check the pass made. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
 
 \noindent
-Results library, Chapter 111. For odd exponents the all-plus Fermat curve has three rational cusps. Result 111.1 identifies their packets with all Selmer sections, using Stoll’s finite descent (2007, corrected 2017), Mazur’s rational torsion theorem (1977) and the refined form of Serre modularity. Extending this to all sections in 111.2 requires the proper local section hypothesis. The Stacks chapters Fundamental Groups of Schemes, Étale Cohomology, Algebraic Curves, Moduli of Curves and Semistable Reduction supply background for the finite-cover, Kummer and genus arguments. Chapter 112 distinguishes the classical and all-plus equations at even exponents.
+The real forms of an elliptic curve are visible on its period lattice. Theorem~\ref{theorem-a7-real-topology} determines the real loci, the torsors and the associated quotient surfaces from the lattice and its conjugation. The half-translation for the nontrivial torsor has to be kept when passing from pointed elliptic curves to curves of genus one (``Grothendieck's conformal surgery, thesis questions, and algebra Verification of cotes 66, 67, and 68'', \S{}7). The arithmetic examples then ask which cyclic quotients of a Fermat curve are wild at the residue prime. Lemma~\ref{lemma-lem-irreg-wild-exists} gives one for every odd prime, including three (``Fermat's theorem for Selmer sections in solvable quotients Grothendieck's programme, after Kummer,...'', Lemma 7.5).
 
-\begin{lemma}[Local ordinary points]
-\label{lemma-lem-local-points}
-\emph{In its source, before it:} Fix a prime \(\ell\geq5\), and let \(s\) be a Selmer section of \(U_\ell\).
+\section{Linear algebra}
+\label{section-beside-0c5t}
 
-Write \(F_n\) for the projective Fermat curve \(X^n+Y^n+Z^n=0\) over \(\mathbb Q\) and \(U_n\) for its complement of \(XYZ=0\). For prime \(\ell\ge5\), take the Legendre elliptic curve \(y^2=x(x-1)(x-\lambda)\) with \(\lambda=-(X/Z)^\ell\) on \(U_\ell\); \(\overline\rho_s\) is the action on its \(\ell\)-torsion pulled back along a Selmer section \(s\). Let \((a,b)\in U_\ell(\mathbb Q_p)\), so \(a^\ell+b^\ell+1=0\), and set
-\(\lambda=-a^\ell\). At an odd prime \(p\), the Legendre curve has good
-reduction or is, after a quadratic twist, a Tate curve with
-\(\ell\mid v_p(q)\). At \(p=2\) it is potentially multiplicative and
-\[v_2(q)\equiv-8\pmod\ell.\]
+\noindent
+This section stands beside Section~\ref{models-section-linear-algebra} of the Stacks project.
+
+\begin{lemma}[Four Laurent modes in a trace-incidence column]
+\label{lemma-eisenstein-trace-lem-four-mode}
+For real rational frame rows \(A_j=g_{aj}\) and \(C_j=g_{bj}\) and tangent entries \(X=B_{ae}\) and \(Y=B_{be}\) with \(e\) in the opposite block, each reduced trace-incidence column has entries given by fixed rational linear combinations of \((A_k-zC_k)(A_l-zC_l)(X-z^{-1}Y)\). As a vector-valued Laurent polynomial in the root phase \(z\) its support is contained in \(\{-1,0,1,2\}\).
 \end{lemma}
 
-
 \begin{proof}
-If \(v_p(a)>0\), then \(\lambda^2-\lambda+1\) and \(1-\lambda\) are units,
-so [eq:legendre] gives
-\[v_p(j)=8v_p(2)-2\ell v_p(a).\]
-If \(v_p(a)<0\), then
-\(v_p(1-\lambda)=v_p(\lambda)\) and
-\(v_p(\lambda^2-\lambda+1)=2v_p(\lambda)\); hence in both cases
-\begin{equation}
- v_p(j)=8v_p(2)-2\ell|v_p(a)|.
-\end{equation}
-If \(a\) is a unit but \(\lambda\equiv1\pmod p\), use
-\(1-\lambda=-b^\ell\) instead. The remaining case at an odd prime has
-\(\lambda\) and \(1-\lambda\) both units, and the discriminant in
-[eq:legendre] is a unit, proving good reduction.
+At a given tangent coordinate write \(X=B_{ae}\), \(Y=B_{be}\), reversing
+the notation for the opposite block if necessary. Put
+\(A_j=g_{aj}\) and \(C_j=g_{bj}\). Since \(g\) is real,
+\[v_j=A_j-zC_j,\qquad u^tBe_e=X-z^{-1}Y.\]
+The scalar before the fixed matrix \(D_{(kl)}\) is exactly
+\begin{align*}
+ &(A_k-zC_k)(A_l-zC_l)(X-z^{-1}Y)\\
+ &\quad=-YA_kA_lz^{-1}
+  +\bigl(XA_kA_l+Y(A_kC_l+C_kA_l)\bigr)\\
+ &\qquad\quad+\bigl(-X(A_kC_l+C_kA_l)-YC_kC_l\bigr)z
+  +XC_kC_lz^2.
+\end{align*}
+All coefficient vectors are rational in the same tangent and primitive
+bases. Multiplication by \(408^2\) makes them integral.
 
-At two the remaining case cannot occur: if \(a,b\) were both two-adic
-units, \(a^\ell+b^\ell+1\) would be odd. Thus
-\(v_2(j)=8-2\ell m\) for an integer \(m\geq1\), which is negative because
-\(\ell\geq5\). At an odd prime every non-good case in
-[eq:jvaluation] also has negative \(j\)-valuation. Tate
-uniformization after a quadratic twist gives
-\(v_p(q)=-v_p(j)\), proving all the divisibility and congruence claims.
+The denominator assertion uses the integral tangent and primitive bases of the cited construction. Number the coordinates 0 through 7. The frame is g=G/408 with G\_{ij}=408\ensuremath{\delta}\_{ij}\ensuremath{-}102+(32\ensuremath{-}4i)(j+1). Its tangent basis matrices are E\_{ae}+E\_{ea}, with a,e in opposite four-dimensional blocks, so the scalars X,Y are integers. For each noncrossing matching M of the eight positions form the column of \ensuremath{\prod}\_(i,j)\ensuremath{\in}M(x\_i\ensuremath{-}x\_j) in the lexicographically ordered squarefree degree-four monomial basis. The resulting matrix C is 70\ensuremath{\times}14. In recursive order (partner for the first unused vertex in increasing order, with the two intervening submatchings ordered recursively), the zero-based row indices 0,1,2,3,5,6,7,9,10,15,16,17,19,20 give a square minor of determinant \ensuremath{-}1. For each transposition s solve C R\_s=sC on these rows. Direct integer substitution in all 70 rows gives C R\_s=sC in all 28 cases, and I\ensuremath{-}R\_s is an integral matrix. Each Laurent coefficient before I\ensuremath{-}R\_s contains precisely two entries of g times an integral tangent entry, so multiplication by 408\ensuremath{^{2}} clears its denominator. This last bound is for the stated archival frame and bases. {[}lit:HodgeEffectiveArchive, \S{}13, Lemma 13.5, p. 81.{]}
 \end{proof}
 
-\section{Fermat’s theorem for Selmer sections in solvable quotients}
-\label{section-library-0113}
+\noindent\textit{Source.} From ``Obstructions to cycle constructions and criteria for Mumford’s exceptional classes'', \S{}13, Lemma 13.5 (four-mode identity), p. 81; explicit frame and lattice in \S{}\S{}12–13. Check in the integration pass: computation or formal certificate.
+
+\section{Classification of minimal type for genus zero and one}
+\label{section-beside-0c8r}
 
 \noindent
-Results library, Chapter 113. A point-or-cusp Selmer section is locally represented by a full point or cusp section at each place. The classification in 113.113 at odd exponents divisible by 3, 5 or a regular prime greater than 5 applies in every finite derived quotient and in the maximal prosolvable quotient. The compact localization theorem includes the degree-eleven Jacobian, of rank six. The arguments develop the Stacks Project chapters Fundamental Groups of Schemes, Étale Cohomology and Picard Schemes of Curves using Gross and Rohrlich (1978), McCallum (1994) and Stoll (2007). Chapters 111–112 treat finite descent and Chapter 119 gives the degree-eleven arithmetic separately. The local reductions also use the Stacks Project chapters Fields, Commutative Algebra, Varieties, Algebraic Curves and Semistable Reduction.
+This section stands beside Section~\ref{models-section-classification-genus-one} of the Stacks project.
+
+\begin{theorem}[Real elliptic curves, their two real forms and modular invariant]
+\label{theorem-a-real-elliptic}
+Isomorphisms of real elliptic curves preserve the specified origin. In the displayed analytic uniformizations the real structure is induced by \(z\mapsto\overline z\), and \(j\) is the classical elliptic modular invariant. Every elliptic curve over \(\mathbb R\), with its origin, is isomorphic
+over \(\mathbb R\) to exactly one member of the following two disjoint
+families, with complex conjugation as real structure:
+\[E_a(\mathbb C)=\mathbb C/(\mathbb Z+i\sqrt a\,\mathbb Z),
+ \qquad
+ E'_a(\mathbb C)=\mathbb C/
+       \bigl(\mathbb Z+\tfrac{1+i\sqrt a}{2}\mathbb Z\bigr),
+ \qquad a>0.\]
+For a fixed complex elliptic curve admitting a real structure, there
+are two real forms. Except for the square lattice, they are either
+\(\{E_a,E_{1/a}\}\) or \(\{E'_a,E'_{1/a}\}\) with \(a>1\).
+For the square lattice they are \(E_1\) and \(E'_1\).
+For the hexagonal lattice they are \(E'_3\) and \(E'_{1/3}\).
+The corresponding modular functions are
+\[j(E_a)=j(i\sqrt a),\qquad
+ j(E'_a)=j\bigl((1+i\sqrt a)/2\bigr).\]
+In each family \(j(a)=j(1/a)\). In particular the guess
+\(j=c\log a\) on 67/097 is false for every constant \(c\).
+\end{theorem}
+
+\begin{proof}
+Uniformize a real elliptic curve by \(\mathbb C/\Lambda\). Its
+origin-preserving antiholomorphic involution lifts to
+\(z\mapsto u\overline z\) with \(u\overline u=1\). Choose \(c\ne0\) such
+that \(cu=\overline c\); multiplication by \(c\) makes the involution
+ordinary conjugation. Thus \(\Lambda\) is invariant under conjugation.
+Put \(P=\Lambda\cap\mathbb R\) and \(Q=\Lambda\cap i\mathbb R\).
+They have rank one: the real-linear involution has one-dimensional
+positive and negative eigenspaces and its integral matrix supplies
+rational eigenvectors. Moreover
+\[2\Lambda\subset P\oplus Q\subset\Lambda.\]
+The subgroup \(\Lambda/(P\oplus Q)\) of
+\(\tfrac12(P\oplus Q)/(P\oplus Q)\simeq\mathbb F_2^2\) meets neither
+coordinate axis, because \(P,Q\) already contain all lattice points on
+their respective axes. It is therefore either zero or the diagonal
+line. After a positive real rescaling, primitive generators are
+\(1\) and \(i\sqrt a\); the zero and diagonal cases give the two
+displayed lattices.
+
+An origin-preserving isomorphism between two such real elliptic
+curves lifts to \(z\mapsto dz\). Commutation with conjugation on the
+torus implies \(d=\overline d\): the continuous difference
+\((d-\overline d)\overline z\) takes values in a discrete lattice and
+vanishes at zero. Thus \(d\) is real and rescales both primitive
+eigenvectors by the same absolute factor. Their squared-length
+ratio and the index of their sum in the lattice are unchanged.
+This proves uniqueness, including disjointness of the families.
+
+For completeness we determine all forms of a fixed complex curve.
+The finite group of complex scalars preserving \(\Lambda\) is cyclic
+of order \(n=2,4,\) or \(6\). Indeed such a scalar has modulus~1,
+and its trace on the integral rank-two lattice is
+\(u+\overline u\in\mathbb Z\cap[-2,2]\); the possibilities give
+precisely these cyclic groups. Once one antiholomorphic involution
+\(\sigma\) is chosen, all the others are \(u\sigma\). Since
+\(\sigma u\sigma^{-1}=\overline u=u^{-1}\), all these maps square to
+one, and conjugation by a holomorphic scalar \(v\) replaces \(u\) by
+\(v^2u\). Hence there are exactly two conjugacy classes.
+For \(n=2\) or \(6\), \(\sigma\) and \(-\sigma\) represent the two classes.
+Their invariant and anti-invariant primitive vectors are exchanged,
+so \(a\) becomes \(1/a\) and the lattice index is unchanged. If \(a=1\)
+the lattice is square, so this case has already been excluded.
+For \(n=4\), \(\sigma\) and \(-\sigma\) are conjugate; taking
+\(\Lambda=\mathbb Z+i\mathbb Z\), conjugation is split and
+\(i\sigma\) has primitive eigenvectors \(1+i\) and \(1-i\), whose sum
+has index two. Their squared lengths are equal. The two forms are
+therefore \(E_1\) and \(E'_1\).
+
+For the hexagonal lattice choose unit vectors \(u,v\) with angle
+\(60\) degrees, and reflect in the line \(\mathbb Ru\). The primitive
+anti-invariant vector is \(2v-u\), the eigenlattice has index two,
+and
+\[|2v-u|^2=4|v|^2-4\operatorname{Re}(v\overline u)+|u|^2
+         =4-2+1=3.\]
+The parameter is \(3\), not \(\sqrt3\). The opposite reflection gives
+\(1/3\). This proves the correction at all three occurrences on
+67/098. The displayed \(j\) formulas follow from the period ratios.
+The two real forms of a given complex curve have the same \(j\), so
+\(j(a)=j(1/a)\). If \(j=c\log a\), this equality would give
+\(2c\log a=0\) for all \(a>0\), forcing \(c=0\). But \(j(1)=1728\) in
+both families, so the identically zero possibility also fails. The source is ResearchSa22Run2Archive, Theorem 7.1, PDF p. 60, RESEARCH\_SA22/sections/part\_A567.tex, A:real-elliptic, lines 2032--2123.
+\end{proof}
+
+\noindent\textit{Source.} From ``Grothendieck's conformal surgery, thesis questions, and algebra Verification of cotes 66, 67, and 68'', Theorem 7.1, PDF p. 60, RESEARCH\_SA22/sections/part\_A567.tex, A:real-elliptic, lines 2032–2123. Check in the integration pass: independent re-proof.
+
+\begin{theorem}[Real loci, torsors and quotient surfaces of the two elliptic families]
+\label{theorem-a-real-topology}
+For \(a>0\), let \(E_a(\mathbb C)=\mathbb C/(\mathbb Z+i\sqrt a\,\mathbb Z)\) and \(E^{\prime}_a(\mathbb C)=\mathbb C/(\mathbb Z+\frac{1+i\sqrt a}{2}\mathbb Z)\), both with origin and conjugation real structure. Here \(H^1(\mathbb R,E)\) means \(H^1(\operatorname{Gal}(\mathbb C/\mathbb R),E(\mathbb C))\), classifying real \(E\)-torsors. For every \(a>0\),
+\[E_a(\mathbb R)\simeq (\mathbb R/\mathbb Z)\times\mathbb Z/2\mathbb Z,
+ \qquad E'_a(\mathbb R)\simeq\mathbb R/\mathbb Z,\]
+as compact real Lie groups. Moreover
+\[H^1(\mathbb R,E_a)\simeq\mathbb Z/2\mathbb Z,
+ \qquad H^1(\mathbb R,E'_a)=0.\]
+The quotient Klein surfaces of the two elliptic groups are
+respectively an annulus and a Möbius band. The unique nonzero
+torsor under \(E_a\) has no real points; its complex curve modulo
+its real structure is a Klein bottle, a surface without boundary.
+Thus the deletion of ``sans'' on 67/101 must be reversed.
+\end{theorem}
+
+\begin{proof}
+Write \(b=\sqrt a\). In the split lattice
+\(\Lambda=\mathbb Z+ib\mathbb Z\), a point \(z=x+iby\) is real
+modulo \(\Lambda\) exactly when \(2y\in\mathbb Z\). This gives the
+two circles \(y=0,1/2\) and the displayed direct product, with
+\((ib/2)\) as an order-two point on the second circle. In the
+nonsplit lattice put \(u=1,v=(1+ib)/2\). Conjugation sends
+\(u\) to \(u\) and \(v\) to \(u-v\). The point \(xu+yv\) is fixed modulo
+the lattice exactly when \(y\in\mathbb Z\), so every fixed class
+is represented on the real axis and there is one circle.
+
+Let \(\gamma=\operatorname{Gal}(\mathbb C/\mathbb R)\) and let
+\(\sigma\) be its nontrivial element. The exact sequence of
+\(\gamma\)-modules
+\(0\to\Lambda\to\mathbb C\to E(\mathbb C)\to0\) gives
+\[H^1(\gamma,E(\mathbb C))\simeq H^2(\gamma,\Lambda)
+ =\Lambda^\gamma/(1+\sigma)\Lambda.\]
+Here the higher cohomology of the real vector space \(\mathbb C\)
+vanishes by averaging over the two-element group; the last
+formula follows from its two-periodic resolution, whose
+differentials alternate \(1-\sigma\) and \(1+\sigma\). In the
+split case the denominator is \(2\mathbb Z\) inside
+\(\Lambda^\gamma=\mathbb Z\); in the nonsplit case
+\((1+\sigma)v=u\), so the denominator is all of
+\(\Lambda^\gamma\). This proves both cohomology assertions.
+The standard descent classification identifies this \(H^1\) with
+isomorphism classes of \(E\)-torsors: a cocycle \(c\) changes
+conjugation to \(z\mapsto\overline z+c\), and changing the
+complex trivialization by a translation changes \(c\) by a
+coboundary. This gives a direct verification of that
+classification in the present case.
+
+In the split case the nonzero class is represented by \(c=1/2\).
+The map \(z\mapsto\overline z+1/2\) squares to a lattice
+translation and has no fixed point modulo \(\Lambda\), since
+the real part of \(z-\overline z\) is zero whereas that of
+\(1/2+m+inb\) cannot be zero for an integer \(m\).
+Reflection of the rectangular torus in its real axis gives an
+annulus. The nonsplit reflection has one fixed circle and
+orientation-reversing quotient, yielding a Möbius band:
+one may use the band between adjacent lifts of that circle as
+a fundamental domain, whose two remaining sides are glued
+with a reversal. The free glide reflection in the split case
+identifies the ends of a cylinder with a reversal, giving a
+Klein bottle. These explicit fundamental polygons establish
+the asserted topologies and the absence of boundary in the
+torsor case. The source is ResearchSa22Run2Archive, Theorem 7.4, PDF p. 62, RESEARCH\_SA22/sections/part\_A567.tex, A:real-topology, lines 2227--2295.
+\end{proof}
+
+\noindent\textit{Source.} From ``Grothendieck's conformal surgery, thesis questions, and algebra Verification of cotes 66, 67, and 68'', Theorem 7.4, PDF p. 62, RESEARCH\_SA22/sections/part\_A567.tex, A:real-topology, lines 2227–2295. Check in the integration pass: independent re-proof.
+
+\begin{theorem}[Real elliptic loci, torsors and quotient surfaces]
+\label{theorem-a7-real-topology}
+For \(a>0\), let \(E_a\) and \(E'_a\) be the real elliptic curves with complex uniformizations
+\[E_a(\mathbb C)=\mathbb C/(\mathbb Z+i\sqrt a\,\mathbb Z),\qquad
+E'_a(\mathbb C)=\mathbb C/(\mathbb Z+\tfrac{1+i\sqrt a}{2}\mathbb Z),\]
+origin the class of zero, and real structure induced by complex conjugation. The function \(j(\tau)\) is the usual modular invariant normalized by \(j(i)=1728\).
+
+The real locus and the first Galois cohomology group are
+\[\begin{array}{c|c|c}
+ E & E({\ensuremath{\mathbb{R}}}) & H^1({\ensuremath{\mathbb{R}}},E)\\\hline
+ E_a & ({\ensuremath{\mathbb{R}}}/{\ensuremath{\mathbb{Z}}})\times({\ensuremath{\mathbb{Z}}}/2{\ensuremath{\mathbb{Z}}}) & {\ensuremath{\mathbb{Z}}}/2{\ensuremath{\mathbb{Z}}}\\
+ E'_a & {\ensuremath{\mathbb{R}}}/{\ensuremath{\mathbb{Z}}} & 0.
+ \end{array}\]
+The quotients of the complex curves by their standard real structures are respectively an annulus and a Möbius band. The unique nontrivial \(E_a\)-torsor has no real point; its antiholomorphic involution is \([z]\mapsto[\bar{z}+1/2]\), and its quotient is a Klein bottle. These torsors together with the two pointed families classify all smooth projective geometrically connected genus-one curves over \({\ensuremath{\mathbb{R}}}\). Here \(H^1(\mathbb R,E)\) is continuous Galois cohomology for \(\operatorname{Gal}(\mathbb C/\mathbb R)\) acting on \(E(\mathbb C)\), and an \(E\)-torsor is a genus-one curve with a simply transitive \(E\)-action after base change to \(\mathbb C\). For a fixed real modular value \(j\), there are four isomorphism classes of smooth projective real genus-one curves if \(j>1728\), three if \(j=1728\), and two if \(j<1728\).
+\end{theorem}
+
+\begin{proof}
+In the split basis \(u=1,v=i\sqrt a\), conjugation sends \((x,y)\) to \((x,-y)\). Thus fixed points modulo the lattice satisfy \(2y\in{\ensuremath{\mathbb{Z}}}\), giving the two circles \(y=0\) and \(y=1/2\). In the nonsplit basis \(u=1,w=(1+i\sqrt a)/2\), it sends \((x,y)\) to \((x+y,-y)\). The fixed-point condition is \(y\in{\ensuremath{\mathbb{Z}}}\), leaving one circle.
+
+Let \(\Gamma=\operatorname{Gal}({\ensuremath{\mathbb{C}}}/{\ensuremath{\mathbb{R}}})\) and use the exact sequence of \(\Gamma\)-modules
+\[0\longrightarrow\Lambda\longrightarrow{\ensuremath{\mathbb{C}}}\longrightarrow E({\ensuremath{\mathbb{C}}})
+ \longrightarrow0.\]
+The higher cohomology of the real vector space \({\ensuremath{\mathbb{C}}}\) vanishes by averaging over the order-two group. The periodic resolution for a cyclic group therefore gives
+\[H^1(\Gamma,E({\ensuremath{\mathbb{C}}}))\simeq H^2(\Gamma,\Lambda)
+ =\Lambda^\sigma/(1+\sigma)\Lambda.\]
+In the split case the numerator is \({\ensuremath{\mathbb{Z}}} u\) and the denominator \(2{\ensuremath{\mathbb{Z}}} u\). In the nonsplit case \((1+\sigma)w=u\), so the quotient is zero. This is Galois cohomology of the elliptic curve, which classifies its torsors by [MilneEC2021A567, IV, Theorem 7.8]; alternatively the description follows directly by changing a chosen complex point on a torsor, changing the translation term of its real involution by a coboundary.
+
+For the nontrivial split cocycle, \(\tau[z]=[\bar{z}+1/2]\) satisfies \(\tau^2[z]=[z+1]=[z]\). A fixed point would satisfy \(z-\bar{z}=1/2+m+ni\sqrt a\) for integers \(m,n\), impossible upon taking real parts. Thus the torsor has no real points. Conversely any real point on a torsor trivializes it by translation, so this nontrivial class is the only pointless form with that Jacobian.
+
+The quotient by either reflection is a compact surface whose boundary is exactly its fixed locus: locally the quotient of complex conjugation is a half-disc. Its Euler characteristic is
+\[\chi(E({\ensuremath{\mathbb{C}}})/\sigma)=\tfrac12\bigl(\chi(E({\ensuremath{\mathbb{C}}}))+\chi(E({\ensuremath{\mathbb{R}}}))\bigr)=0,\]
+as follows from a triangulation compatible with the fixed circles. The classification of compact surfaces therefore gives an annulus when there are two boundary circles and a Möbius band when there is one. The free involution \(\tau\) reverses orientation; its quotient is closed, nonorientable, and has Euler characteristic zero, hence is a Klein bottle. In particular the struck word ``sans'' on 67/101 must be restored: a nontrivial torsor gives a surface without boundary. Every genus-one real curve is a torsor under its Jacobian by [MilneEC2021A567, IV, Theorem 7.19], and the preceding cohomology calculation exhausts all such torsors. Distinct parameters remain distinct because an isomorphism of real genus-one curves induces an isomorphism of their real Jacobians. Every real \(j\) has two real forms of its pointed elliptic curve. Each contributes its trivial torsor and contributes one further unpointed curve exactly when its real locus is disconnected. For \(j>1728\) both pointed forms have positive discriminant and disconnected real locus, giving four unpointed curves. At \(j=1728\) only the square rectangular form is disconnected, and for \(j<1728\) neither is disconnected. Distinct pointed Jacobians distinguish the resulting unpointed curves. The source is ResearchSa22Archive, Theorem 7.6, PDF p. 77, RESEARCH\_SA22/sections/part\_a7.tex, A7-real-topology, lines 121--154.
+\end{proof}
+
+\noindent\textit{Source.} Sharpens a result of ``Conformal surgery, algebraic cycles, and algebra in Grothendieck’s Montpellier cotes 66–68'', Theorem 7.6, PDF p. 77, RESEARCH\_SA22/sections/part\_a7.tex, A7-real-topology, lines 121–154. Check in the integration pass: independent re-proof.
+
+\begin{proposition}[The commutator norm gap for supersingular endomorphisms]
+\label{proposition-c30}
+Let \(\omega\) be a primitive cube root of unity, so \(\omega^2+\omega+1=0\), \(K=\mathbb Q(\omega)\) and \(\mathcal O_K=\mathbb Z[\omega]\). Complex conjugation sends \(\omega\) to \(\omega^2\), the field norm is \(\operatorname{Nm}(a+b\omega)=a^2-ab+b^2\), and the field trace is \(\operatorname{Tr}(x)=x+\bar x\). Here \(\operatorname{End}^0(E)=\operatorname{End}(E)\otimes_{\mathbb Z}\mathbb Q\), \([\omega,u]=\omega u-u\omega\), and the perpendicular component uses the bilinear pairing associated with the positive reduced norm on the quaternion algebra. Equivalently, in the proof's presentation \(D=K\oplus Kj\), \(jk=\bar k j\) and \(j^2=-c\) with \(c>0\), one has \(n_\perp(\alpha+\beta j)=c\operatorname{Nm}(\beta)\).
+
+Let \(E/\overline{\mathbb F}_p\) be supersingular with a specified embedding \(\mathcal O_K=\mathbb Z[\omega]\subset\operatorname{End}(E)\), where \(K=\mathbb Q(\omega)\) and \(\omega^2+\omega+1=0\). Let \(n\) be the reduced norm on \(D=\operatorname{End}^0(E)\), and let \(n_\perp(u)\) be the norm of the component perpendicular to \(K\). Then
+\[n([\omega,u])=3n_\perp(u).\]
+For every actual endomorphism \(u\notin K\), this is a positive integer divisible by \(p\). Consequently
+\[n(u)\geq n_\perp(u)\geq p/3,
+\qquad n(u)\geq\lceil p/3\rceil.\]
+In particular every endomorphism of norm at most three lies in \(\mathcal O_K\) if \(p\geq11\).
+\end{proposition}
+
+\begin{proof}
+The supersingular endomorphism algebra is the quaternion division algebra ramified at \(p\) and infinity, and the reduced norm of an endomorphism is its degree [MilneEC, II, Proposition 6.4, p.~71; Theorem 6.9, p.~73]. Write
+\[D=K\oplus Kj,\qquad jk=\bar k j,\qquad j^2=-c,\]
+where \(c>0\), and set \(s=\omega-\bar\omega\), so \(s^2=-3\). For \(u=\alpha+\beta j\) one has
+\[n(u)=\operatorname{Nm}(\alpha)+c\operatorname{Nm}(\beta),\quad
+n_\perp(u)=c\operatorname{Nm}(\beta),\quad
+[\omega,u]=s\beta j.\]
+Taking norms proves the displayed factor three.
+
+If \(u\) is an actual endomorphism, the commutator is an actual endomorphism. Its differential at the identity vanishes because the tangent space of \(E\) has dimension one, so the two induced scalar maps commute. Translation then shows that its differential vanishes everywhere. If \(u\notin K\), the formula above shows that the commutator is nonzero. It is therefore an inseparable isogeny of elliptic curves, whose degree is divisible by \(p\); see the function-field description in [MilneEC, V, \S7, p.~216]. This proves the divisibility and the inequalities. Finally an element of \(K\cap\operatorname{End}(E)\) is an algebraic integer, and \(\mathcal O_K\) is the full ring of integers of \(K\). The source is GhostsArchive, Proposition 15.1 (C30), PDF p. 60, commutator norm calculation.
+\end{proof}
+
+\noindent\textit{Source.} From ``GHOSTS: bounded cycle complexity, CM transport, and an exact Eisenstein Weil-class calculation'', Proposition 15.1 (C30), PDF p. 60, commutator norm calculation. Check in the integration pass: independent re-proof.
+
+\begin{proposition}[The geometric endomorphism order in characteristic five]
+\label{proposition-c32}
+Let
+\[E/\mathbb F_5:\ y^2=x^3+1,\qquad
+\omega(x,y)=(\zeta x,y),\quad \zeta^2+\zeta+1=0.\]
+Let \(F\) be the \(5\)-power Frobenius, put \(\pi=-F\) and \(s=\omega-\bar\omega\). There is an actual endomorphism
+\[q=(1+\pi)s^{-1},\qquad qs=1+\pi,\]
+where division is on the right. It satisfies
+\[q^2=-2,\qquad q\omega=\bar\omega q+1,
+\qquad \operatorname{End}(E)=\mathcal O_K\oplus\mathcal O_Kq.\]
+For \(\alpha,\beta\in\mathcal O_K\),
+\begin{align*}
+\operatorname{pr}_K(\alpha+\beta q)&=\alpha+\beta/s,\\
+n_\perp(\alpha+\beta q)&=\frac53\operatorname{Nm}(\beta),\\
+n(\alpha+\beta q)&=\operatorname{Nm}(\alpha+\beta/s)+\frac53\operatorname{Nm}(\beta).
+\end{align*} Here \(K=\mathbb Q(\omega)\), \(\mathcal O_K=\mathbb Z[\omega]\), \(\bar\omega=\omega^2\), and \(\operatorname{Nm}(a)=a\bar a\) is the field norm. The endomorphism ring is geometric, over \(\overline{\mathbb F}_5\). In the rational quaternion algebra \(K\oplus K\pi\), \(\operatorname{pr}_K\) is projection onto \(K\), \(n\) is the reduced norm, equal to elliptic degree on actual endomorphisms, and \(n_\perp\) is the norm of the component perpendicular to \(K\). There are exactly eighteen endomorphisms outside \(K\) of smallest norm, and their norm is two. They are \(\beta(\gamma+q)\) with \(\beta\in\mathcal O_K^\times\) and \(\gamma\in\{0,\omega,1+\omega\}\).
+\end{proposition}
+
+\begin{proof}
+The five affine \(\mathbb F_5\)-points are \((0,1),(0,4),(2,2),(2,3),(4,0)\). With the point at infinity this gives \(\#E(\mathbb F_5)=6\), hence Frobenius trace zero and \(\pi^2=-5\). Also \(\zeta^5=\zeta^2\), so \(\pi\omega=\bar\omega\pi\). The algebra is noncommutative and thus is the supersingular quaternion algebra of discriminant five by [MilneEC, II, Theorem 6.9].
+
+Since \(s=\omega(1-\omega)\), its kernel is
+\[E[s]=\{O,(0,1),(0,-1)\}.\]
+It is etale of order three, and \(F\) fixes it pointwise. Therefore \(1+\pi=1-F\) kills this group scheme. Descent along the quotient isogeny \(s:E\to E/E[s]\simeq E\) gives an actual endomorphism \(q\) with \(qs=1+\pi\). This proves the inclusion in the geometric endomorphism ring before any maximal-order argument is used.
+
+The relation \(\pi s=-s\pi\) gives \(q=s^{-1}-s^{-1}\pi\). Direct multiplication now yields
+\[q^2=-2,\qquad q\omega-\bar\omega q=s^{-1}(\omega-\bar\omega)=1.\]
+Its reduced trace is zero and its norm is two. The lattice \(\mathcal O=\mathcal O_K\oplus\mathcal O_Kq\) is closed under multiplication by these relations and lies inside \(\operatorname{End}(E)\). In the ordered basis \((1,\omega,q,\omega q)\), the reduced-trace pairing \(\operatorname{trd}(xy)\) has matrix
+\[\begin{pmatrix}
+2&-1&0&1\\
+-1&-1&1&-1\\
+0&1&-4&2\\
+1&-1&2&-3
+\end{pmatrix},
+\qquad \det=-25.\]
+Thus \(\mathcal O\) has reduced discriminant five. By [Voight, Theorem 15.5.5, p.~241] it is maximal, since its reduced discriminant equals that of the quaternion algebra. The already proved inclusion into the order \(\operatorname{End}(E)\) must therefore be equality. No class-number computation or uniqueness assertion about conjugacy classes of maximal orders is required.
+
+Finally the \(K\) component of \(q=s^{-1}-s^{-1}\pi\) is \(s^{-1}\), while the perpendicular component has norm \(5/3\). Orthogonality gives the three asserted formulas. All geometric \(j=0\) curves in characteristic five are isomorphic to this model; transporting the marking replaces \(\omega\) by \(\omega\) or \(\bar\omega\), so the formula holds after this explicit choice of marking. It does not assert descent of the entire endomorphism ring to \(\mathbb F_5\). Any such endomorphism has \(\beta\ne0\) and norm at least \(5/3\), hence integral norm at least two. Norm two forces \(\operatorname{Nm}(\beta)=1\) and \(\operatorname{Nm}(\alpha/\beta+1/s)=1/3\). Since \(1/s=-(1+2\omega)/3\), writing \(\alpha/\beta=a+b\omega\) gives \((3a-1)^2-(3a-1)(3b-2)+(3b-2)^2=3\). Completing the square bounds both absolute coordinates by two; the three solutions are \((a,b)=(0,0),(0,1),(1,1)\). Each of the six units gives three distinct elements as asserted. The source is GhostsArchive, Proposition 15.3 (C32), PDF pp. 61--62, actual characteristic-five maximal endomorphism order.
+\end{proof}
+
+\noindent\textit{Source.} Sharpens a result of ``GHOSTS: bounded cycle complexity, CM transport, and an exact Eisenstein Weil-class calculation'', Proposition 15.3 (C32), PDF pp. 61–62, actual characteristic-five maximal endomorphism order. Check in the integration pass: independent re-proof.
+
+\section{Semistable reduction}
+\label{section-beside-0cdb}
+
+\noindent
+This section stands beside Section~\ref{models-section-semistable-reduction} of the Stacks project.
 
 \begin{lemma}[Existence of a wild cyclic quotient]
 \label{lemma-lem-irreg-wild-exists}
-Use \(F_p:X^p+Y^p=Z^p\) and its smooth cyclic quotient \(C_{a,b,c}:y^p=x^a(1-x)^b\), with \(a,b,c\) nonzero modulo \(p\) and \(a+b+c=0\) modulo \(p\). The points \(O_0,O_1,O_\infty\) are its branch points, and \(j\) is the Abel--Jacobi map based at \(O_0\). For every prime \(p\geq5\), at least one of the quotients
-\(C_{1,k,-k-1}\), \(1\leq k\leq p-2\), is wild.
+Use \(F_p:X^p+Y^p=Z^p\) and its smooth cyclic quotient \(C_{a,b,c}:y^p=x^a(1-x)^b\), with \(a,b,c\) nonzero modulo \(p\) and \(a+b+c=0\) modulo \(p\). Here wild means \(\gamma^p\not\equiv\gamma\pmod{p^2}\) for \(\gamma=a^a b^b c^c\) in the indicated parameter presentation. For every prime \(p\geq3\), at least one of the quotients
+\(C_{1,k,-k-1}\), \(1\leq k\leq p-2\), is wild. For \(p=3\) the unique \(k=1\) suffices.
 \end{lemma}
-
 
 \begin{proof}
 For \(u\in\mathbb Z_{(p)}^\times\), define its Fermat quotient by
@@ -94,22 +346,54 @@ The telescoping sum is therefore
 \[\sum_{k=1}^{p-2}q_p(\gamma_k)
    =q_p(1)-(p-1)q_p(p-1)=1\quad\text{in }\mathbb F_p.\]
 At least one summand is nonzero, which is exactly
-[eq:irreg-wild].
+[eq:irreg-wild]. The calculation also applies to \(p=3\) since \(k=1\) is allowed and \(q_3(1/4)=1\) in \(\mathbf F_3\).
 \end{proof}
 
-\section{Divided-power triples, inertia characters and Frobenius monodromy}
-\label{section-library-0229}
+\noindent\textit{Source.} Sharpens a result of ``Fermat's theorem for Selmer sections in solvable quotients Grothendieck's programme, after Kummer,...'', Lemma 7.5, p. 39, and equation preceding it, Fermat quotient criterion for wildness for p\ensuremath{\geq}5. Check in the integration pass: independent re-proof.
+
+\section{Semistable reduction in genus one}
+\label{section-beside-0ceg}
 
 \noindent
-Results library, Chapter 229. This chapter relates divided-power triples, finite-level inertia characters of Barsotti–Tate groups, and Frobenius unit local systems in positive characteristic. The exact three-power elliptic range is given in 229.167 and the minimal-cyclotomic comparison bound in 229.324, alongside higher-ramification constructions and obstructions. Hypersurface monodromy appears in 229.176 and 229.186, while 229.330, 229.335, 229.546, 229.554 and 229.762 treat surface ranks and full images in the specified polarization families. The proofs use the source Fontaine comparison dictionary, generic-Hom bounds of Bondarko (2006), Tate torsion uniformization (1995), and the transvection classification of Kantor–Seress (2001), with precise source locators retained in the affected units. The chapter extends the Stacks project chapters Commutative Algebra, Divided Power Algebra, Crystalline Cohomology, Étale Cohomology, Fundamental Groups of Schemes, Algebraic Curves, Varieties, More on Morphisms and Duality for Schemes through the particular tag inputs recorded in its rows. Its cross-references continue the library companion results; source dependencies outside this package are explicitly marked. The missing initial B.4 comparison class, absent certificate artifacts and the explicit arbitrary-field projection fault in 229.161 are recorded at their affected statements.
+This section stands beside Section~\ref{models-section-semistable-reduction-genus-one} of the Stacks project.
+
+\begin{lemma}[Local ordinary points]
+\label{lemma-lem-local-points}
+Write \(F_n\) for the projective Fermat curve \(X^n+Y^n+Z^n=0\) over \(\mathbb Q\) and \(U_n\) for its complement of \(XYZ=0\). For prime \(\ell\ge5\), take the Legendre elliptic curve \(y^2=x(x-1)(x-\lambda)\) with \(\lambda=-(X/Z)^\ell\) on \(U_\ell\). Let \((a,b)\in U_\ell(\mathbb Q_p)\), so \(a^\ell+b^\ell+1=0\), and set
+\(\lambda=-a^\ell\). At an odd prime \(p\), the Legendre curve has good
+reduction or is, after a quadratic twist, a Tate curve with
+\(\ell\mid v_p(q)\). At \(p=2\) it is potentially multiplicative and
+\[v_2(q)\equiv-8\pmod\ell.\]
+\end{lemma}
+
+\begin{proof}
+If \(v_p(a)>0\), then \(\lambda^2-\lambda+1\) and \(1-\lambda\) are units,
+so the identities \(j=2^8(\lambda^2-\lambda+1)^3/(\lambda^2(1-\lambda)^2)\) and \(\Delta=16\lambda^2(1-\lambda)^2\) gives
+\[v_p(j)=8v_p(2)-2\ell v_p(a).\]
+If \(v_p(a)<0\), then
+\(v_p(1-\lambda)=v_p(\lambda)\) and
+\(v_p(\lambda^2-\lambda+1)=2v_p(\lambda)\); hence in both cases
+\begin{equation}
+ v_p(j)=8v_p(2)-2\ell|v_p(a)|.
+\end{equation}
+If \(a\) is a unit but \(\lambda\equiv1\pmod p\), use
+\(1-\lambda=-b^\ell\) instead. The remaining case at an odd prime has
+\(\lambda\) and \(1-\lambda\) both units, and the discriminant in
+the identities \(j=2^8(\lambda^2-\lambda+1)^3/(\lambda^2(1-\lambda)^2)\) and \(\Delta=16\lambda^2(1-\lambda)^2\) is a unit, proving good reduction.
+
+At two the remaining case cannot occur: if \(a,b\) were both two-adic
+units, \(a^\ell+b^\ell+1\) would be odd. Thus
+\(v_2(j)=8-2\ell m\) for an integer \(m\geq1\), which is negative because
+\(\ell\geq5\). At an odd prime every non-good case in
+the valuation calculation also has negative \(j\)-valuation. Tate
+uniformization after a quadratic twist gives
+\(v_p(q)=-v_p(j)\), proving all the divisibility and congruence claims. {[}lit:FermatSectionsFermatArchive, Lemma 4.1, p. 7, equation (9).{]}
+\end{proof}
+
+\noindent\textit{Source.} From ``Fermat’s theorem for Selmer sections: Grothendieck’s question, after Steklov'', Lemma 4.1, p. 7, equation (9). Check in the integration pass: independent re-proof.
 
 \begin{theorem}[An elliptic curve with rational three-torsion and semistability defect twelve]
 \label{theorem-thm-b-rd8}
-The normalized valuation satisfies \(v_K(\pi)=1\). Semistability defect is the minimal ramification degree needed for good reduction after unramified extension, as demonstrated by the construction and lower bound. All coefficients and torsion points lie in the explicitly displayed field \(K\).
-
-Source-authored status: Proved; exact computation recorded.
-
-The list \(2,3,4,6\) in B.2 is incomplete in residue characteristic three.
 Put
 \[K=\mathbf Q_3(i,\zeta),\qquad i^2=-1,\quad
  \zeta^2+\zeta+1=0,\qquad \pi=\zeta-1,\quad t=1+i\pi.\]
@@ -117,9 +401,8 @@ Then \(K\) has absolute ramification index \(2\) and residue field
 \(\mathbf F_9\). The elliptic curve
 \[E:\quad y^2=x^3-27t(t^3+8)x+54(t^6-20t^3-8)\]
 has full \(3\)-torsion over \(K\) and additive potentially supersingular
-reduction, with semistability defect exactly \(12\).
+reduction, with semistability defect exactly \(12\). Normalize the valuation by \(v_K(\pi)=1\).
 \end{theorem}
-
 
 \begin{proof}
 Write \(a=-27t(t^3+8)\) and \(b=54(t^6-20t^3-8)\).
@@ -177,8 +460,19 @@ points are defined over the maximal unramified extension of \(F\).
 The Eisenstein \(2\)-division root has \(K\)-valuation \(1/3\) after the
 indicated scaling, so \(3\mid e(F/K)\). Consequently
 \(12\mid e(F/K)\). Together with the constructed extension, this proves
-that the semistability defect is exactly twelve.
+that the semistability defect is exactly twelve. {[}lit:ResearchSa15Archive, Theorem 4.6 (B-RD8), pp. 473--474, with exact certificate verify\_p3\_defect12.py.{]}
 \end{proof}
+
+\noindent\textit{Source.} From ``RESEARCH\_SA15 Grothendieck's Cristaux dossier: verified results and active proof obligations'', Theorem 4.6 (B-RD8), pp. 473–474, with exact certificate verify\_p3\_defect12.py. Check in the integration pass: independent re-proof.
+
+\section{What was learned}
+\label{section-learned}
+
+\noindent
+In the real case the modular invariant determines the complex elliptic curve, while the real structure controls the fixed locus. In the wild example the decisive computation takes place modulo p\ensuremath{^{2}}. A telescoping congruence forces a nonzero term, and the one available quotient can be checked directly at p=3. These are two ways that information about a model can disappear after a change of field or reduction modulo p.
+
+\noindent
+The chapter follows the Stacks project, ``Grothendieck's conformal surgery, thesis questions, and algebra Verification of cotes 66, 67, and 68'', ``Fermat's theorem for Selmer sections in solvable quotients Grothendieck's programme, after Kummer,...''.
 
 \bibliography{models-additions}
 \bibliographystyle{amsalpha}

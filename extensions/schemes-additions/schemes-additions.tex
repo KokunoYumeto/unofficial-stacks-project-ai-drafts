@@ -1,0 +1,58 @@
+% AI-written extension chapter of the AI-integrated Stacks edition, assembled by script
+% (stacks_format_library/extensions_cut/integrate_cut.py, main 84594201, Claude Opus 5.5 at effort max, 5 December 2026)
+% from the integration pass INTEGRATE_STACKS_ALGEBRAIC_GEOMETRY of GPT-6 Astra (OpenAI), ChatGPT Pro mode, over all the
+% additions of this edition (4-5 December 2026). Original text and proofs: CC0-1.0. The Stacks project's own text is
+% neither modified nor copied here. Provenance, literature and checks: RECORDS.jsonl beside this file.
+
+\input{preamble}
+
+\begin{document}
+
+\title{Additions to Schemes}
+
+\maketitle
+
+\phantomsection
+\label{section-phantom}
+
+\tableofcontents
+
+\section{Introduction}
+\label{section-introduction}
+
+\noindent
+This chapter is a suggested addition beside Chapter~\ref{schemes-section-phantom}. It holds 1 results of this project's AI research runs. An integration pass by GPT-6 Astra (OpenAI), ChatGPT Pro mode, read all the additions of this edition on 4--5 December 2026: it merged repeats, placed each result beside the section of the Stacks project it extends, wrote its statement in the Stacks project's conventions, credited each result that the literature states to the earliest work it found, at the place, and completed proofs that had gaps. After each result: where it is from, its relation to the Stacks project, and the check the pass made. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
+
+\noindent
+Three universal constructions fix conventions for the scheme-theoretic arguments that follow. Reduction factors each map from a reduced scheme uniquely (Lemma~\ref{schemes-lemma-reduction-functorial}, Grothendieck and Dieudonné (1960), I (5.1.5)). The diagonal and graph identities in Lemma~\ref{schemes-lemma-diagonal-identities} follow by composing the two projections and apply after every base change (Grothendieck and Dieudonné (1960), I (5.3.1)–5.3.15). For locally closed algebraic sets over an algebraically closed field, Remark~\ref{schemes-remark-classical-products-varieties} identifies the closed points and their sheaf of regular functions in the scheme product, recovering the classical product of Serre (1955), II \S{}1, nos. 33 and 35.
+
+\section{Quasi-compact morphisms}
+\label{section-beside-01k2}
+
+\noindent
+This section stands beside Section~\ref{schemes-section-quasi-compact} of the Stacks project.
+
+\begin{lemma}[Quasi-compact separated local isomorphisms and generic fibres]
+\label{lemma-a-localiso-qc}
+Let f:P\ensuremath{\to}T be a separated local isomorphism of schemes and suppose that the underlying space of T is locally Noetherian. Then f is quasi-compact if and only if its fibres over the generic points of the irreducible components of T are finite. Equivalently all its fibres are finite. In particular a separated local isomorphism with finite fibres over a Noetherian scheme is quasi-compact.
+\end{lemma}
+
+\begin{proof}
+Any fibre of a local isomorphism is discrete, so a quasi-compact fibre is finite. Conversely, work over a Noetherian open of the base and restrict first to one irreducible component C with its reduced structure. The pullback is a separated local isomorphism. Its charts are sections over opens of C, each containing the generic point. Two charts containing the same lift of that point agree over the intersection of their images: the equalizer is open by the local-isomorphism property, closed by separatedness, and contains the generic point. Thus charts with a fixed generic lift glue to a single open isomorphic to an open of C. The finitely many opens obtained this way cover the inverse image, and every open of C is quasi-compact by its Noetherian topology. There are finitely many components on a Noetherian open; their inverse images cover the source there. Over an arbitrary affine open of T use a finite subcover by such Noetherian opens, or note directly that any quasi-compact open in a locally Noetherian space is Noetherian. Restricting to an open keeps the generic points of the components that it meets. This proves quasi-compactness.
+\end{proof}
+
+\noindent\textit{Source.} Sharpens a result of ``Research on Grothendieck’s Descentes, cotes 126–133'', Lemma 1.12, pp. 10–11, separated local isomorphisms with finite fibres over a Noetherian scheme. Check in the integration pass: independent re-proof.
+
+\section{What was learned}
+\label{section-learned}
+
+\noindent
+The topology of a classical product can be finer than the product topology. Applying projection identities to schemes, then restricting to closed points, prevents a false topological identification. A different use of generic points strengthens ``Research on Grothendieck’s Descentes, cotes 126–133'', Lemma 1.12. For a separated local isomorphism with locally Noetherian underlying target space, Lemma~\ref{lemma-a-localiso-qc} detects quasi-compactness by finite fibres at the generic points of its components. Separation controls the coincidences between local sheets, so this test reaches special points as well.
+
+\noindent
+The chapter follows the Stacks project, Grothendieck and Dieudonné (1960), Serre (1955), ``Research on Grothendieck’s Descentes, cotes 126–133''.
+
+\bibliography{schemes-additions}
+\bibliographystyle{amsalpha}
+
+\end{document}

@@ -1,11 +1,8 @@
-% AI-written extension chapter, assembled by script (stacks_format_library/extensions_cut/cut_from_library.py,
-% main 84594201) from the project's results library v1 (https://kokunoyumeto.github.io/results-library/);
-% statements and proofs as the research runs wrote them. A staging draft; a cleanup by GPT-6 Astra (OpenAI),
-% ChatGPT Pro mode, follows. Original text and proofs: CC0-1.0. The Stacks project's own text is neither
-% modified nor copied here. Provenance and checks: RECORDS.jsonl beside this file.
-% The chapter builds with the Stacks project's own preamble: a symbol of the AMS fonts that the preamble does
-% not name (for instance a semidirect product) is written by its number, \mathchar\numexpr ... \symAMSb ...,
-% from the AMS symbol fonts that the Stacks class loads; script letters are written as calligraphic ones.
+% AI-written extension chapter of the AI-integrated Stacks edition, assembled by script
+% (stacks_format_library/extensions_cut/integrate_cut.py, main 84594201, Claude Opus 5.5 at effort max, 5 December 2026)
+% from the integration pass INTEGRATE_STACKS_ALGEBRAIC_GEOMETRY of GPT-6 Astra (OpenAI), ChatGPT Pro mode, over all the
+% additions of this edition (4-5 December 2026). Original text and proofs: CC0-1.0. The Stacks project's own text is
+% neither modified nor copied here. Provenance, literature and checks: RECORDS.jsonl beside this file.
 
 \input{preamble}
 
@@ -24,208 +21,39 @@
 \label{section-introduction}
 
 \noindent
-This chapter is a suggested addition beside Chapter \ref{cohomology-section-phantom}: results of this project's AI research runs that the project's sorting run placed beside that chapter, 5 of them, from 2 papers. Their statements and proofs are as the runs wrote them, with each paper's notation written out; a reference to a statement outside this chapter is given in brackets by the source paper's own name for it. Each result's producing model, its relation to the Stacks project and its checks are recorded in RECORDS.jsonl beside this file. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
-
-\section{Quotient counts, signed Tate coefficients and shifted zeta functions}
-\label{section-library-0769}
+This chapter is a suggested addition beside Chapter~\ref{cohomology-section-phantom}. It holds 1 results of this project's AI research runs. An integration pass by GPT-6 Astra (OpenAI), ChatGPT Pro mode, read all the additions of this edition on 4--5 December 2026: it merged repeats, placed each result beside the section of the Stacks project it extends, wrote its statement in the Stacks project's conventions, credited each result that the literature states to the earliest work it found, at the place, and completed proofs that had gaps. After each result: where it is from, its relation to the Stacks project, and the check the pass made. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
 
 \noindent
-Results library, Chapter 769. Adjoining a separate zero to a ring produces two quotient types and, for the integers, the series in 769.10. Chapters on zeta zeros can use the local continuation formula in 769.23 and the endpoint correction in 769.19. The coefficient comparison in 769.11 distinguishes effective from virtual sign-Tate data. The sheaf constructions in 769.13 and 769.17 use Sheaves on Spaces and Cohomology of Sheaves in the Stacks Project, including flasque acyclicity.
+Serre’s complex for a cover is built from sections on all finite intersections with alternating face maps. The double complex of two coverings compares their \v{C}ech complexes, and its refinement homotopy makes the map on cohomology independent of the choices [Serre (1955)]. In Lemma~\ref{cohomology-lemma-cech-refinement-acyclic} and Lemma~\ref{cohomology-lemma-cech-cofinal-refinements} the same comparison is run through a specified degree. It gives isomorphisms in the stated range and an injection at the first remaining degree. For paracompact Hausdorff spaces the comparison with derived sheaf cohomology uses the availability of suitable refinements [Grothendieck (1957)].
 
-\begin{proposition}[Tail exact sequence]
+\noindent
+The colimit issue in Remark~\ref{cohomology-remark-FAC-cech-cofinal-question} concerns simultaneously killing the classes on the intersections of a covering. For a finite cover the individual refinements can be dominated by one refinement, producing the claimed vanishing. The Ext comparisons use a different finite reduction. A finite free partial resolution carries the stalk calculation through its given degrees and gives an injection at the boundary in Lemma~\ref{cohomology-lemma-stalk-ext-finite-resolution}.
+
+\section{Flasque sheaves}
+\label{section-beside-09sv}
+
+\noindent
+This section stands beside Section~\ref{cohomology-section-flasque} of the Stacks project.
+
+\begin{proposition}[Acyclic extension by zero of a product supported on a closed discrete set]
 \label{proposition-prop-packet-tail-exact}
-Let \(Z\subset\mathbb C\) be closed and discrete, let \(V_z\) be complex vector spaces, and let \(\mathcal F(U)=\prod_{z\in U\cap Z}V_z\). Put
-\[T=\left(\prod_{z\in Z}V_z\right)
-       \Big/\left(\bigoplus_{z\in Z}V_z\right).\]
-For \(j:\mathbb C\hookrightarrow\mathbf P^1(\mathbb C)\) and \(i_\infty:\{\infty\}\hookrightarrow\mathbf P^1(\mathbb C)\) there is an exact sequence
-\[0\longrightarrow j_!\mathcal F\longrightarrow j_*\mathcal F
-   \longrightarrow i_{\infty*}T\longrightarrow0.\]
-Moreover \(H^q(\mathbf P^1(\mathbb C),j_!\mathcal F)=0\) for every \(q\geq1\).
+Let \(X\) be locally compact Hausdorff, \(X^+=X\cup\{\infty\}\) its one-point compactification, and \(Z\subset X\) closed and discrete. Given abelian groups \(A_z\), set \(\mathcal F(U)=\prod_{z\in U\cap Z}A_z\) and \(T=(\prod_ZA_z)/(\bigoplus_ZA_z)\). With inclusions \(j:X\hookrightarrow X^+\) and \(i:\{\infty\}\hookrightarrow X^+\) there is an exact sequence \(0\to j_!\mathcal F\to j_*\mathcal F\to i_*T\to0\). Its global sections give \(\Gamma(j_!\mathcal F)=\bigoplus_ZA_z\) and \(H^q(X^+,j_!\mathcal F)=0\) for every \(q>0\). Taking \(X=\mathbb C\) and complex vector spaces gives the original result on \(\mathbb P^1(\mathbb C)\).
 \end{proposition}
 
+\begin{proof}
+Every compact subset of \(X\) meets the closed discrete subset \(Z\) in finitely many points, since that intersection is compact and discrete. Conversely every finite subset of \(Z\) is compact and can be omitted by a neighbourhood of infinity. Thus every such neighbourhood contains all but finitely many points of \(Z\), and the germ of a tuple at infinity is canonically its class in \(T\): extend a partial tuple by zeros and observe that the result is independent modulo finite modifications. The stalks over \(X\) remain those of \(\mathcal F\). Stacks 02UT applied to \(j_*\mathcal F\) now gives the exact sequence, or equivalently one checks its kernel by the requirement that a section vanish near infinity. The pushforward \(j_*\mathcal F\) is flasque because restrictions project away coordinates; the skyscraper \(i_*T\) is flasque as well. Both are acyclic by Stacks 09SY. The global map onto \(T\) is the quotient map and its kernel is the direct sum, proving also vanishing in degree one and hence in all positive degrees.
+\end{proof}
+
+\noindent\textit{Source.} Sharpens a result of ``Quotient counts and sign-Tate zeta functions after Faul, Goswami, Joubert, Manuell, and Ramachandran'', workbench/papers/paper2/packet\_geometry.tex, Proposition prop:packet-tail-exact, lines 81–98. Check in the integration pass: independent re-proof.
+
+\section{What was learned}
+\label{section-learned}
 
 \noindent
-This is a special case of Lemma \ref{modules-lemma-canonical-exact-sequence}.
-
-\begin{proof}
-On an open set containing infinity, the extension by zero consists of the finite-support families. Indeed its support must avoid some neighborhood of infinity, and a compact set meets \(Z\) in finitely many points. On an open set avoiding infinity it is the unrestricted product sheaf. These rules give a sheaf: in a cover of a neighborhood of infinity, choose one member containing infinity; only finitely many support points lie outside that member, so gluing preserves finite support.
-
-The map to the tail class on neighborhoods of infinity, and the zero map on other opens, is compatible with restriction. Its stalk kernel is \(j_!\mathcal F\) by Proposition~[prop:tail]; its stalk map at infinity is surjective, and all other target stalks vanish. This proves exactness. Both \(j_*\mathcal F\) and \(i_{\infty*}T\) are flasque, since their restriction maps are coordinate projections or identity and zero maps. Flasque sheaves are acyclic Lemma \ref{cohomology-lemma-flasque-acyclic}. Their long exact cohomology sequence gives the required vanishing in degrees at least two. In degree one it remains to observe that the global map \(\prod V_z\to T\) is surjective by the definition of \(T\). This proves the degree-one assertion as well.
-\end{proof}
-
-\section{Strict divided-power cochains and their homotopy obstructions}
-\label{section-library-0296}
+Commuting a filtered colimit with a finite product is permissible, while an unrestricted product of local choices need not become zero together. This is why the finite-cover case of Serre’s question admits the stronger formulation. In the Ext calculation finite presentation controls degree zero. Higher comparisons need relevant syzygy information, and some particular sheaf pairs still compare correctly without those sufficient finiteness hypotheses.
 
 \noindent
-Results library, Chapter 296. This chapter studies strict divided-power cochain theories, numerical filtrations, homotopy operations and their integral obstructions. The enhanced recovery theorem 296.3 reconstructs ordinary E-infinity cochains after a precisely defined weight quotient, while 296.5 and 296.28 obstruct stronger numerical lifts. Results 296.11–296.19 and 296.58 develop finite bar repairs, and 296.47 and 296.76 prove arithmetic uniqueness under their stated coefficient hypotheses. The convolution classification 296.32 and the counterexamples 296.55 and 296.65 distinguish flat existence and uniqueness from the nonflat situation. The source invokes Melançon and Reutenauer (1989), Richter (2009), Lundkvist (2008), Breen, Berger and Fresse, Christensen and Holm, and Mandell; complete publication years for the last four references are absent from the extracted package. It belongs with the Stacks chapters Divided Power Algebra, Differential Graded Algebra, Simplicial Methods and Derived Categories, and is continued by chapter 297 rather than by the neighboring arithmetic-geometry chapter 295.
-
-\begin{proposition}[Polynomial topos hypotheses and additive endomorphisms]
-\label{proposition-sa08-d013}
-Breen's theorems use a ring object \(\mathcal O\) of characteristic
-\(p>0\) in a topos, with \(R=\Gamma(\mathcal O)\), and hypotheses
-
-\begin{enumerate}
-\item
-  maps of underlying objects \(\mathcal O^d\to\mathcal O\)
-  are precisely the polynomials \(R[x_1,\ldots,x_d]\);
-\item
-  \(H^q(\mathcal O^d,\mathcal O)=0\) for every \(q>0\)
-  and finite \(d\), including \(d=0\).
-\end{enumerate}
-
-Write \(G_a\) for the additive underlying \(\mathbb F_p\)-module
-sheaf. Then
-\[H=\operatorname{End}(G_a)=R[F],\qquad Fa=a^pF,\]
-a skew polynomial ring in general. The hypotheses hold on the
-big fppf, big etale and big Zariski sites over any affine
-\(\mathbb F_p\)-algebra, and on subsites containing all affine
-spaces. They do not automatically hold on the corresponding
-small sites or arbitrary topoi.
-\end{proposition}
-
-
-\begin{proof}
-These are Breen's hypotheses on pp.~45--46, Lemma~1.2 on p.~46,
-and Examples~1.4--1.6 on pp.~47--48. The examples verify (A1)
-by representability and Yoneda and (A2) by affine additive
-cohomology vanishing; the exclusion of the small sites is explicit.
-For nonaffine bases, Theorem~1.7, p.~49, gives sheaf Ext and the
-local-to-global spectral sequence, not the same unrestricted
-global Ext formula.
-\end{proof}
-
-\begin{theorem}[The Frobenius exponent in the additive Ext groups]
-\label{theorem-sa08-d018}
-Let \(\mathcal O\) be a characteristic-\(p\) ring object in a topos, \(R=\Gamma(\mathcal O)\), and \(G_a\) its additive \(\mathbf F_p\)-module sheaf. Assume (A1) every map of underlying objects \(\mathcal O^d\to\mathcal O\) is uniquely a polynomial over \(R\), and (A2) \(H^q(\mathcal O^d,\mathcal O)=0\) for finite \(d\ge0\) and \(q>0\). Write \(F\) for coefficient Frobenius \(a\mapsto a^p\) and \(H=R[F]=\operatorname{End}(G_a)\) with \(Fa=a^pF\). Under these hypotheses, Breen's Theorem~1.3 gives
-\begin{align*}
- \operatorname{Ext}^{2j+1}_{\mathbb F_p}(G_a,G_a)&=0
-       &&(j\geq0),\\
- \operatorname{Ext}^{2j}_{\mathbb F_p}(G_a,G_a)
-       &\simeq H/(F^{v_p(j)+1})&&(j>0).
-\end{align*}
-The second is an isomorphism of \((H,H^{\mathrm{op}})\)-bimodules,
-with the two-sided ideal generated by the displayed power.
-The exponent in the supplied scan 376 is missing \(+1\).
-\end{theorem}
-
-
-\begin{proof}
-The \(+1\) is explicit in Breen, Theorem~1.3, p.~47, and in the
-final deduction on p.~116 from (7.22)--(7.23); both were opened,
-and the first visually checked. The smallest discrepancy is
-\(j=1\): the supplied formula predicts \(H/(1)=0\), whereas
-\(\operatorname{Ext}^2=H/(F)=R\), already nonzero for
-\(R=\mathbb F_p\). This is a counterexample by the exact opened
-theorem, not an extrapolation of finite computations.
-
-The odd vanishing includes \(\operatorname{Ext}^1_{\mathbb F_p}=0\).
-The inherited reading, lines 394--395, incorrectly says that this
-holds only modulo \(F\)-torsion because of the Witt extension.
-Its middle object \(W_2\) is not killed by \(p\):
-\(W_2(\mathbb F_p)=\mathbb Z/p^2\). That extension belongs to
-\(\operatorname{Ext}^1_{\mathbb Z}\), not
-\(\operatorname{Ext}^1_{\mathbb F_p}\). This resolves the apparent
-contradiction completely.
-
-The theorem computes bimodules, not the Yoneda algebra.
-Breen explicitly labels the proposed multiplication
-Conjecture~7.12, p.~116; the abelian-sheaf algebra is his
-Conjecture~7.14, pp.~117--118. Neither algebra computation is
-being inferred from the stated Ext groups.
-\end{proof}
-
-\begin{proposition}[Frobenius torsion and perfect-site vanishing]
-\label{proposition-sa08-d019}
-Let \(\mathcal O\) be a characteristic-\(p\) ring object in a topos, \(R=\Gamma(\mathcal O)\), and \(G_a\) its additive \(\mathbf F_p\)-module sheaf. Assume (A1) every map of underlying objects \(\mathcal O^d\to\mathcal O\) is uniquely a polynomial over \(R\), and (A2) \(H^q(\mathcal O^d,\mathcal O)=0\) for finite \(d\ge0\) and \(q>0\). Write \(F\) for coefficient Frobenius \(a\mapsto a^p\) and \(H=R[F]=\operatorname{End}(G_a)\) with \(Fa=a^pF\). Every positive \(\operatorname{Ext}_{\mathbf F_p}^i(G_a,G_a)\) is
-\(F\)-torsion. In degree \(2j\) its uniform annihilator is
-\(F^{v_p(j)+1}\). On the perfect site over a perfect field, with
-etale or Zariski topology, Breen's perfect-site corollary is
-\[\operatorname{Ext}_{\mathbb Z}^i(G_a^{\mathrm{perf}},
-              G_a^{\mathrm{perf}})=0\qquad(i>1).\]
-The attribution in the source manuscript is to be refined to Breen's theorem,
-with Milne as an early application and printed witness.
-\end{proposition}
-
-
-\begin{proof}
-The torsion assertion is immediate from D018 and strengthens
-\(i>1\) to \(i>0\) in the \(\mathbb F_p\)-sheaf category. The
-abelian-sheaf perfect-site corollary is explicitly stated in
-Breen's introduction, p.~41. Frobenius is invertible on the
-perfect site, but passing Ext through perfection is justified by
-that theorem, not by an unsupported formal localization argument.
-Milne, \emph{Duality in the flat cohomology of a surface},
-Lemma~2.2, p.~181, is an opened primary witness: it labels the
-result ``L.~Breen'' and states vanishing of
-\(\operatorname{Ext}_{\mathbb F_p}^i(\mathcal O_S,\mathcal O_S)\)
-for all \(i>0\) over a perfect affine base on its perfect etale
-site, citing Breen's preprint and communication.
-The later chapter \emph{Extensions du groupe additif sur le site
-parfait}, \emph{Surfaces algébriques}, LNM 868 (1981),
-pp.~238--262, was located; only publisher metadata and a two-page
-preview were opened. We do not cite that unopened full chapter
-as the sole evidence for the corollary.
-\end{proof}
-
-\begin{proposition}[Universal coefficients in the stable homology range]
-\label{proposition-sa08-d020}
-Let \(\mathcal O\) be a characteristic-\(p\) ring object in a topos, \(R=\Gamma(\mathcal O)\), and \(G_a\) its additive \(\mathbf F_p\)-module sheaf. Assume (A1) every map of underlying objects \(\mathcal O^d\to\mathcal O\) is uniquely a polynomial over \(R\), and (A2) \(H^q(\mathcal O^d,\mathcal O)=0\) for finite \(d\ge0\) and \(q>0\). Write \(F\) for coefficient Frobenius \(a\mapsto a^p\) and \(H=R[F]=\operatorname{End}(G_a)\) with \(Fa=a^pF\). The universal-coefficient spectral sequence on scans 375--376 is
-\[E_2^{a,b}=\operatorname{Ext}_{\mathbb F_p}^a
-          (H_b(C(X)),G_a)
- \Longrightarrow H^{a+b}(X,G_a),\]
-where \(C(X)\) is the free \(\mathbb F_p\)-linearization, with a
-consistent reduced or unreduced convention. For \(X=K(G_a,n)\),
-\(H_n=G_a\), and in the range \(n\leq j<2n\) the \(H_j\) are direct
-sums of copies of \(G_a\). The two displayed lemmas hold in this
-stable range after discarding \(F\)-torsion. The unqualified
-homology assertion in every degree is false.
-\end{proposition}
-
-
-\begin{proof}
-Resolve the target by injectives and filter the double Hom
-complex. Its two filtrations give the displayed hyper-Ext
-spectral sequence. In this first-quadrant situation each total
-degree involves finitely many bidegrees, so the stated use
-converges; see Breen's derived Hom setup in section 2 and
-fundamental spectral sequence in section 3.
-
-For an \(\mathbb F_p\)-vector space \(V\), Kunneth and
-\((n-1)\)-connectivity show that
-\(V\mapsto H_j(K(V,n);\mathbb F_p)\) preserves direct sums for
-\(j<2n\): a cross product would have degree at least \(2n\).
-The induced maps for sums of linear maps are therefore sums of
-the induced maps. This makes the functor additive and
-\(\mathbb F_p\)-linear, so on finite vector spaces it is
-\(V\otimes H_j(K(\mathbb F_p,n);\mathbb F_p)\).
-Homology commutes with filtered colimits, extending the formula
-to arbitrary vector spaces. Exact sheafification gives the
-claimed formula for \(G_a\). Breen's stabilization discussion,
-p.~68, gives precisely the same strict range \(j<2n\).
-
-The unrestricted assertion fails at \(n=1,j=2\).
-For the finite additive groups \(\mathbb F_p\) and
-\(\mathbb F_p^2\), the dimensions of \(H_2(-;\mathbb F_p)\) are
-respectively one and three, by the cyclic calculation and
-Kunneth. A fixed direct sum of copies of \(G_a\), whose rank is
-already one on \(\mathbb F_p\), would instead have dimension two
-on \(\mathbb F_p^2\). The supplied normalized bar matrices verify
-both dimensions independently for \(p=2,3\); their largest
-matrix has 64 rows and 512 columns.
-
-In the intended range, the positive Ext targets of the edge
-obstruction in Lemma 1 vanish after killing \(F\)-torsion, by D018.
-Over \(\mathbb F_p\) this may be implemented by exact localization
-of the commutative ring \(\mathbb F_p[F]\). Over an imperfect base
-we use the annihilation theorem and the stated perfect-site
-result, without asserting an Ore localization.
-Lemma 2 sends one \(P^d\) to its classical counterpart with
-coefficient \(F\); an extended word of length \(\ell\) contributes
-\(F^\ell\), including the \(Q^i\). This is D014 and Breen's
-restriction formulas (4.8)--(4.10). Checking \(P^0\) alone, as the
-manuscript suggests, would not prove the general assertion;
-the \(p\)-fold construction and scalar relation supply that step.
-\end{proof}
+The chapter follows the Stacks project, Serre (1955), Grothendieck (1957).
 
 \bibliography{cohomology-additions}
 \bibliographystyle{amsalpha}

@@ -1,0 +1,67 @@
+% AI-written extension chapter of the AI-integrated Stacks edition, assembled by script
+% (stacks_format_library/extensions_cut/integrate_cut.py, main 84594201, Claude Opus 5.5 at effort max, 5 December 2026)
+% from the integration pass INTEGRATE_STACKS_ALGEBRAIC_GEOMETRY of GPT-6 Astra (OpenAI), ChatGPT Pro mode, over all the
+% additions of this edition (4-5 December 2026). Original text and proofs: CC0-1.0. The Stacks project's own text is
+% neither modified nor copied here. Provenance, literature and checks: RECORDS.jsonl beside this file.
+
+\input{preamble}
+
+\begin{document}
+
+\title{Additions to Modules on Sites}
+
+\maketitle
+
+\phantomsection
+\label{section-phantom}
+
+\tableofcontents
+
+\section{Introduction}
+\label{section-introduction}
+
+\noindent
+This chapter is a suggested addition beside Chapter~\ref{sites-modules-section-phantom}. It holds 1 results of this project's AI research runs. An integration pass by GPT-6 Astra (OpenAI), ChatGPT Pro mode, read all the additions of this edition on 4--5 December 2026: it merged repeats, placed each result beside the section of the Stacks project it extends, wrote its statement in the Stacks project's conventions, credited each result that the literature states to the earliest work it found, at the place, and completed proofs that had gaps. After each result: where it is from, its relation to the Stacks project, and the check the pass made. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
+
+\noindent
+An invertible monomial transition matrix consists of a permutation and one invertible coefficient along each occupied column. The permutations form the finite covering local system, and the coefficients form a rank-one local system upstairs. Conversely, local trivializations of the finite cover and the line reconstruct the monomial transitions. Proposition~\ref{proposition-prop-cover-local-system} proves that these constructions are inverse up to the appropriate isomorphisms and computes the determinant along a loop from the cycles of its permutation [``Effective and ineffective lifts of Mulmuley's rank-three algebra, after Forsberg''].
+
+\section{Locally constant sheaves}
+\label{section-beside-093p}
+
+\noindent
+This section stands beside Section~\ref{sites-modules-section-locally-constant} of the Stacks project.
+
+\begin{proposition}[Monomial local systems and finite covers]
+\label{proposition-prop-cover-local-system}
+For a commutative ring \(R\), let \(R_0=R\sqcup\{\tau\}\) be the semiring obtained by adjoining a new additive zero \(\tau\): it is an additive identity and a multiplicative absorbing element, while operations on the old elements of \(R\) are unchanged. Thus the old ring zero \(0_R\) is distinct from absence \(\tau\). The support map \(R_0\to\mathbb B=\{0,1\}\) sends \(\tau\) to \(0\) and every old ring element to \(1\), with join as Boolean addition and meet as multiplication.
+
+Use local systems on a connected space in the category stated in the source, with compatible isomorphisms as morphisms. A monomial transition has one invertible scalar in each row and column. For a loop, its induced permutation has cycles; a cycle of length \(r\) whose scalar multipliers have product \(w\) contributes \(t^r-w\) to the ordinary characteristic polynomial, and the determinant of \(1-tA\) is the product of \(1-wt^r\) over these cycles. A degree-\(n\) covering local system means a locally constant \(n\)-element sheet system with its associated finite cover.
+
+In the usual local-system category of a connected space, rank \(n\) local
+systems with monomial transition maps are equivalent to degree \(n\) finite
+covering local systems equipped with a rank-one local system on the cover.
+For coefficients \(\mathbb C_0\) these are exactly the local systems defined
+by invertible \(n\) by \(n\) split matrices. Their ordinary loop determinants
+factor over the cycles of the covering permutation.
+\end{proposition}
+
+\begin{proof}
+A monomial local system carries its unordered local decomposition into lines, and isomorphisms carry this decomposition to the specified decomposition. On an open trivializing cover the change of frames gives a permutation and one unit at each label. Permutations compose on triple intersections, defining a locally constant sheet set and its covering space. On the sheet with label \(j\), use the corresponding unit as its transition scalar; the monomial cocycle law is exactly the line cocycle law there. Conversely push forward the rank-one system along the covering, keeping its direct-sum decomposition by sheets. These constructions glue inverse natural isomorphisms, on morphisms as well as objects, even if the finite cover is disconnected. For \(\mathbb C_0\), apply the support map to a split matrix and its inverse. Invertible Boolean matrices permute the atoms of the power-set lattice, so their supports are permutation matrices. The one entry in each row must have an old complex multiplicative inverse, and this suffices. In particular the old scalar zero has nonempty support but cannot be such an entry. On a permutation cycle of length \(r\) the cyclic matrix has characteristic polynomial \(t^r-w\), by the two terms in its determinant expansion. Multiplication over cycles gives the stated determinant of the loop.
+\end{proof}
+
+\noindent\textit{Source.} From ``Effective and ineffective lifts of Mulmuley's rank-three algebra, after Forsberg'', workbench/papers/paper5/support\_geometry.tex, prop:cover-local-system (line 250). Check in the integration pass: independent re-proof.
+
+\section{What was learned}
+\label{section-learned}
+
+\noindent
+A choice of ordering for the sheets is local data. Relabeling changes transition matrices by conjugation but leaves the induced cover with its line unchanged. The loop determinant keeps the sign of the permutation and the product of the coefficients on each cycle.
+
+\noindent
+The chapter follows the Stacks project, ``Effective and ineffective lifts of Mulmuley's rank-three algebra, after Forsberg'', Serre (1977).
+
+\bibliography{sites-modules-additions}
+\bibliographystyle{amsalpha}
+
+\end{document}

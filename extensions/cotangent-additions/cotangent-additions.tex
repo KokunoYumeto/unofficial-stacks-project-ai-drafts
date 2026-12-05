@@ -1,11 +1,8 @@
-% AI-written extension chapter, assembled by script (stacks_format_library/extensions_cut/cut_from_library.py,
-% main 84594201) from the project's results library v1 (https://kokunoyumeto.github.io/results-library/);
-% statements and proofs as the research runs wrote them. A staging draft; a cleanup by GPT-6 Astra (OpenAI),
-% ChatGPT Pro mode, follows. Original text and proofs: CC0-1.0. The Stacks project's own text is neither
-% modified nor copied here. Provenance and checks: RECORDS.jsonl beside this file.
-% The chapter builds with the Stacks project's own preamble: a symbol of the AMS fonts that the preamble does
-% not name (for instance a semidirect product) is written by its number, \mathchar\numexpr ... \symAMSb ...,
-% from the AMS symbol fonts that the Stacks class loads; script letters are written as calligraphic ones.
+% AI-written extension chapter of the AI-integrated Stacks edition, assembled by script
+% (stacks_format_library/extensions_cut/integrate_cut.py, main 84594201, Claude Opus 5.5 at effort max, 5 December 2026)
+% from the integration pass INTEGRATE_STACKS_ALGEBRAIC_GEOMETRY of GPT-6 Astra (OpenAI), ChatGPT Pro mode, over all the
+% additions of this edition (4-5 December 2026). Original text and proofs: CC0-1.0. The Stacks project's own text is
+% neither modified nor copied here. Provenance, literature and checks: RECORDS.jsonl beside this file.
 
 \input{preamble}
 
@@ -24,15 +21,21 @@
 \label{section-introduction}
 
 \noindent
-This chapter is a suggested addition beside Chapter \ref{cotangent-section-phantom}: results of this project's AI research runs that the project's sorting run placed beside that chapter, 3 of them, from 3 papers. Their statements and proofs are as the runs wrote them, with each paper's notation written out; a reference to a statement outside this chapter is given in brackets by the source paper's own name for it. Each result's producing model, its relation to the Stacks project and its checks are recorded in RECORDS.jsonl beside this file. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
-
-\section{Descent in Grothendieck's cotes 126–133}
-\label{section-library-0699}
+This chapter is a suggested addition beside Chapter~\ref{cotangent-section-phantom}. It holds 3 results of this project's AI research runs. An integration pass by GPT-6 Astra (OpenAI), ChatGPT Pro mode, read all the additions of this edition on 4--5 December 2026: it merged repeats, placed each result beside the section of the Stacks project it extends, wrote its statement in the Stacks project's conventions, credited each result that the literature states to the earliest work it found, at the place, and completed proofs that had gaps. After each result: where it is from, its relation to the Stacks project, and the check the pass made. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
 
 \noindent
-Results library, Chapter 699. This chapter studies descent and representability, symmetric-group induction rings, equivariant symmetric forms, and integral crystalline comparisons arising from Grothendieck's cotes 126–133. Part A supplies explicit failures of proposed representability and descent criteria, together with the finite-type, overlap, and polarization hypotheses used in their corrected forms. Part C classifies the induction comparison on regular coherent rings and valuation domains, constructs mixed-characteristic kernel witnesses, and gives the affine special-lambda criterion (C.3.15). Its form classifications distinguish finite effective procedures from inverse-limit descriptions whose stabilization cannot be recognized from arbitrary formal input. Parts B and D treat divided-power torsion and crystalline comparisons, and the fixed part, rank, and height of a pencil of curves, including the reducible-fibre correction. The arguments use Grothendieck's SGA 1 (1971), hermitian transfer of Quebbemann, Scharlau, and Schulte (1979), and the cited field-arithmetic and Grothendieck–Witt results; the chapter extends material organized in the Stacks chapters Commutative Algebra, More on Algebra, Homological Algebra, Schemes, Descent, Groupoid Schemes, Divided Power Algebra, Crystalline Cohomology, and Examples. Chapters 0744 and 0756 develop the symmetric-group lattice comparison further, while chapter 0715 treats related divided-power envelopes.
+For a quotient of rings, powers of the conormal module act in Tor and pair with Ext. For a regular sequence the Koszul resolution computes these maps explicitly and its differentials vanish after passing to quotient-module coefficients. See Lemma~\ref{cotangent-lemma-conormal-ext-tor-maps} and Grothendieck (1957–1962), Exposé 149, \S{}3, pp. 173–175. For finite flat groups, Theorem~\ref{theorem-b-delta} constructs a two-term contravariant complex from an isogeny presentation and the Hodge filtration of abelian de Rham cohomology (``Research on Grothendieck’s Descentes, cotes 126–133'', Part B, B:Delta).
 
-\begin{theorem}[The contravariant perfect complex of a finite flat group]
+\noindent
+A two-term complex can have the expected cohomology in each degree without splitting. For a group of multiplicative type with étale locally constant character sheaf of rank r over a scheme of characteristic p, Lemma~\ref{lemma-thm-minrank} determines the first possible rank of a nonsplit coherent co-Lie complex. The ranks are four at p=2, three at p=3 and two for p\ensuremath{\geq}5. Smooth connected projective surfaces realize all three minima with full linear monodromy (``Congruence sections and non-split co-Lie complexes after Godeaux and Serre'', Theorems 1.1–1.2 and Corollary 1.3).
+
+\section{The cotangent complex of a morphism of schemes}
+\label{section-beside-08t1}
+
+\noindent
+This section stands beside Section~\ref{cotangent-section-cotangent-morphism-schemes} of the Stacks project.
+
+\begin{theorem}[The two-term contravariant complex of a finite flat group]
 \label{theorem-b-delta}
 For a commutative finite locally free group scheme \(G/S\) with identity \(e_G:S\to G\), write \(\ell_G=\mathbf L e_G^*L_{G/S}\) for its co-Lie complex, \(G^D\) for its Cartier dual, and \((-)^\vee=\mathbf R\operatorname{Hom}_{\mathcal O_S}(-,\mathcal O_S)\) for derived duality. Complexes use cohomological degrees.
 
@@ -47,7 +50,6 @@ functorial distinguished triangle
 In particular it exists on every base on which \(p\) is locally
 nilpotent, as asked on cote 129, scan 94.
 \end{theorem}
-
 
 \begin{proof}
 Raynaud's embedding theorem gives, Zariski locally on \(S\), an exact
@@ -137,21 +139,12 @@ cotangent complexes in question, and \(H^1_{\mathrm{dR}}\) do.
 This completes the construction and all its comparisons.
 \end{proof}
 
-\section{Divided-power triples, inertia characters and Frobenius monodromy}
-\label{section-library-0229}
+\noindent\textit{Source.} From ``Research on Grothendieck’s Descentes, cotes 126–133'', Part B, construction using isogenies and resolution-independence, B.tex, B:Delta, lines 1363–1466. Check in the integration pass: independent re-proof.
 
-\noindent
-Results library, Chapter 229. This chapter relates divided-power triples, finite-level inertia characters of Barsotti–Tate groups, and Frobenius unit local systems in positive characteristic. The exact three-power elliptic range is given in 229.167 and the minimal-cyclotomic comparison bound in 229.324, alongside higher-ramification constructions and obstructions. Hypersurface monodromy appears in 229.176 and 229.186, while 229.330, 229.335, 229.546, 229.554 and 229.762 treat surface ranks and full images in the specified polarization families. The proofs use the source Fontaine comparison dictionary, generic-Hom bounds of Bondarko (2006), Tate torsion uniformization (1995), and the transvection classification of Kantor–Seress (2001), with precise source locators retained in the affected units. The chapter extends the Stacks project chapters Commutative Algebra, Divided Power Algebra, Crystalline Cohomology, Étale Cohomology, Fundamental Groups of Schemes, Algebraic Curves, Varieties, More on Morphisms and Duality for Schemes through the particular tag inputs recorded in its rows. Its cross-references continue the library companion results; source dependencies outside this package are explicitly marked. The missing initial B.4 comparison class, absent certificate artifacts and the explicit arbitrary-field projection fault in 229.161 are recorded at their affected statements.
-
-\begin{theorem}[Nonzero coherent co-Lie obstruction on a full-monodromy projective threefold]
+\begin{theorem}[A projective threefold with nonzero coherent co-Lie obstruction]
 \label{theorem-thm-de-coherent-obstruction}
-Here \(V=\mathbf F_p^d\) is the tautological \(\Gamma=\operatorname{GL}_d(\mathbf F_p)\)-module, \(Y\) is the free complete intersection of unit 52 and \(S=Y/\Gamma\). The finite étale sheaf \(M=Y\times^\Gamma V\) has associated vector bundle \(E=M\otimes_{\mathbf F_p}\mathcal O_S\); \(D(M)\) is its Cartier-dual group of multiplicative type. The class \(\xi\) is the co-Lie complex's degree-two invariant induced by \(\kappa\) of unit 43.
-
-Source-authored status: Proved under stated hypotheses
-
-For every pair \((d,p)\) outside the general-linear split list, the explicitly defined smooth projective threefold \(S=Y/\Gamma\) above carries a rank-\(d\) étale \(\mathbf F_p\)-local system with full monodromy \(\Gamma=\operatorname{GL}_d(\mathbf F_p)\) whose coherent co-Lie class \(\xi\) is nonzero. In the split cases this class vanishes on every base. Full monodromy alone does not imply nonvanishing, even on smooth projective bases.
+Let \(\Gamma=\operatorname{GL}_d(\mathbf F_p)\) and \(V=\mathbf F_p^d\). In the projective space of eight copies of the regular representation take the general complete intersection of dimension three given by invariant norm-polynomials of degree \(|\Gamma|\) as in SA15 Part D, over the algebraic closure of the field of its independent coefficients. Its smooth free locus is the entire intersection \(Y\). Put \(S=Y/\Gamma\), \(M=Y\times^\Gamma V\) and \(E=M\otimes\mathcal O_S\). The connecting class of \(\ell_{D(M)/S}\) in \(H^2(S,\operatorname{End}E)\) is nonzero exactly when \(d>1\) and \((d,p)\notin\{(2,2),(2,3),(3,2)\}\). The étale monodromy is all of \(\Gamma\). In the excluded ranks the connecting class vanishes on every base. Full monodromy alone need not give a nonzero class.
 \end{theorem}
-
 
 \begin{proof}
 The quotient is a smooth projective \(k\)-scheme and \(Y\to S\) is a connected finite \emph{étale} \(\Gamma\)-torsor. In particular the corresponding monodromy map \(\pi_1^{\mathrm{\acute et}}(S)\to\Gamma\) is surjective. Let \(M=Y\times^\Gamma V\) and \(E=M\otimes_{\mathbf F_p}\mathcal O_S\). The co-Lie complex of \(D(M)\) is
@@ -164,23 +157,29 @@ Since \(H^0(Y,\mathcal O_Y)=k\) and \(H^1(Y,\mathcal O_Y)=0\), its edge map in d
 This answers the existential question with explicit equations and a proof of survival of the class. In the split cases the universal class is zero and hence \(\xi=0\) on every base. The last assertion follows from the curve construction below.
 \end{proof}
 
-\section{Congruence sections and non-split co-Lie complexes}
-\label{section-library-0257}
+\noindent\textit{Source.} From ``RESEARCH\_SA15 Grothendieck's Cristaux dossier: verified results and active proof obligations'', Part D, adjacent construction for the regular representation and Theorem on the full-monodromy threefold, D.tex, thm:DE-coherent-obstruction, lines 128–147. Check in the integration pass: independent re-proof.
 
-\noindent
-Results library, Chapter 257. This chapter connects lifts of finite-group representations modulo p squared with the splitting of co-Lie complexes of groups of multiplicative type. The classification in 257.2 yields the minimal ranks in 257.4, and 257.1 realizes nonzero obstruction classes on smooth projective surfaces through the free complete intersections of 257.13. Its background is the Godeaux–Serre construction and group-cohomological descent; the package does not provide complete publication dates, while the descent comparison is available in Stacks Tag 09Z2. The chapter extends The Cotangent Complex, Groupoid Schemes and Étale Cohomology in the Stacks project and is continued by chapter 311. Chapter 256 is its empty companion entry.
-
-\begin{lemma}
+\begin{lemma}[Minimal ranks for nonsplit coherent co-Lie complexes]
 \label{lemma-thm-minrank}
 Here \(p\) is a prime, \(\Gamma\) is a finite group, \(V\) is a finite-dimensional \(\mathbf F_p\)-representation, and for its associated étale locally constant sheaf \(M\) on \(S\), \(D(M)\) is the finite group scheme of multiplicative type with character sheaf \(M\), \(\ell_{D(M)/S}\) is its co-Lie complex, and \(E=M\otimes_{\mathbf F_p}\mathcal O_S\). Let \(r(p)\) be the smallest rank of an étale locally constant \(\mathbf F_p\)-sheaf \(M\) on some smooth connected projective scheme over an algebraically closed field of characteristic \(p\) for which \(\ell_{D(M)/S}\) does not split as \(E[1]\oplus E\). Then
 \[r(p)=\begin{cases}4,&p=2,\\3,&p=3,\\2,&p\geq5.\end{cases}\]
 Each minimum is attained on a smooth connected projective surface with full monodromy \(\mathop{\mathrm{GL}}_{r(p)}(\mathbf F_p)\). If \(\operatorname{rank}M<r(p)\), the co-Lie complex splits on every scheme \(S\) of characteristic \(p\), without a finiteness, smoothness, or connectedness assumption. The splitting need not be canonical.
 \end{lemma}
 
-
 \begin{proof}
-If \(d<r(p)\), Theorem~[thm:sections] provides a section of \(\mathop{\mathrm{GL}}_d(\mathbb Z/p^2)\to\mathop{\mathrm{GL}}_d(\mathbb F_p)\). The frame torsor of any rank-\(d\) locally constant sheaf can be extended along this section, giving a locally constant free \(\mathbb Z/p^2\)-sheaf lifting it. Lemma~[lem:lift], applied to this lifting and then to its associated sheaves, makes the connecting class of the co-Lie complex vanish. This works on an arbitrary base scheme. At rank \(r(p)\) the tautological representation of \(\mathop{\mathrm{GL}}_{r(p)}(\mathbb F_p)\) does not lift by the same classification. Theorem~[thm:surface] realizes its nonzero class on a smooth projective surface, with full monodromy. These two implications give the asserted minimum in every characteristic.
+If \(d<r(p)\), Theorem~[thm:sections] provides a section of \(\mathop{\mathrm{GL}}_d(\mathbb Z/p^2)\to\mathop{\mathrm{GL}}_d(\mathbb F_p)\). The frame torsor of any rank-\(d\) locally constant sheaf can be extended along this section, giving a locally constant free \(\mathbb Z/p^2\)-sheaf lifting it. Lemma~[lem:lift], applied to this lifting and then to its associated sheaves, makes the connecting class of the co-Lie complex vanish. This works on an arbitrary base scheme. At rank \(r(p)\) the tautological representation of \(\mathop{\mathrm{GL}}_{r(p)}(\mathbb F_p)\) does not lift by the same classification. Theorem~[thm:surface] realizes its nonzero class on a smooth projective surface, with full monodromy. These two implications give the asserted minimum in every characteristic. The split exceptional pairs for the general linear group are (2,2), (2,3), and (3,2), as well as rank one. The surface construction, applied to the tautological representation in the next rank, attains all three minima.
 \end{proof}
+
+\noindent\textit{Source.} From ``Congruence sections and non-split co-Lie complexes after Godeaux and Serre'', Theorem 1.1 (surface realization), Theorem 1.2 and Corollary 1.3; paper8/main.tex, lines 52–86, the full GL list and the universal splitting conclusion. Check in the integration pass: independent re-proof.
+
+\section{What was learned}
+\label{section-learned}
+
+\noindent
+Resolution independence of the contravariant construction requires comparison maps and homotopies for competing lifts. The obstruction to splitting the co-Lie complex is a two-extension. A section of matrix reduction kills this class below the rank threshold on every base. In the other direction, nonlifting monodromy alone does not prove a coherent obstruction. The free projective constructions must also keep the class nonzero on passage to coherent cohomology, as illustrated by Theorem~\ref{theorem-thm-de-coherent-obstruction} (``RESEARCH\_SA15 Grothendieck's Cristaux dossier: verified results and active proof obligations'', Part D).
+
+\noindent
+The chapter follows the Stacks project, Grothendieck (1957–1962), ``Research on Grothendieck’s Descentes, cotes 126–133'', ``Congruence sections and non-split co-Lie complexes after Godeaux and Serre'', ``RESEARCH\_SA15 Grothendieck's Cristaux dossier: verified results and active proof obligations''.
 
 \bibliography{cotangent-additions}
 \bibliographystyle{amsalpha}

@@ -1,0 +1,284 @@
+% AI-written extension chapter of the AI-integrated Stacks edition, assembled by script
+% (stacks_format_library/extensions_cut/integrate_cut.py, main 84594201, Claude Opus 5.5 at effort max, 5 December 2026)
+% from the integration pass INTEGRATE_STACKS_ALGEBRAIC_GEOMETRY of GPT-6 Astra (OpenAI), ChatGPT Pro mode, over all the
+% additions of this edition (4-5 December 2026). Original text and proofs: CC0-1.0. The Stacks project's own text is
+% neither modified nor copied here. Provenance, literature and checks: RECORDS.jsonl beside this file.
+
+\input{preamble}
+
+\begin{document}
+
+\title{Additions to Sheaves of Modules}
+
+\maketitle
+
+\phantomsection
+\label{section-phantom}
+
+\tableofcontents
+
+\section{Introduction}
+\label{section-introduction}
+
+\noindent
+This chapter is a suggested addition beside Chapter~\ref{modules-section-phantom}. It holds 4 results of this project's AI research runs. An integration pass by GPT-6 Astra (OpenAI), ChatGPT Pro mode, read all the additions of this edition on 4--5 December 2026: it merged repeats, placed each result beside the section of the Stacks project it extends, wrote its statement in the Stacks project's conventions, credited each result that the literature states to the earliest work it found, at the place, and completed proofs that had gaps. After each result: where it is from, its relation to the Stacks project, and the check the pass made. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
+
+\noindent
+Coherent sheaves over a quotient sheaf of rings admit local finite presentations whose relation modules can be compared on both sides. Lemma~\ref{modules-lemma-coherent-change-rings} gives the precise comparison. The analytic counterpart uses the coherent local analytic rings of GAGA. For an endomorphism with a specified monomial framing, the ordinary characteristic coefficients and their support have parallel geometric descriptions. Proposition~\ref{proposition-prop-matrix-higgs-support} reads the support from principal cycle covers and glues their local contributions as sections of the appropriate tensor power of the twisting line.
+
+\noindent
+In the exterior algebra calculations, complementary decomposable subspaces determine the secant and joint-annihilator questions. Lemma~\ref{lemma-lem-complementary-secants} keeps the obstruction to descending a decomposition over the ground field. The endpoint terms in Lemma~\ref{lemma-lem-mixed-quadratic-joint-annihilator} require separate treatment in exterior degree zero, when the two putative summands coincide.
+
+\section{Locally free sheaves}
+\label{section-beside-01c5}
+
+\noindent
+This section stands beside Section~\ref{modules-section-locally-free} of the Stacks project.
+
+\begin{proposition}[Split characteristic coefficients of a monomially framed twisted endomorphism]
+\label{proposition-prop-matrix-higgs-support}
+Let X be a scheme, L an invertible sheaf, and E a rank-n vector bundle with monomial transition matrices. In a monomial frame let \ensuremath{\Phi} be a matrix of entries in Spl(L), the sheaf with present L-sections and a disjoint locally absent value \ensuremath{\tau}. Addition uses \ensuremath{\tau} as zero and agrees with ordinary addition on two present entries. Products absorb \ensuremath{\tau}. Suppose the matrices transform by monomial conjugation. For 1\ensuremath{\leq}k\ensuremath{\leq}n the signed sum of principal k-minors defines a section of Spl(L\^{}{\ensuremath{\otimes}k}). Its amplitude is the kth ordinary characteristic coefficient. In a geometric fibre it is absent precisely when the support graph admits no principal cycle cover on k vertices. It is present zero precisely when a cover exists and the ordinary coefficient is zero. Taking L to be the canonical line recovers the curve case.
+\end{proposition}
+
+\begin{proof}
+For each k-element vertex set, expand by permutations of those vertices. A term is present precisely when every selected edge is present. In a diagonal change of frame the factor from each edge equals the unit at its target divided by the unit at its source, so all these factors cancel in a cycle. A permutation of the frame permutes the vertex sets and conjugates their permutations, preserving signs. A change in the frame of L contributes its kth power. Thus the expressions glue. Sending \ensuremath{\tau} to zero commutes with signed sums and products, so gives the ordinary coefficient. Taking presence instead sends addition to logical disjunction and multiplication to conjunction, proving the fibre criteria even for present zero terms. All steps commute with pullback.
+\end{proof}
+
+\noindent\textit{Source.} Sharpens a result of ``Effective and ineffective lifts of Mulmuley's rank-three algebra, after Forsberg'', Paper 5, Support geometry, Proposition “Matrix Higgs data”, prop:matrix-higgs-support, and preceding definition of Spl. Check in the integration pass: independent re-proof.
+
+\section{Symmetric and exterior powers}
+\label{section-beside-01cf}
+
+\noindent
+This section stands beside Section~\ref{modules-section-symmetric-exterior} of the Stacks project.
+
+\begin{lemma}[Identifiability of complementary Grassmannian secants and a rational descent obstruction]
+\label{lemma-lem-complementary-secants}
+Let \(V=U\oplus W\) be a complex vector space with
+\(\dim U=\dim W=m\geq3\). Suppose
+\[z=u+w,\qquad
+ 0\ne u\in\bigwedge^mU,\quad
+ 0\ne w\in\bigwedge^mW.\]
+Then the unordered pair of decomposable summand lines
+\(\{\mathbb C u,\mathbb C w\}\) is uniquely determined by \(z\) among
+expressions of \(z\) as a sum of two nonzero decomposable \(m\)-vectors.
+
+Consequently, if \(V=V_{\mathbb Q}\otimes_{\mathbb Q}\mathbb C\) and
+complex conjugation exchanges \(U\) and \(W\), a nonzero rational vector
+of this form is not a sum of at most two rational decomposable
+\(m\)-vectors.
+\end{lemma}
+
+\begin{proof}
+Multiplication by \(z\) from \(V\) to \(\bigwedge^{m+1}V\) is injective:
+the contributions from \(U\) and \(W\) have respective bidegrees
+\((1,m)\) and \((m,1)\) and each is injective. If
+\(z=z_1+z_2\) is another decomposable expression, with supporting
+\(m\)-planes \(V_1,V_2\), every vector of \(V_1\cap V_2\) annihilates
+\(z\) by multiplication. Thus \(V_1\cap V_2=0\), and these two planes
+are complementary.
+
+Consider the quadratic annihilator
+\[K_z=\ker\left(\bigwedge^2 V\xrightarrow{\,\alpha\mapsto
+                    \alpha\wedge z\,}\bigwedge^{m+2}V\right).\]
+With respect to \(U\oplus W\) it is exactly \(U\wedge W\).
+Indeed the mixed terms annihilate both volume forms, whereas the
+pure terms map injectively to bidegrees \((2,m)\) and \((m,2)\);
+these bidegrees are distinct because \(m\geq3\).
+
+For \(0\ne v\in V\) put
+\[K_z(v)=\{a\in V:v\wedge a\in K_z\}.\]
+If \(v\in U\) then \(K_z(v)=\mathbb C v\oplus W\), and similarly
+with \(U,W\) exchanged. If \(v=v_U+v_W\) with both components
+nonzero, the conditions on the pure exterior components give
+\[K_z(v)=\mathbb C v_U\oplus\mathbb C v_W.\]
+It follows that
+\[\{0\}\cup\{v\ne0:\dim K_z(v)>2\}=U\cup W.\]
+The two maximal linear subspaces of this locus recover the unordered
+pair \(\{U,W\}\). Applying the same argument to \(V_1\oplus V_2\)
+proves uniqueness. The two summand lines then follow by taking
+top exterior powers.
+
+In the rational situation, each supporting plane of a nonzero
+rational decomposable vector is defined over \(\mathbb Q\), hence
+is fixed by complex conjugation. Uniqueness would make these planes
+\(U\) and \(W\), which are distinct and exchanged by conjugation.
+This is impossible. A one-term expression is already excluded by
+the injectivity of multiplication by \(z\) on \(V\).In the terminology of Galgano, Lemma 4.2.2 and Theorem 4.2.3, the projective point is in the distance-\(m\) secant orbit of \(\mathrm{Gr}(m,2m)\). The rational conclusion is descent for its unique unordered decomposition. Galgano and Staffolani, \S{}4, Lemma 4.0.2 and Theorem 4.0.3, give the earlier joint proof in the same notation.
+\end{proof}
+
+\noindent\textit{Source.} Stated in Vincenzo Galgano and Reynaldo Staffolani, \emph{Identifiability and singular locus of secant varieties to Grassmannians} (2022 preprint), \S{}4, Lemma 4.0.2 and Theorem 4.0.3, dense secant orbit and all distances at least three. Check in the integration pass: used and rechecked in this run.
+
+\begin{lemma}[Joint annihilator of the mixed exterior products]
+\label{lemma-lem-mixed-quadratic-joint-annihilator}
+For positive \(g\), let \(H=H_1\oplus H_2\) with \(\dim H_1=\dim H_2=g\). Then
+\[\{\eta\in\textstyle\bigwedge^g H:
+       (u\wedge v)\wedge\eta=0
+       \text{ for all }u\in H_1,\ v\in H_2\}
+ =\bigwedge^gH_1\oplus\bigwedge^gH_2.\] At \(g=0\) the identity holds with the sum of the two coincident endpoint subspaces in place of the internal direct sum.
+\end{lemma}
+
+\begin{proof}
+Decompose \(\eta\) into bidegrees \((p,g-p)\) for \(H_1,H_2\).
+Multiplication by a mixed quadratic increases each bidegree by
+one, so the conditions hold separately on every component.
+For a vector space \(V\) of dimension \(g\) and \(p<g\), the map
+\[\bigwedge^p V\longrightarrow
+ \operatorname{Hom}(V,\bigwedge^{p+1}V),
+ \quad z\longmapsto(v\longmapsto v\wedge z)\]
+is injective. For example, a nonzero basis coefficient of \(z\)
+can be detected by wedging with a basis vector missing from
+that coefficient. For \(0<p<g\), the tensor product of the two
+injective maps, in degrees \(p\) and \(g-p\), is injective.
+Therefore the corresponding component of \(\eta\) vanishes.
+The two endpoint components are killed by every mixed quadratic,
+which proves the assertion.When \(g=0\) both endpoint labels refer to \(\bigwedge^0(0)=k\), and their sum is this one subspace.
+\end{proof}
+
+\noindent\textit{Corrected} (integration pass, 5 December 2026). As first written, the statement was false. At g=0 the left side has dimension one and the external direct sum has dimension two. For positive-dimensional geometric applications the proof goes through. Corrected unrestricted statement: the statement above
+
+\noindent\textit{Source.} Check in the integration pass: independent re-proof.
+
+\begin{lemma}[The characteristic-two Coble cubic of a four-parameter Cartan family]
+\label{lemma-lem-de-a3-theta-pfaffian}
+Work over an algebraically closed field of characteristic two. Index a
+nine-dimensional space \(W\) by the points of \(I=\mathbf F_3^2\), and let
+\(\mathcal D=\mathbf P^1(\mathbf F_3)\) be its four line directions.
+For \(i\in\mathcal D\) put
+\[P_i(s)=\sum_{\substack{\ell\subset I\text{ affine line}\\
+                         \operatorname{dir}(\ell)=i}}
+                           \prod_{a\in\ell}s_a,
+ \qquad P_*(s)=\sum_{a\in I}s_a^3.\]
+Let \(T\) be the alternating trilinear form whose value on three distinct
+basis vectors is \(\alpha_i\) when their indices form a line of direction
+\(i\), and zero otherwise. Let \(M(s)\) be its contraction matrix:
+\[M(s)_{ab}=T(s,e_b,e_a).\]
+Then \(M(s)s=0\), and the vector of its eight-by-eight principal
+Pfaffians is \(q_\alpha(s)s\), where
+\begin{equation}
+ q_\alpha(s)=
+   \left(\prod_{i\in\mathcal D}\alpha_i\right)P_*(s)
+   +\sum_{i\in\mathcal D}
+       \alpha_i\left(\sum_{j\ne i}\alpha_j^3\right)P_i(s).
+\end{equation}
+Consequently
+\[\operatorname{adj}M(s)=q_\alpha(s)^2ss^t.\]
+For a nonzero coefficient vector \(\alpha\), the cubic \(q_\alpha\) vanishes
+identically precisely in either of the following cases: exactly one
+coefficient is nonzero; or exactly three are nonzero and their cubes are
+equal. These are forty points in the projective coefficient space.
+In each case \(W\) is a direct sum of three three-dimensional spaces on
+which \(T\) is the sum of three nonzero volume forms. In particular it
+has a nontrivial projector \(D\) with
+\[T(Ds,t,u)=T(s,Dt,u).\]
+\end{lemma}
+
+\begin{proof}
+All identities may first be checked over the polynomial ring in the
+\(\alpha_i\) and \(s_a\), and then specialized. Alternation gives \(M(s)s=0\).
+The Pfaffian kernel identity says that its vector \(v\) of principal
+Pfaffians also lies in the kernel. The universal matrix has rank eight:
+at \(s=e_0\), deleting the zero index leaves four two-by-two alternating
+blocks with entries \(\alpha_i\), and their Pfaffian is
+\(\prod_i\alpha_i\). Thus over the fraction field \(v=q s\).
+Since the coordinates \(s_a\) are pairwise coprime, the identities
+\(v_as_b=v_bs_a\) imply that each \(s_a\) divides \(v_a\) in the polynomial
+ring. Hence \(q\) is a polynomial, cubic in \(s\) and quartic in \(\alpha\).
+
+The finite level-three Heisenberg group preserves \(T\). Its generators
+are translations of the index set, the diagonal modulations
+\(e_a\mapsto\zeta^{y\cdot a}e_a\), and scalar multiplication by
+\(\zeta\), where \(\zeta^3=1\) and \(\zeta\ne1\). Each generator has
+determinant one. The transformation rule for principal Pfaffians of
+an odd alternating matrix, or the identification
+\(\bigwedge^8W^*\simeq W\otimes\det(W)^*\), shows that \(v\) transforms
+as \(s\) does. Therefore \(q\) is invariant under this group.
+Modulation invariance permits only cubic monomials whose three indices,
+with repetition, sum to zero. Such a monomial is either \(s_a^3\) or the
+product of the three points on an affine line: if two indices coincide,
+the third must coincide as well. Translation invariance then shows
+that the five polynomials \(P_*,P_i\) are a basis for these invariant
+cubics.
+
+At \(s=e_0\) the preceding four-block calculation gives the coefficient
+\(\prod_i\alpha_i\) of \(P_*\). To determine a line coefficient take the
+vertical line \(x=0\) and specialize its three section coordinates to
+\(x_0,x_1,x_2\), setting the other six to zero. Deleting the index
+\((0,0)\) leaves its two vertical companions as one block, with entry
+\(\alpha_\infty x_0\), and a six-by-six block with Pfaffian \(\det B\), where
+\[B=\begin{pmatrix}
+ \alpha_0x_0&\alpha_1x_2&\alpha_2x_1\\
+ \alpha_2x_2&\alpha_0x_1&\alpha_1x_0\\
+ \alpha_1x_1&\alpha_2x_0&\alpha_0x_2
+ \end{pmatrix}.\]
+Its six-term determinant is
+\[\det B=\alpha_0\alpha_1\alpha_2(x_0^3+x_1^3+x_2^3)
+       +(\alpha_0^3+\alpha_1^3+\alpha_2^3)x_0x_1x_2.\]
+Dividing the principal Pfaffian by \(x_0\) proves the coefficient of
+\(P_\infty\). Linear changes of the index coordinates permute the four
+directions, proving every coefficient in
+[eq:DE-A3-pfaffian-cubic]. The adjugate formula is the usual
+odd alternating identity \(\operatorname{adj}M=vv^t\), also a polynomial
+identity, so it holds at every specialization.
+
+The five orbit sums have disjoint monomial supports. Thus \(q=0\) is
+equivalent to
+\[\prod_i\alpha_i=0,\qquad
+ \alpha_i\sum_{j\ne i}\alpha_j^3=0\quad(i\in\mathcal D).\]
+If \(r\) coefficients are nonzero, the last equations say that all their
+cubes equal the same nonzero number \(u\) and that \(ru=u\) in the
+characteristic-two field. Therefore \(r\) is odd, and the product equation
+leaves \(r=1\) or \(r=3\). Projectively the first type gives four points;
+the second gives four choices of the missing direction and \(3^2\) choices
+of the two ratios in \(\mu_3\), hence thirty-six points.
+
+For \(r=1\) the three parallel affine lines partition the basis into
+three orthogonal three-spaces, and \(T\) is a nonzero volume form on each.
+For \(r=3\), scale \(T\) so that its three nonzero coefficients belong to
+\(\mu_3\). A diagonal basis change
+\[e_a\longmapsto\zeta^{Q(a)}e_a\]
+for a homogeneous quadratic form \(Q\) on \(\mathbf F_3^2\) multiplies the
+coefficient in direction \(v\) by \(\zeta^{-Q(v)}\). Indeed
+\(\sum_{t\in\mathbf F_3}Q(a+tv)=-Q(v)\).
+Evaluations of binary quadratics on any three distinct projective
+directions are independent: a nonzero binary quadratic cannot vanish at
+three projective points. One can therefore make the three coefficients
+equal to one. A linear permutation of the index set makes the missing
+direction vertical.
+
+Here is the remaining change of basis explicitly. Start from the
+one-direction form that is the sum of volume forms on the three
+horizontal lines. Apply Fourier change of basis in the second index:
+\[f_{x,u}=\sum_{y\in\mathbf F_3}\zeta^{uy}e_{x,y}.\]
+This matrix is invertible; its inverse has entries \(\zeta^{-uy}\),
+because \(3=1\) in the coefficient field. Its transformed tensor is
+nonzero exactly when the three first indices are distinct and the
+three second indices sum to zero. The coefficient is
+\(\sum_y\zeta^{y(u_1+u_2+u_3)}\), which equals one or zero accordingly.
+These triples are exactly the affine lines in the three nonvertical
+directions. Thus the normalized three-direction form is equivalent
+to the one-direction form. Its three orthogonal projectors transport
+back to those asserted in the lemma. The displayed self-adjointness
+identity is immediate from orthogonality of the three summands.The characteristic exclusion in Gruson--Sam, \S{}3.2, prevents a direct appeal to their Cartan-family result. In characteristic two their integral coordinate expressions (3.9)--(3.10) specialize to the cubic above. The Fourier argument supplies the projector even at the forty exceptional parameters.
+\end{proof}
+
+\noindent\textit{Source.} Check in the integration pass: targeted proof check.
+
+\begin{remark}[Pfaffian identity and forty exceptional tensors]
+\label{lemma-lem-pfaffian}
+This result is the same as Lemma~\ref{lemma-lem-de-a3-theta-pfaffian} and is stated and proved there. The two statements over an algebraically closed field of characteristic two concern the same four-parameter F\ensuremath{_{3}}\ensuremath{^{2}} alternating tensor, identical cubic q, principal Pfaffians, adjugate, forty exceptional parameter lines and orthogonal three-volume decompositions. Both proofs calculate the same cubic coefficients, count the same parameters and apply a partial Fourier transform for the three-direction case. AS 00OM supplies the explicit Fourier inverse and the additional self-adjoint orthogonal projectors.
+\end{remark}
+
+\section{What was learned}
+\label{section-learned}
+
+\noindent
+Existence of a cycle cover and nonvanishing of its scalar coefficient are different tests. A change of local frames has to respect both tests before the polynomial coefficients define global sections. Exterior-power decompositions similarly depend on the ground field and on whether the two extreme degrees actually give distinct subspaces.
+
+\noindent
+The chapter follows the Stacks project, Serre (1955), Serre (1956), ``Effective and ineffective lifts of Mulmuley's rank-three algebra, after Forsberg'', Galgano and Staffolani (2022 preprint).
+
+\bibliography{modules-additions}
+\bibliographystyle{amsalpha}
+
+\end{document}

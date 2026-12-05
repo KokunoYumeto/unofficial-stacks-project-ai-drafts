@@ -1,0 +1,104 @@
+% AI-written extension chapter of the AI-integrated Stacks edition, assembled by script
+% (stacks_format_library/extensions_cut/integrate_cut.py, main 84594201, Claude Opus 5.5 at effort max, 5 December 2026)
+% from the integration pass INTEGRATE_STACKS_ALGEBRAIC_GEOMETRY of GPT-6 Astra (OpenAI), ChatGPT Pro mode, over all the
+% additions of this edition (4-5 December 2026). Original text and proofs: CC0-1.0. The Stacks project's own text is
+% neither modified nor copied here. Provenance, literature and checks: RECORDS.jsonl beside this file.
+
+\input{preamble}
+
+\begin{document}
+
+\title{Additions to Set Theory}
+
+\maketitle
+
+\phantomsection
+\label{section-phantom}
+
+\tableofcontents
+
+\section{Introduction}
+\label{section-introduction}
+
+\noindent
+This chapter is a suggested addition beside Chapter~\ref{sets-section-phantom}. It holds 2 results of this project's AI research runs. An integration pass by GPT-6 Astra (OpenAI), ChatGPT Pro mode, read all the additions of this edition on 4--5 December 2026: it merged repeats, placed each result beside the section of the Stacks project it extends, wrote its statement in the Stacks project's conventions, credited each result that the literature states to the earliest work it found, at the place, and completed proofs that had gaps. After each result: where it is from, its relation to the Stacks project, and the check the pass made. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
+
+\noindent
+Two elementary counting arguments recur in the categorical chapters. In Lemma~\ref{lemma-cat-i2}, the regular cardinal \ensuremath{\kappa} determines how many upper bounds must be adjoined to a subdiagram of a directed poset. Iterating closure and taking the union gives a directed subposet containing the prescribed elements. The cofinality of the poset of small subsets controls the size of the family of such subdiagrams. This is the set-theoretic input for the accessibility arguments of ResearchSa23Archive.
+
+\noindent
+For the finite combinatorial maps of Proposition~\ref{proposition-prop-pinning-count}, assigning an identification of the unpinned type with a fixed type gives a finite group action. Its orbits count pinned isomorphism classes and its kernel records the automorphisms left after pinning. This form of the orbit–stabilizer calculation supplies the weights used in PolishDividedPowersArchive.
+
+\section{Cofinality}
+\label{section-beside-000e}
+
+\noindent
+This section stands beside Section~\ref{sets-section-cofinality} of the Stacks project.
+
+\begin{lemma}[Small directed subdiagrams and their cofinality]
+\label{lemma-cat-i2}
+Let \(\kappa\) be an infinite regular cardinal. A poset is \(\kappa\)-directed if every subset of cardinality less than \(\kappa\), including the empty subset, has an upper bound. Write \([I]^{\leq\mu}\) and \([I]^{<\kappa}\) for the indicated families of subsets ordered by inclusion, and \(\operatorname{cf}\) for the least cardinality of a cofinal subset; \(\mu^{<\kappa}=\sup_{\alpha<\kappa}\mu^\alpha\).
+
+Let \(I\) be a \(\kappa\)-directed poset, let \(\mu\geq\kappa\) be infinite,
+and assume \(\mu^{<\kappa}=\mu\). Every subset of \(I\) of size at most
+\(\mu\) is contained in a \(\kappa\)-directed subset of size at most \(\mu\).
+Let \(J_\mu\) be the poset of these directed subsets, ordered by inclusion.
+It is \(\mu^+\)-directed, its union is \(I\), and
+\[\operatorname{cf}(J_\mu)
+ =\operatorname{cf}([I]^{\leq\mu},\subseteq).\]
+In particular, if \(|I|\leq\nu\) and \(\nu^\mu=\nu\), \(J_\mu\) has at most
+\(\nu\) elements. More generally a cofinal subposet with at most \(\nu\)
+elements exists exactly when the displayed cofinality is at most \(\nu\).
+\end{lemma}
+
+\begin{proof}
+Starting with a subset \(A_0\) of size at most \(\mu\), at each successor
+stage adjoin one chosen upper bound in \(I\) for every subset of the
+current set of size less than \(\kappa\); take unions at limit stages.
+There are at most \(\mu^{<\kappa}=\mu\) choices at each stage. After
+\(\kappa\) stages the resulting set still has size at most \(\mu\) and is
+\(\kappa\)-directed: every set of fewer than \(\kappa\) of its elements
+appears before one stage, by regularity. The union of at most \(\mu\)
+members of \(J_\mu\) has size at most \(\mu\), so the construction gives
+an upper bound for it in \(J_\mu\). This proves directedness and also
+that \(J_\mu\) is cofinal in \([I]^{\leq\mu}\). By Monk, Proposition 24a.10, a cofinal subposet has the same cofinality as its ambient poset. This proves the formula. The number of subsets
+of size at most \(\mu\) in a set of size at most \(\nu\) is at most
+\(\nu^\mu\) (the finite exceptional cases are already excluded).
+The last assertion is the definition of cofinality.
+\end{proof}
+
+\noindent\textit{Source.} From ``Grothendieck's EGA Drafts and Letters [0.6em] Discrete formal smoothness, Cohen factorizations, regular...'', RESEARCH\_SA23/sections/category\_I.tex, cat:I2 (line 98). Check in the integration pass: independent re-proof.
+
+\section{Sets with group action}
+\label{section-beside-000t}
+
+\noindent
+This section stands beside Section~\ref{sets-section-sets-with-group-action} of the Stacks project.
+
+\begin{proposition}[Orbit count and stabilizers for pinned maps]
+\label{proposition-prop-pinning-count}
+Fix a finite type object \(T\) and a finite set \(\mathcal M(T)\) of unpinned isomorphism classes of finite combinatorial maps with type isomorphic to \(T\). The class may be restricted by genus or connectedness. For each representative \(C\), let \(A_C=\operatorname{Aut}(C)\), let \(I_C\) and \(K_C\) be the image and kernel of its action on the type data, and put \(\gamma_T=|\operatorname{Aut}(T)|\). A pinning is an isomorphism from \(T\) to those data. The number of isomorphism classes after pinning is
+\[N_T=\sum_{[C]}\frac{\gamma_T}{|I_C|}
+=\gamma_T\sum_{[C]}\frac{|K_C|}{|A_C|}.\]
+Every pinning of \(C\) has automorphism group \(K_C\). The equality \(N_T=\gamma_T|\mathcal M(T)|\) holds exactly when every image \(I_C\) is trivial. All pinned maps are rigid exactly when every kernel \(K_C\) is trivial.
+\end{proposition}
+
+\begin{proof}
+Fix a pinning \(b:T\to T(C)\). Composition identifies the set of pinnings with a torsor of cardinality \(\gamma_T\). An automorphism \(g\) fixes \(b\) exactly when its map on \(T(C)\) is the identity, by cancelling \(b\). Hence the orbit of each pinning has \(|A_C|/|K_C|=|I_C|\) elements (Isaacs, Theorem 1.4). Dividing and summing yields the formula. Each summand is bounded above by \(\gamma_T\), with equality exactly for trivial image. Changing \(b\) only conjugates the identified image. These arguments also cover the empty family, disconnected maps, and the single pinning of the empty map when its type is empty. For a clean map the darts occur in pairs under its fixed-point-free edge involution, so a nonempty clean map has even dart count.
+\end{proof}
+
+\noindent\textit{Source.} From ``Grothendieck’s tensor divided-power categories and cellwise dessins after Mulase and Penkava'', papers/06\_divided\_powers/dessin\_extensions.tex, prop:pinning-count (line 31). Check in the integration pass: independent re-proof.
+
+\section{What was learned}
+\label{section-learned}
+
+\noindent
+The two size counts answer different questions. Closing under upper bounds uses regularity and includes a bound for the empty subset. For a pinning the action on identifications can have a kernel, so knowing the number of unpinned classes alone does not determine their contribution.
+
+\noindent
+The chapter follows the Stacks project, ``Grothendieck's EGA Drafts and Letters [0.6em] Discrete formal smoothness, Cohen factorizations, regular...'', ``Grothendieck’s tensor divided-power categories and cellwise dessins after Mulase and Penkava''.
+
+\bibliography{sets-additions}
+\bibliographystyle{amsalpha}
+
+\end{document}

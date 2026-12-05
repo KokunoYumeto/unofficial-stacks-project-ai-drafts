@@ -1,11 +1,8 @@
-% AI-written extension chapter, assembled by script (stacks_format_library/extensions_cut/cut_from_library.py,
-% main 84594201) from the project's results library v1 (https://kokunoyumeto.github.io/results-library/);
-% statements and proofs as the research runs wrote them. A staging draft; a cleanup by GPT-6 Astra (OpenAI),
-% ChatGPT Pro mode, follows. Original text and proofs: CC0-1.0. The Stacks project's own text is neither
-% modified nor copied here. Provenance and checks: RECORDS.jsonl beside this file.
-% The chapter builds with the Stacks project's own preamble: a symbol of the AMS fonts that the preamble does
-% not name (for instance a semidirect product) is written by its number, \mathchar\numexpr ... \symAMSb ...,
-% from the AMS symbol fonts that the Stacks class loads; script letters are written as calligraphic ones.
+% AI-written extension chapter of the AI-integrated Stacks edition, assembled by script
+% (stacks_format_library/extensions_cut/integrate_cut.py, main 84594201, Claude Opus 5.5 at effort max, 5 December 2026)
+% from the integration pass INTEGRATE_STACKS_ALGEBRAIC_GEOMETRY of GPT-6 Astra (OpenAI), ChatGPT Pro mode, over all the
+% additions of this edition (4-5 December 2026). Original text and proofs: CC0-1.0. The Stacks project's own text is
+% neither modified nor copied here. Provenance, literature and checks: RECORDS.jsonl beside this file.
 
 \input{preamble}
 
@@ -24,41 +21,35 @@
 \label{section-introduction}
 
 \noindent
-This chapter is a suggested addition beside Chapter \ref{groupoids-quotients-section-phantom}: results of this project's AI research runs that the project's sorting run placed beside that chapter, 10 of them, from 2 papers. Some of them are statements of Grothendieck from his manuscripts (Montpellier archive), with this project's reconstruction of the precise statement and of the proof; each says so beside it, with its cote. Their statements and proofs are as the runs wrote them, with each paper's notation written out; a reference to a statement outside this chapter is given in brackets by the source paper's own name for it. Each result's producing model, its relation to the Stacks project and its checks are recorded in RECORDS.jsonl beside this file. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
-
-\section{From Grothendieck's manuscripts (Montpellier archive), cote 100}
-\label{section-library-0180}
+This chapter is a suggested addition beside Chapter~\ref{groupoids-quotients-section-phantom}. It holds 10 results of this project's AI research runs. An integration pass by GPT-6 Astra (OpenAI), ChatGPT Pro mode, read all the additions of this edition on 4--5 December 2026: it merged repeats, placed each result beside the section of the Stacks project it extends, wrote its statement in the Stacks project's conventions, credited each result that the literature states to the earliest work it found, at the place, and completed proofs that had gaps. After each result: where it is from, its relation to the Stacks project, and the check the pass made. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
 
 \noindent
-Results library, Chapter 180. This chapter collects mathematical assertions from the H037 historical dossier, with the original historical discussion retained in their proofs. The principal results are the curve tests for algebraization in 180.2 and 180.9, the extension theorem with finite normalization in 180.56, and its conditional finite-cover version in 180.67. Supporting results concern polarization loci, proper descent of homomorphisms, geometric quotients, and fixed-rank semiabelian reduction; 180.50–180.53 explain the finite-field and CM arithmetic links. The arguments cite EGA and SGA, Katz (1981), Raynaud (1967/68), de Jong (1998), Ferrand (2003), Rydh (2010), Brion (2015), and Laurent–Schröer (2024). Their Stacks homes include Algebraic and Formal Geometry, Cohomology of Schemes, Descent, Groupoid Schemes, More on Groupoid Schemes, Quotients of Groupoids, Divisors, Limits of Schemes, Morphisms of Schemes, More on Morphisms, More on Algebra, and Commutative Algebra. The chapter continues the descent and representability themes of chapters 177–179; its cited results and some numbered historical assertions are outside the supplied package. The specified-isomorphism conclusion of 180.60 has a recorded counterexample, and the named Hecke-function dependencies of 180.68–180.69 remain explicitly incomplete.
+Mumford’s quotient conditions ask how orbit fibres, topology and invariant functions interact with a universal mapping property. In Proposition~\ref{proposition-h037-75} affine base changes suffice to test a universal categorical quotient, even for maps into nonaffine schemes. Flat base change preserves the invariant-function equalizer under the stated quasi-compactness and quasi-separatedness assumptions. Conversely, fpqc descent supplies quotient properties on the base. These arguments follow ``Geometric Invariant Theory, annotated typescript, Chapter 0 and preface'', Montpellier cote 100, leaves 006–010. Its Example 0.4, leaves 016 and 014, is Proposition~\ref{proposition-h037-80}. A free action of SL\ensuremath{_{2}} has a closed orbit relation but the action map fails to be proper.
+
+\noindent
+Two later theorems answer questions raised by the typescript. Pure powers of p in invariant symmetric powers come from geometric reductivity, as in Proposition~\ref{proposition-h037-89} (Demazure and Haboush (1976), \S{}\S{}2–3). Rationality of an optimal destabilizing cocharacter over a perfect field gives Proposition~\ref{proposition-h037-90} (Kempf (1976; reproduction 2018), Theorem 7). A separate ramification calculation, ``Ramification thresholds for Grothendieck’s inertia-character question, after Bondarko and Drinfeld'', Proposition 20.15, supplies regular local parameters on the exceptional Cartan torus chart.
+
+\section{Categorical quotients}
+\label{section-beside-048i}
+
+\noindent
+This section stands beside Section~\ref{groupoids-quotients-section-categorical} of the Stacks project.
 
 \begin{proposition}[Affine testing of universal categorical quotients]
 \label{proposition-h037-75}
-Universal categorical quotient is equivalent to the categorical universal property on all affine base changes, and is local on an affine open cover of the quotient.
+Let a group scheme \(G/S\) act on \(X/S\), and let \(\phi:X\to Y\) be invariant. The following are equivalent: every base change of \(\phi\) to \(Y\) is a categorical quotient; this categorical universal property holds after every affine base change \(T\to Y\); and it holds universally on the members of an affine open covering of \(Y\). The categorical property is tested against arbitrary scheme targets: every invariant morphism factors uniquely through the quotient.
 \end{proposition}
 
-
-\noindent\textit{Source.} Stated by Grothendieck in his manuscripts (Montpellier archive), cote 100/006.6–17, Remark (5); left stated. The precise statement and the proof are this project's reconstruction.
-
 \begin{proof}
-The three conditions of typescript scan 6, Remark (5), are
-equivalent. A universal quotient restricts to every base change,
-hence to affine tests and affine opens. Conversely apply the
-affine-test condition to an affine cover of any proposed base
-change. An invariant morphism out of \(X\) factors uniquely
-on each member. On overlaps the factorizations agree after
-another affine cover, by uniqueness. Morphisms of schemes
-glue. This proves both the global universal property and
-its uniqueness, without restricting the target to be affine.
+Apply the universal property after base change to each affine member of a cover of the test scheme. Its uniqueness on affine covers of pairwise intersections identifies the local maps into the arbitrary target, so they glue. The same argument proves uniqueness globally and establishes each implication.
 \end{proof}
+
+\noindent\textit{Source.} From ``Geometric Invariant Theory, annotated typescript, Chapter 0 and preface'', GIT typescript, Montpellier cote 100/006.6–17, Remark (5). Check in the integration pass: independent re-proof.
 
 \begin{proposition}[An invariant closed-set criterion for a categorical quotient]
 \label{proposition-h037-76}
-The three displayed conditions imply that \ensuremath{\varphi} is a categorical quotient of the group action.
+Let a group scheme \(G/S\) act on \(X/S\), and let \(\phi:X\to Y\) be invariant. Suppose \(\mathcal O_Y=(\phi_*\mathcal O_X)^G\), the image of every invariant closed subset is closed, and \(\phi(\bigcap_i W_i)=\bigcap_i\phi(W_i)\) for every family of invariant closed subsets \(W_i\subset X\). Then \(\phi\) is a categorical quotient for maps to arbitrary schemes. For quasi-compact X it suffices to require the intersection identity for finite families.
 \end{proposition}
-
-
-\noindent\textit{Source.} Stated by Grothendieck in his manuscripts (Montpellier archive), cote 100/006.18–31; 008.1–13; left proved on the page. The precise statement and the proof are this project's reconstruction.
 
 \begin{proof}
 Assume the three conditions of Remark (6), scan 6:
@@ -74,16 +65,21 @@ intersection of the \(W_i\) is empty. On \(U_i\), invariant
 regular functions give the factorization to the affine \(V_i\);
 uniqueness glues them. This verifies the proof on scan 8,
 including its empty-set symbols. The more general marginal
-relation criterion is a different assertion, H037.113.
+relation criterion is a different assertion, H037.113. If X is quasi-compact it suffices to assume the intersection identity for finite families. A finite set of the affine target opens covers the quasi-compact image of X. The proof then uses only the corresponding finite intersection.
 \end{proof}
+
+\noindent\textit{Source.} From ``Geometric Invariant Theory, annotated typescript, Chapter 0 and preface'', GIT typescript, Montpellier cote 100/006.18–31; 008.1–13. Check in the integration pass: independent re-proof.
+
+\section{Geometric quotients}
+\label{section-beside-04ad}
+
+\noindent
+This section stands beside Section~\ref{groupoids-quotients-section-geometric} of the Stacks project.
 
 \begin{proposition}[Flat base change of a geometric quotient]
 \label{proposition-h037-77}
-In the standing finite-type group setting, a geometric quotient with qcqs quotient map remains geometric under flat base change.
+Let an algebraic group \(G\) of finite type over a field \(k\) act on a \(k\)-scheme \(X\), and let \(\phi:X\to Y\) be an invariant quasi-compact quasi-separated morphism. A geometric quotient has geometric fibres equal to the \(G\)-orbits, is universally submersive, and satisfies \(\mathcal O_Y=(\phi_*\mathcal O_X)^G\). A universal quotient retains its stated quotient property after every base change to \(Y\). If \(\phi\) is a geometric quotient and \(Y\prime\to Y\) is flat, then \(X\times_Y Y\prime\to Y\prime\) is a geometric quotient. The same holds for a groupoid of schemes when both maps to the quotient from the object and arrow schemes are quasi-compact and quasi-separated.
 \end{proposition}
-
-
-\noindent\textit{Source.} Stated by Grothendieck in his manuscripts (Montpellier archive), cote 100/008.14–last; 010.1; left proved on the page. The run records the statement as known; the proof is the run's.
 
 \begin{proof}
 In the standing setting of an algebraic group action, with
@@ -98,16 +94,15 @@ and is exact. Thus the same kernel is \(\mathcal O_{Y'}\).
 The required direct-image statement is EGA III 1.4.15; both
 maps are quasi-compact and quasi-separated in the standing
 finite-type group setting. No claim is made for nonflat
-base change of invariants.
+base change of invariants. For such a groupoid replace the action space by the arrow scheme and use its two structure maps in the same equalizer; no group product decomposition enters.
 \end{proof}
+
+\noindent\textit{Source.} From ``Geometric Invariant Theory, annotated typescript, Chapter 0 and preface'', GIT typescript, Montpellier cote 100/008.14–last; 010.1. Check in the integration pass: independent re-proof.
 
 \begin{proposition}[Fpqc descent of quotient properties]
 \label{proposition-h037-78}
-Universal categorical, geometric, and universal geometric quotient properties descend under an fpqc change of the quotient base.
+Let an algebraic group \(G\) of finite type over a field \(k\) act on a \(k\)-scheme \(X\), and let \(\phi:X\to Y\) be an invariant quasi-compact quasi-separated morphism. A geometric quotient has geometric fibres equal to the \(G\)-orbits, is universally submersive, and satisfies \(\mathcal O_Y=(\phi_*\mathcal O_X)^G\). A universal quotient retains its stated quotient property after every base change to \(Y\). For an fpqc map \(Y\prime\to Y\), if the base-changed map is a universal categorical quotient, a geometric quotient, or a universal geometric quotient, respectively, then \(\phi\) has the corresponding property.
 \end{proposition}
-
-
-\noindent\textit{Source.} Stated by Grothendieck in his manuscripts (Montpellier archive), cote 100/010.2–8, Remark (8); left stated. The precise statement and the proof are this project's reconstruction.
 
 \begin{proof}
 For an fpqc \(Y'\to Y\), each of the three quotient properties
@@ -124,13 +119,12 @@ H037.77. Apply this after every base change for the universal
 versions.
 \end{proof}
 
+\noindent\textit{Source.} From ``Geometric Invariant Theory, annotated typescript, Chapter 0 and preface'', GIT typescript, Montpellier cote 100/010.2–8, Remark (8). Check in the integration pass: independent re-proof.
+
 \begin{proposition}[A free SL2 action with closed relation and nonproper action map]
 \label{proposition-h037-80}
-This is a smooth quasi-affine complex example with trivial stabilizers and geometric quotient A\ensuremath{^{1}}, closed orbit relation, but a nonproper action map.
+Over \(\mathbb C\), let \(X\) consist of pairs \((F_1,F_4)\) of binary forms with \(F_1\ne0\) and \(F_4=Q^2\) for a binary quadratic form \(Q\) of discriminant \(1\). Give \(X\) the smooth quasi-affine scheme structure described by this locus, and let \(\operatorname{SL}_2\) act by \(F(v)\mapsto F(g^{-1}v)\). For \(F_1=\alpha X+\beta Y\), the map \(\phi(F_1,F_4)=F_4(-\beta,\alpha)\) is a geometric quotient onto \(\mathbb A^1\). Stabilizers are trivial and the orbit relation is closed, but the action map \(\operatorname{SL}_2\times X\to X\times X\) is not proper. The same assertions hold over every algebraically closed field of characteristic different from two.
 \end{proposition}
-
-
-\noindent\textit{Source.} Stated by Grothendieck in his manuscripts (Montpellier archive), cote 100/016.1–last; 014.1–13, Example 0.4; left proved on the page. The precise statement and the proof are this project's reconstruction.
 
 \begin{proof}
 Work over \(\mathbb C\), with the action on forms \(F(v)\mapsto F(g^{-1}v)\). Let \(X\) consist of pairs
@@ -173,16 +167,15 @@ subset of \(G\times X\): the matrix entries force
 closure, the pair \((Y,X^2Y^2),(Y,X^2Y^2)\).
 The action map is not closed, hence not proper. This verifies
 every advertised property and the historical qualification
-about \emph{free} in H037.79.
+about \emph{free} in H037.79. In odd characteristic the smooth normalizer of the split torus is the stabilizer of the quartic. Its complement to the torus squares to \ensuremath{-}I, so the stabilizers on the punctured plane are scheme-theoretically trivial. The invariant coordinate, its flatness, the two axis orbits interchanged by the normalizer, and the displayed punctured affine-line family are unchanged. This gives every assertion over that field.
 \end{proof}
+
+\noindent\textit{Source.} Sharpens a result of ``Geometric Invariant Theory, annotated typescript, Chapter 0 and preface'', GIT typescript, Montpellier cote 100/016.1–last; 014.1–13, Example 0.4. Check in the integration pass: independent re-proof.
 
 \begin{proposition}[Finite type of a normal geometric quotient]
 \label{proposition-h037-82}
-A geometric quotient of a normal finite-type k-scheme by an algebraic group is finite type over k.
+Let an algebraic group over a field \(k\) act on a normal scheme \(X\) of finite type over \(k\). If \(\phi:X\to Y\) is a geometric quotient, with universal submersiveness included in the definition, then \(Y\) is of finite type over \(k\). More generally a reduced X suffices.
 \end{proposition}
-
-
-\noindent\textit{Source.} Stated by Grothendieck in his manuscripts (Montpellier archive), cote 100/022, inverted typescript .1–6; left stated. The run records the statement as known; the proof is the run's.
 
 \begin{proof}
 For a normal finite-type \(k\)-scheme \(X\) with an algebraic
@@ -200,16 +193,15 @@ open map from a finite-type scheme to a reduced scheme makes
 the target finite type. A field satisfies the base hypotheses.
 This is stronger than the normal-source special case in the
 typescript; it does not answer its preceding unrestricted
-noetherianity question.
+noetherianity question. Indeed a reduced source gives a reduced target by the invariant-sheaf injection. Theorem 2.3 of Hashimoto applies verbatim to the surjective universally open quotient over the field.
 \end{proof}
+
+\noindent\textit{Source.} From ``Geometric Invariant Theory, annotated typescript, Chapter 0 and preface'', GIT typescript, Montpellier cote 100/022, inverted typescript .1–6. Check in the integration pass: independent re-proof.
 
 \begin{proposition}[When a universal categorical quotient is geometric]
 \label{proposition-h037-83}
-In the geometric-orbit convention, a universal categorical quotient is universal geometric iff it is universally submersive and has exactly the geometric orbit relation.
+Let a group scheme \(G/S\) act on \(X/S\), and suppose \(\phi:X\to Y\) is a universal categorical quotient. It is a universal geometric quotient if and only if it is universally submersive and \(G\times_S X\to X\times_Y X\), \((g,x)\mapsto(gx,x)\), is universally surjective, so that geometric fibres are exactly the geometric orbits. The invariant-sheaf identity is already supplied by universal categoricality.
 \end{proposition}
-
-
-\noindent\textit{Source.} Stated by Grothendieck in his manuscripts (Montpellier archive), cote 100/022, inverted typescript .7–17; left sketched. The precise statement and the proof are this project's reconstruction.
 
 \begin{proof}
 A universal categorical quotient is surjective, since base
@@ -227,13 +219,12 @@ alone would not suffice. With that historical convention
 the assertion on scan 22 is proved.
 \end{proof}
 
+\noindent\textit{Source.} From ``Geometric Invariant Theory, annotated typescript, Chapter 0 and preface'', GIT typescript, Montpellier cote 100/022, inverted typescript .7–17. Check in the integration pass: independent re-proof.
+
 \begin{proposition}[An invariant p-power complement for a semisimple representation]
 \label{proposition-h037-89}
-For a semisimple group in characteristic p\textgreater0 and an invariant hyperplane, the quotient symmetric power splits invariantly in some p-power degree.
+Let \(G\) be semisimple over a field of characteristic \(p>0\), let \(V\) be a finite-dimensional representation, and let \(V_0\subset V\) be an invariant hyperplane such that \(G\) acts trivially on \(V/V_0\). There is an integer \(\nu\ge0\) such that \(\operatorname{Sym}^{p^\nu}V\) has a one-dimensional invariant complement to \(V_0\operatorname{Sym}^{p^\nu-1}V\). In characteristic zero the corresponding assertion holds in degree one by complete reducibility. In positive characteristic the same conclusion holds for a connected reductive group with trivial action on the indicated quotient.
 \end{proposition}
-
-
-\noindent\textit{Source.} Stated by Grothendieck in his manuscripts (Montpellier archive), cote 100/036.1–10; left asked. The run records the statement as known; the proof is the run's.
 
 \begin{proof}
 For a semisimple algebraic group \(G\) in characteristic
@@ -253,39 +244,21 @@ quantifiers of the conjecture on scan 36. The theorem is
 due to Haboush (1975); the Haboush article metadata were
 opened, while the theorem text actually checked is Demazure's
 exposition. In characteristic zero ordinary complete
-reducibility gives the degree-one version.
+reducibility gives the degree-one version. Demazure \S{}3 states the geometric reductivity theorem for reductive groups. The two reformulations in \S{}2 apply to this group without alteration.
 \end{proof}
+
+\noindent\textit{Source.} Stated in Michel Demazure, after W. J. Haboush, \emph{Démonstration de la conjecture de Mumford} (1976), \S{}2(b)–(c), pp. 139–140, and \S{}3, p. 140, Haboush’s theorem in the invariant-quotient and p-power forms. Check in the integration pass: independent re-proof.
 
 \begin{proposition}[Rational destabilizing one-parameter subgroups]
 \label{proposition-h037-90}
-Over a perfect field, an unstable rational point in a reductive-group linearized representation has a destabilizing one-parameter subgroup defined over the field.
+Let \(k\) be a perfect field and \(G/k\) reductive, acting through a linearized finite-dimensional projective representation. Every unstable \(k\)-rational point has a destabilizing one-parameter subgroup defined over \(k\), with Hilbert--Mumford weight \(\mu<0\) in the source convention. One may choose an optimal cocharacter for a k-defined invariant length function. Its associated instability parabolic is defined over k.
 \end{proposition}
 
-
-\noindent\textit{Source.} Stated by Grothendieck in his manuscripts (Montpellier archive), cote 100/036, final paragraph; 034.1–6; left asked. The run records the statement as known; the proof is the run's.
-
 \begin{proof}
-Over a perfect field \(k\), an unstable \(k\)-rational point
-for a reductive group in a linearized projective
-representation has a destabilizing one-parameter subgroup
-defined over \(k\). Apply the affine-cone formulation to a
-nonzero \(k\)-rational lift. Kempf's original 1976 manuscript,
-as reproduced in arXiv:1807.02890v1, section 4 and
-Theorem 7(c), printed pp.~8--10, proves that an optimal
-destabilizing subgroup can be chosen over \(k\).
-Its positive weight convention is the negative
-\(\mu(x,\lambda)\) convention on scan 34. Perfection is
-explicit in both the manuscript question and the source.
-This settles that question; it does not assert uniqueness
-of a single subgroup, since the optimal set has the
-parabolic-conjugacy freedom described in Kempf's theorem.
+Choose a nonzero k-vector in the rational line. On the affine cone instability means that zero belongs to its orbit closure. For a Galois-invariant length function Kempf \S{}4, Theorem 7(a)--(c), gives a rational optimal cocharacter and a rational parabolic. The weight on the cone is positive exactly when the projective weight in the convention of the statement is negative.
 \end{proof}
 
-\section{Ramification thresholds for Grothendieck’s inertia character question after Bondarko and Drinfeld}
-\label{section-library-0312}
-
-\noindent
-Results library, Chapter 312. This chapter studies how much actual finite torsion is needed to recover the special inertia character of a height-two Barsotti–Tate group over a complete mixed-characteristic field. The exact prime-to-p index in 312.1, the wild bands in 312.5 and 312.12, and the general recovery result in 312.10 combine graph valuations with explicit mixed comparison constructions. The elliptic results distinguish full-class, elliptic and prescribed-field existence, culminating in the exact level-p-squared criterion 312.179 and the wild three-power torsion construction 312.202. The divisorial Cartan invariants and regular charts in 312.188–312.195 are accompanied by separate constraints on point fields, Cartier indices, finite images and universal frames. The arguments use Bondarko (2006), Drinfeld (1974), Serre and Tate (1968), and Király and Lütkebohmert (2013). The Stacks Project chapter More on Algebra supplies the general inertia and ramification-index background, not the elliptic or graph constructions. It refines inertia results collected in chapter 268, and is continued by chapter 320.
+\noindent\textit{Source.} Stated in George Kempf, \emph{Instability in invariant theory} (1976; reproduction 2018), \S{}4, Theorem 7(a)–(c), pp. 8–10, rationality of an optimal cocharacter and of its associated parabolic. Check in the integration pass: independent re-proof.
 
 \begin{proposition}[Regularity of the Cartan torus chart]
 \label{proposition-prop-cartan-torus-regularity}
@@ -303,7 +276,6 @@ as subrings of the divisorial residue field. After multiplication by a unit of \
  p=u\rho^{(p^4-1)p^{n-1}},\qquad u\in A_c^*.
 \end{equation}
 \end{proposition}
-
 
 \begin{proof}
 \medskip\noindent\textbf{The regular chart and the action.}
@@ -342,7 +314,7 @@ The Laurent coefficient is a unit at every \(c\in k^*\). Divisibility in \(B_c\)
 There is exactly one vertical prime through this chart, and the same holds in every intermediate finite invariant quotient.
 
 \medskip\noindent\textbf{Field information and actual local rings.}
-We use the complete induction of Proposition~[prop:divisorial-full-cartan], including its first derivations and actual fixed-field degrees. Its order is cross first, then scalar. The completed fixed fields also describe the divisorial completions of the invariant fraction fields of the local rings. To verify this point, approximate an invariant element of \(F\) by an element of \(\operatorname{Frac}(R_n)\) and average over the finite subgroup. Division by its order loses only a fixed finite amount of valuation. Thus invariant elements of the dense fraction field are dense in the completed fixed field. This argument takes place in fields and makes no claim about integral averaging.
+We use the complete induction of Proposition~\ref{discriminant-additions-proposition-prop-divisorial-full-cartan}, including its first derivations and actual fixed-field degrees. Its order is cross first, then scalar. The completed fixed fields also describe the divisorial completions of the invariant fraction fields of the local rings. To verify this point, approximate an invariant element of \(F\) by an element of \(\operatorname{Frac}(R_n)\) and average over the finite subgroup. Division by its order loses only a fixed finite amount of valuation. Thus invariant elements of the dense fraction field are dense in the completed fixed field. This argument takes place in fields and makes no claim about integral averaging.
 
 At the beginning of a complete congruence layer write
 \[r=p^m,\quad j=n-m-1\ge1,\quad Q=p^{2j},\quad
@@ -400,8 +372,19 @@ Its vertical parameter pulls back to \(\pi^{rp}\) times a unit. In the graded fi
 \medskip\noindent\textbf{The final unit factorization.}
 Iteration through all \(n-1\) congruence layers proves regularity of \(A_c\) and of its reduced vertical divisor. With \(P=p^{n-1}\), a local equation \(\rho\) has pullback \(\pi^P\) times a unit and the asserted divisor ring. Its initial coefficient belongs to \(k(t^P)\) and is a unit in that divisor ring. Lifting its inverse to a unit of \(A_c\) normalizes \(\operatorname{in}(\rho)=\operatorname{in}(\pi)^P\).
 
-Equation~[eq:cartan-torus-upstairs-unit] and the pullback-unit statement show that \(p/\rho^{E/P}\) and its inverse are units in \(B_c\). They are invariant, so they belong to \(A_c^*\). Since \(E/P=(p^4-1)p^{n-1}\), this proves~[eq:cartan-torus-p-factorization].
+Equation~[eq:cartan-torus-upstairs-unit] and the pullback-unit statement show that \(p/\rho^{E/P}\) and its inverse are units in \(B_c\). They are invariant, so they belong to \(A_c^*\). Since \(E/P=(p^4-1)p^{n-1}\), this proves~[eq:cartan-torus-p-factorization]. This is Proposition 20.15 of the ramification paper. The residual parameter lies in the localized ring, so the regular Cartier statement is about the uncompleted local ring.
 \end{proof}
+
+\noindent\textit{Source.} From ``Ramification thresholds for Grothendieck’s inertia-character question, after Bondarko and Drinfeld'', \S{}20.18, Proposition 20.15, pp. 118–120; paper2/cartan\_torus.tex, regularity of the quotient on the exceptional torus. Check in the integration pass: independent re-proof.
+
+\section{What was learned}
+\label{section-learned}
+
+\noindent
+Surjectivity on geometric orbits tests only one part of a quotient. Passing invariant functions through flat pullback requires a kernel calculation. Gluing the induced maps into an arbitrary scheme target also requires agreement on every overlap. The SL\ensuremath{_{2}} example separates the closed subset of pairs in one orbit from the scheme morphism that records the group element carrying one point to the other. For the Cartan calculation, the norm generator controls all nonzero torus points, leaving the two boundary points outside the asserted chart.
+
+\noindent
+The chapter follows the Stacks project, ``Geometric Invariant Theory, annotated typescript, Chapter 0 and preface'', Demazure and Haboush (1976), Kempf (1976; reproduction 2018), ``Ramification thresholds for Grothendieck’s inertia-character question, after Bondarko and Drinfeld''.
 
 \bibliography{groupoids-quotients-additions}
 \bibliographystyle{amsalpha}

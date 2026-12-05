@@ -1,11 +1,8 @@
-% AI-written extension chapter, assembled by script (stacks_format_library/extensions_cut/cut_from_library.py,
-% main 84594201) from the project's results library v1 (https://kokunoyumeto.github.io/results-library/);
-% statements and proofs as the research runs wrote them. A staging draft; a cleanup by GPT-6 Astra (OpenAI),
-% ChatGPT Pro mode, follows. Original text and proofs: CC0-1.0. The Stacks project's own text is neither
-% modified nor copied here. Provenance and checks: RECORDS.jsonl beside this file.
-% The chapter builds with the Stacks project's own preamble: a symbol of the AMS fonts that the preamble does
-% not name (for instance a semidirect product) is written by its number, \mathchar\numexpr ... \symAMSb ...,
-% from the AMS symbol fonts that the Stacks class loads; script letters are written as calligraphic ones.
+% AI-written extension chapter of the AI-integrated Stacks edition, assembled by script
+% (stacks_format_library/extensions_cut/integrate_cut.py, main 84594201, Claude Opus 5.5 at effort max, 5 December 2026)
+% from the integration pass INTEGRATE_STACKS_ALGEBRAIC_GEOMETRY of GPT-6 Astra (OpenAI), ChatGPT Pro mode, over all the
+% additions of this edition (4-5 December 2026). Original text and proofs: CC0-1.0. The Stacks project's own text is
+% neither modified nor copied here. Provenance, literature and checks: RECORDS.jsonl beside this file.
 
 \input{preamble}
 
@@ -24,297 +21,21 @@
 \label{section-introduction}
 
 \noindent
-This chapter is a suggested addition beside Chapter \ref{dpa-section-phantom}: results of this project's AI research runs that the project's sorting run placed beside that chapter, 23 of them, from 7 papers. Their statements and proofs are as the runs wrote them, with each paper's notation written out; a reference to a statement outside this chapter is given in brackets by the source paper's own name for it. Each result's producing model, its relation to the Stacks project and its checks are recorded in RECORDS.jsonl beside this file. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
-
-\section{Definable collars, concordances and algebraic reconstruction}
-\label{section-library-0734}
+This chapter is a suggested addition beside Chapter~\ref{dpa-section-phantom}. It holds 24 results of this project's AI research runs. An integration pass by GPT-6 Astra (OpenAI), ChatGPT Pro mode, read all the additions of this edition on 4--5 December 2026: it merged repeats, placed each result beside the section of the Stacks project it extends, wrote its statement in the Stacks project's conventions, credited each result that the literature states to the earliest work it found, at the place, and completed proofs that had gaps. After each result: where it is from, its relation to the Stacks project, and the check the pass made. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
 
 \noindent
-Results library, Chapter 734. This chapter collects definable and piecewise-linear collar, cone, stratification and concordance results together with algebraic reconstruction and integer-valued polynomial results. The intrinsic partition theorem (result-14) distinguishes singular-locus saturation from conical local triviality, while result-44 compares finite parameter families of PL and definable concordances over a real closed field. The strict-collar and rigid-cone equivalences retain their specified presentations, and the unrestricted tube theorem identifies the components that remain after those presentations are forgotten. These arguments use the definable triangulation and Hauptvermutung results of Shiota (2010), the collar construction of Brown (1962), and the stated topological concordance and surgery inputs. The algebraic sequence studies epimorphisms, forest resolutions, divided powers, analysers and integer-valued polynomials, continuing the freeness results of chapter 0732 and the work cited to Bhargava (1997) and Elliott (2011). Its Stacks Project comparisons concern Commutative Algebra, Homological Algebra, Divided Power Algebra, More on Algebra and Examples; ingredient results are distinguished from the whole conclusions. The chapter continues the geometric and categorical questions of chapters 0702 and 0710.
-
-\begin{proposition}[The positive divided-power analyser]
-\label{proposition-prop-divided-power-analyser}
-Inside \(\mathbb Q[T]\) let
-\[\Gamma_+=\bigoplus_{n\geq1}\mathbb Z\gamma_n,
- \qquad \gamma_n=T^n/n!.\]
-This nonunital ring is closed under multiplication and composition, whose identity is \(T=\gamma_1\). If \(I\) is a divided-power ideal in any commutative ring, including a ring with torsion, the element \(\sum_n a_n\gamma_n\) acts on \(x\in I\) by \(x\mapsto\sum_n a_n\gamma_n^I(x)\), where \(\gamma_n^I\) are the given divided powers. Its ring of composition-constant elements is zero.
-
-Put \(\Gamma^+=\mathbb Z\oplus\Gamma_+\), with augmentation given by evaluation at \(T=0\). The additive decomposition of an element of \(\Gamma_+\) lies in the augmentation ideal of \(\Gamma^+\otimes_{\mathbb Z}\Gamma^+\); it does not in general lie in \(\Gamma_+\otimes_{\mathbb Z}\Gamma_+\). In particular
-\[\gamma_n(X+Y)=\gamma_n(X)+\gamma_n(Y)+\sum_{i=1}^{n-1}\gamma_i(X)\gamma_{n-i}(Y).\]
-\end{proposition}
-
-
-\begin{proof}
-Multiplication has coefficients \(\binom{m+n}m\). If
-\(G=\sum a_i\gamma_i\), the coefficient of \(\gamma_N\) in
-\(\gamma_m(G)\) indexed by \(\sum r_i=m\), \(\sum ir_i=N\) is
-\[\frac{N!}{\prod_i r_i!(i!)^{r_i}}
-                              \prod_i a_i^{r_i}.\]
-The integer factor counts set partitions with the prescribed block
-sizes. These identities follow from the divided-power axioms
-without division in the coefficient ring, so they give the
-asserted action even with torsion. The ordinary polynomial
-identities in \(\mathbb Q[T]\) give composition associativity.
-The additive formula is
-\[\gamma_n(X+Y)=\gamma_n(X)+\gamma_n(Y)
-                    +\sum_{i=1}^{n-1}\gamma_i(X)\gamma_{n-i}(Y),\]
-while \(\gamma_n(XY)=n!\gamma_n(X)\gamma_n(Y)\).
-Every factor in \(\Gamma_+\) vanishes at zero, so a sum of products
-from \(\Gamma_+\otimes\Gamma_+\) would vanish when \(Y=0\); the
-left side does not. This proves the additive qualification and
-also the failure of faithful evaluation on the zero constant ring.
-\end{proof}
-
-\section{Grothendieck’s tensor divided-power categories and cellwise dessins after Mulase and Penkava}
-\label{section-library-0749}
+Integral divided powers give operations on every change of coefficients. This is a stronger requirement than an integer-valued formula on points. In Example~\ref{example-ex-binomial}, reducing 0 and 2 modulo 2 separates the proposed binomial operation from a polynomial law (``Grothendieck’s tensor divided-power categories and cellwise dessins after Mulase and Penkava'', Counterexample 5.2). The same distinction underlies the comparison between bounded polynomial laws, fixed-degree morphisms and strict polynomial representations. One can evaluate the divided-power functor on arbitrary Hom modules without identifying these three categories.
 
 \noindent
-Results library, Chapter 749. This chapter compares divided-power structures, polynomial-law composition and reconstruction from additive test functors, then develops exact-category and fibrewise rank criteria. The full-action theorem (thm:reconstruction) and recovery corollary (cor:homotopy-recovery) apply Horel’s binomial-ring model(2025, first version2022) and Mandell’s integral cochain theorems(2006); the distinction between their mapping spaces is essential. Other results give exact Kummer images and a general number-field index bound, classify cellwise automorphisms of clean dessins, and count pinning orbits. The algebraic comparisons extend the Stacks Project chapters Categories, Divided Power Algebra, Simplicial Methods, Derived Categories and More on Algebra; whole-result comparisons distinguish the relevant cone and perfection ingredients. It continues the package’s polynomial-law and lattice themes, while the extracted test-action and bare-axiom definitions that cannot be recovered are explicitly identified in the corresponding records.
+Convolution gives a geometric use of the universal laws. For a flat cocommutative coalgebra its iterated diagonal determines a unique natural law via divided powers and symmetric tensors (Theorem~\ref{theorem-sa08-d008}, ``Divided-power de Rham cochains and the questions of cote 136'', D008). Finite nonflat coalgebras can obstruct existence at each prime (Proposition~\ref{proposition-sa08-d009}), and a primitive coalgebra can admit several laws (Theorem~\ref{theorem-sa08-d011}). At the level of graded modules Theorem~\ref{theorem-sa08-d001} constructs exact adjoints on both sides of extension from the weight-zero coefficient ring. Tate resolutions then put integral divided powers on even generators to work in comparisons of resolutions.
 
-\begin{proposition}
-\label{proposition-prop-ordinary-polynomial-category}
-Let \(k\) be a commutative ring with identity. A polynomial law from a \(k\)-module \(X\) to a \(k\)-module \(Y\) is a family of maps \(R\otimes_kX\to R\otimes_kY\), natural in every commutative \(k\)-algebra \(R\); degree \(i\) homogeneity means scaling the argument by \(r\in R\) scales its value by \(r^i\). The module \(\Gamma^iX\) represents homogeneous laws of degree \(i\), with universal law \(\gamma_i\); \(\Gamma^0X=k\). Divided-power diagonals and products use the usual graded divided-power algebra, and all tensor products below are over \(k\).
-
-The modules over \(k\), with morphisms
-\(\bigoplus_{i\ge0}\operatorname{Hom}_k(\Gamma^iX,Y)\), form the category of
-polynomial laws with a globally finite degree bound. Composition is
-composition after every scalar extension. If
-\(f=\sum_{i=0}^m f_i\) and \(g_q:\Gamma^qY\to Z\), its degree-\(n\) part is
-\begin{equation}
- \sum_{\substack{\sum_i\nu_i=q\\\sum_i i\nu_i=n}}
- g_q\mu_\nu
- \left(\bigotimes_i\Gamma^{\nu_i}(f_i)\right)
- \left(\bigotimes_i\alpha_{\nu_i,i}\right)
- \Delta_{(i\nu_i)_i}.
-\end{equation}
-Here \(\alpha_{a,b}:\Gamma^{ab}X\to\Gamma^a\Gamma^bX\)
-represents \(x\mapsto\gamma_a(\gamma_b(x))\), \(\Delta\) is the
-specified component of the divided-power diagonal, and \(\mu_\nu\)
-is multiplication into \(\Gamma^qY\). The homogeneous degree-one subcategory is
-\(\mathsf{Mod}_k\), and finite products are direct sums.
-\end{proposition}
-
-
-\begin{proof}
-For a homogeneous pair, naturality of the universal law gives
-\(g_q\Gamma^q(f_p)\alpha_{q,p}\). For a sum of homogeneous laws,
-apply the divided-power identity
-\[\gamma_q(y_0+\cdots+y_m)=
- \sum_{\nu_0+\cdots+\nu_m=q}
- \gamma_{\nu_0}(y_0)\cdots\gamma_{\nu_m}(y_m)\]
-to \(y_i=f_i(\gamma_i(x))\). Its term indexed by \(\nu\) has input
-degree \(\sum i\nu_i\). Representing that term gives exactly
-[eq:ordinary-mixed]. The sum is finite; the constant term
-causes no exception, since \(\alpha_{q,0}(1)=\gamma_q(1)\).
-Composition is associative and unital as an operation on natural
-families of functions. The representing bijection transfers these
-identities to the displayed formula. A pair of bounded laws has a
-common finite bound and a unique law to the direct sum. Degree-one
-laws are precisely linear maps, again by representation. The
-exponential decomposition represents a law of multidegree
-\((d_1,\ldots,d_s)\) on \(X_1\oplus\cdots\oplus X_s\) by
-\(\bigotimes_j\Gamma^{d_j}X_j\). Thus the representing tensor
-products are the usual tensor products of modules, with their
-ordinary associativity, permutation and unit maps. Uniqueness of
-all degree decompositions follows by substituting \(tx\) over \(R[t]\)
-and comparing powers of the indeterminate \(t\).
-\end{proof}
-
-\begin{proposition}
-\label{proposition-prop-gamma-hom-law}
-Let \(k\) be a commutative ring with identity. A polynomial law from a \(k\)-module \(X\) to a \(k\)-module \(Y\) is a family of maps \(R\otimes_kX\to R\otimes_kY\), natural in every commutative \(k\)-algebra \(R\); degree \(i\) homogeneity means scaling the argument by \(r\in R\) scales its value by \(r^i\). The module \(\Gamma^iX\) represents homogeneous laws of degree \(i\), with universal law \(\gamma_i\); \(\Gamma^0X=k\). Divided-power diagonals and products use the usual graded divided-power algebra, and all tensor products below are over \(k\).In this assertion the displayed arrow denotes a polynomial law on the \(k\)-module \(\operatorname{Hom}_k(X,Y)\), not an assertion of \(k\)-linearity. On a scalar extension its values lie in \(R\otimes_k\operatorname{Hom}_k(\Gamma^pX,\Gamma^pY)\).
-
-For arbitrary \(k\)-modules \(X,Y\) and \(p\ge0\), the operation
-\[f\longmapsto\Gamma^p(f):
- \operatorname{Hom}_k(X,Y)\longrightarrow
- \operatorname{Hom}_k(\Gamma^pX,\Gamma^pY)\]
-is a homogeneous polynomial law of degree \(p\). It preserves identities
-and composition as identities of laws and is natural in both modules.
-No base-change isomorphism for \(\operatorname{Hom}\) is assumed.
-\end{proposition}
-
-
-\begin{proof}
-For finitely many maps \(f_1,\ldots,f_s\), expand
-\(\Gamma^p(\sum_iT_if_i)\) over \(k[T_1,\ldots,T_s]\).
-Its coefficient of \(T^\nu\), for \(\sum\nu_i=p\), is
-\[c_\nu=\mu_\nu\left(\bigotimes_i\Gamma^{\nu_i}(f_i)\right)
-          \Delta_\nu
- \in\operatorname{Hom}_k(\Gamma^pX,\Gamma^pY).\]
-For \(\sum_i r_i\otimes f_i\in R\otimes_k\operatorname{Hom}_k(X,Y)\),
-define the value to be \(\sum_\nu r^\nu\otimes c_\nu\).
-We must check that it depends only on this tensor, even when the
-canonical map from the tensor product of a Hom module to a Hom module
-after base change is not an isomorphism.
-
-Adjoining a zero term, splitting either a map or a coefficient as
-a sum, and balancing a \(k\)-scalar between its coefficient and the map generate all changes
-of tensor presentation. The divided-power sum and scalar identities
-show that the indicated coefficient operators respect these changes.
-For the splitting of a coefficient on a repeated map, the needed
-identity is \(\mu_{a,b}\Delta_{a,b}=\binom{a+b}{a}\operatorname{id}\) on
-\(\Gamma^{a+b}\); it follows by expanding \(\gamma_{a+b}((s+t)x)\)
-over \(k[s,t]\) and comparing coefficients.
-One can check each identity with independent indeterminates: a finite
-polynomial of \(k\)-linear operators is zero after extension to a free
-polynomial algebra only when each coefficient operator is zero.
-Indeed, evaluate on any input and compare its coefficients in the
-free module of monomials. Thus the coefficient equalities hold in
-the ordinary Hom module itself and can be specialized to every \(R\).
-This proves independence of presentation and naturality in \(R\).
-Every monomial has degree \(p\), so the law is homogeneous.
-The ordinary functorial identities for \(\Gamma^p\) over the free
-polynomial algebra give identity and composition compatibility by
-the same coefficient argument. For \(p=0\) the resulting law is the
-constant identity of \(k\).
-\end{proof}
-
-\begin{proposition}[Bounded laws, fixed-degree morphisms and strict polynomial representations]
-\label{proposition-prop-three-polynomial-categories}
-Let \(k\) be a nonzero commutative ring and \(d\ge0\). A polynomial law from a \(k\)-module \(V\) to a \(k\)-module \(W\) is a family of maps \(R\otimes_kV\to R\otimes_kW\), natural in commutative \(k\)-algebras \(R\). A bounded law has a single finite degree bound for that family. Write \(\Gamma^iV\) for the degree-\(i\) divided power module, representing homogeneous polynomial laws of degree \(i\) from \(V\).
-
-The bounded-law category has \(k\)-modules as objects and morphisms \(\bigoplus_{i\ge0}\operatorname{Hom}_k(\Gamma^iV,W)\), with composition of laws. The fixed-degree category has finite projective \(k\)-modules as objects and morphisms \(\Gamma^d\operatorname{Hom}_k(V,W)\); composition is induced by composition of linear maps through the divided-power law, and the identity at \(V\) is \(\gamma_d(\operatorname{id}_V)\). Its linear representation category consists of \(k\)-linear functors from this fixed-degree category to \(\mathsf{Mod}_k\), with natural transformations.
-
-Over a nonzero commutative ring \(k\), the category of bounded polynomial
-laws, the fixed-degree category with morphisms
-\(\Gamma^d\operatorname{Hom}_k(V,W)\) on finite projective modules, and its category
-of linear representations must be distinguished. The latter
-representations are exactly functors whose action on linear Hom
-modules is a degree-\(d\) polynomial law compatible with composition
-and identities. The bounded polynomial-law category is equivalent
-to neither of the other two categories.
-\end{proposition}
-
-
-\begin{proof}
-For \(k=\mathbb F_2\), \(V=k\), \(W=k^2\) and \(d=2\), the module
-\(\operatorname{Hom}_k(\Gamma^2V,W)\) has dimension two, whereas
-\(\Gamma^2\operatorname{Hom}_k(V,W)\) has dimension three. Thus even the proposed
-Hom modules differ. Homogeneous polynomial laws of degree \(d>1\)
-compose in degree \(d^2\), and have no degree-one identities within
-that single piece.
-
-There is also a categorical obstruction valid for every nonzero
-\(k\). The bounded-law category has terminal object zero and no
-initial object: every object has at least the two distinct constant
-laws \(0,1\) to \(k\). For \(d>0\), the fixed-degree category has a zero
-object. For \(d=0\), each of its Hom sets is \(k\), so it has no
-terminal object. Its representation category is abelian and has a
-zero object for every \(d\). These properties are invariant under
-equivalence, proving the non-equivalence assertions.
-
-Finally Roby's representation applied to the module
-\(\operatorname{Hom}_k(V,W)\) identifies a degree-\(d\) law with a linear map
-\[\Gamma^d\operatorname{Hom}_k(V,W)\longrightarrow\operatorname{Hom}_k(FV,FW).\]
-The composition and identity equations represent exactly the
-functor equations in the fixed-degree category. The same argument
-identifies the natural transformations. This is the standard strict
-polynomial-functor category of [Krause, Section~2, pp.~3--5].
-\end{proof}
-
-\begin{example}[Binomial operations do not give integral polynomial laws]
-\label{example-ex-binomial}
-For the rank-one integral module, a polynomial law to itself is a family of maps \(P_A:A\to A\), one for every commutative \(\mathbb Z\)-algebra \(A\), natural under unital algebra homomorphisms; its point map is \(P_{\mathbb Z}\).
-
-The operation \(a\mapsto\binom a2=a(a-1)/2\) on \(\mathbb Z\) is not the point map of such a polynomial law. Moreover, no ideal of \(\mathbb Z\) endowed with divided powers \(\gamma_m\) can contain \(1\).
-\end{example}
-
+\section{Divided powers}
+\label{section-beside-07gk}
 
 \noindent
-\textit{Argument.} A law would be natural for the reduction \(\mathbb Z\to\mathbb F_2\). The integers
-\(0\) and \(2\) have the same image there, whereas their proposed outputs
-are \(0\) and \(1\). Naturality is contradicted. Equivalently, its
-universal polynomial would be \(t(t-1)/2\), which is not in \(\mathbb Z[t]\).
-If a divided-power ideal contained \(1\), the identity
-\(1^2=2\gamma_2(1)\) would make \(1\) divisible by \(2\) in \(\mathbb Z\).
+This section stands beside Section~\ref{dpa-section-divided-powers} of the Stacks project.
 
-\section{Integral invariant derivatives at every formal height: affine bounds, divided powers, Cartier duality and binomial homotopy}
-\label{section-library-0753}
-
-\noindent
-Results library, Chapter 753. The affine and floor-sum theorems(DP1 andDP3) give explicit optimal divisibility bounds for normalized invariant derivatives of one-dimensional formal groups, with separate ramified-base hypotheses and counterexamples. The distribution and Cartier-dual results distinguish integral divided powers, actual dual formal groups and compatible Poincaré splittings; the cyclic-display construction(DP40) tracks the individual directions. The explicit CM Jacobian and trace-one construction(DP22 andDP49) connect these local calculations to geometric theta lines, and the later jet and row results state both realizations and limitations of their use in the specified chain. DP13 applies Horel’s binomial-ring reconstruction(2025, first version2022). The external formal-group inputs include Lubin–Tate deformation theory(1966), Tate’s p-divisible-group theory(1967), Katz’s cited distribution and isocrystal results(1979 and1981), Zink’s display theory, Moret-Bailly’s theta theory(1985), de Jong–Shokrieh’s metric results(2022), and Rudnick’s fixed-modulus estimates(2015); unprovided bibliographic details are not fabricated. The chapter extends the Stacks Project placements Simplicial Methods, Divided Power Algebra and Crystalline Cohomology, with geometric ingredients from Commutative Algebra, Properties of Schemes, Morphisms of Schemes, More on Morphisms, Groupoid Schemes and Cohomology of Schemes. It continues the homotopy distinctions of0749 and the package’s earlier formal-group and CM work, retaining the precise differences between abstract numerical gains and actual integral constructions.
-
-\begin{proposition}[DP5: distributions, divided powers, and their limit]
-\label{proposition-dp5}
-Fix a prime \(p\). Let \(R\) be a complete discrete valuation ring of mixed characteristic \((0,p)\) whose maximal ideal is \(pR\), with fraction field \(K\) and valuation \(v_p(p)=1\); put \(v_p(0)=\infty\). For a power series, a valuation lower bound means the same bound on every coefficient. Let \(F(t,u)\in R[[t,u]]\) be a one-dimensional commutative formal group law, put \(v(t)=\partial_2F(t,0)\), and let \(D=v(t)\,d/dt\) be its normalized invariant derivation, so \(Dt(0)=1\). Write \(L(t)=t+\cdots\in K[[t]]\) for its normalized logarithm and \(E=L^{-1}\) for its exponential. For an integer \(h\ge1\) put
-\[q=p^h,\qquad B_h=v_p(q!)-1=\frac{q-p}{p-1},\qquad
- c_h=\frac1{p-1}-\frac1{q-1}=\frac{B_h}{q-1}.\]
-Writing \([p]_F(t)=pt+\sum_{m\ge2}a_mt^m\), the height-at-least-\(h\) condition is
-\begin{equation}
- a_m\in pR\quad(2\le m<q).
-\end{equation}
-Exact height \(h\) additionally means \(a_q\in R^\times\); infinite height means the entire reduced \(p\)-series is zero.Assume exact finite height in the assertions referring to finite height. The tangent module \(\operatorname{Lie}F\) is the rank-one \(R\)-module generated by the normalized tangent vector. The graded divided-power algebra \(\Gamma_R(\operatorname{Lie}F)\) has basis \(\gamma_n\) with \(\gamma_i\gamma_j=\binom{i+j}{i}\gamma_{i+j}\). The filtration on distributions is by the least quotient \(R[[t]]/(t)^{n+1}\) through which the functional factors, and \(\widehat{\mathbb G}_a\) denotes the additive formal group.
-
-Let \(I=(t)\subset R[[t]]\), and filter
-\[\operatorname{Dist}(F)=\bigcup_{n\ge0}\operatorname{Hom}_R(R[[t]]/I^{n+1},R)\]
-by order, with convolution induced by \(F\). Then
-\[\operatorname{gr}\operatorname{Dist}(F)\simeq\Gamma_R(\operatorname{Lie}F).\]
-Nevertheless, at every finite height the operators \(D^n/n!\) do not all preserve \(R[[t]]\). Nor does the ideal \((t)\) admit a divided-power structure in \(R[[t]]\). After the contraction of DP2 the formal group \(F_\pi\) is integrally isomorphic to \(\widehat{\mathbb G}_a\) and its normalized invariant derivation does have integral divided powers.
-\end{proposition}
-
-
-\begin{proof}
-Let \(\epsilon_n\) extract the coefficient of \(t^n\). For \(m>i+j\), \((\epsilon_i\epsilon_j)(t^m)=0\), because \(F(X,Y)\) has order one. For \(m=i+j\), only its linear term \(X+Y\) contributes, and
-\[(\epsilon_i\epsilon_j)(t^{i+j})=\binom{i+j}{i}.\]
-Thus \(\epsilon_i\epsilon_j\equiv\binom{i+j}{i}\epsilon_{i+j}\) modulo lower order. The associated graded is free of rank one in every degree, with precisely the divided-power multiplication.
-
-For failure of the invariant divided powers, take \(n=q\) and \(f=t\) in DP2 and [eq:eval]. Then
-\[v_p\left(\frac{D^q}{q!}t(0)\right)=v_p(e_q)=-1.\]
-The PD identity \(p!\gamma_p(t)=t^p\) would likewise force a coefficient \(1/p!\) in \(\gamma_p(t)\), which is not in \(R\). Thus there is no such PD structure on \((t)\) in the original ring. Finally \(L_\pi\) is an integral group isomorphism with integral inverse. In its additive coordinate, \(\partial^n/n!\) acts integrally on power series by the binomial coefficient formula. Transport by this isomorphism proves the last assertion.
-\end{proof}
-
-\begin{proposition}[Finite differences and the divided-power associated graded Hopf algebra]
-\label{proposition-dp12}
-Give \(\operatorname{Int}(\mathbb Z)\) its additive-group Hopf structure: coproduct is substitution \(P(x)\mapsto P(x+y)\), counit is evaluation at zero, and antipode is \(P(x)\mapsto P(-x)\). The divided-power Hopf algebra \(\Gamma_{\mathbb Z}(u)\) has basis \(u^{[n]}\) in degree \(n\geq0\), with \(u^{[0]}=1\),
-\[u^{[i]}u^{[j]}=\binom{i+j}{i}u^{[i+j]},\qquad
-\Delta(u^{[n]})=\sum_{i+j=n}u^{[i]}\otimes u^{[j]}.\]
-In the last assertion a binomial ring means a torsion-free commutative unital ring closed under \(a\mapsto\binom an\) in its rationalization, and \(p\) is any prime.
-
-Let \(\operatorname{Int}(\mathbb Z)=\{P\in\mathbb Q[x]:P(\mathbb Z)\subset\mathbb Z\}\), with its degree filtration, and put \(b_n(x)=\binom xn\). Then
-\[\operatorname{Int}(\mathbb Z)_{\le n}=\bigoplus_{j=0}^n\mathbb Zb_j,
- \qquad\operatorname{gr}\operatorname{Int}(\mathbb Z)\simeq\Gamma_\mathbb Z(u)\]
-as graded Hopf algebras. The finite difference \(\Delta P(x)=P(x+1)-P(x)\) is integral and satisfies \(\Delta b_n=b_{n-1}\) for \(n\ge1\), with \(\Delta b_0=0\), whereas ordinary differentiation does not preserve \(\operatorname{Int}(\mathbb Z)\). In a nonzero binomial ring the identity lift gives the \(p\)-derivation
-\[\delta_p(a)=\frac{a-a^p}{p},\]
-which is not an ordinary derivation.
-\end{proposition}
-
-
-\begin{proof}
-The binomial basis is the standard numerical-polynomial basis: Elliott [Elliott, Lemma 2.2], explicitly recalled in Horel's proof of Proposition 2.2, author-PDF pp.~4--5 [Horel]. Pascal's identity gives \(\Delta b_n=b_{n-1}\) for \(n\ge1\) and \(\Delta b_0=0\). We verify the associated-graded Hopf form and the two calculus distinctions needed here.
-
-The leading coefficient of \(b_ib_j\) is \(1/(i!j!)\), so its coefficient on \(b_{i+j}\) is \(\binom{i+j}i\), giving the divided-power multiplication in the associated graded. Vandermonde's identity
-\[b_n(x+y)=\sum_{i+j=n}b_i(x)b_j(y)\]
-gives the corresponding coproduct; evaluation at zero is the counit, and substitution \(x\mapsto-x\) induces the antipode \(u^{[n]}\mapsto(-1)^nu^{[n]}\). This proves the Hopf statement. But \(b_2'(x)=x-1/2\) fails to be integer-valued at zero, proving the assertion about ordinary differentiation.
-
-DP11 makes \(\delta_p\) integral and unique. Expansion gives
-\begin{align*}
- \delta_p(a+b)&=\delta_p(a)+\delta_p(b)+\frac{a^p+b^p-(a+b)^p}{p},\\
- \delta_p(ab)&=a^p\delta_p(b)+b^p\delta_p(a)+p\delta_p(a)\delta_p(b).
-\end{align*}
-These are the \(p\)-derivation identities. In particular \(\delta_p(p)=1-p^{p-1}\ne0\), whereas every ordinary derivation kills integers. This proves the distinction.
-\end{proof}
-
-\begin{proposition}[Integral exterior divided powers with a noninvertible Lefschetz block]
-\label{proposition-dp15}
-Let \(g\geq0\) and let \(M=\mathbb Z^{2g}\) have symplectic basis \(e_1,f_1,\ldots,e_g,f_g\). In its exterior algebra put \(p_i=e_i\wedge f_i\) and \(\xi=\sum_i p_i\). For every \(m\geq0\), the rational expression \(\xi^m/m!\) belongs to \(\bigwedge^{2m}M\).
-
-Nevertheless, when \(g=3\), multiplication by \(\xi\) from \(\operatorname{span}_{\mathbb Z}\{p_1,p_2,p_3\}\) to \(\operatorname{span}_{\mathbb Z}\{p_2p_3,p_1p_3,p_1p_2\}\) has cokernel \(\mathbb Z/2\). This is a direct block of the full map \(\xi\wedge-:\bigwedge^2M\to\bigwedge^4M\), so that full integral Lefschetz map is not an isomorphism.
-\end{proposition}
-
-
-\begin{proof}
-Put \(p_i=e_i\wedge f_i\). The degree-two elements commute and satisfy \(p_i^2=0\). Expanding gives
-\[\frac{\xi^m}{m!}=\sum_{|S|=m}\prod_{i\in S}p_i,\]
-which is integral. For \(g=3\), order the target basis by the pair complementary to each single index. The matrix is \(J-I\), with zero diagonal and ones elsewhere. Its determinant is \(2\); a \(1\times1\) minor and a \(2\times2\) minor are units. Its Smith invariants are therefore \(1,1,2\), proving the cokernel assertion. This is a direct block of the full map \(\xi\wedge-:\bigwedge^2M\to\bigwedge^4M\): no other exterior basis monomial can contribute to a target consisting of two complete pairs. Hence the full integral Lefschetz map also fails to be an isomorphism.
-\end{proof}
-
-\section{Descent in Grothendieck's cotes 126–133}
-\label{section-library-0699}
-
-\noindent
-Results library, Chapter 699. This chapter studies descent and representability, symmetric-group induction rings, equivariant symmetric forms, and integral crystalline comparisons arising from Grothendieck's cotes 126–133. Part A supplies explicit failures of proposed representability and descent criteria, together with the finite-type, overlap, and polarization hypotheses used in their corrected forms. Part C classifies the induction comparison on regular coherent rings and valuation domains, constructs mixed-characteristic kernel witnesses, and gives the affine special-lambda criterion (C.3.15). Its form classifications distinguish finite effective procedures from inverse-limit descriptions whose stabilization cannot be recognized from arbitrary formal input. Parts B and D treat divided-power torsion and crystalline comparisons, and the fixed part, rank, and height of a pencil of curves, including the reducible-fibre correction. The arguments use Grothendieck's SGA 1 (1971), hermitian transfer of Quebbemann, Scharlau, and Schulte (1979), and the cited field-arithmetic and Grothendieck–Witt results; the chapter extends material organized in the Stacks chapters Commutative Algebra, More on Algebra, Homological Algebra, Schemes, Descent, Groupoid Schemes, Divided Power Algebra, Crystalline Cohomology, and Examples. Chapters 0744 and 0756 develop the symmetric-group lattice comparison further, while chapter 0715 treats related divided-power envelopes.
-
-\begin{lemma}[Canonical divided powers and sharp prime-two nilpotence boundary]
+\begin{lemma}[Exact weight-by-weight nilpotence of the canonical divided powers]
 \label{lemma-b-pd-bounds}
 For a prime \(p\), every \(p\)-adically complete commutative ring \(A\) has the canonical divided powers
 \[\gamma_m(pa)=\frac{p^m}{m!}a^m\quad(m\geq1)\]
@@ -322,9 +43,8 @@ on \(pA\). They descend to \(A/p^NA\). If \(p\geq3\), these divided powers
 are nilpotent modulo \(p^N\): every divided-power monomial of total weight
 at least \(2N\) is zero. For \(p=2\), their restriction to \(4A\) is nilpotent
 modulo \(2^N\), with weight \(N\) sufficient. The divided powers on
-\(2\mathbb Z_2/2^N\mathbb Z_2\) need not be nilpotent when \(N\geq2\). The coefficients \(p^m/m!\) are interpreted in \(\mathbb Z_p\) and then in \(A\). A divided-power monomial of total weight \(r\) means a product \(\prod_i\gamma_{m_i}(x_i)\) with \(\sum_i m_i=r\) and all \(x_i\) in the indicated divided-power ideal.
+\(2\mathbb Z_2/2^N\mathbb Z_2\) need not be nilpotent when \(N\geq2\). The coefficients \(p^m/m!\) are interpreted in \(\mathbb Z_p\) and then in \(A\). A divided-power monomial of total weight \(r\) means a product \(\prod_i\gamma_{m_i}(x_i)\) with \(\sum_i m_i=r\) and all \(x_i\) in the indicated divided-power ideal. More generally let \(A\) be any \(\mathbf Z_{(p)}\)-algebra, \(t\ge1\), and restrict the canonical divided powers to \(p^tA\). At positive weight \(m\) the best uniform lower bound for the \(p\)-divisibility of all divided-power monomials is \(tm-v_p(m!)\). In particular the least uniform positive cutoff modulo \(p^N\), if finite, is \(1+\max(\{0\}\cup\{m\ge1:tm-v_p(m!)<N\})\). The bound is attained in \(\mathbf Z_p\).
 \end{lemma}
-
 
 \begin{proof}
 All coefficients \(p^m/m!\) lie in \(p\mathbb Z_p\). If \(pa=pb\), put
@@ -343,288 +63,10 @@ elements of \(pA\), with indices summing to \(r\), therefore belongs to
 of the binary digits. The same multiplication argument proves the
 second bound. Finally,
 \(v_2(2^{2^r}/(2^r)!)=1\) for all \(r\). These divided powers of the single
-element \(2\) remain nonzero modulo \(4\), so no nilpotence bound exists.
+element \(2\) remain nonzero modulo \(4\), so no nilpotence bound exists. The construction of the divided powers uses only the coefficients in \(\mathbf Z_{(p)}\) and the elementary well-definedness argument above (Stacks, Tag 07GN). For \(a_i\in A\) the product of factors \(\gamma_{m_i}(p^ta_i)\), where \(\sum m_i=m\), has scalar coefficient \(p^{tm}/\prod_i m_i!\). Since \(m!/\prod_i m_i!\) is an integer, its \(p\)-valuation is at least \(tm-v_p(m!)\). A single term \(\gamma_m(p^t)\) over \(\mathbf Z_p\) attains equality, proving the cutoff formula including necessity. Legendre's identity \(v_p(m!)=(m-s_p(m))/(p-1)\) shows that the excluded weights are bounded unless \(p=2,t=1\) and \(N\ge2\). In the latter case the single powers indexed by \(2^j\) have valuation one.
 \end{proof}
 
-\begin{proposition}[A two-generator divided-power envelope has nonzero p-torsion]
-\label{proposition-b-pd-two-generator-rejected}
-Here \(\mathbb Z_p\) denotes the \(p\)-adic integers and \(\gamma_n\) the \(n\)th divided-power operation on the envelope ideal. PD torsion freeness requires the \(p\)-completed universal divided-power envelope of the indicated polynomial lift, relative to the canonical divided powers of \(p\), to have no \(p\)-torsion.
-
-For every prime \(p\), the ring
-\(R_1=\mathbb F_p[x,y,z]/(xy,xz)\) is not PD torsion free.
-More precisely, in the universal PD envelope \(D\) of
-\((p,xy,xz)\subset\mathbb Z_p[x,y,z]\), with the canonical divided
-powers on \(p\), the element
-\[\tau_1=z^{p^2-p}\gamma_{p^2}(xy)\gamma_p(xz)
-       -y^{p^2-p}\gamma_p(xy)\gamma_{p^2}(xz)\]
-is nonzero, is killed by \(p\), and remains nonzero in the \(p\)-adic
-completion of \(D\).
-\end{proposition}
-
-
-\begin{proof}
-Put \(P=\mathbb Z_p[x,y,z]\), and write \(U^{[n]}\), \(V^{[n]}\) for
-basis divided powers in the PD polynomial algebra \(P\langle U,V\rangle\).
-The universal presentation of Lemma \ref{crystalline-lemma-describe-divided-power-envelope}
-gives
-\begin{equation}
- D=P\langle U,V\rangle/
- \bigl(U-xy,V-xz,z^qU^{[q]}-y^qV^{[q]}\ (q\geq1)\bigr).
-\end{equation}
-We verify that no relations have been omitted. If
-\(rxy+sxz=r_0\in pP\), reduction modulo \(p\) gives
-\(\overline r\,y+\overline s\,z=0\), since \(x\) is a nonzerodivisor.
-The syzygies of \(y,z\) give
-\(r=zh+pa\) and \(s=-yh+pb\) for some \(h,a,b\in P\), and then
-\(r_0=px(ay+bz)\). The relation to which the cited presentation applies is
-\[rU+sV-r_0=h(zU-yV)+pa(U-xy)+pb(V-xz).\]
-Every positive divided power of the two \(p\)-multiples belongs to
-the ordinary ideal \((U-xy,V-xz)\): for example it is
-\(p^na^n(U-xy)^n/n!\), with integral coefficient \(p^n/n!\).
-The addition formula therefore reduces all the required relations
-to \(\gamma_q(zU-yV)\), \(q\geq1\). The addition formula, or equivalently
-multiplication of the divided-power generating series by the inverse
-series for \(yV\), shows inductively that these generate the same
-ordinary ideal as \(z^qU^{[q]}-y^qV^{[q]}\). This proves
-[B:two-generator-presentation] with the prescribed base divided powers.
-
-Set \(s=p^2\) and \(r=p\). Multiplying the relation of index \(q=s-r\)
-in [B:two-generator-presentation] by \(U^{[r]}V^{[r]}\) gives
-\[\binom{p^2}{p}\tau_1=0.\]
-The binomial coefficient has \(p\)-adic valuation one, as follows
-immediately by applying the factorial valuation formula to
-\((p^2)!\), \(p!\) and \((p^2-p)!\). It is \(p\) times a unit in
-\(\mathbb Z_p\), so \(p\tau_1=0\).
-
-For nonvanishing, give \(x,y,z\) their standard multidegrees and set
-\(\deg U=(1,1,0)\), \(\deg V=(1,0,1)\). The component of degree
-\((s+r,s,s)\) of the free PD polynomial algebra has the
-\(\mathbb Z_p\)-basis
-\[e_{m,n}=x^{s+r-m-n}y^{s-m}z^{s-n}U^{[m]}V^{[n]},
- \qquad 0\leq m,n\leq s,\quad m+n\leq s+r.\]
-Its quotient relations are generated by all the homogeneous
-multiples of the three families in
-[B:two-generator-presentation]. In this basis they are
-\begin{align*}
- &(m+1)e_{m+1,n}-e_{m,n},\\
- &(n+1)e_{m,n+1}-e_{m,n},\\
- &\binom{m+h}{h}e_{m+h,n}
-       -\binom{n+h}{h}e_{m,n+h}\qquad(h\geq1),
-\end{align*}
-whenever the indicated terms occur. In the third family the
-necessary and sufficient index bounds are
-\(m+h\leq s\), \(n+h\leq s\), and \(m+n+h\leq s+r\).
-Modulo \(p\), take the coefficient functional \(\lambda\) at the
-corner \((m,n)=(s,r)\). Incoming linear relations have coefficients
-\(s\) or \(r\), both divisible by \(p\). There is no outgoing linear
-relation from this corner, because \(m+n=s+r\) is maximal.
-If the corner is the first term of a scalar syzygy, then
-\(0<h\leq s-r<s\) and its coefficient is
-\(\binom{s}{h}\equiv0\pmod p\), since \(s=p^2\).
-It cannot be the second term, since that would require both
-\(m=s\) and \(m+h\leq s\) with \(h>0\).
-Thus \(\lambda\) annihilates every relation, whereas
-\[\tau_1=e_{s,r}-e_{r,s},\qquad \lambda(\tau_1)=1.\]
-This proves nonvanishing already in \(D/pD\).
-By Lemma \ref{algebra-lemma-hathat-finitely-generated}, reduction
-modulo \(p\) is unchanged by \(p\)-adic completion, so the image of
-\(\tau_1\) there is still nonzero. This is a legitimate polynomial
-presentation in the PD torsion-freeness criterion, proving the assertion.
-
-The supplementary executable \texttt{B\_finish\_PD\_two\_generator.py}
-checks every homogeneous relation in this component for \(p=2,3,5,7\),
-with respective basis sizes \(22,79,466,1597\); its saved JSON records
-\(\lambda(\tau_1)=1\) and valuation one of the torsion multiplier in
-each case. The preceding proof treats every prime and establishes
-that the finite relation lists are complete. This proposition is
-only a PD-torsion obstruction for a rejected positive candidate;
-no horizontality assertion about \(\tau_1\) is used.
-\end{proof}
-
-\section{The two Lubin–Tate lattices and their elementary divisors}
-\label{section-library-0293}
-
-\noindent
-Results library, Chapter 293. This chapter separates the normalized tangent-lattice comparison from equality of the full de Rham and special-fibre lattices. Results 293.1–293.5 assert zero tangent exponent, the sharp full-lattice threshold e\ensuremath{\leq}p, and the complete symmetric elementary-divisor multiset; 293.13–293.14 provide the valuation algebra behind that multiset. The proofs use the source-cited Lubin–Tate formal-module criterion, Lau crystalline comparison and Macdonald tableau identities; complete publication years are not included in the package. This result-bearing chapter follows the empty companion 292 and is canonical for the duplicated results in chapter 294, whose final two algebra lemmas are additional. Its Stacks contexts are Crystalline Cohomology, de Rham Cohomology, Divided Power Algebra and More on Algebra; the missing defining window in 293.6 is explicitly flagged.
-
-\begin{lemma}[Bounded-denominator convergence of the comparison]
-\label{lemma-lem-convergence}
-Let \(A=\mathcal O_K\) for a finite extension \(K/\mathbf Q_p\), let \(\pi\) be its chosen uniformizer, let \(e=v_K(p)\) with \(v_K(\pi)=1\), and let \(f\) be its residue degree; put \(W=W(\mathbf F_{p^f})\). Write \(A_{\mathrm{act}}\) and \(A_{\mathrm{base}}\) for the acting and scalar copies of \(A\), \(a=\pi\otimes1\), \(b=1\otimes\pi\), and \(R=A_{\mathrm{act}}\otimes_{\mathbf Z_p}A_{\mathrm{base}}\). The unramified idempotents \(e_j\), indexed cyclically modulo \(f\), are chosen so Frobenius sends \(e_j\) to \(e_{j-1}\). The normalized special contravariant Lubin--Tate coefficient lattice is denoted \(\Omega\), its integral tensor-dual by \(L=\Omega^\vee\), and its constant full lattice by \(M_{\mathrm{const}}=\Omega\otimes_{\mathbf Z_p}A\). The rational crystalline comparison is normalized to the identity on the special fibre; \(M_{\mathrm{dR}}\) denotes the transported full contravariant de Rham lattice and \(t_G\) the transported tangent lattice of the Lubin--Tate group \(G\). The tangent exponent is defined by \(t_G=b^{\alpha(A)}\Omega^\vee\). Choose the normalized Eisenstein equation \(E(u)=p(1+c_1u+\cdots+c_{e-1}u^{e-1})+c_eu^e\) for \(b\), with \(c_e\) a unit, let \(S\) be the p-adically completed divided-power envelope of this equation in \(W[u]\), and put \(H(u)=E(u)/p\). Extend Witt Frobenius by \(\sigma(u)=u^p\) and let \(U(u)=1-e_0u/a\). Define \(C(u)=\prod_{n\ge1}\sigma^n(U(u))/\sigma^n(H(u))\), \(N=\prod_{n\ge1}(1-e_{-n}b^{p^n}/a)\) and \(\Delta=\prod_{n\ge1}\sigma^n(H)(b)\), so \(C(b)=N/\Delta\). The product \(C(u)\) defined here and its inverse converge with bounded denominators in \((A_{\mathrm{act}}\otimes_{\mathbf Z_p}S)[1/p]\). Its \(n\)th numerator factor is
-\begin{equation}
- 1-e_{-n}u^{p^n}/a.
-\end{equation}
-The value of the product at \(u=0\) is one.
-\end{lemma}
-
-
-\begin{proof}
-The divided-power description gives \(u^{em}/m!\in S\) for every \(m\ge0\); see [Lau, Remark~7.11, p.~2254]. One can also see this from [eq:E]: \(u^e\) belongs to the ideal generated by \(E\) and \(p\), which carries the divided powers. Consequently, for integers \(N,r\ge0\),
-\begin{equation}
- \frac{u^N}{p^r}\in
- p^{v_p(\lfloor N/e\rfloor!)-r}S.
-\end{equation}
-In particular, \(u\) is topologically nilpotent in \(S\).
-
-Equation~[eq:numerator-factor] follows from [eq:idempotents]. Since \(a^{-1}\in p^{-1}A_{\mathrm{act}}\), its deviation from one tends to zero \(p\)-adically by [eq:PD-estimate]. Each element \(T_n=u^{p^n}/a\) is itself topologically nilpotent after \(p\) is inverted. Indeed, \(a^e=p\) times an \(A_{\mathrm{act}}\)-unit, so
-\begin{equation}
- T_n^{em}\in
- p^{v_p((p^nm)!)-m}(A_{\mathrm{act}}\otimes_{\mathbf Z_p}S).
-\end{equation}
-The exponent tends to infinity: by Legendre's formula it is
-\((p^n/(p-1)-1)m+O(\log m)\), with positive linear coefficient for \(n\ge1\). The finitely many remaining residue classes of powers modulo \(e\) do not change this conclusion. Thus [eq:numerator-factor] has an inverse given by its geometric series. The series has a bounded denominator because its terms tend to zero in a fixed integral lattice after multiplication by a sufficiently large power of \(p\).
-
-For the denominator, [eq:E] gives
-\begin{equation}
- \sigma^n(H(u))
- =1+\sum_{j=1}^{e-1}\sigma^n(c_j)u^{jp^n}
-    +\sigma^n(c_e)u^{ep^n}/p.
-\end{equation}
-Each nonconstant term is topologically nilpotent. For the last one, the \(m\)th power lies in
-\(p^{v_p((p^nm)!)-m}S\), again tending to zero. The other terms are powers of \(u\). A finite sum of commuting topologically nilpotent elements is topologically nilpotent; this follows by expanding a high power and applying the multinomial formula. Hence each factor in [eq:denom-factor] is an \(S\)-unit. Its deviation from one tends to zero as \(n\to\infty\), by [eq:PD-estimate].
-
-All but finitely many numerator factors, their inverses, and the denominator factors belong to \(1+p^m(A_{\mathrm{act}}\otimes S)\) for arbitrarily large \(m\). The finite initial product and its inverse each have a bounded denominator. Completeness then proves convergence of both infinite products with a bounded denominator. Finally every factor has value one at \(u=0\).
-\end{proof}
-
-\section{Strict divided-power cochains and their homotopy obstructions}
-\label{section-library-0296}
-
-\noindent
-Results library, Chapter 296. This chapter studies strict divided-power cochain theories, numerical filtrations, homotopy operations and their integral obstructions. The enhanced recovery theorem 296.3 reconstructs ordinary E-infinity cochains after a precisely defined weight quotient, while 296.5 and 296.28 obstruct stronger numerical lifts. Results 296.11–296.19 and 296.58 develop finite bar repairs, and 296.47 and 296.76 prove arithmetic uniqueness under their stated coefficient hypotheses. The convolution classification 296.32 and the counterexamples 296.55 and 296.65 distinguish flat existence and uniqueness from the nonflat situation. The source invokes Melançon and Reutenauer (1989), Richter (2009), Lundkvist (2008), Breen, Berger and Fresse, Christensen and Holm, and Mandell; complete publication years for the last four references are absent from the extracted package. It belongs with the Stacks chapters Divided Power Algebra, Differential Graded Algebra, Simplicial Methods and Derived Categories, and is continued by chapter 297 rather than by the neighboring arithmetic-geometry chapter 295.
-
-\begin{theorem}[Pairings between numerical vanishing ideals]
-\label{theorem-sa08-a023}
-Here \(I_N\subset\Gamma_{\mathbf Z}(T)\) is the graded coefficient tail spanned by \(T^{[a]}\) for \(a\ge N\). Put \(R=\operatorname{Int}(\mathbb Z)\subset\mathbb Q[T]\), with polynomial-degree
-filtration, and write \(\beta_a=\binom{T}{a}\). For \(N\geq0\) let
-\[J_N=\{f\in R:f(0)=\cdots=f(N-1)=0\}
-     =\bigoplus_{a\geq N}\mathbb Z\beta_a.\]
-An empty list of vanishing conditions gives \(J_0=R\).
-Then \(\operatorname{gr}J_N=I_N\) as graded modules over
-\(\operatorname{gr}R=\Gamma_{\mathbb Z}(T)\), but for every \(N,M,L\geq0\)
-the full group of \(R\)-bilinear pairings
-\[b:J_N\times J_M\longrightarrow J_L,
- \qquad b(F_aJ_N,F_bJ_M)\subset F_{a+b}J_L,\]
-is
-\[\begin{cases}
-  \mathbb Z\cdot[(f,g)\mapsto fg],&L\leq\max(N,M),\\
-  0,&L>\max(N,M).
- \end{cases}\]
-Consequently, for \(N,M>0\) no such pairing
-\(J_N\times J_M\to J_{N+M}\) lifts the nonzero PD multiplication
-\(I_N\otimes I_M\to I_{N+M}\).
-In particular, no filtered cohomology algebra with coefficient ring
-\(R\) and specified filtered coefficient modules
-\(H^i(X;\mathbb Z)\otimes J_i\) can have the PD-Rees associated graded
-algebra for every finite simplicial set \(X\). This conclusion applies
-to cohomology algebras of homotopy-coherent models as well, whenever
-these coefficient-module and associated-graded identifications are
-part of the proposed comparison.
-\end{theorem}
-
-
-\begin{proof}
-The binomial basis and its unitriangular evaluations at the
-nonnegative integers show inductively that the first \(N\) binomial
-coefficients of \(f\) vanish exactly when \(f(0),\ldots,f(N-1)\) do.
-Thus \(J_N\) has the displayed basis. It is an ideal because its
-definition is by evaluation kernels. Its leading symbols identify
-its associated graded with \(I_N\); the module action is the binomial
-multiplication of A-015.
-
-The fraction field of \(R\) is \(K=\mathbb Q(T)\). Each nonzero ideal \(J_N\)
-becomes the one-dimensional \(K\)-space \(K\) after scalar extension.
-Therefore an \(R\)-bilinear \(b\) becomes multiplication by one rational
-function \(q(T)\in K\):
-\[b(f,g)=q(T)f(T)g(T).\]
-This equality holds before localization because the target \(J_L\)
-is a submodule of the field \(K\); any torsion in the source tensor
-product is necessarily killed. Applying the filtration bound to
-\(\beta_N,\beta_M\) shows that \(q=0\) or
-\(\deg_\infty q\leq0\).
-
-For every integer \(n\geq\max(N,M)\) beyond the finitely many poles,
-both inputs \(\beta_n\) lie in the required ideals and
-\(\beta_n(n)=1\). Hence
-\[q(n)=b(\beta_n,\beta_n)(n)\in\mathbb Z.\]
-A rational function of degree at infinity at most zero has a finite
-limit along \(n\to+\infty\). A convergent sequence of integers is
-eventually constant. It follows that \(q(n)=c\) for infinitely many
-\(n\), for some \(c\in\mathbb Z\), and therefore \(q(T)=c\) identically.
-This proves that every pairing is ordinary multiplication by an
-integer. If \(L\leq\max(N,M)\), one input vanishes at every
-\(0\leq j<L\), so all such integer multiples do take values in \(J_L\).
-If \(L>\max(N,M)\), set \(l=\max(N,M)\) and use
-\(\beta_l(l)=1\) in both inputs. The output vanishes at \(l\), forcing
-\(c=0\). This proves the classification.
-
-For the last assertion it suffices to use the finite simplicial
-torus \(X=(\Delta[1]/\partial\Delta[1])^2\). It has one vertex,
-three nondegenerate edges \(a,b,c\), and two nondegenerate triangles
-\(u,v\), with
-\[\partial u=\partial v=a+b-c.\]
-The cocycles \(\alpha=(1,0,1)\) and \(\beta=(0,1,1)\) in this edge
-basis have Alexander--Whitney product with triangle values \((1,0)\).
-Its value on the fundamental cycle \(u-v\) is one. Thus the cross
-product between the two copies of \(H^1(X;\mathbb Z)\) and \(H^2(X;\mathbb Z)\)
-would induce an \(R\)-bilinear filtered pairing
-\(J_1\times J_1\to J_2\) whose associated graded is PD
-multiplication. The classification says it is zero, whereas that
-associated graded sends \((T^{[1]},T^{[1]})\) to \(2T^{[2]}\ne0\).
-
-There is also a short finite-weight certificate for this normalized
-pairing. Since \(F_1J_2=0\), its required leading term forces
-\(b(T,T)=2\beta_2=T(T-1)\). Bilinearity and
-\(2\beta_2=T(T-1)\) give
-\[4b(\beta_2,\beta_2)=T(T-1)^3.\]
-Evaluating at \(T=2\) would give \(4b(\beta_2,\beta_2)(2)=2\), which
-is impossible in \(\mathbb Z\) and already contradictory modulo four.
-The program \texttt{A\_numerical\_tail\_pairings.py} verifies the
-complete finite torus chain and cup-product data, this polynomial
-identity, and all four possible residues in the final contradiction.
-\end{proof}
-
-\begin{theorem}[Exact adjoints for divided-power graded modules]
-\label{theorem-sa08-d001}
-Put \(S=\Gamma_k(T)=\bigoplus_{n\ge0}k e_n\), with \(e_n=T^{[n]}\), and let \(\mathcal G=\operatorname{Gr}_{\ge0}(S)\) be the category of nonnegatively weight-graded \(S\)-modules. Write \(F(M)=M\otimes_kS\), \(\kappa(P)=P_0\), and \(\tau_N\) for removal of weights below \(N\); \(S[-i]\) places its generator in weight \(i\). The exact left adjoint \(L\) of \(F\) is the quotient of \(\bigoplus_nP_n\) by \([e_ax]_{n+a}=\binom{n+a}{n}[x]_n\) for \(x\in P_n\). For every commutative ring \(k\), define \(F(M)=M\otimes_kS\) and
-\(\kappa(P)=P_0\). There are adjunctions
-\[L\dashv F\dashv\kappa,
- \qquad LF=\kappa F=\mathrm{Id},\]
-in which all three functors are exact. Explicitly,
-\[L(P)=\left(\bigoplus_{n\geq0}P_n\right)\Big/
- \left\langle [e_ax]_{n+a}-\binom{n+a}{n}[x]_n
-       :x\in P_n,\ a,n\geq0\right\rangle .\]
-\end{theorem}
-
-
-\begin{proof}
-A map from this quotient to \(M\) is a family \(f_n:P_n\to M\) with
-\(f_{n+a}(e_ax)=\binom{n+a}{n}f_n(x)\), exactly the condition defining
-a graded \(S\)-map \(P\to F(M)\). Thus \(L\dashv F\). The other
-adjunction is induction and weight-zero evaluation. The latter
-functor and \(F\) are exact because each \(S_n\) is free of rank one.
-
-To prove the additional exactness of \(L\), localize at a rational
-prime \(p\) and put \(r_j=p^j-1\). Every \(\binom{r_j}{n}\) with
-\(0\leq n\leq r_j\) is a \(p\)-unit: modulo \(p\) the coefficients of
-\((1+z)^{p^j-1}\) are \((-1)^n\). Form the directed system with terms
-\(P_{r_j}\otimes\mathbb Z_{(p)}\) and transition maps
-\[x\longmapsto\frac{e_{r_\ell-r_j}x}{\binom{r_\ell}{r_j}}
- \qquad(\ell\geq j).\]
-The multinomial identity
-\[\binom{r_\ell}{r_j}\binom{r_j}{n}
- =\binom{r_\ell}{n}\binom{r_\ell-n}{r_j-n}\]
-proves composition and independence of the map from \(P_n\) to the
-colimit represented by \(e_{r_j-n}x/\binom{r_j}{n}\). These maps
-satisfy precisely the displayed relations for \(L\). Conversely the
-maps \(P_{r_j}\to L(P)\), \(x\mapsto[x]_{r_j}\), respect the transition
-maps. They give inverse isomorphisms
-\[L(P)\otimes\mathbb Z_{(p)}
- \simeq\operatorname*{colim}_j(P\otimes\mathbb Z_{(p)})_{r_j}.\]
-Filtered colimits of modules are exact. Localization commutes with
-the presentation of \(L\), and exactness of abelian groups is detected
-at all rational primes. Hence \(L\) is exact for every \(k\). Finally the
-relation with \(n=0\) identifies \([me_n]\) with \([me_0]\), proving
-\(LF(M)=M\).
-\end{proof}
+\noindent\textit{Source.} Sharpens a result of ``Research on Grothendieck’s Descentes, cotes 126–133'', Lemma 2.1, p. 45, canonical p-adic divided powers and the 2N and N bounds. Check in the integration pass: computation or formal certificate.
 
 \begin{theorem}[Equations classifying natural convolution divided powers]
 \label{theorem-sa08-d007}
@@ -664,7 +106,6 @@ the class with \(\mathcal P(A)\ne\emptyset\), and \(\mathcal P(A)\)
 records its entire indeterminacy, including torsion.
 \end{theorem}
 
-
 \begin{proof}
 The functor \((B,J)\mapsto\operatorname{Hom}_k(A,J)\) is represented
 by the free PD algebra \(\Gamma(A)\). A natural operation is therefore
@@ -699,6 +140,965 @@ unit and identity axioms. Every evaluation respects all equations,
 so the construction is natural and proves completeness.
 \end{proof}
 
+\noindent\textit{Source.} From ``Divided-power de Rham cochains and the questions of cote 136'', Statement 3.6 (D007), pp. 48–49, complete equation presentation for natural convolution divided powers. Check in the integration pass: targeted proof check.
+
+\begin{theorem}[Flat coalgebras have a unique natural convolution law]
+\label{theorem-sa08-d008}
+Let \(A\) be a counital cocommutative \(k\)-coalgebra, with counit \(\epsilon\) and iterated coproduct \(\Delta^{(n)}\). A natural convolution PD law assigns divided powers to \(\operatorname{Hom}_k(A,J)\) inside the convolution algebra \(\operatorname{Hom}_k(A,B)\) for every commutative PD \(k\)-algebra \((B,J)\), naturally in PD algebra maps. The set \(\mathcal P(A)\) denotes all such laws, equivalently their representing families \(u_n:A\to\Gamma_k^nA\). If \(A\) is \(k\)-flat, \(\mathcal P(A)\) is a singleton, and its family
+also satisfies the strong block-iteration identity referred to in the source. It is
+\[u_n=\theta_n^{-1}\Delta^{(n)},\qquad
+ \theta_n:\Gamma^nA\xrightarrow{\sim}(A^{\otimes n})^{\mathfrak S_n}.\] The same formula and strong iteration hold for every coalgebra over a commutative \(\mathbb Q\)-algebra, without any flatness condition.
+\end{theorem}
+
+\begin{proof}
+The flat comparison is Lundkvist (2008), Proposition 2.2, opened
+in full HTML and in its arXiv source. A short proof verifies the
+form used here: for finite free modules the divided-power basis
+maps to the orbit-sum basis of invariant tensors. Every flat
+module is a filtered colimit of finite free modules. Divided powers,
+tensor powers and invariants of a finite group commute with this
+colimit; for the last assertion use exactness of filtered colimits
+and the finite equalizer defining invariants. Thus \(\theta_n\) is
+an isomorphism. The same argument shows that \(\Gamma^nA\) is flat.
+
+Coassociativity and cocommutativity make \(\Delta^{(n)}\) invariant.
+After the injective tensor comparison, equation~[eq:D-A]
+groups an iterated coproduct into two blocks;
+[eq:D-S] selects one factor from each of \(n\) pairs; and
+[eq:D-strong] groups \(mn\) factors into \(m\) blocks of \(n\).
+Each is exactly coassociativity and cocommutativity. The necessary
+iterated comparisons are injective because \(\Gamma^nA\) is flat.
+Thus this family belongs to \(\mathcal P(A)\). Conversely iterating
+[eq:D-A] into \(n\) singleton blocks forces
+\(\theta_nu_n=\Delta^{(n)}\). Injectivity gives uniqueness. Over a rational algebra every divided power on a convolution ideal is forced by \(n!\gamma_n(f)=f^{*n}\). Conversely division by the invertible factorial gives a natural law and the identities follow from the binomial and multinomial formulas. Lundkvist, Proposition 2.2(i), identifies \(\theta_n\) for an arbitrary module whenever \(n!\) is a unit. This applies also to iterated divided powers. The same block comparison therefore proves strong iteration and recovers the stated family in the rational case. The original result is SA08Archive, sections/D\_coalgebras.tex, sa08:D008 (line 99).
+\end{proof}
+
+\noindent\textit{Source.} Sharpens a result of ``Divided-power de Rham cochains and the questions of cote 136'', sections/D\_coalgebras.tex, sa08:D008 (line 99). Check in the integration pass: independent re-proof.
+
+\begin{proposition}[A finite nonflat coalgebra can obstruct convolution divided powers]
+\label{proposition-sa08-d009}
+Let \(A\) be a counital cocommutative \(k\)-coalgebra, with counit \(\epsilon\) and iterated coproduct \(\Delta^{(n)}\). A natural convolution PD law assigns divided powers to \(\operatorname{Hom}_k(A,J)\) inside the convolution algebra \(\operatorname{Hom}_k(A,B)\) for every commutative PD \(k\)-algebra \((B,J)\), naturally in PD algebra maps. The set \(\mathcal P(A)\) denotes all such laws, equivalently their representing families \(u_n:A\to\Gamma_k^nA\). A finite nonflat cocommutative coalgebra can fail to admit any
+convolution PD structure, even for one finite PD target. Analogous finite obstructions exist over \(k=\mathbb Z/p^2\) for every prime \(p\), with the contradiction already detected by the \(p\)-th convolution power.
+\end{proposition}
+
+\begin{proof}
+Take \(k=\mathbb Z/4\) and
+\[A=k1\oplus(k/2)e,\qquad
+ \epsilon(e)=0,\qquad
+ \Delta(e)=e\otimes1+1\otimes e+e\otimes e.\]
+The relations respect \(2e=0\); counitality and cocommutativity are
+immediate. Coassociativity follows because \(g=1+e\) is group-like.
+The summand \(k/2\) is not flat: tensoring \((2)\hookrightarrow k\)
+with it destroys injectivity.
+
+Let \(B=k\oplus(\mathbb Z/2)t\oplus(\mathbb Z/4)u\), with
+\(t^2=2u\) and \(tu=u^2=0\). Its ideal \(J=(t,u)\) has
+\[\gamma_2(at+bu)=a^2u,\qquad\gamma_n=0\quad(n\geq3).\]
+This is well-defined since \((a+2)^2-a^2\) is divisible by \(4\).
+The sum axiom in degree two is
+\((a+c)^2-a^2-c^2=2ac\). For a scalar
+\(z=\alpha+\beta t+\chi u\),
+\(z(at+bu)=\alpha at+(\alpha b+2\beta a)u\); hence
+\(\gamma_2(zx)=\alpha^2a^2u=z^2\gamma_2(x)\).
+Also \(x^2=2\gamma_2(x)\). Every product involving a member of \(J\)
+and \(u\) is zero. Thus all higher sum and product terms vanish,
+as do \(\gamma_2(\gamma_2(x))\) and all higher iterations. This
+verifies every PD axiom, not merely a finite range of indices.
+
+The linear map \(f:A\to J\), \(f(1)=0\), \(f(e)=t\), satisfies
+\[(f*f)(e)=t^2=2u\ne0.\]
+But any linear \(v:A\to B\) has \(2v(e)=v(2e)=0\), making
+\(f*f=2\gamma_2(f)\) impossible. Here
+\(|A|=8\), \(|B|=32\), and \(|J|=8\). The supplied program exhaustively
+checks the finite ring and PD identities, coalgebra identities and
+the obstruction. This is a finite adaptation of the supplied Pro
+notes N43, independently verified; no priority is claimed. Take \(A=k1\oplus(k/p)e\) with \(1+e\) group-like. In \(\Gamma_k(t)\) write \(t_i=\gamma_i(t)\). Quotient by the homogeneous submodule generated by every \(t_i\) for \(i>p\) and every \(pt_i\) for \(1\le i<p\). This is a PD ideal: its products with divided monomials remain in it, since at weight \(p\) the intervening binomial coefficient \(\binom pi\) is divisible by \(p\); all positive divided powers of index at least two of \(pt_i\) vanish modulo \(p^2\), and the sum formula handles arbitrary finite sums. Thus the quotient \(B\) is a finite PD algebra, \(pt_1=0\), while \(t_1^p=p!t_p\ne0\) as \(t_p\) generates a free \(k\)-summand. Send \(e\) to \(t_1\) and \(1\) to zero under \(f:A\to B^+\). Evaluation on \(1+e\) multiplies under convolution, so \(f^{*p}(e)=p!t_p\). But every linear \(v:A\to B\) satisfies \(pv(e)=0\), and hence \(p!v(e)=0\). The compulsory factorial identity gives a contradiction. Tensoring \((p)\hookrightarrow k\) with \(k/p\) again proves nonflatness. The original result is SA08Archive, sections/D\_coalgebras.tex, sa08:D009 (line 131).
+\end{proof}
+
+\noindent\textit{Source.} Sharpens a result of ``Divided-power de Rham cochains and the questions of cote 136'', sections/D\_coalgebras.tex, sa08:D009 (line 131). Check in the integration pass: independent re-proof.
+
+\begin{proposition}[Two relations do not determine convolution divided powers]
+\label{proposition-sa08-d010}
+Let \(A\) be a counital cocommutative \(k\)-coalgebra, with counit \(\epsilon\) and iterated coproduct \(\Delta^{(n)}\). A natural convolution PD law assigns divided powers to \(\operatorname{Hom}_k(A,J)\) inside the convolution algebra \(\operatorname{Hom}_k(A,B)\) for every commutative PD \(k\)-algebra \((B,J)\), naturally in PD algebra maps. The set \(\mathcal P(A)\) denotes all such laws, equivalently their representing families \(u_n:A\to\Gamma_k^nA\). The product relation and the strong block-iteration identity named in the source alone do not force the
+family \(u_n\), even when \(A=k=\mathbb F_2\) is flat. In fact these are exactly the two normalized families on \(A=k=\mathbb F_2\) satisfying just the product and strong iteration identities.
+\end{proposition}
+
+\begin{proof}
+Besides the canonical family \(u_n(1)=\gamma_n(1)\), take
+\(v_0=1\), \(v_1=\mathrm{id}\), and \(v_n=0\) for \(n\geq2\).
+For the product identity the case \(r=s=1\) has coefficient \(2=0\);
+if either index is at least two both sides vanish; zero indices
+give the unit. For strong iteration an index one is tautological,
+and otherwise both sides vanish. Thus both written relations hold.
+But addition compatibility fails at \(r=s=1\): the left side of
+[eq:D-A] is zero and the right side is \(1\otimes1\).
+This family therefore does not give a full natural PD law.
+The finite coefficient program checks every pair of indices at
+most sixteen; the preceding case argument proves all indices.
+The corrected flat uniqueness assertion is D008. Write \(u_n(1)=b_n\gamma_n(1)\), with \(b_0=b_1=1\). Whenever the binary digits of \(r,s\) are disjoint, \(\binom{r+s}{r}\) is odd (expand \((1+X)^{r+s}\) in characteristic two), so the product equation forces \(b_{r+s}=b_rb_s\). All coefficients are consequently determined by \(b_{2^j}\). Strong iteration before applying the multiplication map gives \(b_{mn}=b_m b_n^m=b_m b_n\) in \(\mathbb F_2\), by the nonzero rank-one basis \(\gamma_m(\gamma_n(1))\). Hence \(b_{2^j}=b_2^j\) for \(j\ge1\). The two possible choices give precisely the two already verified families. Only the canonical one satisfies addition. The original result is SA08Archive, sections/D\_coalgebras.tex, sa08:D010 (line 176).
+\end{proof}
+
+\noindent\textit{Source.} Sharpens a result of ``Divided-power de Rham cochains and the questions of cote 136'', sections/D\_coalgebras.tex, sa08:D010 (line 176). Check in the integration pass: independent re-proof.
+
+\begin{theorem}[Primitive coalgebras admit nonunique nonflat laws]
+\label{theorem-sa08-d011}
+Let \(A\) be a counital cocommutative \(k\)-coalgebra, with counit \(\epsilon\) and iterated coproduct \(\Delta^{(n)}\). A natural convolution PD law assigns divided powers to \(\operatorname{Hom}_k(A,J)\) inside the convolution algebra \(\operatorname{Hom}_k(A,B)\) for every commutative PD \(k\)-algebra \((B,J)\), naturally in PD algebra maps. The set \(\mathcal P(A)\) denotes all such laws, equivalently their representing families \(u_n:A\to\Gamma_k^nA\). For every module \(M\), the primitive coalgebra \(A=k\oplus M\) admits
+a natural convolution PD law. Full natural PD laws need not be
+unique when \(M\) is nonflat. For \(k=\mathbb Z/4\) and \(M=\bigoplus_{i\in I} k/2\) there are at least \(2^{|I|}\) distinct full natural convolution laws, for every set \(I\).
+\end{theorem}
+
+\begin{proof}
+With \(\Delta(m)=m\otimes1+1\otimes m\), convolution is the
+square-zero extension \(B\mathchar\numexpr"2000+\symAMSb*"100+"6E\relax \operatorname{Hom}_k(M,B)\).
+Its canonical law is
+\[\gamma_n(b,x)=(\gamma_n(b),\gamma_{n-1}(b)x).\]
+This is Stacks, Lemma 60.3.1, tag 07HH, at Tag 07HH, applied
+to the square-zero extension. Its PD ideal
+\(J\oplus\operatorname{Hom}(M,B)\) has the stable subideal
+\(J\oplus\operatorname{Hom}(M,J)\) by the formula, proving existence
+without flatness.
+
+For \(M=k/2\), write \(\operatorname{Hom}(M,B)=B[2]\). A second law,
+for \(n\geq2\), is
+\[\gamma'_n(b,x)=
+ (\gamma_n(b),\gamma_{n-1}(b)x+\gamma_{n-2}(b)x^2),
+ \qquad \gamma'_1=\mathrm{id},\quad\gamma'_0=1.\]
+It is defined for \(b\in J\) and \(x\in J[2]\). Since \(2x=0\),
+\(4\gamma_2(x)=\gamma_2(2x)=0\), whence
+\(x^4=(2\gamma_2(x))^2=0\); also \(2x^2=0\).
+The sum axiom follows by expanding \(\gamma_n(b+c)\) and
+\((x+y)^2=x^2+y^2\).
+
+For the scalar axiom multiply by \((a,h)\in B\mathchar\numexpr"2000+\symAMSb*"100+"6E\relax  B[2]\).
+The new tangent part is \(ax+bh\).
+Use \(b\gamma_{n-1}(b)=n\gamma_n(b)\) and
+\(b^2\gamma_{n-2}(b)=n(n-1)\gamma_n(b)\).
+The cross term \(2abxh\) vanishes, as does the last expression
+multiplied by \(h^2\). The tangent part of the left side is consequently
+\[a^n\bigl(\gamma_{n-1}(b)x+\gamma_{n-2}(b)x^2\bigr)
+       +na^{n-1}\gamma_n(b)h,\]
+which is precisely that of \((a,h)^n\gamma'_n(b,x)\).
+For the product identity, Pascal's identity gives the \(x\)
+coefficient. The difference in the \(x^2\) coefficients is
+\(2\binom{m+n-2}{m-1}\) and annihilates \(x^2\).
+
+For iteration with \(m,n\geq2\), put
+\(y=\gamma_{n-1}(b)x+\gamma_{n-2}(b)x^2\).
+Then \(y^2=\gamma_{n-1}(b)^2x^2\).
+The coefficient of \(\gamma_{mn-1}(b)x\) is
+\[\frac{(mn-1)!}{(m-1)!(n!)^{m-1}(n-1)!}=c_{m,n}.\]
+The coefficient of \(\gamma_{mn-2}(b)x^2\) is
+\begin{align*}
+ &\frac{(mn-2)!}{(m-1)!(n!)^{m-1}(n-2)!}\\
+ &\hspace{1em}+\frac{(mn-2)!}{(m-2)!(n!)^{m-2}((n-1)!)^2}
+ =c_{m,n}.
+\end{align*}
+Dividing these two integer summands by \(c_{m,n}\) gives
+\((n-1)/(mn-1)\) and \((m-1)n/(mn-1)\), whose sum is one.
+Indices one are tautological. All formulas are natural under PD
+algebra maps and agree with the original PD structure on \((b,0)\).
+
+For a distinction take \(k=\mathbb Z/4\) and \((B,J)\) from D009,
+now with the primitive source coalgebra. At \((0,t)\) the canonical
+second divided power is zero and the new one is \((0,2u)\ne0\).
+The program exhaustively verifies both structures on the
+32-element convolution ideal in its 256-element ring.
+Thus flatness is sufficient but not necessary, and full uniqueness
+without flatness is false. D007 gives the complete equation
+presentation: it is empty in D009, a singleton in D008, and has
+at least two points here. Here \(\operatorname{Hom}_k(M,B)=\prod_{i\in I}B[2]\). For each subset \(D\subseteq I\) take the second verified law in coordinate \(i\in D\) and the canonical law elsewhere, with the same base coordinate \(\gamma_n(b)\). Projection to the square-zero extension for each individual coordinate preserves convolution multiplication and detects equality along with the base projection. All PD identities and naturality therefore follow coordinatewise, also for an infinite product. At any coordinate where two subsets differ, take the original target and the linear map with that single coordinate \(t\) and all other coordinates zero. Its second divided power distinguishes the laws. The original result is SA08Archive, sections/D\_coalgebras.tex, sa08:D011 (line 196).
+\end{proof}
+
+\noindent\textit{Source.} Sharpens a result of ``Divided-power de Rham cochains and the questions of cote 136'', sections/D\_coalgebras.tex, sa08:D011 (line 196). Check in the integration pass: independent re-proof.
+
+\begin{theorem}[Divided copowers without finite duals]
+\label{theorem-sa08-d012}
+All coalgebras and symmetric powers are over a fixed commutative ring \(k\), and \(c_{m,n}=(mn)!/(m!(n!)^m)\). Let \(B'\to B\) be a map of counital cocommutative coalgebras,
+\(C=\operatorname{coker}(B'\to B)\) and \(\pi:B\to C\).
+Divided copowers can be specified without finite duals as maps
+\(d_n:C\to\operatorname{Sym}^nC\), \(n\geq1\), satisfying the
+following explicit equations. Put \(\widetilde d_n=d_n\pi\)
+for \(n\geq1\) and \(\widetilde d_0=\epsilon_B\), and require
+\(d_1=\mathrm{id}_C\) and
+\begin{align}
+ \delta_{r,s}\widetilde d_{r+s}
+  &=(\widetilde d_r\otimes\widetilde d_s)\Delta_B,
+       \qquad(\text{DA})\\
+ \chi_n\operatorname{Sym}^n(\ell)d_n
+  &=(\pi_n\otimes d_n)\ell_n,
+       \qquad(\text{DS})\\
+ \rho_{m,n}\operatorname{Sym}^m(d_n)d_m
+  &=c_{m,n}d_{mn}.\qquad(\text{DI})
+\end{align}
+Here \(\delta\) is induced by the additive diagonal on \(C\);
+\(\ell:C\to B\otimes C\) and \(\ell_n:C\to B^{\otimes n}\otimes C\)
+are the induced coactions;
+\(\chi_n:\operatorname{Sym}^n(B\otimes C)\to
+\operatorname{Sym}^nB\otimes\operatorname{Sym}^nC\) separates
+products of pairs; \(\pi_n\) is the symmetric quotient; and \(\rho\)
+multiplies symmetric monomials.
+These structures are in bijection with PD laws, natural in all
+commutative \(k\)-algebras \(R\), on
+\[\ker(\operatorname{Hom}_k(B,R)\to\operatorname{Hom}_k(B',R))
+ =\operatorname{Hom}_k(C,R).\]
+Their formula is
+\(\gamma_n(f)=\mu_R^{(n)}\operatorname{Sym}^n(f)d_n\).
+No flatness or projectivity hypothesis is required. The functorial kernel problem can itself have more than one solution for a finite free coalgebra. For \(k=\mathbb F_2\), take \(B=k1\oplus ke\) with \(e\) primitive and \(B'=k\).
+\end{theorem}
+
+\begin{proof}
+The coaction is well-defined because \((1\otimes\pi)\Delta_B\)
+vanishes on the image of the coalgebra \(B'\); the iterated versions
+do also. Evaluating [eq:D-DA], [eq:D-DS] and
+[eq:D-DI] in \(R\) gives exactly the sum, scalar and iteration
+axioms. The product axiom follows from
+\(\mu\delta_{r,s}=\binom{r+s}{r}\). Conversely
+\(\operatorname{Hom}_k(C,R)\) is represented by
+\(\operatorname{Sym}(C)\). The value of a natural operation on the
+universal map determines \(d_n\); scaling by \(z\) over \(k[z]\) forces
+symmetric degree \(n\). Testing in
+\(\operatorname{Sym}(C\oplus C)\),
+\(\operatorname{Sym}(B)\otimes\operatorname{Sym}(C)\), and
+\(\operatorname{Sym}(C)\) recovers the three displayed equations.
+This proves both necessity and sufficiency, including all torsion.
+
+For the example on scan 324, take \(B=\operatorname{Sym}_k(M)\)
+with primitive coproduct and \(B'=k\). For \(f(1)=0\) define
+\[\gamma_n(f)(x_1\cdots x_r)=
+ \sum_{\substack{\pi\text{ partition of }\{1,\ldots,r\}\\
+                  |\pi|=n,\ D\ne\emptyset}}
+       \prod_{D\in\pi}f\left(\prod_{j\in D}x_j\right).\]
+The expression is symmetric and multilinear, hence descends to
+\(\operatorname{Sym}^r(M)\) for every module \(M\).
+The \(n\)-fold convolution sums over ordered partitions; \(f(1)=0\)
+removes empty blocks. Forgetting their order proves
+\(f^{*n}=n!\gamma_n(f)\) combinatorially, without division.
+The sum axiom colors each block by either summand; the product
+axiom chooses which of \(m+n\) blocks belong to its first factor,
+giving \(\binom{m+n}{m}\); iteration groups \(mn\) blocks into \(m\)
+unordered groups of \(n\), giving \(c_{m,n}\). For the scalar axiom,
+first partition the factors used by \(f\) into \(n\) nonempty blocks,
+and distribute the remaining factors among the corresponding \(n\)
+scalar factors. The two sides enumerate these same choices, with
+the same products in \(R\). These finite bijections verify all PD
+axioms over \(\mathbb Z\) and hence over every \(k\). For any commutative \(k\)-algebra \(R\), the convolution algebra is \(R\mathchar\numexpr"2000+\symAMSb*"100+"6E\relax  R\) and the kernel is its square-zero tangent copy of \(R\). One law takes all \(\gamma_n=0\) on this kernel for \(n\ge2\). A second sets \(\gamma_{2^i}(0,x)=(0,x^{2^i})\) for \(i\ge0\) and puts all other positive operations equal to zero. Frobenius additivity and scalar compatibility prove those axioms. Products of two kernel elements vanish. If \(m+n\) is a power of two with \(m,n>0\), its proper binomial coefficients are even, giving the product identity in every case. For iteration the only possible nonzero terms occur when both indices are powers of two. Then \(c_{m,n}\) is odd, since \(v_2(t!)=t-1\) for a power of two \(t\), and the Frobenius powers compose. Both laws are natural in \(R\) and differ at \(R=k,x=1\). Their universal maps have the respective coefficients in \(\operatorname{Sym}^n(ke)\); no dualization is needed. The original result is SA08Archive, sections/D\_coalgebras.tex, sa08:D012 (line 272).
+\end{proof}
+
+\noindent\textit{Source.} Sharpens a result of ``Divided-power de Rham cochains and the questions of cote 136'', sections/D\_coalgebras.tex, sa08:D012 (line 272). Check in the integration pass: independent re-proof.
+
+\begin{example}[Binomial operations do not give integral polynomial laws]
+\label{example-ex-binomial}
+For the rank-one integral module, a polynomial law to itself is a family of maps \(P_A:A\to A\), one for every commutative \(\mathbb Z\)-algebra \(A\), natural under unital algebra homomorphisms; its point map is \(P_{\mathbb Z}\).
+
+The operation \(a\mapsto\binom a2=a(a-1)/2\) on \(\mathbb Z\) is not the point map of such a polynomial law. Moreover, no ideal of \(\mathbb Z\) endowed with divided powers \(\gamma_m\) can contain \(1\).
+\end{example}
+
+\noindent
+\textit{Argument.} A law would be natural for the reduction \(\mathbb Z\to\mathbb F_2\). The integers
+\(0\) and \(2\) have the same image there, whereas their proposed outputs
+are \(0\) and \(1\). Naturality is contradicted. Equivalently, its
+universal polynomial would be \(t(t-1)/2\), which is not in \(\mathbb Z[t]\).
+If a divided-power ideal contained \(1\), the identity
+\(1^2=2\gamma_2(1)\) would make \(1\) divisible by \(2\) in \(\mathbb Z\). {[}lit:PolishDividedPowersArchive, Counterexample 5.2, p. 17.{]}
+
+\noindent\textit{Source.} From ``Grothendieck’s tensor divided-power categories and cellwise dessins after Mulase and Penkava'', Counterexample 5.2, p. 17. Check in the integration pass: independent re-proof.
+
+\section{Divided power polynomial algebras}
+\label{section-beside-07h4}
+
+\noindent
+This section stands beside Section~\ref{dpa-section-divided-power-polynomial-ring} of the Stacks project.
+
+\begin{proposition}[Bounded-below graded free modules are injective]
+\label{proposition-al14}
+Let \(p\) be a prime, \(D=\Gamma_{\mathbb F_p}(T)\), and
+\[F=\bigoplus_{\lambda\in L}D\langle a_\lambda\rangle,
+ \qquad a_\lambda\geq A
+ \qquad(\text{AL.78})\]
+for one integer \(A\). The generator of \(D\langle a\rangle\)
+has weight \(a\). There is no restriction on \(L\) or on the
+number of generators in a weight. Then \(F\) is injective
+in the category of integer-weight-graded \(D\)-modules
+and degree-zero homomorphisms.
+\end{proposition}
+
+\begin{proof}
+We use Nagpal--Snowden, Theorem~7.1(a), statement on
+printed page~39 and proof on page~41 of the opened v2
+source [IC-nagpal-snowden]: \(D\) itself is graded
+injective. The classical divided power parameters vanish
+at every positive power of \(p\), so the theorem applies.
+The unqualified uniqueness sentence in that proof fails
+for a zero restriction. Indeed for \(I=(T)\subset D\)
+the zero map \(I\langle p-1\rangle\to D\) has distinct
+extensions \(D\langle p-1\rangle\to D\) given by
+\(1\mapsto0\) and \(1\mapsto T^{[p-1]}\):
+\(T T^{[p-1]}=pT^{[p]}=0\), while \(T^{[p-1]}\ne0\).
+The theorem's extension-existence conclusion is obtained
+by the following precise qualification. The uniqueness
+argument is used on a nonzero restriction: a nonzero map from a
+homogeneous ideal has a nonzero restriction to some
+finitely generated subideal. Extensions of that restriction
+are unique because the relevant homogeneous component
+of \(D\) is at most one-dimensional and the restriction
+map is nonzero. Every larger finitely generated subideal
+therefore gives the same extension. A zero ideal map has
+the zero extension. This supplies exactly the extension
+property of that theorem used here.
+
+Let \(I\subset D\) be a homogeneous ideal and let
+\(f:I\langle d\rangle\to F\) be a degree-zero map.
+For each \(\lambda\), extend its coordinate map to
+\(D\langle d\rangle\to D\langle a_\lambda\rangle\).
+Choose the zero extension when the coordinate map is
+zero. The image of the generator in a nonzero extension
+is
+\[c_\lambda T^{[k_\lambda]},\qquad
+ k_\lambda=d-a_\lambda\in\{0,\ldots,d-A\},
+ \quad c_\lambda\in\mathbb F_p^\times .
+ \qquad(\text{AL.79})\]
+An empty interval means that \(f=0\).
+For each integer \(k\) in this finite interval with
+\(I T^{[k]}\ne0\), choose one homogeneous \(z_k\in I\)
+with \(z_kT^{[k]}\ne0\). Every nonzero coordinate map
+whose extension has exponent \(k\) is nonzero on \(z_k\).
+It therefore belongs to the finite coordinate support
+of \(f(z_k)\in F\). The union of these supports over the
+finitely many \(k\) is finite. Thus only finitely many
+coordinate extensions are nonzero; their sum is an
+actual map \(D\langle d\rangle\to F\) extending \(f\).
+
+This ideal-extension property gives injectivity directly.
+For an inclusion of graded modules \(M\subset N\) and a
+map \(M\to F\), take a maximal graded extension by Zorn's
+lemma. A homogeneous element \(x\) outside its domain has
+a homogeneous ideal of coefficients \(r\) with \(rx\) in
+that domain. The already defined values of \(rx\) give
+an ideal map of the preceding kind; an extension of
+that map defines the image of \(x\), and hence an extension
+to the submodule generated by the domain and \(x\).
+Maximality forces the domain to be \(N\).
+
+The explicit direct sum in Nagpal--Snowden, Remark~7.6,
+page~41, has generator weights \(1-n_i\) for an unbounded
+sequence \(n_i\). Its weights are unbounded below. The
+finite interval in (AL.79) states the exact restriction
+used in the present proof.
+\end{proof}
+
+\noindent\textit{Source.} From ``Integral admissible de Rham theories and an audit of divided-power lifting'', sections/B\_bounded\_free\_flatness.tex, AL14 (line 4). Check in the integration pass: targeted proof check.
+
+\begin{proposition}[Relative injectivity over complete coefficients]
+\label{proposition-al08}
+Write \(S_R=\Gamma_R(T)\) with \(\operatorname{wt}(T)=1\) and form degree zero, \(T^{[a]}=\gamma_a(T)\), and \(I_N=\bigoplus_{a\ge N}RT^{[a]}\). A shift \(M\langle s\rangle\) adds \(s\) to the weights of \(M\). An admissible theory is an augmented nonnegative weight-graded strict simplicial PD cochain algebra over \(S_R\): its uniform vertical cutoff \(\lambda_A(d)\) means that in every simplex and every weight \(w\ge\lambda_A(d)\) the coefficient map induces \(H^0=S_R^w\) and \(H^i=0\) for \(1\le i\le d\); its horizontal cutoff \(\mu_A(d)\) means that the normalized simplicial rows in forms \(0\le q\le d\) are exact, including homological degree zero, for \(w\ge\mu_A(d)\). Choose the cutoffs nondecreasing. The category with strict coefficient-preserving morphisms is \(\mathcal A_R\). Flatness and support \(q\le w\) are additional conditions only where stated. Let \(p\) be any prime and put \(S_p=\Gamma_{\mathbb Z_p}(T)\).
+In the category of integer-weight-graded \(S_p\)-modules with
+weight-preserving maps, every module \(M\) on which multiplication
+by \(p\) is injective satisfies
+\[\operatorname{Ext}^i_{\mathrm{gr}S_p}(M,S_p)=0
+ \qquad(i>0).
+ \qquad(\text{AL.40})\]
+There is no finite-generation assumption on \(M\).
+
+For an admissible theory \(A\) over \(\mathbb Z_p\) with
+\(p\)-torsion-free homogeneous terms, choose
+\(N\geq\max\{1,\lambda_A(0)\}\) and write
+\(I_N=\bigoplus_{w\geq N}S_p^w\).
+For each simplex \(n\), the coefficient inclusion has a
+weight-preserving \(S_p\)-linear cochain retraction
+\[I_N[0]\longrightarrow A_n^{\geq N,*}
+       \xrightarrow{\ r_n\ }I_N[0].
+ \qquad(\text{AL.41})\]
+No family of these retractions can commute with all faces
+and degeneracies. The retractions in {(AL.41)} are
+maps of cochain modules; no multiplicative assertion is made.
+\end{proposition}
+
+\begin{proof}
+Write \(D=S_p/pS_p=\Gamma_{\mathbb F_p}(T)\).
+Nagpal--Snowden, Theorem~7.1(a), printed p.~39 with
+proof on p.~41 of arXiv:1606.03431v2,
+shows that \(D\) is injective in the integer-graded module
+category [IC-nagpal-snowden]. Its hypothesis holds:
+for the classical divided-power algebra the defining
+parameter is zero in \(\mathbb F_p\) at every index \(p^a\),
+\(a\geq1\).
+
+Choose a graded free resolution \(P_\bullet\to M\).
+The two-term free resolution
+\(S_p\xrightarrow{p}S_p\) of \(D\) computes
+\(\operatorname{Tor}^{S_p}_1(M,D)=M[p]=0\) and
+\(\operatorname{Tor}^{S_p}_i(M,D)=0\) for \(i>1\).
+Consequently \(P_\bullet/pP_\bullet\) resolves \(M/pM\)
+by graded free \(D\)-modules. There is an actual
+isomorphism of Hom complexes
+\[\operatorname{Hom}_{\mathrm{gr}S_p}(P_\bullet,D)
+ \cong
+ \operatorname{Hom}_{\mathrm{gr}D}
+             (P_\bullet/pP_\bullet,D).
+ \qquad(\text{AL.42})\]
+Injectivity of \(D\) therefore gives
+\(\operatorname{Ext}^{i}_{\mathrm{gr}S_p}(M,D)=0\)
+for every \(i>0\).
+
+Set \(S_a=S_p/p^aS_p\), for \(a\geq1\).
+The exact sequence
+\[0\longrightarrow D\xrightarrow{\ p^{a-1}\ }S_a
+          \longrightarrow S_{a-1}\longrightarrow0
+ \qquad(a>1)\]
+and induction give \(\operatorname{Ext}^i(M,S_a)=0\)
+for every \(i>0\). The same long exact sequence gives
+surjectivity of
+\(\operatorname{Hom}(M,S_a)\to\operatorname{Hom}(M,S_{a-1})\).
+
+Here is a direct justification of the inverse-limit step.
+Let \(C_a=\operatorname{Hom}_{\mathrm{gr}S_p}(P_\bullet,S_a)\).
+Its transition maps are surjective in every cochain degree,
+because each \(P_i\) is projective. The inverse limit is taken
+in graded modules, hence separately in each weight, and
+\(S_p=\varprojlim_a S_a\) in that category. Hom preserves
+limits, so
+\(\varprojlim_a C_a=\operatorname{Hom}(P_\bullet,S_p)\).
+The following is a short exact sequence of cochain complexes:
+\[0\longrightarrow\varprojlim_a C_a\longrightarrow
+ \prod_{a\geq1}C_a
+ \xrightarrow{\ 1-\mathrm{shift}\ }
+ \prod_{a\geq1}C_a\longrightarrow0.
+ \qquad(\text{AL.43})\]
+Surjectivity on the right is obtained recursively using the
+surjective transition maps. Products of abelian groups are
+exact, so the products have cohomology
+\(\prod_a H^i(C_a)\). These groups vanish for \(i>0\).
+In degree zero the map \(1-\mathrm{shift}\) is surjective
+again, because the transitions on
+\(H^0(C_a)=\operatorname{Hom}(M,S_a)\) are surjective.
+The long exact sequence of {(AL.43)} therefore gives
+\(H^i\operatorname{Hom}(P_\bullet,S_p)=0\) for every \(i>0\).
+This proves {(AL.40)} without any bound on the
+number of free generators or on their weights.
+
+We next construct {(AL.41)}. Put
+\(V_n=A_n^{\geq N,0}\) and
+\(W_n=\operatorname{im}(d:V_n\to A_n^{\geq N,1})\).
+The vertical coefficient condition in form degree zero
+gives a short exact sequence of graded \(S_p\)-modules
+\[0\longrightarrow I_N\longrightarrow V_n
+       \xrightarrow{\ d\ }W_n\longrightarrow0.
+ \qquad(\text{AL.44})\]
+The module \(W_n\) is \(p\)-torsion free, being a submodule
+of the specified \(p\)-torsion-free term. Moreover it
+is supported in weights at least \(N\). Thus
+\(\operatorname{Hom}_{\mathrm{gr}S_p}(W_n,S_p/I_N)=0\).
+Apply Hom from \(W_n\) to
+\(0\to I_N\to S_p\to S_p/I_N\to0\).
+This zero Hom group and {(AL.40)} give
+\(\operatorname{Ext}^1(W_n,I_N)=0\).
+Consequently {(AL.44)} splits \(S_p\)-linearly.
+Take its retraction in degree zero and the zero maps
+in positive cochain degrees. Since the target has
+zero positive degrees and the source has no negative
+degrees, these maps form the required cochain map.
+
+Finally suppose such \(r_n\) commuted with faces and
+degeneracies. Choose
+\(w\geq\max\{N,\mu_A(0)\}\) and take form degree zero.
+They would give retractions of simplicial modules
+\[\underline{S_p^w}\longrightarrow A^{w,0}
+             \longrightarrow\underline{S_p^w}.\]
+The composite is the identity. Applying normalized
+homology in degree zero would factor the identity of
+\(S_p^w\cong\mathbb Z_p\) through
+\(H_0(N A^{w,0})=0\), which is impossible.
+This proves the stated failure of a simplicial family
+by the actual coefficient maps and their homology.
+\end{proof}
+
+\noindent\textit{Source.} From ``Integral admissible de Rham theories and an audit of divided-power lifting'', sections/B\_complete\_relative.tex, AL08 (line 4). Check in the integration pass: targeted proof check.
+
+\begin{proposition}[Arbitrarily long persistent coefficient syzygies]
+\label{proposition-at11}
+Write \(S_R=\Gamma_R(T)\) with \(\operatorname{wt}(T)=1\) and form degree zero, \(T^{[a]}=\gamma_a(T)\), and \(I_N=\bigoplus_{a\ge N}RT^{[a]}\). A shift \(M\langle s\rangle\) adds \(s\) to the weights of \(M\). Let \(p\) be a prime, let \(R\) be either
+\(\mathbb Z[1/(p-1)!]\) or \(\mathbb Z_{(p)}\), and put
+\(S_R=\Gamma_R(T)\) and \(J=(p,I_1)\subset S_R\).
+There are locally finite partial graded free resolutions of arbitrary
+specified finite length
+\[0\longrightarrow K_L\longrightarrow F_{L-1}
+ \longrightarrow\cdots\longrightarrow F_0
+ \xrightarrow{\pi_J}J\longrightarrow0,\qquad L\geq1,
+ \qquad(\text{AT.30})\]
+whose free generators have nonnegative weights, with
+\[F_0=S_Ru\oplus\bigoplus_{a\geq1}S_Re_a,
+ \quad \operatorname{wt}(u)=0,\quad\operatorname{wt}(e_a)=a,
+ \quad \pi_J(u)=p,\quad\pi_J(e_a)=T^{[a]}.
+ \qquad(\text{AT.31})\]
+Every weight group of every kernel and displayed module is
+finite free over \(R\).
+Here ``locally finite'' means that finitely many free generators
+occur in every bounded interval of weights.
+
+Put \(D=S_R/pS_R=\Gamma_{\mathbb F_p}(T)\) and use a bar for
+reduction modulo \(p\). For every \(M\geq1\), pulling back
+{(AT.30)} modulo \(p\) along the inclusion
+\(I_M(D)\to\overline J\) gives a nonzero class
+\[\chi_{M,L}\in
+ \operatorname{Ext}^L_{\mathrm{gr}D}(I_M(D),\overline K_L).
+ \qquad(\text{AT.32})\]
+In particular these classes persist under every further coefficient
+tail restriction, for every chosen length \(L\).
+\end{proposition}
+
+\begin{proof}
+Every weight of \(F_0\) is finite free over the PID \(R\), as is
+every weight of \(J\). Let \(K_1=\ker\pi_J\).
+Inductively choose an \(R\)-basis in every weight of \(K_i\) and
+let \(F_i\) be free over \(S_R\) on the union of these bases;
+map each generator to the basis element it names and put
+\(K_{i+1}=\ker(F_i\to K_i)\). At every finite induction step
+the modules have nonnegative weights and finite free weight
+groups: in weight \(w\) only the finitely many chosen generators
+of weights at most \(w\) occur. The kernel is a submodule of
+a finite free module over a PID and is therefore finite free.
+This proves every assertion about {(AT.30)}. Each short
+exact sequence has \(R\)-free weightwise cokernel, so reduction
+modulo \(p\) preserves its exactness.
+
+There is an explicit decomposition of graded \(D\)-modules
+\[\overline J=\mathbb F_p\,\overline p\ \oplus\ I_1(D).
+ \qquad(\text{AT.33})\]
+Its weight-zero generator is the class of \(p\) in \(pR/p^2R\).
+Every positive-weight coefficient kills this generator since
+\(pT^{[a]}\in pJ\) for \(a>0\). In positive weight, \(J^a=R T^{[a]}\)
+and \((pJ)^a=pR T^{[a]}\), giving exactly the second summand.
+The map \(I_M(D)\to\overline J\) in the assertion lands in
+that second summand.
+
+This map has no graded \(D\)-linear lift through \(\overline F_0\).
+Indeed choose \(m=p^r\geq M\). A homogeneous putative lift has
+the value
+\[T^{[m]}\longmapsto
+ c_uT^{[m]}u+\sum_{a=1}^m c_aT^{[m-a]}e_a.\]
+The characteristic-\(p\) identity \((1+X)^{p^r}=1+X^{p^r}\)
+gives \(\binom ma=0\) for \(0<a<m\). The \(u\) term maps to zero
+in the positive-weight part of {(AT.33)}.
+Consequently the lifting equation forces \(c_m=1\).
+Multiplication by \(T^{[(p-1)m]}\) kills \(T^{[m]}\) in \(I_M(D)\),
+since \(\binom{pm}{m}=0\) in \(\mathbb F_p\).
+It does not kill the \(e_m\) component of its asserted lift:
+that component becomes \(T^{[(p-1)m]}e_m\ne0\) in a free
+summand of \(\overline F_0\). The other free summands cannot
+cancel it. This proves the nonlifting assertion for every \(M\).
+
+We explain precisely why it detects every length, including
+the infinite-rank issue. The graded module \(D\) is injective
+over itself by Nagpal--Snowden, Theorem~7.1(a), printed
+p.~39, with proof on p.~41 of arXiv:1606.03431v2
+[IC-nagpal-snowden]. We use the full integer-graded
+module category and weight-preserving maps. Each shift of
+\(D\) is injective in that category. For each \(\overline F_i\)
+the direct sum of its free shifted summands is the graded
+product of those same summands: in any weight, only finitely
+many summands are nonzero. Products of injectives are
+injective, because Hom into the product is the product of
+the exact Hom functors. Thus every \(\overline F_i\) is
+injective in this specified category.
+
+The first connecting map sends the inclusion in
+{(AT.33)} to a nonzero class in
+\(\operatorname{Ext}^1(I_M(D),\overline K_1)\), exactly by
+the proved failure to lift. For \(i\geq2\), the connecting
+map associated to
+\(0\to\overline K_i\to\overline F_{i-1}
+\to\overline K_{i-1}\to0\) is an isomorphism
+\[\operatorname{Ext}^{i-1}(I_M(D),\overline K_{i-1})
+ \xrightarrow{\ \cong\ }
+ \operatorname{Ext}^{i}(I_M(D),\overline K_i),\]
+since the two intervening positive Ext groups into
+\(\overline F_{i-1}\) vanish. Their composite is the
+Yoneda class of the pullback of {(AT.30)}.
+It is nonzero for every \(M\), proving {(AT.32)}
+and persistence.
+\end{proof}
+
+\noindent\textit{Source.} From ``Integral admissible de Rham theories and an audit of divided-power lifting'', sections/A\_descent\_obstruction.tex, AT11 (line 11). Check in the integration pass: targeted proof check.
+
+\begin{proposition}[Free PD algebras and signed tensor invariants]
+\label{proposition-b002}
+Let \(k\) be a commutative ring and \(X\) a cochain complex, in arbitrary integer degrees, with free terms. Strict graded commutativity includes zero odd squares. The signed symmetric tensor object is \(\mathrm{TS}_k(X)=\bigoplus_{n\ge0}(X^{\otimes n})^{\Sigma_n}\) with the Koszul action, shuffle multiplication and its divided powers; \(F_k(X)\) carries its positive-generator distinguished PD ideal. For a homogeneous basis \(B\) of \(X\), the underlying graded algebra is
+\[F_k(X)=\Gamma_k(X^{\rm even})\otimes_k\bigwedge_k(X^{\rm odd}).
+                                                               \qquad(\text{B.3})\]
+Its basis consists of the finite ordered monomials
+\(x^{[f]}=\prod_{b\in B}b^{[f(b)]}\), with \(f(b)\in\mathbb N\) for even
+\(b\) and \(f(b)\in\{0,1\}\) for odd \(b\). The differential extends \(d_X\) by
+the Leibniz rule and \(d(b^{[n]})=b^{[n-1]}d_Xb\) for even \(b\).
+For every PD dg triple \((R,J,\gamma)\), restriction along
+\(\iota:X\to F_k(X)^+\) gives a bijection
+\[\operatorname{Hom}_{\mathrm{PDdgAlg}(k)}(F_k(X),(R,J,\gamma))
+\;\longrightarrow\;
+\operatorname{Hom}_{\mathrm{Cplx}(k)}(X,J).                       \qquad(\text{B.4})\]
+
+There is a natural injective morphism of PD dg algebras
+\(j_X:F_k(X)\to\mathrm{TS}_k(X)\) carrying every generator to the same
+tensor of length one. With \(k[2]=\{a\in k:2a=0\}\), its cokernel as a
+graded \(k\)-module is a direct sum of copies of \(k[2]\), one for each
+finite multiset of basis elements with a repeated odd basis element.
+Thus \(j_X\) is an isomorphism for \(k[2]=0\), including \(k=\mathbb Z\). For a complex of termwise finite projective \(k\)-modules the same free PD universal property and injectivity hold. The cokernel has the given multiset description after localization at every prime, using a local homogeneous basis; it is globally killed by two and vanishes if multiplication by two is injective on \(k\).
+\end{proposition}
+
+\begin{proof}
+The divided power polynomial construction and its universal property
+are those of Lemma \ref{dpa-lemma-divided-power-polynomial-algebra}.
+An odd variable is adjoined as an exterior variable; its divided powers
+on an even expression \(a+be\) are
+\(\gamma_n(a)+\gamma_{n-1}(a)be\), as in
+[B\_StacksTate, Example 23.6.2].
+Successive adjunction and the union over finite subsets of \(B\) give
+{(B.3)}. The actual integer degrees are assigned to the generators;
+every relation is homogeneous for these degrees. This constructs
+the same algebra for arbitrary integer degrees, including degree zero.
+
+The differential formula is integral. One way to verify all its
+compatibilities without cancelling integers in \(k\) is to work first with
+formal differential coefficients over a polynomial ring over \(\mathbb Z\).
+The displayed basis makes that algebra torsion free. After tensoring with
+\(\mathbb Q\), the ordinary derivation rule gives the formula for divided
+powers; differentiating a basis monomial has integral coefficients and
+lies in the original algebra. Injectivity into the rational algebra
+therefore proves the PD derivation identity integrally. Specializing the
+formal coefficients proves it over \(k\). Each calculation involves
+finitely many generators and coefficients, so this argument also covers
+an infinite basis. The square of an odd derivation is a derivation.
+On an even generator's divided power its square is
+\[d^2(b^{[n]})=b^{[n-2]}(d_Xb)^2+b^{[n-1]}d_X^2b=0\]
+for \(n\geq2\); the first term vanishes by the strict odd-square identity.
+On \(X\) it is zero by \(d_X^2=0\), hence it is zero everywhere.
+The augmentation ideal is differential stable because \(d_X\) takes
+generators to linear combinations of generators.
+
+For a chain map \(\rho:X\to J\), define its extension by
+\[x^{[f]}\longmapsto\prod_{b\in B}\gamma_{f(b)}(\rho(b)),           \qquad(\text{B.5})\]
+where only indices zero and one occur for odd generators.
+The multiplication and PD identities make this a graded PD morphism.
+Differential compatibility follows on generators from the chain-map
+identity and on their products and divided powers from the two
+derivation formulas. Every monomial is obtained by these operations,
+which also proves uniqueness. Restriction and extension are inverse,
+establishing {(B.4)}.
+
+To compute \(j_X\), decompose the basis of \(X^{\otimes n}\) into permutation
+orbits indexed by multisets. An invariant element on one orbit is
+determined by the coefficient of its ordered word. A repeated odd basis
+element gives a stabilizing transposition of sign \(-1\), so this coefficient
+must lie in \(k[2]\). That condition is sufficient: different choices of a
+permutation representing the same word change the sign by \(-1\), which
+acts trivially on \(k[2]\). Without odd repetition all stabilizer signs are
+\(+1\), and the signed orbit sum has arbitrary coefficient in \(k\).
+The shuffle product in {(B.5)}, with the generators now tensors,
+sends each basis monomial to exactly this signed orbit sum, with
+coefficient one. It therefore embeds the direct summand indexed by
+multisets without odd repetition and gives the asserted graded cokernel.
+Here TS carries the shuffle divided powers: for a tensor of even
+internal degree and fixed tensor length, we sum its tensor powers over
+the shuffles of unordered blocks, and extend to even sums by the PD
+sum formula. These finite integral polynomial formulas commute with
+specialization of coefficients. To check divided powers on an arbitrary
+even element in the image of \(j_X\), express it as a finite sum of signed
+orbit monomials and replace its coefficients by independent variables.
+Over the resulting polynomial ring over \(\mathbb Z\), both algebras are
+torsion free, their displayed orbit bases agree, and their PD operations
+agree after tensoring with \(\mathbb Q\), where they equal \(z^n/n!\).
+They therefore agree before tensoring, and specializing the coefficients
+proves the assertion over \(k\), including its \(2\)-torsion.
+The differential formulas agree on generators and their divided powers
+and extend by Leibniz. Thus \(j_X\) is a morphism in the category of
+strict PD dg triples, with the tensor-positive augmentation ideal in TS.
+Naturality follows from the extension property.
+The cokernel assertion is about graded modules; no splitting as
+cochain complexes is used. Construct the free graded algebra intrinsically by the displayed exterior and divided-power functors (equivalently, by the representing coproduct on the even and odd parts) and extend the differential on generators; the identities and the universal property are checked locally on finitely many entries in each polynomial identity, or by the presentation on generators and relations. For each tensor length, localization commutes with the invariants of the finite symmetric group, since they are the kernel of the finite collection of differences \(g-1\). Divided powers and exterior powers commute with change of scalars by their presentations. At every prime each homogeneous term of \(X\) is free. The preceding calculation now gives local injectivity and the stated description over \(k_{\mathfrak p}\). Testing kernel and the twice-multiplied cokernel at all primes gives the claimed global assertions. An injective multiplication by two remains injective after localization. The original construction and proof are recorded in SA08D031Archive, sections/B\_lifting\_audit.tex, B002, lines 148--248.
+\end{proof}
+
+\noindent\textit{Source.} Sharpens a result of ``Integral admissible de Rham theories and an audit of divided-power lifting'', sections/B\_lifting\_audit.tex, B002, lines 148–248. Check in the integration pass: independent re-proof.
+
+\begin{proposition}[The positive divided-power analyser]
+\label{proposition-prop-divided-power-analyser}
+Inside \(\mathbb Q[T]\) let
+\[\Gamma_+=\bigoplus_{n\geq1}\mathbb Z\gamma_n,
+ \qquad \gamma_n=T^n/n!.\]
+This nonunital ring is closed under multiplication and composition, whose identity is \(T=\gamma_1\). If \(I\) is a divided-power ideal in any commutative ring, including a ring with torsion, the element \(\sum_n a_n\gamma_n\) acts on \(x\in I\) by \(x\mapsto\sum_n a_n\gamma_n^I(x)\), where \(\gamma_n^I\) are the given divided powers. Its ring of composition-constant elements is zero.
+
+Put \(\Gamma^+=\mathbb Z\oplus\Gamma_+\), with augmentation given by evaluation at \(T=0\). The additive decomposition of an element of \(\Gamma_+\) lies in the augmentation ideal of \(\Gamma^+\otimes_{\mathbb Z}\Gamma^+\); it does not in general lie in \(\Gamma_+\otimes_{\mathbb Z}\Gamma_+\). In particular
+\[\gamma_n(X+Y)=\gamma_n(X)+\gamma_n(Y)+\sum_{i=1}^{n-1}\gamma_i(X)\gamma_{n-i}(Y).\] A composition-constant element means an outer operation \(C\) satisfying \(C\circ G=C\) for every input operation \(G\).
+\end{proposition}
+
+\begin{proof}
+Multiplication has coefficients \(\binom{m+n}m\). If
+\(G=\sum a_i\gamma_i\), the coefficient of \(\gamma_N\) in
+\(\gamma_m(G)\) indexed by \(\sum r_i=m\), \(\sum ir_i=N\) is
+\[\frac{N!}{\prod_i r_i!(i!)^{r_i}}
+                              \prod_i a_i^{r_i}.\]
+The integer factor counts set partitions with the prescribed block
+sizes. These identities follow from the divided-power axioms
+without division in the coefficient ring, so they give the
+asserted action even with torsion. The ordinary polynomial
+identities in \(\mathbb Q[T]\) give composition associativity.
+The additive formula is
+\[\gamma_n(X+Y)=\gamma_n(X)+\gamma_n(Y)
+                    +\sum_{i=1}^{n-1}\gamma_i(X)\gamma_{n-i}(Y),\]
+while \(\gamma_n(XY)=n!\gamma_n(X)\gamma_n(Y)\).
+Every factor in \(\Gamma_+\) vanishes at zero, so a sum of products
+from \(\Gamma_+\otimes\Gamma_+\) would vanish when \(Y=0\); the
+left side does not. This proves the additive qualification. Taking \(G=0\) in the definition of a composition-constant gives \(C=C(0)=0\), because every element of this positive lattice has zero constant term. {[}lit:PolishAdditifArchive, Proposition 12.1, p. 153.{]}
+\end{proof}
+
+\noindent\textit{Source.} From ``Grothendieck’s collars and cones, and Elliott’s integer-valued polynomial conjectures'', Proposition 12.1, p. 153. Check in the integration pass: independent re-proof.
+
+\begin{proposition}[Bounded polynomial laws and mixed-degree composition]
+\label{proposition-prop-ordinary-polynomial-category}
+Let \(k\) be a commutative ring with identity. A polynomial law from a \(k\)-module \(X\) to a \(k\)-module \(Y\) is a family of maps \(R\otimes_kX\to R\otimes_kY\), natural in every commutative \(k\)-algebra \(R\); degree \(i\) homogeneity means scaling the argument by \(r\in R\) scales its value by \(r^i\). The module \(\Gamma^iX\) represents homogeneous laws of degree \(i\), with universal law \(\gamma_i\); \(\Gamma^0X=k\). Divided-power diagonals and products use the usual graded divided-power algebra, and all tensor products below are over \(k\).
+
+The modules over \(k\), with morphisms
+\(\bigoplus_{i\ge0}\operatorname{Hom}_k(\Gamma^iX,Y)\), form the category of
+polynomial laws with a globally finite degree bound. Composition is
+composition after every scalar extension. If
+\(f=\sum_{i=0}^m f_i\) and \(g_q:\Gamma^qY\to Z\), its degree-\(n\) part is
+\[\sum_{\substack{\sum_i\nu_i=q\\\sum_i i\nu_i=n}}
+ g_q\mu_\nu
+ \left(\bigotimes_i\Gamma^{\nu_i}(f_i)\right)
+ \left(\bigotimes_i\alpha_{\nu_i,i}\right)
+ \Delta_{(i\nu_i)_i}.\]
+Here \(\alpha_{a,b}:\Gamma^{ab}X\to\Gamma^a\Gamma^bX\)
+represents \(x\mapsto\gamma_a(\gamma_b(x))\), \(\Delta\) is the
+specified component of the divided-power diagonal, and \(\mu_\nu\)
+is multiplication into \(\Gamma^qY\). The homogeneous degree-one subcategory is
+\(\mathsf{Mod}_k\), and finite products are direct sums.
+\end{proposition}
+
+\begin{proof}
+For a homogeneous pair, naturality of the universal law gives
+\(g_q\Gamma^q(f_p)\alpha_{q,p}\). For a sum of homogeneous laws,
+apply the divided-power identity
+\[\gamma_q(y_0+\cdots+y_m)=
+ \sum_{\nu_0+\cdots+\nu_m=q}
+ \gamma_{\nu_0}(y_0)\cdots\gamma_{\nu_m}(y_m)\]
+to \(y_i=f_i(\gamma_i(x))\). Its term indexed by \(\nu\) has input
+degree \(\sum i\nu_i\). Representing that term gives exactly
+the displayed mixed-degree formula. The sum is finite; the constant term
+causes no exception, since \(\alpha_{q,0}(1)=\gamma_q(1)\).
+Composition is associative and unital as an operation on natural
+families of functions. The representing bijection transfers these
+identities to the displayed formula. A pair of bounded laws has a
+common finite bound and a unique law to the direct sum. Degree-one
+laws are precisely linear maps, again by representation. The
+exponential decomposition represents a law of multidegree
+\((d_1,\ldots,d_s)\) on \(X_1\oplus\cdots\oplus X_s\) by
+\(\bigotimes_j\Gamma^{d_j}X_j\). Thus the representing tensor
+products are the usual tensor products of modules, with their
+ordinary associativity, permutation and unit maps. Uniqueness of
+all degree decompositions follows by substituting \(tx\) over \(R[t]\)
+and comparing powers of the indeterminate \(t\). {[}lit:PolishDividedPowersArchive, Proposition 3.2 and formula (2), pp. 8--9.{]}
+\end{proof}
+
+\noindent\textit{Source.} From ``Grothendieck’s tensor divided-power categories and cellwise dessins after Mulase and Penkava'', Proposition 3.2 and formula (2), pp. 8–9. Check in the integration pass: independent re-proof.
+
+\begin{proposition}[The divided-power functor acts polynomially on arbitrary Hom modules]
+\label{proposition-prop-gamma-hom-law}
+Let \(k\) be a commutative ring with identity. A polynomial law from a \(k\)-module \(X\) to a \(k\)-module \(Y\) is a family of maps \(R\otimes_kX\to R\otimes_kY\), natural in every commutative \(k\)-algebra \(R\); degree \(i\) homogeneity means scaling the argument by \(r\in R\) scales its value by \(r^i\). The module \(\Gamma^iX\) represents homogeneous laws of degree \(i\), with universal law \(\gamma_i\); \(\Gamma^0X=k\). Divided-power diagonals and products use the usual graded divided-power algebra, and all tensor products below are over \(k\). In this assertion the displayed arrow denotes a polynomial law on the \(k\)-module \(\operatorname{Hom}_k(X,Y)\), not an assertion of \(k\)-linearity. On a scalar extension its values lie in \(R\otimes_k\operatorname{Hom}_k(\Gamma^pX,\Gamma^pY)\).
+
+For arbitrary \(k\)-modules \(X,Y\) and \(p\ge0\), the operation
+\[f\longmapsto\Gamma^p(f):
+ \operatorname{Hom}_k(X,Y)\longrightarrow
+ \operatorname{Hom}_k(\Gamma^pX,\Gamma^pY)\]
+is a homogeneous polynomial law of degree \(p\). It preserves identities
+and composition as identities of laws and is natural in both modules.
+No base-change isomorphism for \(\operatorname{Hom}\) is assumed.
+\end{proposition}
+
+\begin{proof}
+For finitely many maps \(f_1,\ldots,f_s\), expand
+\(\Gamma^p(\sum_iT_if_i)\) over \(k[T_1,\ldots,T_s]\).
+Its coefficient of \(T^\nu\), for \(\sum\nu_i=p\), is
+\[c_\nu=\mu_\nu\left(\bigotimes_i\Gamma^{\nu_i}(f_i)\right)
+          \Delta_\nu
+ \in\operatorname{Hom}_k(\Gamma^pX,\Gamma^pY).\]
+For \(\sum_i r_i\otimes f_i\in R\otimes_k\operatorname{Hom}_k(X,Y)\),
+define the value to be \(\sum_\nu r^\nu\otimes c_\nu\).
+We must check that it depends only on this tensor, even when the
+canonical map from the tensor product of a Hom module to a Hom module
+after base change is not an isomorphism.
+
+Adjoining a zero term, splitting either a map or a coefficient as
+a sum, and balancing a \(k\)-scalar between its coefficient and the map generate all changes
+of tensor presentation. The divided-power sum and scalar identities
+show that the indicated coefficient operators respect these changes.
+For the splitting of a coefficient on a repeated map, the needed
+identity is \(\mu_{a,b}\Delta_{a,b}=\binom{a+b}{a}\operatorname{id}\) on
+\(\Gamma^{a+b}\); it follows by expanding \(\gamma_{a+b}((s+t)x)\)
+over \(k[s,t]\) and comparing coefficients.
+One can check each identity with independent indeterminates: a finite
+polynomial of \(k\)-linear operators is zero after extension to a free
+polynomial algebra only when each coefficient operator is zero.
+Indeed, evaluate on any input and compare its coefficients in the
+free module of monomials. Thus the coefficient equalities hold in
+the ordinary Hom module itself and can be specialized to every \(R\).
+This proves independence of presentation and naturality in \(R\).
+Every monomial has degree \(p\), so the law is homogeneous.
+The ordinary functorial identities for \(\Gamma^p\) over the free
+polynomial algebra give identity and composition compatibility by
+the same coefficient argument. For \(p=0\) the resulting law is the
+constant identity of \(k\). {[}lit:PolishDividedPowersArchive, Proposition 3.3, p. 9.{]}
+\end{proof}
+
+\noindent\textit{Source.} From ``Grothendieck’s tensor divided-power categories and cellwise dessins after Mulase and Penkava'', Proposition 3.3, p. 9. Check in the integration pass: independent re-proof.
+
+\begin{proposition}[Bounded laws, fixed-degree morphisms and strict polynomial representations]
+\label{proposition-prop-three-polynomial-categories}
+Let \(k\) be a nonzero commutative ring and \(d\ge0\). A polynomial law from a \(k\)-module \(V\) to a \(k\)-module \(W\) is a family of maps \(R\otimes_kV\to R\otimes_kW\), natural in commutative \(k\)-algebras \(R\). A bounded law has a single finite degree bound for that family. Write \(\Gamma^iV\) for the degree-\(i\) divided power module, representing homogeneous polynomial laws of degree \(i\) from \(V\).
+
+The bounded-law category has \(k\)-modules as objects and morphisms \(\bigoplus_{i\ge0}\operatorname{Hom}_k(\Gamma^iV,W)\), with composition of laws. The fixed-degree category has finite projective \(k\)-modules as objects and morphisms \(\Gamma^d\operatorname{Hom}_k(V,W)\); composition is induced by composition of linear maps through the divided-power law, and the identity at \(V\) is \(\gamma_d(\operatorname{id}_V)\). Its linear representation category consists of \(k\)-linear functors from this fixed-degree category to \(\mathsf{Mod}_k\), with natural transformations.
+
+Over a nonzero commutative ring \(k\), the category of bounded polynomial
+laws, the fixed-degree category with morphisms
+\(\Gamma^d\operatorname{Hom}_k(V,W)\) on finite projective modules, and its category
+of linear representations must be distinguished. The latter
+representations are exactly functors whose action on linear Hom
+modules is a degree-\(d\) polynomial law compatible with composition
+and identities. The bounded polynomial-law category is equivalent
+to neither of the other two categories.
+\end{proposition}
+
+\begin{proof}
+For \(k=\mathbb F_2\), \(V=k\), \(W=k^2\) and \(d=2\), the module
+\(\operatorname{Hom}_k(\Gamma^2V,W)\) has dimension two, whereas
+\(\Gamma^2\operatorname{Hom}_k(V,W)\) has dimension three. Thus even the proposed
+Hom modules differ. Homogeneous polynomial laws of degree \(d>1\)
+compose in degree \(d^2\), and have no degree-one identities within
+that single piece.
+
+There is also a categorical obstruction valid for every nonzero
+\(k\). The bounded-law category has terminal object zero and no
+initial object: every object has at least the two distinct constant
+laws \(0,1\) to \(k\). For \(d>0\), the fixed-degree category has a zero
+object. For \(d=0\), each of its Hom sets is \(k\), so it has no
+terminal object. Its representation category is abelian and has a
+zero object for every \(d\). These properties are invariant under
+equivalence, proving the non-equivalence assertions.
+
+Finally Roby's representation applied to the module
+\(\operatorname{Hom}_k(V,W)\) identifies a degree-\(d\) law with a linear map
+\[\Gamma^d\operatorname{Hom}_k(V,W)\longrightarrow\operatorname{Hom}_k(FV,FW).\]
+The composition and identity equations represent exactly the
+functor equations in the fixed-degree category. The same argument
+identifies the natural transformations. This is the standard strict
+polynomial-functor category of {[}lit:KrauseStrict2013, \S{}2, pp. 3--5, Remark 2.2{]}. {[}lit:PolishDividedPowersArchive, Proposition 3.4, pp. 9--10.{]}
+\end{proof}
+
+\noindent\textit{Source.} From ``Grothendieck’s tensor divided-power categories and cellwise dessins after Mulase and Penkava'', Proposition 3.4, pp. 9–10. Check in the integration pass: independent re-proof.
+
+\begin{proposition}[DP5: distributions, divided powers, and their limit]
+\label{proposition-dp5}
+Fix a prime \(p\). Let \(R\) be a complete discrete valuation ring of mixed characteristic \((0,p)\) whose maximal ideal is \(pR\), with fraction field \(K\) and valuation \(v_p(p)=1\); put \(v_p(0)=\infty\). For a power series, a valuation lower bound means the same bound on every coefficient. Let \(F(t,u)\in R[[t,u]]\) be a one-dimensional commutative formal group law, put \(v(t)=\partial_2F(t,0)\), and let \(D=v(t)\,d/dt\) be its normalized invariant derivation, so \(Dt(0)=1\). Write \(L(t)=t+\cdots\in K[[t]]\) for its normalized logarithm and \(E=L^{-1}\) for its exponential. For an integer \(h\ge1\) put
+\[q=p^h,\qquad B_h=v_p(q!)-1=\frac{q-p}{p-1},\qquad
+ c_h=\frac1{p-1}-\frac1{q-1}=\frac{B_h}{q-1}.\]
+Writing \([p]_F(t)=pt+\sum_{m\ge2}a_mt^m\), the height-at-least-\(h\) condition is
+\begin{equation}
+ a_m\in pR\quad(2\le m<q).
+\end{equation}
+Exact height \(h\) additionally means \(a_q\in R^\times\); infinite height means the entire reduced \(p\)-series is zero. Assume exact finite height in the assertions referring to finite height. The tangent module \(\operatorname{Lie}F\) is the rank-one \(R\)-module generated by the normalized tangent vector. The graded divided-power algebra \(\Gamma_R(\operatorname{Lie}F)\) has basis \(\gamma_n\) with \(\gamma_i\gamma_j=\binom{i+j}{i}\gamma_{i+j}\). The filtration on distributions is by the least quotient \(R[[t]]/(t)^{n+1}\) through which the functional factors, and \(\widehat{\mathbb G}_a\) denotes the additive formal group.
+
+Let \(I=(t)\subset R[[t]]\), and filter
+\[\operatorname{Dist}(F)=\bigcup_{n\ge0}\operatorname{Hom}_R(R[[t]]/I^{n+1},R)\]
+by order, with convolution induced by \(F\). Then
+\[\operatorname{gr}\operatorname{Dist}(F)\simeq\Gamma_R(\operatorname{Lie}F).\]
+Nevertheless, at every finite height the operators \(D^n/n!\) do not all preserve \(R[[t]]\). Nor does the ideal \((t)\) admit a divided-power structure in \(R[[t]]\). Adjoin \(\pi\) with \(\pi^{q-1}=p\), put \(R'=R[\pi]\) and \(F_\pi(X,Y)=\pi^{-1}F(\pi X,\pi Y)\). Over \(R'\) the formal group \(F_\pi\) is integrally isomorphic to \(\widehat{\mathbb G}_a\) and its normalized invariant derivation does have integral divided powers.
+\end{proposition}
+
+\begin{proof}
+Let \(\epsilon_n\) extract the coefficient of \(t^n\). For \(m>i+j\), \((\epsilon_i\epsilon_j)(t^m)=0\), because \(F(X,Y)\) has order one. For \(m=i+j\), only its linear term \(X+Y\) contributes, and
+\[(\epsilon_i\epsilon_j)(t^{i+j})=\binom{i+j}{i}.\]
+Thus \(\epsilon_i\epsilon_j\equiv\binom{i+j}{i}\epsilon_{i+j}\) modulo lower order. The associated graded is free of rank one in every degree, with precisely the divided-power multiplication.
+
+For failure of the invariant divided powers, take \(n=q\) and \(f=t\) in Lemma 3.1 (DP2) and the identity \(D^nf(0)=n![t^n]f(E(t))\). Then
+\[v_p\left(\frac{D^q}{q!}t(0)\right)=v_p(e_q)=-1.\]
+The PD identity \(p!\gamma_p(t)=t^p\) would likewise force a coefficient \(1/p!\) in \(\gamma_p(t)\), which is not in \(R\). Thus there is no such PD structure on \((t)\) in the original ring. Finally \(L_\pi\) is an integral group isomorphism with integral inverse. In its additive coordinate, \(\partial^n/n!\) acts integrally on power series by the binomial coefficient formula. Transport by this isomorphism proves the last assertion. {[}lit:DividedInvariant2026, Proposition 4.1 (DP5), pp. 9--10, with Lemma 3.1 (DP2), p. 6, and equation (13), p. 7.{]}
+\end{proof}
+
+\noindent\textit{Source.} From ``Integral invariant derivatives at every formal height'', Proposition 4.1 (DP5), pp. 9–10, with Lemma 3.1 (DP2), p. 6, and equation (13), p. 7. Check in the integration pass: independent re-proof.
+
+\begin{proposition}[Finite differences and the divided-power associated graded Hopf algebra]
+\label{proposition-dp12}
+Give \(\operatorname{Int}(\mathbb Z)\) its additive-group Hopf structure: coproduct is substitution \(P(x)\mapsto P(x+y)\), counit is evaluation at zero, and antipode is \(P(x)\mapsto P(-x)\). The divided-power Hopf algebra \(\Gamma_{\mathbb Z}(u)\) has basis \(u^{[n]}\) in degree \(n\geq0\), with \(u^{[0]}=1\),
+\[u^{[i]}u^{[j]}=\binom{i+j}{i}u^{[i+j]},\qquad
+\Delta(u^{[n]})=\sum_{i+j=n}u^{[i]}\otimes u^{[j]}.\]
+In the last assertion a binomial ring means a torsion-free commutative unital ring closed under \(a\mapsto\binom an\) in its rationalization, and \(p\) is any prime.
+
+Let \(\operatorname{Int}(\mathbb Z)=\{P\in\mathbb Q[x]:P(\mathbb Z)\subset\mathbb Z\}\), with its degree filtration, and put \(b_n(x)=\binom xn\). Then
+\[\operatorname{Int}(\mathbb Z)_{\le n}=\bigoplus_{j=0}^n\mathbb Zb_j,
+ \qquad\operatorname{gr}\operatorname{Int}(\mathbb Z)\simeq\Gamma_\mathbb Z(u)\]
+as graded Hopf algebras. The finite difference \(\Delta P(x)=P(x+1)-P(x)\) is integral and satisfies \(\Delta b_n=b_{n-1}\) for \(n\ge1\), with \(\Delta b_0=0\), whereas ordinary differentiation does not preserve \(\operatorname{Int}(\mathbb Z)\). In a nonzero binomial ring the identity lift gives the \(p\)-derivation
+\[\delta_p(a)=\frac{a-a^p}{p},\]
+which is not an ordinary derivation.
+\end{proposition}
+
+\begin{proof}
+For \(P\in\operatorname{Int}(\mathbb Z)\), Newton interpolation gives \(P(x)=\sum_{j=0}^{\deg P}(\Delta^j P)(0)\binom{x}{j}\) with each coefficient integral; conversely these basis functions are integer-valued on all integers, also at negative integers by \(\binom{-a}{j}=(-1)^j\binom{a+j-1}{j}\). Pascal's identity gives \(\Delta b_n=b_{n-1}\) for \(n\ge1\) and \(\Delta b_0=0\). We verify the associated-graded Hopf form and the two calculus distinctions needed here.
+
+The leading coefficient of \(b_ib_j\) is \(1/(i!j!)\), so its coefficient on \(b_{i+j}\) is \(\binom{i+j}i\), giving the divided-power multiplication in the associated graded. Vandermonde's identity
+\[b_n(x+y)=\sum_{i+j=n}b_i(x)b_j(y)\]
+gives the corresponding coproduct; evaluation at zero is the counit, and substitution \(x\mapsto-x\) induces the antipode \(u^{[n]}\mapsto(-1)^nu^{[n]}\). This proves the Hopf statement. But \(b_2'(x)=x-1/2\) fails to be integer-valued at zero, proving the assertion about ordinary differentiation.
+
+DP11 makes \(\delta_p\) integral and unique. Expansion gives
+\begin{align*}
+ \delta_p(a+b)&=\delta_p(a)+\delta_p(b)+\frac{a^p+b^p-(a+b)^p}{p},\\
+ \delta_p(ab)&=a^p\delta_p(b)+b^p\delta_p(a)+p\delta_p(a)\delta_p(b).
+\end{align*}
+These are the \(p\)-derivation identities. In particular \(\delta_p(p)=1-p^{p-1}\ne0\), whereas every ordinary derivation kills integers. This proves the distinction. {[}lit:DividedInvariant2026, Proposition 8.2 (DP12), pp. 114--115.{]}
+\end{proof}
+
+\noindent\textit{Source.} From ``Integral invariant derivatives at every formal height'', Proposition 8.2 (DP12), pp. 114–115. Check in the integration pass: independent re-proof.
+
+\begin{theorem}[Exact adjoints for divided-power graded modules]
+\label{theorem-sa08-d001}
+Put \(S=\Gamma_k(T)=\bigoplus_{n\ge0}k e_n\), with \(e_n=T^{[n]}\), and let \(\mathcal G=\operatorname{Gr}_{\ge0}(S)\) be the category of nonnegatively weight-graded \(S\)-modules. Write \(F(M)=M\otimes_kS\), \(\kappa(P)=P_0\), and \(\tau_N\) for removal of weights below \(N\); \(S[-i]\) places its generator in weight \(i\). The exact left adjoint \(L\) of \(F\) is the quotient of \(\bigoplus_nP_n\) by \([e_ax]_{n+a}=\binom{n+a}{n}[x]_n\) for \(x\in P_n\). For every commutative ring \(k\), define \(F(M)=M\otimes_kS\) and
+\(\kappa(P)=P_0\). There are adjunctions
+\[L\dashv F\dashv\kappa,
+ \qquad LF=\kappa F=\mathrm{Id},\]
+in which all three functors are exact. Explicitly,
+\[L(P)=\left(\bigoplus_{n\geq0}P_n\right)\Big/
+ \left\langle [e_ax]_{n+a}-\binom{n+a}{n}[x]_n
+       :x\in P_n,\ a,n\geq0\right\rangle .\]
+\end{theorem}
+
+\begin{proof}
+A map from this quotient to \(M\) is a family \(f_n:P_n\to M\) with
+\(f_{n+a}(e_ax)=\binom{n+a}{n}f_n(x)\), exactly the condition defining
+a graded \(S\)-map \(P\to F(M)\). Thus \(L\dashv F\). The other
+adjunction is induction and weight-zero evaluation. The latter
+functor and \(F\) are exact because each \(S_n\) is free of rank one.
+
+To prove the additional exactness of \(L\), localize at a rational
+prime \(p\) and put \(r_j=p^j-1\). Every \(\binom{r_j}{n}\) with
+\(0\leq n\leq r_j\) is a \(p\)-unit: modulo \(p\) the coefficients of
+\((1+z)^{p^j-1}\) are \((-1)^n\). Form the directed system with terms
+\(P_{r_j}\otimes\mathbb Z_{(p)}\) and transition maps
+\[x\longmapsto\frac{e_{r_\ell-r_j}x}{\binom{r_\ell}{r_j}}
+ \qquad(\ell\geq j).\]
+The multinomial identity
+\[\binom{r_\ell}{r_j}\binom{r_j}{n}
+ =\binom{r_\ell}{n}\binom{r_\ell-n}{r_j-n}\]
+proves composition and independence of the map from \(P_n\) to the
+colimit represented by \(e_{r_j-n}x/\binom{r_j}{n}\). These maps
+satisfy precisely the displayed relations for \(L\). Conversely the
+maps \(P_{r_j}\to L(P)\), \(x\mapsto[x]_{r_j}\), respect the transition
+maps. They give inverse isomorphisms
+\[L(P)\otimes\mathbb Z_{(p)}
+ \simeq\operatorname*{colim}_j(P\otimes\mathbb Z_{(p)})_{r_j}.\]
+Filtered colimits of modules are exact. Localization commutes with
+the presentation of \(L\), and exactness of abelian groups is detected
+at all rational primes. Hence \(L\) is exact for every \(k\). Finally the
+relation with \(n=0\) identifies \([me_n]\) with \([me_0]\), proving
+\(LF(M)=M\).
+\end{proof}
+
+\noindent\textit{Source.} From ``Divided-power de Rham cochains and the questions of cote 136'', Statement 2.2 (D001), pp. 8–9, exact coefficient extraction. Check in the integration pass: targeted proof check.
+
 \begin{proposition}[Derived divided-power shifts do not recover the coefficient algebra]
 \label{proposition-sa08-d025}
 Use cohomological shifts, so \(\mathbb Z[-r]\) is concentrated in degree \(r\).
@@ -713,7 +1113,6 @@ piece has nonzero \(2\)-torsion in cohomology.
 Thus no such shift repairs the numerical construction even at the
 single vertex \(M_0=\mathbb Z T\).
 \end{proposition}
-
 
 \begin{proof}
 For \(r=1\), décalage gives
@@ -779,493 +1178,10 @@ They cannot agree with the free rank-one weight-two piece of
 \(\Gamma_{\mathbb Z}(\mathbb Z T)\).
 \end{proof}
 
-\begin{proposition}[Cellular coefficient-tail resolutions fail horizontal acyclicity]
-\label{proposition-sa08-c15}
-Here \(S=\Gamma_{\mathbf Z}(T)\), and the superscript on homotopy denotes its weight. Let \(I_N\subset S\) be the full weight tail at least \(N>1\),
-and let \(Q\to R=S/I_N\) be a graded cellular free simplicial
-PD \(S\)-algebra resolution. Here cellular means obtained
-from \(S\) by successively adjoining free PD simplex
-generators along their simplicial boundaries; the
-augmentation is a weak equivalence in every weight.
-For the special PD differential module,
-defined by \(d\gamma_m(a)=\gamma_{m-1}(a)\,da\), one has
-\[\pi_1\bigl(\Omega^1_{\mathrm{PD}}(Q/S)\bigr)^p\ne0
- \qquad\text{for every prime }p>N.\]
-Therefore \(\mathrm{DR}_{\mathrm{PD}}(Q/S)\) fails eventual
-horizontal acyclicity in form degree one.
-\end{proposition}
-
-
-\begin{proof}
-Fix a prime \(p>N\). Define the subgroup \(J_p\subset S\)
-by killing every \(T^{[n]}\) with \(n\geq N\), \(n\ne p\),
-and killing \(pT^{[p]}\). It is an ideal: the only
-product requiring attention lands in weight \(p\) and
-has coefficient \(\binom pa\), divisible by \(p\) for
-\(0<a<p\).
-
-It is also a PD ideal. A term of weight \(p\) in a
-higher divided power of an element supported in
-weights at least \(N\) has coefficient
-\[\frac{p!}
- {\prod_d(d!)^{m_d}\prod_d m_d!},
- \qquad
- \sum_d d\,m_d=p,\quad \sum_d m_d\geq2,\quad d\geq N.\]
-Every denominator factorial has argument strictly
-less than \(p\), so the coefficient is divisible by
-\(p\). Terms in other tail weights are already killed.
-A term involving \(pT^{[p]}\) cannot contribute to
-weight \(p\) in a higher divided power. The PD addition
-and scalar formulas finish the check.
-
-Hence the strict PD extension
-\[E_p=S/J_p\longrightarrow R\]
-has kernel \(M_p=\mathbb F_pT^{[p]}\). This kernel has
-square zero and zero higher divided powers, and
-positive-weight elements of \(R\) act on it by zero.
-The extension has no \(S\)-algebra section: the
-coefficient \(T^{[p]}\) is zero in \(R\) but nonzero
-in \(E_p\).
-
-Put \(\Omega=\Omega^1_{\mathrm{PD}}(Q/S)\) and
-\(L=R\otimes_Q\Omega\). We first prove that
-\(\Omega\to L\) is a weak equivalence. Filter \(\Omega\)
-by the stages at which the free generators of \(Q\)
-were adjoined, extending coefficients to the final
-algebra \(Q\). A simplex generator of dimension \(n\)
-adds one differential-module cell. Its boundary is
-the differential of the prescribed algebra boundary,
-and its quotient module is
-\[Q\otimes_{\mathbb Z}
- \bigl(\mathbb Z[\Delta^n]/\mathbb Z[\partial\Delta^n]\bigr),\]
-with its generator weight. These filtration
-inclusions are split in each simplicial degree as
-\(Q\)-modules. The corresponding quotient for \(L\)
-has \(R\) in place of \(Q\). Normalization and
-Eilenberg--Zilber identify its comparison with
-tensoring \(NQ\to NR\) by a bounded free cell complex.
-It is a weightwise quasi-isomorphism. Induction over
-successor stages and exactness of filtered colimits
-over limit stages prove the claim. This uses the
-cellular presentation, not just degreewise freeness.
-
-The module \(H_0(NL)\) represents special PD
-derivations \(R\to M\) over \(S\), by the coequalizer
-defining \(\pi_0Q=R\). All such derivations vanish
-because \(S\to R\) is surjective. Thus \(H_0(NL)=0\).
-
-Freeness gives an \(S\)-PD lift
-\(\alpha:Q_0\to E_p\) of the augmentation. The
-difference
-\[\delta=\alpha d_0-\alpha d_1:Q_1\longrightarrow M_p\]
-is a special PD derivation. Indeed products use
-\(M_p^2=0\), and divided powers use
-\[\gamma_m(e+u)-\gamma_m(e)
- =\gamma_{m-1}(e)u\qquad(u\in M_p),\]
-since all higher divided powers of \(u\) vanish.
-It is therefore represented by an \(R\)-linear map
-\(L_1\to M_p\). It is normalized, and its cochain
-coboundary vanishes by the simplicial identities.
-If \(\delta=h d_0-h d_1\) for a special derivation
-\(h:Q_0\to M_p\), then \(\alpha-h\) is again an
-\(S\)-PD algebra map and coequalizes the two faces.
-It descends to the impossible \(S\)-PD section
-\(R\to E_p\). Consequently
-\[H^1\operatorname{Hom}_{R,\mathrm{graded}}(NL,M_p)
- \ne0.\]
-
-This forces \(H_1(NL)^p\ne0\). Otherwise \(\delta\)
-kills the whole kernel of
-\(d:(NL)_1^p\to(NL)_0^p\). Since \(H_0(NL)=0\),
-the differential is surjective in every weight.
-The map \(\delta\) then factors through
-\(h:(NL)_0^p\to M_p^p\). Extend \(h\) by zero in
-other weights. It is \(R\)-linear: lift any
-lower-weight element of \((NL)_0\) through \(d\),
-and use the \(R\)-linearity of \(\delta\) and the
-zero positive-weight action on \(M_p\).
-This makes \(\delta\) a coboundary, a contradiction.
-The weak equivalence \(\Omega\to L\) proves the
-assertion.
-\end{proof}
-
-\begin{theorem}[Flat coalgebras have a unique natural convolution law]
-\label{theorem-sa08-d008}
-Let \(A\) be a counital cocommutative \(k\)-coalgebra, with counit \(\epsilon\) and iterated coproduct \(\Delta^{(n)}\). A natural convolution PD law assigns divided powers to \(\operatorname{Hom}_k(A,J)\) inside the convolution algebra \(\operatorname{Hom}_k(A,B)\) for every commutative PD \(k\)-algebra \((B,J)\), naturally in PD algebra maps. The set \(\mathcal P(A)\) denotes all such laws, equivalently their representing families \(u_n:A\to\Gamma_k^nA\). If \(A\) is \(k\)-flat, \(\mathcal P(A)\) is a singleton, and its family
-also satisfies the strong block-iteration identity referred to in the source. It is
-\[u_n=\theta_n^{-1}\Delta^{(n)},\qquad
- \theta_n:\Gamma^nA\xrightarrow{\sim}(A^{\otimes n})^{\mathfrak S_n}.\]
-\end{theorem}
-
-
-\begin{proof}
-The flat comparison is Lundkvist (2008), Proposition 2.2, opened
-in full HTML and in its arXiv source. A short proof verifies the
-form used here: for finite free modules the divided-power basis
-maps to the orbit-sum basis of invariant tensors. Every flat
-module is a filtered colimit of finite free modules. Divided powers,
-tensor powers and invariants of a finite group commute with this
-colimit; for the last assertion use exactness of filtered colimits
-and the finite equalizer defining invariants. Thus \(\theta_n\) is
-an isomorphism. The same argument shows that \(\Gamma^nA\) is flat.
-
-Coassociativity and cocommutativity make \(\Delta^{(n)}\) invariant.
-After the injective tensor comparison, equation~[eq:D-A]
-groups an iterated coproduct into two blocks;
-[eq:D-S] selects one factor from each of \(n\) pairs; and
-[eq:D-strong] groups \(mn\) factors into \(m\) blocks of \(n\).
-Each is exactly coassociativity and cocommutativity. The necessary
-iterated comparisons are injective because \(\Gamma^nA\) is flat.
-Thus this family belongs to \(\mathcal P(A)\). Conversely iterating
-[eq:D-A] into \(n\) singleton blocks forces
-\(\theta_nu_n=\Delta^{(n)}\). Injectivity gives uniqueness.
-\end{proof}
-
-\begin{proposition}[A finite nonflat coalgebra can obstruct convolution divided powers]
-\label{proposition-sa08-d009}
-Let \(A\) be a counital cocommutative \(k\)-coalgebra, with counit \(\epsilon\) and iterated coproduct \(\Delta^{(n)}\). A natural convolution PD law assigns divided powers to \(\operatorname{Hom}_k(A,J)\) inside the convolution algebra \(\operatorname{Hom}_k(A,B)\) for every commutative PD \(k\)-algebra \((B,J)\), naturally in PD algebra maps. The set \(\mathcal P(A)\) denotes all such laws, equivalently their representing families \(u_n:A\to\Gamma_k^nA\). A finite nonflat cocommutative coalgebra can fail to admit any
-convolution PD structure, even for one finite PD target.
-\end{proposition}
-
-
-\begin{proof}
-Take \(k=\mathbb Z/4\) and
-\[A=k1\oplus(k/2)e,\qquad
- \epsilon(e)=0,\qquad
- \Delta(e)=e\otimes1+1\otimes e+e\otimes e.\]
-The relations respect \(2e=0\); counitality and cocommutativity are
-immediate. Coassociativity follows because \(g=1+e\) is group-like.
-The summand \(k/2\) is not flat: tensoring \((2)\hookrightarrow k\)
-with it destroys injectivity.
-
-Let \(B=k\oplus(\mathbb Z/2)t\oplus(\mathbb Z/4)u\), with
-\(t^2=2u\) and \(tu=u^2=0\). Its ideal \(J=(t,u)\) has
-\[\gamma_2(at+bu)=a^2u,\qquad\gamma_n=0\quad(n\geq3).\]
-This is well-defined since \((a+2)^2-a^2\) is divisible by \(4\).
-The sum axiom in degree two is
-\((a+c)^2-a^2-c^2=2ac\). For a scalar
-\(z=\alpha+\beta t+\chi u\),
-\(z(at+bu)=\alpha at+(\alpha b+2\beta a)u\); hence
-\(\gamma_2(zx)=\alpha^2a^2u=z^2\gamma_2(x)\).
-Also \(x^2=2\gamma_2(x)\). Every product involving a member of \(J\)
-and \(u\) is zero. Thus all higher sum and product terms vanish,
-as do \(\gamma_2(\gamma_2(x))\) and all higher iterations. This
-verifies every PD axiom, not merely a finite range of indices.
-
-The linear map \(f:A\to J\), \(f(1)=0\), \(f(e)=t\), satisfies
-\[(f*f)(e)=t^2=2u\ne0.\]
-But any linear \(v:A\to B\) has \(2v(e)=v(2e)=0\), making
-\(f*f=2\gamma_2(f)\) impossible. Here
-\(|A|=8\), \(|B|=32\), and \(|J|=8\). The supplied program exhaustively
-checks the finite ring and PD identities, coalgebra identities and
-the obstruction. This is a finite adaptation of the supplied Pro
-notes N43, independently verified; no priority is claimed.
-\end{proof}
-
-\begin{proposition}[Two relations do not determine convolution divided powers]
-\label{proposition-sa08-d010}
-Let \(A\) be a counital cocommutative \(k\)-coalgebra, with counit \(\epsilon\) and iterated coproduct \(\Delta^{(n)}\). A natural convolution PD law assigns divided powers to \(\operatorname{Hom}_k(A,J)\) inside the convolution algebra \(\operatorname{Hom}_k(A,B)\) for every commutative PD \(k\)-algebra \((B,J)\), naturally in PD algebra maps. The set \(\mathcal P(A)\) denotes all such laws, equivalently their representing families \(u_n:A\to\Gamma_k^nA\). The product relation and the strong block-iteration identity named in the source alone do not force the
-family \(u_n\), even when \(A=k=\mathbb F_2\) is flat.
-\end{proposition}
-
-
-\begin{proof}
-Besides the canonical family \(u_n(1)=\gamma_n(1)\), take
-\(v_0=1\), \(v_1=\mathrm{id}\), and \(v_n=0\) for \(n\geq2\).
-For the product identity the case \(r=s=1\) has coefficient \(2=0\);
-if either index is at least two both sides vanish; zero indices
-give the unit. For strong iteration an index one is tautological,
-and otherwise both sides vanish. Thus both written relations hold.
-But addition compatibility fails at \(r=s=1\): the left side of
-[eq:D-A] is zero and the right side is \(1\otimes1\).
-This family therefore does not give a full natural PD law.
-The finite coefficient program checks every pair of indices at
-most sixteen; the preceding case argument proves all indices.
-The corrected flat uniqueness assertion is D008.
-\end{proof}
-
-\begin{theorem}[Primitive coalgebras admit nonunique nonflat laws]
-\label{theorem-sa08-d011}
-Let \(A\) be a counital cocommutative \(k\)-coalgebra, with counit \(\epsilon\) and iterated coproduct \(\Delta^{(n)}\). A natural convolution PD law assigns divided powers to \(\operatorname{Hom}_k(A,J)\) inside the convolution algebra \(\operatorname{Hom}_k(A,B)\) for every commutative PD \(k\)-algebra \((B,J)\), naturally in PD algebra maps. The set \(\mathcal P(A)\) denotes all such laws, equivalently their representing families \(u_n:A\to\Gamma_k^nA\). For every module \(M\), the primitive coalgebra \(A=k\oplus M\) admits
-a natural convolution PD law. Full natural PD laws need not be
-unique when \(M\) is nonflat.
-\end{theorem}
-
-
-\begin{proof}
-With \(\Delta(m)=m\otimes1+1\otimes m\), convolution is the
-square-zero extension \(B\mathchar\numexpr"2000+\symAMSb*"100+"6E\relax \operatorname{Hom}_k(M,B)\).
-Its canonical law is
-\[\gamma_n(b,x)=(\gamma_n(b),\gamma_{n-1}(b)x).\]
-This is Stacks, Lemma 60.3.1, tag 07HH, opened in this run, applied
-to the square-zero extension. Its PD ideal
-\(J\oplus\operatorname{Hom}(M,B)\) has the stable subideal
-\(J\oplus\operatorname{Hom}(M,J)\) by the formula, proving existence
-without flatness.
-
-For \(M=k/2\), write \(\operatorname{Hom}(M,B)=B[2]\). A second law,
-for \(n\geq2\), is
-\[\gamma'_n(b,x)=
- (\gamma_n(b),\gamma_{n-1}(b)x+\gamma_{n-2}(b)x^2),
- \qquad \gamma'_1=\mathrm{id},\quad\gamma'_0=1.\]
-It is defined for \(b\in J\) and \(x\in J[2]\). Since \(2x=0\),
-\(4\gamma_2(x)=\gamma_2(2x)=0\), whence
-\(x^4=(2\gamma_2(x))^2=0\); also \(2x^2=0\).
-The sum axiom follows by expanding \(\gamma_n(b+c)\) and
-\((x+y)^2=x^2+y^2\).
-
-For the scalar axiom multiply by \((a,h)\in B\mathchar\numexpr"2000+\symAMSb*"100+"6E\relax  B[2]\).
-The new tangent part is \(ax+bh\).
-Use \(b\gamma_{n-1}(b)=n\gamma_n(b)\) and
-\(b^2\gamma_{n-2}(b)=n(n-1)\gamma_n(b)\).
-The cross term \(2abxh\) vanishes, as does the last expression
-multiplied by \(h^2\). The tangent part of the left side is consequently
-\[a^n\bigl(\gamma_{n-1}(b)x+\gamma_{n-2}(b)x^2\bigr)
-       +na^{n-1}\gamma_n(b)h,\]
-which is precisely that of \((a,h)^n\gamma'_n(b,x)\).
-For the product identity, Pascal's identity gives the \(x\)
-coefficient. The difference in the \(x^2\) coefficients is
-\(2\binom{m+n-2}{m-1}\) and annihilates \(x^2\).
-
-For iteration with \(m,n\geq2\), put
-\(y=\gamma_{n-1}(b)x+\gamma_{n-2}(b)x^2\).
-Then \(y^2=\gamma_{n-1}(b)^2x^2\).
-The coefficient of \(\gamma_{mn-1}(b)x\) is
-\[\frac{(mn-1)!}{(m-1)!(n!)^{m-1}(n-1)!}=c_{m,n}.\]
-The coefficient of \(\gamma_{mn-2}(b)x^2\) is
-\begin{align*}
- &\frac{(mn-2)!}{(m-1)!(n!)^{m-1}(n-2)!}\\
- &\hspace{1em}+\frac{(mn-2)!}{(m-2)!(n!)^{m-2}((n-1)!)^2}
- =c_{m,n}.
-\end{align*}
-Dividing these two integer summands by \(c_{m,n}\) gives
-\((n-1)/(mn-1)\) and \((m-1)n/(mn-1)\), whose sum is one.
-Indices one are tautological. All formulas are natural under PD
-algebra maps and agree with the original PD structure on \((b,0)\).
-
-For a distinction take \(k=\mathbb Z/4\) and \((B,J)\) from D009,
-now with the primitive source coalgebra. At \((0,t)\) the canonical
-second divided power is zero and the new one is \((0,2u)\ne0\).
-The program exhaustively verifies both structures on the
-32-element convolution ideal in its 256-element ring.
-Thus flatness is sufficient but not necessary, and full uniqueness
-without flatness is false. D007 gives the complete equation
-presentation: it is empty in D009, a singleton in D008, and has
-at least two points here.
-\end{proof}
-
-\begin{theorem}[Divided copowers without finite duals]
-\label{theorem-sa08-d012}
-All coalgebras and symmetric powers are over a fixed commutative ring \(k\), and \(c_{m,n}=(mn)!/(m!(n!)^m)\). Let \(B'\to B\) be a map of counital cocommutative coalgebras,
-\(C=\operatorname{coker}(B'\to B)\) and \(\pi:B\to C\).
-Divided copowers can be specified without finite duals as maps
-\(d_n:C\to\operatorname{Sym}^nC\), \(n\geq1\), satisfying the
-following explicit equations. Put \(\widetilde d_n=d_n\pi\)
-for \(n\geq1\) and \(\widetilde d_0=\epsilon_B\), and require
-\(d_1=\mathrm{id}_C\) and
-\begin{align}
- \delta_{r,s}\widetilde d_{r+s}
-  &=(\widetilde d_r\otimes\widetilde d_s)\Delta_B,
-       \qquad(\text{DA})\\
- \chi_n\operatorname{Sym}^n(\ell)d_n
-  &=(\pi_n\otimes d_n)\ell_n,
-       \qquad(\text{DS})\\
- \rho_{m,n}\operatorname{Sym}^m(d_n)d_m
-  &=c_{m,n}d_{mn}.\qquad(\text{DI})
-\end{align}
-Here \(\delta\) is induced by the additive diagonal on \(C\);
-\(\ell:C\to B\otimes C\) and \(\ell_n:C\to B^{\otimes n}\otimes C\)
-are the induced coactions;
-\(\chi_n:\operatorname{Sym}^n(B\otimes C)\to
-\operatorname{Sym}^nB\otimes\operatorname{Sym}^nC\) separates
-products of pairs; \(\pi_n\) is the symmetric quotient; and \(\rho\)
-multiplies symmetric monomials.
-These structures are in bijection with PD laws, natural in all
-commutative \(k\)-algebras \(R\), on
-\[\ker(\operatorname{Hom}_k(B,R)\to\operatorname{Hom}_k(B',R))
- =\operatorname{Hom}_k(C,R).\]
-Their formula is
-\(\gamma_n(f)=\mu_R^{(n)}\operatorname{Sym}^n(f)d_n\).
-No flatness or projectivity hypothesis is required.
-\end{theorem}
-
-
-\begin{proof}
-The coaction is well-defined because \((1\otimes\pi)\Delta_B\)
-vanishes on the image of the coalgebra \(B'\); the iterated versions
-do also. Evaluating [eq:D-DA], [eq:D-DS] and
-[eq:D-DI] in \(R\) gives exactly the sum, scalar and iteration
-axioms. The product axiom follows from
-\(\mu\delta_{r,s}=\binom{r+s}{r}\). Conversely
-\(\operatorname{Hom}_k(C,R)\) is represented by
-\(\operatorname{Sym}(C)\). The value of a natural operation on the
-universal map determines \(d_n\); scaling by \(z\) over \(k[z]\) forces
-symmetric degree \(n\). Testing in
-\(\operatorname{Sym}(C\oplus C)\),
-\(\operatorname{Sym}(B)\otimes\operatorname{Sym}(C)\), and
-\(\operatorname{Sym}(C)\) recovers the three displayed equations.
-This proves both necessity and sufficiency, including all torsion.
-
-For the example on scan 324, take \(B=\operatorname{Sym}_k(M)\)
-with primitive coproduct and \(B'=k\). For \(f(1)=0\) define
-\[\gamma_n(f)(x_1\cdots x_r)=
- \sum_{\substack{\pi\text{ partition of }\{1,\ldots,r\}\\
-                  |\pi|=n,\ D\ne\emptyset}}
-       \prod_{D\in\pi}f\left(\prod_{j\in D}x_j\right).\]
-The expression is symmetric and multilinear, hence descends to
-\(\operatorname{Sym}^r(M)\) for every module \(M\).
-The \(n\)-fold convolution sums over ordered partitions; \(f(1)=0\)
-removes empty blocks. Forgetting their order proves
-\(f^{*n}=n!\gamma_n(f)\) combinatorially, without division.
-The sum axiom colors each block by either summand; the product
-axiom chooses which of \(m+n\) blocks belong to its first factor,
-giving \(\binom{m+n}{m}\); iteration groups \(mn\) blocks into \(m\)
-unordered groups of \(n\), giving \(c_{m,n}\). For the scalar axiom,
-first partition the factors used by \(f\) into \(n\) nonempty blocks,
-and distribute the remaining factors among the corresponding \(n\)
-scalar factors. The two sides enumerate these same choices, with
-the same products in \(R\). These finite bijections verify all PD
-axioms over \(\mathbb Z\) and hence over every \(k\).
-\end{proof}
-
-\section{Integral divided-power repairs and strict lifting obstructions}
-\label{section-library-0297}
-
-\noindent
-Results library, Chapter 297. This chapter continues chapter 296 with explicit strict divided-power cochain attachments, coefficient-module obstructions and reductions of the integral common-source and localization questions. Results 297.5–297.12 and 297.32 construct finite quadratic repairs with actual target maps, while 297.24–297.30 exhibit low-degree torsion and coefficient nonflatness that can persist through saturation. The common-source reductions 297.39 and 297.48 and localization comparison 297.40 concern fixed finite form ranges; the two general integral questions remain open. Results 297.62 and 297.67–297.74 separate free graded PD algebra constructions from valid chain-lifting and Tate-resolution comparisons. The proofs invoke Dold–Kan, Nagpal and Snowden, Fu and Nuiten (2026), and Caradot and Lin (arXiv:2511.22614v4); the extracted source does not supply complete dates for every cited work. Its natural Stacks neighbors are Simplicial Methods, Divided Power Algebra, Homological Algebra, Differential Graded Algebra and Derived Categories; chapter 299 returns to geometric crystal restrictions.
-
-\begin{proposition}[Prime-local support bound for cellular differentials]
-\label{proposition-al10}
-For a simplicial module, \(N_n=\bigcap_{i=1}^n\ker d_i\) and \(\partial=d_0\). Write \(K(n)\) for the Dold--Kan module of \(R[n]\), and \(D(n)\) for that of the identity disk in homological degrees \(n,n-1\); its bottom is \(K(n-1)\) and its quotient is \(K(n)\). Vertical differentials increase form degree. Put \(S=\Gamma_{\mathbb Z}(T)\) and \(R_N=S/I_N\), where
-\(N\geq2\) and \(I_N=\bigoplus_{w\geq N}S^w\).
-For a prime \(p\) and an integer \(n\geq0\), define
-\[b_p(n)=\max\left(\{n+1\}\cup
- \left\{(n+2-2r)p^r:
-                  1\leq r\leq\left\lfloor\frac{n+1}{2}\right\rfloor
- \right\}\right).
- \qquad(\text{AL.51})\]
-The second set is empty when \(n=0\).
-For every cellular free simplicial PD \(S\)-algebra
-resolution \(Q\longrightarrow R_N\), its special differential
-module satisfies
-\[H_n\!\left(N\Omega^1_{\mathrm{PD}}(Q/S)\right)^w
-                  \otimes_{\mathbb Z}\mathbb Z_{(p)}=0
- \qquad\bigl(w>(N-1)(1+b_p(n))\bigr).
- \qquad(\text{AL.52})\]
-This includes \(p=2\). The bound depends on the fixed
-homological degree, prime, and coefficient truncation.
-\end{proposition}
-
-
-\begin{proof}
-Use first the actual finite-weight cotriple model
-of A-S09-12. Set
-\[M_N=R_N^+=\bigoplus_{j=1}^{N-1}\mathbb Zt_j,
- \qquad G=\Gamma^+_{\mathbb Z},\qquad
- K_N=N\operatorname{Bar}_{\bullet}(\mathrm{id},G,M_N).\]
-The last bar face uses the PD multiplication of \(R_N\);
-the first face is the projection to arity one.
-Filter this explicit bar complex by the number of
-bottom letters. Substitution preserves this number,
-and a nonlinear application of the last face lowers
-it. Therefore the associated graded complex is the
-bar construction on the same weighted group \(M_N\)
-with zero nonlinear operations. In each fixed
-weight this filtration and its normalized chain
-complex are finite, as proved by the nondegenerate
-tree description in A-S09-12.
-
-Here is the numerical specialization of the opened
-Fu--Nuiten basis theorem needed for the bound
-[FuNuiten2026\_check, Theorem C, p.~6; Theorem 4.2, p.~40].
-A Lyndon word in the degree-zero letters has length
-\(L\geq1\), original weight \(b\), and Lie degree \(1-L\);
-in particular \(b\leq(N-1)L\).
-Let \(e\) and an operation sequence \((i_1,\ldots,i_r)\)
-label a basis class, and put \(s=(1+e)L\).
-Its bar degree and original weight are
-\[n=s-1-\sum_{j=1}^r i_j+r,
-        \qquad w=(1+e)p^r b\leq(N-1)s p^r.
- \qquad(\text{AL.53})\]
-When \(r=0\), this gives \(s=n+1\).
-When \(r>0\), the upper-entry family of that theorem
-is empty: its terminal upper bound is at most zero,
-whereas that family requires an entry greater than
-one. In the remaining family all \(i_j<1\), hence
-\(i_j\leq0\), and \(p i_{j+1}<i_j\).
-An entry zero can occur only in the first position,
-because a predecessor of zero would have to be
-strictly positive. Consequently
-\[\sum_{j=1}^r i_j\leq-(r-1),\qquad
-        n\geq s+2r-2,\qquad
-        1\leq r\leq\left\lfloor\frac{n+1}{2}\right\rfloor.
- \qquad(\text{AL.54})\]
-These inequalities use no odd-prime restriction;
-at \(p=2\) the theorem sets \(e=0\) and the same proof
-applies. Equations (AL.53)--(AL.54) prove that
-the associated graded bar homology in degree \(n\)
-has weight at most \((N-1)b_p(n)\).
-The finite bottom-letter filtration therefore gives
-\[H_n(K_N\otimes\mathbb F_p)^w=0
-              \qquad(w>(N-1)b_p(n)).               \qquad(\text{AL.55})\]
-The weightwise bar duality used here is the explicit
-finite-dimensional comparison (S09.18), applied to
-the letters of weights \(1,\ldots,N-1\); thus (AL.53)
-computes this particular bar complex.
-
-Now put
-\[C_N=N\bigl(R_N\otimes_Q
-                         \Omega^1_{\mathrm{PD}}(Q/S)\bigr).\]
-For \(w>N\), the constant quotient \(R_N\,dt_1\) has
-no weight-\(w\) part. The coefficient-weight filtration
-of \(C_N^w\), constructed directly from special
-differentiation in A-S09-12, has associated quotients
-\(K_N^{w-a}\) for \(0\leq a<N\). Its first face either
-retains the coefficient weight or raises it; all
-other faces preserve it. If
-\(w>(N-1)(1+b_p(n))\), then every one of these
-quotients has zero mod-\(p\) homology in degree \(n\)
-by (AL.55). Finite successive long exact sequences
-give
-\[H_n(C_N^w\otimes\mathbb F_p)=0.       \qquad(\text{AL.56})\]
-The stated inequality also implies \(w>N\), since
-\((N-1)(1+b_p(n))\geq2(N-1)\geq N\).
-
-For the chosen cotriple model, \(C_N^w\) is a bounded
-finite free integral complex. Universal coefficients
-inject \(H_n(C_N^w)\otimes\mathbb F_p\) into the
-zero group in (AL.56). The finitely generated
-\(\mathbb Z_{(p)}\)-module
-\(H_n(C_N^w)\otimes\mathbb Z_{(p)}\) thus has zero
-quotient by \(p\), so it is zero by Nakayama's lemma.
-This proves the bound on the finite cotriple model.
-
-For completeness, the comparison used to transfer
-this conclusion is the actual one in A-S09-12.
-The cellular module filtration gives a weak
-equivalence
-\[\Omega^1_{\mathrm{PD}}(Q/S)\longrightarrow
-               R_N\otimes_Q\Omega^1_{\mathrm{PD}}(Q/S),\]
-whose cell quotients are the maps
-\(Q\otimes\mathbb Z[\Delta^j/\partial\Delta^j]
-\to R_N\otimes\mathbb Z[\Delta^j/\partial\Delta^j]\).
-For another cellular resolution \(Q'\), the acyclic
-augmentation kernels give actual PD maps
-\(u:Q\to Q'\) and \(v:Q'\to Q\) over \(S\) and \(R_N\)
-and simplicial homotopies of their composites to
-the identities. Special differentiation followed
-by \(R_N\)-base change preserves those homotopies.
-Thus the two base-changed differential modules are
-simplicially homotopy equivalent. These maps prove
-(AL.52) for every stated \(Q'\) without asserting
-that an arbitrary such resolution is finite in
-each weight.
-\end{proof}
+\noindent\textit{Source.} From ``Divided-power de Rham cochains and the questions of cote 136'', Proposition 2.13 (D-025), pp. 27–28, failure of all positive uniform shifts. Check in the integration pass: targeted proof check.
 
 \begin{proposition}[No strict section after any coefficient delay]
 \label{proposition-al01}
-\emph{In its source, before it:} In this subsection \(k=\mathbb Z\) and \(S=\Gamma_{\mathbb Z}(T)=\bigoplus_{a\geq0}\mathbb Z T^{[a]}\), with \(\operatorname{wt}(T^{[a]})=a\) and form degree zero.
-
 Write \(S_R=\Gamma_R(T)\) with \(\operatorname{wt}(T)=1\) and form degree zero, \(T^{[a]}=\gamma_a(T)\), and \(I_N=\bigoplus_{a\ge N}RT^{[a]}\). A shift \(M\langle s\rangle\) adds \(s\) to the weights of \(M\). Here \(R=\mathbf Z\), \(S=S_{\mathbf Z}\), and all displayed module maps preserve weight and are \(S\)-linear. Let
 \[F=\bigoplus_{a\geq1} S e_a,\qquad
  \operatorname{wt}(e_a)=a+2,\qquad
@@ -1278,9 +1194,8 @@ For every \(M\geq1\) there is no map
 \(\iota_M:I_M\langle2\rangle\hookrightarrow I_1\langle2\rangle\)
 is inclusion. In particular none of these prescribed inclusions
 lifts through the displayed free epimorphism, however far the
-coefficient tail is delayed.
+coefficient tail is delayed. For any commutative ring \(k\), any fixed \(M\ge1\), and the corresponding free divided-power algebra and free module over \(k\), such a lift exists, even if grading is disregarded, if and only if \(k\) is a \(\mathbb Q\)-algebra. In the affirmative case one may take a weight-preserving lift.
 \end{proposition}
-
 
 \begin{proof}
 The formula for \(\pi\) is homogeneous, \(S\)-linear and surjective.
@@ -1306,8 +1221,166 @@ summand \((S/pS)e_m\). No summand indexed by a different \(a\)
 contributes to this component. This is the contradiction.
 The argument works with \(p=2\) alone and so proves the assertion
 over \(\mathbb Z\); it also proves its scalar-extended version over
-\(\mathbb Z_{(p)}\) and \(\mathbb Z_p\).
+\(\mathbb Z_{(p)}\) and \(\mathbb Z_p\). Any ungraded \(S_k\)-linear lift has a homogeneous component of weight zero: on a homogeneous element project its image to the same weight and extend additively. Multiplication by a homogeneous element shifts both domain and codomain weight by the same amount, so this component is \(S_k\)-linear and still lifts the inclusion. If any prime \(p\) fails to be invertible in \(k\), choose a maximal ideal containing it and pass to the residue field of characteristic \(p\). The free monomial bases identify the tensor extensions of both tails and the free module with the same objects there. The contradiction using \(m=p^r\) and \(b=(p-1)m\) holds verbatim over this field. Conversely, when all primes are units there is an identification \(S_k=k[T]\) by \(T^{[a]}=T^a/a!\). The map \(Tg\mapsto g e_1\) on \(I_1\langle2\rangle\) is a graded linear section, since \(T\) is regular in the polynomial ring over any base. Restrict it to \(I_M\) to obtain the lift. This includes the zero ring under the usual unital convention. The original result is SA08D031Archive, sections/B\_tail\_obstruction.tex, AL01 (line 21).
 \end{proof}
+
+\noindent\textit{Source.} Sharpens a result of ``Integral admissible de Rham theories and an audit of divided-power lifting'', sections/B\_tail\_obstruction.tex, AL01 (line 21). Check in the integration pass: independent re-proof.
+
+\begin{example}[Scalar degrees do not provide strict polynomial enrichment]
+\label{example-ex-enrichment}
+Scalar-degree conditions and the tensor divided-power axioms used here (exponential comparison, scalar weights, units and natural homogeneous substitution with unit and associativity laws), even with invertible unit maps, do not force the operations \(f\mapsto G^p(f)\) on Hom modules to admit homogeneous polynomial laws of degree \(p\) compatible with composition. Here a homogeneous degree-\(p\) law on \(\operatorname{Hom}_k(X,Y)\) is a family of maps
+\[A\otimes_k\operatorname{Hom}_k(X,Y)\longrightarrow
+A\otimes_k\operatorname{Hom}_k(G^pX,G^pY)\]
+natural in every commutative \(k\)-algebra \(A\) and scaling by \(a^p\) when its input is multiplied by \(a\in A\); compatibility with composition is required as an identity of laws.
+
+A concrete counterexample uses finite-dimensional nonnegatively internally graded \(\mathbb F_2\)-vector spaces and degree-zero maps, with the usual graded tensor product and unit in internal degree zero. Let \(T\) discard internal degree zero and let \(D^a\) be the ordinary divided-power functor. Define a separate external grading by
+\[G^nX=\bigoplus_{a+3b=n}D^aX\otimes D^b(TX).\]
+The exponential comparisons come from additivity of \(T\) and the divided-power decomposition. Here \(G^0=\mathbf1\), \(G^1=\operatorname{id}\), \(G^n\mathbf1=\mathbf1\), and scalar-degree homogeneity holds for both scalars of \(\mathbb F_2\). Let \(i_n:D^n\to G^n\) and \(\pi_n:G^n\to D^n\) be the inclusion and projection of the summand \(b=0\). For \(p,q\ge2\), use
+\[\alpha^G_{p,q}
+=i_p^{G^qX}D^p(i_q^X)\alpha^D_{p,q}\pi_{pq}^X:
+G^{pq}X\longrightarrow G^p(G^qX),\]
+where \(\alpha^D\) is ordinary divided-power substitution; indices equal to one use identities and zero indices use the canonical unit maps. These data satisfy these structure identities, but the required polynomial enrichment does not exist. In particular, when \(V\) is concentrated in internal degree one, the internal-degree-one summand of \(G^3V=D^3V\oplus V\) carries \(G^3(f)\) as the linear map \(f\), which obstructs a cubic enrichment compatible with composition. A homogeneous comparison with additional compatibility axioms would require those axioms to be specified.
+\end{example}
+
+\noindent
+\textit{Argument.} Work with finite-dimensional nonnegatively internally graded
+\(\mathbb F_2\)-vector spaces and degree-zero maps. Let \(T\) discard internal
+degree zero and let \(D^a\) be the ordinary divided power. Define the
+external grading by
+\[G^nX=\bigoplus_{a+3b=n}D^aX\otimes D^b(TX).\]
+The two gradings have different roles: internal degree is part of the
+object, while \(n\) labels the functor. Additivity of \(T\) and the
+exponential decomposition of divided powers give coherent exponential
+comparisons for \(G\). Moreover \(G^0=\mathbf1\), \(G^1=\operatorname{id}\) and
+\(G^n\mathbf1=\mathbf1\) for every \(n\). The scalar-degree axiom holds
+for both scalars in \(\mathbb F_2\).
+
+Let \(i_n:D^n\to G^n\) and \(\pi_n:G^n\to D^n\) be inclusion and
+projection of the summand \(b=0\). For \(p,q\ge2\) define
+\[\alpha^G_{p,q}
+ =i_p^{G^qX}D^p(i_q^X)\alpha^D_{p,q}\pi_{pq}^X.\]
+Use identity maps for an index equal to one and the canonical unit
+maps for a zero index. For three indices at least two, expand either
+side of homogeneous associativity. Naturality moves each projection
+past the adjacent divided-power map, and each \(\pi_j i_j\) cancels.
+Both sides become the standard threefold divided-power substitution,
+preceded by \(\pi_{pqr}\) and followed by the same three inclusions.
+An index equal to one contributes an identity. If an index is zero,
+the remaining objects are divided powers of the unit and all maps
+are the identity of the unit. Thus the indicated substitution identities hold.
+
+Now place \(V\) in internal degree one. The internal-degree-one summand
+of \(G^3V=D^3V\oplus V\) is \(V\), and \(G^3(f)\) restricts to \(f\) on
+that summand. A natural cubic enrichment would therefore give a
+homogeneous cubic law \(\ell\) on matrices agreeing with the identity
+at \(\mathbb F_2\)-points. On one-dimensional spaces the only such law is
+\(r\mapsto r^3\): evaluation at \(1\) fixes its coefficient. For a matrix \(M\) over a test algebra, the \((i,j)\) component of its internal-degree-one operation is obtained by composing with the coordinate row and column over \(\mathbf F_2\). Degree-preserving maps preserve the internal-degree-one block after every scalar extension, so the composition law identifies that component with the scalar law evaluated at \(M_{ij}\). This forces entrywise cubing.
+Postcomposition with \((x,y)\mapsto x+y\) then requires
+\((x+y)^3=x^3+y^3\) in every \(\mathbb F_2\)-algebra. In \(\mathbb F_2[s,t]\) their
+difference is the nonzero polynomial \(s^2t+st^2\). This contradiction
+proves the claim. It also has a finite witness: in
+\(\mathbb F_4=\mathbb F_2[\omega]/(\omega^2+\omega+1)\), the two sides at
+\((1,\omega)\) are respectively \(1\) and \(0\).
+
+\noindent\textit{Source.} From ``Grothendieck’s tensor divided-power categories and cellwise dessins after Mulase and Penkava'', papers/06\_divided\_powers/main.tex, ex:enrichment (line 263). Check in the integration pass: targeted proof check.
+
+\section{Tate resolutions}
+\label{section-beside-09pf}
+
+\noindent
+This section stands beside Section~\ref{dpa-section-tate} of the Stacks project.
+
+\begin{theorem}[Comparison maps between Tate resolutions]
+\label{theorem-b006}
+Let \(A\) be any commutative ring and \(I\subseteq A\) any ideal.
+Let \(P\to A/I\) be a Tate resolution constructed as follows.
+Start with \(P_0=A\). For each \(n\geq0\), adjoin a set of free generators
+\(F_{n+1}\) in cochain degree \(-(n+1)\), exterior for odd degree and with
+divided powers for even degree, whose differentials are prescribed
+cycles \(z_b\in P_n^{-n}\); for \(n=0\) these lie in \(I\).
+The generators kill the required cohomology and
+\(P=\bigcup_nP_n\to A/I\) is a quasi-isomorphism.
+
+Let \(Q\) be a nonpositive Tate PD dg \(A\)-algebra and
+\(q:Q\to A/I\) an augmented quasi-isomorphism.
+There is an augmentation-preserving PD dg \(A\)-algebra morphism
+\(\theta:P\to Q\). For two such free resolutions the two comparison
+maps compose to maps chain homotopic to the identities as \(A\)-module
+maps.
+\end{theorem}
+
+\begin{proof}
+This is the form of Stacks 09PP
+obtained by the exact reindexing \(P_m=P^{-m}\), \(Q_m=Q^{-m}\).
+The reindexing leaves the differential map itself unchanged,
+turns degree \(+1\) into homological degree \(-1\), and preserves all
+Koszul signs because \((-i)(-j)\equiv ij\pmod2\).
+We give the extension argument to specify its application and correct
+the intermediate-map convention.
+
+The structure map \(\theta_0:A\to Q^0\) is the required map at stage zero.
+For a first-stage generator \(b\), the element \(\theta_0(z_b)\) has zero
+image in \(A/I\). Since \(q\) induces \(H^0(Q)\cong A/I\) and \(Q^{>0}=0\),
+it belongs to \(d_Q(Q^{-1})\). Choose \(y_b\in Q^{-1}\) with
+\(d_Qy_b=\theta_0(z_b)\).
+At stage \(n\geq1\), a previously constructed chain map \(\theta_n\)
+sends \(z_b\) to a cycle in \(Q^{-n}\). The equality \(H^{-n}(Q)=0\)
+gives \(y_b\in Q^{-(n+1)}\) with \(d_Qy_b=\theta_n(z_b)\).
+These choices define a linear map on the free module \(F_{n+1}\).
+
+Extend \(b\mapsto y_b\) and \(\theta_n\) as a graded PD algebra map
+\(\theta_{n+1}:P_{n+1}\to Q\), by the explicit ordered-monomial formula
+{(B.5)} over \(P_n\). The differential identity holds on \(P_n\)
+and every new generator. It propagates to products by Leibniz and to
+each even generator's divided powers by
+\[d_Q\gamma_r(y_b)
+=\gamma_{r-1}(y_b)\theta_n(z_b)
+=\theta_{n+1}(b^{[r-1]}z_b).\]
+This proves it on a basis, hence on all of \(P_{n+1}\).
+The maps agree on preceding stages and on the augmentation, so their
+union is the required map \(\theta:P\to Q\).
+The auxiliary map from the isolated zero-differential free algebra on
+the new generators is a \emph{graded} PD map; the chain-map assertion
+has just been proved for the full extension with \(db=z_b\).
+
+For comparison maps \(\theta:P\to Q\) and \(\tau:Q\to P\), the map
+\(f=\tau\theta-1_P\) lands in \(L=\ker(P\to A/I)\).
+This kernel is acyclic and \(P\) is bounded above with free terms.
+By B-004, \(\operatorname{Hom}_A(P,L)\) is acyclic.
+Thus \(f=d_Ph+hd_P\) for an \(A\)-linear degree-\(-1\) map \(h:P\to L\).
+The same argument gives the other homotopy.
+These are homotopies of module complexes; no multiplicative homotopy
+is asserted or used. The original construction and proof are recorded in SA08D031Archive, sections/B\_lifting\_audit.tex, B006, lines 433--495.
+\end{proof}
+
+\noindent\textit{Source.} Stated in Antoine Caradot and Zongzhu Lin, \emph{Differential graded algebras with divided powers and homotopy Lie algebras} (2025–2026), Theorem 3.15 and Corollary 3.16, v4 pp. 24–25, comparison maps and module-chain homotopies; the intermediate generator map is graded before adjoining its prescribed differential. It is a special case of \ref{dpa-lemma-uniqueness-tate-resolution} of the Stacks project. Check in the integration pass: independent re-proof.
+
+\begin{proposition}[Integral exterior divided powers with a noninvertible Lefschetz block]
+\label{proposition-dp15}
+Let \(g\geq0\) and let \(M=\mathbb Z^{2g}\) have symplectic basis \(e_1,f_1,\ldots,e_g,f_g\). In its exterior algebra put \(p_i=e_i\wedge f_i\) and \(\xi=\sum_i p_i\). For every \(m\geq0\), the rational expression \(\xi^m/m!\) belongs to \(\bigwedge^{2m}M\).
+
+Nevertheless, when \(g=3\), multiplication by \(\xi\) from \(\operatorname{span}_{\mathbb Z}\{p_1,p_2,p_3\}\) to \(\operatorname{span}_{\mathbb Z}\{p_2p_3,p_1p_3,p_1p_2\}\) has cokernel \(\mathbb Z/2\). This is a direct block of the full map \(\xi\wedge-:\bigwedge^2M\to\bigwedge^4M\), so that full integral Lefschetz map is not an isomorphism.
+\end{proposition}
+
+\begin{proof}
+Put \(p_i=e_i\wedge f_i\). The degree-two elements commute and satisfy \(p_i^2=0\). Expanding gives
+\[\frac{\xi^m}{m!}=\sum_{|S|=m}\prod_{i\in S}p_i,\]
+which is integral. For \(g=3\), order the target basis by the pair complementary to each single index. The matrix is \(J-I\), with zero diagonal and ones elsewhere. Its determinant is \(2\); a \(1\times1\) minor and a \(2\times2\) minor are units. Its Smith invariants are therefore \(1,1,2\), proving the cokernel assertion. This is a direct block of the full map \(\xi\wedge-:\bigwedge^2M\to\bigwedge^4M\): no other exterior basis monomial can contribute to a target consisting of two complete pairs. Hence the full integral Lefschetz map also fails to be an isomorphism. In fact the twelve degree-two monomials containing one vector from each of two distinct symplectic pairs map to their wedges with the remaining complete pair. These images biject with the twelve complementary degree-four basis vectors, up to sign. {[}lit:DividedInvariant2026, Proposition 9.1 (DP15), p. 116.{]}
+\end{proof}
+
+\noindent\textit{Source.} From ``Integral invariant derivatives at every formal height'', Proposition 9.1 (DP15), p. 116. Check in the integration pass: independent re-proof.
+
+\section{What was learned}
+\label{section-learned}
+
+\noindent
+The difficulty in the uniqueness proof is lifting a symmetric tensor through the comparison out of a divided power. Flatness gives this comparison by passage from finite free modules to filtered colimits. Over a rational algebra factorials already supply the lift, which removes flatness there. Over integral bases the factorial identity itself supplies finite counterexamples, and the product and strong iteration relations together still fail to certify the full law. See ``Divided-power de Rham cochains and the questions of cote 136'', D008–D012.
+
+\noindent
+Valuations and lattice indices measure two different losses of information. In Lemma~\ref{lemma-b-pd-bounds} Legendre’s formula gives the best uniform divisibility at each weight on p\ensuremath{^{t}}A, with equality already in the coefficient ring. Completeness in ``Research on Grothendieck’s Descentes, cotes 126–133'', Lemma 2.1, is unnecessary, while the powers of 2 distinguish 2A from 4A. In Proposition~\ref{proposition-dp15} each exterior divided power of a symplectic class is integral, yet a three-dimensional block of its Lefschetz operator has cokernel of order two (``Integral invariant derivatives at every formal height'', Proposition 9.1). Rational invertibility misses precisely that index.
+
+\noindent
+The chapter follows the Stacks project, ``Grothendieck’s tensor divided-power categories and cellwise dessins after Mulase and Penkava'', ``Divided-power de Rham cochains and the questions of cote 136'', ``Research on Grothendieck’s Descentes, cotes 126–133'', ``Integral invariant derivatives at every formal height''.
 
 \bibliography{dpa-additions}
 \bibliographystyle{amsalpha}

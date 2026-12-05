@@ -1,11 +1,8 @@
-% AI-written extension chapter, assembled by script (stacks_format_library/extensions_cut/cut_from_library.py,
-% main 84594201) from the project's results library v1 (https://kokunoyumeto.github.io/results-library/);
-% statements and proofs as the research runs wrote them. A staging draft; a cleanup by GPT-6 Astra (OpenAI),
-% ChatGPT Pro mode, follows. Original text and proofs: CC0-1.0. The Stacks project's own text is neither
-% modified nor copied here. Provenance and checks: RECORDS.jsonl beside this file.
-% The chapter builds with the Stacks project's own preamble: a symbol of the AMS fonts that the preamble does
-% not name (for instance a semidirect product) is written by its number, \mathchar\numexpr ... \symAMSb ...,
-% from the AMS symbol fonts that the Stacks class loads; script letters are written as calligraphic ones.
+% AI-written extension chapter of the AI-integrated Stacks edition, assembled by script
+% (stacks_format_library/extensions_cut/integrate_cut.py, main 84594201, Claude Opus 5.5 at effort max, 5 December 2026)
+% from the integration pass INTEGRATE_STACKS_ALGEBRAIC_GEOMETRY of GPT-6 Astra (OpenAI), ChatGPT Pro mode, over all the
+% additions of this edition (4-5 December 2026). Original text and proofs: CC0-1.0. The Stacks project's own text is
+% neither modified nor copied here. Provenance, literature and checks: RECORDS.jsonl beside this file.
 
 \input{preamble}
 
@@ -24,93 +21,384 @@
 \label{section-introduction}
 
 \noindent
-This chapter is a suggested addition beside Chapter \ref{etale-section-phantom}: results of this project's AI research runs that the project's sorting run placed beside that chapter, 3 of them, from 2 papers. Their statements and proofs are as the runs wrote them, with each paper's notation written out; a reference to a statement outside this chapter is given in brackets by the source paper's own name for it. Each result's producing model, its relation to the Stacks project and its checks are recorded in RECORDS.jsonl beside this file. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
-
-\section{Descent in Grothendieck's cotes 126–133}
-\label{section-library-0699}
+This chapter is a suggested addition beside Chapter~\ref{etale-section-phantom}. It holds 11 results of this project's AI research runs. An integration pass by GPT-6 Astra (OpenAI), ChatGPT Pro mode, read all the additions of this edition on 4--5 December 2026: it merged repeats, placed each result beside the section of the Stacks project it extends, wrote its statement in the Stacks project's conventions, credited each result that the literature states to the earliest work it found, at the place, and completed proofs that had gaps. After each result: where it is from, its relation to the Stacks project, and the check the pass made. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
 
 \noindent
-Results library, Chapter 699. This chapter studies descent and representability, symmetric-group induction rings, equivariant symmetric forms, and integral crystalline comparisons arising from Grothendieck's cotes 126–133. Part A supplies explicit failures of proposed representability and descent criteria, together with the finite-type, overlap, and polarization hypotheses used in their corrected forms. Part C classifies the induction comparison on regular coherent rings and valuation domains, constructs mixed-characteristic kernel witnesses, and gives the affine special-lambda criterion (C.3.15). Its form classifications distinguish finite effective procedures from inverse-limit descriptions whose stabilization cannot be recognized from arbitrary formal input. Parts B and D treat divided-power torsion and crystalline comparisons, and the fixed part, rank, and height of a pencil of curves, including the reducible-fibre correction. The arguments use Grothendieck's SGA 1 (1971), hermitian transfer of Quebbemann, Scharlau, and Schulte (1979), and the cited field-arithmetic and Grothendieck–Witt results; the chapter extends material organized in the Stacks chapters Commutative Algebra, More on Algebra, Homological Algebra, Schemes, Descent, Groupoid Schemes, Divided Power Algebra, Crystalline Cohomology, and Examples. Chapters 0744 and 0756 develop the symmetric-group lattice comparison further, while chapter 0715 treats related divided-power envelopes.
+For finite-type complex schemes, a morphism is étale precisely when it gives local analytic isomorphisms, including the structure sheaves of nonreduced spaces (Lemma~\ref{etale-lemma-etale-analytification-local-isomorphism}, al. (1971), Exposé XII, Proposition 3.1(iii)). The infinitesimal tests in Lemma~\ref{etale-lemma-surjective-monomorphism-tests} distinguish surjective monomorphisms from isomorphisms: Artinian neighbourhoods detect the latter, and complete discrete valuation rings do so on a reduced base (Grothendieck (1957–1962), Exposé 236, Theorem 3.3(ii)). In finite characteristic, the sparse polynomial construction Theorem~\ref{theorem-thm-ff-binary} realizes satisfying assignments, with an explicit uniform multiplicity factor in the geometric point count, on a finite étale witness scheme (``Counting satisfying assignments on smooth projective varieties, after Katz'', section on sparse equations over fixed fields).
 
-\begin{lemma}[Quasi-compactness of finite-fibre étale maps over a noetherian base]
-\label{lemma-a-etale-finitefibres-qc}
-\textbf{Status: Known facts, with the needed deduction proved.}~
-If \(P\to T\) is separated and etale, \(T\) is noetherian, and all its
-fibres are finite, then \(P\to T\) is quasi-compact.
+\noindent
+Over a complex normal-crossings pair the topology of the boundary end can be reconstructed from the branch strata with their incidence maps. Depths one through three determine the fundamental groupoid of the oriented boundary in Lemma~\ref{lemma-p5a3}, and two depths suffice in the absence of triple crossings. For two smooth projective good completions of the same marked open, a proper birational morphism is toroidal and log-crepant, and a rational comparison gives equality of the pulled-back log canonical divisors (Theorem~\ref{theorem-p3c-morphism} and Proposition~\ref{proposition-p3c-crepant}, ``Exit categories, meridian lattices, and boundary reconstruction A proof and counterexample audit of the...'', P3c-morphism and P3c-crepant).
+
+\section{Étale morphisms}
+\label{section-beside-0257}
+
+\noindent
+This section stands beside Section~\ref{etale-section-etale-morphisms} of the Stacks project.
+
+\begin{theorem}[Binary sparse equations for finite étale witness schemes]
+\label{theorem-thm-ff-binary}
+Start with a width-at-most-three CNF formula \ensuremath{\Phi} on n\ensuremath{\geq}1 declared variables with m\ensuremath{\geq}1 clauses (including unit or empty clauses), M=m+n and S satisfying assignments. Write D=\ensuremath{\prod}\ensuremath{\ell}\ensuremath{_{i}}, N=Dq, B=X\ensuremath{{}^{N}}\ensuremath{-}1. For a prime a let R\_a be its nonzero quadratic residues. Set y\ensuremath{_{i}}=Y\^{}{D/\ensuremath{\ell}\ensuremath{_{i}}}. A clause test is the product of its literal violations, 1\ensuremath{-}C\_{\ensuremath{\ell}\ensuremath{_{i}}}(y\ensuremath{_{i}}) for a positive literal and C\_{\ensuremath{\ell}\ensuremath{_{i}}}(y\ensuremath{_{i}}) for a negative one. Append the n guards \ensuremath{\Gamma}\_{\ensuremath{\ell}\ensuremath{_{i}}}(y\ensuremath{_{i}}) and call the M tests P\ensuremath{_{j}} in order starting at j=0. Put g=\ensuremath{\Sigma}X\^{}{Dj}P\ensuremath{_{j}}(X\^{}q). Work over \ensuremath{\mathbf{F}}\ensuremath{_{2}}. Choose distinct variable primes \ensuremath{\ell}\ensuremath{_{i}}\ensuremath{\equiv}1 mod 8, and a different odd prime q with ord\_q(2)\ensuremath{\geq}M. Use C\_a=\ensuremath{\Sigma}\_{v\ensuremath{\in}R\_a}U\ensuremath{^{v}} and \ensuremath{\Gamma}\_a=\ensuremath{\Sigma}\_{v=0}\^{}{a\ensuremath{-}1}U\ensuremath{^{v}}. Put E=\ensuremath{\Sigma}\_{h=0}\^{}{q\ensuremath{-}1}X\^{}{Dh}, H=E+(1+E)g and T=H\ensuremath{^{4}}+XB\ensuremath{^{2}}. The equations have deterministic polynomial-size sparse binary-exponent descriptions. The finite étale scheme Z=V(B,H) is the reduced repeated-root locus of T. It has KS primitive Nth roots as geometric points, K=(q\ensuremath{-}1)\ensuremath{\prod}\ensuremath{_{i}}((\ensuremath{\ell}\ensuremath{_{i}}\ensuremath{-}1)/2). All repeated roots have multiplicity two and other roots are simple. Every closed point has degree L=ord\_N(2)=lcm(ord\_q(2),ord\_{\ensuremath{\ell}\ensuremath{_{i}}}(2)), and L divides K.
+\end{theorem}
+
+\begin{proof}
+On nonidentity \ensuremath{\ell}\ensuremath{_{i}}th roots the Boolean sum is Frobenius-fixed since 2 is a square modulo \ensuremath{\ell}\ensuremath{_{i}}. Raising to a nonsquare exchanges two sums whose total is one. Hence the two bit fibres have equal size (\ensuremath{\ell}\ensuremath{_{i}}\ensuremath{-}1)/2, and \ensuremath{\Gamma} excludes the identity. The coprime-power map identifies \ensuremath{\mu}\_N with independent variable and tag root groups. When the tag \ensuremath{\beta}=\ensuremath{\alpha}\ensuremath{{}^{D}} is one H=1; otherwise H at \ensuremath{\alpha} is the evaluation \ensuremath{\Sigma}P\ensuremath{_{j}}(\ensuremath{\alpha}\^{}q)\ensuremath{\beta}\ensuremath{^{j}}. Its coefficients are Boolean and its degree is at most M\ensuremath{-}1, strictly less than the degree ord\_q(2) even in the equality case. It vanishes precisely if all guards and clauses vanish. The product fibre count and the primitivity of each surviving coordinate prove the assertion on geometric roots. The polynomial B is squarefree. In characteristic two T\ensuremath{'}=B\ensuremath{^{2}}. At a common zero the second summand has order exactly two and the first at least four, proving gcd(T,T\ensuremath{'})=gcd(B,H)\ensuremath{^{2}}. Any root away from B=0 is simple. Frobenius orbits on primitive Nth roots have length L; the individual variable orders divide each half-size and the tag order divides q\ensuremath{-}1, so L divides K even in the empty case. For fixed characteristic and fixed progression modulus the prime number theorem in progressions gives polynomial numerical size for the first polynomially many candidates, searchable by a sieve. Only O(M\ensuremath{^{2}}log p) primes divide \ensuremath{\prod}\_{1\ensuremath{\leq}j\ensuremath{\leq}M}(p\ensuremath{^{j}}\ensuremath{-}1), and the variable primes exclude only another n. Every clause contributes at most O((1+max \ensuremath{\ell}\ensuremath{_{i}})\ensuremath{^{3}}) terms and the tag selector contributes at most O(q\ensuremath{^{2}}); exponents have O(log D+log(M+q)) bits. Reducing exponents modulo N and combining equal coefficients is polynomial in the sparse input construction size.
+\end{proof}
+
+\noindent\textit{Source.} Sharpens a result of ``Counting satisfying assignments on smooth projective varieties, after Katz'', fixed\_fields.tex, \S{}Sparse equations over fixed fields and Frobenius multiplicities, thm:ff-binary and all definitions preceding it. Check in the integration pass: computation or formal certificate.
+
+\begin{theorem}[A fixed-characteristic sparse counting scheme with invertible multiplicity]
+\label{theorem-thm-ff-unit}
+Start with a width-at-most-three CNF formula \ensuremath{\Phi} on n\ensuremath{\geq}1 declared variables with m\ensuremath{\geq}1 clauses (including unit or empty clauses), M=m+n and S satisfying assignments. Write D=\ensuremath{\prod}\ensuremath{\ell}\ensuremath{_{i}}, N=Dq, B=X\ensuremath{{}^{N}}\ensuremath{-}1. For a prime a let R\_a be its nonzero quadratic residues. Set y\ensuremath{_{i}}=Y\^{}{D/\ensuremath{\ell}\ensuremath{_{i}}}. A clause test is the product of its literal violations, 1\ensuremath{-}C\_{\ensuremath{\ell}\ensuremath{_{i}}}(y\ensuremath{_{i}}) for a positive literal and C\_{\ensuremath{\ell}\ensuremath{_{i}}}(y\ensuremath{_{i}}) for a negative one. Append the n guards \ensuremath{\Gamma}\_{\ensuremath{\ell}\ensuremath{_{i}}}(y\ensuremath{_{i}}) and call the M tests P\ensuremath{_{j}} in order starting at j=0. Put g=\ensuremath{\Sigma}X\^{}{Dj}P\ensuremath{_{j}}(X\^{}q). Fix p. Choose distinct primes \ensuremath{\ell}\ensuremath{_{i}},q\ensuremath{\equiv}\ensuremath{-}1 mod 4p with ord\_q(p)\ensuremath{\geq}M. Set C\_a=\ensuremath{-}\ensuremath{\Sigma}\_{v\ensuremath{\in}R\_a}U\ensuremath{^{v}}, \ensuremath{\Gamma}\_a=a\ensuremath{^{-1}}\ensuremath{\Sigma}\_{v=0}\^{}{a\ensuremath{-}1}U\ensuremath{^{v}}, W=(1\ensuremath{-}\ensuremath{\Gamma}\_q(X\ensuremath{{}^{D}}))C\_q(X\ensuremath{{}^{D}}), A=(1\ensuremath{-}W+Wg) mod B, and K\_*=(q\ensuremath{-}1)/2 times \ensuremath{\prod}\ensuremath{_{i}}((\ensuremath{\ell}\ensuremath{_{i}}\ensuremath{-}1)/2). The sparse pair (A,B) has deterministic polynomial construction size and A(1)=1. Its common roots are K\_* S distinct primitive Nth roots. L=ord\_N(p) divides K\_*, which is prime to p. The homogeneous degree-N equations V\ensuremath{{}^{N}}A(X/V)=0 and X\ensuremath{{}^{N}}\ensuremath{-}V\ensuremath{{}^{N}}=0 define a finite étale scheme on \ensuremath{\mathbf{P}}\ensuremath{^{1}} with (K\_*/L)S closed points of degree L. It is empty for S=0 and geometrically disconnected whenever K\_*S\textgreater1.
+\end{theorem}
+
+\begin{proof}
+At a primitive ath root the two quadratic period sums have sum \ensuremath{-}1. Their product counts opposite-class pairs of residues; negation exchanges classes because a\ensuremath{\equiv}3 mod 4. There are (a\ensuremath{-}1)/2 pairs summing to zero. Scaling and exchange make the multiplicity at each nonzero exponent equal, and counting pairs gives (a\ensuremath{-}3)/4. The product is therefore (a+1)/4=0 in \ensuremath{\mathbf{F}}\_p, valid also for p=2. The two periods are 0 and \ensuremath{-}1, exchanged by nonsquare powers. Thus the guarded primitive bits split into equal halves. The tag W selects exactly half of its primitive roots, and the other roots, including 1, have A=1. On the selected tag \ensuremath{\beta} the polynomial \ensuremath{\Sigma}P\ensuremath{_{j}}\ensuremath{\beta}\ensuremath{^{j}} of degree \textless M can vanish only coefficientwise because the degree of \ensuremath{\beta} is at least M. This proves the primitive root count. Each half fibre is Frobenius-stable, hence ord\_a(p) divides (a\ensuremath{-}1)/2. Their least common multiple divides K\_*, and every half-size is \ensuremath{-}1 mod p. The second homogeneous equation excludes infinity, and squarefreeness of B identifies the affine coordinate algebra with a finite product of finite fields; all Frobenius orbits have size L. For fixed characteristic and fixed progression modulus the prime number theorem in progressions gives polynomial numerical size for the first polynomially many candidates, searchable by a sieve. Only O(M\ensuremath{^{2}}log p) primes divide \ensuremath{\prod}\_{1\ensuremath{\leq}j\ensuremath{\leq}M}(p\ensuremath{^{j}}\ensuremath{-}1), and the variable primes exclude only another n. Every clause contributes at most O((1+max \ensuremath{\ell}\ensuremath{_{i}})\ensuremath{^{3}}) terms and the tag selector contributes at most O(q\ensuremath{^{2}}); exponents have O(log D+log(M+q)) bits. Reducing exponents modulo N and combining equal coefficients is polynomial in the sparse input construction size.
+\end{proof}
+
+\noindent\textit{Source.} Sharpens a result of ``Counting satisfying assignments on smooth projective varieties, after Katz'', fixed\_fields.tex, “An invertible normalization for every fixed prime”, thm:ff-unit, definitions, period product, and numerical examples. Check in the integration pass: computation or formal certificate.
+
+\section{Normal crossings divisors}
+\label{section-beside-0cbn}
+
+\noindent
+This section stands beside Section~\ref{etale-section-normal-crossings} of the Stacks project.
+
+\begin{proposition}[The divisor and the boundary end have different dual-complex comparisons]
+\label{proposition-p4b}
+Let \(X\) be a smooth complex manifold or smooth analytic Deligne--Mumford stack, \(D\) a normal-crossings divisor, \(U=X\setminus D\), and \(\mathcal E\) the exit-path infinity-category for the incidence stratification. Let \(L=\partial X^{\log}\) be the boundary of the real oriented blow-up, \(U_\infty\) its collared boundary end, and \(\Delta_D\) the coarse dual complex built from normalized branch intersections. \(q_D:D\to\Delta_D\) is the projection from the normalized incidence-flag resolution. If every connected component of each closed normalized branch intersection has contractible stack homotopy type, then \(q_D\) is a homotopy equivalence. In contrast, if \(X\) is a smooth compact complex manifold of pure dimension \(n>0\), or a proper smooth analytic orbifold with finite stabilizers, and \(D\ne\emptyset\), then
+\[U_\infty\not\simeq\Delta_D.\]
+This obstruction includes ineffective finite generic stabilizers.
+\end{proposition}
+
+\begin{proof}
+Each flag component is a component of a finite covering of a normalized deepest intersection. A covering of a contractible homotopy type has contractible connected components. Thus every \(Y_D(a)\) is contractible, and the objectwise equivalence \(Y_D\to *\) induces
+\[D\simeq\operatorname{hocolim} Y_D\simeq\operatorname{hocolim} *\simeq\Delta_D.\]
+The hypothesis is about the closed normalized intersections, not merely their open strata or their coarse moduli spaces.
+
+For the second assertion, rounding corners turns the nonempty boundary of \(X^{\log}\) into a closed oriented real \((2n-1)\)-manifold. Its orientation is induced by the complex orientation and the outward normal. At least one component therefore has a nonzero rational fundamental class, so
+\[H^{2n-1}(U_\infty;\mathbb Q)\ne0.\]
+For a proper finite-isotropy orbifold the same conclusion follows from its rational orientation class. Locally the finite groups preserve the complex orientation, and hence the induced boundary orientation. The map from its stack homotopy type to its coarse orbifold induces an isomorphism in rational cohomology, since the higher rational cohomology of each finite stabilizer vanishes. Thus the compact oriented coarse orbifold's top class remains nonzero on the stack. Ineffective finite inertia does not remove it.
+
+On the other hand, a dual simplex has at most \(n\) vertices, so \(\dim\Delta_D\le n-1\). Its cohomology in degree \(2n-1\) vanishes. This proves the non-equivalence. The empty-boundary case is excluded, and the two assertions concern different maps: contractibility of closed intersections controls \(D\), not the angular boundary \(U_\infty\).
+
+In cote 149, fol. 66, Grothendieck asks about the topological meaning of the simplicial structure and writes \(U_\infty\) at the end of the paragraph about the maquette. The subscript is visible on numbered scan 132 (PDF p. 133). The cohomological calculation above rules out the proposed end model under the compact hypotheses. The statement about \(D\) records a separate comparison.
+\end{proof}
+
+\noindent\textit{Source.} From ``Exit categories, meridian lattices, and boundary reconstruction A proof and counterexample audit of the...'', sections/boundary.tex, P4b (line 89). Check in the integration pass: targeted proof check.
+
+\begin{lemma}[The corrected fundamental-group conclusion]
+\label{lemma-p5a3}
+Let \(L=\partial X^{\log}\) be the boundary of the real oriented blow-up, \(U_\infty\) its collared boundary end, and \(\Delta_D\) the coarse dual complex built from normalized branch intersections. Coherent fundamental-groupoid data from depths one, two, and three
+always determine \(\Pi_1(L)\). Depths one and two suffice if there
+are no triple crossings. If the collar inclusion
+\(L\to X^*=X\setminus D\) is a \(1\)-type equivalence, the conclusion
+is \(\Pi_1(X^*)\), and need not be \(\Pi_1(X)\).
 \end{lemma}
 
-
-\noindent
-This is a special case of \ref{more-morphisms-lemma-stratify-flat-fp-lqf-universally-bounded}.
-
 \begin{proof}
-The degree of an etale fibre is the number of its geometric points.
-By Stacks, Tag 086R [Stacks086R], the locus where this degree
-is at least \(d\) is open. Every point lies on an irreducible component
-of \(T\), and every open containing that point contains the generic
-point of this component. The finite degrees at the finitely many
-generic points therefore give a uniform bound on all fibre degrees.
-The bound is unchanged by field extension. Stacks, Tag 07RY
-[Stacks07RY], now gives a finite locally closed stratification
-of \(T\) over which \(P\) is finite locally free. Each inverse image
-stratum is quasi-compact. Their finite union is \(P\), which is
-quasi-compact. Apply the same argument over every affine open of
-\(T\) to obtain the assertion about the morphism.
+Apply AS 00IC with \(k=1\). The fundamental-groupoid
+functor is the left adjoint from spaces to one-types and therefore
+preserves colimits, interpreted as bicategorical colimits in groupoids.
+Consequently the full coherent diagram of fundamental groupoids always
+computes \(\Pi_1(L)\), without an asphericity assumption on its pieces.
+Without triple crossings, \(L_{\leq2}=L\). Compose with the assumed
+equivalence to \(X^*\).
+For the last distinction take \((X,D)=(\mathbb C,\{0\})\): its collar is
+\(S^1\simeq\mathbb C^*\), but \(X\) is simply connected.
+
+On fol. 75 of cote 147, Corollaire 3 assumes that \(X^{*\infty}\to X^*\) is a 1-equivalence. Formula (247) on the same handwritten page displays \(\Pi_1X\) on its left. The punctured-line example requires a star in this mathematical conclusion.
 \end{proof}
 
-\section{Explicit equations, bounded excess, and heights as counting problems}
-\label{section-library-0513}
+\noindent\textit{Source.} From ``Exit categories, meridian lattices, and boundary reconstruction A proof and counterexample audit of the...'', sections/levels.tex, P5a3 (line 145). Check in the integration pass: targeted proof check.
 
-\noindent
-Results library, Chapter 513. Results 513.1 and 513.14 encode Boolean witness counts in coherent Frobenius and explicit cubic varieties. The all-heights construction 513.54 supplies the seeds for the exact-height and threshold complexity theorems 513.63 and 513.74. Sparse algorithms 513.16,513.82 and 513.96 distinguish bounded degree excess in an actual input ideal from the weaker assertion that its saturation defines the desired variety. The supplied arguments use the counting constructions of Valiant (1979), the finite-field construction of Shoup (1990), and the matrix-space methods attributed to Kiefer (2020). The geometric background lies in the Stacks chapters The Trace Formula, Cohomology of Schemes, Commutative Algebra and Varieties; 513.37 is a checked specialization of 03V0, while 513.92 corrects an erroneous placement at 06AA in Morphisms of Schemes. This chapter complements the finite-field algorithmic questions of chapter 92, and the final support and projection bounds explain limits and alternatives to compact equation presentations.
+\begin{proposition}[The projective Weierstrass interpretation]
+\label{proposition-p1e-cusp-proper}
+For the affine cusp family \(y^2=x^3+t\), set \(F=\{Y^2=X^3+1\}\), \(G=\langle a,b\mid a^2=b^3\rangle\), \(h=a^2\), and \(m=ab^{-1}\), the strict-branch meridian. The exceptional tail meridians are \(b,a\) and the central meridian is \(h\). For the projective family \(y^2z=x^3+tz^3\), the same resolution has
+\(C^\circ=\mathbb A^1\) instead of \(\mathbb C^*\); all three leaves are affine lines.
+Its open fundamental group is
+\[G_{\rm pr}=\mathbb Z^2\mathchar\numexpr"2000+\symAMSb*"100+"6F\relax _A\mathbb Z,\qquad
+ A=\begin{pmatrix}0&-1\\1&1\end{pmatrix},\quad A^6=1.\]
+It is the quotient of \(G\) by the normal closure of
+\(\lambda=hm^{-6}\). The three node kernels, in the leaf-central
+ordering, are now \(\mathbb Z(-3,1)\), \(\mathbb Z(-2,1)\), and \(\mathbb Z(-6,1)\).
+Every stratum is still aspherical, but all three full node lattices
+fail injectivity. In the exit category of the resolved affine cusp, with three nodes joining the central exceptional component to the strict transform and the two exceptional leaves, replace \(G\) by
+\(G_{\rm pr}\), replace the \(C^\circ\) endomorphism group by \(1\),
+replace \(\operatorname{Map}(\nu_C,C^\circ)=*\) by \(S^1\), and replace
+\(\operatorname{Map}(\nu_C,U)\) by \(\coprod_{G_{\rm pr}/\langle m\rangle}S^1\).
+The third leaf-link homomorphism becomes
+\((m,h)\mapsto(m,m^6)\). These replacements, with the same central
+link diagram, give the entire projective exit category.
+\end{proposition}
 
-\begin{theorem}[Binary sparse equations encoding witness counts]
-\label{theorem-thm-ff-binary}
-Let \(S\) be the exact number of satisfying assignments of the Boolean input on its declared \(n\) variables. In the retained binary finite-field construction, the distinct variable primes \(\ell_i\) satisfy \(\ell_i\equiv1\pmod8\), \(D=\prod_{i=1}^n\ell_i\), and the distinct odd tag prime \(q\) is chosen with \(\operatorname{ord}_q(2)>M\), where \(M\) is the number of clause tests. Put \(N=qD\), \(B(X)=X^N-1\) and \(T(X)=H(X)^4+XB(X)^2\). On an \(N\)th root \(\alpha\), set \(y=\alpha^q\) and \(\beta=\alpha^D\); the retained polynomial \(H\) takes value one when \(\beta=1\) and otherwise takes value \(\sum_{j=0}^{M-1}P_j(y)\beta^j\). The \(P_j\) are the original balanced Boolean-fibre clause tests. Their defining formulas and the full sparse formula for \(H\) are omitted from the extracted package. Multiplicative orders and geometric points are taken in an algebraic closure of \(\mathbb F_2\).
+\begin{proof}
+Filling the unique puncture of \(F\) kills its peripheral commutator,
+which is the knot longitude \(\lambda=hm^{-6}\). Castellini, Proposition 1.1.10, gives the preferred longitude in these generators. Indeed the framing
+generator \(h\) goes once along the knot and has linking number six,
+while \(m\) is the positive meridian of linking number one; subtracting
+six meridians gives the primitive zero-linking longitude. The remaining
+fibre is a torus. The section at infinity splits the fundamental
+group sequence, and its order-six monodromy acts on a suitable
+homology basis by \(A\). For an explicit compatible realization in
+the semidirect product, with product
+\((v,n)(w,k)=(v+A^nw,n+k)\), take
+\[a=(e_2,3),\qquad b=(e_1,2),\qquad
+ m=(0,1),\qquad h=(0,6).\]
+They satisfy \(a^2=b^3=m^6=h\) and generate the group, since \(a,b\)
+together with \(m\) generate the two fibre basis vectors. The degree
+map is still the second coordinate, so the three leaf meridians
+are infinite, and the stated kernels follow from the three exact
+power relations. In the affine model the meridian at the puncture is the boundary commutator of the punctured elliptic fibre. Attaching its missing section fills that loop and preserves the projection to the base circle. The local resolution is unchanged. The proper
+strict transform has square \(-6\); the full fibre intersection
+matrix annihilates the multiplicity vector \((1,2,3,6)\).
+The torus fibration over the punctured disc is aspherical, and
+the remaining strata were already aspherical. The homotopy-fibre
+calculation of the preceding paragraph gives all the replacements.
+\end{proof}
 
-The polynomials above have polynomial-size sparse binary-exponent descriptions. The finite scheme
-\(Z=V(H,B)\subset\mathbb A^1_{\mathbb F_2}\) is finite étale, possibly empty, and is the reduced repeated-root locus of \(T\). It has exactly \(KS\) geometric points, all of multiplicative order \(N\), where
-\[K=(q-1)\prod_i\frac{\ell_i-1}{2},
- \qquad
- L=\operatorname{ord}_N(2)
-   =\operatorname{lcm}\bigl(\operatorname{ord}_q(2),
-                            \operatorname{ord}_{\ell_i}(2):1\leq i\leq n\bigr).\]
-All repeated roots of \(T\) have multiplicity exactly two, all other roots are simple, and every closed point of \(Z\) has degree \(L\). In particular \(L\mid K\).
+\noindent\textit{Source.} From ``Exit categories, meridian lattices, and boundary reconstruction A proof and counterexample audit of the...'', sections/cusp.tex, P1e-cusp-proper (line 184). Check in the integration pass: targeted proof check.
+
+\begin{proposition}[The missing normal transgression]
+\label{proposition-p1b3}
+Let \(X\) be a smooth complex manifold or smooth analytic Deligne--Mumford stack, \(D\) a normal-crossings divisor, \(U=X\setminus D\), and \(\mathcal E\) the exit-path infinity-category for the incidence stratification. For a rank-\(r\) normal torus bundle over a branch-labelled stratum,
+\[\pi_2(S)\xrightarrow{\partial}\mathbb Z^r
+ \longrightarrow\pi_1(P_S)\longrightarrow\pi_1(S)\longrightarrow1.
+ \qquad(\text{4})\]
+The lattice injects exactly when \(\partial=0\).
+Its coordinates are the first Chern numbers of the normal
+lines on spherical classes. Thus \(\pi_2(S)=0\) is sufficient
+but not necessary. The lattice quotient may have torsion.
+In (37), the base must be the appropriate open incidence
+stratum; substituting the closed intersection changes the claim.
+\end{proposition}
+
+\begin{proof}
+This is the homotopy exact sequence of the torus fibration.
+Pull a normal line back to a representative sphere and
+trivialize over its hemispheres. Its equatorial clutching
+function has degree its first Chern number. Lifting that
+equator gives the same integer as the connecting map.
+Taking the product gives all coordinates of \(\partial\).
+
+For \(\mathcal O_{\mathbb P^1}(1)\) the connecting map is
+multiplication by one. For a trivial line over \(\mathbb P^1\)
+it is zero although \(\pi_2(\mathbb P^1)=\mathbb Z\).
+A conic in \(\mathbb P^2\) has normal degree four, so its
+circle-bundle group is \(\mathbb Z/4\), exhibiting torsion.
+
+For the coordinate axes, the first component's open
+stratum is \(\mathbb C^*\). Its punctured normal tube inside
+the open complement has group \(\mathbb Z^2\), mapping to
+\(\pi_1(\mathbb C^*)=\mathbb Z\) with rank-one kernel.
+Replacing the base by the closed axis \(\mathbb C\) gives
+zero target and rank-two kernel. The proposed
+sequence cannot describe both bases.
+
+Grothendieck introduces (37) on fol. 66 of cote 149. On the verso he explicitly asks about the map from \(\pi_2\) of the base to \(\pi_1\) of the fibre, and draws the exact-sequence comparison. The following fol. 67 starts by recalling (37) and displays diagram (38). Thus the manuscript itself raises the boundary-map issue. Each normal circle and its equatorial clutching function are oriented consistently in the Chern-number calculation above.
+\end{proof}
+
+\noindent\textit{Source.} Stated in Allen Hatcher, \emph{Algebraic Topology} (2002), \S{}4.2, Theorem 4.41 specialized to the product of normal circle bundles; its sphere-lifting boundary is the clutching degree in each coordinate. Check in the integration pass: targeted proof check.
+
+\begin{proposition}[What the coarse maquette forgets]
+\label{proposition-p4e}
+Let \(X\) be a smooth complex manifold or smooth analytic Deligne--Mumford stack, \(D\) a normal-crossings divisor, \(U=X\setminus D\), and \(\mathcal E\) the exit-path infinity-category for the incidence stratification. A normal-crossings pair is good if its connected open strata are aspherical and the full lattice of local normal meridians injects into the fundamental group of the open complement at each boundary point. Let \(L=\partial X^{\log}\) be the boundary of the real oriented blow-up, \(U_\infty\) its collared boundary end, and \(\Delta_D\) the coarse dual complex built from normalized branch intersections. The coarse dual complex does not determine the homotopy type of \(U_\infty\), even among good smooth projective SNC pairs. It forgets both the topology of the normalized strata and the angular normal-bundle data. Conversely, homeomorphic links of analytic compactifications need not determine the same coarse dual homotopy type.
+\end{proposition}
+
+\begin{proof}
+For the first assertion within the good projective category, fix an elliptic curve \(B\) and a point \(p\in B\). For a smooth projective curve \(C_g\) of genus \(g\ge1\), take
+\[X_g=C_g\times B,\qquad D_g=C_g\times\{p\},
+ \qquad U_g=C_g\times(B\setminus\{p\}).\]
+The open strata are \(U_g\) and \(D_g\). Both are aspherical: a positive-genus closed curve is aspherical, and a punctured elliptic curve retracts onto a wedge of two circles. The unique local meridian maps to the puncture loop in
+\(\pi_1(B\setminus\{p\})=F_2\). This loop is the commutator of a free basis, hence nontrivial and of infinite order. Its cyclic subgroup injects, so the pair is good. Its boundary has one smooth component and therefore \(\Delta_{D_g}\) is a point. The normal line bundle is the fixed tangent line \(T_pB\) over \(C_g\), so
+\[L_g\cong C_g\times S^1.\]
+For \(g=1\) and \(g=2\) these links have first Betti numbers \(3\) and \(5\), respectively, and cannot be homotopy equivalent. Thus even a one-point maquette loses essential information in the good projective setting.
+
+Normal-bundle information can be isolated while fixing the boundary's own homotopy type. In \(\mathbb P^2\), take first a line and then a smooth conic. Both boundary curves are isomorphic to \(\mathbb P^1\), and both coarse dual complexes are points. For a degree-\(d\) plane divisor, the normal line bundle has degree its self-intersection \(d^2\); therefore the two normal bundles here are \(\mathcal O_{\mathbb P^1}(1)\) and \(\mathcal O_{\mathbb P^1}(4)\). The link is their unit circle bundle. In the homotopy exact sequence
+\[\pi_2(S^2)=\mathbb Z\longrightarrow\pi_1(S^1)=\mathbb Z
+ \longrightarrow\pi_1(L)\longrightarrow0,\]
+the first map is multiplication by the Euler number. The two link fundamental groups are consequently trivial and \(\mathbb Z/4\). More precisely the first link is \(S^3\) and the second a lens space \(L(4,1)\), up to the convention for orientation. The elementary integer cokernel calculation is included in \texttt{boundary\_checks.py}. These plane-curve pairs are being used to isolate normal data; no goodness claim about them is needed.
+
+The diagrams in AS 00VH retain exactly the kinds of information discarded in these examples: the homotopy types of the normalized flag components, their angular torus bundles and characteristic classes, the gluing and monodromy maps, the higher coherence of those maps, and stack inertia. Replacing every value by its component label gives the coarse realization and forgets this data. Hence there is no reconstruction of the full link from that realization alone, even when the crossing category happens to be an ordinary category. For the converse use Serre's analytic identification as written by Loray--Touzet--Voronin, equation (1.2). In its elliptic ruled-surface model the boundary is the smooth infinity section; its constant-translation transition functions in the affine fibre have derivative one at infinity, so its normal line is trivial. Its link is \(T^3\) and its dual complex is a point. Compactify the same analytic torus by \(\mathbf P^1\times\mathbf P^1\). Its four boundary curves form a square, giving the circle as dual complex. Polar torus coordinates identify its oriented real blow-up with a two-torus times a closed square. Its boundary is again \(T^3\). The analytic identification can be transcendental. The invariance for algebraic or bimeromorphically identified opens under its own hypotheses is the separate unit AS 02KM.
+\end{proof}
+
+\noindent\textit{Source.} From ``Exit categories, meridian lattices, and boundary reconstruction A proof and counterexample audit of the...'', sections/boundary.tex, P4e (line 318). Check in the integration pass: targeted proof check.
+
+\begin{theorem}[Birational morphisms between good projective pairs]
+\label{theorem-p3c-morphism}
+Over the complex numbers, a normal-crossings pair is good if its connected open strata are aspherical and the full lattice of local normal meridians injects into the fundamental group of the open complement at each boundary point. Let \(f:(Y,E)\to(X,D)\) be a proper birational morphism of smooth
+projective varieties with reduced SNC boundaries, inducing the
+specified identity on \(U=Y\setminus E=X\setminus D\). If both pairs
+are good, then \(f\) is logarithmically etale and toroidal. Moreover
+\[K_Y+E=f^*(K_X+D).\]
+This asserts toroidality of the morphism, not a factorization of
+it solely by smooth stratal blow-ups. The conclusion already follows from \(K_Y+E\) being nef over \(X\). Goodness of either pair may be replaced by this one numerical condition.
 \end{theorem}
 
-
 \begin{proof}
-For \(\alpha\in\mu_N\), write \(y=\alpha^q\) and \(\beta=\alpha^D\). This identifies \(\mu_N\) with \(\mu_D\times\mu_q\). The polynomial \(E\) equals one for \(\beta=1\) and zero otherwise. Consequently \(H(\alpha)=1\) when \(\beta=1\). Otherwise
-\[H(\alpha)=\sum_{j=0}^{M-1}P_j(y)\beta^j.\]
-The minimal polynomial of \(\beta\) over \(\mathbb F_2\) has degree \(\operatorname{ord}_q(2)>M\). No nonzero polynomial of degree at most \(M-1\) with coefficients in \(\mathbb F_2\) can vanish there. Hence \(H(\alpha)=0\) if and only if all the tests vanish. The balanced fibers give \(KS\) roots. Their two coordinates have orders \(D\) and \(q\), so each root has order \(N\).
+The natural logarithmic differential map
+\[f^*\Omega_X^1(\log D)\longrightarrow\Omega_Y^1(\log E)\]
+is defined everywhere. Indeed, in boundary coordinates each
+\(f^*x_i\) is a unit times a monomial in the local equations of
+\(E\), so its logarithmic differential has only logarithmic poles.
+It is an isomorphism on \(U\). Its determinant has an effective
+divisor \(A\), and
+\[K_Y+E=f^*(K_X+D)+A.\]
+At the generic point of every nonexceptional prime divisor a
+proper birational morphism between smooth varieties is an
+isomorphism. Thus \(A\) is \(f\)-exceptional. Proposition
+\ref{varieties-additions-proposition-p3c-mori} makes \(K_Y+E\) nef, so \(A\) is \(f\)-nef. The
+negativity lemma applied to \(-A\) gives \(-A\geq0\), because
+\(f_*(-A)=0\). With \(A\geq0\) this gives \(A=0\). We use the sign
+convention of [KollarMori1998, Lemma~3.39], also stated
+in [Xu2025, Lemma~1.73, author version p.~51].
+The determinant has no zero, so the logarithmic differential
+map is an isomorphism everywhere.
 
-Since \(N\) is odd, \(B\) is squarefree. Thus \(\mathbb F_2[X]/(B,H)\) is a product of finite separable fields, proving the finite étale assertion. In characteristic two \(T'=B^2\). At a common root \(\alpha\) of \(H\) and \(B\), the summands \(H^4\) and \(XB^2\) have vanishing orders at least four and exactly two. Their sum therefore has order exactly two. A root of \(T\) outside \(B=0\) has nonzero derivative. This also proves
-\[\gcd(T,T')=\gcd(H,B)^2.\]
-Frobenius acts on a primitive \(N\)th root by squaring, with orbit length \(L\). Each \(\operatorname{ord}_{\ell_i}(2)\) divides \((\ell_i-1)/2\), and the tag order divides \(q-1\); hence their lcm divides \(K\).
+Here is the local chart implication, in addition to the abstract
+criterion [Kato1989, Proposition~3.12 and Theorem~3.5].
+Let \(x_1,\ldots,x_r\) be the target boundary coordinates and
+\(y_1,\ldots,y_s\) the source boundary coordinates at the points
+in question. Write
+\[f^*x_i=u_i\prod_{j=1}^s y_j^{a_{ij}},
+ \qquad i=1,\ldots,r,\]
+with units \(u_i\), and write \(g_\ell=f^*x_\ell\) for the remaining
+ordinary coordinates. In logarithmic bases, at the source
+point the derivative has block form
+\(\left(\begin{smallmatrix}A&B\\0&C\end{smallmatrix}\right)\),
+where \(A=(a_{ij})\) has \(s\) columns. Invertibility forces
+\(\operatorname{rank}A=s\leq r\). Choose \(s\) pivot rows \(I\)
+whose matrix \(A_I\) has nonzero determinant. Locally analytically
+take logarithms of their units and put
+\[z_j=y_j\exp\bigl((A_I^{-1}\log u_I)_j\bigr).\]
+Then the pivot target coordinates are pure monomials in the
+\(z_j\); every other boundary coordinate is a monomial times a
+unit \(h_i\). Row elimination in the same logarithmic Jacobian
+shows that
+\[z_1,\ldots,z_s,\quad h_i\ (i\notin I),\quad
+ g_{r+1},\ldots,g_n\]
+are ordinary local coordinates, with the \(h_i\) regarded as
+invertible coordinates near their nonzero values. Algebraically
+one obtains the same change after adjoining finitely many
+roots of units, which is etale in characteristic zero.
 
-For completeness, all searches have deterministic polynomial bit cost. The prime number theorem in the fixed progression \(1\pmod8\) bounds the first \(n\) eligible primes by \(O(n\log(n+2))\). A sieve with successively doubled bounds finds them. At most \(M(M+1)/2\) distinct odd primes divide \(\prod_{j=1}^M(2^j-1)\): the product has fewer than that many binary digits. Testing the first \(M\) powers of two at a polynomial number of small prime candidates therefore finds an eligible \(q\), with polynomial numerical size. Orders at these small primes are computed by repeated multiplication, and \(L\) by gcd and lcm.
-
-Let \(\ell_{\max}=\max_i\ell_i\). Expanding an individual clause uses at most \((1+\ell_{\max})^3\) terms. The \(q\)-term selector increases the total number of terms only by another polynomial factor. Exponents in \(g\) are less than \(D(M+3q)\); in \(H\) and \(T\) they still have \(O(\log D+\log(M+q))\) bits. Frobenius fourth powers merely multiply exponents by four. Combining coincident exponents is polynomial-time sorting and parity addition. Finally \(N\), \(K\), and \(L\) all have \(O(\log N)\) bits, though their numerical values can be exponential.
+Consequently the chart is induced by
+\(\mathbb N^r\to\mathbb N^s\oplus\mathbb Z^{r-s}\), with the nonpivot
+units supplying the last generators. Its group matrix has
+determinant \(\pm\det A_I\), hence finite kernel and cokernel
+of invertible order, and the map to the associated monoid
+base change is ordinarily etale in the displayed coordinates.
+Kato's chart criterion gives logarithmic etaleness. These
+are exactly etale-local toroidal monomial charts, establishing
+toroidality rather than merely vanishing relative differentials. The logarithmic Jacobian is effective and exceptional for any such morphism. For a contracted curve its intersection with \(A\) equals its intersection with \(K_Y+E\). Thus the relative negativity lemma gives \(A=0\) directly under the stated relative nefness hypothesis. The logarithmic chart computation in the proof is independent of goodness.
 \end{proof}
 
-\begin{theorem}[A prime-to-p finite encoding of witness counts]
-\label{theorem-thm-ff-unit}
-Here \(\mathbb F_p\) is the prime field. A sparse polynomial is given by its nonzero coefficient/exponent pairs, with coordinate labels and exponents encoded in binary; sparse-bit cost is measured in this written input length. For a homogeneous ideal \(K\subset S=\mathbb F_p[x_0,\ldots,x_N]\), its saturation is \(K^{\mathrm{sat}}=\{f\in S:(x_0,\ldots,x_N)^m f\subseteq K\text{ for some }m\ge0\}\). A geometrically integral quotient means that \(S/I\) remains an integral domain after algebraic closure of the coefficient field. Coordinate-content division is accepted only when the divided coordinate is proved to be a non-zero-divisor modulo \(I\).In the retained unit-normalized finite-field encoding, \(S\) is the Boolean satisfying-assignment count, \(N\) is the positive product of the selected variable and tag primes and is coprime to \(p\), \(B(X)=X^N-1\), and \(A\in\mathbb F_p[X]\) is the residue of the source's encoding polynomial modulo \(B\), of degree less than \(N\). Put \(L=\operatorname{ord}_N(p)\), the least positive exponent for which \(p^L\equiv1\pmod N\). The integer \(K_*\) is the source's balanced-fibre multiplicity; its prime-factor construction and the defining balanced Boolean tests for \(A\) are not included among the extracted units. A primitive \(N\)th root has multiplicative order exactly \(N\).
+\noindent\textit{Source.} Sharpens a result of ``Exit categories, meridian lattices, and boundary reconstruction A proof and counterexample audit of the...'', sections/compactifications.tex, Theorem P3c-morphism, lines 1066–1144, and Proposition P3c-Mori, lines 1025–1064. Check in the integration pass: independent re-proof.
 
-The pair \((A,B)\) has a deterministic polynomial-size sparse description for fixed \(p\). Its common roots are exactly \(K_*S\) distinct primitive \(N\)th roots, and \(A(1)=1\). Moreover \(L\mid K_*\) and \(p\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax  K_*\). The homogeneous equations
-\[V^NA(X/V)=0,\qquad X^N-V^N=0
- \quad\text{in }\mathbb P^1_{\mathbb F_p}\]
-define a finite étale scheme \(Z\) with \((K_*/L)S\) closed points, each of degree \(L\). It is empty when \(S=0\) and geometrically disconnected whenever \(K_*S>1\).
-\end{theorem}
-
+\begin{proposition}[Crepancy for rational comparisons]
+\label{proposition-p3c-crepant}
+Over the complex numbers, a normal-crossings pair is good if its connected open strata are aspherical and the full lattice of local normal meridians injects into the fundamental group of the open complement at each boundary point. Any two smooth projective good SNC completions of the same
+algebraically marked \(U\) are log-crepant: on a common smooth
+NC resolution \(p:W\to X\), \(q:W\to Y\),
+\[p^*(K_X+D)=q^*(K_Y+E).\]
+The effective logarithmic Jacobian divisors of the two
+projections are equal and are exceptional for both. The relative form only requires \(K_X+D\) and \(K_Y+E\) nef over a common base over which the birational comparison and its resolution are defined. In particular their discrepancy coefficients agree for every divisorial valuation.
+\end{proposition}
 
 \begin{proof}
-The preceding balanced-fiber calculation gives the root count and primitivity. Frobenius preserves each Boolean fiber, since \(C_a\) has coefficients in \(\mathbb F_p\). Its orbits among primitive \(a\)th roots have size \(\operatorname{ord}_a(p)\), so that order divides \((a-1)/2\). Taking their lcm proves \(L\mid K_*\). Every factor \((a-1)/2\) is \(-1\pmod p\), hence \(K_*\) is a unit modulo \(p\); so are \(L\) and \(K_*/L\).
-
-The second projective equation excludes infinity. On \(V\neq0\) the coordinate algebra is \(\mathbb F_p[X]/(A,B)\); since \(B'=NX^{N-1}\) has no common root with \(B\), this algebra is finite étale. All its geometric points have Frobenius orbit length \(L\), proving the residue-field assertion.
-
-The prime search is polynomial for fixed \(p\): the progression has fixed modulus \(4p\), and at most \(M(M+1)\log_2(p)/2\) distinct primes divide \(\prod_{j=1}^M(p^j-1)\). A polynomial number of progression candidates therefore suffices, after exclusion of the variable primes. Individual clauses and the tag product have polynomially many terms, with the latter contributing \(O(q^2)\) before cancellation. Remainder modulo \(X^N-1\) is computed simply by reducing each binary exponent modulo \(N\) and combining equal terms. Homogenization records exponent pairs \((e,N-e)\) and preserves polynomial bit size.
+Let \(B=W\setminus U\) with reduced structure. As in the preceding
+proof, the two logarithmic Jacobians give
+\[K_W+B=p^*(K_X+D)+A_p=q^*(K_Y+E)+A_q,\]
+where \(A_p,A_q\) are effective and exceptional for their respective
+projections. Put
+\(R=p^*(K_X+D)-q^*(K_Y+E)=A_q-A_p\).
+Both endpoint log canonical divisors are nef by Proposition
+\ref{varieties-additions-proposition-p3c-mori}. Thus \(-R\) is \(p\)-nef, and
+\(p_*R=p_*A_q\) is effective. The negativity lemma gives \(R\geq0\).
+Likewise \(R\) is \(q\)-nef and \(q_*(-R)=q_*A_p\) is effective, so
+the same lemma gives \(-R\geq0\). Hence \(R=0\) and \(A_p=A_q\).
+Equality does not force this common effective divisor to vanish:
+\(W\) has not been assumed good. Contracting all of its positive
+support compatibly with both projections is precisely a gap
+which these arguments do not fill. A curve contracted by \(p\) or \(q\) is vertical over the common base. The two intersection inequalities used above thus follow already from relative nefness. For a prime divisor representing a valuation choose a common smooth dominating model carrying that divisor. Pulling back the established equality shows the equality of its discrepancies after subtracting the same canonical divisor there. The boundary on a resolution need not itself be good.
 \end{proof}
+
+\noindent\textit{Source.} Sharpens a result of ``Exit categories, meridian lattices, and boundary reconstruction A proof and counterexample audit of the...'', sections/compactifications.tex, Proposition P3c-crepant, lines 1146–1175, and P3c-Mori, lines 1025–1064. Check in the integration pass: independent re-proof.
+
+\begin{proposition}[A failed elementary flop candidate]
+\label{proposition-p3c-flop-test}
+Over the complex numbers, a normal-crossings pair is good if its connected open strata are aspherical and the full lattice of local normal meridians injects into the fundamental group of the open complement at each boundary point. Consider an ordinary Atiyah flop between smooth projective pairs,
+with exceptional curve
+\(C\cong\mathbb P^1\), normal bundle \(\mathcal O(-1)^{\oplus2}\).
+Assume locally that exactly one boundary surface contains
+\(C\), that \(C\) has square \(-1\) on that surface, and that the
+other boundary branches meet \(C\) transversely at \(n\) distinct
+points, with no additional boundary near \(C\). This construction
+cannot give a good-to-good NC comparison with a non-stratal
+forward blow-up. More generally, no ordinary threefold flop between good projective SNC completions of the same open variety is possible if just one component \(D_0\) of the source boundary contains the exceptional curve. There is no restriction on its square in \(D_0\) or on the multiplicities or locations at which the other components meet it.
+\end{proposition}
+
+\begin{proof}
+For \(n=0\), the containing open stratum contains the complete
+rational curve, contrary to asphericity and Kähler positivity.
+For \(n=1\), its punctured part is an affine line, contrary to
+Proposition~\ref{varieties-additions-proposition-p3c-mori}. In the common blow-up, the exceptional
+quadric is \(\mathbb P^1\times\mathbb P^1\). The containing boundary surface
+meets it in a ruling fibre, whereas each transverse boundary
+branch meets it in a fibre of the other ruling. After the
+flop, each of those \(n\) branches contains the new curve \(C'\).
+For \(n\ge3\) this violates normal crossings along a codimension-two
+curve. For \(n=2\), the inverse blow-up centre \(C'\) is the closure
+of the intersection stratum of the two branches, hence is
+stratal. If the target pair were good, its blow-up would
+therefore be good by Theorem~\ref{resolve-additions-theorem-p2b}. But the forward
+blow-up has centre properly inside a single boundary surface
+and is non-stratal, so is bad by Theorem~\ref{resolve-additions-theorem-p2a}. The common
+blow-up cannot be both. This excludes this precise candidate,
+without treating it as a classification of all threefold
+flops or a solution of Conjecture~[P3c-general]. Let \(c=\deg N_{C/D_0}\). Its injection as a line subbundle of \(N_{C/X}=\mathcal O(-1)^{\oplus2}\) implies \(c\le-1\), while the quotient gives \(D_0\cdot C=-2-c\). Write \(t=(D-D_0)\cdot C\ge0\), counting intersection multiplicities. Adjunction gives \(K_X\cdot C=0\). On the common blowup a fibre of the other contraction maps isomorphically to \(C\). Log crepancy, proved in the preceding proposition, gives \((K_X+D)\cdot C=0\), hence \(t=2+c\le1\). If \(t=0\), \(C\) is a complete rational curve in the open stratum of \(D_0\). If \(t=1\), deleting its unique intersection point leaves an affine line in that stratum. Both are excluded by P3c-Mori (a complete rational curve also restricts to a nonconstant affine line). This proof covers the original transverse cases as well.
+\end{proof}
+
+\noindent\textit{Source.} Sharpens a result of ``Exit categories, meridian lattices, and boundary reconstruction A proof and counterexample audit of the...'', sections/compactifications.tex, Proposition P3c-flop-test, lines 1261–1288, ordinary flop with a single square-minus-one surface and transverse branches; Proposition P3c-Mori, lines 1025–1064. Check in the integration pass: independent re-proof.
+
+\begin{example}[Adjacent injections with a full kernel]
+\label{example-p1b2}
+Let \(X\) be a smooth complex manifold or smooth analytic Deligne--Mumford stack, \(D\) a normal-crossings divisor, \(U=X\setminus D\), and \(\mathcal E\) the exit-path infinity-category for the incidence stratification. A normal-crossings pair is good if its connected open strata are aspherical and the full lattice of local normal meridians injects into the fundamental group of the open complement at each boundary point. Even when every stratum is aspherical, injectivity for all adjacent
+pairs does not imply goodness.
+\end{example}
+
+\noindent
+\textit{Argument.} Start with the axes \(A=\{x=0\},B=\{y=0\}\) in \(\mathbb C^2\).
+Blow up \(p=(0,1)\in A\), write \(E\) for the exceptional
+curve, and remove a point \(r\in E\) different from
+\(q=E\cap A'\). Use the reduced total boundary.
+The open complement remains \(U=(\mathbb C^*)^2\), and the
+boundary curve strata are
+\[A^\circ=\mathbb C\setminus\{0,1\},\quad B^\circ=\mathbb C^*,\quad
+ E^\circ=\mathbb P^1\setminus\{q,r\}=\mathbb C^* .\]
+There are two point strata. All strata are aspherical.
+The curve-to-open meridians are \(e_x,e_y,e_x\) in \(\mathbb Z^2\),
+so each is injective. At either node, each relative
+node-to-curve meridian is a nontrivial peripheral loop
+in one of these punctured curves. Its free group is
+torsion-free, so the adjacent map injects.
+At \(q\), however, the full map is
+\[\mathbb Z^2\longrightarrow\mathbb Z^2,\qquad (a,b)\longmapsto(a+b)e_x,\]
+with kernel \(\mathbb Z(1,-1)\). Individual cyclic injection
+cannot replace independence of the full lattice.
+
+\noindent\textit{Source.} From ``Exit categories, meridian lattices, and boundary reconstruction A proof and counterexample audit of the...'', sections/criterion.tex, P1b2 (line 201). Check in the integration pass: independent re-proof.
+
+\section{What was learned}
+\label{section-learned}
+
+\noindent
+For the normal torus bundle over a stratum, the homotopy boundary from its second homotopy group to the lattice of meridians records the Chern numbers of the normal lines on spheres (Proposition~\ref{proposition-p1b3}, Hatcher (2002), \S{}4.2, Theorem 4.41). A bare incidence complex suppresses this map. Even when contractible branch intersections allow the coarse dual complex to recover the divisor, the collared complement has different topology (Proposition~\ref{proposition-p4b}). Statements about the open complement therefore require a comparison of its one-type with that of the collar; the ambient compactification is a third space.
+
+\noindent
+A valuation ring maps through the reduction of a test scheme, which explains why valuation tests in Lemma~\ref{etale-lemma-surjective-monomorphism-tests} cannot discard a nilpotent ideal on their own. An Artinian thickening retains the ideal. This is the same reason the analytic comparison at the beginning must use the structure sheaves as well as local homeomorphisms.
+
+\noindent
+The chapter follows the Stacks project, al. (1971), Grothendieck (1957–1962), ``Counting satisfying assignments on smooth projective varieties, after Katz'', ``Exit categories, meridian lattices, and boundary reconstruction A proof and counterexample audit of the...'', Hatcher (2002).
 
 \bibliography{etale-additions}
 \bibliographystyle{amsalpha}

@@ -1,11 +1,8 @@
-% AI-written extension chapter, assembled by script (stacks_format_library/extensions_cut/cut_from_library.py,
-% main 84594201) from the project's results library v1 (https://kokunoyumeto.github.io/results-library/);
-% statements and proofs as the research runs wrote them. A staging draft; a cleanup by GPT-6 Astra (OpenAI),
-% ChatGPT Pro mode, follows. Original text and proofs: CC0-1.0. The Stacks project's own text is neither
-% modified nor copied here. Provenance and checks: RECORDS.jsonl beside this file.
-% The chapter builds with the Stacks project's own preamble: a symbol of the AMS fonts that the preamble does
-% not name (for instance a semidirect product) is written by its number, \mathchar\numexpr ... \symAMSb ...,
-% from the AMS symbol fonts that the Stacks class loads; script letters are written as calligraphic ones.
+% AI-written extension chapter of the AI-integrated Stacks edition, assembled by script
+% (stacks_format_library/extensions_cut/integrate_cut.py, main 84594201, Claude Opus 5.5 at effort max, 5 December 2026)
+% from the integration pass INTEGRATE_STACKS_ALGEBRAIC_GEOMETRY of GPT-6 Astra (OpenAI), ChatGPT Pro mode, over all the
+% additions of this edition (4-5 December 2026). Original text and proofs: CC0-1.0. The Stacks project's own text is
+% neither modified nor copied here. Provenance, literature and checks: RECORDS.jsonl beside this file.
 
 \input{preamble}
 
@@ -24,70 +21,19 @@
 \label{section-introduction}
 
 \noindent
-This chapter is a suggested addition beside Chapter \ref{sites-section-phantom}: results of this project's AI research runs that the project's sorting run placed beside that chapter, 4 of them, from 4 papers. Their statements and proofs are as the runs wrote them, with each paper's notation written out; a reference to a statement outside this chapter is given in brackets by the source paper's own name for it. Each result's producing model, its relation to the Stacks project and its checks are recorded in RECORDS.jsonl beside this file. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
-
-\section{Conformal surgery, algebraic reconstruction and cohomological comparison}
-\label{section-library-0735}
+This chapter is a suggested addition beside Chapter~\ref{sites-section-phantom}. It holds 4 results of this project's AI research runs. An integration pass by GPT-6 Astra (OpenAI), ChatGPT Pro mode, read all the additions of this edition on 4--5 December 2026: it merged repeats, placed each result beside the section of the Stacks project it extends, wrote its statement in the Stacks project's conventions, credited each result that the literature states to the earliest work it found, at the place, and completed proofs that had gaps. After each result: where it is from, its relation to the Stacks project, and the check the pass made. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
 
 \noindent
-Results library, Chapter 735. This chapter develops conformal surgery and categorical reconstruction alongside algebraic-cycle, étale-cohomological and descent questions from Grothendieck’s cotes66–68. The cap-energy and exact-image results (C:A2b-energy and C:A2b-image), graph-radius theorem (A:graph-radius-domain) and full-cap comparisons retain the geometric data needed for inverse constructions, continuing chapter0710 and the collar analysis of chapter0733. The algebraic sequence treats nilpotent exponential and logarithm, filtered operations, differential operators, monoid filtrations and exact criteria for transported functor structures. The cycle results compare numerical and homological equivalence in the stated fourfold classes, isolate the precise primitive-positivity criterion, and give explicit failures of tau-triviality and rational triviality on elliptic products. Further results identify the supported-cohomology obstruction to comparison, prove closed-point properness over henselian local bases, and give counterexamples for full fundamental-group specialization, Picard scheme representability, unrestricted descent and local Hurewicz. The arguments use the works cited to Ahlfors and Bers (1960), Mondello (2011), Mumford (1969), Ceresa and Collino (1983), Rond (2005), Gabber (1994), and Haine, Holzschuh and Wolf (2024), with the source’s specific dependency omissions retained in the individual records. Geometric Stacks comparisons concern Algebraic Curves, Moduli of Curves, Morphisms of Schemes, More on Morphisms, More on Morphisms of Stacks, Algebraic Spaces, Properties of Algebraic Spaces, Picard Schemes of Curves, Chow Homology and Chern Classes, Weil Cohomology Theories, Étale Cohomology and Fundamental Groups of Schemes. The remaining placements concern Commutative Algebra, Categories, Functors and Morphisms, Descent, Sites and Sheaves, Smoothing Ring Maps and The Trace Formula; tagged ingredients are distinguished from the complete results built from them.
-
-\begin{proposition}[A nondegenerate sheaf topos without points]
-\label{proposition-b-pointless}
-The order on the regular-open Boolean algebra is inclusion, and its joins are least upper bounds in that order. The notation \(\operatorname{Sh}(B)\) denotes sheaves of sets on the specified site. A geometric point is a geometric morphism from the category of sets; its inverse-image functor preserves finite limits and all colimits.
-
-Let \(B\) be the complete Boolean algebra of regular open subsets of \(\mathbb R\), where \(U\) is regular open if \(U=\operatorname{int}\overline U\). Regard \(B\) as a site whose covers of \(U\) are families with join \(U\). The Grothendieck topos \(\operatorname{Sh}(B)\) is nondegenerate and has no geometric point \(\operatorname{Set}\to\operatorname{Sh}(B)\). In particular it has no set-valued fibre functor that preserves finite limits and all colimits.
-\end{proposition}
-
-
-\begin{proof}
-Barr [BBarr1974, Introduction, p.~265] gives the construction for every complete atomless Boolean algebra. We verify all features for this explicit \(B\). Meets and joins are
-\[\bigwedge_\alpha U_\alpha=\operatorname{int}\!\bigcap_\alpha U_\alpha,
- \qquad
- \operatorname{sup}_\alpha U_\alpha=\operatorname{int}\overline{\bigcup_\alpha U_\alpha},
- \qquad \neg U=\operatorname{int}(\mathbb R\setminus U).\]
-These are regular open, and give the complete Boolean operations; finite meets distribute over arbitrary joins. Every nonempty regular open contains a nonempty bounded interval properly, so \(B\) has no atoms. It is a set and \(\emptyset\ne\mathbb R\), so its sheaf topos exists and is nondegenerate: its subterminal-object frame is \(B\).
-
-A geometric point's inverse-image functor would induce a frame homomorphism \(h:B\to\{0,1\}\), preserving arbitrary joins and finite meets. Boolean complements are consequently preserved. Put \(b=\operatorname{sup}\{U:h(U)=0\}\). Join preservation gives \(h(b)=0\), so \(a=\neg b\) is nonzero. If \(0<c<a\), either \(h(c)=0\), forcing \(c\le b\) and hence \(c=0\), or \(h(c)=1\). In the latter case \(h(\neg c)=0\), hence \(\neg c\le b\) and \(a\le c\), again a contradiction. Thus \(a\) would be an atom, which does not exist. This excludes a point. A finite-limit- and colimit-preserving functor from a Grothendieck topos to sets has the right adjoint required for a geometric point, and the same subterminal argument directly excludes it as well. The obstruction is infinite: no finite atomless Boolean algebra exists, so no finite enumeration is presented as a certificate for this example.
-\end{proof}
-
-\section{Projective semimodules over inverse semirings}
-\label{section-library-0768}
+Illusie’s use of locally filtered colimits makes finite-presentation arguments possible even when one common global index does not exist. After passing to covers, a finite list of sections and relations is represented at a common stage. Lemma~\ref{simplicial-lemma-illusie-I-local-finite-type-approximation} applies this mechanism to a map of complexes. The free-module construction on varying bases in Lemma~\ref{simplicial-lemma-illusie-I-local-colimit-free-modules} is compatible with the same procedure [Illusie (1971)].
 
 \noindent
-Results library, Chapter 768. An inverse semiring separates additive support from the coefficient groups over each support value. Result 768.24 characterizes finite projectives by projectivity of both parts and an additional ideal-generation condition. Results 768.4 and 768.9 describe quotients that preserve projective isomorphism classes, while 768.37 gives an undecidability result even over Boolean support. The constructions use Faul, Goswami, Joubert and Manuell on inverse semirings, Clifford on inverse monoids, and Bokut’s finite-presentation construction. The labelled-poset classifications in 768.17, 768.22 and 768.45 specialize the common criterion.
+The classifying property in Theorem~\ref{theorem-cat-i6} includes identifications of specified sorts with pullbacks of objects in the base topos. Retaining these identifications gives the relative universal property [``Grothendieck's EGA Drafts and Letters [0.6em] Discrete formal smoothness, Cohen factorizations, regular...'']. The regular-open Boolean site in Proposition~\ref{proposition-b-pointless} exhibits a nondegenerate sheaf topos with no geometric points. A putative point would give a completely prime choice of regular opens, ruled out by atomlessness and arbitrary joins [Barr (1974), ``Grothendieck's conformal surgery, thesis questions, and algebra Verification of cotes 66, 67, and 68''].
 
-\begin{proposition}[Zero adjunction in a topos]
-\label{proposition-prop-internalzero}
-For a commutative semiring object \(A\) in a topos, the coproduct \(A\amalg1\)
-carries zero adjunction, naturally in \(A\). It has amplitude map to \(A\) and
-support map to \(1\amalg1\), and it commutes with every geometric
-inverse-image functor. For a sheaf \(\mathcal A\) on a space,
-\[(\mathcal A\amalg1)(U)
- \cong\coprod_{V\in\operatorname{Clop}(U)}\mathcal A(V).\]
-On nonempty connected \(U\) this is \(\mathcal A(U)_0\).
-\end{proposition}
-
-
-\begin{proof}
-A topos is extensive, so products distribute over the indicated
-coproducts. Define the operations on each summand: the old operations on
-old inputs, the new point as additive identity, and as multiplicative
-absorber. Every axiom follows on these summands. The two maps are
-specified by sending the new point to old zero or recording its summand.
-An inverse-image functor preserves finite limits and coproducts, so
-preserves this construction. A section of the coproduct sheaf chooses a
-locally constant summand, hence a clopen old-support subset \(V\), and a
-section on \(V\); this description is reversible. A nonempty connected open
-has just two such choices. On the empty open the sheaf has one section,
-so that qualification is necessary.
-\end{proof}
-
-\section{Henselian comparison, determinants and Grothendieck’s anabelian thesis subjects}
-\label{section-library-0709}
+\section{Sheafification}
+\label{section-beside-00w1}
 
 \noindent
-Results library, Chapter 709. This chapter collects comparison theorems and counterexamples arising from Grothendieck’s thesis subjects, with a final sequence on anabelian compactification and nodal tensors. The henselian closed-point criterion and trait comparison (C:henselian-noetherian-closedpoint-criterion and C:henselian-trait-comparison) use the finite-clopen criterion of Hall and Rydh (2023), while the finite Greenberg and piecewise constructions use Bertapelle and González-Avilés (2022) and Ferrand (2003). The determinant results give graded signs, the precise trace-splitting obstruction, and Tor-independent base change, in relation to Knudsen and Mumford (1976). The coarse and intrinsic compactification theorems (A:polycurve-coarse-compactification and A:intrinsic-anabelian-compactification) use Mochizuki (1999) and the interior reconstruction theorem of Schmidt and Stix (2016). The tensor-log and tangential reconstruction results (A:tensor-log-comparison and A:tangential-anabelian) additionally use Mochizuki (2007), Hoshi and Mochizuki (2012), and the cited June 2026 tangential-functor preprint of Hoshi, Matsumoto, and Nakayama. Primary Stacks comparisons concern More on Morphisms, More on Algebra, Morphisms of Schemes, Derived Categories of Schemes, Resolution of Surfaces, and Simplicial Methods; the tagged results are generally inputs to the broader conclusions. The chapter continues the descent and henselian themes of chapters 0699 and 0702 and leads into the further geometric and equivalence investigations of chapter 0710.
+This section stands beside Section~\ref{sites-section-sheafification} of the Stacks project.
 
 \begin{proposition}[Finite covers do not remove the uniform-partition obstruction]
 \label{proposition-b-finite-cover-partition-obstruction}
@@ -107,8 +53,9 @@ For an explicit section witnessing this, on \(\mathbb A^1_k=\operatorname{Spec}k
 Each \(e_n\) is the idempotent equal to \(1\) at \(a_n\) and \(0\) at the other primes. The image of \(z\) in \(E^\#(\mathbb A^1_k)\) has no local lift from \(D^\#\) on the specified site. No conclusion about categorical epimorphisms of sheaves of rings is asserted.
 \end{proposition}
 
-
 \begin{proof}
+For the coefficient model, two partitions admit a common finite affine stratification: intersect their pieces and subdivide any resulting locally closed pieces into finitely many disjoint affine locally closed pieces. Restrictions of a regular function on a reduced stratum to all points detect zero, hence all refinement maps are injective. Every piecewise regular function admits a piecewise inverse, taking zero on its zero locus and the reciprocal on its complement, after finite affine refinement. Thus \(T(B)\) is absolutely flat. Its map to the residue field at any original prime is obtained by evaluation of the piece containing the prime and is onto: a residue fraction can be represented on its denominator's principal open inside the closure of the prime and extended by zero to complementary strata. For the universal property, in an absolutely flat target \(C\) the inverse image of each constructible stratum under \(\operatorname{Spec}C\to\operatorname{Spec}B\) is clopen (every principal open of \(C\) is clopen). The restricted map on each inverse-image piece factors through the reduced locally closed stratum, since the target piece has reduced coordinate ring. This extends \(B\to C\) to its piecewise functions, compatibly over refinements. Uniqueness follows because characteristic idempotents of basic principal opens are \(f f^{[-1]}\), and on principal affine refinements a regular function is given by a fraction whose denominator is invertible on its piece. This justifies the coefficient interpretation used below.
+
 Finite surjective maps compose and remain finite surjective under base
 change and reduction, so these maps form a pretopology. A finite
 jointly surjective family can be replaced by its disjoint union.
@@ -150,7 +97,7 @@ its residue equals \(1\), a contradiction. This proves the claim.
 For completeness we pass from this pointwise claim to the precise
 sheaf-theoretic conclusion. A section of an associated sheaf locally
 comes from the presheaf; this follows from the plus construction,
-[BStacks, Lemma~7.10.8 and Theorem~7.10.10]. If the image of \(z\)
+Stacks, Tags 00W9, 00WB and 00WK. If the image of \(z\)
 in \(E^\#(\mathbb A^1_k)\) had a local lift to \(D^\#\), refining that
 cover and composing covers would produce one finite surjective
 \(f:Y\to\mathbb A^1_k\) and \(d\in D(Y)\) whose image is \(f^*z\) in
@@ -158,17 +105,46 @@ cover and composing covers would produce one finite surjective
 hold already in \(E(Y)\), contradicting the claim. Thus the morphism
 is not locally surjective. This is equivalent to failure of
 surjectivity for sheaves of sets, by
-[BStacks, Definition~7.11.1 and Lemma~7.11.2], and to failure of
+Stacks, Tags 00WM and 00WN, and to failure of
 epimorphy for sheaves of abelian groups. The latter can also be seen
 from the nonzero associated-sheaf cokernel: the class of \(z\) cannot
 vanish locally, precisely by the same argument.
 \end{proof}
 
-\section{Accessible categories and the relative classifying topos}
-\label{section-library-0702}
+\noindent\textit{Source.} From ``Grothendieck's conformal surgery, thesis questions, and algebra Verification of cotes 66, 67, and 68'', RESEARCH\_SA22/notes/C\_Greenberg\_finite\_uniform\_fragment.tex, B:finite-cover-partition-obstruction (line 175). Check in the integration pass: targeted proof check.
+
+\section{Topoi}
+\label{section-beside-00x9}
 
 \noindent
-Results library, Chapter 702. This chapter collects foundational results and counterexamples in commutative algebra, relative geometry, accessible categories, formal groupoids, and crystalline comparison. Its categorical core identifies accessible categories through presentable generators and Ind reconstruction (I1 and I5), proves the functor-extension criterion (I12), and constructs the relative classifying topos (I6) using the geometric-logic framework of Makkai and Reyes (1977). Using Raynaud (1967) and Hall and Rydh (2019), the geometric results distinguish fieldwise classification from descent over an arbitrary base, while the formal-category results relate conormal coalgebras, Lie algebroids, and connections. The final analytic results recover nuclear determinant and trace identities from Grothendieck’s Fredholm theory (1956), retaining counterexamples to insufficient continuity arguments. The chapter develops material organized in the Stacks chapters Categories, Commutative Algebra, More on Algebra, Local Cohomology, Stacks, and More on Morphisms. Its algebraic examples are developed further in chapters 0727 and 0761, its degree-zero and stalk corrections in chapters 0773 and 0774, and its trace identities in chapters 0703 and 0777.
+This section stands beside Section~\ref{sites-section-topoi} of the Stacks project.
+
+\begin{proposition}[Zero adjunction in a topos]
+\label{proposition-prop-internalzero}
+For a commutative semiring object \(A\) in a topos, the coproduct \(A\amalg1\)
+carries zero adjunction, naturally in \(A\). It has amplitude map to \(A\) and
+support map to \(1\amalg1\), and it commutes with every geometric
+inverse-image functor. For a sheaf \(\mathcal A\) on a space,
+\[(\mathcal A\amalg1)(U)
+ \cong\coprod_{V\in\operatorname{Clop}(U)}\mathcal A(V).\]
+On nonempty connected \(U\) this is \(\mathcal A(U)_0\).
+\end{proposition}
+
+\begin{proof}
+A topos is extensive, so products distribute over the indicated
+coproducts. Define the operations on each summand: the old operations on
+old inputs, the new point as additive identity, and as multiplicative
+absorber. Every axiom follows on these summands. The two maps are
+specified by sending the new point to old zero or recording its summand.
+An inverse-image functor preserves finite limits and coproducts, so
+preserves this construction. A section of the coproduct sheaf chooses a
+locally constant summand, hence a clopen old-support subset \(V\), and a
+section on \(V\); this description is reversible. A nonempty connected open
+has just two such choices. On the empty open the sheaf has one section,
+so that qualification is necessary.The amplitude map sends the extra summand to the old additive zero. The support map uses the Boolean semiring structure on \(1\amalg1\) and takes every old section, including the old zero, to its true summand. This makes preservation of sums and products valid even when an old sum or product equals the old zero.
+\end{proof}
+
+\noindent\textit{Source.} From ``Projective semimodules over inverse semirings, after Faul, Goswami, Joubert and Manuell'', workbench/papers/paper1/further\_foundations.tex, prop:internalzero (line 273). Check in the integration pass: independent re-proof.
 
 \begin{theorem}[The relative classifying topos with prescribed underlying sorts]
 \label{theorem-cat-i6}
@@ -187,7 +163,6 @@ This includes small finite-limit theories.
 Here \(I\) is the set indexing the specified sorts, \(M_i\) is the interpretation of the \(i\)th specified sort, and \(g^*\) is the inverse-image functor of the geometric morphism \(g\). The topos \(\mathbf B_I\) classifies \(I\)-indexed families of objects, equivalently models of the empty \(I\)-sorted geometric theory. The morphisms \(b\) and \(e\) classify \((b_i)_{i\in I}\) and \((E_i)_{i\in I}\), respectively; the product displayed is a 2-pullback in the 2-category of Grothendieck topoi and geometric morphisms.
 \end{theorem}
 
-
 \begin{proof}
 Choose a small generating full subcategory \(C\) of \(X\), enlarge it to
 contain every \(E_i\), and close it under finite limits. This remains
@@ -201,14 +176,14 @@ family \((c_a\to c)_a\):
 Its models in \(Y\) are exactly the left exact \(J\)-continuous functors
 \(C\to Y\), equivalently geometric morphisms \(Y\to X\).
 This identification, including morphisms, is the site-classification
-result in Makkai--Reyes~[catMakkaiReyes1977, Propositions 9.1.4--9.1.5].
+result in Makkai--Reyes, Propositions 9.1.4--9.1.5.
 
 Form the disjoint union of the signatures and axioms of \(T_C\) and
 \(T\). For every \(i\), add two function symbols
 \(u_i:M_i\to F(E_i)\) and \(v_i:F(E_i)\to M_i\), with equations
 \(v_i u_i=1\) and \(u_i v_i=1\). These are geometric axioms, so the
 resulting small geometric theory \(T'\) has a classifying topos by
-[catMakkaiReyes1977, Theorem 9.1.1]. Define
+Makkai--Reyes, Theorem 9.1.1. Define
 \(X[T;E]=\operatorname{Set}[T']\). Its universal \(T_C\)-model gives
 its morphism to \(X\).
 
@@ -226,6 +201,43 @@ universal property. A finite-limit theory is geometric by expressing
 its specified limits as existence-and-uniqueness axioms, so it is
 included.
 \end{proof}
+
+\noindent\textit{Source.} From ``Grothendieck's EGA Drafts and Letters [0.6em] Discrete formal smoothness, Cohen factorizations, regular...'', RESEARCH\_SA23/sections/category\_I.tex, cat:I6 (line 555). Check in the integration pass: targeted proof check.
+
+\section{Points}
+\label{section-beside-00y3}
+
+\noindent
+This section stands beside Section~\ref{sites-section-points} of the Stacks project.
+
+\begin{proposition}[A nondegenerate sheaf topos without points]
+\label{proposition-b-pointless}
+The order on the regular-open Boolean algebra is inclusion, and its joins are least upper bounds in that order. The notation \(\operatorname{Sh}(B)\) denotes sheaves of sets on the specified site. A geometric point is a geometric morphism from the category of sets; its inverse-image functor preserves finite limits and all colimits.
+
+Let \(B\) be the complete Boolean algebra of regular open subsets of \(\mathbb R\), where \(U\) is regular open if \(U=\operatorname{int}\overline U\). Regard \(B\) as a site whose covers of \(U\) are families with join \(U\). The Grothendieck topos \(\operatorname{Sh}(B)\) is nondegenerate and has no geometric point \(\operatorname{Set}\to\operatorname{Sh}(B)\). In particular it has no set-valued fibre functor that preserves finite limits and all colimits.
+\end{proposition}
+
+\begin{proof}
+Barr (Introduction, p. 265) gives the construction for every complete atomless Boolean algebra. We verify all features for this explicit \(B\). Meets and joins are
+\[\bigwedge_\alpha U_\alpha=\operatorname{int}\!\bigcap_\alpha U_\alpha,
+ \qquad
+ \operatorname{sup}_\alpha U_\alpha=\operatorname{int}\overline{\bigcup_\alpha U_\alpha},
+ \qquad \neg U=\operatorname{int}(\mathbb R\setminus U).\]
+These are regular open, and give the complete Boolean operations; finite meets distribute over arbitrary joins. Every nonempty regular open contains a nonempty bounded interval properly, so \(B\) has no atoms. It is a set and \(\emptyset\ne\mathbb R\), so its sheaf topos exists and is nondegenerate: its subterminal-object frame is \(B\).
+
+A geometric point's inverse-image functor would induce a frame homomorphism \(h:B\to\{0,1\}\), preserving arbitrary joins and finite meets. Boolean complements are consequently preserved. Put \(b=\operatorname{sup}\{U:h(U)=0\}\). Join preservation gives \(h(b)=0\), so \(a=\neg b\) is nonzero. If \(0<c<a\), either \(h(c)=0\), forcing \(c\le b\) and hence \(c=0\), or \(h(c)=1\). In the latter case \(h(\neg c)=0\), hence \(\neg c\le b\) and \(a\le c\), again a contradiction. Thus \(a\) would be an atom, which does not exist. This excludes a point. A finite-limit- and colimit-preserving functor from a Grothendieck topos to sets has the right adjoint required for a geometric point, and the same subterminal argument directly excludes it as well. The obstruction is infinite: no finite atomless Boolean algebra exists, so no finite enumeration is presented as a certificate for this example.
+\end{proof}
+
+\noindent\textit{Source.} Stated in Michael Barr, \emph{Toposes without points} (1974), Introduction, p. 265: the join site of a complete Boolean algebra has points exactly at its atoms; applied to RO(\ensuremath{\mathbf{R}}). Check in the integration pass: used and rechecked in this run.
+
+\section{What was learned}
+\label{section-learned}
+
+\noindent
+A finite covering argument can supply a common index for finitely many equations. It cannot impose a uniform partition on an unbounded collection of local choices. The point-free example likewise requires deciding a covering statement by the site axioms directly because ordinary pointwise tests are unavailable.
+
+\noindent
+The chapter follows the Stacks project, Illusie (1971), Barr (1974), ``Grothendieck's conformal surgery, thesis questions, and algebra Verification of cotes 66, 67, and 68'', ``Grothendieck's EGA Drafts and Letters [0.6em] Discrete formal smoothness, Cohen factorizations, regular...''.
 
 \bibliography{sites-additions}
 \bibliographystyle{amsalpha}
