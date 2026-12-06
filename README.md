@@ -59,7 +59,7 @@ beside Crystalline Cohomology. Errors in the Stacks text found on the way are pr
 
 ## The integration of our algebraic geometry (in progress, since 5 December 2026)
 
-A pass now takes every result of our algebraic-geometry work into the format of the Stacks project: each result decided, restated in the Stacks project's terms, proved, and credited to the literature first, with errors corrected on the way. State at checkpoint 26 (6 December 2026): 15,444 of the 18,063 decisions of the inventory made; 486 library chapters and 12 chapters from the research runs completed. Its rows and records: [`integration/algebraic-geometry/`](integration/algebraic-geometry/README.md).
+A pass now takes every result of our algebraic-geometry work into the format of the Stacks project: each result decided, restated in the Stacks project's terms, proved, and credited to the literature first, with errors corrected on the way. State at checkpoint 35 (6 December 2026): all 18,063 decisions of the inventory made and all 641 source chapters complete (13,973 results kept, 1,743 merged into the same result elsewhere, 133 dropped as not results, 2,080 outside the subject, 1,340 kept as background); of the kept results, 1,044 are credited to a published work that states them, 364 refine one, and 12,565 were not found stated in the literature searched (recorded as ours); 1,136 gaps in the earlier proofs closed and 151 open; each of the 85 chapters of the outline has its exposition. Its rows and records: [`integration/algebraic-geometry/`](integration/algebraic-geometry/README.md).
 
 ## Tags of the additions (since 1 December 2026)
 

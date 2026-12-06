@@ -1,5 +1,53 @@
 # Decisions on scope, sources and verification
 
+## 6 December 2026 — Arbitrary-vertical paths, coefficient range and arithmetic replay
+
+The full-category linear enrichment in E:PATHS:C.9 is now proved. The pointed version E:PATHS:C.10 has coherent smash composition after realization and strictly pointed final-padding stages. The pairing on every other prescribed ind-stage transition remains open. E:RESIDUE:E.6 proves the localization comparison on every relative poset through four objects and every height-two poset. The general comparison of higher mapping spaces remains open.
+
+The matched binary-core theorem holds over every field of characteristic different from two. For the six-element regular example the characteristic-two exception has one-dimensional second cohomology. A normalized cocycle has square one on [g|g|g|g]. The exact witness is retained beside the modular bar computations.
+
+Two fresh recordings from the released PARI/GP 2.19.1 execute the exact November program. All arithmetic output agrees between runs. Their CPU times are 33 and 10 milliseconds. The historical stdout remains a separate provenance question.
+
+## 6 December 2026 — Historical 103-page FLAGGED 149 PDF recovered
+
+The original repository deposit was recovered after the checkpoint 34 cut. The 918,735 bytes match the archived SHA-256 78573a4209de5389a19439167bb97dc8a0e77dffb84d1afba8bf25bc8512b5d1 and the repository blob 35b4544d685cc46596fd770585c108cd7968fec2. The PDF reports 103 pages and its creation time as 13 November 2026 at 00:12:51 CET.
+
+The separately reconstructed 104-page edition remains associated with its two reproducible XeLaTeX builds. Both editions and their digests are recorded in rows/certificates/flagged-149-typesetting/verification.json. The numbered book archive contains that certificate.
+
+## 6 December 2026 — Reconstructed typeset copy of FLAGGED 149
+
+XeLaTeX, BibTeX and the final cross-reference passes now compile the complete recovered TeX, without edits to its source. The reconstruction has 104 pages, 21 PDF bookmarks and a complete bibliography. It was visually checked at the beginning, middle and end. Both Drive files (12sw5-FSv7ScBqE3V3HFYsETvMMVTTnTC and 1g1dznmTjBBMsHlEaNKI-_YYXgOrAiU4M) match the local 681,727 bytes and SHA-256 d4bfe4e5d6b47e4db4c7d7122e13cc076b87d027f9516f5a4a4a7bdae1d9948c. At the time of this rebuild the historical 103-page LuaLaTeX PDF was still being sought. Its subsequent exact recovery is documented above.
+
+## 6 December 2026 — Wording review before checkpoint 33
+
+The comparison of original proof prose with the current edition flagged 3,230 library-unit passages, 13 run passages, 90 index passages and 4,287 first-pass passages. The test looks for runs of overlapping twelve-token windows containing at least 36 prose words. It identifies candidates for reading. Equations are represented by placeholders, and the base edition permits some existing proofs to be carried forward. At this checkpoint the individual comparison remains incomplete. The retained dependency graph on 13,973 items and 19,422 inter-item prerequisites is acyclic.
+
+## 6 December 2026 — Working files after checkpoint 32
+
+The 20:40 CET checker was delayed during the execution-host outage. Its 20:50 rerun passed. The 20:55:45 CET freeze was separately checked and posted as private Google Drive files 1ZOsMEUovFdqoaGk6Fz0-vn6ceshk-C-c and 1QaVCSX_Ay0djVOpcppa7Pe1WWwBarIRn, both 62,626,406 bytes, SHA-256 160caa35b4c35f9634b60493afdb124f2f9a364b0a109d3f797778c8696a4da3. Both outgoing notes were independently verified. Of 3,218 distinct archive member paths, 77 certificate paths occur twice with byte-identical contents. The packaging script removes these redundant entries in subsequent snapshots.
+
+The native Drive plugin's automatic approval review declined the supplemental file Directional-precision-in-global-and-translation-purity.zip to the Algebraic Geometry base chapter reviews folder, stating that authorization for that particular derived-research payload and a trusted private destination were not established. The file is retained locally, 15,701 bytes, SHA-256 f55e6ed6861b55ad6fad7701dd407e21408e6a6992fea138bd988b87f01634f3. Later metadata inspection shows the folder and My Drive root are owner-only; the denied archive was not retransmitted. The edited chapter and subsequent mathematical checks remain available in the working edition.
+
+Before checkpoint 34, the deposited PDF had not been located; the later recovery above settles that question. Its complete deposited TeX survives. After the host restarted, the LuaHBTeX 1.18.0 format rebuilt successfully; the first document pass stopped at the absent luaotfload-main module. No reconstructed file has been substituted for the historical PDF.
+
+## 6 December 2026 — Source comparisons and readings after checkpoint 28
+
+The citation concordance identifies all 1,948 archived citation-key occurrences that the latest audit found. The historical reading receipt and a fresh inspection of an external author's text are recorded separately. In the 89-occurrence follow-up, 35 passages were reopened, 30 had an earlier source-acquisition or reading record and 24 initially had the citing manuscript alone. The register is being updated with further direct inspections and edition-specific theorem numbers. Two aliases for Isbell and Mitchell's 1973 paper now resolve to its full bibliographic entry.
+
+Comparing a common source proof across the finite-monoid classifications did not identify equal statements in the 35 groups reviewed. Eleven equivalent results in the complementary comparison, and two further identities found from recurring source labels, have been consolidated with their source locators. The first uses of the Gaussian reflection bound and of the central cube-root conclusion over the 2-adic field identify the retained versions. Each finite-field result retains its standing characteristic and field hypotheses. Elsewhere the unbounded and bounded-below derived assertions differ, as do the pro-prime-to-characteristic and mixed-prime configuration sequences.
+
+The original Kummer section and its bibliography identify the cyclotomic form of Ishii's Theorem 1.1. The independently reproducible computation of the eighteen odd residue classes at 37 accompanies the row under rows/certificates/cyclotomic-kummer-37. The local Kummer radical calculation and the generic arithmetic statement use distinct fields and quantifiers. The source for the local kernel is HENSELIAN_RADICAL_SUBFAMILY.md, lines 32–54.
+
+## Recovery and mathematical checks on 6 December 2026
+
+The three attached archives and the cumulative checkpoint 26 were restored and checked by size and SHA-256. The full earlier working archive through checkpoint 21 and the working changes through checkpoints 24 and 26 also passed their recorded SHA-256 and member CRC checks. Of the final 2,644 base inventory entries, 25 already appeared in checkpoint 26 and 2,619 were new to the cumulative decisions. Comparison of the actual statements, their hypotheses, and their proofs leaves 2,601 retained results and 43 identified duplicates in this group.
+
+The original marked elliptic assertion allowed an arbitrary chosen special fibre. The two ordinary curves over an algebraic closure of the field with five elements have distinct j-invariants 1 and 2 and isomorphic ordinary p-divisible groups. Keeping the counterexample and the refined chosen-model condition preserves both conclusions. The nilpotent lifting theorem now gives the independent square-zero deformation and the patching of both markings. The two computations of the Hesse curve’s ramification lower bound are retained with the defect-twelve example.
+
+The current open mathematical gaps are identified individually in the report. Earlier dated counts describe the files at their respective checkpoints. The source catalogue and the original proof determine when a result remains conditional or a test is only necessary. The reference keeps these limitations with their statements. As a separate source question, the mathematical Farey-path correspondence is identified in Ian Short’s *Classifying SL₂-tilings*, arXiv:1904.11900v3. A source log or original digest would identify which edition produced the historical filenames tilings.pdf and tilings.txt. For the Weil-type deformation space, the Hermitian-linear argument identifies the positive-plane domain and its normal restriction map. The supplied source bibliography, lines 10466–10470 of lib-0238/main.tex, identifies Bert van Geemen, Fourfolds of Weil type and the spinor map. The author’s v2 and the published paper confirm §4.5; the preprint’s p. 7 gives the unitary period domain and its conjugation action. The original GP output and executable for the historical 2.19.1 run would complete verification of that run. The independently checked transcripts for 2.17.2 and 2.15.4 remain available with the original GP input.
+
+For internal theorem and equation references, a paper can cite two independent results using the same lemma. That shared citation gives no implication between the two results. The revised references use the stated lemma or display in the original text, and the dependency list records its actual use. Structural identities used in the conductor-six argument precede its numerical exclusion. The general structure theorem now gives the exclusion in its own proof. The section-order audit checks that each retained item appears once and each earlier result needed within the same section precedes its application.
+
 ## Intake on 5 December 2026
 
 All three ZIPs and the prompt arrived as attachments. The package is 66,077,906 bytes, the runs archive 59,737,364 bytes, and the sources archive 72,230,462 bytes. Each ZIP was extracted once into the same directory. Verification of the extracted bytes against every size and SHA-256 in MANIFEST.tsv succeeded, covering 2,083 package members, 9,145 run members and 6,421 source members. The package also carries the manifest itself. No replacement or previous checkpoint was needed.
@@ -93,3 +141,39 @@ Chapter 0487, items 9–11, permits a connected regular finite-type base over a 
 ## Reconstruction of the Fermat quartic height certificate
 
 The original program for the 16⁶ Fermat quartic theta computation was absent from the supplied archive and the Drive filename search. We reconstructed the interval inputs, Fourier contractions and logarithm sums from the formulas. The calculation now recomputes log|T| from all 36 even theta constants and both grids of 16,777,216 values. Box averaging gives height greater than 0.01160456216. The separate Hermite estimate on the same data improves the certified lower bound to 0.01833825455. A second clean execution of the four-file reconstruction reproduced its result byte for byte. The executable, inputs generator and result are in rows/certificates/lib-0506-fermat. The independent program and the estimated height's definition are distinguished in the 0506 and new-010 rows.
+
+
+## Source equations reused in more than one mathematical setting
+
+The same printed equation number can belong to several articles or to several sections of one TeX file. A number was transported only after identifying the mathematical object, the hypotheses and the relevant formula. Definitions repeated in a later theorem are stated in the earlier argument when treating the later theorem as a prerequisite would be circular. The cubic deformation model distinguishes finiteness of the degree-zero ring over the coefficient ring from local support and from a restriction on primes. The original KTOWER cubic Massey construction uses two specified unit conditions. The quartic and quintic constructions retain the third condition where they use it.
+
+## Primary and historical witnesses
+
+The bibliography records where the mathematical argument was actually inspected. An early attribution may survive in an authoritative later author treatment when the original leaf could not be reopened. In those cases the record identifies both witnesses and the scope of each. In particular the original folios for the 1983 manuscript, Kato’s higher-dimensional local field treatment and the original Anderson locator are distinguished from available transcriptions and later mathematical treatments. Recovered original typescripts stay separate from deliverables.
+
+## Archive references giving the name of a module or result
+
+A module heading can cover several distinct results. Where its content is a definition, the statement gives the definition directly. Where an actual result is needed, the item identifies its hypotheses and the precise retained argument or outside theorem. A later application, or a theorem that uses the same constants, is not a prerequisite. This distinction fixes the direction of the trace inequality, the Fermat height comparison, the orthogonal-factor cutoff and the finite-field surface gates.
+
+
+## Original computations and section recursions recovered after checkpoint 30
+
+Two original elimination scripts and their supporting files were recovered with the historical seeds, coefficient normalization and output JSON. Independent runs gave the same bytes for both results. The 90 and 188 tests certify the selected points actually tested. The two original source copies are at (private Drive copy) and (private Drive copy)
+
+The original fixed-depth prime recursion, the finite-quotient recursion and the complete first five-primary lifting argument were recovered. Re-executing their finite checks reproduces the historical outputs. The universal fate of a single ordinary pair across all depths is a separate open question and has its own record. The first five-primary sources are at (private Drive copy) and (private Drive copy) The two original ordinary recursions are at (private Drive copy) and (private Drive copy)
+
+The original November constructor for the local norm and signature spaces was recovered inside an embedded archive. Its concrete finite-place/real-place comparison is now closed in the Hermitian theta-lift truncation record. Four distinct Lean interface assertions retain their individual source qualifications. The verified original source package is at (private Drive copy) and (private Drive copy)
+
+
+## First-pass text and long repeated wording
+
+The instructions allow retaining a first-pass text that remains readable and require newly integrated proofs to be written in the edition’s own words. The matching pass compared the retained proof against the corresponding source-inventory proof after standardizing displayed formulas. A run of 36 matching prose words flags a record for inspection. Standard definitions, formulas, and genuinely retained first-pass text require different editorial decisions from a newly integrated proof that reproduces extended source prose. An overlap count is a screening statistic, not a verdict about authorship or mathematical correctness. The pending cases and the particular mathematical rewrites are preserved in the separate editorial evidence.
+
+
+## Arithmetic sample identity and absolute scope
+
+For 11,538 cubic models, the recovered paired rational bases, two Selmer spaces and the oriented torsor representatives reproduce the historical census after removing its nine explicitly named exceptional inputs. For 4,329 marked rank-one fibres, rational addition and the finite quotient checks recover the historical marked indices. The original four-part archive remains available in two separate folders: (private Drive copy) and (private Drive copy) In the separate quartic zero–zero bucket the totals 24,226 and 24,223 differ by three models. The recovered seed points on each of 130 candidates form a single orbit under sign and translation by the marked point of order two. They do not certify a second independent point. The relevant finite inventory remains open.
+
+The equality between the fixed points of the full geometric fundamental group and cusp inertia uses the subgroup of the absolute Galois group fixing the maximal abelian extension of the CM field. The stabilizer of a cover alone does not impose that condition: an arithmetic element with nontrivial cyclotomic character acts nontrivially on inertia. The normalized open-cover result now gives the arithmetic subgroup explicitly and proves the full fixed-lift criterion from uniqueness of an invariant primitive valuation.
+
+All 65 original LM8 covering calculations are preserved together with a per-file size and SHA-256 manifest. Separate private My Drive copies are (private Drive copy) and (private Drive copy) Both 347,977-byte ZIPs have SHA-256 3967e949ea2188799ad8871a45ea87e6cf17827a62e757c6e7a531abcbf2c57a. The Drive review could not establish the sharing audience of the original backup subfolder. Both complete verified packages are at the private My Drive root.

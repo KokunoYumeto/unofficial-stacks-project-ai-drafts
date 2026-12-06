@@ -1,6 +1,6 @@
 # Four Fricke-twist Mordell–Weil sieves
 
-These checks use the original run B workbench. Download and extract its archive for the input equations and point data. The primary and recovery folders both contain a per-file SHA-256 manifest. [Primary workbench](https://drive.google.com/drive/folders/12Zs9duJ-pnpXg8tSWho1AOvGmlrtnfYP) · [Recovery workbench](https://drive.google.com/drive/folders/1fOLuB6ZA8ZW5nl1j_52o_Juf9NnL44JJ)
+These checks use the original run B workbench. Download and extract its archive for the input equations and point data. The primary and recovery folders both contain a per-file SHA-256 manifest.
 
 | Level | Twist | Coefficient moduli | Last prime | Tuples entering the last prime | Tuples surviving |
 |---|---|---|---|---:|---:|

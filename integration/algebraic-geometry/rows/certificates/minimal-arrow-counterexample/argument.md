@@ -1,0 +1,34 @@
+# A sharp arrow bound for the failure of the intermediate localization axiom
+
+In the notation of RESIDUE C.1–4,8, the least number of arrows of a finite category with pullbacks satisfying (a) and (b) at every base and failing (c) is 16. The bound holds for the stronger lower-bound assertion that (a) alone implies the intermediate ordinary and infinity-localization equivalences when the category has at most 15 arrows. The example in C.3 attains the bound with five objects. The four-isomorphism-class structural lemma used below proves that (a) suffices for (c) with at most four isomorphism classes, regardless of arrow count.
+
+## Reduction to three domain colours
+
+Fix a base S for which an intermediate comparison might fail. Keep the full subcategory of objects admitting a map to S. It has pullbacks, since the domain of a pullback maps to one of the two given domains. Its slices at these objects are the original slices, as are their weak and intrinsic arrows. Pass to a skeleton. This can only decrease the total arrow count. In the slices one can work in the subobject skeleton: arbitrary intermediate full subcategories and their weak equivalences correspond up to equivalence after passage to representatives.
+
+By C.4 all arrows are monic. Each slice is a finite meet-semilattice with terminal element, hence has a least element. Write 0 for the domain of the least subobject of S. It maps to every object of the restricted category by its position below a representative over S. Every endomorphism of an object is invertible, by finiteness and cancellation. Arrows both ways between two objects make them isomorphic. Thus existence of arrows gives a partial order on the chosen domain classes; 0 and S are its bottom and top. If n is the number of classes, the category has at least n identities, n−1 more arrows with codomain S, and n−2 additional arrows from 0 to the interior objects. For n≥2 this gives at least 3n−3 arrows. For n≥7 this exceeds 15. For n=6 equality permits no interior arrows; the subobject poset of S has height at most three. The height-three argument is elementary: a nonfibrant middle object x can fail the meet test only if 0→x is nonweak. If x→S were nonweak as well, x would be an isolated weak component. The dimension functor below contradicts (a). Hence one can send every nonfibrant middle object to S by its weak structural arrow and fix the other objects. The resulting functor is monotone and restricts to each intermediate.
+
+For n=5 there are three interior source classes, labelled in a linear extension of the domain order. Let mᵢ≥1 count the distinct subobjects of S with source of class i. For any subobject of source j, the downset under it is the subobject poset in the slice over a representative of j, by composition of monomorphisms. Therefore the number ℓᵢⱼ of class-i vertices below it is independent of which of the mⱼ vertices is chosen, for i<j. The category has at least mᵢ actual arrows from a representative of i to S, and at least ℓᵢⱼ actual arrows from i to j. These are distinct summands of the arrow count. Thus the three surplus arrows beyond 12 satisfy
+
+    ∑ᵢ(mᵢ−1) + ∑ᵢ<ⱼ ℓᵢⱼ ≤ 3.
+
+There is only one subobject of each interior representative with domain 0: it is the bottom of its slice, since any object below one of source 0 must have isomorphic source. All arrows from 0 to that representative differ by automorphisms of the source. As W contains all isomorphisms and is closed under composition, the weak flag on 0→x in the S-slice depends only on the domain colour of x. These are the only cross-copy equalities imposed in the calculation. Ignoring other possible restrictions enlarges the list and preserves the lower bound.
+
+## Exhaustion and certificates
+
+The first program chooses positive mᵢ and nonnegative ℓᵢⱼ satisfying the inequality. For each individual vertex y of colour j and each i<j it chooses exactly ℓᵢⱼ of the mᵢ earlier vertices to lie below y. It adjoins universal bottom and top, keeps transitive relations and tests for a unique greatest lower bound for every pair. On each retained order it gives every nonidentity arrow an independent weak flag except for the identified bottom flags. It rejects a flagging if any composable triple of distinct vertices has exactly two of its three arrows marked. The second program builds the candidate interior edge sets directly, then independently checks their uniform per-colour sizes and the arrow budget; it recomputes meets as intersections of principal downsets.
+
+For every principal downset ↓s the program computes the fibrant set F from the definition: x∈F if and only if for each weak u≤v≤s the arrow x∧u→x∧v is weak. A connected component C of the undirected weak graph which is order-convex and disjoint from F contradicts (a) on this downset. Indeed assign a fixed two-dimensional vector space to C and a fixed line to every other object, with identity maps between objects of equal type. On entering C use a fixed inclusion of the line, and on leaving it use a projection splitting that inclusion. The only potential composition with different endpoints of dimension two through a line is excluded by convexity. All weak arrows map to isomorphisms. After localization the objects of C cannot be isomorphic to any image of F because their image dimensions differ. Axiom (a) implies essential surjectivity, so rejects the labelling even if W was not saturated.
+
+For every remaining labelling on the whole S-slice, both programs find an actual monotone map R into its intrinsic subposet F satisfying x≤R(x) weak and sending every weak arrow to a weak arrow. They try the Cartesian product of the finite boxes {f∈F | x→f weak} and directly check every order and weak relation. The maps x→R(x) are natural since the slice skeleton is a poset. For every F⊆H⊆M/S they give weak natural transformations from the identity on H to the composite through F, and from the identity on F to the other composite. Hence the comparison is an equivalence in ordinary and infinity-categorical localization for every intermediate H. The calculation does not presume that formal paths in W exhaust all isomorphisms after localization.
+
+| Result | Count |
+|---|---:|
+| Labelled admissible five-class slice orders | 87 |
+| Weak flag assignments before two-out-of-three | 101,504 |
+| Assignments satisfying two-out-of-three | 8,217 |
+| Rejected by the dimension obstruction in some slice | 6,778 |
+| Universal coaugmentations in all remaining cases | 1,439 |
+| Undecided assignments | 0 |
+
+The 87 orders have five, six, seven or eight vertices, with respective frequencies 7, 28, 42 and 10. The two programs traverse these orders by different constructions, and each independently checks the weak structures, local obstruction and resulting coaugmentations. They run under standard Python 3 with no external packages.

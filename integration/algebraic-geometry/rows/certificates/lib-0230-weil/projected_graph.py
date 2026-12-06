@@ -7,11 +7,14 @@ would survive both operations. A disjointness result is therefore conclusive;
 a collision would make this certificate fail.
 """
 from itertools import combinations, permutations, product
+import argparse
 from collections import defaultdict
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import subprocess, numpy as np
-rng=np.random.default_rng(7320306)
+parser=argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--seed',type=int,default=7320306)
+rng=np.random.default_rng(parser.parse_args().seed)
 vectors=rng.bit_generator.random_raw((4,2,4))
 D=defaultdict(set)
 Z=defaultdict(set)

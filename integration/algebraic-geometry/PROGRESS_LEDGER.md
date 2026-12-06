@@ -1,5 +1,517 @@
 # Progress ledger
 
+## INTEGRATE_STACKS_ALGEBRAIC_GEOMETRY_ALL_checkpoint_35
+
+Checkpoint 35, 6 December 2026, 23:10:45 CET. The original Python checker records 18,063 of 18,063 inventory items and 641 of 641 complete source chapters. The complete decisions, their checks and the section placements are in the accompanying rows and ledgers.
+
+# Ledger
+
+- runs: present chapters complete 12 of 12; items decided 1567 of 1567
+- units: present chapters complete 486 of 486; items decided 9874 of 9874
+- index: present chapters complete 36 of 36; items decided 717 of 717
+- base: present chapters complete 107 of 107; items decided 5905 of 5905
+- rows: keep 13973, merge 1743, drop 133, outside 2080, background 1340; findings extracted 1159; runs' findings files read 121 of 121
+- origin of kept items: known 1044, refines 364, ours 12565
+- gaps closed 1136, open 151; items with hypotheses removed 336; base proofs rewritten 5100
+- works in LITERATURE.tsv: 3540 (own yes 625)
+- STRUCTURE.json: 85 chapters, 85 with exposition, what was learned and their date in this pass; kept items placed 13973 of 13973
+- SECOND_PASS.tsv: 133 of 133 lines
+- errors: 0
+- present chapters not started: none
+
+
+
+## 2026-12-06 23:05 CET — pre-checkpoint full-corpus check
+
+- runs: present chapters complete 12 of 12; items decided 1567 of 1567
+- units: present chapters complete 486 of 486; items decided 9874 of 9874
+- index: present chapters complete 36 of 36; items decided 717 of 717
+- base: present chapters complete 107 of 107; items decided 5905 of 5905
+- rows: keep 13973, merge 1743, drop 133, outside 2080, background 1340; findings extracted 1159; runs' findings files read 121 of 121
+- origin of kept items: known 1044, refines 364, ours 12565
+- gaps closed 1136, open 151; items with hypotheses removed 336; base proofs rewritten 5100
+- works in LITERATURE.tsv: 3539 (own yes 625)
+- STRUCTURE.json: 85 chapters, 85 with exposition, what was learned and their date in this pass; kept items placed 13973 of 13973
+- SECOND_PASS.tsv: 133 of 133 lines
+- errors: 0
+- present chapters not started: none
+
+Since checkpoint 27 the last two base chapter files became complete. All 85 reference chapter openings had already been placed at that checkpoint. Independent mathematical and citation checks continued after full inventory coverage.
+
+## 2026-12-06 22:40:45 CET — hourly full-corpus check
+
+- runs: present chapters complete 12 of 12; items decided 1567 of 1567
+- units: present chapters complete 486 of 486; items decided 9874 of 9874
+- index: present chapters complete 36 of 36; items decided 717 of 717
+- base: present chapters complete 107 of 107; items decided 5905 of 5905
+- rows: keep 13973, merge 1743, drop 133, outside 2080, background 1340; findings extracted 1159; runs' findings files read 121 of 121
+- origin of kept items: known 1044, refines 364, ours 12565
+- gaps closed 1134, open 152; items with hypotheses removed 336; base proofs rewritten 5100
+- works in LITERATURE.tsv: 3532 (own yes 623)
+- STRUCTURE.json: 85 chapters, 85 with exposition, what was learned and their date in this pass; kept items placed 13973 of 13973
+- SECOND_PASS.tsv: 133 of 133 lines
+- errors: 0
+- present chapters not started: none
+
+Since checkpoint 27 the last two base chapter files became complete. All 85 reference chapter openings had already been placed at that checkpoint. Independent mathematical and citation checks continued after full inventory coverage.
+
+## INTEGRATE_STACKS_ALGEBRAIC_GEOMETRY_ALL_checkpoint_34
+
+Checkpoint 34, 6 December 2026, 22:25:45 CET. The original Python checker records 18,063 of 18,063 inventory items and 641 of 641 complete source chapters. The complete decisions, their checks and the section placements are in the accompanying rows and ledgers.
+
+# Ledger
+
+- runs: present chapters complete 12 of 12; items decided 1567 of 1567
+- units: present chapters complete 486 of 486; items decided 9874 of 9874
+- index: present chapters complete 36 of 36; items decided 717 of 717
+- base: present chapters complete 107 of 107; items decided 5905 of 5905
+- rows: keep 13973, merge 1743, drop 133, outside 2080, background 1340; findings extracted 1159; runs' findings files read 121 of 121
+- origin of kept items: known 1040, refines 363, ours 12570
+- gaps closed 1133, open 153; items with hypotheses removed 336; base proofs rewritten 5100
+- works in LITERATURE.tsv: 3521 (own yes 623)
+- STRUCTURE.json: 85 chapters, 85 with exposition, what was learned and their date in this pass; kept items placed 13973 of 13973
+- SECOND_PASS.tsv: 133 of 133 lines
+- errors: 0
+- present chapters not started: none
+
+
+
+## 6 December 2026, 22:19 CET — full check of exact finite bounds and sphere maps
+
+- runs: present chapters complete 12 of 12; items decided 1567 of 1567
+- units: present chapters complete 486 of 486; items decided 9874 of 9874
+- index: present chapters complete 36 of 36; items decided 717 of 717
+- base: present chapters complete 107 of 107; items decided 5905 of 5905
+- rows: keep 13973, merge 1743, drop 133, outside 2080, background 1340; findings extracted 1159; runs' findings files read 121 of 121
+- origin of kept items: known 1040, refines 363, ours 12570
+- gaps closed 1132, open 154; items with hypotheses removed 336; base proofs rewritten 5100
+- works in LITERATURE.tsv: 3521 (own yes 623)
+- STRUCTURE.json: 85 chapters, 85 with exposition, what was learned and their date in this pass; kept items placed 13973 of 13973
+- SECOND_PASS.tsv: 133 of 133 lines
+- errors: 0
+- present chapters not started: none
+
+Since checkpoint 27 the last two base chapter files became complete. All 85 reference chapter openings had already been placed at that checkpoint. Independent mathematical and citation checks continued after full inventory coverage.
+
+## 6 December 2026, 22:14 CET — Full review after the five-object minimum proof
+
+- runs: present chapters complete 12 of 12; items decided 1567 of 1567
+- units: present chapters complete 486 of 486; items decided 9874 of 9874
+- index: present chapters complete 36 of 36; items decided 717 of 717
+- base: present chapters complete 107 of 107; items decided 5905 of 5905
+- rows: keep 13973, merge 1743, drop 133, outside 2080, background 1340; findings extracted 1159; runs' findings files read 121 of 121
+- origin of kept items: known 1039, refines 363, ours 12571
+- gaps closed 1131, open 155; items with hypotheses removed 336; base proofs rewritten 5100
+- works in LITERATURE.tsv: 3520 (own yes 623)
+- STRUCTURE.json: 85 chapters, 85 with exposition, what was learned and their date in this pass; kept items placed 13973 of 13973
+- SECOND_PASS.tsv: 133 of 133 lines
+- errors: 0
+- present chapters not started: none
+
+Since checkpoint 27 the last two base chapter files became complete. All 85 reference chapter openings had already been placed at that checkpoint. Independent mathematical and citation checks continued after full inventory coverage.
+
+## 2026-12-06 22:03 CET — thirteen Jacobian and height comparisons
+
+- runs: present chapters complete 12 of 12; items decided 1567 of 1567
+- units: present chapters complete 486 of 486; items decided 9874 of 9874
+- index: present chapters complete 36 of 36; items decided 717 of 717
+- base: present chapters complete 107 of 107; items decided 5905 of 5905
+- rows: keep 13973, merge 1743, drop 133, outside 2080, background 1340; findings extracted 1159; runs' findings files read 121 of 121
+- origin of kept items: known 1039, refines 363, ours 12571
+- gaps closed 1126, open 156; items with hypotheses removed 336; base proofs rewritten 5100
+- works in LITERATURE.tsv: 3520 (own yes 623)
+- STRUCTURE.json: 85 chapters, 85 with exposition, what was learned and their date in this pass; kept items placed 13973 of 13973
+- SECOND_PASS.tsv: 133 of 133 lines
+- errors: 0
+- present chapters not started: none
+
+Since checkpoint 27 the last two base chapter files became complete. All 85 reference chapter openings had already been placed at that checkpoint. Independent mathematical and citation checks continued after full inventory coverage.
+
+## 2026-12-06 21:56 CET — ambient positivity, height quotients, and the periodic monomial resolution
+
+- runs: present chapters complete 12 of 12; items decided 1567 of 1567
+- units: present chapters complete 486 of 486; items decided 9874 of 9874
+- index: present chapters complete 36 of 36; items decided 717 of 717
+- base: present chapters complete 107 of 107; items decided 5905 of 5905
+- rows: keep 13973, merge 1743, drop 133, outside 2080, background 1340; findings extracted 1159; runs' findings files read 121 of 121
+- origin of kept items: known 1039, refines 363, ours 12571
+- gaps closed 1114, open 156; items with hypotheses removed 325; base proofs rewritten 5100
+- works in LITERATURE.tsv: 3520 (own yes 623)
+- STRUCTURE.json: 85 chapters, 85 with exposition, what was learned and their date in this pass; kept items placed 13973 of 13973
+- SECOND_PASS.tsv: 133 of 133 lines
+- errors: 0
+- present chapters not started: none
+
+Since checkpoint 27 the last two base chapter files became complete. All 85 reference chapter openings had already been placed at that checkpoint. Independent mathematical and citation checks continued after full inventory coverage.
+
+## 2026-12-06 21:44 CET — sharp order-injection target and corrected physical edition credits
+
+- runs: present chapters complete 12 of 12; items decided 1567 of 1567
+- units: present chapters complete 486 of 486; items decided 9874 of 9874
+- index: present chapters complete 36 of 36; items decided 717 of 717
+- base: present chapters complete 107 of 107; items decided 5905 of 5905
+- rows: keep 13973, merge 1743, drop 133, outside 2080, background 1340; findings extracted 1159; runs' findings files read 121 of 121
+- origin of kept items: known 1039, refines 363, ours 12571
+- gaps closed 1105, open 156; items with hypotheses removed 319; base proofs rewritten 5100
+- works in LITERATURE.tsv: 3517 (own yes 623)
+- STRUCTURE.json: 85 chapters, 85 with exposition, what was learned and their date in this pass; kept items placed 13973 of 13973
+- SECOND_PASS.tsv: 133 of 133 lines
+- errors: 0
+- present chapters not started: none
+
+Since checkpoint 27 the last two base chapter files became complete. All 85 reference chapter openings had already been placed at that checkpoint. Independent mathematical and citation checks continued after full inventory coverage.
+
+## INTEGRATE_STACKS_ALGEBRAIC_GEOMETRY_ALL_checkpoint_33
+
+Checkpoint 33, 6 December 2026, 21:40:45 CET. The original Python checker records 18,063 of 18,063 inventory items and 641 of 641 complete source chapters. The complete decisions, their checks and the section placements are in the accompanying rows and ledgers.
+
+# Ledger
+
+- runs: present chapters complete 12 of 12; items decided 1567 of 1567
+- units: present chapters complete 486 of 486; items decided 9874 of 9874
+- index: present chapters complete 36 of 36; items decided 717 of 717
+- base: present chapters complete 107 of 107; items decided 5905 of 5905
+- rows: keep 13973, merge 1743, drop 133, outside 2080, background 1340; findings extracted 1159; runs' findings files read 121 of 121
+- origin of kept items: known 1039, refines 362, ours 12572
+- gaps closed 1101, open 156; items with hypotheses removed 319; base proofs rewritten 5100
+- works in LITERATURE.tsv: 3515 (own yes 623)
+- STRUCTURE.json: 85 chapters, 85 with exposition, what was learned and their date in this pass; kept items placed 13973 of 13973
+- SECOND_PASS.tsv: 133 of 133 lines
+- errors: 0
+- present chapters not started: none
+
+
+
+## 2026-12-06 21:35 CET — uniform plane monodromy and reflected square-zero monoid resolution
+
+- runs: present chapters complete 12 of 12; items decided 1567 of 1567
+- units: present chapters complete 486 of 486; items decided 9874 of 9874
+- index: present chapters complete 36 of 36; items decided 717 of 717
+- base: present chapters complete 107 of 107; items decided 5905 of 5905
+- rows: keep 13973, merge 1743, drop 133, outside 2080, background 1340; findings extracted 1159; runs' findings files read 121 of 121
+- origin of kept items: known 1039, refines 362, ours 12572
+- gaps closed 1101, open 156; items with hypotheses removed 319; base proofs rewritten 5100
+- works in LITERATURE.tsv: 3515 (own yes 623)
+- STRUCTURE.json: 85 chapters, 85 with exposition, what was learned and their date in this pass; kept items placed 13973 of 13973
+- SECOND_PASS.tsv: 133 of 133 lines
+- errors: 0
+- present chapters not started: none
+
+Since checkpoint 27 the last two base chapter files became complete. All 85 reference chapter openings had already been placed at that checkpoint. Independent mathematical and citation checks continued after full inventory coverage.
+
+## 2026-12-06 21:25 CET — arithmetic Frobenius proofs and Eisenstein cycle replays
+
+- runs: present chapters complete 12 of 12; items decided 1567 of 1567
+- units: present chapters complete 486 of 486; items decided 9874 of 9874
+- index: present chapters complete 36 of 36; items decided 717 of 717
+- base: present chapters complete 107 of 107; items decided 5905 of 5905
+- rows: keep 13973, merge 1743, drop 133, outside 2080, background 1340; findings extracted 1159; runs' findings files read 121 of 121
+- origin of kept items: known 1039, refines 362, ours 12572
+- gaps closed 1097, open 156; items with hypotheses removed 319; base proofs rewritten 5100
+- works in LITERATURE.tsv: 3514 (own yes 623)
+- STRUCTURE.json: 85 chapters, 85 with exposition, what was learned and their date in this pass; kept items placed 13973 of 13973
+- SECOND_PASS.tsv: 133 of 133 lines
+- errors: 0
+- present chapters not started: none
+
+Since checkpoint 27 the last two base chapter files became complete. All 85 reference chapter openings had already been placed at that checkpoint. Independent mathematical and citation checks continued after full inventory coverage.
+
+## 2026-12-06 21:10 CET — Gaussian lattices and coherent Chern characters
+
+- runs: present chapters complete 12 of 12; items decided 1567 of 1567
+- units: present chapters complete 486 of 486; items decided 9874 of 9874
+- index: present chapters complete 36 of 36; items decided 717 of 717
+- base: present chapters complete 107 of 107; items decided 5905 of 5905
+- rows: keep 13973, merge 1743, drop 133, outside 2080, background 1340; findings extracted 1159; runs' findings files read 121 of 121
+- origin of kept items: known 1039, refines 362, ours 12572
+- gaps closed 1095, open 156; items with hypotheses removed 319; base proofs rewritten 5100
+- works in LITERATURE.tsv: 3513 (own yes 623)
+- STRUCTURE.json: 85 chapters, 85 with exposition, what was learned and their date in this pass; kept items placed 13973 of 13973
+- SECOND_PASS.tsv: 133 of 133 lines
+- errors: 0
+- present chapters not started: none
+
+Since checkpoint 27 the last two base chapter files became complete. All 85 reference chapter openings had already been placed at that checkpoint. Independent mathematical and citation checks continued after full inventory coverage.
+
+## 2026-12-06 21:01 CET — post-checkpoint verification of the normal-domain counterexample
+
+- runs: present chapters complete 12 of 12; items decided 1567 of 1567
+- units: present chapters complete 486 of 486; items decided 9874 of 9874
+- index: present chapters complete 36 of 36; items decided 717 of 717
+- base: present chapters complete 107 of 107; items decided 5905 of 5905
+- rows: keep 13973, merge 1743, drop 133, outside 2080, background 1340; findings extracted 1159; runs' findings files read 121 of 121
+- origin of kept items: known 1039, refines 361, ours 12573
+- gaps closed 1092, open 156; items with hypotheses removed 319; base proofs rewritten 5100
+- works in LITERATURE.tsv: 3510 (own yes 623)
+- STRUCTURE.json: 85 chapters, 85 with exposition, what was learned and their date in this pass; kept items placed 13973 of 13973
+- SECOND_PASS.tsv: 133 of 133 lines
+- errors: 0
+- present chapters not started: none
+
+Since checkpoint 27 the last two base chapter files became complete. All 85 reference chapter openings had already been placed at that checkpoint. Independent mathematical and citation checks continued after full inventory coverage.
+
+## INTEGRATE_STACKS_ALGEBRAIC_GEOMETRY_ALL_checkpoint_32
+
+Checkpoint 32, 6 December 2026, 20:55:45 CET. The original Python checker records 18,063 of 18,063 inventory items and 641 of 641 complete source chapters. The complete decisions, their checks and the section placements are in the accompanying rows and ledgers.
+
+# Ledger
+
+- runs: present chapters complete 12 of 12; items decided 1567 of 1567
+- units: present chapters complete 486 of 486; items decided 9874 of 9874
+- index: present chapters complete 36 of 36; items decided 717 of 717
+- base: present chapters complete 107 of 107; items decided 5905 of 5905
+- rows: keep 13973, merge 1743, drop 133, outside 2080, background 1340; findings extracted 1159; runs' findings files read 121 of 121
+- origin of kept items: known 1039, refines 361, ours 12573
+- gaps closed 1091, open 156; items with hypotheses removed 319; base proofs rewritten 5100
+- works in LITERATURE.tsv: 3508 (own yes 623)
+- STRUCTURE.json: 85 chapters, 85 with exposition, what was learned and their date in this pass; kept items placed 13973 of 13973
+- SECOND_PASS.tsv: 133 of 133 lines
+- errors: 0
+- present chapters not started: none
+
+
+
+## 2026-12-06 20:50 CET — delayed 20:40 hourly full-corpus check after workspace recovery
+
+- runs: present chapters complete 12 of 12; items decided 1567 of 1567
+- units: present chapters complete 486 of 486; items decided 9874 of 9874
+- index: present chapters complete 36 of 36; items decided 717 of 717
+- base: present chapters complete 107 of 107; items decided 5905 of 5905
+- rows: keep 13973, merge 1743, drop 133, outside 2080, background 1340; findings extracted 1159; runs' findings files read 121 of 121
+- origin of kept items: known 1039, refines 360, ours 12574
+- gaps closed 1090, open 156; items with hypotheses removed 319; base proofs rewritten 5100
+- works in LITERATURE.tsv: 3507 (own yes 623)
+- STRUCTURE.json: 85 chapters, 85 with exposition, what was learned and their date in this pass; kept items placed 13973 of 13973
+- SECOND_PASS.tsv: 133 of 133 lines
+- errors: 0
+- present chapters not started: none
+
+Since checkpoint 27 the last two base chapter files became complete. All 85 reference chapter openings had already been placed at that checkpoint. Independent mathematical and citation checks continued after full inventory coverage.
+
+## INTEGRATE_STACKS_ALGEBRAIC_GEOMETRY_ALL_checkpoint_31
+
+Checkpoint 31, 6 December 2026, 20:10:45 CET. The original Python checker records 18,063 of 18,063 inventory items and 641 of 641 complete source chapters. The complete decisions, their checks and the section placements are in the accompanying rows and ledgers.
+
+# Ledger
+
+- runs: present chapters complete 12 of 12; items decided 1567 of 1567
+- units: present chapters complete 486 of 486; items decided 9874 of 9874
+- index: present chapters complete 36 of 36; items decided 717 of 717
+- base: present chapters complete 107 of 107; items decided 5905 of 5905
+- rows: keep 13973, merge 1743, drop 133, outside 2080, background 1340; findings extracted 1159; runs' findings files read 121 of 121
+- origin of kept items: known 1039, refines 359, ours 12575
+- gaps closed 1089, open 156; items with hypotheses removed 319; base proofs rewritten 5100
+- works in LITERATURE.tsv: 3506 (own yes 623)
+- STRUCTURE.json: 85 chapters, 85 with exposition, what was learned and their date in this pass; kept items placed 13973 of 13973
+- SECOND_PASS.tsv: 133 of 133 lines
+- errors: 0
+- present chapters not started: none
+
+
+
+## 6 December 2026, 19:54 CET — original witnesses and proof overlap review
+
+- runs: present chapters complete 12 of 12; items decided 1567 of 1567
+- units: present chapters complete 486 of 486; items decided 9874 of 9874
+- index: present chapters complete 36 of 36; items decided 717 of 717
+- base: present chapters complete 107 of 107; items decided 5905 of 5905
+- rows: keep 13973, merge 1743, drop 133, outside 2080, background 1340; findings extracted 1159; runs' findings files read 121 of 121
+- origin of kept items: known 1039, refines 357, ours 12577
+- gaps closed 1087, open 158; items with hypotheses removed 319; base proofs rewritten 5100
+- works in LITERATURE.tsv: 3497 (own yes 623)
+- STRUCTURE.json: 85 chapters, 85 with exposition, what was learned and their date in this pass; kept items placed 13973 of 13973
+- SECOND_PASS.tsv: 133 of 133 lines
+- errors: 0
+- present chapters not started: none
+
+The retained dependency graph has 19,422 distinct links and zero mutual proof groups. The edition has 641 complete present chapters. A comparison against the source inventories now identifies long passages requiring editorial inspection. It marks exact consecutive normalized word sequences, including inherited first-pass text whose retention is permitted when it meets the readability test. Resolution is recorded per proof.
+
+## 6 December 2026, 19:40:45 CET — hourly full-corpus check
+
+- runs: present chapters complete 12 of 12; items decided 1567 of 1567
+- units: present chapters complete 486 of 486; items decided 9874 of 9874
+- index: present chapters complete 36 of 36; items decided 717 of 717
+- base: present chapters complete 107 of 107; items decided 5905 of 5905
+- rows: keep 13973, merge 1743, drop 133, outside 2080, background 1340; findings extracted 1159; runs' findings files read 121 of 121
+- origin of kept items: known 1039, refines 357, ours 12577
+- gaps closed 1086, open 159; items with hypotheses removed 319; base proofs rewritten 5100
+- works in LITERATURE.tsv: 3494 (own yes 623)
+- STRUCTURE.json: 85 chapters, 85 with exposition, what was learned and their date in this pass; kept items placed 13973 of 13973
+- SECOND_PASS.tsv: 133 of 133 lines
+- errors: 0
+- present chapters not started: none
+
+Since checkpoint 27 the last two base chapter files became complete. All 85 reference chapter openings had already been placed at that checkpoint. Independent mathematical and citation checks continued after full inventory coverage.
+
+## 6 December 2026, 19:37 CET — independent arithmetic replays and complete dependency graph
+
+- runs: present chapters complete 12 of 12; items decided 1567 of 1567
+- units: present chapters complete 486 of 486; items decided 9874 of 9874
+- index: present chapters complete 36 of 36; items decided 717 of 717
+- base: present chapters complete 107 of 107; items decided 5905 of 5905
+- rows: keep 13973, merge 1743, drop 133, outside 2080, background 1340; findings extracted 1159; runs' findings files read 121 of 121
+- origin of kept items: known 1039, refines 357, ours 12577
+- gaps closed 1086, open 159; items with hypotheses removed 319; base proofs rewritten 5100
+- works in LITERATURE.tsv: 3494 (own yes 623)
+- STRUCTURE.json: 85 chapters, 85 with exposition, what was learned and their date in this pass; kept items placed 13973 of 13973
+- SECOND_PASS.tsv: 133 of 133 lines
+- errors: 0
+- present chapters not started: none
+
+Since checkpoint 27 the last two base chapter files became complete. All 85 reference chapter openings had already been placed at that checkpoint. Independent mathematical and citation checks continued after full inventory coverage.
+
+## INTEGRATE_STACKS_ALGEBRAIC_GEOMETRY_ALL_checkpoint_30
+
+Checkpoint 30, 6 December 2026, 19:25:45 CET. The original Python checker records 18,063 of 18,063 inventory items and 641 of 641 complete source chapters. The complete decisions, their checks and the section placements are in the accompanying rows and ledgers.
+
+# Ledger
+
+- runs: present chapters complete 12 of 12; items decided 1567 of 1567
+- units: present chapters complete 486 of 486; items decided 9874 of 9874
+- index: present chapters complete 36 of 36; items decided 717 of 717
+- base: present chapters complete 107 of 107; items decided 5905 of 5905
+- rows: keep 13973, merge 1743, drop 133, outside 2080, background 1340; findings extracted 1159; runs' findings files read 121 of 121
+- origin of kept items: known 1039, refines 357, ours 12577
+- gaps closed 1081, open 164; items with hypotheses removed 319; base proofs rewritten 5100
+- works in LITERATURE.tsv: 3489 (own yes 623)
+- STRUCTURE.json: 85 chapters, 85 with exposition, what was learned and their date in this pass; kept items placed 13973 of 13973
+- SECOND_PASS.tsv: 133 of 133 lines
+- errors: 0
+- present chapters not started: none
+
+
+
+## 6 December 2026, 19:25:45 CET — pre-checkpoint full-corpus check
+
+- runs: present chapters complete 12 of 12; items decided 1567 of 1567
+- units: present chapters complete 486 of 486; items decided 9874 of 9874
+- index: present chapters complete 36 of 36; items decided 717 of 717
+- base: present chapters complete 107 of 107; items decided 5905 of 5905
+- rows: keep 13973, merge 1743, drop 133, outside 2080, background 1340; findings extracted 1159; runs' findings files read 121 of 121
+- origin of kept items: known 1039, refines 357, ours 12577
+- gaps closed 1081, open 164; items with hypotheses removed 319; base proofs rewritten 5100
+- works in LITERATURE.tsv: 3489 (own yes 623)
+- STRUCTURE.json: 85 chapters, 85 with exposition, what was learned and their date in this pass; kept items placed 13973 of 13973
+- SECOND_PASS.tsv: 133 of 133 lines
+- errors: 0
+- present chapters not started: none
+
+Since checkpoint 27 the last two base chapter files became complete. All 85 reference chapter openings had already been placed at that checkpoint. Independent mathematical and citation checks continued after full inventory coverage.
+
+## 6 December 2026, 19:17 CET — source cross-reference verification
+
+- runs: present chapters complete 12 of 12; items decided 1567 of 1567
+- units: present chapters complete 486 of 486; items decided 9874 of 9874
+- index: present chapters complete 36 of 36; items decided 717 of 717
+- base: present chapters complete 107 of 107; items decided 5905 of 5905
+- rows: keep 13973, merge 1743, drop 133, outside 2080, background 1340; findings extracted 1159; runs' findings files read 121 of 121
+- origin of kept items: known 1039, refines 357, ours 12577
+- gaps closed 1081, open 164; items with hypotheses removed 319; base proofs rewritten 5100
+- works in LITERATURE.tsv: 3489 (own yes 623)
+- STRUCTURE.json: 85 chapters, 85 with exposition, what was learned and their date in this pass; kept items placed 13973 of 13973
+- SECOND_PASS.tsv: 133 of 133 lines
+- errors: 0
+- present chapters not started: none
+
+Since checkpoint 27 the last two base chapter files became complete. All 85 reference chapter openings had already been placed at that checkpoint. Independent mathematical and citation checks continued after full inventory coverage.
+
+## INTEGRATE_STACKS_ALGEBRAIC_GEOMETRY_ALL_checkpoint_29
+
+Checkpoint 29, 6 December 2026, 18:40:45 CET. The original Python checker records 18,063 of 18,063 inventory items and 641 of 641 complete source chapters. The complete decisions, their checks and the section placements are in the accompanying rows and ledgers.
+
+# Ledger
+
+- runs: present chapters complete 12 of 12; items decided 1567 of 1567
+- units: present chapters complete 486 of 486; items decided 9874 of 9874
+- index: present chapters complete 36 of 36; items decided 717 of 717
+- base: present chapters complete 107 of 107; items decided 5905 of 5905
+- rows: keep 13973, merge 1743, drop 133, outside 2080, background 1340; findings extracted 1159; runs' findings files read 121 of 121
+- origin of kept items: known 1039, refines 357, ours 12577
+- gaps closed 1081, open 164; items with hypotheses removed 319; base proofs rewritten 5100
+- works in LITERATURE.tsv: 3477 (own yes 623)
+- STRUCTURE.json: 85 chapters, 85 with exposition, what was learned and their date in this pass; kept items placed 13973 of 13973
+- SECOND_PASS.tsv: 133 of 133 lines
+- errors: 0
+- present chapters not started: none
+
+
+
+## 6 December 2026, 18:40:45 CET — hourly full-corpus check
+
+- runs: present chapters complete 12 of 12; items decided 1567 of 1567
+- units: present chapters complete 486 of 486; items decided 9874 of 9874
+- index: present chapters complete 36 of 36; items decided 717 of 717
+- base: present chapters complete 107 of 107; items decided 5905 of 5905
+- rows: keep 13973, merge 1743, drop 133, outside 2080, background 1340; findings extracted 1159; runs' findings files read 121 of 121
+- origin of kept items: known 1039, refines 357, ours 12577
+- gaps closed 1081, open 164; items with hypotheses removed 319; base proofs rewritten 5100
+- works in LITERATURE.tsv: 3477 (own yes 623)
+- STRUCTURE.json: 85 chapters, 85 with exposition, what was learned and their date in this pass; kept items placed 13973 of 13973
+- SECOND_PASS.tsv: 133 of 133 lines
+- errors: 0
+- present chapters not started: none
+
+Since checkpoint 27 the last two base chapter files became complete. All 85 reference chapter openings had already been placed at that checkpoint. Independent mathematical and citation checks continued after full inventory coverage.
+
+## INTEGRATE_STACKS_ALGEBRAIC_GEOMETRY_ALL_checkpoint_28
+
+Checkpoint 28, 6 December 2026, 17:55:45 CET. The original Python checker records 18,063 of 18,063 inventory items and 641 of 641 complete source chapters. The complete decisions, their checks and the section placements are in the accompanying rows and ledgers.
+
+# Ledger
+
+- runs: present chapters complete 12 of 12; items decided 1567 of 1567
+- units: present chapters complete 486 of 486; items decided 9874 of 9874
+- index: present chapters complete 36 of 36; items decided 717 of 717
+- base: present chapters complete 107 of 107; items decided 5905 of 5905
+- rows: keep 13990, merge 1726, drop 133, outside 2080, background 1340; findings extracted 1159; runs' findings files read 121 of 121
+- origin of kept items: known 1039, refines 357, ours 12594
+- gaps closed 1081, open 164; items with hypotheses removed 319; base proofs rewritten 5101
+- works in LITERATURE.tsv: 3341 (own yes 619)
+- STRUCTURE.json: 85 chapters, 85 with exposition, what was learned and their date in this pass; kept items placed 13990 of 13990
+- SECOND_PASS.tsv: 133 of 133 lines
+- errors: 0
+- present chapters not started: none
+
+
+
+## 6 December 2026, 17:40:45 CET — hourly full-corpus check
+
+- runs: present chapters complete 12 of 12; items decided 1567 of 1567
+- units: present chapters complete 486 of 486; items decided 9874 of 9874
+- index: present chapters complete 36 of 36; items decided 717 of 717
+- base: present chapters complete 107 of 107; items decided 5905 of 5905
+- rows: keep 13990, merge 1726, drop 133, outside 2080, background 1340; findings extracted 1159; runs' findings files read 121 of 121
+- origin of kept items: known 1039, refines 357, ours 12594
+- gaps closed 1081, open 164; items with hypotheses removed 319; base proofs rewritten 5101
+- works in LITERATURE.tsv: 3327 (own yes 619)
+- STRUCTURE.json: 85 chapters, 85 with exposition, what was learned and their date in this pass; kept items placed 13990 of 13990
+- SECOND_PASS.tsv: 133 of 133 lines
+- errors: 0
+- present chapters not started: none
+
+Since checkpoint 27 the last two base chapter files became complete. All 85 reference chapter openings had already been placed at that checkpoint. Independent mathematical and citation checks continued after full inventory coverage.
+
+## INTEGRATE_STACKS_ALGEBRAIC_GEOMETRY_ALL_checkpoint_27
+
+Checkpoint 27, 6 December 2026, 17:10:45 CET. The original Python checker records 17,363 of 18,063 inventory items and 639 of 641 complete source chapters. The complete decisions, their checks and the section placements are in the accompanying rows and ledgers.
+
+# Ledger
+
+- runs: present chapters complete 12 of 12; items decided 1567 of 1567
+- units: present chapters complete 486 of 486; items decided 9874 of 9874
+- index: present chapters complete 36 of 36; items decided 717 of 717
+- base: present chapters complete 105 of 107; items decided 5205 of 5905
+- rows: keep 13304, merge 1712, drop 133, outside 2080, background 1340; findings extracted 1159; runs' findings files read 121 of 121
+- origin of kept items: known 1031, refines 357, ours 11916
+- gaps closed 1026, open 164; items with hypotheses removed 285; base proofs rewritten 4415
+- works in LITERATURE.tsv: 3318 (own yes 619)
+- STRUCTURE.json: 85 chapters, 85 with exposition, what was learned and their date in this pass; kept items placed 13304 of 13304
+- SECOND_PASS.tsv: 133 of 133 lines
+- errors: 1
+- present chapters not started: examples-stacks-additions
+
+
+
 Times are Central European Time. Counts below refer to work in this pass. The dated ledger written by the checker in the first pass is part of the input.
 
 | Time | Movement | Runs | Library chapters | Index chapters | Base chapters | Items decided | Findings extracted | Kept items placed | Updated introductions and conclusions |
