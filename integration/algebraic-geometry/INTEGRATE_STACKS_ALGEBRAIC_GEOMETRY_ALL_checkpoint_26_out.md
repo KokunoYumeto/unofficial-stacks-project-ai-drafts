@@ -1,0 +1,1927 @@
+# Checkpoint 26
+
+Checkpoint 26 was scheduled for 2026-12-06 14:10:45 CET. The inbound Telegram folder was checked, and no incoming numbered message was found. The supplied checker now records 15,444 of 18,063 inventory decisions, 12 completed run chapters and 486 completed library chapters. Includes reviewed material awaiting the next ordered chapter and all checker records as of this checkpoint. The full checkpoint was assembled at 2026-12-06T13:10:54+00:00.
+
+## Errors, corrections and tests
+
+- `cohomology-remark-stalk-ext-finite-presentation` — There is a finitely presented module $F$ on a one-point ringed space such that $F[0]$ is not pseudo-coherent, although for every module $G$ on that space and every $p\geq0$ the comparison from $(\mathcal Ext^p(F,G))_x$ to $\operatorname{Ext}^p_{\mathcal O_x}(F_x,G_x)$ is an isomorphism. Test: The actual higher syzygy obstruction is detected by infinite-dimensional Tor₂, while every sheaf Ext comparison is the identity. This refutes necessity, not the sufficient criterion. See cohomology-remark-stalk-ext-finite-presentation-refined. On a one-point ringed space every module satisfies the comparison. For k⊕V with V²=0 and dim V infinite, a nonzero v has annihilator V, so its principal quotient is presented by one relation and nevertheless has no finite second syzygy. This disproves necessity of the proposed finite-resolution condition. Correction: Let $(X,\mathcal O_X)$ be a ringed space, $x\in X$, and $F,G$ sheaves of modules. Finite presentation of $F$ near $x$ makes the comparison $(\mathcal Hom(F,G))_x\to\operatorname{Hom}_{\mathcal O_x}(F_x,G_x)$ an isomorphism. With the same hypothesis, the degree-one comparison on Ext can fail to be surjective. If $F[0]$ is pseudo-coherent near $x$ (locally approximable to arbitrary depth by finite free resolutions), then the comparison is an isomorphism in every degree. This applies to coherent modules on Noetherian schemes. The converse at a point fails even if the comparison holds for every $G$.
+- `more-morphisms-lemma-pic-roots-first-order-thickening` — The square on Picard groups induced by an arbitrary first-order thickening $X\hookrightarrow X'$ and multiplication by an invertible integer $n$ need not be cartesian. Even over a characteristic-zero field, two distinct lift classes may have the same restriction and the same $n$-th power. Test: Refuted the unrestricted cartesian assertion by an explicit elliptic-curve square-zero gluing. The corrected surjection, exact defect and rigidified uniqueness are in more-morphisms-lemma-pic-roots-first-order-thickening-refined. The multiplicative-coordinate transition has additive boundary α. The units of the reduced product are precisely ct^j, so the image of their boundary is Zα, not its k-span. The coset α/n has exact order n. Correction: Let $X\subset X\prime$ be a first order thickening with ideal $I$. Write $r:\operatorname{Pic}(X\prime)\to\operatorname{Pic}(X)$ for restriction, and let $D$ be the image in $H^1(X,I)$ of the connecting map on global units of $X$. For $n\geq1$ invertible on $X$, the map
+$$u\longmapsto(nu,r(u)):\operatorname{Pic}(X\prime)\longrightarrow\{(a,b):r(a)=nb\}$$
+is surjective with kernel canonically isomorphic to $D/nD$. The square on classes is therefore cartesian exactly when $D=nD$, in particular if all global units lift.
+
+For a specified line bundle $A$ on $X\prime$, a line bundle $B$ on $X$, and an isomorphism $B^{\otimes n}\simeq A|_X$, the groupoid of lifts is equivalent to a point. A lift consists of a line bundle $C$ together with compatible identifications $C|_X\simeq B$ and $C^{\otimes n}\simeq A$, and morphisms respect both identifications. The assertion about the groupoid of specified lifts holds for an arbitrary nilpotent closed thickening and an integer invertible on the reduction.
+- `more-algebra-additions-proposition-h037-105` — A local domain $A$ can have a complete discrete valuation ring as its maximal-ideal-adic completion $\widehat A$ even though $\operatorname{Frac}(A)\otimes_A\widehat A=0$. In particular integrality of the completion alone does not give an inclusion of this tensor product in $\operatorname{Frac}(\widehat A)$. Test: Computed all powers of the principal maximal ideal and the entire inverse limit. A nonzero x is annihilated by completion and inverted in the fraction field. This tests the unrestricted modern wording only. See more-algebra-additions-proposition-h037-105-refined. Before forming the generic-fibre inclusion check the map from the domain to its completion is injective. In the recorded nonseparated domain the nonzero intersection of the powers maps to zero. The separately recorded correction explains the proper inclusion in the separated example. Correction: Let $(A,\mathfrak m)$ be an $\mathfrak m$-adically separated local domain whose completion $\widehat A$ is a domain. Write $K=\operatorname{Frac}(A)$ and $K'=\operatorname{Frac}(\widehat A)$. Then $K\otimes_A\widehat A\subset K'$. Equality holds for a discrete valuation ring. For $A=\mathbf Q[x,y]_{(x,y)}$ the inclusion is strict; for every $f\in x\mathbf Q[[x]]$ transcendental over $\mathbf Q(x)$ the ideal $(y-f)$ survives as a nonzero prime of $K\otimes_A\widehat A$.
+
+## Further corrected statements and hypotheses
+
+- `chow-additions-theorem-thm-r43` — Computing a minimum from an explicit Betti marking. Checked projective component enumeration, compatible semialgebraic triangulation, complex orientation, cap product and the finite denominator/multiplier search. The geometric algebraicity promise suffices to run a terminating search even without a supplied numerical bound.
+- `chow-additions-theorem-b02` — Bounded specialization and generic representability. Re-established the proper closed threshold locus, comparison at its geometric generic point and simultaneous specialization by a single pair. On arbitrary integral bases dense closed points replace infinitely many points.
+- `chow-additions-theorem-b03` — Eventual constancy and cofinite divergence of local minima. Checked every threshold, including generic minimum one and infinite minimum. The proper-image proof identifies a closed exceptional locus in arbitrary dimension under the hypotheses of the generalized fixed-class-locus criterion.
+- `chow-additions-proposition-hd-u` — An explicit integral projector and quadratic Weil division bound. Checked the resultant factors and the Gram denominator required by quadratic extraction. No power beyond 2n is used, so it suffices that a/conjugate(a) has order larger than 2n.
+- `chow-additions-theorem-hd-g05` — An integral Gaussian fourfold division constant. Computed the five eigenvalues of (1+[i]*)(4−[1+i]*) and the exact Cauchy–Schwarz norm of the coefficient pair (4608,6144). This gives 61,440, and then 141,557,760 and 2,264,924,160 at D=48,192. The extraction-only proposition gives the shared part; the present record also fixes explicit principal component constants.
+- `chow-additions-lemma-jac-p06` — Algebraically trivial cycles over an algebraic closure of a finite field. Transfer uses only a finite field of definition of the finitely many functions in a rational equivalence. The ordinary torsion conclusion needs no Tate hypothesis, while the Kahn comparison is a distinct implication.
+- `coherent-additions-theorem-thm-a-coherent-restriction-false` — An explicit coherent restriction counterexample in every characteristic. The cyclic-cover character summands inject the apolar witnesses into the coherent restriction kernel. Their distinct index pairs give at least binom(p,2) independent vectors, specializing to one at p=2. The conclusion is a coherent counterexample independently of the integral crystalline restriction question.
+- `coherent-additions-lemma-lem-ppav-three-distinct-values` — Three distinct points impose independent three-theta values. For an irreducible theta divisor the bad translation conditions for three distinct points are proper closed loci. Intersecting their open complements gives products of translated theta sections separating each value. The algebraically trivial twist can be absorbed in the last translation. This is the original three-distinct-point interpolation lemma for 3Θ. For a fixed point to exclude, choose translates through the other two and their complementary translate so their sum is 3Θ; the forbidden incidences are proper on the product of the two theta translates. Repeat with each targeted point. The kept base proof extends this same argument to irreducible principal theta divisors in higher dimension, retaining this Jacobian case and its independent separation for each value.
+- `coherent-additions-lemma-lem-cubic-power-jets` — Cubic powers separate jets and give nodal discriminants. For jets tᵢ choose linear separators vanishing at all other points to orders tⱼ+1, and span the remaining truncated local algebra by products of at most tᵢ linear functions. Their common degree is Σ(tᵢ+1)−1. The independent two-point conditions and a mixed quadratic term yield a single ordinary node generically, also in characteristic two.
+- `coherent-additions-lemma-lem-product-small-degree-jets` — Small-degree jet separation on the fixed product surface. The tangent planes of the two Segre points intersect according to intersections in their two plane-cubic factors. A common coordinate costs one rank. With both coordinates distinct the tangent-chord divisor identities in the two elliptic group laws give the two listed exceptional systems. On elliptic factors of degree ≥6 all length-four conditions are independent by positive residual degree. Tensor product then realizes the product jets. For degree three, the plane cubic tests are controlled by flexes and the mutual tangent-plane dimensions. At distinct points the two three-dimensional first-jet spaces meet in at most one dimension; equality is governed by the stated coordinate fibres and finite residual conditions. The base proof independently improves the characteristic and spells out the exact rank-five criterion, which this version specializes.
+- `coherent-additions-lemma-lem-ordinary-product-uniform-jets` — Uniform jet separation and nodal discriminants for ordinary products. On the product, flexes are the exceptional second-jet points on the individual cubics. For pairs off the two coordinate fibres the extra rank defect is governed by finite torsion equations. The ordinary nodal member uses the normalization and dual graph of the chosen grid degeneration in addition to the jet bound.
+- `coherent-additions-lemma-lem-de-a3-positive-determinant-curve` — The determinant curve of the toral quotient bundle. The alternating determinant section is a nonzerodivisor on the integral surface. A local frame with a unit entry isolates the rank-one quotient on its Cartier divisor, so the quotient is an invertible module even if that divisor is nonreduced.
+- `coherent-additions-lemma-lem-de-a3-positive-torsor-boundary` — The contraction boundary of the actual double torsor. Two local trace-one splittings differ by a multiple of the invariant section. The resulting Čech difference for a lift of s is αs; after applying the Koszul boundary its normalized preimage is α itself. Characteristic two accounts for the sign.
+- `coherent-additions-lemma-cor-de-a3-residual-pencil-restriction` — Restriction of the residual-pencil boundary. A nonconstant ratio of two pencil generators on even one irreducible reduced component gives independent powers 1,t,…,tʲ in its function field. Thus pencil multiplication has rank j+1, but its image must still pass the separate two-step boundary and determinant restriction.
+- `coherent-additions-lemma-lem-nonproduct-three-theta-finite-eigenmaps-candidate` — Finite eigenmaps for a three-torsion translation. A nontrivial three-torsion translation splits the nine-dimensional section space into three eigenspaces in the stated characteristic. The quotient polarization gives basepoint-free finite maps; finiteness between smooth equidimensional surfaces makes them flat.
+- `coherent-additions-lemma-lem-nonproduct-three-theta-four-values-candidate` — Four evaluations and two translated pairs. The auxiliary intersection maps nonconstantly to each factor. The two-pair homomorphism of abelian varieties has degree computed as an isogeny, with inseparable degree retained; replacing scheme length by its number of geometric points would change the bound. On a component of the theta-addition divisor over a triple sum outside Θ, neither projection nor the sum map is constant, so one can avoid all three finite pair intersections. For fixed shifts the simultaneous four-sum equations give two theta intersections of size ≤2. The matrix with rows (1,2),(2,1) has determinant −3 and degree 3⁴ on A². Thus even when inseparable in characteristic three it has ≤81 geometric preimages per pair, giving ≤324 in the strengthened base row.
+- `coherent-additions-lemma-lem-de-a4-product-frobenius-interpolation` — Two Frobenius fibres impose seven conditions. Each elliptic factor contributes two p-dimensional evaluation subspaces with intersection dimension p−1 when the two points differ. Taking tensor products gives intersection dimension p^{d−r}(p−1)^r; the sum then has rank 2p^d−p^{d−r}(p−1)^r, seven for p=d=r=2.
+- `cohomology-additions-proposition-prop-packet-tail-exact` — Acyclic extension by zero of a product supported on a closed discrete set. Computed the stalk at infinity and identified the degree-one cohomology with the zero cokernel of the global quotient. On a compact neighborhood of infinity the restriction of a section supported on the closed discrete set has finite support precisely when its germ in the tail quotient vanishes. Coordinate projections are surjective on restrictions for the product, and the quotient sheaf supported at infinity is flabby. The global quotient map is onto and its kernel is the direct sum, yielding also first-cohomology vanishing.
+- `cohomology-additions-proposition-sa08-d013` — Additive polynomials and Breen’s hypotheses on the big sites. Checked the precise polynomial injectivity needed in arity two and verified failure on the small Zariski site of the prime field. On the big affine site the affine line represents the additive group as a sheaf and the plane represents its square. Yoneda reads polynomial operations on these test objects. Over the small Zariski site of a finite prime field the functions x and x^p agree on every available section, giving a direct failure of unary injectivity.
+- `cohomology-additions-proposition-sa08-d020` — The Frobenius-localized universal-coefficient edge in the stable range. Checked the edge differentials, natural Frobenius action, all coefficient bases and the Künneth obstruction at 2n for every n. The normalized reduced chains have a first-quadrant spectral sequence with finite diagonals. For n≤j<2n a positive mixed Künneth term cannot occur by connectivity; at the endpoint 2n the tensor of two degree-n classes can occur. Localizing at postcomposition Frobenius removes the positive Ext columns in range. Coefficient Frobenius occurs once for each individual operation in a composite.
+- `constructions-additions-lemma-c-determinant-incidence` — Canonical incidence and its Koszul resolution. Splitting the universal quotient leaves one distinct coordinate per dual factor, so arbitrary base change retains the regular sequence. A unit chart accounts for an empty intersection, including rank one. On the line-quotient projective bundle the universal line determines a surjection of the dual bundle onto the dual of its kernel with the annihilator as the displayed incidence. On a standard chart the contraction either is a unit or eliminates one independent affine coordinate. For several projective factors this elimination uses new variables each time, including after arbitrary base changes with nilpotents.
+- `derham-additions-proposition-h0a2-1-28` — The additive Zariski Frobenius quotient sequence. Checked the kernel on arbitrary opens and on the ring of dual numbers. Compared the integral specialization directly with the two sequences on image 100. For any h the sections killed by the hth Frobenius form an ideal, since Frobenius is an additive ring map. On a reduced stalk this ideal is zero, while on the dual numbers it contains the infinitesimal parameter.
+- `derham-additions-proposition-h0a2-1-29` — The multiplicative Zariski Frobenius quotient sequence. Checked the kernel on arbitrary opens and on the ring of dual numbers. Compared the integral specialization directly with the two sequences on image 100. If u has p^hth power one, its difference from one has p^hth power zero. Conversely 1+a has a finite geometric-series inverse for each such a, giving the kernel even on nonreduced schemes.
+- `derham-additions-lemma-lemma-c386b250` — Unboundedly many noninjective transitions among the pole quotients. At p=2 and r=2 the exponent pair (2,2) gives a class. At r=3 the pairs (p,2p) and (2p,p) are independent in the coefficient of dt. The calculation works over any field of characteristic p. The tangential differential of a numerator cannot increase its normal pole order. At total pole rp the r−1 distinct exponent pairs therefore give independent coefficient tests for the old boundaries. Allowing all tangential numerators gives a sharper dimension bound.
+- `derham-additions-proposition-prop-de-lt` — Lubin–Tate tangent-lattice equality and an integral full-lattice counterexample. The tangent quotient and the full lattice differ, even when their rational objects agree. In the example with e=p+1, the class of b^p survives in R/a, so the first product factor cannot be integral. All remaining factors are units. In the example e=p+1 the element b^p survives reduction in the acting uniformizer quotient. Its coefficient has negative valuation while the remaining comparison factors are units, which detects inequality of the full lattices.
+- `descent-additions-proposition-b-descent-counterexample` — Stacks03FN: a doubled-origin counterexample to Galois descent in schemes. In the multiple-origin affine line, two distinct origins are limits of the same punctured trait and share no affine neighbourhood. A nonfixed Galois orbit of origins therefore prevents scheme descent. With each origin fixed its individual affine chart is stable and descends.
+- `dga-additions-proposition-sa08-d031` — Counterexample to an unrestricted PD lifting proposition. Compared Proposition 3.10 in Caradot–Lin v4 with the two explicit square-zero lifts and the same generator in manuscript 21, TeX lines 1502–1520. A lift of the closed generator would have a nonzero differential. The comparison theorems for acyclic Tate resolutions have different hypotheses. The explicit two-term finite free square-zero counterexample over every nonzero ring is the same as E:VOL_III_B_CRYSTALS:thm-lift-counterexample. Retain that library target and its incoming run merges in movement 5.
+- `dga-additions-theorem-at27` — Finite-degree completion from a reference and paths. Checked the actual reference-relative rational roots, the separate choices of horizontal primitives and the torsion-free degree-zero boundary of an odd-to-even disk. All denominators are chosen in the source before testing any target.
+- `dga-additions-theorem-at10` — Coefficient-tail polynomial Koszul closure. Checked the coefficient filtration, the contractions by the first positive new variable, and descent of the signed relative contraction through the pushout. Flat base change preserves the integral coefficient ideals in their power bases.
+- `dga-additions-proposition-at13` — Coefficient-tail repair with horizontal retraction. Checked the degree-q hyper-Ext diagonal for the projective identity-disk parameter, the last syzygy, horizontal PD homotopies, and coefficient integrality after passage to the torsion-free image.
+- `dga-additions-theorem-a004` — Common prescribed first-skeleton replacements. Checked the degree-one matching diagrams and the two-degree loss in the vertical bound; the coskeleton replacement maps are constructed one target at a time after fixing the uniform first-skeleton threshold.
+- `dga-additions-theorem-at16` — Actual quadratic repair through a coefficient resolution. Tracked the two normalized short exact sequences, their two-degree shift and the coefficient-tail Hom and Ext terms. The same resolved generator assignment works independently for every allowed target.
+- `dga-additions-theorem-al05` — Integral evaluation of the full scaled bar closure. The archived verification records the following checks, which accompany its argument. Checked the chain telescope and labelled-shuffle coefficient identities before specialization and reran the primary scaled-bar verifier (81,825 assertions). Retracting a projective parameter preserves the construction and its naturality.
+- `dga-additions-proposition-at21b` — Inverse comparisons for corrected quadratic repairs. Verified the four sign-sensitive correction identities, the quotient by the fixed edge relations, the inverse translations, and precisely where torsionfreeness enters the additional 2-local repair.
+- `dga-additions-proposition-b002` — Free PD algebras and signed tensor invariants. Computed signed adjacent-transposition equations on the entire orbit for each unordered word of lengths one through six on one even and two odd letters, over Z/m for m=2,3,4,6,9 (415 systems). Repeated odd letters contribute the 2-torsion coefficient ideal. The filtered-colimit argument below gives the resulting flat-term assertion. The basis calculation in E:VOL_III_B_CRYSTALS:thm-lift-free-comparison also treats two distinct maps in characteristic two. This base proposition adds the finite-projective localization extension.
+- `dga-additions-theorem-al03` — A prescribed first quadratic correction can fail. Verified differentiation of the truncated algebra, the divided-power rule by rational embedding and simplex-zero obstruction from the top primitive. The two strict comparison arrows split even though the prescribed primitive fails.
+- `dga-additions-proposition-al06` — Independent coefficient parameters and their balancing defect. Recomputed the weighted chain telescope and both balancing images. The strict defect is nonzero in the free basis and is the explicit boundary d(T^[3]x1x2). The scaled-bar test suite passed.
+- `discriminant-additions-lemma-lem-b-rd37-units` — Valuation depth of cubes near one. For x=1+w in a normalized DVR the intermediate binomial terms have value at least e+r; the pth term has value pr. Strict inequalities give equality in each range independently of perfection or completeness. For the h-fold power, once the depth exceeds e/(p−1) the unique lowest binomial term stays lowest at all successive steps. A tie can raise depth unpredictably, as a primitive pth root of unity shows. Both expand the cube of a unit close to one in absolute ramification two. The depth-one cancellation case is handled separately from the uniform deeper valuation, which is essential for the marked Hesse comparison.
+- `divisors-additions-lemma-c-graded-determinant-sign` — Graded determinant symmetry and changes of complement. A block crossing of ranks a,b has ab elementary transpositions. Block addition gives the two hexagon identities modulo two; complementary lifts differ by elements of the fixed summand, which disappear under exterior multiplication. The printed sum rule fails on a rank-one line and a degree-zero unit over ℚ, and also on two degree-one lines, providing two independent sign tests.
+- `divisors-additions-proposition-r24asigned` — Signed or absolute degree cannot bound extra divisor classes. For η independent of θ the integral vector (θ^g)η − (η·θ^{g−1})θ is still independent, with signed degree exactly zero. Thus absolute intersection degree also fails. In the full moduli component the extra-class locus contains the dense elliptic-power Hecke orbit but omits the very general rank-one fibre. Its intersection with the orbit itself is the entire orbit.
+- `dpa-additions-proposition-dp5` — DP5: distributions, divided powers, and their limit. Computed the top symbols by coefficient extraction and used the exact finite-height exponential valuation at n=q. The new coordinate and its inverse are integral over R[π]; the original ideal (t) fails by its tᵖ coefficient.
+- `dpa-additions-theorem-sa08-d008` — Flat coalgebras have a unique natural convolution law. Compared A08_OPERATIONS_COALGEBRAS.tex:311 onward. The comparison from divided powers to invariant tensors is an isomorphism degreewise for flat modules by Lazard. With an arbitrary rational module the factorial splitting is available separately.
+- `dpa-additions-proposition-sa08-d009` — A finite nonflat coalgebra can obstruct convolution divided powers. The December unit_a08/check_bounded.py replay checked 32,768 coefficient-ring tests, 3,904 base-PD tests and the two explicit obstruction tests. At a general prime, p! times the last surviving free divided-power basis element is nonzero modulo p², whereas p annihilates the value of every linear primitive at e.
+- `dpa-additions-proposition-al01` — No strict section after any coefficient delay. Recomputed the two binomial coefficients at p-powers, distinguished an arbitrary ungraded map from its homogeneous component, and checked the inverse construction over every rational base.
+- `dualizing-additions-proposition-i-zero` — Degree zero and negative degrees of residual endomorphisms. Verified diagonal vanishing for incomparable primes and faithfulness of the dual of each local Artinian quotient; localization specifies the finite topology on each hull. For a map of indecomposable injectives to be nonzero, the source prime must be contained in the target prime. On one height stratum the only possible component is the diagonal. Test its topology using annihilators of finite subsets of the residue-field injective hull.
+- `cohomology-lemma-cech-refinement-acyclic` — A Čech refinement comparison through a specified degree. Checked the signs of the two augmentation maps, the source bidegree of every possible incoming differential, and the injection in the first degree outside the range. In the first-quadrant double complex, positive vertical rows with p+q≤N vanish on the comparison page. For the edge in degree N+1, possible incoming differentials would come from total degree N, so it is injective. Computing in the other direction uses the contracting insertion of a cover member containing each restricted intersection.
+- `cohomology-lemma-cech-cofinal-refinements` — Cofinal refinement criteria for Čech cohomology in a range. Constructed a common refinement first, then applied exactness of the filtered colimit to the isomorphisms and boundary-degree injections. Given another open cover, intersect it with U and then choose a refinement from the cofinal family. Thus covers in the family already refining U remain cofinal. Naturality of the edge maps and exactness of filtered colimits in abelian groups preserve the isomorphism and injection ranges.
+- `cohomology-remark-FAC-cech-cofinal-question` — A finite-cover case of Serre’s colimit vanishing question. Constructed the filtered colimit from E₁ under homotopy-independent refinement maps and checked the bounded filtration; finite products commute with the filtered colimit. At a fixed refinement infinitely many distinct intersection classes may require different later covers. For finitely many nonzero coordinates a single common refinement kills them, and zero coordinates stay zero. This gives a finite-support sufficient condition even when the original cover has infinitely many members.
+- `constructions-lemma-proj-internal-hom-ext` — Internal graded Hom and Ext on a standard Proj. Matched the canonical fraction formula at q=0 and resolved each grading shift at a degree-one unit for every q and every homogeneous prime. On a homogeneous degree-one principal chart a twist of a free module becomes free with the generator divided by a power of the degree-one element. For a fixed q the Hom complex only needs finite terms up to q+1. Graded localization is exact and carries those finite Hom terms to the ordinary Hom terms over the degree-zero localization.
+- `derham-lemma-H1-tangent-projective-space` — Cohomology of nonnegative twists of the relative tangent bundle. Checked over every ring, including at n=0. The vanishing uses positive cohomological degrees of both line bundles. At twist zero the scalar matrices form precisely the kernel even when n+1 is not invertible. Twist the Euler sequence and use the complete cohomology table for line bundles on projective space. The term in top cohomological degree at twist −n−1 identifies the first obstruction for n≥2. For n=1 the relative tangent line has degree two.
+- `etale-lemma-surjective-monomorphism-tests` — Artinian and complete discrete valuation tests for a surjective monomorphism. Checked descent of the completed DVR section independently and tested nonreduced S using Spec k→Spec k[ε]/ε², which passes every DVR test and fails the first-order test. A cofinal set of infinitesimal neighbourhoods suffices by restriction to each lower order. A discrete valuation test on a nonreduced base annihilates nilpotents, so a surjective nilpotent closed immersion passes it; the infinitesimal tests retain precisely that extra information.
+- `more-morphisms-lemma-picard-group-projective-bundle` — Picard group of a projective bundle. Checked degree on geometric fibres, cohomology in arbitrary families, gluing the degree-corrected line, and the empty-base convention (Stacks 004S). On rank-one components the projectivization is the base and the relative degree group vanishes. On the open-and-closed components of rank at least two, fibre degree is a locally constant integer and twisting reduces the calculation to the pullback of a line on the base.
+- `more-morphisms-lemma-automorphisms-projective-bundle` — Automorphisms of projective bundles and scalar twists. Checked the scalar kernel, descent of the twisting line, surjectivity on the stabilizer and the determinant relation. The two-bundle version spells out all isomorphisms. An isomorphism of projective spaces takes an ample generator on each positive-dimensional fibre to the ample generator. Pushing down its pullback of O(1) gives the indicated line twist; its determinant gives the torsion bound for automorphisms.
+- `more-morphisms-lemma-identity-component-generic-open-subgroup` — Spreading out the identity component near a generic point. Checked the Artinian local base, spreading of the quasi-compact open subgroup, and connectedness after scalar extension using the identity section. The local ring at a generic point is Artinian, so its reduction leaves fibre components unchanged. After spreading out the open subgroup, geometric connectedness implies it lies in the identity component; every open subgroup also contains that component.
+- `more-morphisms-lemma-identity-component-locus-quasi-compact` — Finite stratification of the fibrewise identity component. Checked Noetherian induction on a quasi-compact base open and the finite union of finite-type opens in the locally closed strata. Noetherian induction constructs finitely many locally closed strata on a quasi-compact open. Each subgroup on a stratum is of finite type and quasi-compact, making their finite union quasi-compact as a subset.
+- `more-morphisms-lemma-power-kernel-density-universally-open` — Universal openness from dense power kernels. Checked all base changes, the kernel square and the use of fibrewise density. The argument applies to arbitrary endomorphisms over S. The identity section is universally open for the group structure map at the image point reached from an open iterated kernel map as in the source. The fibrewise closure criterion then extends openness from the iterated kernels to the indicated locus.
+- `more-morphisms-example-additive-kernel-identity-component-not-open` — Collision of additive-kernel sections in positive characteristic. Checked the simple roots off the closed fibre, the unique point on the closed fibre, and the prescribed higher-rank component collapse. The monic additive polynomial has nonzero linear coefficient on the generic fibre and specializes to x^q. After adjoining a root of t and the constants, the generic sections coalesce at zero; the identity locus therefore fails openness.
+- `more-morphisms-lemma-identity-component-open-fibre-dimension` — Fibre dimension and universal openness along the identity component. Checked both specialization inequalities on the trait. SGA 3 gives the converse with local finite presentation over an arbitrary base; its corrected neighbourhood condition avoids the false identity-point-only interpretation. The identity component is geometrically irreducible and the group is locally of finite presentation in the claimed converse. These are the fibre and presentation hypotheses in the cited SGA 3 dimension criterion.
+- `more-morphisms-corollary-prime-to-characteristic-component-openness` — Openness along prime-to-characteristic components. Checked that only prime-to-p multiplication maps enter the full complementary locus in fixed characteristic. The original single-n conclusion already assumes n invertible. Geometric torsion density for one invertible integer and the general iterated-kernel lemma give universal openness. The fixed-characteristic restriction is kept in the independent prime-to-characteristic component statement.
+- `more-morphisms-lemma-proper-connected-component-neighbourhood` — Properness near a proper component singled out by a section. Checked that a finite-type neighbourhood contains the entire marked special component, that its complement misses the section after shrinking and that properness descends along a faithfully flat neighbourhood. Quasi-compactness of the proper special component gives a finite-type neighbourhood. With an étale-local section, the specified fibre components agree on both overlaps and descend as the same subset.
+- `more-morphisms-lemma-universally-open-along-fibrewise-dense` — Extension of universal openness across fibrewise closure. Verified density after subsequent arbitrary base change via a geometric residue field and directly via the fibrewise closedness in EGA. The locus of pointwise universal openness is closed in each fibre by the cited EGA result. It therefore contains the ordinary fibrewise closure of any subset on which universal openness has already been proved.
+- `more-morphisms-corollary-universally-open-smooth-fibre-flat` — Smoothness on a universally open locus of a smooth fibre. Checked that every component generic point through a point of U belongs to U; after localizing, smoothness follows from flatness, local finite presentation and geometric regularity of the fibre. An open of the fibre containing a point contains the generic points of all fibre components through it. Apply the flatness criterion there and use flatness plus geometrically regular fibre for local smoothness.
+- `flat-additions-theorem-nn-s002` — The sign-fixed scheme in characteristic two and reduction of fixed integral points. Evaluated the equalizer on arbitrary rings, including its characteristic-two base change. The failure concerns reduction of integral fixed points; scheme-theoretic fixed loci themselves base change. Distinct positive-degree monomials have independent coefficients modulo two; the constant summand has integral coefficients. This detects nonflatness already on one linear monomial and computes the fixed locus after arbitrary base change.
+- `flat-additions-lemma-lem-certificate` — Computing a flat localization and annihilating the torsion ideal. Checked both ideal-containment certificates. Standard monomials remain independent by injection into the generic fibre, and finite generation of the torsion ideal gives an exponent for the very same denominator. Clear denominators of both expressions between the original and generic bases and all Buchberger reductions, keeping the leading monomials monic. Standard monomials are then a basis after localization. Finite generation of the torsion ideal gives one power annihilating it.
+- `groupoids-additions-proposition-r24c` — Degree-one automorphisms outside a prescribed field. A cleared nonzero square-zero endomorphism gives units 1+jv for every integer j. In an isotypic factor the entire off-diagonal rectangular matrix block multiplies to zero. Its intersection with the endomorphism lattice yields the higher-rank subgroup in the proof.
+- `groupoids-additions-proposition-prop-splitting-hypersurface` — A splitting hypersurface generating the full linear group. After translating the second column, the geometric locus is the three-dimensional torus. The integral coordinates of the identity, traceless diagonal generator, opposite torus generator and their bracket have determinant of absolute value 8. They span the full Lie algebra in every characteristic other than two.
+- `groupoids-additions-lemma-lem-no-graph-subgroup` — No algebraic subgroup in an extension graph plane. Identified all connected algebraic subgroups in the corresponding graph plane with abelian subvarieties of the second factor killed infinitesimally by its linear functional. Exactly the first explicitly stated clause of the canonical lemma for arbitrary complex a,b with b nonzero, arbitrary complex target elliptic curve and the source universal extension; its additional abelian-target generalization remains separately identified.
+- `groupoids-additions-lemma-lem-prolie-lift` — Invariant Lie lifts through proalgebraic quotients. Extended cofinal invariant quotients, finite-system consistency and Lie exponentiation from an involution and SL₂ to actions of an arbitrary finite group and any real linear algebraic target.
+- `groupoids-additions-lemma-lem-b-sections-reduced` — Sections and rational completion over a reduced base. Compared 500’s section-lattice result with the prime-to-p comparison, smooth separated test cover, and finite component reduction here. The present proof also bounds the p-primary torsion using the geometric generic p-ranks. This extra residue-characteristic comparison keeps the formulations distinct.
+- `groupoids-additions-proposition-prop-d-integral-serre` — An integral finite-modulus Serre group. Verified flatness of the integral unit closure, torsor multiplication and associativity modulo constrained units, including the extension for any subset of real places.
+- `groupoids-additions-proposition-c-lie-centre` — Adjoint invariants and the Lie algebra of the centre. Used the defining centralizer identity after arbitrary field-algebra extension to identify adjoint fixed tangent vectors with the tangent of the centre in arbitrary characteristic, while retaining characteristic zero for the isogeny differential.
+- `groupoids-additions-lemma-lem-free` — Free smooth complete intersections from coefficients of the regular-representation norm. Verified tangent separation at free projective orbits in modular characteristic, the exact largest stabilizer-eigenspace dimension, incidence codimension and all intermediate coherent vanishings.
+- `groupoids-additions-lemma-lem-dominance` — Dominance of a Heisenberg-equivariant map. The prime-degree theorem in the crystals volume uses the prime-order theta representation. The present proof treats every odd prime power as well: the Frobenius-twisted dual has central weight −2, coprime to that order; the valuation of the cyclic-algebra parameter detects the full index. The required incompressibility is Karpenko, Theorem 4.3.
+- `groupoids-additions-lemma-pg-lem-primitives` — Primitive presentation. Read the full Koch presentation and checked the monomial basis, minimal-degree kernel and coproduct coefficient argument over an imperfect field. Both identify all primitive elements with the span of both Frobenius orbits, including the dimension p^dim Prim of the full Hopf algebra. The restricted enveloping algebra proof is identical in scope.
+- `groupoids-additions-lemma-lem-detect` — Detection of a proper commutative group by finite groups. The finite commutative result 323.11 and Brion’s finite supplement are distinct inputs. After scalar extension, Krull intersection detects the ideal at the identity from the Frobenius kernels, then the finite supplement controls every component. The argument covers noncommutative group schemes as stated.
+- `groupoids-additions-lemma-lem-dual-projective-finite-normal-cover` — Projectivity after a finite normal base cover. Checked the finite-affine neighbourhood construction in the normal semilocal base and the older projectivity conclusion for normal integral varieties. Finite base change need not be surjective for this argument.
+- `intersection-additions-proposition-a3` — Effective-degree and saturation counterexamples. Computed the unique determinant-one coordinates of every multiple of the target. Nonnegativity forces the coefficient of the second positive generator to be at least the multiple and attains that cost without cancellation.
+- `limits-additions-lemma-a-a2-class-persistence` — Finite-stage detection of ideal-class relations in an arithmetic tower. A finite basis of the limiting relation space has finitely many witnesses for divisibility, hence one upper bound. The proof does not require extensions on class groups to be injective. Invertible modules and specified isomorphisms descend to finite stages by finite presentation. The relation space of a fixed tuple is an increasing union of linear subspaces of a fixed finite dimensional vector space. A finite basis of the union appears together at a single stage, after which the kernel is constant. This same argument works for any filtered system of commutative rings.
+- `local-cohomology-additions-theorem-thm-b3-sga2` — The complete annihilator in the polynomial form of Hartshorne’s example. Recomputed all balanced exponents in the two localizations separately. A basis monomial killed by u must have C=−1 and one killed by v must have D=−1. A finite linear combination cannot produce a cancellation under either multiplication because translation on the exponent lattice is injective. Represent the local cohomology by the top quotient in the two-generator Čech complex. Distinct monomial classes eₙ give independent elements annihilated by u,v,x,y. The ring relation shifts the indices and identifies all classes in the common u,v-kernel.
+- `more-algebra-additions-lemma-lem-formalproj` — Formal projectivity lifts across nilpotent thickenings. Reconstructed change of rings with its contravariant index maps. Checked that vanishing of T¹ in both subquotients suffices without a T² assumption, and that base change along the I-power filtration respects flatness. The case A=k[ε]/(ε³), I=(ε), B=A distinguishes the extension from a square-zero assertion. Use the low-degree change-of-rings sequence in each finite quotient. The right-hand term is pro-zero because Artin–Rees applies over the Noetherian ring B to IB inside B. This does not use any chain condition on A. The square-zero split of the target into IM and M/IM and exact filtered colimits give the reduction to successive nilpotent quotients.
+- `more-algebra-additions-lemma-lem-strictproj` — Strict formal projectivity lifts across nilpotent thickenings. Checked the column-finiteness of lifts, convergence of tails, exactness at the kernel after tensoring with A/I, and the two cofinality choices in the inverse-continuity proof. No finite rank or flatness of the product P is required. All intermediate quotients in the new nilpotent induction are complete. For a square-zero kernel a lift of a column-finite idempotent u is corrected by (1−2u)(u²−u), since the defect squares to zero and commutes with u. To commute multiplication by I with arbitrary products use a fixed finite list of generators of I. This also holds for all successive powers modulo the next one. Completion and Artin–Rees are used only over B. The inverse continuity argument controls a whole tail, which an abstract module isomorphism alone does not ensure.
+- `more-algebra-additions-proposition-dp14` — The formal disc and ordinary differentiation in binomial rings. Tested at p=2 and at a ring of characteristic p with nilpotents. The coefficient obstruction depends only on A/pA being nonzero. When p is a unit that very obstruction disappears. Compare the coefficient of t in t^p−t modulo p. It is −1 and remains nonzero for any nonzero residue coefficient ring. Differentiating x(x−1)/2 gives x−1/2, which fails the integer-valued test already at zero.
+- `more-algebra-additions-theorem-sa23-a-11` — Hochster’s cusp domain and the formally smooth locus. Verified all generic and closed points, cusp embedding dimension in characteristic two and three, the continuous/discrete implication, and nonopenness against the prior theorems. At a cusp the images of z_i² and z_i³ form independent cotangent directions in dimension one, so geometric regularity fails. Every principal neighborhood of the generic point meets all but finitely many cusps. At the generic point separability over the perfect ground field supplies smoothness in the field-theoretic infinitesimal sense.
+- `more-algebra-additions-lemma-c-arithmetic-strict-henselization-access` — Finite names and matrix kernels in an arithmetic strict henselization. Checked why the residue image is a field without surjecting onto Ω, faithful-flatness detection of vanishing, lifts in mixed characteristic, and flat base change of the full kernel. The construction never requires inversion of a nilpotent or a section of the residue field. The residue of each chart is determined by finitely many explicitly represented algebraic elements. A lift of the monic separable minimal polynomial supplies a chart for lifting the requested residue element. The matrix entries lie together on a finite chart; flatness transports the entire syzygy module, not just particular vectors. These arguments do not use p>2.
+- `more-algebra-additions-lemma-c-c1-henselization-access` — Finite names and matrix kernels in an affine local henselization. Verified polynomial syzygy descent and localized annihilator detection, direct lifts in S, and validity of enumeration over the stated computable field. The odd characteristic, C₁ and field factorization hypotheses enter the surrounding classification, while this exact-access proof uses only the stated effective residue and field operations. Kernel generators in a presented algebra are projections of syzygies after adjoining columns for the defining ideal. A localized element is zero precisely when its annihilator contains an element outside the prime. Arithmetic, matrix kernels and residue lifts use only effective field operations and the given finite residue data, so neither C1 nor an odd-characteristic assumption enters this lemma.
+- `more-algebra-additions-lemma-sci-lem-annihilator` — The graded determinant generator of a complete-intersection colon. For J=(x²,y³) and I=(x,y) the determinant is xy². Its residue spans the top annihilator line and direct monomial division gives J:(xy²)=(x,y). The criterion uses only positive depth of S/J and the homogeneous determinant. Complete intersections give the determinant through exterior powers. Saturation follows from positive depth at the irrelevant ideal. In k[x,y,z], take J=(x²,y³), I=(x,y); then xy² is nonzero modulo J, both x and y annihilate it, and division by the other basis monomials proves the annihilator is exactly I.
+- `more-algebra-additions-lemma-sci-lem-fibres` — A monomial basis after finite projection and arbitrary base change. For H₁=z₁²,H₂=z₂² the four common monomials are 1,z₁,z₂,z₁z₂. The nilpotent fiber at t=0 is included. The original six ordinary/supersingular curve examples over F₂,F₃,F₅ reproduced the source’s six-dimensional nonreduced slice algebras. The chosen linear projection gives a basis over the polynomial base, so tensoring that explicit basis preserves it even at a nonflat fibre. For the model z₁²=z₂²=0 the four basis monomials persist over any coefficient ring. The stated complexity fixes c and includes both the degrees and the projection data in the input measure.
+- `more-algebra-additions-lemma-sci-lem-residual-free` — A residual annihilator commuting with arbitrary base change. Tested the specialization over the dual numbers in the family J=(x²,y(y−t)), I=(x,y). In the basis 1,x,y,xy, the common annihilator of x and y consists exactly of multiples of x(y−t), including after specialization t²=0. The source’s sliced-colon program independently returned six curve checks and the quartic grids. The homogeneous residual generator gives a free summand description over the projection base. For J=(x²,y(y−t)) the element x(y−t) is killed by x and y. Expanding in 1,x,y,xy shows every common annihilator is a scalar multiple of that element, including after the substitution t²=0.
+- `more-algebra-additions-lemma-sp-lem-preprocessing` — Stripping monomial content from saturated sparse presentations. The coordinate-prime test correctly separates the hypersurface case from the radical coordinate ideal (x), where stripping x destroys the saturation. Re-ran the original 108 exact digit factorizations, 9 non-rank-one rejections, and 9 saturated-list tests. From mh in the saturated ideal, the colon hypothesis puts h there; replacing mh by h therefore gives inclusions between the original ideal and its saturation and preserves that saturation. A variable is prime to an integral hypersurface of degree greater than one. Without the colon condition, stripping x from (x) produces the unit ideal.
+- `more-algebra-additions-lemma-sci-lem-deflation` — Frobenius digit deflation of homogeneous sparse generators. The field extension case needs inverse Frobenius on the column factors. In F₄=F₂[α]/(α²+α+1) the square root of α is α², and (α²)²=α. The literal prime-field program reproduced 108 exact factorizations, 9 rank rejections, and 9 saturated-list cases. Digit decompositions have unique low and high exponent vectors, so coefficient factorization becomes rank one of the associated matrix. Perfectness is used in taking coefficient roots in the high factor. Vanishing minors over the ground field suffice; a one-term or one-row support causes no exception.
+- `more-algebra-additions-proposition-c44-f05` — Completion kernels of arbitrary rank for an injective rational regulator. Computed every finite-level kernel and inverse limit, including the original compatible division tower. Choose the additional slopes outside the countable span of prior rational slopes. The coefficient 1 makes the p-adic linear map split surjective. Reduction mod p^n of B0 uses rational representatives, giving its completion Z_p; the induced kernel on Z_p^d has rank d−1. This explicitly separates rational injectivity from injectivity after completion.
+- `more-algebra-additions-lemma-lem-a-derived-nakayama` — A connective derived reduction criterion for a principal regular ideal. Used the two-term free resolution to establish the equivalence without boundedness, completeness or finite generation in degrees ≥s. The two-term resolution [R→R] places H^j(K)/x on the left and H^{j+1}(K)[x] on the right. For j<s Nakayama kills the finite lower groups, and the last surviving kernel is the x-torsion in degree s. No boundedness at either end is needed. Taking R[1/x] as a nonfinite module exhibits why the lower-degree finiteness assumption matters.
+- `more-algebra-additions-lemma-lem-de-weak-finite` — A finite special fibre for a morphism of integral dagger algebras. Checked monic division on fixed overconvergence radii, the contracting correction, and coefficientwise integrality even for algebras with torsion. Monic division reduces all finitely many dagger generators to bounded powers. A strictly larger radius is chosen sufficiently close to one that the π-weighted correction contracts, after which summing its iterates gives an overconvergent remainder. No division of arbitrary coefficients by π in B is used, so possible π-torsion is allowed.
+- `more-algebra-additions-lemma-lem-component-inverse` — Exact denominators of inverse powers in an Eisenstein factor. Reduced the cleared element modulo the uniformizer to prove that the stated denominator is minimal for every m. With q=ceil(m/e), p^q t^{-m}=t^{eq−m}U^{-q}. Its residue in k[t]/t^e is nonzero because the exponent lies between zero and e−1 and U is a unit. This gives the exact elementary denominator even at the boundary m divisible by e, and at e=1. Both statements give the same factorwise inverse with the same acting and scalar copies of the uniformizer; the nilpotence estimates justify the integral denominators.
+- `more-algebra-additions-proposition-prop-component-coefficients` — Exact denominator of a product with a unique least-valuation numerator. Separated degree-one and higher monomials in both products and verified all boundary cases including e=1 and e=β. The degree-one term of minimal valuation is unique. At m≥2 the loss from the denominator is bounded by e ceil(m/e) and the gain is at least mβ, placing it strictly above β−e when e>β. For e≤β the factors and their reciprocals are units of the integral complete algebra. The leading coefficient valuations agree separately for the chosen exterior powers on the component, using the same ordered exponents.
+- `more-algebra-additions-proposition-prop-complete-component` — Elementary divisors for an Eisenstein product with strictly increasing valuations. Checked the truncation at v(c_j)≥e, both Smith reductions modulo p, the integral reciprocal tail, and the rank bound using only b_j≥j+1. Removing a factor with valuation at least e changes the comparison by an integral unit. In the remaining finite product the lowest minor valuations determine the negative Smith exponents; computing the inverse yields the positive ones. Strictly increasing integral b_j≥2 give b_j≥j+1, so positive pairs fit inside the e-dimensional lattice.
+- `more-groupoids-additions-proposition-prop-b-rd36` — Tame inertia from discriminant valuations. The original verification accompanying the archived proof reports: Replayed the tame-discriminant certificate and checked the differential multiplier, the bound 23 and the normalization of the quadratic coefficient ring. The tame-order formula holds with every perfect residue field of characteristic three. Changing the Weierstrass equation changes discriminant valuation by a multiple of twelve. The tame descent action on the scaling parameter recovers 4/gcd(4,δ), the same order detected in the base proposition.
+- `more-groupoids-additions-lemma-lem-b-rd37-patterns` — The five Hesse valuation patterns. Recomputed the permutation and sign orbits of the five Hesse valuation cases modulo three; the order-two cases B,D are disjoint from the order-four cases A,C,E. The arithmetic valuation formulas, with v(3) and the normalized primitive cube root as stipulated, appear in the original proof. The distances from the three cube roots of unity have the same five possibilities over the ternary trait of index two. The three roots are separated by valuation one, and potential supersingularity controls their sum.
+- `more-groupoids-additions-proposition-prop-b-rd37` — Exclusion of scalar residual comparisons. The original verification accompanying the archived proof reports: Verified the sign of Fisher’s factor of three in the reverse marking, replayed the unit cube obstruction and the subgroup list in SL₂(F₃). A scalar residual inertia action suffices for equality on inertia. The marked Hesse parameters for scalar residual inertia have discriminant valuations in the same congruence class under a nine-congruence. The resulting tame traces agree, including after removing a central quadratic twist.
+- `more-groupoids-additions-proposition-prop-b-rd38` — Restrictions on the cyclic-four residual case. The original verification accompanying the archived proof reports: Replayed the cyclic-four residual valuation calculation, the marked descent sign and the tame-order restriction; normalized invariants already descend from completed unramified base change. The same cyclic-four residual group and ternary discriminant restrictions yield the identical list of possible discrepant pairs and their possible j-invariant valuations.
+- `more-groupoids-additions-lemma-lem-b-rd41-isogeny` — Explicit quotient by a rational subgroup of order three. The original verification accompanying the archived proof reports: Replayed the exact change of variables and quotient invariants; the degree-three pole divisor and separate kernel points work for nonsingular input in every characteristic, including three. Direct substitution into the normalized order-three quotient yields the displayed invariant formulas. The result includes both the general a₁,a₃ equation and its one-parameter Hesse specialization.
+- `more-groupoids-additions-proposition-prop-b-rd41` — Exclusion of unipotent residual failures at level twenty-seven. The original verification accompanying the archived proof reports: Replayed the quotient-invariant identities, the surviving range of valuations and the contradiction after passing a level-twenty-seven marking to quotient nine-torsion. The unipotent test only concerns inertia. Both exclude precisely the two unipotent residual images C₃ and C₆ at level 27, by simultaneous twisting and passage through the rational three-isogeny. The older theorem additionally spells out the consequent remaining cyclic-four alternative.
+- `more-groupoids-additions-proposition-prop-b-rd46` — Four-torsion detects the character with rational two-torsion. The original verification accompanying the archived proof reports: Replayed the Legendre square-class comparison and the explicit centralizer in GL₂(F₂); inertia-trivial full two-torsion and inertia-isomorphic four-torsion already suffice. Full rational two-torsion gives Legendre form up to quadratic twist; a four-level marking forces the discriminants to have the same cubic divisibility, hence the same trace on odd-order inertia.
+- `more-groupoids-additions-proposition-prop-b-rd47` — Eight-torsion detects the character with residual image of order two. The original verification accompanying the archived proof reports: Replayed the two quadratic fields and the 2-isogeny quotient computed from eight-torsion; when markings are already defined only on inertia the same quotients are identified over the completed unramified base. The unique residual invariant line defines the rational two-isogeny. Eight-torsion controls the two resulting quadratic fields, and the quadratic-field criterion forces equality on odd-order inertia.
+- `more-groupoids-additions-lemma-lem-b-rd48-models` — Marked eight-congruence square conditions and discriminant normalization. The original verification accompanying the archived proof reports: Verified the sign in Chen’s marked level equations against Fisher’s discriminant normalization; replayed the symbolic polynomial norm and extended it to the cubic étale algebra when the cubic splits. The marked level-eight equations for the four Weil multipliers give the same square classes over the cubic root field and the same normalized discriminant identity. Chen's marked models are used with their actual multiplier conventions.
+- `more-groupoids-additions-proposition-prop-b-rd48` — Eight-torsion detects the character with residual image of order three. The original verification accompanying the archived proof reports: Replayed the valuation audit for the cyclic-three case and combined it with the scalar and cyclic-two cases to give the inertia-restricted eight-torsion criterion for all potentially supersingular elliptic curves of absolute dyadic ramification one. For common residual cubic inertia, the two-torsion field is the unique tame cubic after strict unramified completion. The marked level-eight square tests force agreement on the odd-order special action.
+- `more-groupoids-additions-lemma-lem-de-a3-principal-norm-source` — A principal polarized source with a prescribed norm class. Re-derived the integral dual class, Euler characteristic, Lagrangian quotient and norm equality. The proof only requires the degree to be a unit in the ground field.
+- `more-groupoids-additions-lemma-lem-de-a3-general-polarization-prym` — The induced polarization and connected Prym for a surface divisor. Checked point and Lie kernels, duality for a closed immersion, Debarre’s signed polarization formula and the finite group-scheme embedding into the smooth Prym. The tangent and connected-kernel arguments require no oddness or characteristic-two restriction once the integral dual line exists.
+- `more-groupoids-additions-lemma-lem-de-a3-ordinary-polarization-kernel` — The ordinary polarization kernel and its connected isotropic factor. Verified the orthogonality of the local and étale characters, the equal orders and the paired-exponent proof prime by prime. The dimension and residue prime play no role in the proof for ordinary abelian varieties.
+- `more-groupoids-additions-lemma-lem-de-a3-ordinary-etale-norm` — An étale principal norm source for every ordinary polarization. Checked that the dual of the chosen connected multiplicative factor is finite étale and that the polarization and norm identities use surface intersection numbers. Ordinary surfaces in arbitrary positive characteristic satisfy the same theorem.
+- `more-morphisms-additions-theorem-b-henselian-local-flat-proper` — Closed-point properness over positive-dimensional henselian local bases. Verified the normalized trait construction without finite normalization and checked the closed-fibre and universally closed assertions after arbitrary base change on the reductions. An étale subterminal from the complement of a closed point detects a point outside the closed fibre. The horizontal component argument then gives universal closedness; the reduced-flat variant also applies because reduction after arbitrary base change preserves the topological image.
+- `more-morphisms-additions-lemma-c-henselian-flat-trait-proper` — Properness over a henselian trait from the closed-point criterion. Removed flatness by isolating generic topological density in the compactification proof, and tested a vertical affine line when this condition fails. A dense generic fibre excludes components supported on the closed point of the trait. Removing this density permits a vertical affine line, showing exactly where the compactification argument needs a horizontal component.
+- `more-morphisms-additions-proposition-h037-115` — Connected fibre components under a globally open morphism. Checked the finite chain, descent of global universal openness, geometric connectedness through the section and the local neighbourhood variant, independently of the historically weaker pointwise formulation. Verify that a finite chain within the geometric component and a quasi-compact neighbourhood contain both the point and the section in the same selected component. The approximation argument applies to that neighbourhood.
+- `more-morphisms-additions-proposition-h0a2-1-126` — Special-fiber connectedness over an excellent normal base. Rechecked the dimension and parameter count at a generic point of the intersection of branches, finite normalization and descent on the global special fibre. The normality hypothesis can be deleted on the total space. Finite normalization of the excellent integral scheme is surjective, and the inverse image of a closed subset has the same dimension. Removing it upstairs proves the connectedness claim downstairs by surjectivity.
+- `more-morphisms-additions-theorem-p3c-morphism` — Birational morphisms between good projective pairs. Checked the exceptional determinant, the sign of the negativity lemma and the monomial chart. Only relative nefness of the source log canonical divisor enters the rigidity argument. The logarithmic Jacobian has an effective exceptional divisor. Relative nefness forces it to vanish by negativity, and invertibility of the logarithmic differential is checked on normal-crossing charts.
+- `more-morphisms-additions-proposition-p3c-crepant` — Crepancy for rational comparisons. Checked the two applications of negativity with their opposite signs and tracked the coefficient on a common dominating model for each valuation. On a common resolution compare both pulled-back log canonical divisors. Relative nefness gives the required intersection inequalities on contracted curves, and a higher common model tests any chosen divisorial valuation.
+- `more-morphisms-additions-proposition-p3c-flop-test` — A failed elementary flop candidate. Computed the two normal degrees and the crepant intersection with the opposite exceptional ruling, giving the unrestricted single-containing-component obstruction. Adjunction on the exceptional rational curve and crepancy bound the intersection with the other boundary components. Zero intersections leave a complete rational curve; one leaves an affine line, and each contradicts the stated goodness consequence.
+- `more-morphisms-additions-theorem-thm-birational` — Birational vanishing and invariance of the torsion Picard scheme. Checked regular local finite dimension, Leray, the separable rational-point extension, the base H¹ quotient in Raynaud duality, and detection of the nonreduced group by finite subgroups. The positive-characteristic semilinear proof of vanishing is independently retained in the subsequent direct-image result. The R¹ vanishing and the comparison of Picard group schemes are separate. For the latter use the closed immersion after any field extension together with capture of every finite subgroup, retaining the characteristic-p condition.
+- `more-morphisms-additions-lemma-lem-semilocal-multisection` — A finite flat multisection over a semilocal base. Compared the semilocal proof with Theorem 6.3(2)–(3) including arbitrary affine base, finite prescribed subscheme, flatness and local complete intersection refinement. The prescribed finite closed subscheme is retained by hypersurface avoidance with base locus. Fibrewise Cohen–Macaulayness keeps each successive relative Cartier cut flat, and the finite flat finitely presented final cut is locally free.
+- `more-morphisms-additions-theorem-b-l6-r1-vanishing` — First coherent direct-image vanishing. Verified the Frobenius-stable span argument, étaleness via the Jacobian, finite length after strict henselization, both torsor tests and the twists and degree-two injection from Leray. Local trivializations of the vector bundle give R¹ vanishing by finite direct sums. The projection formula gives the degree-zero identification, and the low-degree Leray sequence yields the isomorphism on H¹ and injection on H².
+- `morphisms-additions-proposition-h0a2-1-47` — The minimum generic component dimension is a lower bound in every nonempty fibre. EGA IV.13.1.1 concerns an irreducible dominant component. Restricting to an affine on the noetherian target yields finitely many source components. An irreducible component of the fibre of their union is a component of one of their fibres, giving the same lower bound with no unibranchness assumption.
+- `perfect-additions-proposition-prop-semireg-two-sheaf-cone` — Simple gluable cones of two sheaves. Applied both long exact Hom sequences in the general gap m. The map v↦i[1]vp has kernel exactly ke; the boundary from Hom(E,B) vanishes since ep=0. At m=1 negative-Hom orthogonality still uses precisely Hom(T,A)=0. For the triangle with ends A and T[−m], the negative cross Hom groups vanish by the displayed Ext assumptions and the heart degree bounds. The two exact Hom sequences make the kernel of the tangent map exactly the line spanned by the nonzero connecting class.
+- `pic-additions-lemma-cor-odd-theta-cover` — Affine covering number of odd theta characteristics. An attaining partial cover is obtained by choosing any prescribed number of parts of that disjoint partition; integer rounding gives equality for every target proportion from zero to one. The slices obtained by fixing the nonzero second coordinate in the split quadratic form a·b are pairwise disjoint, each with 2ᵍ⁻¹ points. They attain the union bound even for partial covers.
+- `pic-additions-lemma-lem-eleven-integral-isogeny` — An integral decomposition at eleven. The 9 character lines account for 90 characters. Duality identifies the two degrees; the product is the degree of multiplication by 11. Checked inversion on the integral lattice for every ℓ≠11. The ninety Fermat characters at eleven split into nine lines, each containing ten nonzero characters. Compositions of the norm and pullback on the same factor are [11], and different factors are disjoint on degree-one cohomology. The following uniform argument keeps the full product of slopes distinct.
+- `pic-additions-theorem-h11-n` — Generic affineness of Picard pullback for normal families over curves. The one-dimensional quasi-compact monomorphism target quotient is unramified over S. Its affine opens have dimension at most one; 09N9 then applies after Zariski Main. Properness of the connected groups requires the indicated shrinking of the normal families. After shrinking to geometrically normal fibres, test affineness on the quasi-affine homomorphism furnished by the SGA 6 representability argument. The exclusion of the proposed counterexample is made only on this nonempty open.
+- `properties-additions-proposition-h0a2-1-44` — Local punctured criteria for connectedness in dimension. The partition of components inside the deleted subset removes the minimum dimension assumption; finite dimension of the separator supplies a closed point without global Noetherianity. A separation after removing the closed subset assigns each irreducible component with nonempty open trace to one side. Local finiteness makes the two unions of assigned closed components closed. A point of their intersection detects a punctured local separation. Components entirely contained in the removed set can be assigned before taking the closures.
+- `properties-additions-proposition-h0a2-1-45` — A sharper punctured-local connectedness criterion. Reduced the test to generic points of individual pairwise component intersections, and removed both global Noetherianity and the minimum dimension of components. Take a component on each side of an alleged separation and a generic point of an irreducible component of their intersection in the removed locus. It has closure of dimension below h. In the punctured local spectrum the two sides have nonempty traces, detected by their generic points, and give a forbidden disconnection. At h=0 only the given connectedness is needed.
+- `simplicial-additions-proposition-b-two-row-torsion` — Two rows permit only elementary two-torsion. For each odd component the remaining relation is 2x=c. Subtraction from a chosen component produces only elementary two-torsion; absent odd components the presentation is free. The first-pass proof additionally checked the following step. In Proposition 2.18 the group-corner inclusions occur only through pointed maps from finite groups. Miller A also applies to an infinite-cell, finite-dimensional target. A homotopy domination sends each corner map through that target and back. The signed-graph relations still present precisely the elementary 2-primary torsion.
+- `simplicial-additions-lemma-c-lens-labelled-reduction` — Reduction to cyclically labelled acyclic categories. Two opposite arrows become inverses after quotienting the endomorphism images in the fundamental groupoid. A linear extension orders the resulting acyclic category. The first-pass proof additionally checked the following step. Reconstructed the triangular category inside the fundamental groupoid, with the order of multiplication checked without commutativity. Arrows opposite one another become inverse because the two composites are endomorphisms. Only triviality of endomorphism images is used, and Theorem 1.20 verifies it under either boundedness condition.
+- `simplicial-additions-lemma-f-xii15` — The two-sphere example is one-aspherical but not two-aspherical. The comparison to a point induces the one-type equivalence for a two-sphere, but π₂=Z. Choosing the one-type localizer supplies the stated counterexample.
+- `simplicial-additions-proposition-g-boundedrank` — Bounded free ranks and locally finite orbit spans. The finite orbit span passes to a common free stage when ranks are bounded. The unbounded-rank alternative does not assert that every unbounded diagram fails comparison.
+- `simplicial-additions-theorem-b-main` — A least finite-category counterexample. For six arrows the infinite product of sphere homotopy groups has continuum cardinality, whereas sequential presentations have countable evaluations. The calculation through five arrows establishes minimality.
+- `simplicial-additions-theorem-g-counterexample` — A path category that fails total asphericity. The path category on the finite fork is itself infinite. Its final comparison works for paths of arbitrary finite length and produces a target with second homotopy and homology detecting every specified coefficient and truncation.
+- `simplicial-additions-proposition-d-general-localizer` — Monotonicity in the localizer. The final-image definition immediately passes to a larger localizer. The categorical final-image counterexample with contractible underlying nerve shows that weak equivalence of indexing categories alone does not preserve totality.
+- `simplicial-additions-theorem-f-low-sieve-composition` — Finite counterexamples to sieve composition at low truncations. The six-object counterexamples have a classical Dwyer first inclusion. Replaying the lower-copy construction in check_small_examples.py confirmed the disconnected and circular boundaries at levels zero and one.
+- `simplicial-additions-theorem-f-h-not-df` — A couniversal sieve that fails discrete flatness. The four-object example retains a contraction through its last object in every pushout, but its intermediate crossing coend distinguishes objectwise equivalent diagrams. Thus couniversality and discrete flatness separate.
+- `simplicial-additions-theorem-f-interval-failure` — An alternating-interval pushout product fails to be a cofibration. Replay at n=2 and n=3 gives an acyclic cobase change from the S² comparison and a nonzero degree-three class for a second cobase change, at four tested primes. The general pushout identification proves the obstruction whenever S² survives.
+- `simplicial-additions-theorem-f-remaining-equivalence` — Five equivalent conditions on weak homotopy sieves and their finite counterexamples. The lower-copy and one-object constructions give the five stated equivalences. The projective ten-element example has nontrivial fundamental group despite integral weight totality, so all five formerly open implications fail.
+- `simplicial-additions-proposition-f-manuscript` — Counterexample and refinements to the totality conjecture. The manuscript comparison needs the appropriate comma category and the Kan-extended weight at the target. Totality alone fails both proposed filteredness substitutes; the stated sifted or fixed-positive-truncation conditions repair the equivalence.
+- `simplicial-additions-lemma-a-projective` — Projective presheaf weights and categories of elements. The normalized two-sided bar has one basis element for each simplex in the restricted category of elements. This identifies its homology with the indicated Tor groups, so right-module flatness already suffices. Exact contextual restatement: E:VOL_II_HOMOTOPY:lem-col-flat-weight. Precisely the flat version and natural two-sided bar/Tor identification of the retained lemma.
+- `simplicial-additions-theorem-a-finite-height` — Representability over a category of bounded height. Stopping at bounded height permits decomposition at maximal occurrences into representable summands. Connectedness and nonemptiness leave one summand, including in the truncated cases n≥2. Exact contextual restatement: E:VOL_II_HOMOTOPY:thm-col-finite-height-weight.
+- `simplicial-additions-theorem-b-five` — Five finite counterexamples for aspherical weights and sieves. The explicit finite model yields all five failures. Replay recovered the 63-arrow one-point collage, the 66-arrow cone example, and the two-step construction with 32 then 138 arrows; it verified 28,204 composable triples in the last category.
+- `simplicial-additions-theorem-c-strict-composition-failure` — Nonclosure under composition for truncated Dwyer-type sieves. The first sieve in the constructed pair is classical Dwyer and the second passes the weak boundary-presheaf tests. Their composite weight recovers the nontrivial fundamental group, so it fails already at n=1.
+- `simplicial-additions-theorem-e-converse` — A two-object counterexample to the converse endpoint test. For the walking arrow the path category has an explicit final image with nerve S², whereas the arrow category is itself total. This tests the attempted converse to the endpoint criterion.
+- `simplicial-additions-theorem-sa08-c01` — No universally acyclic marked cosimplicial module. In the actual cosimplicial source, tensoring the marked element with the displayed degree-one cocycle gives a nonzero cocycle and the degree-zero term is zero. This contradiction only needs the mark to be injective and the coefficient ring nonzero. Exact contextual restatement: run:HEXAGON_SERIES_II_MOTIVES_2:work/book/A06_OPERATIONS_PD_FORMS:720.
+- `smoothing-additions-proposition-b-nonlinear-artin` — Rond’s nonlinear Artin function for U²−V²W. For the truncated square root the leading error is twice its omitted coefficient, with sign. The two competing degrees d+1 and 2d separate when d≥2. In any positive odd characteristic one can choose m=p^e≥5: the coefficient of T^m in the square root reduced modulo T^{p^{e+1}} is (p−1)/2, which is nonzero. The exact-zero obstruction needs only factoriality of the two-variable power series ring and invertibility of two.
+- `varieties-additions-proposition-nn-s016` — The homotopy type of the verifier hypersurface. The local analytic quadric only uses that each complex zero is reduced. A finite flat integral zero scheme of rank N with reduced generic fibre has exactly N such points, and rank zero forces the integral ideal to be the unit ideal. This removes the Boolean, degree and splitting assumptions while preserving the integral affine-space equivalence.
+- `varieties-additions-proposition-prop-root-dual-kernel-differential` — The differential rank of an alternating left-kernel map. Differentiate the identity ℓ_s M_s=0 over an arbitrary field. After identifying V/ks with ker ℓ_s, the derivative is minus contraction with B_ℓ; the sign does not affect rank and there is no need for characteristic two. Later records referring here: E:VOL_III_B_CRYSTALS_papers:prop-p3a-nonordinary-root-dual-kernel-differential. Differentiate ℓ_s M_s=0 to obtain dℓ(u)M_s=−ℓ_s b(u,−). The induced isomorphism V/ks→ker ℓ_s and the dual restriction identify the ranks. The scalar choices for both projective tangent spaces change only units.
+- `varieties-additions-lemma-cor-root-dual-kernel-birational` — Birationality of the alternating kernel map from a maximal-rank form. The maximal-rank condition already implies odd dimension by parity of the rank of an alternating form over any field. At that point the differential is invertible, and solving the generic linear system for the one-dimensional radical produces the rational inverse. Later records referring here: E:VOL_III_B_CRYSTALS_papers:cor-p3a-nonordinary-root-dual-kernel-birational. The full derivative at the given point implies dominance and generic separability between smooth projective spaces of equal dimension. Maximal alternating rank is open; its one-dimensional radical depends rationally on the covector. It contains s at a kernel covector, giving a rational inverse on the dense image.
+- `varieties-additions-proposition-prop-abstract-birational-pfaffian-height-two` — A uniform reduced Pfaffian counterexample. The deleted-index matchings give gcd x₀^(m−2) in every odd size. After cancelling, both quadratic compositions are the identity up to scalar, but the radical monomial ideal still has a codimension-two component.
+- `varieties-additions-theorem-thm-odd-very-ample-discriminant` — The discriminant of an odd very ample system. The degree of the conormal map times the reduced dual degree is the top jet Chern number. In characteristic two an alternating Hessian in even dimension loses rank by at least two; the resulting degree divisor four excludes generic inseparability under the numerical hypothesis.
+- `varieties-additions-lemma-lem-exact-system` — Very ample norms and exact linear systems. Over completed étale branches the norm is the product. Prescribe the target jet on one branch and one on every other branch; interpolation for the source very ample power gives the displayed simultaneous degree bound.
+- `varieties-additions-proposition-prop-generic-tangent-injectivity` — Generic tangent injectivity. Derivations annihilating the normalized tensor are forced to vanish by the contraction equations. Over an imperfect base the generically defined relative tangent can have dimension larger than the variety, which still gives the asserted upper bound on rank-locus components.
+- `varieties-additions-lemma-cor-generic-attachment` — A conormal proof for generic attachments. The conormal hyperplane calculation controls bitangencies for a general smooth member, and simple tangency gives a transposition. Neither ordinarity of the member nor an independent rank-eight cubic-family monodromy calculation enters that proof.
+- `varieties-additions-lemma-lem-positive-square-root-genus` — Genus of the normalized root curve. Conductor lengths on the reduced Cartier root curve give its arithmetic and normalization genus, and each singular geometric point accounts for positive length. Resolving away from the curve leaves the calculation valid on the regular neighbourhood.
+- `varieties-additions-theorem-thm-strict-picard-char2` — Strict Picard restriction in characteristic two. The conductor lower bound and the ruled/nonruled dichotomy exclude the unit conductor in any characteristic p. Applying the strict inequality and integral rounding gives g≥⌊pY²/2⌋+2; the adjoint subsystem supplies the additional image assertion.
+- `varieties-additions-theorem-theorem-812a9b69` — Strict positive excess when the curve has no two-torsion. The divisibility argument already gives δ≥d. The endpoint would yield a nontrivial k-rational two-torsion point on the given curve, impossible under its two-rank hypothesis. The separate conditional lower bound can therefore be removed from the stated conclusion.
+- `varieties-additions-lemma-d-constructible-periodic-count` — Exponential counts for constructible periodic points. The product of the per-letter Bézout factors is bounded by A^f with a uniform A. The bound itself depends on f: over C the fth iterate of x↦x² has precisely 2^f distinct fixed points. The original one-map statement had the correct exponential quantifiers.
+- `varieties-additions-example-d-chow-surface-boundary-obstruction` — Ample sections of a blowup can create boundary divisors. Each exceptional fibre of a blowup along a smooth codimension-two centre is a projective line on which an ample divisor has positive degree. Finiteness of normalization retains a divisorial component over the centre; this explains the explicit surface example in all characteristics.
+- `varieties-additions-lemma-d-weighted-normal-layer-background-budget` — Weighted bound with polynomial background coefficients. Scaling the nonbackground weights cancels their extra degree factors. Only the number of background variables pays log E, so the indicated O(ms) logarithmic hypothesis preserves the quadratic rank exponent.
+- `weil-additions-lemma-b-subject24` — The tau-equivalence counterexample and fourfold comparison classes. Checked both quantifier ranges and original question 24. The quintic difference of lines has no nonzero algebraically trivial multiple, while no analogous claim is made for all positive-characteristic fourfolds. The difference of the two lines on the indicated quintic has no nonzero multiple algebraically equivalent to zero. This tests tau equivalence, whereas numerical versus homological equality in the separate fourfold statement uses a different equivalence relation. The retained original TeX gives the corresponding direct TeX label and adjacent proof in integration/units/sources/lib-0735/part_B.tex, lines 3120–3125.
+- `weil-additions-proposition-b1b-correspondence` — Transfer of numerical–homological equality by correspondences. The transpose sends a complementary codimension-(d−p) test to one of the same codimension. Each correspondence therefore preserves numerical triviality in codimension p, and the retraction identity need hold only on H²ᵖ. The adjoint correspondence carries any complementary cycle on the target back to a complementary cycle on the source. Thus numerical triviality passes through each correspondence, even if its cohomological degree is shifted.
+- `weil-additions-proposition-prop-base-cycle-restriction` — The fibre restriction. The factorization through a singleton is an equality of continuous maps; positive-degree singular cohomology of the singleton vanishes over arbitrary constant coefficients. The composite of the inclusion of a fibre with projection factors through the singleton point. Its positive-degree cohomology vanishes for every constant coefficient group and for the restricted local system. The retained original TeX gives the corresponding direct TeX label and adjacent proof in integration/units/sources/lib-0191/main.tex, lines 3444–3458.
+- `weil-additions-proposition-c44-f01` — An integral projector on the Fermat-quartic Jacobian. Replayed the Fermat exterior-power certificate: odd invariants occur only in degree three, exactly two. All descent and Picard-annihilation denominators are powers of two. This supplies a prime-independent integral projector. The Fermat exterior-power calculation leaves two odd invariant classes in degree three. The integral projector requires clearing the separate descent and Picard denominators. The retained original TeX gives the corresponding cited line range and matching identifier in integration/units/sources/lib-0241/C44_POS.tex, lines 25383–25481.
+- `weil-additions-lemma-c44-f15-identity` — Vanishing of the projected divisor correspondence. Checked distinguished-cycle injectivity for the symmetric part, the exact weight-two motivic factor for the antisymmetric part and the π₃ action on divisors. Neither step uses the dimension bound three. Split the divisor correspondence into its symmetric and antisymmetric terms. Distinguished-cycle injectivity applies to the first and the specified motivic weight forces the second to vanish after projection. The retained original TeX gives the corresponding cited line range and matching identifier in integration/units/sources/lib-0241/C44_POS.tex, lines 26241–26298.
+- `weil-additions-lemma-c44-f09` — Primitive relative projectors on Fermat hypersurfaces. Verified idempotence and orthogonality of the hyperplane powers, primitive middle rank and the grading of the Lefschetz lowering correspondence. The primitive projector formula extends to arbitrary smooth projective hypersurfaces. The hyperplane powers normalized by their degree give mutually orthogonal projectors. Subtracting them from the diagonal yields the primitive projector in the middle degree. The retained original TeX gives the corresponding cited line range and matching identifier in integration/units/sources/lib-0241/C44_POS.tex, lines 30711–30786.
+- `weil-additions-theorem-c44-finite-cover-polarization` — Incidence positivity under a finite abelian cover. Checked the pull-push formula on divisorial incidence cycles for finite flat maps including inseparable degree, algebraicity of the Lefschetz and Künneth projectors, and positivity on the image. Only these three properties of the covering source are needed. The incidence form is constructed by composing the family correspondence and its transpose. Its polarization assertion uses the stated primitive restriction and its sign convention. The retained original TeX gives the corresponding cited line range and matching identifier in integration/units/sources/lib-0241/C44_POS.tex, lines 32052–32107.
+- `weil-additions-proposition-c44-s01` — Positive signs on supersingular even Fermat hypersurfaces. Checked the coordinate-power finite morphism, its degree b^(2r+1), and Shimada’s actual linear-cycle span and primitive sign. In dimension two the same cohomology conclusion holds, with positivity for all ample classes by the surface Hodge index theorem. The coordinate-power map has degree b raised to the ambient projective dimension 2r+1. Apply the stated linear-cycle spanning theorem after pulling to the supersingular Fermat hypersurface. The retained original TeX gives the corresponding cited line range and matching identifier in integration/units/sources/lib-0241/C44_POS.tex, lines 32346–32395.
+- `weil-additions-theorem-thm-alb` — Albanese equivalence in positive characteristic. Compared the precise positive-characteristic integral assertion and the finite-field diagonal counterexample with Bloch’s prime-to-p torsion and functoriality theorems. The integral H¹ target is torsion free. The Albanese comparison in positive characteristic distinguishes an integral assertion from the prime-to-p torsion theorem. The target integral H¹ has no torsion and so cannot detect every torsion cycle. The retained original TeX gives the corresponding cited line range and matching identifier in integration/units/sources/lib-0198/main.tex, lines 80–92.
+- `weil-additions-lemma-lem-scalar` — Integral Jacobian factorization from a curve class. Checked the base-field issue in taking normalizations, the cofactor identity even for a degenerate form, and the integral scalar on a single Tate module. Scavia–Suzuki’s moving proposition supplies smooth pointed k-curves over imperfect fields as well. Normalization of a curve class gives the indicated Jacobians over the field specified for its components. The adjugate identity is integral and continues to make sense when a Gram determinant vanishes. The retained original TeX gives the corresponding cited line range and matching identifier in integration/units/sources/lib-0198/main.tex, lines 341–363.
+- `weil-additions-lemma-lem-prym` — Twice the minimal curve class in dimension at most five. Checked Beauville’s generalized Prym polarization and characteristic-two specialization separately. The explicit product polarization formula supplies the same factor two for products of small factors with no bound on their total dimension. The generalized Prym polarization and its specialization in characteristic two require separate arguments. On a product use the product polarization in computing the multiplier of the minimal class. The retained original TeX gives the corresponding cited line range and matching identifier in integration/units/sources/lib-0198/main.tex, lines 385–413.
+- `weil-additions-proposition-sf-cm02` — Invariant even classes on Weil sixfolds. Verified generation of the full special unitary Lie algebra from the balanced Hodge circle, the exterior-power invariant calculation and rational descent. The calculation extends to all balanced signatures. Invariants of the exterior powers give the special middle determinant classes in addition to products of divisors. Their descent is rational only after the two conjugate extreme characters are grouped. The retained original TeX gives the corresponding cited line range and matching identifier in integration/units/sources/lib-0216/cm_transport_section.tex, lines 53–96.
+- `weil-additions-theorem-jac-p15` — Rational and numerical equivalence for finite-field motives of abelian type. The geometric motivic splitting descends after finite extension because its correspondences and splitting rational equivalences involve finitely many coefficients. Numerical tests over the finite subfield extend to the given algebraic field without changing intersection degrees. A motivic splitting over an algebraic closure descends to a finite extension because there are finitely many correspondences and witnesses of rational equivalence. Trace with rational coefficients then gives the required descent comparison. The retained original TeX gives the corresponding direct TeX label and adjacent proof in integration/units/sources/lib-0232/JAC1964.tex, lines 947–1081. For the finite-field assertion, a geometric splitting descends with its rational equivalences, then the Tate statement on abelian powers and Kahn Theorem 1.10 give the equality; restriction/norm descends it. Torsion in integral Chow and usual tau-triviality are therefore equivalent to numerical triviality.
+- `weil-additions-proposition-hs-05` — Frobenius weights and indefinite symmetric forms. The two explicit symmetric matrices satisfy precisely the same multiplier equation for the scalar Frobenius, while their signatures differ. Taking its powers preserves all traces. If Frobenius is scalar, its similitude equation reads the same for every nondegenerate form. Power traces then give no information about how many real signs are positive.
+- `weil-additions-proposition-sg-02` — Primitive classes and zeta factors of split quadrics. Normal-bundle division gives 1 for the ruling self-intersection in even r and 0 in odd r. The integral split quadric works at 2 as well: the gradient of the hyperbolic equation cannot vanish at a projective point. All Euler factors therefore translate uniformly. Dividing the total normal Chern classes computes the square of a projective ruling. In characteristic two verify smoothness of the hyperbolic equation using its gradient rather than a diagonal quadratic form.
+- `weil-additions-proposition-prop-literal-critical-fails` — Failure of the lower critical Gysin condition. The obstruction is the two independent fibre classes versus the one-dimensional connected-section image. It applies in all genera; the two examples in the original are recovered. The two fibre classes are independent whereas the image from a connected section is one-dimensional. Testing dimensions already disproves the proposed lower critical Gysin surjectivity in these examples. The retained original TeX gives the corresponding direct TeX label and adjacent proof in integration/units/sources/lib-0199/SIGN_NEXT.tex, lines 198–242. The Segre (1,1) hyperplane has one-dimensional lower Gysin image in the two-dimensional divisor space. This is the original lower-degree counterexample appended to the weighted critical criterion.
+- `weil-additions-theorem-thm-weighted-critical` — The exact even critical Lefschetz factorization. Weak Lefschetz gives the low restriction and high Gysin isomorphisms in the asserted degrees; the latter is needed for deducing the existence of an algebraic inverse Lefschetz preimage on W from the weighted assertion. Weak Lefschetz controls restriction in the low range and the dual Gysin map in the high range. Both are needed to recover the indicated algebraic preimage in the critical degree. The retained original TeX gives the corresponding direct TeX label and adjacent proof in integration/units/sources/lib-0199/SIGN_NEXT.tex, lines 250–332. Both exact equivalences agree with the weighted-critical theorem. Weak Lefschetz and its dual make the outer arrows r and g in g L_W r isomorphisms on the entire cohomology, so surjectivity of g L_W on classes gives both its stated component surjectivities. The lower-Gysin counterexample additionally agrees with the separate literal-critical-fails item: a (1,1) curve maps its fundamental class to the sum of two independent rulings.
+- `weil-additions-proposition-prop-b-phantom-gate` — The remaining universal comparison is a numerical-phantom question. Kahn distinguishes finite generation over Z for smooth projective varieties from finite generation over Z[1/p] on arbitrary smooth ones. Geisser likewise fixes smooth projective X at the start of §8. The lifted endomorphism is inverted only on the finite-dimensional abelian-type summand. The comparison in the cited finite-generation conjectures is for the specified smooth projective objects. Passing from integral coefficients to coefficients with p inverted is a genuine change in the nonproper formulation. The retained original TeX gives the corresponding direct TeX label and adjacent proof in integration/units/sources/lib-0442/part_b.tex, lines 266–320.
+
+## Statements proved or refuted since the preceding checkpoint
+
+- `E:CATHOT:G.17` — The 49-arrow projective-plane poset minimum and remaining finite-realization questions, independent re-proof.
+- `categories-additions-proposition-f-r9-correction` — Connectedness in tests for filtered categories, independent re-proof.
+- `simplicial-additions-lemma-c-extreme-trivial-rees-block` — Collapsing an extreme block with unique minimal arrows, targeted proof check.
+- `simplicial-additions-proposition-c-bouquet-chart-rank-one-square` — A bouquet edge forces a rank-one degree-two square to vanish, targeted proof check.
+- `simplicial-additions-lemma-c-singleton-long-trivial-middle-suspension` — A singleton long edge with trivial middle has zero positive rational products, targeted proof check.
+- `simplicial-additions-theorem-c-right-zero-small-last-stalk` — A small right-zero last stalk excludes the projective plane through eighteen arrows, targeted proof check.
+- `simplicial-additions-lemma-c-semisimple-pair-element-graph` — A natural orbit graph for a semisimple two-object category, targeted proof check.
+- `simplicial-additions-proposition-c-two-small-incoming-homs` — Two binary incoming hom-sets exclude the projective plane, targeted proof check.
+- `simplicial-additions-lemma-c-connected-graph-cone-natural-tor` — Natural integral Tor for a connected graph action cone, targeted proof check.
+- `simplicial-additions-lemma-c-connected-graph-polynomial-square` — A polynomial graph operator annihilates its doubled degree-two square, targeted proof check.
+- `simplicial-additions-lemma-c-graph-action-image-low-homology` — Low homology under a quotient of a graph action, targeted proof check.
+- `simplicial-additions-lemma-c-graph-component-eigenvalues` — Component and cycle eigenvalues in a graph action cone, targeted proof check.
+- `simplicial-additions-lemma-c-unicyclic-graph-correspondence` — A unit-speed action on a unicyclic graph cannot produce a projective-plane cofiber, targeted proof check.
+- `simplicial-additions-lemma-c-right-zero-graph-fundamental-quotient` — The minimal right-zero action category surjects on fundamental groupoids, targeted proof check.
+- `simplicial-additions-lemma-c-nine-unbounded-act-cups` — Rational degree-two products vanish in act cones for source monoids of order at most nine, targeted proof check.
+- `simplicial-additions-lemma-c-right-zero-band-natural-graph` — A natural graph model for an identity-adjoined right-zero band action category, targeted proof check.
+- `simplicial-additions-lemma-c-connected-six-rational-square` — The connected six-state graph cofiber has zero rational degree-two square, targeted proof check.
+- `simplicial-additions-lemma-c-six-state-rational-images-eight` — Rational classifications of all 149 specified graph-action images through order eight, targeted proof check.
+- `simplicial-additions-proposition-c-finite-target-extreme-corner` — Removing an extreme corner preserves maps into finite CW targets, targeted proof check.
+- `simplicial-additions-lemma-c-three-by-four-five-outside-rank-three` — Three rational degree-two classes have zero products for the specified 17-element band extensions, targeted proof check.
+- `simplicial-additions-lemma-c-arrow-excess-three-h4` — A connected category with at most twice its object count plus two arrows has zero rational fourth homology, targeted proof check.
+- `simplicial-additions-theorem-c-seventeen-four-objects` — Four objects and at most seventeen arrows do not model the complex projective plane, targeted proof check.
+- `simplicial-additions-theorem-c-seventeen-all-stars` — Three-object stars with at most seventeen arrows do not model the complex projective plane, targeted proof check.
+- `simplicial-additions-lemma-c-singleton-support-h2` — Singleton cross hom sets give the support-poset pullback isomorphism in rational degree two, targeted proof check.
+- `simplicial-additions-lemma-c-flag-second-cycle-budget` — Comparability-graph cycle budgets force vanishing of second or fourth rational homology, targeted proof check.
+- `simplicial-additions-proposition-c-seven-objects-strong-pair21` — A proper strongly connected pair obstructs a projective-plane category with at least seven objects and at most twenty-one arrows, targeted proof check.
+- `simplicial-additions-proposition-c-cp2-upper40` — An explicit two-object forty-arrow category model of the complex projective plane, targeted proof check.
+- `simplicial-additions-lemma-c-two-states-objectwise-act-cups` — One or two states at each object force all positive rational cup products to vanish, targeted proof check.
+- `simplicial-additions-lemma-c-one-row-fixed-entrance-collapse` — A one-row strong component with fixed external entrances can be collapsed, targeted proof check.
+- `simplicial-additions-lemma-c-arrow-excess-two-h2` — A connected category with at most twice its object count plus one arrows has zero rational second cohomology, targeted proof check.
+- `simplicial-additions-lemma-c-categorical-grid-act-cups` — Common-grid affine act diagrams have zero positive rational cup products, targeted proof check.
+- `simplicial-additions-lemma-c-active-corner-fixed-state` — A fixed state at the active corner kills degree-two products in a categorical act cone, targeted proof check.
+- `simplicial-additions-proposition-c-finite-target-strong-pair-twenty` — The four finite-target conditions are incompatible with a twenty-arrow strong-pair act cone, targeted proof check.
+- `simplicial-additions-lemma-c-small-corner-two-states-per-object` — A corner of order at most four with at most two incoming states per source object cannot give a projective plane, targeted proof check.
+- `simplicial-additions-lemma-c-right-zero-singleton-three-stalks` — A singleton and a three-state right-zero stalk have zero rank-one square under the act-cone hypothesis, targeted proof check.
+- `simplicial-additions-proposition-c-strong-pair-excess-eight-through21` — A proper strongly connected pair is excluded within the excess-eight and twenty-one-arrow bounds, targeted proof check.
+- `simplicial-additions-proposition-c-strong-pair-excess-nine-through21` — A proper strongly connected pair is excluded within the excess-nine and twenty-one-arrow bounds, targeted proof check.
+- `simplicial-additions-theorem-c-star-projective-center22` — Projectivity at the center excludes projective-plane stars through twenty-two arrows, targeted proof check.
+- `simplicial-additions-lemma-c-eleven-bounded-all-products` — Bounded act cones over monoids of order at most eleven have zero rational degree-two products, targeted proof check.
+- `simplicial-additions-lemma-c-star-singleton-sphere-two-states` — A singleton trivial leaf and a two-state sphere-monoid leaf force zero rational degree-two products, targeted proof check.
+- `simplicial-additions-theorem-d-c23-final-table` — An explicit finite category with cyclic fundamental group of order twenty-three and nonzero Wall obstruction, targeted proof check.
+- `simplicial-additions-proposition-e-sigma-small` — The published homology prefilter and Steenrod calculation exclude suspended infinite projective space through monoid order ten, targeted proof check.
+- `simplicial-additions-lemma-a-minimal-group` — The universal group of a finite monoid is a quotient of every minimal local group, targeted proof check.
+- `simplicial-additions-proposition-e-category-consolidation` — A rectangular-band monoid from a finite category, targeted proof check.
+- `simplicial-additions-theorem-d-q8-final-table` — A finite category with nonzero quaternionic Wall obstruction, targeted proof check.
+- `simplicial-additions-theorem-thm-e-wedge` — A six-element monoid realizing one sphere in every dimension at least two, targeted proof check.
+- `simplicial-additions-proposition-f-c28-presentations` — Local fibrant presentations of globally invariant sequential ind-objects, targeted proof check.
+- `simplicial-additions-lemma-c-two-by-three-eight-state-reductions` — Split quotients and full-column loops in the two-by-three graph model, targeted proof check.
+- `simplicial-additions-lemma-c-eight-r4-six-all-core` — The all-core six-state obstruction for a right-zero three-band corner, targeted proof check.
+- `simplicial-additions-lemma-f-marked-hammocks` — Marked path categories model localization mapping spaces, targeted proof check.
+- `simplicial-additions-proposition-c-exact-block-cut-flags` — Sufficient block conditions for zero rational second cohomology, targeted proof check.
+- `simplicial-additions-lemma-c-nine-bounded-rank-one` — Squares in bounded act cones over monoids of order at most nine, targeted proof check.
+- `simplicial-additions-theorem-c-right-zero-six-connected` — The connected six-state right-zero obstruction, targeted proof check.
+- `simplicial-additions-proposition-d-domination` — Finite domination from finite dimension, targeted proof check.
+- `simplicial-additions-lemma-c-nine-five-state-graph-square` — The rational five-state graph obstruction for small sources, targeted proof check.
+- `simplicial-additions-theorem-c-affine-four-circle-family-zero` — The two-edge-circle chart family has zero products, targeted proof check.
+- `simplicial-additions-theorem-c-fourteen-many-objects` — At least three objects and fourteen arrows, targeted proof check.
+- `simplicial-additions-theorem-c-strong-pair-trivial-endpoint21` — A strong pair with a trivial endpoint needs more than twenty-one arrows, targeted proof check.
+- `simplicial-additions-theorem-c-four-row-five-outside-seven-states` — Four-row two-column act cones with five outside elements, targeted proof check.
+- `simplicial-additions-lemma-c-three-state-right-zero-biset` — Three states opposite a two-element right-zero band, targeted proof check.
+- `simplicial-additions-lemma-c-rightzero-three-six-square-core` — The square-band six-state reduction, targeted proof check.
+- `simplicial-additions-theorem-thm-c-torus15` — The torus requires exactly fifteen category arrows, targeted proof check.
+- `simplicial-additions-theorem-b-three-by-three-no-three` — A three-by-three minimal band has no three-primary torsion, targeted proof check.
+- `simplicial-additions-lemma-c-eight-bounded-cups` — A rational consequence of the all-act obstruction, targeted proof check.
+- `simplicial-additions-proposition-c-eleven-strong-three-exit` — An eleven-arrow strong pair with three exits, targeted proof check.
+- `simplicial-additions-lemma-c-graph-cycle-kernel-quotient` — A graph quotient with no cycle coinvariants in its kernel, targeted proof check.
+- `simplicial-additions-lemma-c-two-covector-affine-origin` — Two quotient covectors on at most five rows, targeted proof check.
+- `simplicial-additions-lemma-c-action-space-low-degree-comparison` — The low-degree component and groupoid comparisons, targeted proof check.
+- `simplicial-additions-proposition-b-local-quotient-cp2` — A local contracted algebra forces a rank-one degree-two square to vanish, targeted proof check.
+- `simplicial-additions-lemma-c-right-zero-minimal-two-three-states` — Three states over a two-element right-zero minimal ideal, targeted proof check.
+- `simplicial-additions-lemma-c-six-four-seven-core-pattern` — The exceptional corner has only one remaining core pattern, targeted proof check.
+- `simplicial-additions-lemma-c-two-object-five-h2-zero` — Two objects and five arrows, targeted proof check.
+- `simplicial-additions-lemma-c-right-zero-constant-star-removal` — Removing constant outside stars, targeted proof check.
+- `simplicial-additions-proposition-c-p5-three-state-bisets` — The five-element sphere corner on three states, targeted proof check.
+- `simplicial-additions-lemma-c-lens-exhaustion` — The degree-three class vanishes on small acyclic cyclic-two-labelled categories, targeted proof check.
+- `simplicial-additions-theorem-c-three-by-three-act-cones21` — Three-by-three act cones below twenty-two arrows, targeted proof check.
+- `simplicial-additions-theorem-c-p5-graph-cofiber-cups` — A universal graph obstruction over $P_5$, targeted proof check.
+- `simplicial-additions-lemma-c-sixteen-high-semisimple` — Semisimple diagonal choices with many objects, targeted proof check.
+- `simplicial-additions-lemma-c-parallel-hom-cut` — A cut through the parallel hom-sets, targeted proof check.
+- `simplicial-additions-lemma-c-strong-category-cp2-minimum23` — Twenty-three-arrow minimum for strongly connected projective-plane models, targeted proof check.
+- `simplicial-additions-theorem-c-two-column-graph-localization` — The two-column graph localization, targeted proof check.
+- `simplicial-additions-lemma-c-small-center-projective-leaves-starlimit` — Small star centers with projective leaf augmentations, targeted proof check.
+- `simplicial-additions-proposition-d-syzygy` — The induced syzygy, with its correct domain, targeted proof check.
+- `simplicial-additions-proposition-d-degree-two-torus` — A two-object degree-two mapping torus, targeted proof check.
+- `simplicial-additions-lemma-c-opposite-corner-action-groupoid` — The equivariant action-groupoid comparison, targeted proof check.
+- `simplicial-additions-proposition-c-three-outside-six-state-band-cones` — Small outside quotients and small acts, targeted proof check.
+- `simplicial-additions-lemma-c-small-projective-initial-singleton` — Small initial corner and singleton adjacent hom-set, targeted proof check.
+- `simplicial-additions-lemma-c-four-corner-action-tail` — The higher homology of a two-band four-element action category, targeted proof check.
+- `simplicial-additions-theorem-c-categorical-two-row-act-cups` — The categorical two-row act obstruction, targeted proof check.
+- `simplicial-additions-lemma-c-one-row-source-block-collapse` — Collapsing a source block with one minimal row, targeted proof check.
+- `simplicial-additions-proposition-c-act-projective-affine-square` — A projective comparison for the affine square, targeted proof check.
+- `simplicial-additions-lemma-c-thirteen-many-objects` — Thirteen-arrow connected categories with many objects are contractible, targeted proof check.
+- `simplicial-additions-lemma-b-local-three-by-six-product` — Local contracted quotients exclude the sphere product, targeted proof check.
+- `simplicial-additions-theorem-c-two-cross-arrows-universal` — Two cross arrows force zero degree-two products, targeted proof check.
+- `simplicial-additions-proposition-c-fifteen-three-scc` — Three-object categories with a nontrivial strong component below sixteen arrows, targeted proof check.
+- `simplicial-additions-theorem-c-right-zero-four-state-reduction` — Four-state right-zero reduction, targeted proof check.
+- `simplicial-additions-theorem-b-three-by-three-cups` — The finite-type three-by-three obstruction, targeted proof check.
+- `simplicial-additions-lemma-c-trivial-biset-side-cp2-retract` — A trivial action side gives an actual act-cone model, targeted proof check.
+- `simplicial-additions-lemma-c-orbit-quotient-local-nullity` — Nullity survives the projective orbit quotient, targeted proof check.
+- `simplicial-additions-theorem-a-finite-dimension` — Finite-dimensional classifying spaces have trivial universal group, targeted proof check.
+- `simplicial-additions-lemma-lem-b-elementary` — Homotopy cofibers, cofibration gluing, and collages, targeted proof check.
+- `simplicial-additions-lemma-c-two-retraction-cubical-model` — Two commuting right-zero actions, targeted proof check.
+- `simplicial-additions-theorem-c-right-zero-five-connected` — The connected graph case at five cross states, targeted proof check.
+- `simplicial-additions-lemma-c-rank-two-closed-actor-controls` — The eight closed-actor controls, targeted proof check.
+- `simplicial-additions-proposition-c-seven-act-cones` — No projective-plane act cone over at most seven elements, targeted proof check.
+- `simplicial-additions-proposition-c-sixteen-four-large-corner` — Large corners in four-object categories below seventeen arrows, targeted proof check.
+- `simplicial-additions-theorem-b-rank-two-rational-through22` — Rank two under rational boundedness and local nullity, targeted proof check.
+- `simplicial-additions-lemma-c-twelve-triangular` — Triangular two-object categories below thirteen arrows, targeted proof check.
+- `simplicial-additions-proposition-c-sixteen-triangular` — Triangular two-object categories below seventeen arrows, targeted proof check.
+- `simplicial-additions-lemma-c-fifteen-extreme-eight` — The extreme eight-element corner at fifteen arrows, targeted proof check.
+- `simplicial-additions-theorem-c-all-acyclic21` — Acyclic support with trivial endomorphisms, targeted proof check.
+- `simplicial-additions-lemma-c-singleton-extreme-three-excess` — A singleton arrow with a small outside budget, targeted proof check.
+- `simplicial-additions-lemma-c-small-cycle-support` — Small cycle rank of a support graph, targeted proof check.
+- `simplicial-additions-proposition-c-right-zero-six-disconnected-controls` — Two bounded disconnected image controls, targeted proof check.
+- `simplicial-additions-theorem-c-seventeen-three-strong-component` — Three-object categories with strong components below eighteen arrows, targeted proof check.
+- `simplicial-additions-proposition-c-large-scc-minimal-candidate21` — Large strong components exclude minimal small projective-plane models, targeted proof check.
+- `simplicial-additions-lemma-c-star-singleton-join` — A singleton leg in a star, targeted proof check.
+- `simplicial-additions-lemma-c-six-state-rational-image-controls` — The complete rational image controls through order seven, targeted proof check.
+- `simplicial-additions-lemma-e-principal-image-replacement` — Replacement by principal actor images, targeted proof check.
+- `simplicial-additions-proposition-c-sixteen-linear-large-corners` — Necessary corner bounds for sixteen-arrow chains, targeted proof check.
+- `simplicial-additions-proposition-f-c23-uniform` — Universal comparison for fibred Grothendieck constructions, targeted proof check.
+- `simplicial-additions-proposition-c-nine-three-row-all-acts` — Act-cone exclusion for seven order-nine targets with three rows, targeted proof check.
+- `simplicial-additions-theorem-c-five-state-three-by-two-cones` — A five-state three-by-two obstruction, targeted proof check.
+- `simplicial-additions-lemma-c-three-state-residual-h2zero` — The residual three-state collage has zero second homology, targeted proof check.
+- `simplicial-additions-lemma-c-two-arrow-sphere-opposite` — A two-arrow biset opposite the sphere monoid, targeted proof check.
+- `simplicial-additions-theorem-c-semisimple-endpoints-seventeen` — Projective endpoint coinvariants through seventeen arrows, targeted proof check.
+- `simplicial-additions-lemma-c-generic-star-deletions` — Generic star deletions, targeted proof check.
+- `simplicial-additions-theorem-c-eight-source-six-state-rational-graph` — Rational six-state graph cups through source order eight, targeted proof check.
+- `simplicial-additions-theorem-c-sixteen-seven-objects` — Seven or more objects at sixteen arrows, targeted proof check.
+- `simplicial-additions-proposition-b-six-pd2-actual-bases` — Two six-dimensional row-module families exclude the sphere product, targeted proof check.
+- `simplicial-additions-lemma-c-sphere-band-two-state-strong-source` — Two-state actions of the five-element sphere band, targeted proof check.
+- `simplicial-additions-theorem-thm-c-rp2-unique` — The unique three-object nine-arrow real projective-plane model, targeted proof check.
+- `simplicial-additions-lemma-c-rational-four-row-five-outside-six-states` — The rational five-outside row argument at six states, targeted proof check.
+- `simplicial-additions-theorem-c-two-row-act-cups` — At most two minimal rows force every right-act degree-two product to vanish, targeted proof check.
+- `simplicial-additions-lemma-c-star-eight-one-five-singleton-two` — The outward star profile with corner sizes eight, one, five and leg sizes one, two is excluded, targeted proof check.
+- `simplicial-additions-lemma-c-seven-state-two-column-core` — A hypothetical seven-state projective-plane collage has exactly two full minimal-band orbits, targeted proof check.
+- `simplicial-additions-theorem-e-nilpotent-ideal-regular-quotient` — A nilpotent ideal with regular quotient gives local finiteness of Steenrod operations at the stated primes, targeted proof check.
+- `simplicial-additions-proposition-prop-c-lens-uppers` — Explicit four-object category models for real projective three-space and the lens space L(3,1), targeted proof check.
+- `simplicial-additions-lemma-c-three-row-forced-profiles` — A nonzero act-cone product forces four outside row-column profiles, targeted proof check.
+- `simplicial-additions-lemma-b-three-row-semisimple-cups` — A three-row augmentation module split into characters forces zero degree-two products, targeted proof check.
+- `simplicial-additions-theorem-c-right-zero-minimal-two-four-states` — Four-state collages with a two-element right-zero minimal ideal reduce to an actual projective-plane act cone, targeted proof check.
+- `simplicial-additions-lemma-c-three-outside-all-two-column-act-cups` — Two minimal columns and at most three outside elements force all act-cone degree-two products to vanish, targeted proof check.
+- `simplicial-additions-proposition-c-one-active-three-by-three` — A two-object category with one active three-by-three band corner has zero rational degree-two products under finite CW type, targeted proof check.
+- `simplicial-additions-proposition-c-sixteen-four-star-prunes` — Three structural exclusions for four-object stars remain valid through sixteen arrows, targeted proof check.
+- `simplicial-additions-theorem-c-acyclic-arrow-excess-seven` — Acyclic-support categories with at most twice their object count plus six arrows do not model the projective plane, targeted proof check.
+- `simplicial-additions-lemma-c-two-by-three-eight-state-control` — The unequal-partition eight-state two-by-three-band control excludes the projective plane, targeted proof check.
+- `simplicial-additions-theorem-c-right-zero-three-five-small-sources` — A four-element right-zero corner on at most five states has zero rank-one rational square for source order at most nine, targeted proof check.
+- `simplicial-additions-lemma-c-eight-r4-six-core-normalforms` — The complete two-core-orbit forms for an eight-element source and six right-zero states, targeted proof check.
+- `simplicial-additions-lemma-c-star-contractible-center18` — A star with contractible central classifying space is excluded through eighteen arrows, targeted proof check.
+- `simplicial-additions-lemma-f-relative-interval` — Relative interval path categories contract with arbitrary endpoint-fixed transformations, targeted proof check.
+- `simplicial-additions-theorem-c-four-row-nonconstant-six-states` — Nonconstant four-row two-column acts on at most six states cannot model the projective plane, targeted proof check.
+- `simplicial-additions-proposition-c-fifteen-triangular` — , targeted proof check.
+- `simplicial-additions-lemma-c-four-corner-normalized-action-groupoid` — The fundamental groupoid of a four-element right-zero-corner action has an explicit natural presentation, targeted proof check.
+- `simplicial-additions-lemma-c-strong-pair-projective-endpoint21` — A projective endpoint excludes a three-object category with a strong pair through twenty-one arrows, targeted proof check.
+- `simplicial-additions-theorem-c-right-zero-five-state-reduction` — A projective-plane collage over the three-element right-zero monoid reduces to an actual act cone on at most five states, targeted proof check.
+- `simplicial-additions-lemma-c-finite-target-semisimple-endpoints` — The triangle compression after projective endpoint removal retains finite-target cup properties, targeted proof check.
+- `simplicial-additions-proposition-c-two-by-three-incoming-small-endpoint` — Two and three incoming states at a corner of order at most eight force zero rational squares, targeted proof check.
+- `simplicial-additions-theorem-c-finite-target-opposite-corner` — Removing a projective finite sink corner preserves good-prime cohomology and maps into finite CW targets, targeted proof check.
+- `simplicial-additions-proposition-c-category-rank-one-cups` — Rank-one augmentation modules force vanishing degree-two products, targeted proof check.
+- `simplicial-additions-proposition-c-thirteen-four-plus` — , targeted proof check.
+- `simplicial-additions-lemma-c-eleven-strong-arbitrary-exit` — Arbitrary finite exits from an eleven-arrow rectangular-band pair, targeted proof check.
+- `simplicial-additions-lemma-b-six-squarezero-literal-ideals` — Literal arrow ideals in the six-dimensional square-zero census, targeted proof check.
+- `simplicial-additions-lemma-c-three-or-more-column-act-cones21` — Act cones with at least three minimal columns and at most twenty-one arrows, targeted proof check.
+- `simplicial-additions-lemma-c-twelve-all-stars` — , targeted proof check.
+- `simplicial-additions-lemma-d-corner-wedge` — Aperiodic wedge construction preserving full corners and projective side acts, targeted proof check.
+- `simplicial-additions-lemma-b-fourdim-lower22` — Twenty-two-element lower bound for two four-dimensional homotopy types, targeted proof check.
+- `simplicial-additions-lemma-lem-b-prelim` — Retract generators, collage pushouts and simplex truncation, targeted proof check.
+- `simplicial-additions-lemma-c-category-band-tor` — Dimension shifting for a category with rectangular-band minimal ideal, targeted proof check.
+- `simplicial-additions-lemma-c-and-middle-bar` — The relative bar calculation for an exceptional binary composition, targeted proof check.
+- `simplicial-additions-theorem-thm-c-s3-four` — The four seven-arrow models of the three-sphere, targeted proof check.
+- `simplicial-additions-theorem-c-acyclic-arrow-excess-eight` — An acyclic-support arrow bound excluding the projective plane, targeted proof check.
+- `simplicial-additions-theorem-c-affine-chart-family-zero` — The two-circle chart family has zero degree-two products, targeted proof check.
+- `simplicial-additions-lemma-c-semisimple-ends-middle-four` — Semisimple endpoints and a small middle monoid force fourth-homology vanishing, targeted proof check.
+- `simplicial-additions-lemma-c-three-constant-four-state-cups` — Cup products vanish for a four-state constant-core biset, targeted proof check.
+- `simplicial-additions-lemma-c-four-row-seven-outside-split-act-cones` — Cup-product obstruction for three-plus-one row-level act cones, targeted proof check.
+- `simplicial-additions-theorem-b-three-by-four-targets` — Three-by-four target obstructions, targeted proof check.
+- `simplicial-additions-lemma-c-small-triangular-vertices` — , targeted proof check.
+- `simplicial-additions-theorem-c-small-opposite-corner-three-states` — Exact arrow minima for three-state bisets with a small opposite corner, targeted proof check.
+- `simplicial-additions-proposition-c-proper-strong-pair-at-least-seventeen` — Large proper strong components cannot occur in a small projective-plane model, targeted proof check.
+- `simplicial-additions-lemma-c-fifteen-star-deletions` — Star reductions at fifteen arrows, targeted proof check.
+- `simplicial-additions-lemma-b-product-lower21` — A twenty-one-element lower bound for a product-of-spheres monoid, targeted proof check.
+- `simplicial-additions-lemma-c-star-small-center18` — Small-center stars through eighteen arrows exclude the projective plane, targeted proof check.
+- `simplicial-additions-lemma-c-two-column-orbit-wedge` — The constant-action orbit quotient splits off two-spheres, targeted proof check.
+- `simplicial-additions-lemma-e-free-subset-intersections` — Intersections of free difference subgroups and finite unions of their nerves, targeted proof check.
+- `simplicial-additions-lemma-c-small-last-stalk-seventeen-profile` — A seventeen-arrow linear-profile obstruction with a small last stalk, targeted proof check.
+- `simplicial-additions-lemma-c-rightzero-three-six-nonsquare` — Seven-element rectangular-band sources with a right-zero corner, targeted proof check.
+- `simplicial-additions-proposition-c-ten-three-row-three-point-acts` — , targeted proof check.
+- `simplicial-additions-proposition-c-seventeen-four-large-corner` — , targeted proof check.
+- `simplicial-additions-lemma-b-product-lower23` — A twenty-three-element lower bound for a product-of-spheres monoid, targeted proof check.
+- `simplicial-additions-proposition-c-small-opposite-natural-graph-comparison` — A natural graph comparison for bisets with a corner of order at most four, targeted proof check.
+- `simplicial-additions-theorem-c-eighteen-three-strong-component` — , targeted proof check.
+- `simplicial-additions-theorem-c-all-category-excess-eight-through21` — An arrow-excess obstruction through twenty-one morphisms, targeted proof check.
+- `simplicial-additions-proposition-b-three-by-six-five-outside` — A rectangular minimal ideal excluding a product of two spheres, targeted proof check.
+- `simplicial-additions-proposition-c-p5-four-state-bisets` — Four states opposite the sphere monoid, targeted proof check.
+- `simplicial-additions-lemma-c-semisimple-ends-small-zero-middle` — A middle zero with semisimple endpoint algebras, targeted proof check.
+- `simplicial-additions-theorem-c-finite-target-small-act-twenty` — Four simultaneous obstructions for small act cones, targeted proof check.
+- `simplicial-additions-lemma-b-four-outside-minimal-band` — Four elements outside a rectangular minimal ideal, targeted proof check.
+- `simplicial-additions-lemma-b-three-by-six-order24-row-reduction` — The row module in an order-twenty-four sphere-product model, targeted proof check.
+- `simplicial-additions-lemma-c-six-four-seven-nilpotent-control` — The exceptional seven-state biset classification, targeted proof check.
+- `simplicial-additions-theorem-b-rank-two-products-through22` — The bounded rank-two cup-product obstruction, targeted proof check.
+- `simplicial-additions-theorem-c-sixteen-three-scc` — , targeted proof check.
+- `simplicial-additions-theorem-c-acyclic-arrow-excess-six` — An acyclic-support arrow-excess obstruction, targeted proof check.
+- `simplicial-additions-theorem-c-four-row-seven-outside-five-state-cones` — Five-state cones over a four-by-two band with seven outside elements, targeted proof check.
+- `simplicial-additions-theorem-c-fourteen-all-stars` — , targeted proof check.
+- `simplicial-additions-lemma-e-monoid-category-lf-equivalence` — Equivalence of monoid and category Steenrod local-finiteness assertions, targeted proof check.
+- `simplicial-additions-lemma-c-right-zero-four-state-bounds` — Four cross arrows opposite a three-element corner, targeted proof check.
+- `simplicial-additions-lemma-c-two-column-finite-quotient-model` — A finite model for the two-column quotient of a projective-plane act cone, targeted proof check.
+- `simplicial-additions-lemma-c-small-corners-singleton-long` — Singleton long hom-set with small corners, targeted proof check.
+- `simplicial-additions-theorem-c-four-corner-two-band-five-states` — Five-state collages opposite a four-element two-band corner, targeted proof check.
+- `simplicial-additions-lemma-c-constant-minimal-act-size` — A size obstruction for constant minimal-ideal actions, targeted proof check.
+- `simplicial-additions-lemma-c-p5-right-zero-three-all-states` — A sphere-band corner opposite the right-zero monoid, targeted proof check.
+- `simplicial-additions-lemma-b-finite-cw-rank-two-rational22` — A rational rank-two obstruction for finite CW monoid models, targeted proof check.
+- `simplicial-additions-lemma-c-one-edge-arbitrary-graph-cups` — A one-edge circle against an arbitrary connected action graph, targeted proof check.
+- `simplicial-additions-lemma-c-three-state-adjacent-chart-square` — Three adjacent states exclude the projective-plane ring, targeted proof check.
+- `simplicial-additions-theorem-c-rp3-minimum` — The exact morphism minimum for real projective three-space, targeted proof check.
+- `simplicial-additions-lemma-d-ei-decomposition` — A finite groupoid diagram for an EI category, targeted proof check.
+- `simplicial-additions-lemma-b-cp2-lower21` — A twenty-one-element lower bound for the complex projective plane, targeted proof check.
+- `simplicial-additions-theorem-f-unmarked-path-comparison` — Marked and arbitrary-vertical path comparisons, targeted proof check.
+- `simplicial-additions-proposition-c-eight-act-cones` — No projective-plane act cone over eight elements, targeted proof check.
+- `simplicial-additions-theorem-c-two-by-three-eight-state-right-zero` — A two-by-three band source with eight right-zero states, targeted proof check.
+- `simplicial-additions-lemma-c-dual-row-all-act-cups` — Integral products vanish in dual-number three-row act cones, targeted proof check.
+- `simplicial-additions-theorem-c-seven-source-six-state-rational-graph` — The six-state rational graph obstruction through source order seven, targeted proof check.
+- `simplicial-additions-proposition-c-eight-r4-six-finite-control` — The complete six-state three-retraction enumeration, targeted proof check.
+- `simplicial-additions-lemma-c-small-ends-singleton-long` — Small endpoints in the source singleton-long setting, targeted proof check.
+- `simplicial-additions-lemma-c-two-small-corners-six-endpoint` — Two small corners and an endpoint of order six, targeted proof check.
+- `simplicial-additions-proposition-b-three-row-dual-cup-radical` — A cup-product radical for dual-number row actions, targeted proof check.
+- `simplicial-additions-lemma-e-category-regular-nilpotent-scope` — Steenrod local finiteness from a regular consolidation quotient, targeted proof check.
+- `simplicial-additions-lemma-c-categorical-two-row-projective-sink` — Two-row categories with a projective sink corner, targeted proof check.
+- `simplicial-additions-lemma-c-row-pd-one-act-cups` — Row projective dimension one obstructs every act cone, targeted proof check.
+- `simplicial-additions-lemma-c-eight-four-six-two-band-excluded` — Four-element two-band corners with six cross states, targeted proof check.
+- `simplicial-additions-lemma-c-eighteen-five-acyclic-scope` — The five-object support of an eighteen-morphism candidate, targeted proof check.
+- `simplicial-additions-theorem-c-semisimple-endpoints-sixteen` — , targeted proof check.
+- `simplicial-additions-lemma-e-regular-controlled-localization` — Controlled quotient actions across a regular ideal, targeted proof check.
+- `simplicial-additions-proposition-c-linear-long-hom-collapse` — Collapsing a long hom-set adds two-spheres, targeted proof check.
+- `simplicial-additions-lemma-c-cp2-object-bounds-through21` — Object bounds through twenty-one morphisms, targeted proof check.
+- `simplicial-additions-lemma-c-seven-state-triangular-graph-control` — The two-orbit seven-state triangular-source control, targeted proof check.
+- `simplicial-additions-theorem-e-nilpotent-rees-quotient` — Nilpotent Rees quotients give Steenrod local finiteness, targeted proof check.
+- `simplicial-additions-theorem-c-l31-minimum` — The exact morphism minimum for the lens space L(3,1), targeted proof check.
+- `simplicial-additions-lemma-c-semisimple-ends-binary-homs` — Semisimple endpoints with binary forward hom-sets, targeted proof check.
+- `simplicial-additions-lemma-c-category-group-tor` — The minimal-group Tor formula for a finite category, targeted proof check.
+- `simplicial-additions-theorem-c-twentytwo-strongly-connected` — Strongly connected two-object categories through twenty-two morphisms, targeted proof check.
+- `simplicial-additions-lemma-e-three-thom` — Three Thom-space types from two-point group actions, targeted proof check.
+- `simplicial-additions-lemma-c-sixteen-p5-opposite-seven` — The four-state P5 and seven-element corner exclusion, targeted proof check.
+- `simplicial-additions-lemma-c-constant-action-quotient-h2` — The constant-action quotient detects degree two, targeted proof check.
+- `simplicial-additions-lemma-c-five-by-five-five-outside-cp2` — Five-by-five minimal bands with five outside elements, targeted proof check.
+- `simplicial-additions-theorem-c-right-zero-three-four-states` — Four states opposite a three-element right-zero band, targeted proof check.
+- `simplicial-additions-proposition-c-strong-pair-fourteen-source-cone` — Small strongly connected source pairs with a trivial sink, targeted proof check.
+- `simplicial-additions-theorem-c-two-column-four-outside-act-cones` — Four outside elements in a two-column act cone, targeted proof check.
+- `simplicial-additions-proposition-c-twelve-strongly-connected` — , targeted proof check.
+- `simplicial-additions-lemma-c-linear-middle-profile-h2` — Low homology under the joint middle-action quotient, targeted proof check.
+- `simplicial-additions-theorem-c-cp2-lower17` — A global seventeen-morphism lower bound, targeted proof check.
+- `simplicial-additions-lemma-c-six-source-right-zero-all-states` — All states opposite a right-zero corner with source order six, targeted proof check.
+- `simplicial-additions-theorem-c-right-zero-six-small-sources` — Six right-zero states through source order eight, targeted proof check.
+- `simplicial-additions-proposition-c-twelve-three-condensation` — The remaining three-object support through twelve morphisms, targeted proof check.
+- `simplicial-additions-lemma-c-eight-objects-through21` — Eight objects through twenty-one morphisms, targeted proof check.
+- `simplicial-additions-theorem-c-cp2-lower15` — A global fifteen-morphism lower bound, targeted proof check.
+- `simplicial-additions-proposition-c-fourteen-triangular` — , targeted proof check.
+- `simplicial-additions-lemma-c-right-zero-five-state-minimum24` — The twenty-four-morphism minimum for a small right-zero collage, targeted proof check.
+- `simplicial-additions-proposition-c-aperiodic-hopf-target` — No literal Hopf map to the five-element sphere monoid, targeted proof check.
+- `simplicial-additions-proposition-b-six-squarezero-triangle-affine` — Eight faithful triangle families have zero degree-two products, targeted proof check.
+- `simplicial-additions-lemma-cor-e-uncountable` — Continuum many homotopy classes into the two-sphere, targeted proof check.
+- `simplicial-additions-proposition-c-three-row-five-outside-all-acts` — Three rows and five outside elements force cup vanishing, targeted proof check.
+- `simplicial-additions-theorem-c-cp2-lower16` — At least sixteen arrows for a complex projective plane model, targeted proof check.
+- `simplicial-additions-lemma-c-finite-target-corner-cp2` — Integral projective-plane classes after projective corner removal, targeted proof check.
+- `simplicial-additions-lemma-c-sixteen-p5-opposite-eight` — The five-eight-three profile reduces to known exclusions, targeted proof check.
+- `simplicial-additions-lemma-c-two-row-biset-cups` — Two-row biset categories have zero rational degree-two products, targeted proof check.
+- `simplicial-additions-theorem-c-four-row-six-outside-six-state-cones` — Four-row fourteen-element monoids exclude six-state projective-plane cones, targeted proof check.
+- `simplicial-additions-theorem-c-six-four-seven-excluded` — The six-by-four seven-state profile cannot model the projective plane, targeted proof check.
+- `simplicial-additions-lemma-c-local-five-two-column-act-cones` — Local five-dimensional quotients obstruct all finite act cones, targeted proof check.
+- `simplicial-additions-theorem-a-bounded` — Bounded integral homology characterizes finite CW type for finite monoids, targeted proof check.
+- `simplicial-additions-lemma-lem-c-torsion-support` — A support bound for first-homology torsion, targeted proof check.
+- `simplicial-additions-theorem-c-twenty-strongly-connected` — Strong two-object categories with at most twenty morphisms, targeted proof check.
+- `simplicial-additions-lemma-c-rightzero-three-six-t2-control` — Six-state three-retraction cover for the six triangular sources, targeted proof check.
+- `simplicial-additions-theorem-c-three-cross-arrows-act-reduction` — Three cross arrows force a trivial action side, targeted proof check.
+- `simplicial-additions-lemma-c-star-cup-pruning` — Cup products vanish in two-leg star configurations, targeted proof check.
+- `simplicial-additions-lemma-c-four-corner-swap-six-state-graph` — The four-element swap corner excludes six-state small-source collages, targeted proof check.
+- `simplicial-additions-lemma-c-sixteen-two-objects` — Seventeen morphisms are necessary with at most two objects, targeted proof check.
+- `simplicial-additions-theorem-c-eleven-three-row-nine-state` — Eleven-element three-row monoids exclude cones through nine states, targeted proof check.
+- `simplicial-additions-lemma-c-latin-middle-bar` — Rational homology of the Latin-square middle-corner category, targeted proof check.
+- `simplicial-additions-proposition-prop-e-regular` — Rational homology bound for finite regular monoids, targeted proof check.
+- `simplicial-additions-lemma-c-five-row-five-outside-five-states` — Five-row fifteen-element monoids exclude five-state cones, targeted proof check.
+- `simplicial-additions-lemma-c-three-row-six-seven-nonconstant` — Nonconstant six- and seven-state acts over three-row bands, targeted proof check.
+- `simplicial-additions-theorem-d-ei-finite` — Finite-dimensional type of a finite EI category has a finite poset model, targeted proof check.
+- `simplicial-additions-theorem-c-linear-four-by-four-one-long-21` — A ten-element joint middle image excludes the four-by-four chain, targeted proof check.
+- `simplicial-additions-lemma-b-five-outside-minimal-band` — Nonzero fourth homology requires five elements outside the minimal band, targeted proof check.
+- `simplicial-additions-lemma-c-two-valued-representable-act-cups` — A two-valued representable cover forces act-cone cup vanishing, targeted proof check.
+- `simplicial-additions-theorem-e-general-controlled-multibar` — Steenrod local finiteness for controlled iterated balanced bars, targeted proof check.
+- `simplicial-additions-proposition-d-simultaneous-corners` — Simultaneous realization by full aperiodic monoid corners, targeted proof check.
+- `simplicial-additions-lemma-c-three-cross-arrows-lower22` — Three-cross-arrow projective-plane collages need twenty-two morphisms, targeted proof check.
+- `simplicial-additions-lemma-c-trivial-group-opposite-corner` — A projective opposite corner with trivial minimal group can be removed, targeted proof check.
+- `simplicial-additions-proposition-prop-e-cocycle` — Integral cocycle extensions and the second Eilenberg–Mac Lane space, targeted proof check.
+- `simplicial-additions-lemma-c-fifteen-two-objects` — Sixteen morphisms are necessary with at most two objects, targeted proof check.
+- `simplicial-additions-lemma-c-two-by-three-seven-state-graph` — The identity-adjoined two-by-three band excludes seven-state right-zero collages, targeted proof check.
+- `simplicial-additions-lemma-c-triangular-eleven` — , targeted proof check.
+- `simplicial-additions-theorem-a-six-nonnilpotent` — A simply connected six-element regular monoid with nonnilpotent mod-two cohomology, targeted proof check.
+- `simplicial-additions-lemma-c-nonprojective-four-corners-four-states` — Every nonprojective four-element opposite corner has minimum twenty-five, targeted proof check.
+- `simplicial-additions-proposition-f-hot0` — Finite-category homotopy types and limitations of restricted tests, targeted proof check.
+- `simplicial-additions-lemma-b-cp2-wedge-s2-lower23` — At least twenty-three elements for a projective plane wedged with a sphere, targeted proof check.
+- `simplicial-additions-lemma-b-three-by-six-order24-triangular` — A hypothetical twenty-four-element product model has triangular row image, targeted proof check.
+- `simplicial-additions-theorem-thm-c-poset49` — Forty-nine morphisms are necessary and sufficient for a real projective-plane poset, targeted proof check.
+- `simplicial-additions-lemma-c-two-orbit-projective-cover-act-cups` — Two-orbit projective covers force cone cup vanishing, targeted proof check.
+- `simplicial-additions-lemma-c-three-by-six-five-outside-cp2` — Five outside elements exclude three-by-six projective-plane bands, targeted proof check.
+- `simplicial-additions-theorem-e-all-six-types` — All classifying-space types of monoids of order at most six, targeted proof check.
+- `simplicial-additions-lemma-d-projective-correspondence` — Projective corner bisets realize homotopy correspondences, targeted proof check.
+- `simplicial-additions-proposition-prop-b-cofiber` — Cofiber realization under every prescribed monoid corner, targeted proof check.
+- `simplicial-additions-lemma-c-small-opposite-p5-all-states` — Small opposite corners preserve projective-row cup vanishing, targeted proof check.
+- `simplicial-additions-lemma-c-finite-target-orbit-wedge` — Finite targets detect integral classes after a two-column orbit quotient, targeted proof check.
+- `simplicial-additions-theorem-c-seven-four-six-two-band-excluded` — All two-band four-element corners exclude the seven-by-six profile, targeted proof check.
+- `simplicial-additions-theorem-c-five-row-six-outside-four-state-cones` — Five-row sixteen-element monoids exclude four-state cones, targeted proof check.
+- `simplicial-additions-lemma-c-middle-double-homs-rational` — Binary adjacent and long hom-sets obstruct rational projective-plane homology, targeted proof check.
+- `simplicial-additions-lemma-e-relative-bar-good-prime` — Ordinary unit-group relative bars give good-prime homology equivalences, targeted proof check.
+- `simplicial-additions-lemma-c-eleven-act-cones21` — Act cones with small monoids are excluded through twenty-one morphisms, targeted proof check.
+- `simplicial-additions-lemma-c-projective-opposite-corner-twenty-one` — Nontrivial projective opposite corners force larger projective-plane categories, targeted proof check.
+- `simplicial-additions-theorem-c-rightzero-three-six-state-excluded` — The four-element right-zero corner excludes the seven-by-six profile, targeted proof check.
+- `simplicial-additions-lemma-c-small-opposite-six-source-regular` — Bounded rational homology forces cup vanishing away from the nilpotent corner, targeted proof check.
+- `simplicial-additions-proposition-f-noncompact` — Finite categories need not give compact homotopy tests, targeted proof check.
+- `simplicial-additions-theorem-c-three-state-cone-minimum22` — The exact three-state projective-plane act-cone minimum is twenty-two, targeted proof check.
+- `simplicial-additions-lemma-c-act-cone-twenty-one-frontier` — Necessary conditions for a hypothetical twenty-one-morphism act cone, targeted proof check.
+- `simplicial-additions-lemma-c-four-corners-five-state-eighteen` — All four-element opposite corners exclude five-state small-source profiles, targeted proof check.
+- `simplicial-additions-theorem-d-graphs-two-objects` — Two objects realize finite graphs of simply connected CW spaces, targeted proof check.
+- `simplicial-additions-lemma-c-act-cone-minimum-twenty-two` — The exact finite act-cone minimum for the projective plane is twenty-two, targeted proof check.
+- `simplicial-additions-proposition-prop-c-rose` — The five-arrow minimum for a wedge of two circles, targeted proof check.
+- `simplicial-additions-proposition-a-six-tests` — Degree-two mod-two squares for six specified source tables, targeted proof check.
+- `simplicial-additions-lemma-c-small-opposite-graph-stars` — Cup-product vanishing for stars with small sink monoids, targeted proof check.
+- `simplicial-additions-theorem-c-eight-source-rightzero-three-six` — A right-zero corner excludes sources through eight elements on six states, targeted proof check.
+- `simplicial-additions-proposition-f-computation` — Finite homology computations and the limit of fundamental-group decidability, targeted proof check.
+- `simplicial-additions-proposition-c-cp2-lower10` — , targeted proof check.
+- `simplicial-additions-lemma-c-eight-four-six-excluded` — The triangular profile with corner orders eight and four and six cross arrows is excluded, targeted proof check.
+- `simplicial-additions-lemma-e-six-rings` — Cohomology products for three regular nongroup homotopy types, targeted proof check.
+- `simplicial-additions-proposition-a-exponent` — Uniformly bounded torsion exponents do not force a trivial universal group, targeted proof check.
+- `simplicial-additions-proposition-prop-b-finite-realization` — Finite aperiodic monoids realize finite simply connected CW homotopy types, targeted proof check.
+- `simplicial-additions-theorem-c-three-row-fourteen-act-cones` — Cup-product obstructions for three-by-two minimal bands through order fourteen, targeted proof check.
+- `simplicial-additions-lemma-c-four-state-band-dichotomy` — Four-state actions of a rectangular band, independent re-proof.
+- `simplicial-additions-lemma-d-c2-finite` — Finite-dimensional classifying spaces with cyclic fundamental group of order two are finite up to homotopy, targeted proof check.
+- `simplicial-additions-proposition-f-xii-models` — A ten-arrow two-sphere category and the smallest sphere models, targeted proof check.
+- `simplicial-additions-theorem-c-seven-source-seven-state-right-zero` — A right-zero corner excludes seven-element sources with at most seven states, targeted proof check.
+- `simplicial-additions-theorem-e-nilpotent-rees-with-units` — Steenrod local finiteness for a nilpotent Rees quotient with finite units, targeted proof check.
+- `simplicial-additions-theorem-d-two-objects` — Two-object finite categories of finite-dimensional homotopy type have finite CW models, targeted proof check.
+- `simplicial-additions-lemma-b-six-squarezero-product-exclusion` — Square-zero row-module cases cannot give a twenty-four-element product-of-spheres model, targeted proof check.
+- `simplicial-additions-lemma-e-general-good-prime-lf` — Good-prime Steenrod local finiteness for finite categories and monoids, targeted proof check.
+- `simplicial-additions-lemma-f-xii15` — The two-sphere example is one-aspherical but not two-aspherical, targeted proof check.
+- `simplicial-additions-lemma-e-sigma-cp-infty-excluded` — The suspension of infinite complex projective space has no finite-category model, targeted proof check.
+- `simplicial-additions-lemma-c-three-row-act-cones21` — Three-by-two minimal-band act cones need at least twenty-two arrows for the projective plane, targeted proof check.
+- `simplicial-additions-lemma-c-four-state-cones-seventeen` — Four-state and minimal-band three-state act-cone exclusions, targeted proof check.
+- `simplicial-additions-lemma-e-two-regular-classes` — Good-prime local finiteness for monoids with two regular classes, targeted proof check.
+- `simplicial-additions-lemma-c-nontrivial-minimal-group-act-cones21` — Nontrivial minimal groups exclude act-cone projective planes through twenty-one arrows, targeted proof check.
+- `simplicial-additions-theorem-a-categories` — Finite-category local groups and endomorphism loops vanish under bounded homology, targeted proof check.
+- `simplicial-additions-lemma-d-two-ei-types` — Two-object EI categories of finite-dimensional homotopy type give exactly finite graphs, targeted proof check.
+- `simplicial-additions-theorem-c-triangle-band-compression` — A three-object triangle as a band extension, targeted proof check.
+- `simplicial-additions-proposition-a-quotient` — An acyclic-category quotient preserves the fundamental groupoid, targeted proof check.
+- `simplicial-additions-theorem-d-free-pi-two-objects` — Finite CW complexes with free fundamental group have two-object category models, targeted proof check.
+- `simplicial-additions-lemma-d-two-object-remaining` — The full connected two-object classification in finite dimension, targeted proof check.
+- `simplicial-additions-lemma-d-two-object-disconnected` — Disconnected two-object finite-category types in finite dimension, targeted proof check.
+- `simplicial-additions-lemma-c-triangle-band-cp2-size` — A size bound for a triangle with trivial endpoints and one long arrow, targeted proof check.
+- `simplicial-additions-theorem-d-parity-monoids` — Nine-element monoids with spheres in prescribed parity, targeted proof check.
+- `simplicial-additions-proposition-prop-b-cp1795` — A 1795-element projective-plane monoid from twelve labelled tetrahedra, targeted proof check.
+- `simplicial-additions-theorem-a-detection` — Local groups detect nilpotence in finite-category cohomology, targeted proof check.
+- `simplicial-additions-lemma-lem-b-framed-collage` — A finite monoid model for a framed category-of-elements cofiber, targeted proof check.
+- `simplicial-additions-proposition-prop-b-cp122` — A 122-element projective-plane monoid from a finite annulus diagram, targeted proof check.
+- `simplicial-additions-theorem-d-parity-shifts` — Finite categorical maps realize uniform shifts of the parity-sphere models, targeted proof check.
+- `simplicial-additions-lemma-a-rational-nilpotence` — Finite categories have finite rational cup length, targeted proof check.
+- `simplicial-additions-lemma-a-k22` — A uniform bound on polynomial generators excludes K(Z/2,2), targeted proof check.
+- `simplicial-additions-theorem-b-saturation` — Saturating set actions and testing totality on open subgroups, targeted proof check.
+- `simplicial-additions-theorem-c4-contractible-kan-ramsey` — Contractible Kan complexes have Ramsey simplex-injection categories, targeted proof check.
+- `simplicial-additions-theorem-b-equivalence-types` — Open-subgroup component types for ordered equivalence structures, targeted proof check.
+- `simplicial-additions-proposition-g-divisibility` — Orbit divisibility in the fixed strong-presentation setting, targeted proof check.
+- `simplicial-additions-lemma-c4-primitive-weights` — Rational cocycle primitives carry coherent finite modular weights, targeted proof check.
+- `simplicial-additions-proposition-b-cyclic-supports` — Independent linear and cyclic orders have unique finite supports and a nonamenable limit, targeted proof check.
+- `simplicial-additions-proposition-g-rankone` — Rank-zero and rank-one comparisons in the source group setting, targeted proof check.
+- `simplicial-additions-theorem-g-gap` — The gap-monoid comparison and its raw-point orbit basis, targeted proof check.
+- `simplicial-additions-theorem-c-exit` — A four-object exit-path model of the stratified sphere, targeted proof check.
+- `simplicial-additions-proposition-b-fundamental` — The fundamental group of a stabilizer orbit category, targeted proof check.
+- `simplicial-additions-theorem-b-op-total` — Totality from pointwise open stabilizers and amalgamation, targeted proof check.
+- `simplicial-additions-proposition-b-finite-extension` — Finite stabilizer extensions and the empty-support exception, targeted proof check.
+- `simplicial-additions-proposition-g-idempotent` — Idempotent-free colimits of free-monoid diagrams, targeted proof check.
+- `simplicial-additions-proposition-g-boundedrank` — Bounded free ranks and locally finite orbit spans, targeted proof check.
+- `simplicial-additions-proposition-b-orbit-model` — A contractible equivariant model for every open-subgroup orbit category, targeted proof check.
+- `simplicial-additions-theorem-g-embeddinggaps` — Lexicographic embedding-gap diagrams, targeted proof check.
+- `simplicial-additions-lemma-b-connectivity-gaps` — Realization of every action-connectivity gap, targeted proof check.
+- `simplicial-additions-theorem-g-groupcriterion` — An intrinsic group criterion for free-monoid comparisons, targeted proof check.
+- `simplicial-additions-proposition-g-prefixtree` — Finite bounded meet and join terms form a median pretree, targeted proof check.
+- `simplicial-additions-lemma-g-smoothquotient` — Smooth simplicial quotients preserve acyclicity and weak contractibility over total groups, targeted proof check.
+- `simplicial-additions-proposition-g-treedoublemodel` — A coherent double model has locally cyclic stabilizer fibres, targeted proof check.
+- `simplicial-additions-lemma-g-stabilizerrow` — The locally cyclic stabilizer row collapses to a transgression exact sequence, targeted proof check.
+- `simplicial-additions-proposition-g-smooth-cut-completion` — All smooth bounded cuts yield the same quotient homotopy model, targeted proof check.
+- `simplicial-additions-proposition-g-finite-orbit-tree-hulls` — Rooted meets use one input support and give finite-orbit tree hulls, targeted proof check.
+- `simplicial-additions-theorem-c4-acyclic-cocycle-colimits` — Rational acyclicity characterizes integral exactness for cocycle colimits, targeted proof check.
+- `simplicial-additions-theorem-c-kan-filtered-totalization` — Exactness of contractible filtered Kan totalizations, targeted proof check.
+- `simplicial-additions-proposition-cd-sequential` — Sequential presentations on finite categories, targeted proof check.
+- `simplicial-additions-theorem-thm-mr-wedge` — The wedge decomposition of a finite monoid, targeted proof check.
+- `simplicial-additions-theorem-b-main` — A least finite-category counterexample, targeted proof check.
+- `simplicial-additions-proposition-prop-mr-homology` — A projective resolution and monoid homology, targeted proof check.
+- `simplicial-additions-lemma-b-smallmonoids` — , targeted proof check.
+- `simplicial-additions-lemma-b-smallcategories` — Mapping classes from categories with at most five arrows, targeted proof check.
+- `simplicial-additions-lemma-cd-acycliccomparison` — An acyclic comparison with a cardinal bound, targeted proof check.
+- `simplicial-additions-lemma-lem-mr-duality` — Dual word bases for bar homology and cohomology, targeted proof check.
+- `simplicial-additions-proposition-cd-boundedtests` — A sharp cardinal threshold for groupoid detection, targeted proof check.
+- `simplicial-additions-lemma-lem-mr-spheres` — Sphere representatives for the bar cycles, targeted proof check.
+- `simplicial-additions-proposition-prop-mr-cohomology` — Cohomology operations on the monoid classifying space, targeted proof check.
+- `simplicial-additions-theorem-cd-alltargets` — Countability tests for arbitrary homotopy types, targeted proof check.
+- `simplicial-additions-proposition-prop-mr-auxiliary` — The band retract and phantom maps, targeted proof check.
+- `simplicial-additions-lemma-cd-countabletargets` — The criterion for countable CW targets, targeted proof check.
+- `simplicial-additions-proposition-prop-mr-karoubi` — A two-object idempotent completion, targeted proof check.
+- `simplicial-additions-lemma-cd-targetlist` — Mapping classes for specified target spaces, targeted proof check.
+- `simplicial-additions-lemma-cd-finitepoly` — Finite-poset comparison, targeted proof check.
+- `simplicial-additions-lemma-cd-elementarybound` — Polynomial exponents for elementary abelian tests, targeted proof check.
+- `simplicial-additions-theorem-cd-finiterepresentative` — Finite representatives: complete classification, targeted proof check.
+- `simplicial-additions-proposition-cd-monoidfinitehomology` — Bounded homology of a finite monoid, targeted proof check.
+- `simplicial-additions-lemma-cd-spread` — A finite acyclic approximation of every finite category, targeted proof check.
+- `simplicial-additions-theorem-cd-comparisonfailure` — Failure of injectivity with a sphere colimit, targeted proof check.
+- `simplicial-additions-proposition-cd-surjectivity` — What a sphere colimit forces, targeted proof check.
+- `simplicial-additions-proposition-cd-e8` — Filtered colimits and finite CW tests, targeted proof check.
+- `simplicial-additions-theorem-cd-manuscript` — Consequences for finite tests and representability, targeted proof check.
+- `simplicial-additions-proposition-b-collage` — A covariant one-object collage is a mapping cone, targeted proof check.
+- `simplicial-additions-proposition-d-homology-localizer` — Homology equivalences form a fundamental localizer, targeted proof check.
+- `simplicial-additions-proposition-d-sphere-totality` — Total asphericity above the one-type localizer, targeted proof check.
+- `simplicial-additions-proposition-e-forward-subterminal` — From element categories to presheaves and the subterminal converse, targeted proof check.
+- `simplicial-additions-lemma-c-homology-a` — The homological final-functor theorem, targeted proof check.
+- `simplicial-additions-lemma-a-audit-cylinder` — A categorical resolution of a one-point attachment, targeted proof check.
+- `simplicial-additions-proposition-g-components` — Components of the fixed-end path category, targeted proof check.
+- `simplicial-additions-lemma-c-inherit-elements` — Inheritance by components of categories of elements, targeted proof check.
+- `simplicial-additions-lemma-b-acyclic-test` — The suspension obstruction to total asphericity, targeted proof check.
+- `simplicial-additions-theorem-d-r-action` — Total asphericity for a homology localizer, targeted proof check.
+- `simplicial-additions-lemma-e-idempotent` — A filtered category of arrows fixed by an idempotent, targeted proof check.
+- `simplicial-additions-lemma-f-span-groupoid` — The one-type of an object-injective pushout, targeted proof check.
+- `simplicial-additions-proposition-f-pushout` — Cobase change of Dwyer-type sieves, targeted proof check.
+- `simplicial-additions-proposition-g-finality` — Finality of endpoint evaluation, targeted proof check.
+- `simplicial-additions-lemma-c-cyclic-covers` — Acyclicity of diagram components detects contractibility, targeted proof check.
+- `simplicial-additions-theorem-e-counterexample` — A total presheaf with nontotal element category, targeted proof check.
+- `simplicial-additions-proposition-b-iteration` — Transfinite iteration of final one-object collages, targeted proof check.
+- `simplicial-additions-proposition-a-audit-prop7` — A sieve criterion under the full gluing axiom, targeted proof check.
+- `simplicial-additions-lemma-a-final-images` — Total asphericity through images of final functors, targeted proof check.
+- `simplicial-additions-proposition-b-lead2` — First homology of a parallel-pair quotient, targeted proof check.
+- `simplicial-additions-proposition-g-contraction` — Contracting paths from an initial object, targeted proof check.
+- `simplicial-additions-proposition-a-elements-kan` — Finality on element categories under Kan extension, targeted proof check.
+- `simplicial-additions-theorem-c-classification` — Characterization of total weak asphericity, targeted proof check.
+- `simplicial-additions-theorem-g-counterexample` — A path category that fails total asphericity, targeted proof check.
+- `simplicial-additions-proposition-e-finite-idempotent-classification` — Minimality over the two-element idempotent monoid, targeted proof check.
+- `simplicial-additions-lemma-d-sphere-presheaves` — Presheaves above the one-type localizer, targeted proof check.
+- `simplicial-additions-lemma-e-localizers` — The exact range of the presheaf converse, targeted proof check.
+- `simplicial-additions-proposition-c-exact-sufficient` — Exact integral colimits imply total asphericity, targeted proof check.
+- `simplicial-additions-proposition-b-right-zero` — A right-zero monoid and its spherical collage, targeted proof check.
+- `simplicial-additions-theorem-f-sphere-cofibrations` — Object-injective cofibrations above the one-type localizer, targeted proof check.
+- `simplicial-additions-lemma-d-exact-r-sufficient` — Exact module colimits imply homological totality, targeted proof check.
+- `simplicial-additions-theorem-a-audit-prop7counter` — Failure of the unconditional one-point gluing converse, targeted proof check.
+- `simplicial-additions-proposition-b-bands` — Total asphericity of rectangular bands with identity, targeted proof check.
+- `simplicial-additions-proposition-f-couniversal` — Couniversal equivalences and cofibrations, targeted proof check.
+- `simplicial-additions-proposition-a-audit-homologygluing` — Full gluing for homology equivalences, targeted proof check.
+- `simplicial-additions-theorem-d-sphere-sieve-composition` — Sieve composition above the one-type localizer, targeted proof check.
+- `simplicial-additions-proposition-b-other-final` — Finality under quotients, localization and idempotent completion, targeted proof check.
+- `simplicial-additions-proposition-e-restricted-actions` — Testing a presheaf by actions restricted from its base, targeted proof check.
+- `simplicial-additions-proposition-d-group-criterion` — Totally homologically aspherical groups, targeted proof check.
+- `simplicial-additions-proposition-a-audit-prop8and9a` — Totality of representables and terminal-object categories, targeted proof check.
+- `simplicial-additions-proposition-b-karoubi` — Invariance under idempotent completion, targeted proof check.
+- `simplicial-additions-lemma-f-c048-dichotomy` — The alternating-interval dichotomy for sieve cofibrations, targeted proof check.
+- `simplicial-additions-theorem-a-audit-prop9b` — Failure of totality under gluing along sieves, targeted proof check.
+- `simplicial-additions-lemma-d-final-pi1` — Fundamental groups of final images, targeted proof check.
+- `simplicial-additions-proposition-f-conditional-theorem3` — The sieve pushout criterion under gluing axioms, targeted proof check.
+- `simplicial-additions-lemma-b-homotopical-colimits` — Ordinary and homotopy colimits on a total category, targeted proof check.
+- `simplicial-additions-theorem-d-zero-one` — Totality at truncation levels zero and one, targeted proof check.
+- `simplicial-additions-theorem-d-truncated-classification` — Totality for higher truncation localizers, targeted proof check.
+- `simplicial-additions-theorem-c-counterexample` — Ordered injections have exact colimits but are not filtered, targeted proof check.
+- `simplicial-additions-lemma-d-truncated-finite` — Finite-object and weakly terminal truncation criteria, targeted proof check.
+- `simplicial-additions-proposition-d-general-localizer` — Monotonicity in the localizer, targeted proof check.
+- `simplicial-additions-theorem-c-weak-terminal` — Weakly terminal totally aspherical categories are filtered, targeted proof check.
+- `simplicial-additions-lemma-f-total-operations` — Cosieves, discrete opfibrations and Grothendieck constructions, targeted proof check.
+- `simplicial-additions-theorem-f-total-composition` — Composition for total homotopy and homology functors and sieves, targeted proof check.
+- `simplicial-additions-theorem-f-strict-composition` — Composition of strictly aspherical functors, targeted proof check.
+- `simplicial-additions-theorem-f-total-functor-general` — Composition of total functors for every localizer, targeted proof check.
+- `simplicial-additions-theorem-f-total-sieve-cosieves` — Cosieves characterize composition of total Dwyer-type sieves, targeted proof check.
+- `simplicial-additions-theorem-f-low-sieve-composition` — Finite counterexamples to sieve composition at low truncations, targeted proof check.
+- `simplicial-additions-lemma-f-cosieve-homology` — Restricting a total homology presheaf to a cosieve, targeted proof check.
+- `simplicial-additions-theorem-f-strict-sieve-homology` — Composition of homological Dwyer-type sieves, targeted proof check.
+- `simplicial-additions-proposition-f-weight-test` — A weighted colimit test for discrete flatness, targeted proof check.
+- `simplicial-additions-proposition-f-df-actions` — Discrete flatness from restricted element categories, targeted proof check.
+- `simplicial-additions-theorem-f-c035` — Couniversal sieve equivalences need not be Dwyer-type, targeted proof check.
+- `simplicial-additions-lemma-f-onepoint-cofibration` — A one-point cofibration need not be Dwyer-type, targeted proof check.
+- `simplicial-additions-proposition-f-onepoint-couniversal` — Recognition of a couniversal one-point extension, targeted proof check.
+- `simplicial-additions-theorem-f-h-not-df` — A couniversal sieve that fails discrete flatness, targeted proof check.
+- `simplicial-additions-proposition-f-classical-strict` — A total sieve outside the classical Dwyer class, targeted proof check.
+- `simplicial-additions-theorem-f-interval-failure` — An alternating-interval pushout product fails to be a cofibration, targeted proof check.
+- `simplicial-additions-theorem-f-interval-impossibility` — Maximal sieve class for a sphere obstruction, targeted proof check.
+- `simplicial-additions-proposition-f-w0` — Cofibrations for components and fundamental groupoids, targeted proof check.
+- `simplicial-additions-theorem-f-remaining-equivalence` — Five equivalent conditions on weak homotopy sieves and their finite counterexamples, targeted proof check.
+- `simplicial-additions-theorem-c-survival-question` — Universal survival of the first binary class in repaired AKR, targeted proof check.
+- `simplicial-additions-proposition-c-freefactor-nerve` — Nerves fail to preserve a free-factor colimit, targeted proof check.
+- `simplicial-additions-proposition-a-cyclic-linear` — Independent linear and cyclic orders give a simply connected non-total category, targeted proof check.
+- `simplicial-additions-proposition-c-link-comparison` — Comma-link comparison and homology preservation under adjoining a sink, targeted proof check.
+- `simplicial-additions-proposition-a-predimension-stabilizer-criterion` — An all-action stabilizer criterion for totality, targeted proof check.
+- `simplicial-additions-proposition-c-fixed-path-kernel` — Fixed-endpoint generators for an attachment kernel, targeted proof check.
+- `simplicial-additions-theorem-a-main` — Totality without exact integral colimits, targeted proof check.
+- `simplicial-additions-theorem-ft-finite-test` — Finite-poset and spherical tests for totality, targeted proof check.
+- `simplicial-additions-lemma-c-small-diameter-source` — Small-diameter sources preserve the old cycle colimit, targeted proof check.
+- `simplicial-additions-theorem-a-predimension-cone-contracts` — Binary action quotients have contractible element categories, targeted proof check.
+- `simplicial-additions-proposition-a-predimension-binary-colimit` — The binary cycle colimit equals its augmentation, targeted proof check.
+- `simplicial-additions-proposition-d-manuscript` — Corrected relations between totality and filteredness, targeted proof check.
+- `simplicial-additions-theorem-c-selected-nontotal` — Selected repaired stages preserve a nonzero binary class, targeted proof check.
+- `simplicial-additions-theorem-c-first-stage-safe-sources` — Every first-stage source preserves the old binary classes, targeted proof check.
+- `simplicial-additions-proposition-ft-ty` — The opposite type category has a two-letter homology obstruction, targeted proof check.
+- `simplicial-additions-proposition-c-link-obstruction` — Equalizing precomposition forces a nontrivial comma-category cycle, targeted proof check.
+- `simplicial-additions-theorem-a-predimension-total` — Both predimension categories are total with the same all-ring triple obstruction, targeted proof check.
+- `simplicial-additions-lemma-c-certified-safe-source` — An incoming-component condition certifies a source safe for later attachments, targeted proof check.
+- `simplicial-additions-lemma-c-equalizer-component-reduction` — Component injectivity suffices to preserve the old binary cycle colimit, targeted proof check.
+- `simplicial-additions-proposition-b-h3` — Homology of the quotient identifying three arrows, targeted proof check.
+- `simplicial-additions-proposition-b-presentation` — First homology for a graph presentation of a set action, targeted proof check.
+- `simplicial-additions-proposition-b-finite-graph` — Homology of relations among parallel arrows, targeted proof check.
+- `simplicial-additions-proposition-b-h1` — First homology vanishes over quasi-filtered components, targeted proof check.
+- `simplicial-additions-lemma-b-simply-connected` — Simple connectivity of element categories under quasi-filteredness, targeted proof check.
+- `simplicial-additions-proposition-c-first-stage` — Integral homology of the repaired first stage, targeted proof check.
+- `simplicial-additions-proposition-c-k2-injective` — Injection in degree two throughout the second stage, targeted proof check.
+- `simplicial-additions-proposition-c-substages` — Persistence and death in selected finite attachments, targeted proof check.
+- `simplicial-additions-proposition-d-r8-scope` — The Grothendieck construction comparison detects componentwise filteredness, targeted proof check.
+- `simplicial-additions-lemma-d-inherit-common` — Simple connectivity descends to elements and yields common successors, targeted proof check.
+- `simplicial-additions-proposition-d-raag` — Filteredness detected by right-angled Artin group diagrams, targeted proof check.
+- `simplicial-additions-theorem-d-abelian-one` — Filteredness detected by classifying spaces of abelian group diagrams, targeted proof check.
+- `simplicial-additions-theorem-d-fixed-n` — A fixed abelian Eilenberg–MacLane degree detects filteredness, targeted proof check.
+- `simplicial-additions-lemma-d-connectivity` — Connectivity of maps under homotopy colimits, targeted proof check.
+- `simplicial-additions-lemma-d-simply-connected-shape` — Positive truncation over a simply connected shape forces filteredness, targeted proof check.
+- `simplicial-additions-theorem-d-tn-classification` — All positive truncation classes have the same indexing categories, targeted proof check.
+- `simplicial-additions-proposition-d-r9` — Products, opfibrations and element categories preserve totality and exactness, targeted proof check.
+- `simplicial-additions-proposition-e-word-tests` — Artin group and final-functor obstructions for colored words, targeted proof check.
+- `simplicial-additions-lemma-e-three-examples` — Three inequivalent total categories of colored words, targeted proof check.
+- `simplicial-additions-proposition-f-manuscript` — Counterexample and refinements to the totality conjecture, targeted proof check.
+- `simplicial-additions-proposition-f-classes` — Relations among filtered, exact, total and quasi-filtered categories, targeted proof check.
+- `simplicial-additions-lemma-a-projective` — Projective presheaf weights and categories of elements, targeted proof check.
+- `simplicial-additions-theorem-a-simplicial` — Total asphericity for simplicial presheaves, targeted proof check.
+- `simplicial-additions-definition-a-data` — A finite semisimplicial model and its ten-element action monoid, targeted proof check.
+- `simplicial-additions-lemma-a-comparisons` — Three finite simplex categories with equivalent classifying spaces, targeted proof check.
+- `simplicial-additions-theorem-a-counterexample` — A homologically total presheaf with nontrivial fundamental group, targeted proof check.
+- `simplicial-additions-theorem-a-posets` — Total presheaves on arbitrary partially ordered sets, targeted proof check.
+- `simplicial-additions-proposition-a-r6positive` — Groups and subterminal presheaves, targeted proof check.
+- `simplicial-additions-proposition-a-enlargement` — An obstruction to cyclic-cover enlargement, targeted proof check.
+- `simplicial-additions-proposition-a-r6graph` — A rank-28 homology obstruction before degeneracy completion, targeted proof check.
+- `simplicial-additions-theorem-a-finite-height` — Representability over a category of bounded height, targeted proof check.
+- `simplicial-additions-lemma-a-finite-dimensional-semisimplicial` — Bounded semisimplicial total presheaves are standard simplices, targeted proof check.
+- `simplicial-additions-proposition-a-semisimplicial-total` — Total asphericity of the category of injective ordinals, targeted proof check.
+- `simplicial-additions-proposition-a-semisimplicial-tests` — Finite-presentation tests in unbounded semisimplicial degree, targeted proof check.
+- `simplicial-additions-proposition-a-census` — A bounded census of monoids, presheaves and quotient actions, targeted proof check.
+- `simplicial-additions-lemma-b-cone` — Adjoining an initial object to repair a homological weight, targeted proof check.
+- `simplicial-additions-theorem-b-five` — Five finite counterexamples for aspherical weights and sieves, targeted proof check.
+- `simplicial-additions-proposition-b-classes` — Dwyer-type sieves and discretely flat sieves, targeted proof check.
+- `simplicial-additions-proposition-b-r2-audit` — Composition for strict and total asphericity, targeted proof check.
+- `simplicial-additions-proposition-c-truncated-presheaf` — Total presheaves for truncated weak equivalences, targeted proof check.
+- `simplicial-additions-proposition-c-degree-loss` — Truncated asphericity on a full cosieve, targeted proof check.
+- `simplicial-additions-theorem-c-strict-composition-failure` — Nonclosure under composition for truncated Dwyer-type sieves, targeted proof check.
+- `simplicial-additions-proposition-d-dwyer-replacement` — A functorial classical Dwyer replacement, targeted proof check.
+- `simplicial-additions-theorem-d-maximal-class` — The maximal class stable under modified endpoint operations, targeted proof check.
+- `simplicial-additions-proposition-d-applications` — Cylinders and homotopy pushouts with fixed source, targeted proof check.
+- `simplicial-additions-proposition-d-retract` — Classical Dwyer immersions fail closure under retracts, targeted proof check.
+- `simplicial-additions-lemma-e-necessary-tests` — Successors and affine equalizers in a total category, targeted proof check.
+- `simplicial-additions-proposition-e-r8` — Path components and finality of endpoint evaluation, targeted proof check.
+- `simplicial-additions-proposition-e-point` — The path-type category over a point, targeted proof check.
+- `simplicial-additions-theorem-e-converse` — A two-object counterexample to the converse endpoint test, targeted proof check.
+- `simplicial-additions-theorem-e-total-endpoint` — Total endpoint functors and connected thin groupoids, targeted proof check.
+- `simplicial-additions-proposition-e-strict-cases` — Strict endpoint functors on preorders and groupoids, targeted proof check.
+- `simplicial-additions-proposition-e-retraction-truncation` — Strict endpoint evaluation on a truncated walking retraction, targeted proof check.
+- `simplicial-additions-lemma-f-action-calculus` — Inheritance of action tests and comparison for simplicial diagrams, targeted proof check.
+- `simplicial-additions-theorem-f-groupoid-poset-tests` — Groupoid and poset tests for componentwise filteredness, targeted proof check.
+- `simplicial-additions-theorem-f-abelian-tests` — Abelian-group-valued diagrams detect filteredness, targeted proof check.
+- `simplicial-additions-theorem-f-terminal-tests` — Comparisons for diagrams with terminal objects, targeted proof check.
+- `simplicial-additions-theorem-f-other-localizers` — Comparison for truncated and homological equivalences, targeted proof check.
+- `simplicial-additions-proposition-f-free-monoid-bounds` — Necessary and sufficient bounds for free-monoid tests, targeted proof check.
+- `simplicial-additions-proposition-f4-sequential` — The sequential comparison for a fibred category, targeted proof check.
+- `simplicial-additions-proposition-f4-preorder-chain` — Preorder-cofinal chains need not be homotopy final, targeted proof check.
+- `simplicial-additions-theorem-g-bridge` — The classifying space of a category split by a sieve, targeted proof check.
+- `simplicial-additions-proposition-g-appendix-correction` — The boundary-square obstruction in degrees two and three, targeted proof check.
+- `simplicial-additions-lemma-sa08-c16` — Path objects and contractible marked map spaces, targeted proof check.
+- `simplicial-additions-theorem-sa08-c01` — No universally acyclic marked cosimplicial module, targeted proof check.
+- `simplicial-additions-theorem-sa08-a022` — Objectwise divided-power comparison can change sections, targeted proof check.
+- `simplicial-additions-theorem-sa08-c02` — Flasqueness and normalized acyclicity, targeted proof check.
+- `simplicial-additions-proposition-sa08-c03` — Slice acyclicity need not give an additive contraction, targeted proof check.
+- `simplicial-additions-proposition-sa08-c04` — Flat universal flasqueness need not give a contraction, targeted proof check.
+- `simplicial-additions-theorem-sa08-b603` — Operadic chain diagonals and cup-one comparison, targeted proof check.
+- `simplicial-additions-theorem-sa08-c05` — Positive powers preserve flat normalized acyclicity, targeted proof check.
+- `simplicial-additions-proposition-sa08-b604` — Pointwise comparison complexes are not equivariant resolutions, targeted proof check.
+- `simplicial-additions-lemma-a001` — Exact simplicial modules are flasque, targeted proof check.
+- `more-algebra-lemma-graded-ext-koszul-ideal` — Graded Ext of an ideal resolved by the Koszul complex, independent re-proof.
+- `more-algebra-lemma-graded-ext-complete-intersection` — Graded dual of the Koszul resolution of a complete intersection, independent re-proof.
+- `more-algebra-lemma-top-graded-duality-polynomial-ring` — Top Čech cohomology and Serre’s graded dual pairing, independent re-proof.
+- `more-algebra-lemma-graded-local-duality-polynomial-ring` — Serre’s graded local duality over a polynomial ring, independent re-proof.
+- `more-algebra-additions-lemma-lem-formalproj` — Formal projectivity lifts across nilpotent thickenings, independent re-proof.
+- `more-algebra-additions-lemma-lem-strictproj` — Strict formal projectivity lifts across nilpotent thickenings, independent re-proof.
+- `more-algebra-additions-theorem-dp11` — Binomial rings and the identity Adams operations, used and rechecked in this run.
+- `more-algebra-additions-proposition-dp14` — The formal disc and ordinary differentiation in binomial rings, independent re-proof.
+- `more-algebra-additions-lemma-b-witt-localization-witness` — Uniform denominators in infinite Witt-vector localization, independent re-proof.
+- `more-algebra-additions-proposition-b-uniform-partition-obstruction` — Finite stratifications and completion on the affine line, independent re-proof.
+- `more-algebra-additions-theorem-sa23-a-11` — Hochster’s cusp domain and the formally smooth locus, targeted proof check.
+- `more-algebra-additions-theorem-c-henselian-global-field-arithmetic` — Exact arithmetic in the henselization of a global function field, targeted proof check.
+- `more-algebra-additions-theorem-c-infinite-residue-henselian-arithmetic` — Henselian arithmetic with separably closed imperfect residue, targeted proof check.
+- `more-algebra-additions-lemma-c-arithmetic-strict-henselization-access` — Finite names and matrix kernels in an arithmetic strict henselization, targeted proof check.
+- `more-algebra-additions-lemma-c-c1-henselization-access` — Finite names and matrix kernels in an affine local henselization, targeted proof check.
+- `more-algebra-additions-proposition-h037-38` — Zero sets of adic power series over a complete DVR, independent re-proof.
+- `more-algebra-additions-proposition-h037-99` — Excellence of a discrete valuation ring and separability of its completed fraction field, targeted proof check.
+- `more-algebra-additions-proposition-h037-105` — An integral completion need not contain the original domain, refuted.
+- `more-algebra-additions-proposition-h037-105-refined` — The generic formal fibre as a subring of the completed fraction field, independent re-proof.
+- `more-algebra-additions-lemma-fg-lem-delta-monomial` — Divided Frobenius modulo monomial ideals and on disjoint-variable products, independent re-proof.
+- `more-algebra-additions-lemma-sci-lem-annihilator` — The graded determinant generator of a complete-intersection colon, independent re-proof.
+- `more-algebra-additions-lemma-sci-lem-fibres` — A monomial basis after finite projection and arbitrary base change, independent re-proof.
+- `more-algebra-additions-lemma-sci-lem-residual-free` — A residual annihilator commuting with arbitrary base change, independent re-proof.
+- `more-algebra-additions-lemma-sp-lem-preprocessing` — Stripping monomial content from saturated sparse presentations, independent re-proof.
+- `more-algebra-additions-lemma-sci-lem-deflation` — Frobenius digit deflation of homogeneous sparse generators, independent re-proof.
+- `more-algebra-additions-proposition-c44-f05` — Completion kernels of arbitrary rank for an injective rational regulator, independent re-proof.
+- `more-algebra-additions-lemma-lem-a-derived-nakayama` — A connective derived reduction criterion for a principal regular ideal, independent re-proof.
+- `more-algebra-additions-lemma-lem-de-weak-finite` — A finite special fibre for a morphism of integral dagger algebras, independent re-proof.
+- `more-algebra-additions-lemma-lem-ring` — A rank-one differential subring and its square-zero completed normalization model, independent re-proof.
+- `more-algebra-additions-lemma-lem-component-inverse` — Exact denominators of inverse powers in an Eisenstein factor, independent re-proof.
+- `more-algebra-additions-proposition-prop-component-coefficients` — Exact denominator of a product with a unique least-valuation numerator, independent re-proof.
+- `more-algebra-additions-proposition-prop-complete-component` — Elementary divisors for an Eisenstein product with strictly increasing valuations, independent re-proof.
+- `smoothing-additions-proposition-b-nonlinear-artin` — Rond’s nonlinear Artin function for U²−V²W, independent re-proof.
+- `modules-lemma-coherent-change-rings` — Coherence across a quotient sheaf of rings, independent re-proof.
+- `cohomology-remark-FAC-simplicial-operators` — Serre’s simplicial operators on Čech cochains, targeted proof check.
+- `cohomology-remark-FAC-refinement-homotopy` — Sign of the Čech refinement homotopy, independent re-proof.
+- `cohomology-remark-FAC-two-covering-double-complex` — The Čech double complex of two open coverings, targeted proof check.
+- `cohomology-definition-cech-cohomology-space` — Čech cohomology of a ringed space as a refinement colimit, targeted proof check.
+- `cohomology-remark-FAC-cech-colimit-notation` — Small indexing and Serre’s Čech-cohomology notation, targeted proof check.
+- `cohomology-lemma-cech-refinement-acyclic` — A Čech refinement comparison through a specified degree, independent re-proof.
+- `cohomology-lemma-cech-cofinal-refinements` — Cofinal refinement criteria for Čech cohomology in a range, independent re-proof.
+- `cohomology-remark-FAC-cech-cofinal-question` — A finite-cover case of Serre’s colimit vanishing question, independent re-proof.
+- `cohomology-lemma-cech-h0-space` — Global sections are degree-zero Čech cohomology, independent re-proof.
+- `cohomology-lemma-cech-cohomology-additive` — Additivity and global scalar action on Čech cohomology, independent re-proof.
+- `cohomology-remark-FAC-cech-low-degree-exact-sequence` — Serre’s image-cochain sequence in degrees zero and one, independent re-proof.
+- `cohomology-lemma-cech-paracompact` — Čech comparison on a Hausdorff paracompact space, targeted proof check.
+- `cohomology-lemma-cech-vanishing-cover-dimension` — Vanishing above the dimension of a cover, independent re-proof.
+- `cohomology-lemma-stalk-ext-finite-resolution` — Stalks of sheaf Ext through a finite partial resolution, independent re-proof.
+- `cohomology-remark-stalk-ext-finite-presentation` — All-degree stalk comparison on a point without finite higher syzygies, refuted.
+- `cohomology-remark-stalk-ext-finite-presentation-refined` — Finite presentation and the stalks of sheaf Ext, independent re-proof.
+- `cohomology-additions-proposition-prop-packet-tail-exact` — Acyclic extension by zero of a product supported on a closed discrete set, independent re-proof.
+- `cohomology-additions-proposition-sa08-d013` — Additive polynomials and Breen’s hypotheses on the big sites, independent re-proof.
+- `cohomology-additions-theorem-sa08-d018` — Breen’s additive Ext bimodules and the Frobenius exponent, independent re-proof.
+- `cohomology-additions-proposition-sa08-d019` — Sharp degreewise Frobenius annihilation and vanishing on the perfect site, independent re-proof.
+- `cohomology-additions-proposition-sa08-d020` — The Frobenius-localized universal-coefficient edge in the stable range, independent re-proof.
+- `sites-cohomology-additions-lemma-h-perfect` — Higher extensions of the pro-generalized Jacobian on the perfect étale site, independent re-proof.
+- `dga-example-two-presentations-derived-hom` — Derived Hom for two presentations after a common base change, independent re-proof.
+- `dga-additions-proposition-cat-l1` — Degree-one exterior derivations and the two square-zero conditions, computation or formal certificate.
+- `dga-additions-proposition-cat-l2` — Finite-projective Lie algebroids and exterior differentials, used and rechecked in this run.
+- `dga-additions-proposition-prop-semireg-induction-kernel` — Canonical induction injects the full semiregularity kernel, independent re-proof.
+- `dga-additions-proposition-sa08-c13` — Standard tails do not map to the quadratic source, independent re-proof.
+- `dga-additions-proposition-sa08-a025` — Literal PD forms specialize to rational polynomial forms, independent re-proof.
+- `dga-additions-theorem-sa08-d006e` — Enhanced recovery from the weight quotient, independent re-proof.
+- `dga-additions-theorem-sa08-a024` — Numerical rows cannot support the relative action, used and rechecked in this run.
+- `dga-additions-theorem-sa08-a026` — Filtered numerical coefficient pairings vanish, used and rechecked in this run.
+- `dga-additions-theorem-sa08-b601` — The standard exterior half-algebra does not exist, computation or formal certificate.
+- `dga-additions-proposition-sa08-d022` — Classification of integral elementary sources, used and rechecked in this run.
+- `dga-additions-proposition-sa08-d027` — First-row homotopy of the differential tail, computation or formal certificate.
+- `dga-additions-proposition-sa08-d028` — Tail intersections and a finite weight torsion class, computation or formal certificate.
+- `dga-additions-proposition-sa08-c19` — Ordinary PD pushouts can fail vertical exactness, used and rechecked in this run.
+- `dga-additions-theorem-sa08-d029` — Positive bar closure of an odd disk, used and rechecked in this run.
+- `dga-additions-theorem-sa08-c24` — Signed shuffle generators and universal bar base change, computation or formal certificate.
+- `dga-additions-theorem-sa08-d030` — Extension through the first bar repair, used and rechecked in this run.
+- `dga-additions-proposition-sa08-c25` — The third bar arity extends for a two-sphere, computation or formal certificate.
+- `dga-additions-proposition-sa08-d032` — Mixed arity six contains two-torsion, computation or formal certificate.
+- `dga-additions-proposition-sa08-c26` — PD indecomposables do not preserve free resolutions, used and rechecked in this run.
+- `dga-additions-theorem-sa08-c27` — Finite bar extension in every arity, used and rechecked in this run.
+- `dga-additions-theorem-sa08-c28` — Absolute finite bar lifting through one contractible module, independent re-proof.
+- `dga-additions-theorem-sa08-c29` — Relative bar extension with a prescribed boundary, used and rechecked in this run.
+- `dga-additions-proposition-sa08-c31` — A prescribed small-weight disk need not extend, computation or formal certificate.
+- `dga-additions-theorem-sa08-c30` — Conditional arithmetic construction of a common source, used and rechecked in this run.
+- `dga-additions-theorem-sa08-c32` — Conditional arithmetic uniqueness for pairs and equalizers, targeted proof check.
+- `dga-additions-theorem-sa08-c34` — Truncated agreement suffices for arithmetic repair, targeted proof check.
+- `dga-additions-proposition-sa08-c35` — Rational half-products need not lift integrally, computation or formal certificate.
+- `dga-additions-proposition-sa08-d031` — Counterexample to an unrestricted PD lifting proposition, independent re-proof.
+- `dga-additions-theorem-sa08-c18` — Nonlinear local closure with delayed generators, targeted proof check.
+- `dga-additions-proposition-sa08-c14` — , targeted proof check.
+- `dga-additions-proposition-sa08-c14-refined` — Integral divided-power tails have no surjective free linear-disk model, independent re-proof.
+- `dga-additions-proposition-sa08-b602` — Obstruction and ambiguity for one half-algebra operation, independent re-proof.
+- `dga-additions-proposition-sa08-c20` — Absolute quadratic repair and its next possible obstruction, computation or formal certificate.
+- `dga-additions-proposition-sa08-c22` — The second quadratic disk admits a simultaneous repair, targeted proof check.
+- `dga-additions-theorem-sa08-b605` — Finite-rank classification of half-algebra structures, independent re-proof.
+- `dga-additions-theorem-sa08-c17` — Uniqueness with only finitely many residual primes, independent re-proof.
+- `dga-additions-lemma-sa08-d023` — Integral tails require nonelementary common sources, targeted proof check.
+- `dga-additions-theorem-sa08-c21` — A global partial model with prime-dependent vertical range, targeted proof check.
+- `dga-additions-proposition-sa08-d026` — Total derived numerical lift and its shadow limitation, targeted proof check.
+- `dga-additions-lemma-sa08-c36` — Coefficient extension and prime-local bar ranges, targeted proof check.
+- `dga-additions-proposition-sa08-c23` — Simultaneous repair of one fixed disk arity, targeted proof check.
+- `dga-additions-theorem-sa08-d006` — Multiplicative derived recovery of ordinary cochains, targeted proof check.
+- `dga-additions-theorem-sa08-c06` — Contractibility for special PD de Rham structures, targeted proof check.
+- `dga-additions-theorem-sa08-c07` — Admissible sources cannot always strictly equalize maps, independent re-proof.
+- `dga-additions-theorem-sa08-c08` — Rational uniqueness of flat eventual theories, independent re-proof.
+- `dga-additions-theorem-sa08-c09` — Localized coefficients give common sources and uniqueness, targeted proof check.
+- `dga-additions-lemma-sa08-c10` — Positive-characteristic uniqueness, independent re-proof.
+- `dga-additions-proposition-sa08-c11` — Integral and modular tensor products can fail admissibility, computation or formal certificate.
+- `dga-additions-proposition-sa08-c12` — Unbounded local source weights obstruct arithmetic gluing, independent re-proof.
+- `dga-additions-proposition-al07` — Contractible parameters can lack strict quadratic primitives, computation or formal certificate.
+- `dga-additions-proposition-at21` — An explicit correction of an odd-cell boundary, targeted proof check.
+- `dga-additions-theorem-at26` — Coherent prism for free quadratic repairs, targeted proof check.
+- `dga-additions-proposition-at19` — Zero-period repair for a quadratic sphere disk, targeted proof check.
+- `dga-additions-lemma-at25` — Mixed-cell cleanup in the second simplex, targeted proof check.
+- `dga-additions-proposition-at18` — The exact secondary quadratic period, computation or formal certificate.
+- `dga-additions-theorem-at22` — Integral repair of the specified quadratic secondary class, targeted proof check.
+- `dga-additions-proposition-at23` — One primary repair can create every prime of torsion, computation or formal certificate.
+- `dga-additions-proposition-at20` — Quadratic repair with a closed edge boundary, targeted proof check.
+- `dga-additions-theorem-at17` — Resolved-tail repair relative to the first skeleton, targeted proof check.
+- `dga-additions-theorem-at24` — Single-cell cleanup with actual target carriers, targeted proof check.
+- `dga-additions-proposition-as0925` — Unbounded directed inverse tails have no admissible cone, independent re-proof.
+- `dga-additions-theorem-at09` — Nonsplit coefficient modules with a common source, targeted proof check.
+- `dga-additions-lemma-ah01` — Nullhomotopy of horizontal multiplication by a coefficient boundary, independent re-proof.
+- `dga-additions-proposition-al09` — Based saturation can create horizontal homology, computation or formal certificate.
+- `dga-additions-theorem-asat01` — Iterated simultaneous based saturation, targeted proof check.
+- `dga-additions-proposition-al11` — Resolved quadratic tails can create degree-one torsion, computation or formal certificate.
+- `dga-additions-proposition-al12` — Degree-two torsion survives full based saturation, computation or formal certificate.
+- `dga-additions-proposition-as0922` — Degree-three torsion survives resolved-tail saturation, computation or formal certificate.
+- `dga-additions-theorem-ap01` — Deep resolutions create low-degree torsion at every prime, computation or formal certificate.
+- `dga-additions-theorem-al20` — The next prime-three class has zero target period, computation or formal certificate.
+- `dga-additions-theorem-al21` — Zero relative period for the next odd-prime class, computation or formal certificate.
+- `dga-additions-proposition-al19` — Based saturation does not give coefficient flatness, targeted proof check.
+- `dga-additions-proposition-al17` — Coefficient base change creates a last-degree class, computation or formal certificate.
+- `dga-additions-theorem-as0931` — Integral mixed-cell cleanup through form three, targeted proof check.
+- `dga-additions-theorem-at28` — A coherent reference need not preserve low-form truncations, computation or formal certificate.
+- `dga-additions-proposition-al13` — Simultaneous boundary criterion for a family of targets, independent re-proof.
+- `dga-additions-proposition-as0923` — Zero-form-generated one-forms obstruct the second skeleton, independent re-proof.
+- `dga-additions-theorem-as0928` — Single-copy skeleton localization is not faithful, independent re-proof.
+- `dga-additions-theorem-as0924` — Finite global comparison reduces the two main questions, independent re-proof.
+- `dga-additions-theorem-as0927` — An internal common-source reduction with one disk per weight, independent re-proof.
+- `dga-additions-theorem-as0930` — Three-copy skeletons preserve all-arrow localization, independent re-proof.
+- `dga-additions-theorem-at27` — Finite-degree completion from a reference and paths, independent re-proof.
+- `dga-additions-theorem-a006` — Functorial replacement of the first skeleton, independent re-proof.
+- `dga-additions-theorem-at10` — Coefficient-tail polynomial Koszul closure, independent re-proof.
+- `dga-additions-proposition-al04` — Explicit primitives for coefficient-scaled odd disks, independent re-proof.
+- `dga-additions-proposition-at13` — Coefficient-tail repair with horizontal retraction, independent re-proof.
+- `dga-additions-theorem-as0929` — Countable internal reductions, independent re-proof.
+- `dga-additions-proposition-as0926` — The Hadamard image retains horizontal torsion, independent re-proof.
+- `dga-additions-theorem-a004` — Common prescribed first-skeleton replacements, independent re-proof.
+- `dga-additions-theorem-at15` — Relative two-cell repair preserving two simplices, independent re-proof.
+- `dga-additions-theorem-at16` — Actual quadratic repair through a coefficient resolution, independent re-proof.
+- `dga-additions-theorem-al02` — An admissible target without delayed strict primitives, independent re-proof.
+- `dga-additions-proposition-a002` — Admissible refinement of a cospan, independent re-proof.
+- `dga-additions-theorem-al05` — Integral evaluation of the full scaled bar closure, independent re-proof.
+- `dga-additions-proposition-at21b` — Inverse comparisons for corrected quadratic repairs, independent re-proof.
+- `dga-additions-proposition-b002` — Free PD algebras and signed tensor invariants, independent re-proof.
+- `dga-additions-lemma-a003` — Common sources characterize connected components, independent re-proof.
+- `dga-additions-theorem-at12` — A prescribed partial model can resist every odd-prime completion, independent re-proof.
+- `dga-additions-theorem-at14` — A two-cell repair preserving rational comparison, independent re-proof.
+- `dga-additions-lemma-a005` — Common-source reduction to a shared first skeleton, independent re-proof.
+- `dga-additions-theorem-al03` — A prescribed first quadratic correction can fail, independent re-proof.
+- `dga-additions-proposition-al06` — Independent coefficient parameters and their balancing defect, independent re-proof.
+- `dga-additions-theorem-b006` — Comparison maps between Tate resolutions, independent re-proof.
+- `dga-additions-proposition-b008` — Endomorphism cohomology is invariant under comparison, independent re-proof.
+- `dpa-additions-proposition-prop-divided-power-analyser` — The positive divided-power analyser, independent re-proof.
+- `dpa-additions-proposition-prop-ordinary-polynomial-category` — Bounded polynomial laws and mixed-degree composition, independent re-proof.
+- `dpa-additions-proposition-prop-gamma-hom-law` — The divided-power functor acts polynomially on arbitrary Hom modules, independent re-proof.
+- `dpa-additions-proposition-prop-three-polynomial-categories` — Bounded laws, fixed-degree morphisms and strict polynomial representations, independent re-proof.
+- `dpa-additions-example-ex-binomial` — Binomial operations do not give integral polynomial laws, independent re-proof.
+- `dpa-additions-proposition-dp5` — DP5: distributions, divided powers, and their limit, independent re-proof.
+- `dpa-additions-proposition-dp12` — Finite differences and the divided-power associated graded Hopf algebra, independent re-proof.
+- `dpa-additions-proposition-dp15` — Integral exterior divided powers with a noninvertible Lefschetz block, computation or formal certificate.
+- `dpa-additions-lemma-b-pd-bounds` — Exact weight-by-weight nilpotence of the canonical divided powers, computation or formal certificate.
+- `dpa-additions-proposition-b-pd-two-generator-rejected` — Independent p-torsion classes in a two-generator divided-power envelope, computation or formal certificate.
+- `dpa-additions-lemma-lem-convergence` — Bounded-denominator convergence of the comparison, targeted proof check.
+- `dpa-additions-theorem-sa08-a023` — Pairings between numerical vanishing ideals, targeted proof check.
+- `dpa-additions-theorem-sa08-d001` — Exact adjoints for divided-power graded modules, independent re-proof.
+- `dpa-additions-theorem-sa08-d007` — Equations classifying natural convolution divided powers, targeted proof check.
+- `dpa-additions-proposition-sa08-d025` — Derived divided-power shifts do not recover the coefficient algebra, targeted proof check.
+- `dpa-additions-proposition-sa08-c15` — Prime-power quotients of the horizontal homology of a coefficient-tail resolution, computation or formal certificate.
+- `dpa-additions-theorem-sa08-d008` — Flat coalgebras have a unique natural convolution law, independent re-proof.
+- `dpa-additions-proposition-sa08-d009` — A finite nonflat coalgebra can obstruct convolution divided powers, computation or formal certificate.
+- `dpa-additions-proposition-sa08-d010` — Two relations do not determine convolution divided powers, independent re-proof.
+- `dpa-additions-theorem-sa08-d011` — Primitive coalgebras admit nonunique nonflat laws, computation or formal certificate.
+- `dpa-additions-theorem-sa08-d012` — Divided copowers without finite duals, independent re-proof.
+- `dpa-additions-proposition-al10` — Prime-local support bound for cellular differentials, independent re-proof.
+- `dpa-additions-proposition-al01` — No strict section after any coefficient delay, independent re-proof.
+- `schemes-lemma-reduction-functorial` — The reduction of a scheme is functorial, independent re-proof.
+- `schemes-remark-classical-products-varieties` — Products of classical algebraic sets and closed points of scheme products, independent re-proof.
+- `schemes-lemma-diagonal-identities` — Five identities for diagonals, graphs and base change, independent re-proof.
+- `constructions-lemma-proj-internal-hom-ext` — Internal graded Hom and Ext on a standard Proj, independent re-proof.
+- `constructions-lemma-comparison-proj-triangle-identities` — Triangle identities for Proj sheafification and twisted sections, independent re-proof.
+- `constructions-lemma-comparison-proj-isomorphism` — A first Koszul criterion for recovery from twisted global sections, independent re-proof.
+- `constructions-lemma-grassmannian-pluecker` — The integral Plücker embedding and its hyperplane bundle, independent re-proof.
+- `constructions-additions-lemma-c-determinant-incidence` — Canonical incidence and its Koszul resolution, independent re-proof.
+- `constructions-additions-theorem-sp-thm-trinomials` — Projective trinomial presentations over arbitrary characteristic-p bases, independent re-proof.
+- `properties-lemma-characterize-quasi-coherent-quasi-affine` — Quasi-coherent modules on a quasi-compact open of an affine scheme, independent re-proof.
+- `properties-additions-proposition-h0a2-1-44` — Local punctured criteria for connectedness in dimension, independent re-proof.
+- `properties-additions-proposition-h0a2-1-45` — A sharper punctured-local connectedness criterion, independent re-proof.
+- `morphisms-lemma-reduction-morphism-properties` — Reduction of surjective, radicial and immersion morphisms, independent re-proof.
+- `morphisms-lemma-reductions-fibre-product` — Products of reductions and the underlying product, independent re-proof.
+- `morphisms-lemma-sections-intersection-local-rings` — Rational sections as intersections of stalks, independent re-proof.
+- `morphisms-additions-proposition-c-sheaf-globalization` — Exponentiating a locally uniformly nilpotent derivation of a scheme, targeted proof check.
+- `morphisms-additions-lemma-c-piecewise-graph-category` — Piecewise regular maps and constructible graphs, targeted proof check.
+- `morphisms-additions-lemma-a-fpqc-schematic-interior` — Local injectivity and the schematic open interior of a closed subscheme, targeted proof check.
+- `morphisms-additions-lemma-a-localiso-qc` — Quasi-compact separated local isomorphisms and generic fibres, targeted proof check.
+- `morphisms-additions-proposition-h037-84` — Universal openness for flat morphisms and Chevalley’s equidimensionality criterion, targeted proof check.
+- `morphisms-additions-proposition-h0a2-1-47` — The minimum generic component dimension is a lower bound in every nonempty fibre, targeted proof check.
+- `morphisms-additions-proposition-h0a2-1-118` — The dimension formula over a universally catenary base, targeted proof check.
+- `morphisms-additions-lemma-lemma-ae2bf599` — Positive homogeneous polynomial representations of an ample rank-two bundle, targeted proof check.
+- `morphisms-additions-lemma-lemma-fd9b8c0c` — Ample generic cokernels on a projective surface, targeted proof check.
+- `morphisms-additions-proposition-prop-semireg-cover-domain` — Generically finite change of source in the four-map period construction, targeted proof check.
+- `coherent-lemma-graded-projective-dimension-cohomology` — Projective dimension from the section map and twisted cohomology, targeted proof check.
+- `coherent-lemma-negative-twists-local-ext` — Negative twists and stalkwise Ext on projective space, targeted proof check.
+- `coherent-lemma-negative-twists-projective-dimension` — Negative twists and local projective dimension, targeted proof check.
+- `coherent-lemma-negative-twists-complete-intersection` — Negative twists on a local complete intersection, targeted proof check.
+- `coherent-lemma-veronese-projective-dimension` — High Veronese embeddings and projective dimension, targeted proof check.
+- `coherent-lemma-smooth-projective-coordinate-ring-projective-dimension` — Cohomological criterion for a low-projective-dimension embedding, targeted proof check.
+- `coherent-lemma-projective-complete-intersection-cohomology` — Cohomology of a positive-dimensional projective complete intersection, targeted proof check.
+- `coherent-remark-projective-complete-intersection-dimension-zero` — The zero-dimensional complete intersection section sequence, targeted proof check.
+- `coherent-lemma-algebraize-flat-formal-scheme-H2` — Algebraizing a flat formal scheme with vanishing second cohomology, targeted proof check.
+- `coherent-additions-proposition-prop-matrix-higgs-support` — Split characteristic coefficients of a monomially framed twisted endomorphism, targeted proof check.
+- `coherent-additions-theorem-dp54` — Finite theta jets on a genus-three Jacobian at 11, targeted proof check.
+- `coherent-additions-theorem-dp56` — Linear interpolation of jets along a section and subexponential theta levels, targeted proof check.
+- `coherent-additions-theorem-geo-kh` — Splitting over a field and gluing data for vector bundles on a relative projective line, targeted proof check.
+- `coherent-additions-proposition-fleetcheck-prop-character` — The coherent character of a coordinate change preserving a hypersurface, targeted proof check.
+- `coherent-additions-proposition-fleetcheck-prop-first-variation` — Jets of the coherent Frobenius section in a smooth stabilized hypersurface family, targeted proof check.
+- `coherent-additions-proposition-statement-22` — Original-field H¹ classes detected on the geometric generic hyperplane, targeted proof check.
+- `coherent-additions-proposition-h0a2-1-55` — Higher direct images and completion along a closed subset, targeted proof check.
+- `coherent-additions-proposition-prop-correct-first-variation` — First variation of coherent Frobenius in a hypersurface pencil, targeted proof check.
+- `coherent-additions-proposition-prop-scalar` — The coherent Frobenius scalar and point-count congruence, targeted proof check.
+- `coherent-additions-lemma-lem-normalization` — Diagonal coefficient of the tagged normalization, targeted proof check.
+- `coherent-additions-theorem-thm-stabilizer` — Explicit stabilization, targeted proof check.
+- `coherent-additions-lemma-lem-coherent` — Katz's line in the hypersurface sequence, targeted proof check.
+- `coherent-additions-proposition-prop-coarse-invariant-collision` — Equal geometric invariants with different Frobenius scalars, targeted proof check.
+- `coherent-additions-proposition-prop-ff-coherent-limit` — A based coherent Frobenius operator can forget the count modulo every m>1, targeted proof check.
+- `coherent-additions-proposition-sp-prop-ci-coefficient` — The coherent coefficient and point count, targeted proof check.
+- `coherent-additions-proposition-mr` — Two regularity bounds and presentations for the genus-three input, targeted proof check.
+- `coherent-additions-proposition-m7` — Regularity and isogeny-twisted vanishing for the sixfold sheaf, targeted proof check.
+- `coherent-additions-proposition-c44-a22` — Surjectivity of the primitive coherent semiregularity test on an abelian sixfold, targeted proof check.
+- `coherent-additions-proposition-c44-a31e` — Primitive coherent cohomology on a fixed infinitesimal thickening of the surface, targeted proof check.
+- `coherent-additions-lemma-lemma-8c696d17` — Uniform section vanishing for positive-degree rank-two polynomial representations, targeted proof check.
+- `coherent-additions-lemma-lemma-2aea73bd` — Exact eventual failure of uniform ambient Serre vanishing, targeted proof check.
+- `coherent-additions-lemma-lem-a-cyclic-coherent-kernel` — A cyclic cover creates a coherent restriction kernel, targeted proof check.
+- `coherent-additions-lemma-lem-oc-surface-uniform-negative-bounds` — Uniform negative-twist vanishings on the constructed root-cover surfaces, targeted proof check.
+- `coherent-additions-lemma-lem-ppav-theta-preliminaries` — Twisted twice-theta sections and the genus-two Gauss map, targeted proof check.
+- `coherent-additions-theorem-thm-a-coherent-restriction-false` — An explicit coherent restriction counterexample in every characteristic, targeted proof check.
+- `coherent-additions-lemma-lem-oc-explicit-differential-bound` — An explicit one-form bound for the characteristic-two root-cover surface, targeted proof check.
+- `coherent-additions-lemma-lem-ppav-three-distinct-values` — Three distinct points impose independent three-theta values, targeted proof check.
+- `coherent-additions-theorem-thm-oc-surface-coherent-counterexample` — Coherent hyperplane restriction kernels on surfaces in every positive characteristic, targeted proof check.
+- `coherent-additions-lemma-cor-oc-surface-exact-degrees` — The exact coherent restriction threshold for an explicit characteristic-two surface, targeted proof check.
+- `coherent-additions-lemma-lem-cubic-power-jets` — Cubic powers separate jets and give nodal discriminants, targeted proof check.
+- `coherent-additions-lemma-lem-product-small-degree-jets` — Small-degree jet separation on the fixed product surface, targeted proof check.
+- `coherent-additions-lemma-lem-ordinary-product-uniform-jets` — Uniform jet separation and nodal discriminants for ordinary products, targeted proof check.
+- `coherent-additions-lemma-cor-all-theta-fixed-point-jets-candidate` — Fixed-point theta incidence and two-point jet finiteness, targeted proof check.
+- `coherent-additions-lemma-lem-de-a3-positive-determinant-curve` — The determinant curve of the toral quotient bundle, targeted proof check.
+- `coherent-additions-lemma-lem-de-a3-positive-torsor-boundary` — The contraction boundary of the actual double torsor, targeted proof check.
+- `coherent-additions-lemma-lem-de-a3-positive-pencil-candidate` — The residual line bundle of the squared pencil, targeted proof check.
+- `coherent-additions-lemma-lem-de-a3-positive-acyclic-alternating-candidate` — The acyclic factorization of the alternating section map, targeted proof check.
+- `coherent-additions-proposition-prop-de-a3-positive-cup-trace-zero-candidate` — Trace zero for the actual torsor cup operator, targeted proof check.
+- `coherent-additions-lemma-lem-de-a3-positive-monad-note` — The actual symplectic bundle and cohomology sequence, targeted proof check.
+- `coherent-additions-lemma-lem-de-a3-positive-monad-variation-note` — Determinant variation of the cohomological subspace, targeted proof check.
+- `coherent-additions-lemma-lem-de-a3-positive-restricted-petri-note` — The restricted determinant-direction cup pairing, targeted proof check.
+- `coherent-additions-lemma-cor-de-a3-positive-petri-radical-note` — The exact common-radical criterion, targeted proof check.
+- `coherent-additions-lemma-lem-de-a3-positive-pushforward-jets` — First-jet separation of the finite pushforward bundles, targeted proof check.
+- `coherent-additions-lemma-lem-de-a3-residual-pencil-boundary` — The symmetric-square resolution and actual cup boundary, targeted proof check.
+- `coherent-additions-lemma-cor-de-a3-residual-pencil-restriction` — Restriction of the residual-pencil boundary, targeted proof check.
+- `coherent-additions-lemma-lem-de-a3-primitive-unipotent` — The explicit unipotent quotient of trace-zero endomorphisms, targeted proof check.
+- `coherent-additions-lemma-lem-de-a3-unipotent-frobenius` — Frobenius of the unipotent extension class, targeted proof check.
+- `coherent-additions-lemma-lem-de-a3-residual-boundary-kernel` — The twisted-pencil contribution to the boundary kernel, targeted proof check.
+- `coherent-additions-lemma-lem-de-a3-twisted-pencil-lift` — The compulsory twisted-pencil boundary domain, targeted proof check.
+- `coherent-additions-lemma-lem-ss-third-value-projection` — The projected third-value map and its ranks, targeted proof check.
+- `coherent-additions-lemma-lem-ss-third-value-linear-tests` — The two third-value linear independence tests, targeted proof check.
+- `coherent-additions-lemma-lem-nonproduct-three-theta-finite-eigenmaps-candidate` — Finite eigenmaps for a three-torsion translation, targeted proof check.
+- `coherent-additions-lemma-lem-nonproduct-three-theta-four-values-candidate` — Four evaluations and two translated pairs, targeted proof check.
+- `coherent-additions-lemma-lem-de-a4-product-frobenius-interpolation` — Two Frobenius fibres impose seven conditions, targeted proof check.
+- `coherent-additions-lemma-lem-de-odd-cartier-evaluation-three` — The evaluation saturation has rank at least three, targeted proof check.
+- `coherent-additions-lemma-lem-dimensions` — Exact dimensions on the characteristic-two surface, targeted proof check.
+- `coherent-additions-lemma-lem-stable` — Odd Euler characteristic gives Frobenius slope stability, targeted proof check.
+- `coherent-additions-proposition-prop-rank-four` — Generic generation when the degree is prime to six, targeted proof check.
+- `coherent-additions-lemma-lem-ss-end` — Endomorphisms of a supersingular Frobenius bundle, targeted proof check.
+- `coherent-additions-proposition-prop-ambient` — Passing complete-system ranks to ambient hypersurfaces, targeted proof check.
+- `coherent-additions-lemma-lem-complete-systems-model` — Complete cubic systems in families, targeted proof check.
+- `coherent-additions-lemma-lem-two-bundles` — Cartier-paired pushforward bundles, targeted proof check.
+- `coherent-additions-lemma-lem-curve-sequences` — Determinant curve and squared pencil, targeted proof check.
+- `coherent-additions-lemma-lem-factor` — Acyclic trace bundle factorization, targeted proof check.
+- `coherent-additions-proposition-prop-restricted` — Restricted determinant directions and cup product, targeted proof check.
+- `coherent-additions-theorem-thm-boundary` — Residual pencil boundary and full kernel, targeted proof check.
+- `coherent-additions-lemma-lem-unipotent` — Unipotent bundle controlled by local index, targeted proof check.
+- `coherent-additions-proposition-prop-auto-directions` — Automorphism directions and codimension, targeted proof check.
+- `coherent-additions-proposition-prop-jets` — Jet separation and residual multiplication, targeted proof check.
+- `coherent-additions-lemma-lem-theta-jets` — Theta jet separation, targeted proof check.
+- `coherent-additions-lemma-cor-fgenerated` — Global generation of cubic Frobenius pushforward, targeted proof check.
+- `coherent-additions-lemma-lem-relative` — Relative cohomology bundle in high degree, targeted proof check.
+- `coherent-additions-lemma-lem-descent` — Descent of invariant operators to the Frobenius pushforward, targeted proof check.
+- `coherent-additions-lemma-lem-theta` — Cubic theta systems separate Frobenius fibres, targeted proof check.
+- `coherent-additions-proposition-prop-theta-jets` — Values and jets of a cubic theta system, targeted proof check.
+- `coherent-additions-theorem-d-unit-reflexive-linear-cohomology` — Linear coherent cohomology for unit reflexive sheaves, targeted proof check.
+- `coherent-additions-lemma-d-tame-canonical-euler` — Euler bound for the pure tame Frobenius quotient, targeted proof check.
+- `coherent-additions-proposition-d-tame-canonical-linear-cohomology` — Linear coherent cohomology of canonical tame lattices, targeted proof check.
+- `divisors-lemma-coherent-subsheaf-meromorphic-functions` — Coherent fractional ideals and the total quotient sheaf, targeted proof check.
+- `divisors-theorem-ci-parafactorial` — Parafactoriality of a local complete intersection in dimension at least four, targeted proof check.
+- `divisors-theorem-ci-Cartier-codimension-three` — Cartier and factorial criteria in codimension three, targeted proof check.
+- `divisors-additions-lemma-lem-prime-to-p-surface` — Exact order of the singularity class on the prime-to-p surface, targeted proof check.
+- `divisors-additions-proposition-prop-pure-power-unit-surface` — Pure-power surface classes under a first-order unit perturbation, targeted proof check.
+- `divisors-additions-lemma-c-graded-determinant-sign` — Graded determinant symmetry and changes of complement, targeted proof check.
+- `divisors-additions-proposition-h037-106` — Associated points of a quasi-coherent direct image, targeted proof check.
+- `divisors-additions-proposition-h0a2-1-38` — Picard groups after adjoining affine and split torus coordinates, targeted proof check.
+- `divisors-additions-proposition-h0a2-1-64` — Parafactoriality of a local ring and its punctured spectrum, targeted proof check.
+- `divisors-additions-proposition-h0a2-1-78` — The Picard group of a seminormal nonnegatively graded algebra, targeted proof check.
+- `divisors-additions-proposition-h0a2-1-79` — The Picard group and contraction of a full normal projective cone, targeted proof check.
+- `divisors-additions-proposition-h0a2-1-80` — Picard pullback to the total space of a vector bundle, targeted proof check.
+- `divisors-additions-proposition-h0a2-1-81` — Picard group of a punctured line bundle and the punctured full cone, targeted proof check.
+- `divisors-additions-proposition-h0a2-1-125` — Factorial local domains of dimension at least two are parafactorial, targeted proof check.
+- `divisors-additions-proposition-r24a` — Closed loci of bounded independent effective divisors, targeted proof check.
+- `divisors-additions-proposition-r24asigned` — Signed or absolute degree cannot bound extra divisor classes, targeted proof check.
+- `divisors-additions-lemma-lem-cartier-index-contact` — Cartier indices tested by discrete valuation specializations, targeted proof check.
+- `divisors-additions-lemma-lem-move` — An explicit characteristic-power pencil moving a trivial-normal divisor, targeted proof check.
+- `divisors-additions-lemma-lem-normal-affine-relative-boundary` — Relative Cartier boundary of a fibrewise dense affine immersion, targeted proof check.
+- `divisors-additions-lemma-lem-root` — Roots of torsion line bundles detected by Néron–Severi divisibility, targeted proof check.
+- `divisors-additions-proposition-d-rational-tree-qfactorial` — A discriminant-exponent bound for rational exceptional trees, targeted proof check.
+- `divisors-additions-lemma-d-local-picard-prime-to-p-generators` — The exact prime-to-characteristic local Picard quotients on a resolution, targeted proof check.
+- `limits-additions-proposition-h037-98` — Descent of universal openness along affine-transition inverse limits, targeted proof check.
+- `limits-additions-lemma-a-a2-class-persistence` — Finite-stage detection of ideal-class relations in an arithmetic tower, independent re-proof.
+- `varieties-lemma-euler-characteristic-additive-k-linear` — Additivity of the proper Euler characteristic for k-linear maps, independent re-proof.
+- `varieties-lemma-hilbert-polynomial-degree-support` — The degree of a Hilbert polynomial detects support dimension, independent re-proof.
+- `varieties-remark-FAC-arithmetic-genus` — The value at zero of the Hilbert polynomial and the arithmetic genus, independent re-proof.
+- `varieties-additions-proposition-nn-s016` — The homotopy type of the verifier hypersurface, targeted proof check.
+- `varieties-additions-theorem-a6-model-system` — Canonical inverse system of smooth compactifications, targeted proof check.
+- `varieties-additions-theorem-a6-canonical-compactification` — Compactification reconstruction from an ample log canonical bundle, targeted proof check.
+- `varieties-additions-theorem-a-polycurve-coarse-compactification` — Canonical normal compactification of a hyperbolic polycurve, targeted proof check.
+- `varieties-additions-proposition-a-canonical-log-model-product` — Canonical log model of the product of two thrice-punctured lines, targeted proof check.
+- `varieties-additions-theorem-a-intrinsic-anabelian-compactification` — Intrinsic uniqueness and toric extension of anabelian compactifications, targeted proof check.
+- `varieties-additions-lemma-c-henselian-projective-decisions` — Deciding projective points over effective henselian valued fields, targeted proof check.
+- `varieties-additions-proposition-h0a2-1-119` — Connectedness in dimension after bounded hyperplane cuts, targeted proof check.
+- `varieties-additions-proposition-h0a2-1-108` — Surface flags constrain very ample Picard kernels, targeted proof check.
+- `varieties-additions-proposition-p3c-mori` — An additional projective obstruction, targeted proof check.
+- `varieties-additions-theorem-p3c-toric` — The complete toric comparison, targeted proof check.
+- `varieties-additions-proposition-p3c-weak-strong` — The weak and strong requests are different, targeted proof check.
+- `varieties-additions-lemma-lem-lm-thirteen-cm-field` — The CM algebra is defined over the quartic field, targeted proof check.
+- `varieties-additions-lemma-lem-ff-bad-field` — A finite field containing the singular parameters, targeted proof check.
+- `varieties-additions-theorem-sp-thm-reembedding` — Polarization and ambient dimension, targeted proof check.
+- `varieties-additions-lemma-sp-lem-coordinate-degree` — Coordinate degrees forced by smoothness, targeted proof check.
+- `varieties-additions-proposition-sp-prop-projection-field` — A field bound for an embedding projection, targeted proof check.
+- `varieties-additions-lemma-sp-cor-random-projection` — Randomized selection of a projection, targeted proof check.
+- `varieties-additions-proposition-r24b` — A closed locus of bounded abelian subvarieties, targeted proof check.
+- `varieties-additions-proposition-sq7` — Controlled isogenies to a fixed split eightfold family, targeted proof check.
+- `varieties-additions-theorem-c44-a20` — The affine $S_3$ axis family, targeted proof check.
+- `varieties-additions-lemma-c44-a32a` — Nonempty axis families in this scope, targeted proof check.
+- `varieties-additions-proposition-c44-f26` — The difference surface of a nonhyperelliptic genus-three curve, targeted proof check.
+- `varieties-additions-proposition-c44-f21` — An excess Picard quotient from an elliptic factor, targeted proof check.
+- `varieties-additions-proposition-c44-s02` — Explicit smooth Segre hyperplane sections of Fermat squares, targeted proof check.
+- `varieties-additions-lemma-v02` — Surfaces of product degree at most six, targeted proof check.
+- `varieties-additions-proposition-w03` — Low-degree abelian surfaces in the product, targeted proof check.
+- `varieties-additions-lemma-lem-lowdegree-geometry` — Graph and curve projections of low-degree surfaces, targeted proof check.
+- `varieties-additions-proposition-prop-r22` — An explicit isogeny to a principally polarized Weil sixfold, targeted proof check.
+- `varieties-additions-lemma-v05` — Low-degree surfaces with nonzero Weil projection are abelian graphs, targeted proof check.
+- `varieties-additions-proposition-jac-p19` — Ample complete intersections in abelian varieties admit no abelian domination, targeted proof check.
+- `varieties-additions-lemma-cor-all-eightfold-quadrics` — All generic quadrics on the Gaussian eightfold minus projection, targeted proof check.
+- `varieties-additions-proposition-prop-mumford-graph-twist` — The square class of a dominant graph, targeted proof check.
+- `varieties-additions-lemma-lem-oc-kummer-very-ample` — A smooth prime-to-characteristic root cover makes a generated polarization very ample, targeted proof check.
+- `varieties-additions-lemma-lem-oc-positive-tango-iteration` — Positive-section Tango iteration with explicit normalized eigensheaves, targeted proof check.
+- `varieties-additions-proposition-prop-root-dual-kernel-differential` — The differential rank of an alternating left-kernel map, targeted proof check.
+- `varieties-additions-lemma-cor-root-dual-kernel-birational` — Birationality of the alternating kernel map from a maximal-rank form, targeted proof check.
+- `varieties-additions-proposition-prop-oc-generated-raynaud` — A generated ample Raynaud polarization with an explicit very ample power, targeted proof check.
+- `varieties-additions-proposition-prop-oc-tango-threefold` — An explicit generated Tango threefold with very ample power 445, targeted proof check.
+- `varieties-additions-lemma-lem-de-free-ci` — A free complete-intersection threefold for the regular permutation action, targeted proof check.
+- `varieties-additions-theorem-thm-ppav-three-theta-jets` — Three-theta jets and exact two-point rank bounds on a principal surface, targeted proof check.
+- `varieties-additions-lemma-lem-oc-threefold-multiroot` — A threefold root cover amplifies coherent cohomology while preserving first Betti number, targeted proof check.
+- `varieties-additions-lemma-cor-ppav-discriminant-one-node` — The general three-theta discriminant divisor has one ordinary node, targeted proof check.
+- `varieties-additions-lemma-lem-ss-level3-collision-incidence` — The pair and triple collision incidence divisors, targeted proof check.
+- `varieties-additions-lemma-lem-ss-uniform-source-smoothness` — The source discriminant on the local contact system, targeted proof check.
+- `varieties-additions-lemma-lem-ss-contact-cubic-evaluation` — The contact cubic and its actual value map, targeted proof check.
+- `varieties-additions-lemma-lem-de-a4-contact-discriminant-span` — The span of the moving contact discriminant, targeted proof check.
+- `varieties-additions-lemma-lem-mixed-degree-one-exceptional-ranks-candidate` — The dimension of the rank-deficient mixed fixed-vector incidence, targeted proof check.
+- `varieties-additions-lemma-lem-polar-third-derivative-lang-candidate` — A cubic containing a Frobenius-defined smooth sixfold, targeted proof check.
+- `varieties-additions-lemma-lem-p-rank-zero-genus-two-polar-stable-candidate` — The polar tensor for every genus-two curve of two-rank zero, targeted proof check.
+- `varieties-additions-lemma-lem-p-rank-one-genus-two-polar-stable-candidate` — The two-rank-one polar tensor, targeted proof check.
+- `varieties-additions-proposition-prop-abstract-birational-pfaffian-height-two` — A uniform reduced Pfaffian counterexample, targeted proof check.
+- `varieties-additions-lemma-cor-abstract-pfaffian-common-incidence` — The reciprocal contraction also attains its maximum, targeted proof check.
+- `varieties-additions-lemma-cor-ss-product-two-axis-reduced-deformation-open` — Openness for reduced Cartier cross determinants (Stacks 0C0E), targeted proof check.
+- `varieties-additions-lemma-cor-de-odd-principal-cube-kernel-birational` — The dual kernel map is birational for every fixed odd degree, targeted proof check.
+- `varieties-additions-theorem-thm-de-lang-polar-irreducible` — No invariant covectors forces polar irreducibility, targeted proof check.
+- `varieties-additions-lemma-lem-prime-heisenberg-projective-dominance` — A Heisenberg rational map between the two projective spaces is dominant, targeted proof check.
+- `varieties-additions-theorem-thm-prime-heisenberg-birational-radical` — Dual corank one forces a birational radical map in prime dimension, targeted proof check.
+- `varieties-additions-proposition-prop-de-five-evaluation-fibre-dichotomy` — The elliptic-degree-two dichotomy, targeted proof check.
+- `varieties-additions-proposition-prop-hypersurface-normalization` — Smooth varieties as normalizations of hypersurfaces, targeted proof check.
+- `varieties-additions-lemma-lem-roots` — Simultaneous roots make a surface polarization very ample, targeted proof check.
+- `varieties-additions-theorem-thm-birational` — Birationality of the radical map, targeted proof check.
+- `varieties-additions-theorem-thm-odd-very-ample-discriminant` — The discriminant of an odd very ample system, targeted proof check.
+- `varieties-additions-proposition-prop-graph-dominance` — Dominant families with singular derivatives, targeted proof check.
+- `varieties-additions-lemma-lem-exact-system` — Very ample norms and exact linear systems, targeted proof check.
+- `varieties-additions-proposition-prop-generic-tangent-injectivity` — Generic tangent injectivity, targeted proof check.
+- `varieties-additions-lemma-cor-generic-attachment` — A conormal proof for generic attachments, targeted proof check.
+- `varieties-additions-lemma-cor-rank` — Two-torsion rank obstructs the smallest curve endpoint, targeted proof check.
+- `varieties-additions-proposition-prop-characteristic-two-rational-normalization` — Rationality of the characteristic-two equality normalization, targeted proof check.
+- `varieties-additions-proposition-prop-conductor-six-excluded` — Exclusion of conductor six, targeted proof check.
+- `varieties-additions-proposition-prop-odd-higher-conductor-equality` — Necessary odd-characteristic higher-conductor invariants, targeted proof check.
+- `varieties-additions-proposition-prop-positive-genus-picard-fibration` — A fibration from the smallest positive-genus ruled cover, targeted proof check.
+- `varieties-additions-proposition-prop-normalized-mup-conductor` — The ample normalization-conductor identity, targeted proof check.
+- `varieties-additions-theorem-thm-conductor-equality-structure` — Structure of very ample conductor equality, targeted proof check.
+- `varieties-additions-proposition-prop-external-conductor-descent` — Descent across an external radial quotient, targeted proof check.
+- `varieties-additions-lemma-cor-very-ample-equality-almost-ruled` — A ruled cover at the smallest very ample equality, targeted proof check.
+- `varieties-additions-lemma-lem-positive-square-root-genus` — Genus of the normalized root curve, targeted proof check.
+- `varieties-additions-lemma-cor-odd-conductor-numerical-threshold` — Numerical thresholds for odd-characteristic conductors, targeted proof check.
+- `varieties-additions-lemma-prop-higher-conductor-positive-genus-exclusion` — Exclusion of ruled normalization at higher conductor equality, targeted proof check.
+- `varieties-additions-lemma-cor-conductor-not-complete-intersection` — Conductor equality excludes complete-intersection embeddings, targeted proof check.
+- `varieties-additions-theorem-thm-strict-picard-char2` — Strict Picard restriction in characteristic two, targeted proof check.
+- `varieties-additions-lemma-cor-characteristic-three-rational-residual` — The rational-normalization residual case in characteristic three, targeted proof check.
+- `varieties-additions-theorem-theorem-812a9b69` — Strict positive excess when the curve has no two-torsion, targeted proof check.
+- `varieties-additions-lemma-d-effective-constructible-quotient` — Effective constructible quotients, targeted proof check.
+- `varieties-additions-lemma-d-constructible-periodic-count` — Exponential counts for constructible periodic points, targeted proof check.
+- `varieties-additions-lemma-d-compressed-minor-background-charts` — Compressed-minor rank charts, targeted proof check.
+- `varieties-additions-example-d-chow-surface-boundary-obstruction` — Ample sections of a blowup can create boundary divisors, targeted proof check.
+- `varieties-additions-lemma-d-weighted-affine-component-bound` — Weighted affine component bound in arbitrary characteristic, targeted proof check.
+- `varieties-additions-lemma-d-weighted-normal-layer-budget` — Quadratic exponent from normal-layer weights, targeted proof check.
+- `varieties-additions-lemma-d-weighted-normal-layer-background-budget` — Weighted bound with polynomial background coefficients, targeted proof check.
+- `descent-lemma-finite-locally-free-endomorphism-descent` — Endomorphism-algebra description of finite locally free descent, targeted proof check.
+- `descent-lemma-height-one-differential-operators` — Hasse differential operators for truncated inseparable coordinates, targeted proof check.
+- `descent-proposition-cartier-descent-modules` — Horizontal sections and Taylor reconstruction for Cartier descent, targeted proof check.
+- `descent-lemma-cartier-descent-algebras` — Cartier descent of associative algebras, targeted proof check.
+- `descent-lemma-rigidified-invertible-fpqc-descent` — Rigidified fpqc descent of invertible sheaves, targeted proof check.
+- `descent-proposition-atiyah-cartier-invertible` — The Atiyah class as a test for height-one descent of a line, targeted proof check.
+- `descent-lemma-equalizer-flat-module-descent` — The flat-target Hom equalizer and its exact converse, targeted proof check.
+- `descent-lemma-artinian-small-effective-descent-flat-modules` — Flat descent over a small extension of an Artinian local ring, targeted proof check.
+- `descent-remark-finite-artinian-flat-descent-counterexample` — A non-effective rank-one descent datum over local Artinian rings, targeted proof check.
+- `descent-lemma-effective-descent-flat-modules` — Effective descent of flat modules under a pure ring map, targeted proof check.
+- `descent-lemma-finite-epimorphism-injective-functions` — Finite epimorphisms and injectivity on functions, targeted proof check.
+- `descent-lemma-finite-coequalizer-flat-base-change` — Flat base change for finite coequalizers and Hom equalizers, targeted proof check.
+- `descent-proposition-finite-schemes-geometric-fibre-colimits` — Geometric fibre points preserve finite colimits of finite schemes, targeted proof check.
+- `descent-lemma-finite-equivalence-relation-kernel-pair` — A finite equivalence relation and its scheme-theoretic kernel pair, targeted proof check.
+- `descent-lemma-finite-effective-epimorphism-functions` — Finite effective epimorphisms and the equalizer of functions, targeted proof check.
+- `descent-lemma-finite-effective-epimorphism-flat-schemes` — Flat-source scheme maps along a finite effective epimorphism, targeted proof check.
+- `descent-lemma-finite-effective-epimorphism-flat-quasi-coherent` — Fully faithful pullback of morphisms to flat quasi-coherent sheaves, targeted proof check.
+- `descent-example-finite-effective-epimorphism-not-pure` — Ordinary multiple points give finite effective epimorphisms that are not pure, targeted proof check.
+- `descent-theorem-finite-epimorphism-canonical-factorization` — The minimal canonical sequence of a finite epimorphism, targeted proof check.
+- `descent-additions-proposition-b-descent-counterexample` — Stacks03FN: a doubled-origin counterexample to Galois descent in schemes, targeted proof check.
+- `descent-additions-proposition-b-descent-criterion` — Finite Galois descent through stable affine covers, targeted proof check.
+- `descent-additions-lemma-a-fpqc-open-formal-descent` — Formal étaleness descends through an open fpqc refinement, targeted proof check.
+- `descent-additions-theorem-a4-flatclosure` — Flat closure over an Artinian base with injective scalar extension, targeted proof check.
+- `descent-additions-proposition-a-fpqc-reduced-base` — Nilpotent descent over a reduced base, targeted proof check.
+- `descent-additions-proposition-a4-boundary` — Correct additive and multiplicative Amitsur kernels, targeted proof check.
+- `descent-additions-lemma-a-fpqc-nilpotent-base-reduction` — A finite nilpotent base ideal controls diagonal-vanishing elements, targeted proof check.
+- `descent-additions-proposition-a4-boundary-counterexample` — Distinct additive and logarithmic boundaries in characteristic two, targeted proof check.
+- `descent-additions-proposition-a4-all-primes` — Additive and logarithmic square-zero boundaries over arbitrary fields of positive characteristic, targeted proof check.
+- `descent-additions-theorem-a-completion-descent` — Effective locally quasi-finite descent along noetherian completion, targeted proof check.
+- `descent-additions-theorem-a-nonfinite-descent` — Ineffective projective descent after deleting a fibre point (Stacks 08KF), targeted proof check.
+- `descent-additions-proposition-a-polarized-descent` — Effective polarized descent (Stacks 0CCJ for finite covers), targeted proof check.
+- `descent-additions-proposition-a4-finite-rank-equivalence` — Additive and finite-rank descent vanishing over Artinian quotients, targeted proof check.
+- `descent-additions-theorem-thm-fpqc` — Fpqc descent of henselian p-nilpotent sections, targeted proof check.
+- `descent-additions-proposition-h037-30` — Flat base change of proper effective epimorphisms, targeted proof check.
+- `descent-additions-proposition-h037-19` — Gluing compatible local morphisms, targeted proof check.
+- `descent-additions-proposition-h037-24` — Proper descent into a formally unramified target, targeted proof check.
+- `descent-additions-proposition-h037-25` — Integral radicial descent of sections, targeted proof check.
+- `descent-additions-proposition-h0a2-1-39` — Fpqc Cartesian squares for vector bundles and Picard groups, targeted proof check.
+- `descent-additions-proposition-h0a2-1-40` — Fpqc descent of depth-two coherent extensions, targeted proof check.
+- `descent-additions-proposition-h0a2-1-41` — Transfer of Picard-map properties through an fpqc extension square, targeted proof check.
+- `descent-additions-proposition-prop-semireg-cover-invariants` — The invariant cover obstruction space descends, targeted proof check.
+- `descent-additions-theorem-thm-semireg-prime-to-rank-descent` — Prime-to-rank descent and rank divisibility, targeted proof check.
+- `descent-additions-theorem-thm-c-rd7` — Effectivity of abelian-scheme local data on reduced geometrically unibranch bases, targeted proof check.
+- `descent-additions-theorem-thm-c-rd8` — Effectivity of abelian local systems under a finite geometrically unibranch cover, targeted proof check.
+- `descent-additions-theorem-thm-c-rd9` — Reduction detects effectivity of a prescribed local system of abelian schemes, targeted proof check.
+- `descent-additions-theorem-thm-c-rd10` — A noneffective local system of elliptic curves on a countable nodal base, targeted proof check.
+- `descent-additions-proposition-proposition-60b079d0` — A discontinuous action beyond Stacks Tags 03QT and 03QR, targeted proof check.
+- `descent-additions-lemma-lem-b-proper-section-descent` — Rational descent of abelian sections through proper covers, targeted proof check.
+- `descent-additions-proposition-prop-proper` — Proper descent for homomorphisms of p-divisible groups, targeted proof check.
+- `descent-additions-lemma-lem-sections` — Gluing compatible local sections of an unramified morphism, targeted proof check.
+- `descent-additions-proposition-prop-internal-cartier-descent-obstruction` — The internal radial quotient obstructs Cartier descent, targeted proof check.
+- `descent-additions-proposition-prop-radial-linearization-obstruction` — The radial linearization obstruction, targeted proof check.
+- `descent-additions-lemma-lem-radial-power-descent` — Descent of tensor powers across the radial quotient, targeted proof check.
+- `perfect-additions-lemma-lem-singular-monic-supported-length` — Length modulo N on a supported singularity category, independent re-proof.
+- `perfect-additions-lemma-lem-prime-to-p-formal-disc` — Restriction from a supported formal disc, independent re-proof.
+- `perfect-additions-proposition-c-determinant-basechange-repair` — Tor-independent base change and its affine determinant criterion, independent re-proof.
+- `perfect-additions-proposition-prop-semireg-two-sheaf-cone` — Simple gluable cones of two sheaves, independent re-proof.
+- `perfect-additions-lemma-lem-partial-normalization-gluable` — A partial-normalization complex, independent re-proof.
+- `more-morphisms-lemma-pic-roots-first-order-thickening` — Failure of uniqueness of n-th root line classes over a square-zero thickening, refuted.
+- `more-morphisms-lemma-pic-roots-first-order-thickening-refined` — Lifting roots of line bundles across a first order thickening, independent re-proof.
+- `more-morphisms-lemma-picard-group-projective-bundle` — Picard group of a projective bundle, independent re-proof.
+- `more-morphisms-lemma-automorphisms-projective-bundle` — Automorphisms of projective bundles and scalar twists, independent re-proof.
+- `more-morphisms-lemma-identity-component-generic-open-subgroup` — Spreading out the identity component near a generic point, independent re-proof.
+- `more-morphisms-lemma-identity-component-locus-quasi-compact` — Finite stratification of the fibrewise identity component, independent re-proof.
+- `more-morphisms-lemma-connected-along-section-proper` — Proper fibre components through a section, independent re-proof.
+- `more-morphisms-lemma-connected-along-section-universally-open-neighbourhood` — A neighbourhood of a geometrically reduced fibre component, independent re-proof.
+- `more-morphisms-lemma-torsion-component-locus-open` — The torsion-component open subgroup, independent re-proof.
+- `more-morphisms-lemma-order-in-component-group-constructible` — Constructibility of the order and its primary parts, independent re-proof.
+- `more-morphisms-lemma-primary-component-locus-open` — Openness of the primary component locus in equal characteristic, independent re-proof.
+- `more-morphisms-example-primary-component-open-not-universally-open` — An open primary locus need not be open over its base, independent re-proof.
+- `more-morphisms-lemma-power-kernel-density-universally-open` — Universal openness from dense power kernels, independent re-proof.
+- `more-morphisms-remark-power-kernel-density-characteristic` — Characteristic dependence of density of power torsion, independent re-proof.
+- `more-morphisms-example-nonseparated-component-loci-not-closed` — Nonseparated groups with nonclosed identity and torsion loci, independent re-proof.
+- `more-morphisms-example-additive-kernel-identity-component-not-open` — Collision of additive-kernel sections in positive characteristic, independent re-proof.
+- `more-morphisms-example-mixed-characteristic-component-loci` — Mixed-characteristic specialization of the two primary loci, independent re-proof.
+- `more-morphisms-lemma-prime-to-characteristic-locus-universally-open` — Universal openness of the reduced prime-to-characteristic locus, independent re-proof.
+- `more-morphisms-lemma-prime-to-characteristic-torsion-dense` — Density of prime-to-characteristic power torsion in torsion components, independent re-proof.
+- `more-morphisms-lemma-group-scheme-fibre-dimension-upper-semicontinuous` — Upper semicontinuity of group fibre dimension, independent re-proof.
+- `more-morphisms-lemma-identity-component-open-fibre-dimension` — Fibre dimension and universal openness along the identity component, independent re-proof.
+- `more-morphisms-corollary-prime-to-characteristic-component-openness` — Openness along prime-to-characteristic components, independent re-proof.
+- `more-morphisms-lemma-proper-connected-component-neighbourhood` — Properness near a proper component singled out by a section, independent re-proof.
+- `more-morphisms-lemma-characteristic-zero-component-loci` — Torsion and identity components in characteristic zero, independent re-proof.
+- `more-morphisms-definition-universally-open-along` — Openness and universal openness along a subset, independent re-proof.
+- `more-morphisms-remark-universal-openness-valuative-components` — Valuative criterion for openness and the torsion-component caveat, independent re-proof.
+- `more-morphisms-lemma-universally-open-along` — Base change and images for pointwise universal openness, independent re-proof.
+- `more-morphisms-lemma-universally-open-along-fibrewise-dense` — Extension of universal openness across fibrewise closure, independent re-proof.
+- `more-morphisms-lemma-universally-open-geometrically-reduced-flat` — Flatness from geometric reducedness and openness along fibre components, independent re-proof.
+- `more-morphisms-corollary-universally-open-smooth-fibre-flat` — Smoothness on a universally open locus of a smooth fibre, independent re-proof.
+- `more-morphisms-corollary-identity-component-open-smooth` — Openness and smoothness of the fibrewise identity component, independent re-proof.
+- `more-morphisms-additions-theorem-b-henselian-local-flat-proper` — Closed-point properness over positive-dimensional henselian local bases, independent re-proof.
+- `more-morphisms-additions-lemma-c-henselian-flat-trait-proper` — Properness over a henselian trait from the closed-point criterion, independent re-proof.
+- `more-morphisms-additions-proposition-h037-94` — Regular sequences and the conormal exact sequence, independent re-proof.
+- `more-morphisms-additions-proposition-h037-115` — Connected fibre components under a globally open morphism, independent re-proof.
+- `more-morphisms-additions-proposition-h0a2-1-126` — Special-fiber connectedness over an excellent normal base, independent re-proof.
+- `more-morphisms-additions-theorem-p3c-morphism` — Birational morphisms between good projective pairs, independent re-proof.
+- `more-morphisms-additions-proposition-p3c-crepant` — Crepancy for rational comparisons, independent re-proof.
+- `more-morphisms-additions-proposition-p3c-flop-test` — A failed elementary flop candidate, independent re-proof.
+- `more-morphisms-additions-theorem-thm-birational` — Birational vanishing and invariance of the torsion Picard scheme, independent re-proof.
+- `more-morphisms-additions-lemma-lem-semilocal-multisection` — A finite flat multisection over a semilocal base, independent re-proof.
+- `more-morphisms-additions-theorem-b-l6-r1-vanishing` — First coherent direct-image vanishing, independent re-proof.
+- `flat-additions-theorem-nn-s002` — The sign-fixed scheme in characteristic two and reduction of fixed integral points, independent re-proof.
+- `flat-additions-theorem-sa23-g-1` — Flatness in a split graded tensor decomposition, independent re-proof.
+- `flat-additions-theorem-sa23-a-12` — An absolute Frobenius flat only at the generic point, independent re-proof.
+- `flat-additions-proposition-h037-103` — Lower semicontinuity of rectified depth on the fibres, independent re-proof.
+- `flat-additions-lemma-lem-certificate` — Computing a flat localization and annihilating the torsion ideal, independent re-proof.
+- `flat-additions-proposition-prop-exact-exceptional` — The vertical-component primes of a fixed cycle parameter scheme, independent re-proof.
+- `flat-additions-proposition-prop-r44` — Computing generic flatness over a number ring on a finite affine cover, independent re-proof.
+- `groupoids-lemma-connected-group-power-surjective` — Prime-to-characteristic powers on a connected commutative group, independent re-proof.
+- `groupoids-lemma-smooth-flat-locus-group-scheme` — The open smooth or flat subgroup over the identity locus, independent re-proof.
+- `groupoids-lemma-smooth-flat-along-identity-component` — Smoothness or flatness along the fibrewise identity component, independent re-proof.
+- `groupoids-lemma-reduced-identity-component-no-additive` — Descent of the reduced identity component without an additive subgroup, independent re-proof.
+- `groupoids-lemma-smooth-torsor-etale` — Étale local triviality of torsors under smooth groups, independent re-proof.
+- `groupoids-lemma-torsors-special-linear-symplectic` — Zariski local triviality of special linear and symplectic torsors, independent re-proof.
+- `groupoids-lemma-subgroup-torsor-local-triviality` — Pulling back locally trivializing covers along a homogeneous quotient, independent re-proof.
+- `groupoids-remark-linear-subgroup-torsors` — Local trivializations for torsors under linear subgroups, independent re-proof.
+- `groupoids-lemma-projective-after-finite-locally-free-base-change` — Projectivity descends along surjective finite locally free base change, independent re-proof.
+- `groupoids-lemma-descend-along-fpqc-radicial` — Effective descent of schemes along radicial fpqc morphisms, independent re-proof.
+- `groupoids-additions-proposition-prop-split-torsor` — A split torsor calculation, independent re-proof.
+- `groupoids-additions-proposition-a5-normalizer` — Klein subgroups and their octahedral normalizers, computation or formal certificate.
+- `groupoids-additions-lemma-c-piecewise-group-fullness` — Piecewise regular group homomorphisms are regular, independent re-proof.
+- `groupoids-additions-lemma-c-absolute-flat-group-algebraization` — Algebraization of group objects in the absolutely flat category, independent re-proof.
+- `groupoids-additions-theorem-geo-f-finite` — A uniform finite jet order on a quasi-compact base, independent re-proof.
+- `groupoids-additions-lemma-cat-l3` — A flat formal-category conormal gives the symmetric associated graded, independent re-proof.
+- `groupoids-additions-theorem-cat-j1` — Relative sections of group extensions via factor sets and cocycles, independent re-proof.
+- `groupoids-additions-lemma-cat-l4` — Unique inversion for a flat-conormal formal category, independent re-proof.
+- `groupoids-additions-lemma-cat-j2` — Cyclic extension classes and twisted-conjugacy stabilizers, independent re-proof.
+- `groupoids-additions-lemma-c-integral-orthogonal-coalgebras` — Finite free integral coefficient coalgebras for orthogonal groups, independent re-proof.
+- `groupoids-additions-lemma-c-finite-algebra-projectivity-descent` — Projectivity and algebraic isomorphism descent for coefficient representations, independent re-proof.
+- `groupoids-additions-lemma-c-noetherdeuring-rational` — Noether–Deuring descent for rational representations, independent re-proof.
+- `groupoids-additions-proposition-a-fpqc-open-relation` — A schematic open interior gives an equality relation, independent re-proof.
+- `groupoids-additions-proposition-h037-81` — Properness of a linearizable multiplicative-group action, independent re-proof.
+- `groupoids-additions-proposition-h037-86` — Proper orbit maps, independent re-proof.
+- `groupoids-additions-proposition-h037-87` — Scheme-theoretic stabilizers (special case of Stacks 0235), independent re-proof.
+- `groupoids-additions-proposition-h037-88` — Group laws and actions through represented functors (special case of Stacks 001P), independent re-proof.
+- `groupoids-additions-proposition-r24c` — Degree-one automorphisms outside a prescribed field, independent re-proof.
+- `groupoids-additions-proposition-c44-w05` — A bad-order ambiguity in the word signature, computation or formal certificate.
+- `groupoids-additions-proposition-prop-splitting-hypersurface` — A splitting hypersurface generating the full linear group, computation or formal certificate.
+- `groupoids-additions-lemma-lem-no-graph-subgroup` — No algebraic subgroup in an extension graph plane, independent re-proof.
+- `groupoids-additions-lemma-lem-prolie-lift` — Invariant Lie lifts through proalgebraic quotients, independent re-proof.
+- `groupoids-additions-proposition-prop-relative-frames` — Relative tensor frames and joint adelic coordinate algebras, independent re-proof.
+- `groupoids-additions-lemma-lem-b-sections-reduced` — Sections and rational completion over a reduced base, independent re-proof.
+- `groupoids-additions-proposition-prop-d-integral-serre` — An integral finite-modulus Serre group, independent re-proof.
+- `groupoids-additions-theorem-thm-d-reflex-image` — The saturated reflex-norm image and its rank criterion, independent re-proof.
+- `groupoids-additions-lemma-cor-d-compact-image` — The compact reflex-norm image and its integral character lattice, independent re-proof.
+- `groupoids-additions-proposition-c-lie-centre` — Adjoint invariants and the Lie algebra of the centre, independent re-proof.
+- `groupoids-additions-lemma-lem-free` — Free smooth complete intersections from coefficients of the regular-representation norm, independent re-proof.
+- `groupoids-additions-lemma-lem-dominance` — Dominance of a Heisenberg-equivariant map, independent re-proof.
+- `groupoids-additions-lemma-pg-lem-primitives` — Primitive presentation, independent re-proof.
+- `groupoids-additions-lemma-lem-detect` — Detection of a proper commutative group by finite groups, independent re-proof.
+- `groupoids-additions-lemma-lem-dual-projective-finite-normal-cover` — Projectivity after a finite normal base cover, independent re-proof.
+- `groupoids-additions-lemma-c-detect-proper-subgroup` — Finite targets detect every proper subgroup, independent re-proof.
+- `more-groupoids-additions-proposition-a5-correspondences` — Polarized correspondence descent requires extension and specialization, independent re-proof.
+- `more-groupoids-additions-proposition-h037-46` — BT maps into a semiabelian Néron generic fibre, independent re-proof.
+- `more-groupoids-additions-proposition-h037-47` — Extension reduced to the connected finite subgroup, independent re-proof.
+- `more-groupoids-additions-proposition-h037-48` — A commutative subgroup containing a BT image, independent re-proof.
+- `more-groupoids-additions-proposition-h037-51` — Semiabelian images of BT groups in characteristic p, independent re-proof.
+- `more-groupoids-additions-proposition-h037-52` — BT images in groups without an additive subgroup, independent re-proof.
+- `more-groupoids-additions-proposition-h037-53` — BT homomorphisms into an arbitrary Néron group, independent re-proof.
+- `more-groupoids-additions-proposition-h037-54` — A Néron generic fibre contains no additive group, independent re-proof.
+- `more-groupoids-additions-proposition-h037-68` — Finite effective descent over an algebraically closed residue field, independent re-proof.
+- `more-groupoids-additions-theorem-h037-72` — Proper effective descent over a complete local base, independent re-proof.
+- `more-groupoids-additions-proposition-h037-1` — The abelian extension category and its functor, independent re-proof.
+- `more-groupoids-additions-theorem-h037-2` — Full faithfulness from one open meeting every component, independent re-proof.
+- `more-groupoids-additions-theorem-h037-4` — Abelian extension over a reduced base with finite normalization, independent re-proof.
+- `more-groupoids-additions-proposition-h037-7` — The universal closed algebraicity locus of a BT map, independent re-proof.
+- `more-groupoids-additions-proposition-h037-8` — Algebraicity near a characteristic-p point, independent re-proof.
+- `more-groupoids-additions-proposition-h037-23` — Algebraicity detected by associated-point specializations, independent re-proof.
+- `more-groupoids-additions-proposition-h037-26` — Proper descent of abelian homomorphisms, independent re-proof.
+- `more-groupoids-additions-theorem-h037-50` — Fixed-rank semiabelian good reduction, independent re-proof.
+- `more-groupoids-additions-theorem-h037-116` — A finite-cover realization descends to the reduced base, independent re-proof.
+- `more-groupoids-additions-lemma-lem-root-nonordinary-nonproduct-three-neighbor-candidate` — A nonproduct polarized three-neighbor of a nonordinary principal surface, independent re-proof.
+- `more-groupoids-additions-theorem-thm-b-rd1` — An additive potentially supersingular elliptic curve with rational p-torsion, independent re-proof.
+- `more-groupoids-additions-lemma-lem-ppav-surface-dichotomy` — A principally polarized surface is a product or a genus-two Jacobian, independent re-proof.
+- `more-groupoids-additions-proposition-prop-root-theta-avoiding-lagrangian` — A quantitative supply of theta-avoiding maximal isotropic subgroups, computation or formal certificate.
+- `more-groupoids-additions-theorem-thm-b-rd2` — Rational three-torsion with semistability defect six over the Eisenstein 3-adic field, independent re-proof.
+- `more-groupoids-additions-proposition-prop-b-rd3` — Unramified p-torsion forces good reduction in the potentially ordinary case, independent re-proof.
+- `more-groupoids-additions-theorem-thm-b-rd7` — Exact tame ramification indices for elliptic curves with rational p-torsion, independent re-proof.
+- `more-groupoids-additions-lemma-lem-b-rd9` — A Hesse family with variable ramification and exact semistability defect, independent re-proof.
+- `more-groupoids-additions-theorem-thm-b-rd10` — All rational three-torsion semistability defects and ramification indices, independent re-proof.
+- `more-groupoids-additions-lemma-lem-picard-finite-quotient` — The connected Picard scheme of a finite commutative quotient, independent re-proof.
+- `more-groupoids-additions-theorem-thm-b-rd12` — Sharp tame ramification criterion for full higher p-power torsion, independent re-proof.
+- `more-groupoids-additions-lemma-lem-b-rd14` — Full p-power torsion forces cyclotomic containment for any abelian variety, independent re-proof.
+- `more-groupoids-additions-proposition-prop-b-rd15` — The vacuous torsion level for unrestricted abelian varieties, independent re-proof.
+- `more-groupoids-additions-lemma-lem-b-rd19` — Full rational odd p-torsion and additive reduction imply potential good reduction, independent re-proof.
+- `more-groupoids-additions-proposition-prop-b-rd20` — Wild ramification bounds and the exact minimum for additive curves with rational three-power torsion, independent re-proof.
+- `more-groupoids-additions-theorem-thm-b-rd23` — Exact absolute indices for additive elliptic curves with full nine-torsion, independent re-proof.
+- `more-groupoids-additions-proposition-prop-b-rd25-basechange-obstruction` — Obstruction to obtaining full twenty-seven torsion by ramification-nine base change, independent re-proof.
+- `more-groupoids-additions-theorem-thm-b-rd26-wild` — Sharp wild higher three-power torsion criterion at every semistability defect, independent re-proof.
+- `more-groupoids-additions-lemma-lem-b-rd29-isogeny-tate` — Tate-curve torsion comparison for a cyclic elliptic quotient, independent re-proof.
+- `more-groupoids-additions-proposition-prop-b-rd36` — Tame inertia from discriminant valuations, independent re-proof.
+- `more-groupoids-additions-lemma-lem-b-rd37-patterns` — The five Hesse valuation patterns, computation or formal certificate.
+- `more-groupoids-additions-proposition-prop-b-rd37` — Exclusion of scalar residual comparisons, independent re-proof.
+- `more-groupoids-additions-proposition-prop-b-rd38` — Restrictions on the cyclic-four residual case, independent re-proof.
+- `more-groupoids-additions-proposition-prop-b-rd39` — Restrictions on the cyclic-three residual case, independent re-proof.
+- `more-groupoids-additions-proposition-prop-b-rd40` — Orientation of cyclic-four nine-congruences, independent re-proof.
+- `more-groupoids-additions-lemma-lem-b-rd41-isogeny` — Explicit quotient by a rational subgroup of order three, independent re-proof.
+- `more-groupoids-additions-proposition-prop-b-rd41` — Exclusion of unipotent residual failures at level twenty-seven, independent re-proof.
+- `more-groupoids-additions-lemma-lem-b-rd42-normal` — Cyclic-four normal forms and their cubic good-reduction fields, independent re-proof.
+- `more-groupoids-additions-lemma-lem-b-rd42-reverse` — Reverse nine-congruence identifies the cubic good fields, independent re-proof.
+- `more-groupoids-additions-lemma-lem-b-rd46-discriminant` — Discriminant residue detects the odd special-inertia character, independent re-proof.
+- `more-groupoids-additions-proposition-prop-b-rd46` — Four-torsion detects the character with rational two-torsion, independent re-proof.
+- `more-groupoids-additions-lemma-lem-b-rd47` — Quadratic torsion fields detect cubic special inertia, independent re-proof.
+- `more-groupoids-additions-proposition-prop-b-rd47` — Eight-torsion detects the character with residual image of order two, independent re-proof.
+- `more-groupoids-additions-lemma-lem-b-rd48-models` — Marked eight-congruence square conditions and discriminant normalization, independent re-proof.
+- `more-groupoids-additions-proposition-prop-b-rd48` — Eight-torsion detects the character with residual image of order three, independent re-proof.
+- `more-groupoids-additions-lemma-lem-de-a3-ss-norm` — Explicit supersingular endomorphisms of every positive degree, independent re-proof.
+- `more-groupoids-additions-lemma-lem-de-a3-principal-norm-source` — A principal polarized source with a prescribed norm class, independent re-proof.
+- `more-groupoids-additions-lemma-lem-de-a3-general-polarization-prym` — The induced polarization and connected Prym for a surface divisor, independent re-proof.
+- `more-groupoids-additions-lemma-lem-de-a3-ordinary-polarization-kernel` — The ordinary polarization kernel and its connected isotropic factor, independent re-proof.
+- `more-groupoids-additions-lemma-lem-de-a3-ordinary-etale-norm` — An étale principal norm source for every ordinary polarization, independent re-proof.
+- `more-groupoids-additions-lemma-lem-de-a3-mixed-polarization-blocks` — The integral polarization blocks of a two-rank-one surface, independent re-proof.
+- `more-groupoids-additions-lemma-lem-de-a3-positive-index-descent` — Exact descent through the ordinary étale kernel, independent re-proof.
+- `more-groupoids-additions-lemma-lem-ss-level3-collision-orbits` — The pair and triple collision orbits of the finite kernel, independent re-proof.
+- `more-groupoids-additions-lemma-lem-five-theta-explicit-weil-candidate` — Explicit fifth-order divisor functions and pairings, independent re-proof.
+- `more-groupoids-additions-proposition-prop-five-theta-twenty-self-isogenies-candidate` — Explicit nodal polarized five-self-isogenies, independent re-proof.
+- `more-groupoids-additions-theorem-thm-uniform-f0-five-self-isogeny-nodal-candidate` — A nodal polarized five-self-isogeny on every supersingular Jacobian, independent re-proof.
+- `more-groupoids-additions-lemma-lem-uniform-seven-interpolation-candidate` — Quaternion parameters and exact interpolation, independent re-proof.
+- `more-groupoids-additions-theorem-thm-uniform-seven-nodal-self-isogeny-candidate` — A nodal seven-self-isogeny for every two-rank-zero Jacobian, independent re-proof.
+- `more-groupoids-additions-lemma-lem-nonordinary-mixed-principal-complement-candidate` — The connected principal complement and its degree, independent re-proof.
+- `more-groupoids-additions-theorem-thm-nonordinary-arbitrary-odd-neighbor-candidate` — A nonproduct incoming source for every odd multiplier, independent re-proof.
+- `more-groupoids-additions-theorem-thm-uniform-eleven-nodal-self-isogeny-candidate` — A uniform nodal eleven-self-isogeny, computation or formal certificate.
+- `more-groupoids-additions-lemma-lem-uniform-thirteen-generic-fibres-candidate` — A cubic algebra for the map $3+2g$, computation or formal certificate.
+- `more-groupoids-additions-lemma-lem-uniform-thirteen-exceptional-map-candidate` — A different norm-thirteen map at the exceptional modulus, computation or formal certificate.
+- `more-groupoids-additions-theorem-thm-uniform-thirteen-nodal-self-isogeny-candidate` — A nodal thirteen-self-isogeny on every two-rank-zero Jacobian, computation or formal certificate.
+- `more-groupoids-additions-lemma-lem-principal-theta-addition-perfect` — The addition tensor is nondegenerate, including in characteristic two, targeted proof check.
+- `more-groupoids-additions-lemma-lem-ppav-symmetric-level3-addition-gauge` — A symmetric level-three addition normalization, targeted proof check.
+- `more-groupoids-additions-lemma-lem-de-theta-invariant-divisor-degree` — A theta-invariant divisor has a constrained degree, independent re-proof.
+- `more-groupoids-additions-lemma-lem-de-odd-theta-section-degree` — A scaled divisor bound and the theta weights, independent re-proof.
+- `more-groupoids-additions-lemma-lem-root-elliptic-double-cover-lines` — The explicit globally generated primitive lines, targeted proof check.
+- `more-groupoids-additions-theorem-thm-reduced` — Reduced base with an unrealizable extension triple, targeted proof check.
+- `more-groupoids-additions-proposition-prop-nilpotent` — Nilpotent invariance of realization, targeted proof check.
+- `more-groupoids-additions-proposition-prop-mixed` — An unrealizable mixed-characteristic infinitesimal deformation, targeted proof check.
+- `more-groupoids-additions-lemma-lem-evaluation` — Theta weights and the evaluation rank, targeted proof check.
+- `more-groupoids-additions-lemma-lem-isogeny` — Étale isogenies onto a prescribed elliptic curve, independent re-proof.
+- `more-groupoids-additions-lemma-lem-principal-source` — Étale principal norm sources for odd degree or ordinary surfaces, targeted proof check.
+- `more-groupoids-additions-theorem-thm-no-ordinary-index-zero-ample-class` — Mixed surface with no index-zero ample class, targeted proof check.
+- `more-groupoids-additions-lemma-lem-p10blocks` — , targeted proof check.
+- `more-groupoids-additions-lemma-lem-p10root` — Maximal actual common root, targeted proof check.
+- `more-groupoids-additions-lemma-lem-p10source` — Étale principal source criterion, targeted proof check.
+- `more-groupoids-additions-lemma-lem-mixed-principal-rank-one` — Mixed principal surface of Picard rank one, targeted proof check.
+- `more-groupoids-additions-lemma-lem-alpha-two-theta-descent` — Splitting an alpha-two theta extension, independent re-proof.
+- `more-groupoids-additions-lemma-lem-dichotomy` — Principal theta dichotomy, targeted proof check.
+- `more-groupoids-additions-lemma-lem-elliptic` — Ordinary elliptic curve with specializing two-torsion, targeted proof check.
+- `more-groupoids-additions-theorem-thm-nodes` — , targeted proof check.
+- `more-groupoids-additions-lemma-lem-unibranch` — Extending generic abelian homomorphisms over a geometrically unibranch base, targeted proof check.
+- `more-groupoids-additions-theorem-thm-incoming` — The identity is an incoming source for ordinary cubic-theta monodromy, targeted proof check.
+- `more-groupoids-additions-lemma-lem-hecke-saturation` — Uniform open Hecke saturation, independent re-proof.
+- `more-groupoids-additions-lemma-lem-explicit-lines` — , targeted proof check.
+- `more-groupoids-additions-lemma-lem-ordinary-etale-faithful` — Faithful étale Tate action on an ordinary abelian variety, independent re-proof.
+- `more-groupoids-additions-lemma-lem-hesse-full-three` — A Hesse equation with rational three-torsion, independent re-proof.
+- `more-groupoids-additions-lemma-lem-exact3-resolvent` — An exact cubic discriminant covariant from three-torsion, targeted proof check.
+- `more-groupoids-additions-lemma-lem-elliptic-constant-section` — An elliptic degeneration with constant line section, targeted proof check.
+- `etale-lemma-surjective-monomorphism-tests` — Artinian and complete discrete valuation tests for a surjective monomorphism, targeted proof check.
+- `etale-lemma-etale-analytification-local-isomorphism` — Étaleness and local analytic isomorphisms over the complex numbers, targeted proof check.
+- `etale-additions-lemma-a-etale-finitefibres-qc` — Quasi-compactness from finite fibres over a topologically Noetherian base, targeted proof check.
+- `etale-additions-theorem-thm-ff-binary` — Binary sparse equations for finite étale witness schemes, computation or formal certificate.
+- `etale-additions-theorem-thm-ff-unit` — A fixed-characteristic sparse counting scheme with invertible multiplicity, computation or formal certificate.
+- `chow-additions-lemma-b-num-basechange` — Numerical equivalence after an arbitrary extension of fields, targeted proof check.
+- `chow-additions-theorem-b-tau` — A rank-2874 lattice of numerically trivial cycles modulo algebraic equivalence, targeted proof check.
+- `chow-additions-lemma-b-trace` — Mumford trace forms on two pointwise equivalent families, targeted proof check.
+- `chow-additions-theorem-b-square` — An explicit infinite-order Albanese-kernel cycle on an elliptic square, targeted proof check.
+- `chow-additions-proposition-b-alb-kernel` — Exterior products describe the Albanese kernel on a product of two curves, targeted proof check.
+- `chow-additions-proposition-b-regular-pullback` — A rational operational lift of cycles on a regular target, targeted proof check.
+- `chow-additions-lemma-b-subject25` — The two negative answers to Grothendieck’s surface cycle questions, targeted proof check.
+- `chow-additions-proposition-dp16` — The exact denominators in the rational total-Chern expansion, targeted proof check.
+- `chow-additions-theorem-thm-b1c` — A fixed pair of disjoint lines on a generic quintic, targeted proof check.
+- `chow-additions-lemma-lem-b2-mumford` — Generic rational equivalence of two families and their induced two-forms, targeted proof check.
+- `chow-additions-proposition-prop-b2-kernel` — Squares span the rational Albanese kernel of the specified elliptic square, targeted proof check.
+- `chow-additions-proposition-sa23-d-16` — Codimension grading of cycles on a Noetherian scheme, targeted proof check.
+- `chow-additions-proposition-prop-chow-gamma` — Chow classes, Adams operations and the integral gamma filtration of a cubic verifier, targeted proof check.
+- `chow-additions-theorem-thm-arithmetic` — Lifting a bounded cycle relation from a certified prime, targeted proof check.
+- `chow-additions-lemma-cor-escape` — A computable escape bound for the degree of cycle representatives, targeted proof check.
+- `chow-additions-theorem-p0` — Cycle degree bounds the clearing multiplier, targeted proof check.
+- `chow-additions-theorem-r21` — Closed complexity loci and uniform boundedness, targeted proof check.
+- `chow-additions-theorem-r22` — Tensor-compatible Hecke orbits and bounded complexity, targeted proof check.
+- `chow-additions-theorem-r23` — The CM complexity dichotomy, targeted proof check.
+- `chow-additions-proposition-p2` — Graph seeds and their precise Hecke transport growth, targeted proof check.
+- `chow-additions-theorem-p3` — Bounded effective seeds give bounded division, targeted proof check.
+- `chow-additions-proposition-p2b` — Integral divisor-product bases for the Weil lattice, targeted proof check.
+- `chow-additions-lemma-m1` — Uniform bounded division on abelian fourfold families, targeted proof check.
+- `chow-additions-proposition-m2` — Integral multiples of twisted characteristic classes, targeted proof check.
+- `chow-additions-proposition-m4` — A fixed twisted-sheaf multiplier globalizes, targeted proof check.
+- `chow-additions-proposition-m8` — Effective representatives of the third Chern class, targeted proof check.
+- `chow-additions-proposition-m9` — A concrete effective sixfold seed degree, targeted proof check.
+- `chow-additions-lemma-m10a` — Transfer to principally polarized split sixfolds, targeted proof check.
+- `chow-additions-proposition-m10b` — Sixfold multipliers and degree bounds, targeted proof check.
+- `chow-additions-theorem-m10` — Explicit cycles for split Weil fourfolds, targeted proof check.
+- `chow-additions-theorem-p4` — Uniform bounded division on the split eightfold family, targeted proof check.
+- `chow-additions-proposition-sq4` — Integral determinant cycles on curve powers, targeted proof check.
+- `chow-additions-proposition-sq5` — Supplier cycles and invariant correspondences, targeted proof check.
+- `chow-additions-proposition-sq6` — Effective four-cycles from supplier correspondences, targeted proof check.
+- `chow-additions-proposition-sq8` — Integral Weil projection with an explicit degree cost, targeted proof check.
+- `chow-additions-theorem-sq9` — Uniform complexity cap for split Weil eightfolds, targeted proof check.
+- `chow-additions-proposition-a1` — Equidistribution and bounded cycle complexity, targeted proof check.
+- `chow-additions-theorem-c44-f03` — Completion and the kernel of the Fermat Abel–Jacobi map, independent re-proof.
+- `chow-additions-proposition-c44-f04` — A bounded-denominator criterion for Abel–Jacobi injectivity, independent re-proof.
+- `chow-additions-proposition-c44-f06` — The Fermat-projector family component on a product with a curve, independent re-proof.
+- `chow-additions-proposition-c44-f07` — Étale motivic descent and the finite-generation criterion, independent re-proof.
+- `chow-additions-proposition-c44-f15` — Generation of the family group by resolved image divisors, independent re-proof.
+- `chow-additions-proposition-c44-f16` — Reduction to ample surfaces of excess irregularity, independent re-proof.
+- `chow-additions-proposition-c44-f27` — Boundary-curve tests on the excess Picard quotient, independent re-proof.
+- `chow-additions-proposition-c44-f25` — The five-primary integral Chow descent defect, independent re-proof.
+- `chow-additions-proposition-c44-f22` — Connected Picard restriction to an ample divisor, independent re-proof.
+- `chow-additions-proposition-c44-f20` — Albanese and Picard data of an ample surface resolution, independent re-proof.
+- `chow-additions-proposition-c44-f19` — Projected families on product-of-curves surfaces, independent re-proof.
+- `chow-additions-proposition-prop-semireg-k-projector` — An integral projector onto one Chern component, independent re-proof.
+- `chow-additions-proposition-prop-semireg-perry-bounded-division` — An equivariant perfect-complex criterion for bounded division, independent re-proof.
+- `chow-additions-proposition-prop-semireg-kclass-bundle-realization` — A vector-bundle realization after adding a polarization exponential, independent re-proof.
+- `chow-additions-proposition-prop-semireg-tensor-determinant` — Tensor–determinant descent and a uniform signed-cycle bound, independent re-proof.
+- `chow-additions-theorem-thm-semireg-rm-integral-obstruction` — Integral lattice obstructions for balanced real multiplication, independent re-proof.
+- `chow-additions-theorem-thm-semireg-rm-two-adic-obstruction` — Two-adic integrality of balanced real-multiplication characters, independent re-proof.
+- `chow-additions-theorem-thm-semireg-odd-ramification` — Odd ramification obstruction for balanced characters, independent re-proof.
+- `chow-additions-theorem-thm-semireg-rm-exact-denominator` — Exact denominator of the balanced class, independent re-proof.
+- `chow-additions-theorem-w04` — Exact cycle complexity of the graph Weil projection, computation or formal certificate.
+- `chow-additions-proposition-r10` — Bounded detection gives integral classes spanning the Weil plane, independent re-proof.
+- `chow-additions-proposition-prop-r20` — A dense bounded detector in the principal Eisenstein Weil sixfold component, independent re-proof.
+- `chow-additions-proposition-r13b` — Closed loci for bounded cycle complexity, independent re-proof.
+- `chow-additions-proposition-prop-p07` — A six-surface Weil-class certificate, independent re-proof.
+- `chow-additions-theorem-thm-r31` — A finite local criterion for algebraicity, independent re-proof.
+- `chow-additions-theorem-thm-r40` — Computing a local cycle minimum from intersection numbers, independent re-proof.
+- `chow-additions-theorem-r11` — An explicit extraction bound on a Weil plane, independent re-proof.
+- `chow-additions-lemma-cor-r45` — Computing generic and exceptional local cycle minima, independent re-proof.
+- `chow-additions-theorem-r13c` — A uniform family bound from pointwise algebraicity, independent re-proof.
+- `chow-additions-theorem-thm-r21` — A uniform cycle bound for Eisenstein Weil sixfolds, independent re-proof.
+- `chow-additions-proposition-w02` — Replacing low-degree surfaces by abelian surfaces, independent re-proof.
+- `chow-additions-theorem-r12` — An explicit detecting-degree bound on the Eisenstein component, independent re-proof.
+- `chow-additions-theorem-v03` — Exact complexity of the primitive graph class, independent re-proof.
+- `chow-additions-theorem-thm-p09` — Exact complexity of the doubled graph class, independent re-proof.
+- `chow-additions-theorem-thm-r43` — Computing a minimum from an explicit Betti marking, independent re-proof.
+- `chow-additions-lemma-cor-cm-certificate` — Degree bounds for a transported CM representative, independent re-proof.
+- `chow-additions-theorem-b02` — Bounded specialization and generic representability, independent re-proof.
+- `chow-additions-lemma-cor-r41` — A finite description of the local minimum function, independent re-proof.
+- `chow-additions-proposition-prop-cm-noncanonical` — Scaling ambiguity in CM transport, independent re-proof.
+- `chow-additions-theorem-b03` — Eventual constancy and cofinite divergence of local minima, independent re-proof.
+- `chow-additions-theorem-thm-p13` — Exact complexity sixteen at every geometric good reduction, computation or formal certificate.
+- `chow-additions-proposition-v04` — Unbounded complexity with fixed self-intersection, independent re-proof.
+- `chow-additions-proposition-b04` — A one-prime certificate outside a fixed bad integer, independent re-proof.
+- `chow-additions-proposition-prop-t9-constant` — Constant exact transport costs on the fixed Eisenstein product, independent re-proof.
+- `chow-additions-lemma-cor-p12` — Exact polarization scaling of the graph-class complexity, independent re-proof.
+- `chow-additions-proposition-prop-r23` — A fourfold-to-sixfold Weil-class construction with controlled contraction, independent re-proof.
+- `chow-additions-proposition-b05` — Descent of effective representatives without increasing complexity, independent re-proof.
+- `chow-additions-theorem-v06` — Exact primitive-class complexity at every geometric good reduction, computation or formal certificate.
+- `chow-additions-theorem-thm-r24` — An explicit uniform complexity bound for Eisenstein Weil fourfolds, independent re-proof.
+- `chow-additions-theorem-thm-range` — Universal range modulo algebraic equivalence, independent re-proof.
+- `chow-additions-lemma-lem-torsion` — Bloch torsion classes of Albanese-kernel correspondences, independent re-proof.
+- `chow-additions-theorem-sf-03` — Effective detector degree for Gaussian Prym sixfolds, independent re-proof.
+- `chow-additions-proposition-sf-04` — Detector transfer through a fixed polarization isometry, independent re-proof.
+- `chow-additions-proposition-sf-05` — The two Gaussian principal polarization types, independent re-proof.
+- `chow-additions-theorem-sf-06` — An explicit Gaussian sixfold division bound, independent re-proof.
+- `chow-additions-theorem-sf-07` — An explicit Eisenstein sixfold division bound, independent re-proof.
+- `chow-additions-proposition-sf-04a` — An explicit Gaussian lattice denominator, independent re-proof.
+- `chow-additions-theorem-hd-e6` — An effective detector bound for integral Eisenstein sixfold data, independent re-proof.
+- `chow-additions-proposition-hd-comp` — Effective contraction from a higher-dimensional split Weil bound, independent re-proof.
+- `chow-additions-theorem-hd-cm6` — An explicit detector bound for split maximal-order Weil sixfolds, independent re-proof.
+- `chow-additions-proposition-hd-u` — An explicit integral projector and quadratic Weil division bound, independent re-proof.
+- `chow-additions-proposition-hd-g06` — Principal Gaussian lattices and uniform detector degrees, independent re-proof.
+- `chow-additions-lemma-hd-comp4` — Fourfold detector bounds for arbitrary polarization types, independent re-proof.
+- `chow-additions-lemma-hd-u6` — Explicit split-sixfold and compensated division bounds, independent re-proof.
+- `chow-additions-lemma-hd-cm4` — Fourfold CM detector bounds by compensation, independent re-proof.
+- `chow-additions-lemma-hd-e6b` — Eisenstein sixfold detectors for a fixed nonmaximal order, independent re-proof.
+- `chow-additions-lemma-hd-g04a` — An effective supplier surface detects after projection, independent re-proof.
+- `chow-additions-theorem-hd-g04` — An explicit detector bound on the Gaussian principal Prym component, independent re-proof.
+- `chow-additions-theorem-hd-wq` — Quadratic division bounds from fixed quadratic multiplication, independent re-proof.
+- `chow-additions-theorem-hd-g05` — An integral Gaussian fourfold division constant, computation or formal certificate.
+- `chow-additions-proposition-jac-p04` — A primitive class whose restriction is homologically but not algebraically trivial, independent re-proof.
+- `chow-additions-proposition-jac-p05` — Numerical and algebraic equivalence differ on a complex CM threefold, independent re-proof.
+- `chow-additions-lemma-jac-p06` — Algebraically trivial cycles over an algebraic closure of a finite field, independent re-proof.
+- `chow-additions-lemma-h9-spread` — Spreading homological triviality into algebraic equivalence, independent re-proof.
+- `chow-additions-lemma-ar-21a` — Representing a positive correction to a one-cycle by an integral curve, targeted proof check.
+- `chow-additions-proposition-jac-p12` — The codimension-two tautological subgroup of the Fermat Jacobian, targeted proof check.
+- `chow-additions-proposition-jac-p13` — The Fermat complement is the invariant Chow motive, targeted proof check.
+- `chow-additions-proposition-jac-p14` — The determinant action on the Fermat complementary motive, targeted proof check.
+- `chow-additions-proposition-jac-p17` — Rational descent and orthogonality for the two Fermat models, targeted proof check.
+- `chow-additions-proposition-jac-p18` — An algebraically trivial complementary class forces a cycle on a fourfold, targeted proof check.
+- `chow-additions-lemma-ar20a` — Off-diagonal Chow–Künneth groups vanish over a finite field, independent re-proof.
+- `chow-additions-lemma-ar20b` — All good finite-place specializations of the Fermat complementary group vanish, targeted proof check.
+- `chow-additions-lemma-cor-fixed-catalog` — A limitation of a fixed collection of cycles, targeted proof check.
+- `chow-additions-lemma-lem-surface-stabilizer` — Surface classes with a positive-dimensional translation stabilizer, independent re-proof.
+- `chow-additions-proposition-prop-quadric-gate` — What a quadric eightfold would give, independent re-proof.
+- `chow-additions-proposition-prop-sixteen-line-character` — A pure sixteen-term character, computation or formal certificate.
+- `chow-additions-theorem-thm-mumford-cubic` — A cubic bound for the cost of a prescribed exceptional class, targeted proof check.
+- `chow-additions-lemma-lem-mumford-cost` — Linear cost for fixed Mumford correspondences and bilinear composition, targeted proof check.
+- `chow-additions-lemma-cor-mumford-family` — Bounded detectors along a Mumford Shimura curve, targeted proof check.
+- `chow-additions-lemma-lem-rational-base-fiber-product` — A rational intermediate surface kills transcendental cohomology, independent re-proof.
+- `chow-additions-proposition-prop-lift` — Lifting a cycle equation of fixed numerator degrees from one good prime, targeted proof check.
+- `chow-additions-proposition-prop-spread` — Spreading a fixed signed representative over the good places, targeted proof check.
+- `chow-additions-theorem-thm-ghosts` — Eventual agreement of minimal degrees at good reduction, targeted proof check.
+- `chow-additions-proposition-prop-gaussian-extraction` — A Gaussian fourfold extraction bound of 61,440, computation or formal certificate.
+- `chow-additions-theorem-thm-principal-quotient` — Principal hyperbolic quotients of split Weil varieties, independent re-proof.
+- `chow-additions-lemma-principal-cor-even-saturation` — Principal hyperbolic quotients for even saturated lattices, targeted proof check.
+- `chow-additions-theorem-thm-all-determinant-fourfolds` — Detector bounds for all Gaussian and Eisenstein Weil fourfolds, targeted proof check.
+- `chow-additions-theorem-thm-gaussian-volume-bound` — A polarization-volume bound on Gaussian sixfolds of determinant class −3, targeted proof check.
+- `chow-additions-proposition-prop-complete-intersections` — The least linear-system degree yielding a detecting component, independent re-proof.
+- `chow-additions-proposition-sn-12` — A simple CM fourfold with classes beyond divisor products, targeted proof check.
+- `chow-additions-proposition-prop-b-surface-supported-ch2` — Universal surface support forces codimension-two Chow injectivity, targeted proof check.
+- `chow-additions-lemma-cor-b-uniruled-threefold` — Ordinary Chow equality for geometrically uniruled threefolds, independent re-proof.
+- `intersection-additions-proposition-prop-degree-certificate` — Incidence degree and the Baily–Borel comparison, targeted proof check.
+- `intersection-additions-proposition-prop-bezout-degree` — An incidence degree bound from equation degrees, targeted proof check.
+- `intersection-additions-proposition-a3` — Effective-degree and saturation counterexamples, targeted proof check.
+- `intersection-additions-theorem-thm-product-axis` — Primitive intersection matrix of parallel fibers on a product axis, computation or formal certificate.
+- `intersection-additions-theorem-c44-a09` — A grid of product curves, targeted proof check.
+- `intersection-additions-proposition-c44-algebraic-bezout` — An algebraic Bézout estimate on abelian varieties, targeted proof check.
+- `intersection-additions-proposition-c44-w12` — A sharp algebraic complementary-cycle estimate, targeted proof check.
+- `intersection-additions-proposition-c15` — The sign of the primitive intersection form, targeted proof check.
+- `intersection-additions-proposition-prop-cm-pullback` — Translation pullback degree bounds, targeted proof check.
+- `intersection-additions-proposition-c31` — Graph entries under degree fourteen, targeted proof check.
+- `intersection-additions-proposition-prop-p14` — A supersingular graph violates the unrestricted period inequality, computation or formal certificate.
+- `intersection-additions-lemma-lem-degrees` — Degrees and polarization type of the product-surface cycles, targeted proof check.
+- `intersection-additions-proposition-prop-transport` — The degree of a transported support, targeted proof check.
+- `intersection-additions-lemma-lem-de-three-section-divisor-degree` — Three sections force a degree-six intersection, targeted proof check.
+- `intersection-additions-lemma-lem-positive` — A positive Poincaré pairing bounds both cycle numerators, targeted proof check.
+- `intersection-additions-lemma-lem-weil-norm` — The Weil norm and the degree of an effective cycle, targeted proof check.
+- `intersection-additions-lemma-lem-divisor` — A section-count intersection bound, targeted proof check.
+- `intersection-additions-lemma-lem-ample-positive-square` — Positive-square ampleness on an abelian surface, targeted proof check.
+- `intersection-additions-lemma-lem-divisor-2` — Three sections force an intersection bound, targeted proof check.
+- `intersection-additions-lemma-lem-surface-projection-double-point` — The surface projection inequality, targeted proof check.
+- `pic-remark-picard-stack-presheaf-sheaf` — From the Picard stack to the relative Picard sheaf, targeted proof check.
+- `pic-additions-proposition-b-picard-double-fibre` — A regular double-fibre genus-one family with nonschematic Picard identity component, targeted proof check.
+- `pic-additions-theorem-geo-kj` — The relative theorem of the square with its base factor, targeted proof check.
+- `pic-additions-lemma-d-fixed` — The fixed Jacobian part and rational-point quotient, targeted proof check.
+- `pic-additions-theorem-d-rank` — Pencil Jacobian rank with reducible-fibre correction, targeted proof check.
+- `pic-additions-proposition-d-reducible-counterexample` — A reducible Lefschetz pencil violating the uncorrected rank formula, targeted proof check.
+- `pic-additions-proposition-h0a2-1-36` — Properness of normal Picard identity and torsion components, targeted proof check.
+- `pic-additions-proposition-h0a2-1-37` — Finite curve families detect Picard-tau by a closed immersion, targeted proof check.
+- `pic-additions-theorem-thm-maximal-odd-affine` — Maximal affine families of odd theta characteristics, targeted proof check.
+- `pic-additions-lemma-cor-odd-theta-cover` — Affine covering number of odd theta characteristics, targeted proof check.
+- `pic-additions-proposition-prop-quintic-five-isogeny` — The integral quintic isogeny, targeted proof check.
+- `pic-additions-lemma-lem-septic-seven-isogeny` — The integral septic isogeny, targeted proof check.
+- `pic-additions-lemma-lem-eleven-integral-isogeny` — An integral decomposition at eleven, targeted proof check.
+- `pic-additions-lemma-lem-ff3-exact-cusp-order` — Exact order of a coordinate-point difference, targeted proof check.
+- `pic-additions-proposition-prop-isogeny` — The rational isogeny of the quintic Jacobian, targeted proof check.
+- `pic-additions-theorem-kt-rm-frob-avoid` — Real multiplication with prescribed Frobenius and theta avoidance, targeted proof check.
+- `pic-additions-proposition-kt-rm-theta-stabilizer` — Real multiplications preserving a translate of the theta curve, targeted proof check.
+- `pic-additions-proposition-sf-01` — Coefficient fields of cyclic sixfold factors over genus-four curves, targeted proof check.
+- `pic-additions-proposition-hd-g01` — The full two-torsion Prym polarization kernel, targeted proof check.
+- `pic-additions-proposition-hd-g03` — The degree and dimension of the canonical norm fibre, targeted proof check.
+- `pic-additions-lemma-jac-p00` — Rational descent of the incidence Picard variety, targeted proof check.
+- `pic-additions-lemma-jac-p01` — Odd cohomology detects maps on incidence Picard varieties, targeted proof check.
+- `pic-additions-theorem-jac-p02` — Restriction and fixed trace for incidence Picard varieties, targeted proof check.
+- `pic-additions-proposition-jac-p03` — Indefinite uncorrected incidence on an abelian threefold, targeted proof check.
+- `pic-additions-lemma-lem-primitive-summand` — The primitive incidence summand and its symmetric correspondence, targeted proof check.
+- `pic-additions-theorem-thm-t4` — The signed primitive incidence divisor is ample, targeted proof check.
+- `pic-additions-lemma-jac-t4-5` — Descent of the signed primitive polarization, targeted proof check.
+- `pic-additions-theorem-thm-t44` — Primitive incidence and the universal representative on an abelian threefold, targeted proof check.
+- `pic-additions-theorem-h9-t6a` — Polarizations on the variable part of a Lefschetz pencil, targeted proof check.
+- `pic-additions-proposition-jac-p08` — Hyperplane restriction and the trace on complete intersections and products, targeted proof check.
+- `pic-additions-theorem-h11-n` — Generic affineness of Picard pullback for normal families over curves, targeted proof check.
+- `pic-additions-theorem-h11-g` — Generic affineness of Picard pullback over a one-dimensional base, targeted proof check.
+- `pic-additions-lemma-cor-picard-schematic-abelian-torsor` — The full Picard scheme of a schematic abelian torsor, targeted proof check.
+- `pic-additions-lemma-lem-projective-picard-class-torsor` — Projectivity of a relative Picard-class torsor, targeted proof check.
+- `pic-additions-theorem-b-b2-regular-model-stabilization` — Picard stabilization above a regular model, targeted proof check.
+- `pic-additions-lemma-corollary-0de9e378` — Picard stabilization in dimension at most three, targeted proof check.
+- `weil-additions-theorem-b-charzero` — Numerical and étale homological equivalence for characteristic-zero fourfolds, independent re-proof.
+- `weil-additions-proposition-b-ancona-scope` — Numerical positivity alone does not imply all-primes homological comparison, independent re-proof.
+- `weil-additions-theorem-b-criterion` — The exact primitive-positivity criterion and transfer from abelian fourfolds, independent re-proof.
+- `weil-additions-lemma-b-subject24` — The tau-equivalence counterexample and fourfold comparison classes, independent re-proof.
+- `weil-additions-proposition-b1b-correspondence` — Transfer of numerical–homological equality by correspondences, independent re-proof.
+- `weil-additions-theorem-thm-b1a-betti` — Numerical and Betti equivalence on complex fourfolds, independent re-proof.
+- `weil-additions-lemma-b1b-blowup` — Blow-up invariance of codimension-two comparison on fourfolds, independent re-proof.
+- `weil-additions-theorem-b1b-fermat` — Numerical and homological equivalence on Fermat cubic fourfolds, computation or formal certificate.
+- `weil-additions-proposition-prop-b1b-criterion` — A positivity criterion for codimension-two comparison, independent re-proof.
+- `weil-additions-proposition-prop-b1b-scope` — Specialization and generically finite transfer of comparison, independent re-proof.
+- `weil-additions-proposition-prop-central-cm` — The least central Frobenius exponent, independent re-proof.
+- `weil-additions-proposition-prop-central` — Central descent over a split imaginary quadratic center, independent re-proof.
+- `weil-additions-lemma-lem-retractions` — Generically finite retractions and codimension-two blowups, independent re-proof.
+- `weil-additions-lemma-lem-chow-descent` — Descent of abelian-type retractions over finite fields, independent re-proof.
+- `weil-additions-proposition-prop-kummer` — Kummer motives, Tate cycles and formal Brauer heights, independent re-proof.
+- `weil-additions-proposition-prop-cubic-join` — Motives and Tate cycles of split cubic fourfolds, independent re-proof.
+- `weil-additions-theorem-thm-mixed-condition` — A mixed cycle criterion for realizing a target, independent re-proof.
+- `weil-additions-proposition-prop-ordinary-packet` — An abelian realization of an ordinary Frobenius packet, independent re-proof.
+- `weil-additions-proposition-prop-ordinary-target` — The abelian target for ordinary K3 surfaces and cubic fourfolds, independent re-proof.
+- `weil-additions-proposition-prop-finite-test` — A finite polynomial test for geometric isogeny, independent re-proof.
+- `weil-additions-proposition-h0a2-1-112` — Coherent Frobenius comparison and a zeta-ratio congruence, independent re-proof.
+- `weil-additions-theorem-p4c2` — Weight zero of the link and compact-support/top-weight comparison, independent re-proof.
+- `weil-additions-lemma-lem-projector` — An algebraic projector onto the Weil plane, independent re-proof.
+- `weil-additions-lemma-lem-balanced-splitting-field` — The balanced full and adjoint torus splitting fields, independent re-proof.
+- `weil-additions-proposition-prop-no-abelian-weyl` — Degrees of relative-Weyl torus splitting fields, independent re-proof.
+- `weil-additions-lemma-lem-weyl-cm-field` — The CM field at a full relative-Weyl point, independent re-proof.
+- `weil-additions-theorem-thm-weyl-ordinary-rigidity` — Ordinary simplicity and the splitting-field bound, independent re-proof.
+- `weil-additions-lemma-cor-weyl-fixed-ordinary-seed` — A fixed ordinary seed fixes the splitting field, independent re-proof.
+- `weil-additions-proposition-prop-base-cycle-restriction` — The fibre restriction, independent re-proof.
+- `weil-additions-proposition-r24e` — Order-stable subvarieties have zero Weil projection, independent re-proof.
+- `weil-additions-proposition-p1` — An explicit integral Weil projector, computation or formal certificate.
+- `weil-additions-proposition-sq2` — A common integral projector denominator, independent re-proof.
+- `weil-additions-proposition-p5` — Tate splitting of the Weil homological motive, independent re-proof.
+- `weil-additions-theorem-c44-a08` — Positive-spectrum transfer along an extending correspondence, independent re-proof.
+- `weil-additions-lemma-c44-a08a` — A sufficient correspondence condition for a fixed axis, independent re-proof.
+- `weil-additions-proposition-c44-a12` — Even orthogonal complement and closed-point selection, independent re-proof.
+- `weil-additions-lemma-c44-a12a` — Application to a family of axes, independent re-proof.
+- `weil-additions-theorem-c44-a13` — Closed rank-one axes in a supersingular abelian sixfold, independent re-proof.
+- `weil-additions-theorem-c44-a13b` — Closed axes with a prescribed odd-rank kernel, independent re-proof.
+- `weil-additions-theorem-c44-a15` — A positive span and one potential Tate direction, independent re-proof.
+- `weil-additions-lemma-c44-a15a` — The simple rank-one gate, independent re-proof.
+- `weil-additions-lemma-c44-a18a` — Closed axes through arbitrary smooth centres, independent re-proof.
+- `weil-additions-proposition-c44-a18b` — Realization independence after one potential Tate direction, independent re-proof.
+- `weil-additions-theorem-c44-a19` — The orthogonal block criterion, independent re-proof.
+- `weil-additions-lemma-c44-a19a` — A tame elementary two-group criterion, independent re-proof.
+- `weil-additions-lemma-c44-a19b` — Finite-group matrix idempotents, independent re-proof.
+- `weil-additions-lemma-c44-a21a` — Actual closed axes with three residual Tate directions, independent re-proof.
+- `weil-additions-lemma-c44-a18d` — A common kernel for finite-group blocks, independent re-proof.
+- `weil-additions-theorem-c44-a23` — Higher-dimensional symmetry-separated axis signs, independent re-proof.
+- `weil-additions-theorem-c44-a24` — One residual direction over a totally real field, independent re-proof.
+- `weil-additions-lemma-c44-a24a` — The polynomial hypothesis from a finite symmetry algebra, independent re-proof.
+- `weil-additions-theorem-c44-a25` — An actual totally real coefficient-field application, computation or formal certificate.
+- `weil-additions-theorem-c44-a26` — Dihedral axes with unbounded residual potential rank, independent re-proof.
+- `weil-additions-proposition-c44-a32` — The Hodge Lie algebra obstruction, independent re-proof.
+- `weil-additions-proposition-c44-a33b` — The remaining global test, independent re-proof.
+- `weil-additions-proposition-c44-a31c` — Three diagnostics for rational class transfer, computation or formal certificate.
+- `weil-additions-theorem-c44-a34` — Quaternion control of the algebraic Tate form, independent re-proof.
+- `weil-additions-lemma-c44-a34a` — An actual axis criterion with two residual Tate dimensions, independent re-proof.
+- `weil-additions-theorem-c44-a35` — Genuine Lefschetz axes with two residual directions, independent re-proof.
+- `weil-additions-theorem-c44-a36` — A special-fibre non-Tate correspondence suffices, independent re-proof.
+- `weil-additions-lemma-c44-a36a` — Whole-variable actual-axis form, independent re-proof.
+- `weil-additions-proposition-c44-a36b` — No automatic quaternion action, independent re-proof.
+- `weil-additions-theorem-c44-a37` — The split-prime quaternion comparison, independent re-proof.
+- `weil-additions-lemma-c44-a37a` — Split-prime actual-axis criterion, independent re-proof.
+- `weil-additions-theorem-c44-a38` — Split-prime axes with a positive three-dimensional span, independent re-proof.
+- `weil-additions-lemma-c44-a39a` — The characteristic-three sign criterion, independent re-proof.
+- `weil-additions-theorem-c44-a40` — Free cyclic axes in characteristic three, independent re-proof.
+- `weil-additions-theorem-c44-a41a` — The dyadic quaternion signature congruence, independent re-proof.
+- `weil-additions-lemma-c44-a41b` — A full-middle cyclic block on an actual axis, independent re-proof.
+- `weil-additions-theorem-c44-a42` — A characteristic-two family, independent re-proof.
+- `weil-additions-proposition-c44-a42a` — Six prescribed classes in characteristic two, independent re-proof.
+- `weil-additions-lemma-c44-a42b` — The full original-pencil height, independent re-proof.
+- `weil-additions-theorem-c44-a36c` — An actual quaternion complement, independent re-proof.
+- `weil-additions-proposition-c44-a17` — Determinant parity for a fully algebraic Tate block, independent re-proof.
+- `weil-additions-lemma-c44-a16a` — Closed supersingular axes with positive spans of arbitrary rank, independent re-proof.
+- `weil-additions-proposition-prop-old-axis-cover` — The old and new parts after covering a Lefschetz pencil, independent re-proof.
+- `weil-additions-theorem-thm-maroni` — The variable kernel on nonextremal Maroni strata, independent re-proof.
+- `weil-additions-theorem-thm-as-strata` — The variable kernel on Artin–Schreier strata, independent re-proof.
+- `weil-additions-theorem-thm-extremal-maroni` — The extremal Maroni stratum, independent re-proof.
+- `weil-additions-theorem-c44-c05` — Generic variable-kernel vanishing on every conductor stratum, independent re-proof.
+- `weil-additions-proposition-c44-f01` — An integral projector on the Fermat-quartic Jacobian, independent re-proof.
+- `weil-additions-lemma-c44-f15-identity` — Vanishing of the projected divisor correspondence, independent re-proof.
+- `weil-additions-theorem-c44-a28` — A product-polarized nonabelian family, independent re-proof.
+- `weil-additions-lemma-c44-a28a` — The corrected scan-050 conditions on this family, independent re-proof.
+- `weil-additions-lemma-c44-a28b` — Tate classes on a selected axis and its square, independent re-proof.
+- `weil-additions-theorem-c44-a30` — One dense family with all-power positivity, independent re-proof.
+- `weil-additions-lemma-c44-a30a` — All ample classes on a selected fourfold axis, independent re-proof.
+- `weil-additions-proposition-c44-f17` — A universal excess-Picard family class, independent re-proof.
+- `weil-additions-proposition-c44-f18` — The residual Chow component in the Fermat tensor product, independent re-proof.
+- `weil-additions-proposition-c44-f08` — Relative Fermat factors from powers of curves, independent re-proof.
+- `weil-additions-lemma-c44-f09` — Primitive relative projectors on Fermat hypersurfaces, independent re-proof.
+- `weil-additions-lemma-c44-f10` — Fermat positivity under the stated abelian input, independent re-proof.
+- `weil-additions-proposition-c44-weil-gram` — Integral Gram matrix of two detecting Weil classes, independent re-proof.
+- `weil-additions-theorem-c44-weil-quadratic` — A quadratic bound on Weil-cycle division, independent re-proof.
+- `weil-additions-proposition-c44-w04` — Finite Frobenius action on a balanced Weil plane, independent re-proof.
+- `weil-additions-theorem-c44-finite-cover-polarization` — Incidence positivity under a finite abelian cover, independent re-proof.
+- `weil-additions-proposition-c44-w07` — Fixed and variable incidence factors on a complete intersection, independent re-proof.
+- `weil-additions-theorem-c44-no-incidence-jump` — Specialization of the inherited incidence polarization, independent re-proof.
+- `weil-additions-proposition-c44-w09` — Conditional incidence positivity for geometric abelian type, independent re-proof.
+- `weil-additions-proposition-c44-s01` — Positive signs on supersingular even Fermat hypersurfaces, independent re-proof.
+- `weil-additions-theorem-c44-fermat-square-primitive` — The primitive form on a supersingular Fermat square, independent re-proof.
+- `weil-additions-theorem-c44-w10` — A relative criterion for the actual incidence polarization, independent re-proof.
+- `weil-additions-lemma-c44-w11` — Odd Fermat varieties and their product families, independent re-proof.
+- `weil-additions-theorem-c44-w13` — Refined Gram and division constants, independent re-proof.
+- `weil-additions-theorem-thm-final-th5` — Intersection heights and the axis of a Lefschetz pencil, independent re-proof.
+- `weil-additions-proposition-r13a` — Finite monodromy of Eisenstein Weil classes, independent re-proof.
+- `weil-additions-lemma-v01` — Integrality and primitiveness of the half graph difference, independent re-proof.
+- `weil-additions-proposition-prop-p06` — The Eisenstein Weil projector, independent re-proof.
+- `weil-additions-proposition-prop-v07` — The saturated integral Weil lattice of the fixed product, independent re-proof.
+- `weil-additions-theorem-thm-alb` — Albanese equivalence in positive characteristic, independent re-proof.
+- `weil-additions-lemma-lem-induction` — Concentrating an infinite Griffiths group by blow-ups, independent re-proof.
+- `weil-additions-lemma-lem-scalar` — Integral Jacobian factorization from a curve class, independent re-proof.
+- `weil-additions-lemma-lem-prym` — Twice the minimal curve class in dimension at most five, independent re-proof.
+- `weil-additions-lemma-lem-six` — Six times the minimal curve class on a sixfold, independent re-proof.
+- `weil-additions-proposition-hd-pd-01` — Signed determinant transfer to the inducing quotient curve, independent re-proof.
+- `weil-additions-proposition-sf-02` — Split Hermitian homology for quadratic cyclic constituents, independent re-proof.
+- `weil-additions-proposition-sf-cm02` — Invariant even classes on Weil sixfolds, independent re-proof.
+- `weil-additions-theorem-hd-fs1` — Cyclic determinant supply from the inertia exponent, independent re-proof.
+- `weil-additions-theorem-hd-fs2` — Finite-group determinant transfer from one Fermat Jacobian, independent re-proof.
+- `weil-additions-theorem-jac-p15` — Rational and numerical equivalence for finite-field motives of abelian type, independent re-proof.
+- `weil-additions-theorem-jac-p16` — Lefschetz lowering for varieties with geometric motives of abelian type, targeted proof check.
+- `weil-additions-lemma-lem-curve-test` — A Jacobian transfer for the primitive curve test, targeted proof check.
+- `weil-additions-proposition-jac-p09` — A geometric generic axis has no variable algebraic middle classes, targeted proof check.
+- `weil-additions-proposition-h9-t11` — Incidence positivity on a product with an elliptic curve implies the primitive sign, targeted proof check.
+- `weil-additions-lemma-lem-gaussian-trace-character` — The Gaussian sign character isolates the two Weil lines, independent re-proof.
+- `weil-additions-lemma-eisenstein-trace-lem-gate` — The Eisenstein sign character isolates the two Weil lines, independent re-proof.
+- `weil-additions-lemma-lem-mumford-plane` — The trace-zero exceptional plane on a Mumford fourfold square, targeted proof check.
+- `weil-additions-theorem-thm-mumford-surface` — One surface correspondence suffices, targeted proof check.
+- `weil-additions-lemma-clifford-lem-k3-realization` — An order-three K3 realization of the Mumford datum, targeted proof check.
+- `weil-additions-lemma-clifford-lem-field-projectors` — Algebraic realization of the CM field and Lie algebra projectors, targeted proof check.
+- `weil-additions-theorem-clifford-thm-quadratic-all-powers` — Quadratic-block criterion for all powers, targeted proof check.
+- `weil-additions-lemma-clifford-cor-canonical-all-powers` — Specified Clifford input, targeted proof check.
+- `weil-additions-lemma-clifford-cor-published-input` — Consequence of the published canonical statement, targeted proof check.
+- `weil-additions-proposition-clifford-prop-half-twist-obstruction` — The half-twist correspondence misses the quadratic Mumford block, targeted proof check.
+- `weil-additions-proposition-prop-weil-support-middle` — Pure Weil supports supply a direct summand in their middle cohomologies, targeted proof check.
+- `weil-additions-proposition-prop-mumford-ordinary-count` — Tate classes on the square of an ordinary Mumford reduction, computation or formal certificate.
+- `weil-additions-lemma-lem-shimura` — Realizing a Hodge class on a connected Shimura component, independent re-proof.
+- `weil-additions-proposition-hs-05` — Frobenius weights and indefinite symmetric forms, targeted proof check.
+- `weil-additions-proposition-sg-01` — Trace parity and the intersection signature, targeted proof check.
+- `weil-additions-proposition-sg-02` — Primitive classes and zeta factors of split quadrics, independent re-proof.
+- `weil-additions-proposition-sg-04` — Divisor generation on powers of the hexagonal elliptic curve, independent re-proof.
+- `weil-additions-proposition-prop-literal-critical-fails` — Failure of the lower critical Gysin condition, independent re-proof.
+- `weil-additions-theorem-thm-weighted-critical` — The exact even critical Lefschetz factorization, targeted proof check.
+- `weil-additions-lemma-cor-corrected-scan050` — The corrected square criterion for algebraic Lefschetz lowering, targeted proof check.
+- `weil-additions-proposition-prop-formal-critical-obstruction` — A formal obstruction to the ordinary upper Gysin repair, targeted proof check.
+- `weil-additions-proposition-sn-10` — Explicit critical inverse maps for abelian varieties, targeted proof check.
+- `weil-additions-theorem-sn-11` — Index positivity and splitting for abelian varieties, targeted proof check.
+- `weil-additions-theorem-sn-14` — Pure trace data and nilpotent radicals, independent re-proof.
+- `weil-additions-proposition-prop-finite-generated-comparison` — Integral Betti transport over finitely generated fields, independent re-proof.
+- `weil-additions-lemma-cor-uncountable-comparisons` — Uncountable fields with and without full Betti comparisons, independent re-proof.
+- `weil-additions-proposition-prop-finite-test-descent` — Descending finite diagrams that separate places, independent re-proof.
+- `weil-additions-theorem-thm-real-field-cm-test` — Finite motivic place tests for totally real and CM fields, targeted proof check.
+- `weil-additions-theorem-thm-quartic-cm-comparison` — CM Betti comparison at two real quartic places, independent re-proof.
+- `weil-additions-proposition-prop-cycle-normalization` — Cycle and Gysin normalization of Betti–de Rham comparison, targeted proof check.
+- `weil-additions-proposition-prop-b-diagonal-chow-gate` — A diagonal range for the remaining Chow injectivity question, independent re-proof.
+- `weil-additions-proposition-c-modified-diagonal` — The modified diagonal criterion and its limits, independent re-proof.
+- `weil-additions-proposition-prop-b-rational-blowup-gate` — Rational blowups as a test class for Chow injectivity, independent re-proof.
+- `weil-additions-proposition-a-endomorphisms` — Centres, division algebras and crystalline commutants, targeted proof check.
+- `weil-additions-proposition-prop-b-phantom-gate` — The remaining universal comparison is a numerical-phantom question, targeted proof check.
+- `weil-additions-theorem-c-finite-even-criterion` — A finite Chow criterion for purely even cohomology, targeted proof check.
+- `weil-additions-theorem-c-finite-super-criterion` — A finite mixed-parity criterion under algebraic parity, targeted proof check.
+- `weil-additions-lemma-c-finite-weil-criterion` — Finite rational-diagram existence over any Weil coefficient field, targeted proof check.
+- `weil-additions-proposition-a-lefschetz` — The Lefschetz band and its distinction from the Weil-number band, targeted proof check.
+- `weil-additions-lemma-c-finite-field-sign` — Algebraic parity over algebraic closures of finite fields, independent re-proof.
+- `weil-additions-theorem-c-finite-unconditional-criterion` — The unconditional finite criterion for all point-and-diagonal relations, independent re-proof.
+- `weil-additions-lemma-c-finite-power-cutoff` — A finite power detects every point-and-diagonal relation, independent re-proof.
+- `weil-additions-lemma-c-uniform-arity-bound` — An explicit uniform arity bound from a rational cohomology table, independent re-proof.
+- `weil-additions-theorem-c-bivariant-equivalence` — Reconstruction of special bivariant systems from Frobenius algebras, targeted proof check.
+- `weil-additions-lemma-c-potentially-good-generator` — Potentially good abelian generators for a potentially unramified motive, independent re-proof.
+- `dualizing-additions-proposition-i-zero` — Degree zero and negative degrees of residual endomorphisms, targeted proof check.
+- `dualizing-additions-theorem-i-surface` — Universal residual-endomorphism presentation on a complete surface, targeted proof check.
+- `dualizing-additions-theorem-i-noncomplete` — Universal residual-endomorphism presentation on every regular local surface, targeted proof check.
+- `dualizing-additions-proposition-i-adjacent` — Completion topology for an adjacent residual arrow, targeted proof check.
+- `dualizing-additions-proposition-i-dense` — Dense generation of the residual endomorphism algebra, targeted proof check.
+- `dualizing-additions-proposition-i-closedexact` — Density of residual-column boundaries in cycles, targeted proof check.
+- `dualizing-additions-proposition-i7` — Strict exactness above the first residual arrow over a complete ring, targeted proof check.
+- `dualizing-additions-theorem-i-linearuniversal` — Universal residual presentation for topologies defined by open left ideals, targeted proof check.
+- `dualizing-additions-proposition-i7b` — Strict dense column quotients without completeness, targeted proof check.
+- `duality-lemma-duality-proper-over-field-in-range` — Four criteria for projective duality in a range, targeted proof check.
+- `duality-additions-proposition-h0a2-1-65` — Local duality for a finite projective boundary, targeted proof check.
+- `duality-additions-lemma-sci-lem-trace` — The Frobenius adjoint on an arbitrary complete intersection, targeted proof check.
+- `duality-additions-proposition-prop-splitting` — Frobenius splitting, targeted proof check.
+- `duality-additions-proposition-prop-semireg-dual-gate` — The dual conormal criterion for Bloch semiregularity, targeted proof check.
+- `discriminant-additions-theorem-geo-e-relative` — The relative hypersurface discriminant line, targeted proof check.
+- `discriminant-additions-lemma-lem-weyl-signed-discriminant` — Signed permutation discriminants, targeted proof check.
+- `discriminant-additions-lemma-lem-b-rd37-units` — Valuation depth of cubes near one, targeted proof check.
+- `discriminant-additions-lemma-lem-b-rd39-units` — Two unit depths at ramification index two, targeted proof check.
+- `discriminant-additions-lemma-lem-b-rd60-break` — Valuation displacement from a lower ramification break, targeted proof check.
+- `discriminant-additions-lemma-lem-b-rd86-cyclotomic` — The last cyclotomic break after the tame good extension, targeted proof check.
+- `discriminant-additions-lemma-lem-b-rd87-coefficient` — A cyclic quotient break from a tied coefficient minimum, targeted proof check.
+- `discriminant-additions-lemma-lem-b-rd89-base` — A complete first-wild base with cyclotomic break three, targeted proof check.
+- `discriminant-additions-lemma-lem-b-rd93-cyclotomic` — A lower bound for the actual cyclotomic conductor, targeted proof check.
+- `discriminant-additions-lemma-lem-b-rd96-gap` — A large quotient break forces equal displacement gaps, targeted proof check.
+- `discriminant-additions-lemma-lem-b-rd98-different` — A lower bound for the second cyclotomic upper break, targeted proof check.
+- `discriminant-additions-lemma-lem-b-rd99-cyclotomic` — The scaled cyclotomic alternatives, targeted proof check.
+- `discriminant-additions-theorem-thm-cyclotomic-exact` — Exact last cyclotomic upper break, targeted proof check.
+- `discriminant-additions-theorem-thm-cyclotomic-bound` — Lower bound for two cyclotomic breaks, targeted proof check.
+- `discriminant-additions-lemma-lem-point-conductors` — Upper breaks of successive common point fields, targeted proof check.
+- `discriminant-additions-lemma-lem-first-wild-cyclotomic-break` — Cyclotomic lower break at the first wild index, targeted proof check.
+- `discriminant-additions-lemma-lem-opposite-line-conductor` — Conductor with an opposite displacement line, targeted proof check.
+- `discriminant-additions-lemma-lem-common-high-numbers` — Numerical breaks for a common high-displacement line, targeted proof check.
+- `discriminant-additions-lemma-lem-large-gap` — , targeted proof check.
+- `discriminant-additions-lemma-cr-lem-valuation` — The valuation change in a cyclic degree-p extension, targeted proof check.
+- `discriminant-additions-proposition-prop-break-three-base` — A cyclotomic base with lower break three, targeted proof check.
+- `discriminant-additions-lemma-cor-fixed-wild-classical-criterion` — Different and cyclic ramification criteria, targeted proof check.
+- `discriminant-additions-proposition-prop-divisorial-last-cartan` — The last Cartan layer at a divisorial valuation, targeted proof check.
+- `discriminant-additions-proposition-prop-divisorial-scalar-level-four` — Scalar invariants at level p to the fourth, targeted proof check.
+- `discriminant-additions-lemma-lem-divisorial-controlled-lift` — Controlled lifts to an actual fixed field, targeted proof check.
+- `discriminant-additions-proposition-prop-divisorial-full-cartan` — The full divisorial principal Cartan invariants, targeted proof check.
+- `discriminant-additions-lemma-f13b` — Invariance of the Swan cutoff under finite étale resolution covers, targeted proof check.
+- `discriminant-additions-proposition-f13` — Uniform logarithmic conductor for metabelian coefficients after a fixed cover, targeted proof check.
+- `discriminant-additions-proposition-f13e` — A degree-linear bound for zeros of refined Swan sections, targeted proof check.
+- `discriminant-additions-lemma-f13g` — Negative Swan intersection forces a p-divisible coefficient, targeted proof check.
+- `discriminant-additions-lemma-d-proper-curve-arithmetic-defect` — Arithmetic normalization defect over a proper curve, targeted proof check.
+- `discriminant-additions-lemma-d-normalization-frobenius-saturation` — Frobenius saturation of normalization lattices, targeted proof check.
+- `discriminant-additions-lemma-d-different-frobenius-invariant-lattice` — Rank-independent Frobenius bounds for invariant lattices, targeted proof check.
+- `discriminant-additions-proposition-d-cover-uniform-noether-different` — First-power Noether differents on punctured covers, targeted proof check.
+- `discriminant-additions-lemma-d-different-conductor-bound` — Different bound for the nonlogarithmic conductor, targeted proof check.
+- `discriminant-additions-proposition-d-surface-uniform-different` — Uniform different bound on a surface resolution, targeted proof check.
+- `discriminant-additions-proposition-d-fixed-boundary-uniform-different` — Different bound with an original tame boundary, targeted proof check.
+- `discriminant-additions-lemma-d-surface-uniform-conductor` — Rank-independent exceptional conductor bounds, targeted proof check.
+- `derham-lemma-H1-tangent-projective-space` — Cohomology of nonnegative twists of the relative tangent bundle, targeted proof check.
+- `derham-lemma-hodge-classes-points-diagonal-graph` — Point, diagonal and graph classes in top Hodge cohomology, targeted proof check.
+- `derham-lemma-hodge-fixed-point-formula` — The Hodge fixed point formula for a transverse endomorphism, targeted proof check.
+- `derham-additions-proposition-cat-l7` — The filtered formal Poincaré lemma and its finite-order coefficient bound, targeted proof check.
+- `derham-additions-proposition-h0a2-1-28` — The additive Zariski Frobenius quotient sequence, independent re-proof.
+- `derham-additions-proposition-h0a2-1-29` — The multiplicative Zariski Frobenius quotient sequence, independent re-proof.
+- `derham-additions-proposition-h0a2-1-32` — Differentials detect Frobenius quotient classes on a normal variety, independent re-proof.
+- `derham-additions-proposition-h0a2-1-33` — Detection of rational q-forms by the geometric generic hyperplane, independent re-proof.
+- `derham-additions-proposition-c44-a22a` — Hodge cohomology of every embedded lift, targeted proof check.
+- `derham-additions-proposition-c44-a22b` — A saturated lattice of primitive test forms, targeted proof check.
+- `derham-additions-lemma-c44-a29a` — Hodge flatness and the Albanese embedding, targeted proof check.
+- `derham-additions-lemma-c44-a29b` — Primitive integral tests for the recovered embedding, targeted proof check.
+- `derham-additions-proposition-proposition-612004f4` — A two-term primitive jet restriction in characteristic three, targeted proof check.
+- `derham-additions-lemma-lemma-eb026ac9` — The two obstruction summands in the finite-pole quotient, targeted proof check.
+- `derham-additions-lemma-lemma-00b71f70` — Generality gives noncancellation on cohomology, targeted proof check.
+- `derham-additions-proposition-c44-a31h` — Uniform primitive jet restriction, targeted proof check.
+- `derham-additions-proposition-proposition-64e3ef80` — The ordinary and Cartier summands for odd $p$, targeted proof check.
+- `derham-additions-lemma-lemma-69d21186` — Uniform finite-pole quotient lemma, targeted proof check.
+- `derham-additions-lemma-lemma-0832f686` — Canonical closed lifts of the finite-pole function sheaf, targeted proof check.
+- `derham-additions-proposition-c44-a31n` — Arbitrary-pole primitive testing modulo closed functions, targeted proof check.
+- `derham-additions-lemma-corollary-9fae36e2` — Finite-pole Cartier detection, targeted proof check.
+- `derham-additions-theorem-c44-a31p` — One open for every finite pole bound, targeted proof check.
+- `derham-additions-lemma-lemma-9cf37d47` — One change of normal pole order, targeted proof check.
+- `derham-additions-proposition-c44-a31r` — Ambient closed-layer removal, targeted proof check.
+- `derham-additions-lemma-corollary-3035b890` — Initialization by the actual canonical lower cochains, targeted proof check.
+- `derham-additions-proposition-c44-a31u` — Higher Cartier detection, targeted proof check.
+- `derham-additions-lemma-lemma-c386b250` — Unboundedly many noninjective transitions among the pole quotients, independent re-proof.
+- `derham-additions-proposition-proposition-17982a1f` — A sufficient finite test for colimit edges, targeted proof check.
+- `derham-additions-theorem-thm-de-curves` — Kähler de Rham cohomology of reduced locally planar affine complex curves, targeted proof check.
+- `derham-additions-proposition-prop-de-lt` — Lubin–Tate tangent-lattice equality and an integral full-lattice counterexample, targeted proof check.
+- `derham-additions-lemma-lem-de-a3-positive-norm-pencil-candidate` — The norm factorization of the toral pencil, targeted proof check.
+- `derham-additions-proposition-prop-cm-horizontal-jets` — Horizontal jets of a CM initial Hodge vector, targeted proof check.
+- `derham-additions-lemma-lem-chern` — Mixed Chern class and its sign, targeted proof check.
+- `derham-additions-lemma-lem-wedge` — All mixed minors of the divided exterior powers of the Chern class, independent re-proof.
+- `derham-additions-theorem-thm-elementary-divisors` — Complete elementary-divisor multiset, targeted proof check.
+- `derham-additions-lemma-cor-sharp-containments` — Sharp mutual containment exponents, targeted proof check.
+- `derham-additions-lemma-lem-sufficiency` — Integral comparison numerator for e at most p, targeted proof check.
+- `derham-additions-lemma-lem-necessity` — Noncancelling coefficient beyond the threshold, targeted proof check.
+- `derham-additions-lemma-lem-approx` — Local square approximation along the boundary curve, targeted proof check.
+- `derham-additions-lemma-lem-approx-2` — Local pth-power approximation along a smooth Cartier divisor, independent re-proof.
+- `local-cohomology-additions-theorem-thm-b3-sga2` — The complete annihilator in the polynomial form of Hartshorne’s example, independent re-proof.
+- `local-cohomology-additions-proposition-h0a2-1-67` — Depth criteria for boundary comparison isomorphisms, targeted proof check.
+- `local-cohomology-additions-proposition-h0a2-1-68` — Negative-twist vanishing at a finite boundary, targeted proof check.
+- `local-cohomology-additions-proposition-statement-72` — Finiteness in one cohomological degree at a finite boundary, targeted proof check.
+- `local-cohomology-additions-proposition-h0a2-1-73` — Simultaneous cohomological finiteness and coherent direct images, targeted proof check.
+- `local-cohomology-additions-proposition-h0a2-1-74` — Eventual positive vanishing and local cohomology, targeted proof check.
+- `local-cohomology-additions-proposition-c44-a31v` — Finiteness of the supported de Rham edge under ample conormal, independent re-proof.
+
+CHECK_EVENTS.tsv includes every background, merge and outside decision. Each retained item has its full test in its row.
+
+## Sources that would settle open checks
+
+For the exact-six and higher odd-prime claims, a public proof of the required nonformality for the graphic matroids of complete graphs at odd primes, with the integral specialization argument used in the numerical applications, would settle the missing dependency. For strict binomial recovery, an identification of the strict enriched realization with its derived realization on the needed bar diagrams would settle the remaining dependency. A proof of the étale comparison for arbitrary smooth proper varieties in the weak-formal model without a smooth ambient embedding would settle the other comparison. The older historical monoid comparisons require the FINMON_CP2 positive catalogue and order-ten manifest, original canonical monoid words or keyed digests, and four Rees-action lists or their original producer and output.
+
+The ninth run’s arithmetic-duality correction can be compared against Milne, Arithmetic Duality Theorems, II, Theorem 3.1(b), with the finite set of places as stated there. For the historical Book V signed-region and polyhedral claims, an original source affirming the empty or rank-deficient cases would give a further historical comparison; their mathematical verdicts already have explicit tests. The manuscript-only claims about weak localizers should be checked against any published theorem asserting closure under the particular slice transitions, with the precise localizer and properness hypotheses.
+
+## Results since checkpoint 25
+
+The supplied checker records 15,444 decisions in 599 completed inventory chapters and places all 11,416 retained items. Fifty-one of the 85 reference chapters have a dated introduction and a record of what was learned. The eight remaining checker messages name partly processed base chapters. The full simplicial chapter now has an individual decision on every one of its 1,410 entries. The incoming Telegram parent contained eighteen folders and no folder for this project.
+
+The revised statement discriminant-additions-lemma-lem-b-rd37-units gives the exact depth r+h·v(p) of an iterated pth power when r>v(p)/(p−1). The smaller term is uniquely the linear binomial term at every iteration. In derham-additions-lemma-lemma-c386b250 the kernel of a pole transition on a coordinate plane of dimension d contains (r−1)(p^d−1) independent classes over the pth-power function field. Distinct normal exponent pairs separate the classes, and the differentials of the nonconstant monomials in a p-basis provide independence. The calculation treats a geometric generic point on a coordinate plane and uses relative differentials over the ground field.
+
+The 169 Weil-cohomology reviews include transfer of numerical and homological comparison by jointly injective correspondences of different degrees. The projection formula detects each image and functoriality returns the cycle class to the original variety. The 75 ramification and de Rham reviews and eight new chapter introductions are also preserved in their own review archive. For the 16 results in the three reconstructed SA15 sections, the recovered original inventory supplies the historical labels and line ranges. Later versions supply the retained proofs. The 378-file original SA05 directory has been recovered separately. Its paired-corank verifier and model parameters survive. The original standard output and original PARI 2.19.1 executable would allow an exact historical execution comparison.
+
+[Weil review](https://drive.google.com/file/d/1ET9yzRHgWE0LvV4fGXbhZC30eCynzz97/view) · [Duplicate](https://drive.google.com/file/d/1yDELZs38Sv4-oMR9EmTc7O5y5-BFp359/view)  
+[Ramification and de Rham reviews](https://drive.google.com/file/d/1LYFr4sYUdZctbmhzqyF9OfkqINjbOPZl/view) · [Duplicate](https://drive.google.com/file/d/1GUvJDv-ux_DJRdyubyNLAPoWXf9AiVwK/view)  
+[SA15 reconstruction](https://drive.google.com/file/d/1K6Y5mUMf_GCaeNifHi0wBqg-LXGSOAI7/view) · [Duplicate](https://drive.google.com/file/d/15hrv6x2qI0URM3jdqIGl2Wp3jKQhNoFK/view)

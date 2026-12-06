@@ -57,6 +57,10 @@ Stacks project, for free. The first is [Stratifications and Infinitesimal Crysta
 beside Crystalline Cohomology. Errors in the Stacks text found on the way are proposed in
 [Possible fixes](PROPOSED_CORRECTIONS.md#found-while-writing-extension-chapters-27-november-2026).
 
+## The integration of our algebraic geometry (in progress, since 5 December 2026)
+
+A pass now takes every result of our algebraic-geometry work into the format of the Stacks project: each result decided, restated in the Stacks project's terms, proved, and credited to the literature first, with errors corrected on the way. State at checkpoint 26 (6 December 2026): 15,444 of the 18,063 decisions of the inventory made; 486 library chapters and 12 chapters from the research runs completed. Its rows and records: [`integration/algebraic-geometry/`](integration/algebraic-geometry/README.md).
+
 ## Tags of the additions (since 1 December 2026)
 
 The additions of this edition have permanent tags of their own, such as Tag AS 0001: 6558 of them, in [tags/AS](tags/AS),
