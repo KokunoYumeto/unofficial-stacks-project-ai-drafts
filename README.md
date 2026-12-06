@@ -1,7 +1,7 @@
 # The AI-integrated Stacks project: AI-written additions and corrections for the Stacks Project
 
 **Read it on the web: https://kokunoyumeto.github.io/unofficial-stacks-project-ai-drafts/** (the whole edition, one page per section; every statement by its Stacks tag
-or its tag AS; every AI-written part marked; the additions chapters after the Stacks chapters they stand beside; search)
+or its tag AS; every AI-written part marked, with a drop-down that says who wrote it and every check recorded for it, and a count on each page of the statements that are the Stacks project's text, those with an AI correction or expansion, and the AI additions; a page [What is new](https://kokunoyumeto.github.io/unofficial-stacks-project-ai-drafts/en/new/) that lists every AI-written part chapter by chapter; the additions chapters after the Stacks chapters they stand beside; search)
 
 An edition of the [Stacks Project](https://stacks.math.columbia.edu/), the open-source textbook and reference work on
 algebraic stacks and the algebraic geometry needed to define them, with AI-written drafts added to it: statements and
