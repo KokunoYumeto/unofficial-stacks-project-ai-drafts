@@ -1,5 +1,8 @@
 # The AI-integrated Stacks project: AI-written additions and corrections for the Stacks Project
 
+**Read it on the web: https://kokunoyumeto.github.io/unofficial-stacks-project-ai-drafts/** (the whole edition, one page per section; every statement by its Stacks tag
+or its tag AS; every AI-written part marked; the additions chapters after the Stacks chapters they stand beside; search)
+
 An edition of the [Stacks Project](https://stacks.math.columbia.edu/), the open-source textbook and reference work on
 algebraic stacks and the algebraic geometry needed to define them, with AI-written drafts added to it: statements and
 proofs taken from classical French-school sources (Serre's FAC and GAGA, Grothendieck's FGA, EGA and Tôhoku paper,
@@ -9,11 +12,8 @@ corrections to the Stacks text, and comparisons of each source with Stacks. It i
 [`a04446e`](https://github.com/stacks/stacks-project/tree/a04446e57ec1fbc252a871afcec7752fb2807b14).
 
 **English only, and not the Stacks project.** The Stacks project itself, unchanged, with AI translations into French,
-Chinese, Japanese and Korean, is in the [Stacks project reader](https://kokunoyumeto.github.io/stacks-reader/), a separate site. That reader shows
+Chinese, Japanese and Korean, is in the [Stacks project reader](https://kokunoyumeto.github.io/stacks-reader/en/), a separate site. That reader shows
 this edition's corrections and additions only in its own section, Suggestions (AI), in English.
-
-**Read it on the web: https://kokunoyumeto.github.io/unofficial-stacks-project-ai-drafts/** (the whole edition, one page per section; every statement by its Stacks tag
-or its tag AS; every AI-written part marked; the additions chapters after the Stacks chapters they stand beside; search)
 
 [Read the draft PDFs](https://github.com/KokunoYumeto/unofficial-stacks-project-ai-drafts/releases/latest) ·
 [Browse the source](chapters.tex) ·
