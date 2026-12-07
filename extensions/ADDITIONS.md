@@ -1,90 +1,101 @@
 # The additions chapters
 
-Each folder holds an addition beside one chapter of the Stacks project: results of this project's AI research runs,
-placed beside the sections of that chapter that they extend. Since 5 December 2026 the chapters are those of the integration pass
-described in [INTEGRATION.md](INTEGRATION.md): repeats merged, statements in the Stacks project's conventions, and each
-result followed by where it is from (the literature, at the place, where it states the result), its relation to the
-Stacks project and its check. Each chapter opens with an exposition and closes with what was learned. Every result keeps
-its permanent tag (namespace AS; the list is [tags/AS](../tags/AS), the rules [tags/README.md](../tags/README.md)); each
-has its page on this edition's website and in the [reader of the Stacks project](https://kokunoyumeto.github.io/stacks-reader/) under Suggestions (AI).
+Each folder holds an addition beside one chapter of the Stacks project: results of this project's work, placed beside the
+sections of that chapter that they extend. Since 7 December 2026 the chapters are those of the integration of all our algebraic geometry
+described in [INTEGRATION.md](INTEGRATION.md): each result decided, restated in the Stacks project's conventions, proved and
+credited to the literature first, and followed by where it is from (the published work that states it, at the place, where
+there is one), its relation to the Stacks project and its check; an open gap is marked as an open point. Each chapter opens with
+an exposition. Every result has its permanent tag (namespace AS; the list is [tags/AS](../tags/AS), the rules
+[tags/README.md](../tags/README.md)), and has its place on this edition's [website](https://kokunoyumeto.github.io/unofficial-stacks-project-ai-drafts/).
 
-Each chapter builds with the Stacks project's own preamble, with no package added; NOTATION.tsv in each folder lists the
-commands the assembling script supplied where a source paper's notation is not in that preamble.
-Each chapter's PDF is in this repository's release additions-2026-12-05, linked in the table; it is built for reading, with long
-lines and wide displays fitted to the page in the build only.
+In each folder, RECORDS.jsonl holds each result's record, HOMES.tsv its placement and the Stacks tags it relates to, and
+NOTATION.tsv the commands the assembling script supplied where a result's notation is not in the Stacks project's preamble.
 AI-written; not checked by human experts; not part of the Stacks project. CC0 1.0.
 
-70 chapters, 5398 results (and 42 merged results, each a pointer under its own tag), 374 sections.
+82 chapters, 13,461 results in 702 sections; besides them, 63 merged results, each a pointer under its own tag, and 737 earlier results
+recorded as outside the subject, in a section at the end of their chapter.
 
-| Chapter | Beside | Results | Sections | Pages | PDF |
-|---|---|---:|---:|---:|---|
-| [Additions to Simplicial Methods](simplicial-additions/) | [Simplicial Methods](https://stacks.math.columbia.edu/tag/0162) (Tag 0162) | 1351 | 7 | 1535 | [PDF](https://github.com/KokunoYumeto/unofficial-stacks-project-ai-drafts/releases/download/additions-2026-12-05/simplicial-additions.pdf) |
-| [Additions to Fundamental Groups of Schemes](pione-additions/) | [Fundamental Groups of Schemes](https://stacks.math.columbia.edu/tag/0BQ6) (Tag 0BQ6) | 712 | 18 | 900 | [PDF](https://github.com/KokunoYumeto/unofficial-stacks-project-ai-drafts/releases/download/additions-2026-12-05/pione-additions.pdf) |
-| [Additions to Crystalline Cohomology](crystalline-additions/) | [Crystalline Cohomology](https://stacks.math.columbia.edu/tag/07GI) (Tag 07GI) | 495 | 8 | 582 | [PDF](https://github.com/KokunoYumeto/unofficial-stacks-project-ai-drafts/releases/download/additions-2026-12-05/crystalline-additions.pdf) |
-| [Additions to Groupoid Schemes](groupoids-additions/) | [Groupoid Schemes](https://stacks.math.columbia.edu/tag/022L) (Tag 022L) | 275 | 13 | 309 | [PDF](https://github.com/KokunoYumeto/unofficial-stacks-project-ai-drafts/releases/download/additions-2026-12-05/groupoids-additions.pdf) |
-| [Additions to Étale Cohomology](etale-cohomology-additions/) | [Étale Cohomology](https://stacks.math.columbia.edu/tag/03N1) (Tag 03N1) | 253 | 15 | 281 | [PDF](https://github.com/KokunoYumeto/unofficial-stacks-project-ai-drafts/releases/download/additions-2026-12-05/etale-cohomology-additions.pdf) |
-| [Additions to Moduli of Curves](moduli-curves-additions/) | [Moduli of Curves](https://stacks.math.columbia.edu/tag/0DMG) (Tag 0DMG) | 228 | 4 | 395 | [PDF](https://github.com/KokunoYumeto/unofficial-stacks-project-ai-drafts/releases/download/additions-2026-12-05/moduli-curves-additions.pdf) |
-| [Additions to Weil Cohomology Theories](weil-additions/) | [Weil Cohomology Theories](https://stacks.math.columbia.edu/tag/0FFG) (Tag 0FFG) | 202 | 4 | 339 | [PDF](https://github.com/KokunoYumeto/unofficial-stacks-project-ai-drafts/releases/download/additions-2026-12-05/weil-additions.pdf) |
-| [Additions to Commutative Algebra](algebra-additions/) | [Commutative Algebra](https://stacks.math.columbia.edu/tag/00AO) (Tag 00AO) | 156 | 42 | 133 | [PDF](https://github.com/KokunoYumeto/unofficial-stacks-project-ai-drafts/releases/download/additions-2026-12-05/algebra-additions.pdf) |
-| [Additions to Categories](categories-additions/) | [Categories](https://stacks.math.columbia.edu/tag/0011) (Tag 0011) | 143 | 17 | 160 | [PDF](https://github.com/KokunoYumeto/unofficial-stacks-project-ai-drafts/releases/download/additions-2026-12-05/categories-additions.pdf) |
-| [Additions to Cohomology of Schemes](coherent-additions/) | [Cohomology of Schemes](https://stacks.math.columbia.edu/tag/01X6) (Tag 01X6) | 138 | 8 | 169 | [PDF](https://github.com/KokunoYumeto/unofficial-stacks-project-ai-drafts/releases/download/additions-2026-12-05/coherent-additions.pdf) |
-| [Additions to Chow Homology](chow-additions/) | [Chow Homology](https://stacks.math.columbia.edu/tag/02P3) (Tag 02P3) | 136 | 15 | 173 | [PDF](https://github.com/KokunoYumeto/unofficial-stacks-project-ai-drafts/releases/download/additions-2026-12-05/chow-additions.pdf) |
-| [Additions to Differential Graded Algebra](dga-additions/) | [Differential Graded Algebra](https://stacks.math.columbia.edu/tag/09JD) (Tag 09JD) | 104 | 3 | 228 | [PDF](https://github.com/KokunoYumeto/unofficial-stacks-project-ai-drafts/releases/download/additions-2026-12-05/dga-additions.pdf) |
-| [Additions to Picard Schemes of Curves](pic-additions/) | [Picard Schemes of Curves](https://stacks.math.columbia.edu/tag/0B92) (Tag 0B92) | 94 | 6 | 110 | [PDF](https://github.com/KokunoYumeto/unofficial-stacks-project-ai-drafts/releases/download/additions-2026-12-05/pic-additions.pdf) |
-| [Additions to Homological Algebra](homology-additions/) | [Homological Algebra](https://stacks.math.columbia.edu/tag/00ZU) (Tag 00ZU) | 92 | 7 | 98 | [PDF](https://github.com/KokunoYumeto/unofficial-stacks-project-ai-drafts/releases/download/additions-2026-12-05/homology-additions.pdf) |
-| [Additions to Topology](topology-additions/) | [Topology](https://stacks.math.columbia.edu/tag/004C) (Tag 004C) | 91 | 5 | 78 | [PDF](https://github.com/KokunoYumeto/unofficial-stacks-project-ai-drafts/releases/download/additions-2026-12-05/topology-additions.pdf) |
-| [Additions to More on Algebra](more-algebra-additions/) | [More on Algebra](https://stacks.math.columbia.edu/tag/05E3) (Tag 05E3) | 80 | 25 | 97 | [PDF](https://github.com/KokunoYumeto/unofficial-stacks-project-ai-drafts/releases/download/additions-2026-12-05/more-algebra-additions.pdf) |
-| [Additions to Algebraic and Formal Geometry](algebraization-additions/) | [Algebraic and Formal Geometry](https://stacks.math.columbia.edu/tag/0EI5) (Tag 0EI5) | 78 | 11 | 86 | [PDF](https://github.com/KokunoYumeto/unofficial-stacks-project-ai-drafts/releases/download/additions-2026-12-05/algebraization-additions.pdf) |
-| [Additions to Varieties](varieties-additions/) | [Varieties](https://stacks.math.columbia.edu/tag/0209) (Tag 0209) | 69 | 11 | 95 | [PDF](https://github.com/KokunoYumeto/unofficial-stacks-project-ai-drafts/releases/download/additions-2026-12-05/varieties-additions.pdf) |
-| [Additions to Derived Categories](derived-additions/) | [Derived Categories](https://stacks.math.columbia.edu/tag/05QI) (Tag 05QI) | 53 | 5 | 58 | [PDF](https://github.com/KokunoYumeto/unofficial-stacks-project-ai-drafts/releases/download/additions-2026-12-05/derived-additions.pdf) |
-| [Additions to Derived Categories of Varieties](equiv-additions/) | [Derived Categories of Varieties](https://stacks.math.columbia.edu/tag/0FY0) (Tag 0FY0) | 50 | 2 | 61 | [PDF](https://github.com/KokunoYumeto/unofficial-stacks-project-ai-drafts/releases/download/additions-2026-12-05/equiv-additions.pdf) |
-| [Additions to Algebraic Curves](curves-additions/) | [Algebraic Curves](https://stacks.math.columbia.edu/tag/0BRV) (Tag 0BRV) | 49 | 5 | 65 | [PDF](https://github.com/KokunoYumeto/unofficial-stacks-project-ai-drafts/releases/download/additions-2026-12-05/curves-additions.pdf) |
-| [Additions to Discriminants and Differents](discriminant-additions/) | [Discriminants and Differents](https://stacks.math.columbia.edu/tag/0DWH) (Tag 0DWH) | 42 | 4 | 52 | [PDF](https://github.com/KokunoYumeto/unofficial-stacks-project-ai-drafts/releases/download/additions-2026-12-05/discriminant-additions.pdf) |
-| [Additions to Resolution of Surfaces](resolve-additions/) | [Resolution of Surfaces](https://stacks.math.columbia.edu/tag/0ADW) (Tag 0ADW) | 42 | 8 | 69 | [PDF](https://github.com/KokunoYumeto/unofficial-stacks-project-ai-drafts/releases/download/additions-2026-12-05/resolve-additions.pdf) |
-| [Additions to Descent](descent-additions/) | [Descent](https://stacks.math.columbia.edu/tag/0238) (Tag 0238) | 40 | 4 | 43 | [PDF](https://github.com/KokunoYumeto/unofficial-stacks-project-ai-drafts/releases/download/additions-2026-12-05/descent-additions.pdf) |
-| [Additions to de Rham Cohomology](derham-additions/) | [de Rham Cohomology](https://stacks.math.columbia.edu/tag/0FK4) (Tag 0FK4) | 38 | 9 | 59 | [PDF](https://github.com/KokunoYumeto/unofficial-stacks-project-ai-drafts/releases/download/additions-2026-12-05/derham-additions.pdf) |
-| [Additions to Fields](fields-additions/) | [Fields](https://stacks.math.columbia.edu/tag/09FA) (Tag 09FA) | 35 | 11 | 39 | [PDF](https://github.com/KokunoYumeto/unofficial-stacks-project-ai-drafts/releases/download/additions-2026-12-05/fields-additions.pdf) |
-| [Additions to Moduli Stacks](moduli-additions/) | [Moduli Stacks](https://stacks.math.columbia.edu/tag/0DLT) (Tag 0DLT) | 31 | 7 | 80 | [PDF](https://github.com/KokunoYumeto/unofficial-stacks-project-ai-drafts/releases/download/additions-2026-12-05/moduli-additions.pdf) |
-| [Additions to Divided Power Algebra](dpa-additions/) | [Divided Power Algebra](https://stacks.math.columbia.edu/tag/09PD) (Tag 09PD) | 24 | 3 | 27 | [PDF](https://github.com/KokunoYumeto/unofficial-stacks-project-ai-drafts/releases/download/additions-2026-12-05/dpa-additions.pdf) |
-| [Additions to Criteria for Representability](criteria-additions/) | [Criteria for Representability](https://stacks.math.columbia.edu/tag/05XE) (Tag 05XE) | 24 | 2 | 27 | [PDF](https://github.com/KokunoYumeto/unofficial-stacks-project-ai-drafts/releases/download/additions-2026-12-05/criteria-additions.pdf) |
-| [Additions to Intersection Theory](intersection-additions/) | [Intersection Theory](https://stacks.math.columbia.edu/tag/0AZ6) (Tag 0AZ6) | 20 | 4 | 21 | [PDF](https://github.com/KokunoYumeto/unofficial-stacks-project-ai-drafts/releases/download/additions-2026-12-05/intersection-additions.pdf) |
-| [Additions to Relative Cycles](relative-cycles-additions/) | [Relative Cycles](https://stacks.math.columbia.edu/tag/0H4B) (Tag 0H4B) | 20 | 2 | 21 | [PDF](https://github.com/KokunoYumeto/unofficial-stacks-project-ai-drafts/releases/download/additions-2026-12-05/relative-cycles-additions.pdf) |
-| [Additions to Deformation Problems](examples-defos-additions/) | [Deformation Problems](https://stacks.math.columbia.edu/tag/0DVK) (Tag 0DVK) | 20 | 3 | 30 | [PDF](https://github.com/KokunoYumeto/unofficial-stacks-project-ai-drafts/releases/download/additions-2026-12-05/examples-defos-additions.pdf) |
-| [Additions to Divisors](divisors-additions/) | [Divisors](https://stacks.math.columbia.edu/tag/01WO) (Tag 01WO) | 19 | 7 | 24 | [PDF](https://github.com/KokunoYumeto/unofficial-stacks-project-ai-drafts/releases/download/additions-2026-12-05/divisors-additions.pdf) |
-| [Additions to Morphisms of Schemes](morphisms-additions/) | [Morphisms of Schemes](https://stacks.math.columbia.edu/tag/01QL) (Tag 01QL) | 14 | 10 | 16 | [PDF](https://github.com/KokunoYumeto/unofficial-stacks-project-ai-drafts/releases/download/additions-2026-12-05/morphisms-additions.pdf) |
-| [Additions to Deformation Theory](defos-additions/) | [Deformation Theory](https://stacks.math.columbia.edu/tag/08KW) (Tag 08KW) | 13 | 2 | 14 | [PDF](https://github.com/KokunoYumeto/unofficial-stacks-project-ai-drafts/releases/download/additions-2026-12-05/defos-additions.pdf) |
-| [Additions to Sheaves on Algebraic Stacks](stacks-sheaves-additions/) | [Sheaves on Algebraic Stacks](https://stacks.math.columbia.edu/tag/06TF) (Tag 06TF) | 13 | 1 | 32 | [PDF](https://github.com/KokunoYumeto/unofficial-stacks-project-ai-drafts/releases/download/additions-2026-12-05/stacks-sheaves-additions.pdf) |
-| [Additions to The Trace Formula](trace-additions/) | [The Trace Formula](https://stacks.math.columbia.edu/tag/0F5P) (Tag 0F5P) | 12 | 1 | 13 | [PDF](https://github.com/KokunoYumeto/unofficial-stacks-project-ai-drafts/releases/download/additions-2026-12-05/trace-additions.pdf) |
-| [Additions to Étale Morphisms of Schemes](etale-additions/) | [Étale Morphisms of Schemes](https://stacks.math.columbia.edu/tag/024J) (Tag 024J) | 11 | 2 | 11 | [PDF](https://github.com/KokunoYumeto/unofficial-stacks-project-ai-drafts/releases/download/additions-2026-12-05/etale-additions.pdf) |
-| [Additions to Quotients of Groupoids](groupoids-quotients-additions/) | [Quotients of Groupoids](https://stacks.math.columbia.edu/tag/048A) (Tag 048A) | 10 | 2 | 10 | [PDF](https://github.com/KokunoYumeto/unofficial-stacks-project-ai-drafts/releases/download/additions-2026-12-05/groupoids-quotients-additions.pdf) |
-| [Additions to Brauer Groups](brauer-additions/) | [Brauer Groups](https://stacks.math.columbia.edu/tag/073W) (Tag 073W) | 9 | 3 | 13 | [PDF](https://github.com/KokunoYumeto/unofficial-stacks-project-ai-drafts/releases/download/additions-2026-12-05/brauer-additions.pdf) |
-| [Additions to Cohomology on Sites](sites-cohomology-additions/) | [Cohomology on Sites](https://stacks.math.columbia.edu/tag/01FQ) (Tag 01FQ) | 9 | 2 | 8 | [PDF](https://github.com/KokunoYumeto/unofficial-stacks-project-ai-drafts/releases/download/additions-2026-12-05/sites-cohomology-additions.pdf) |
-| [Additions to Dualizing Complexes](dualizing-additions/) | [Dualizing Complexes](https://stacks.math.columbia.edu/tag/08XG) (Tag 08XG) | 9 | 1 | 13 | [PDF](https://github.com/KokunoYumeto/unofficial-stacks-project-ai-drafts/releases/download/additions-2026-12-05/dualizing-additions.pdf) |
-| [Additions to Semistable Reduction](models-additions/) | [Semistable Reduction](https://stacks.math.columbia.edu/tag/0C2P) (Tag 0C2P) | 9 | 4 | 11 | [PDF](https://github.com/KokunoYumeto/unofficial-stacks-project-ai-drafts/releases/download/additions-2026-12-05/models-additions.pdf) |
-| [Additions to Stacks](stacks-additions/) | [Stacks](https://stacks.math.columbia.edu/tag/0266) (Tag 0266) | 8 | 3 | 10 | [PDF](https://github.com/KokunoYumeto/unofficial-stacks-project-ai-drafts/releases/download/additions-2026-12-05/stacks-additions.pdf) |
-| [Additions to More on Morphisms](more-morphisms-additions/) | [More on Morphisms](https://stacks.math.columbia.edu/tag/02GX) (Tag 02GX) | 8 | 6 | 9 | [PDF](https://github.com/KokunoYumeto/unofficial-stacks-project-ai-drafts/releases/download/additions-2026-12-05/more-morphisms-additions.pdf) |
-| [Additions to Local Cohomology](local-cohomology-additions/) | [Local Cohomology](https://stacks.math.columbia.edu/tag/0DWN) (Tag 0DWN) | 8 | 5 | 7 | [PDF](https://github.com/KokunoYumeto/unofficial-stacks-project-ai-drafts/releases/download/additions-2026-12-05/local-cohomology-additions.pdf) |
-| [Additions to Quot and Hilbert Spaces](quot-additions/) | [Quot and Hilbert Spaces](https://stacks.math.columbia.edu/tag/05X4) (Tag 05X4) | 7 | 1 | 8 | [PDF](https://github.com/KokunoYumeto/unofficial-stacks-project-ai-drafts/releases/download/additions-2026-12-05/quot-additions.pdf) |
-| [Additions to Sheaves on Spaces](sheaves-additions/) | [Sheaves on Spaces](https://stacks.math.columbia.edu/tag/006A) (Tag 006A) | 5 | 4 | 5 | [PDF](https://github.com/KokunoYumeto/unofficial-stacks-project-ai-drafts/releases/download/additions-2026-12-05/sheaves-additions.pdf) |
-| [Additions to Derived Categories of Schemes](perfect-additions/) | [Derived Categories of Schemes](https://stacks.math.columbia.edu/tag/08CU) (Tag 08CU) | 5 | 3 | 9 | [PDF](https://github.com/KokunoYumeto/unofficial-stacks-project-ai-drafts/releases/download/additions-2026-12-05/perfect-additions.pdf) |
-| [Additions to Sites and Sheaves](sites-additions/) | [Sites and Sheaves](https://stacks.math.columbia.edu/tag/00UZ) (Tag 00UZ) | 4 | 3 | 6 | [PDF](https://github.com/KokunoYumeto/unofficial-stacks-project-ai-drafts/releases/download/additions-2026-12-05/sites-additions.pdf) |
-| [Additions to Sheaves of Modules](modules-additions/) | [Sheaves of Modules](https://stacks.math.columbia.edu/tag/01AC) (Tag 01AC) | 4 | 2 | 6 | [PDF](https://github.com/KokunoYumeto/unofficial-stacks-project-ai-drafts/releases/download/additions-2026-12-05/modules-additions.pdf) |
-| [Additions to Constructions of Schemes](constructions-additions/) | [Constructions of Schemes](https://stacks.math.columbia.edu/tag/01LE) (Tag 01LE) | 4 | 3 | 5 | [PDF](https://github.com/KokunoYumeto/unofficial-stacks-project-ai-drafts/releases/download/additions-2026-12-05/constructions-additions.pdf) |
-| [Additions to Duality for Schemes](duality-additions/) | [Duality for Schemes](https://stacks.math.columbia.edu/tag/0DWE) (Tag 0DWE) | 4 | 1 | 5 | [PDF](https://github.com/KokunoYumeto/unofficial-stacks-project-ai-drafts/releases/download/additions-2026-12-05/duality-additions.pdf) |
-| [Additions to Properties of Algebraic Spaces](spaces-properties-additions/) | [Properties of Algebraic Spaces](https://stacks.math.columbia.edu/tag/03BO) (Tag 03BO) | 4 | 1 | 9 | [PDF](https://github.com/KokunoYumeto/unofficial-stacks-project-ai-drafts/releases/download/additions-2026-12-05/spaces-properties-additions.pdf) |
-| [Additions to Properties of Schemes](properties-additions/) | [Properties of Schemes](https://stacks.math.columbia.edu/tag/01OH) (Tag 01OH) | 3 | 2 | 4 | [PDF](https://github.com/KokunoYumeto/unofficial-stacks-project-ai-drafts/releases/download/additions-2026-12-05/properties-additions.pdf) |
-| [Additions to The Cotangent Complex](cotangent-additions/) | [The Cotangent Complex](https://stacks.math.columbia.edu/tag/08P5) (Tag 08P5) | 3 | 1 | 5 | [PDF](https://github.com/KokunoYumeto/unofficial-stacks-project-ai-drafts/releases/download/additions-2026-12-05/cotangent-additions.pdf) |
-| [Additions to Set Theory](sets-additions/) | [Set Theory](https://stacks.math.columbia.edu/tag/0007) (Tag 0007) | 2 | 2 | 3 | [PDF](https://github.com/KokunoYumeto/unofficial-stacks-project-ai-drafts/releases/download/additions-2026-12-05/sets-additions.pdf) |
-| [Additions to Injectives](injectives-additions/) | [Injectives](https://stacks.math.columbia.edu/tag/01D4) (Tag 01D4) | 2 | 1 | 3 | [PDF](https://github.com/KokunoYumeto/unofficial-stacks-project-ai-drafts/releases/download/additions-2026-12-05/injectives-additions.pdf) |
-| [Additions to Limits of Schemes](limits-additions/) | [Limits of Schemes](https://stacks.math.columbia.edu/tag/01YT) (Tag 01YT) | 2 | 2 | 3 | [PDF](https://github.com/KokunoYumeto/unofficial-stacks-project-ai-drafts/releases/download/additions-2026-12-05/limits-additions.pdf) |
-| [Additions to Examples of Stacks](examples-stacks-additions/) | [Examples of Stacks](https://stacks.math.columbia.edu/tag/04SL) (Tag 04SL) | 2 | 1 | 3 | [PDF](https://github.com/KokunoYumeto/unofficial-stacks-project-ai-drafts/releases/download/additions-2026-12-05/examples-stacks-additions.pdf) |
-| [Additions to Smoothing Ring Maps](smoothing-additions/) | [Smoothing Ring Maps](https://stacks.math.columbia.edu/tag/07BW) (Tag 07BW) | 1 | 1 | 2 | [PDF](https://github.com/KokunoYumeto/unofficial-stacks-project-ai-drafts/releases/download/additions-2026-12-05/smoothing-additions.pdf) |
-| [Additions to Modules on Sites](sites-modules-additions/) | [Modules on Sites](https://stacks.math.columbia.edu/tag/03A4) (Tag 03A4) | 1 | 1 | 2 | [PDF](https://github.com/KokunoYumeto/unofficial-stacks-project-ai-drafts/releases/download/additions-2026-12-05/sites-modules-additions.pdf) |
-| [Additions to Cohomology of Sheaves](cohomology-additions/) | [Cohomology of Sheaves](https://stacks.math.columbia.edu/tag/01DW) (Tag 01DW) | 1 | 1 | 2 | [PDF](https://github.com/KokunoYumeto/unofficial-stacks-project-ai-drafts/releases/download/additions-2026-12-05/cohomology-additions.pdf) |
-| [Additions to Schemes](schemes-additions/) | [Schemes](https://stacks.math.columbia.edu/tag/01H8) (Tag 01H8) | 1 | 1 | 2 | [PDF](https://github.com/KokunoYumeto/unofficial-stacks-project-ai-drafts/releases/download/additions-2026-12-05/schemes-additions.pdf) |
-| [Additions to Cohomology of Algebraic Spaces](spaces-cohomology-additions/) | [Cohomology of Algebraic Spaces](https://stacks.math.columbia.edu/tag/071T) (Tag 071T) | 1 | 1 | 2 | [PDF](https://github.com/KokunoYumeto/unofficial-stacks-project-ai-drafts/releases/download/additions-2026-12-05/spaces-cohomology-additions.pdf) |
-| [Additions to Divisors on Algebraic Spaces](spaces-divisors-additions/) | [Divisors on Algebraic Spaces](https://stacks.math.columbia.edu/tag/0838) (Tag 0838) | 1 | 1 | 3 | [PDF](https://github.com/KokunoYumeto/unofficial-stacks-project-ai-drafts/releases/download/additions-2026-12-05/spaces-divisors-additions.pdf) |
-| [Additions to Derived Categories of Spaces](spaces-perfect-additions/) | [Derived Categories of Spaces](https://stacks.math.columbia.edu/tag/08EY) (Tag 08EY) | 1 | 1 | 2 | [PDF](https://github.com/KokunoYumeto/unofficial-stacks-project-ai-drafts/releases/download/additions-2026-12-05/spaces-perfect-additions.pdf) |
-| [Additions to More on Morphisms of Spaces](spaces-more-morphisms-additions/) | [More on Morphisms of Spaces](https://stacks.math.columbia.edu/tag/049F) (Tag 049F) | 1 | 1 | 4 | [PDF](https://github.com/KokunoYumeto/unofficial-stacks-project-ai-drafts/releases/download/additions-2026-12-05/spaces-more-morphisms-additions.pdf) |
-| [Additions to Groupoids in Algebraic Spaces](spaces-groupoids-additions/) | [Groupoids in Algebraic Spaces](https://stacks.math.columbia.edu/tag/0437) (Tag 0437) | 1 | 1 | 3 | [PDF](https://github.com/KokunoYumeto/unofficial-stacks-project-ai-drafts/releases/download/additions-2026-12-05/spaces-groupoids-additions.pdf) |
-| [Additions to Formal Deformation Theory](formal-defos-additions/) | [Formal Deformation Theory](https://stacks.math.columbia.edu/tag/06G7) (Tag 06G7) | 1 | 1 | 2 | [PDF](https://github.com/KokunoYumeto/unofficial-stacks-project-ai-drafts/releases/download/additions-2026-12-05/formal-defos-additions.pdf) |
+| Chapter | Beside | Results | Sections | Pointers | Outside the subject |
+|---|---|---:|---:|---:|---:|
+| [Additions to Set Theory](sets-additions/) | [Set Theory](https://stacks.math.columbia.edu/tag/0007) (Tag 0007) | 3 | 3 | 0 | 0 |
+| [Additions to Categories](categories-additions/) | [Categories](https://stacks.math.columbia.edu/tag/0011) (Tag 0011) | 511 | 27 | 2 | 7 |
+| [Additions to Topology](topology-additions/) | [Topology](https://stacks.math.columbia.edu/tag/004C) (Tag 004C) | 208 | 20 | 0 | 0 |
+| [Additions to Sheaves on Spaces](sheaves-additions/) | [Sheaves on Spaces](https://stacks.math.columbia.edu/tag/006A) (Tag 006A) | 59 | 8 | 0 | 0 |
+| [Additions to Sites and Sheaves](sites-additions/) | [Sites and Sheaves](https://stacks.math.columbia.edu/tag/00UZ) (Tag 00UZ) | 82 | 7 | 0 | 0 |
+| [Additions to Stacks](stacks-additions/) | [Stacks](https://stacks.math.columbia.edu/tag/0266) (Tag 0266) | 39 | 4 | 0 | 0 |
+| [Additions to Fields](fields-additions/) | [Fields](https://stacks.math.columbia.edu/tag/09FA) (Tag 09FA) | 175 | 15 | 0 | 0 |
+| [Additions to Commutative Algebra](algebra-additions/) | [Commutative Algebra](https://stacks.math.columbia.edu/tag/00AO) (Tag 00AO) | 901 | 59 | 0 | 3 |
+| [Additions to Brauer Groups](brauer-additions/) | [Brauer Groups](https://stacks.math.columbia.edu/tag/073W) (Tag 073W) | 58 | 5 | 0 | 0 |
+| [Additions to Homological Algebra](homology-additions/) | [Homological Algebra](https://stacks.math.columbia.edu/tag/00ZU) (Tag 00ZU) | 165 | 16 | 2 | 11 |
+| [Additions to Derived Categories](derived-additions/) | [Derived Categories](https://stacks.math.columbia.edu/tag/05QI) (Tag 05QI) | 194 | 16 | 0 | 0 |
+| [Additions to Simplicial Methods](simplicial-additions/) | [Simplicial Methods](https://stacks.math.columbia.edu/tag/0162) (Tag 0162) | 1063 | 19 | 6 | 716 |
+| [Additions to More on Algebra](more-algebra-additions/) | [More on Algebra](https://stacks.math.columbia.edu/tag/05E3) (Tag 05E3) | 247 | 41 | 1 | 0 |
+| [Additions to Smoothing Ring Maps](smoothing-additions/) | [Smoothing Ring Maps](https://stacks.math.columbia.edu/tag/07BW) (Tag 07BW) | 1 | 1 | 0 | 0 |
+| [Additions to Sheaves of Modules](modules-additions/) | [Sheaves of Modules](https://stacks.math.columbia.edu/tag/01AC) (Tag 01AC) | 20 | 7 | 1 | 0 |
+| [Additions to Modules on Sites](sites-modules-additions/) | [Modules on Sites](https://stacks.math.columbia.edu/tag/03A4) (Tag 03A4) | 36 | 4 | 0 | 0 |
+| [Additions to Injectives](injectives-additions/) | [Injectives](https://stacks.math.columbia.edu/tag/01D4) (Tag 01D4) | 2 | 1 | 0 | 0 |
+| [Additions to Cohomology of Sheaves](cohomology-additions/) | [Cohomology of Sheaves](https://stacks.math.columbia.edu/tag/01DW) (Tag 01DW) | 108 | 12 | 0 | 0 |
+| [Additions to Cohomology on Sites](sites-cohomology-additions/) | [Cohomology on Sites](https://stacks.math.columbia.edu/tag/01FQ) (Tag 01FQ) | 97 | 13 | 0 | 0 |
+| [Additions to Differential Graded Algebra](dga-additions/) | [Differential Graded Algebra](https://stacks.math.columbia.edu/tag/09JD) (Tag 09JD) | 166 | 9 | 1 | 0 |
+| [Additions to Divided Power Algebra](dpa-additions/) | [Divided Power Algebra](https://stacks.math.columbia.edu/tag/09PD) (Tag 09PD) | 103 | 6 | 0 | 0 |
+| [Additions to Hypercoverings](hypercovering-additions/) | [Hypercoverings](https://stacks.math.columbia.edu/tag/01FX) (Tag 01FX) | 7 | 2 | 0 | 0 |
+| [Additions to Schemes](schemes-additions/) | [Schemes](https://stacks.math.columbia.edu/tag/01H8) (Tag 01H8) | 29 | 10 | 0 | 0 |
+| [Additions to Constructions of Schemes](constructions-additions/) | [Constructions of Schemes](https://stacks.math.columbia.edu/tag/01LE) (Tag 01LE) | 72 | 7 | 0 | 0 |
+| [Additions to Properties of Schemes](properties-additions/) | [Properties of Schemes](https://stacks.math.columbia.edu/tag/01OH) (Tag 01OH) | 9 | 5 | 0 | 0 |
+| [Additions to Morphisms of Schemes](morphisms-additions/) | [Morphisms of Schemes](https://stacks.math.columbia.edu/tag/01QL) (Tag 01QL) | 87 | 21 | 0 | 0 |
+| [Additions to Cohomology of Schemes](coherent-additions/) | [Cohomology of Schemes](https://stacks.math.columbia.edu/tag/01X6) (Tag 01X6) | 177 | 12 | 5 | 0 |
+| [Additions to Divisors](divisors-additions/) | [Divisors](https://stacks.math.columbia.edu/tag/01WO) (Tag 01WO) | 56 | 12 | 0 | 0 |
+| [Additions to Limits of Schemes](limits-additions/) | [Limits of Schemes](https://stacks.math.columbia.edu/tag/01YT) (Tag 01YT) | 7 | 4 | 0 | 0 |
+| [Additions to Varieties](varieties-additions/) | [Varieties](https://stacks.math.columbia.edu/tag/0209) (Tag 0209) | 118 | 17 | 0 | 0 |
+| [Additions to Descent](descent-additions/) | [Descent](https://stacks.math.columbia.edu/tag/0238) (Tag 0238) | 47 | 6 | 2 | 0 |
+| [Additions to Derived Categories of Schemes](perfect-additions/) | [Derived Categories of Schemes](https://stacks.math.columbia.edu/tag/08CU) (Tag 08CU) | 9 | 4 | 0 | 0 |
+| [Additions to More on Morphisms](more-morphisms-additions/) | [More on Morphisms](https://stacks.math.columbia.edu/tag/02GX) (Tag 02GX) | 22 | 12 | 0 | 0 |
+| [Additions to More on Flatness](flat-additions/) | [More on Flatness](https://stacks.math.columbia.edu/tag/057M) (Tag 057M) | 3 | 1 | 0 | 0 |
+| [Additions to Groupoid Schemes](groupoids-additions/) | [Groupoid Schemes](https://stacks.math.columbia.edu/tag/022L) (Tag 022L) | 1273 | 15 | 17 | 0 |
+| [Additions to Étale Morphisms of Schemes](etale-additions/) | [Étale Morphisms of Schemes](https://stacks.math.columbia.edu/tag/024J) (Tag 024J) | 30 | 4 | 0 | 0 |
+| [Additions to Chow Homology](chow-additions/) | [Chow Homology](https://stacks.math.columbia.edu/tag/02P3) (Tag 02P3) | 336 | 22 | 0 | 0 |
+| [Additions to Intersection Theory](intersection-additions/) | [Intersection Theory](https://stacks.math.columbia.edu/tag/0AZ6) (Tag 0AZ6) | 21 | 5 | 0 | 0 |
+| [Additions to Picard Schemes of Curves](pic-additions/) | [Picard Schemes of Curves](https://stacks.math.columbia.edu/tag/0B92) (Tag 0B92) | 286 | 7 | 2 | 0 |
+| [Additions to Weil Cohomology Theories](weil-additions/) | [Weil Cohomology Theories](https://stacks.math.columbia.edu/tag/0FFG) (Tag 0FFG) | 955 | 7 | 0 | 0 |
+| [Additions to Dualizing Complexes](dualizing-additions/) | [Dualizing Complexes](https://stacks.math.columbia.edu/tag/08XG) (Tag 08XG) | 30 | 7 | 0 | 0 |
+| [Additions to Duality for Schemes](duality-additions/) | [Duality for Schemes](https://stacks.math.columbia.edu/tag/0DWE) (Tag 0DWE) | 6 | 1 | 0 | 0 |
+| [Additions to Discriminants and Differents](discriminant-additions/) | [Discriminants and Differents](https://stacks.math.columbia.edu/tag/0DWH) (Tag 0DWH) | 70 | 6 | 2 | 0 |
+| [Additions to de Rham Cohomology](derham-additions/) | [de Rham Cohomology](https://stacks.math.columbia.edu/tag/0FK4) (Tag 0FK4) | 140 | 11 | 0 | 0 |
+| [Additions to Local Cohomology](local-cohomology-additions/) | [Local Cohomology](https://stacks.math.columbia.edu/tag/0DWN) (Tag 0DWN) | 12 | 7 | 0 | 0 |
+| [Additions to Algebraic and Formal Geometry](algebraization-additions/) | [Algebraic and Formal Geometry](https://stacks.math.columbia.edu/tag/0EI5) (Tag 0EI5) | 117 | 11 | 0 | 0 |
+| [Additions to Algebraic Curves](curves-additions/) | [Algebraic Curves](https://stacks.math.columbia.edu/tag/0BRV) (Tag 0BRV) | 138 | 11 | 1 | 0 |
+| [Additions to Resolution of Surfaces](resolve-additions/) | [Resolution of Surfaces](https://stacks.math.columbia.edu/tag/0ADW) (Tag 0ADW) | 54 | 8 | 0 | 0 |
+| [Additions to Semistable Reduction](models-additions/) | [Semistable Reduction](https://stacks.math.columbia.edu/tag/0C2P) (Tag 0C2P) | 24 | 6 | 0 | 0 |
+| [Additions to Functors and Morphisms](functors-additions/) | [Functors and Morphisms](https://stacks.math.columbia.edu/tag/0GNG) (Tag 0GNG) | 2 | 2 | 0 | 0 |
+| [Additions to Derived Categories of Varieties](equiv-additions/) | [Derived Categories of Varieties](https://stacks.math.columbia.edu/tag/0FY0) (Tag 0FY0) | 62 | 2 | 0 | 0 |
+| [Additions to Fundamental Groups of Schemes](pione-additions/) | [Fundamental Groups of Schemes](https://stacks.math.columbia.edu/tag/0BQ6) (Tag 0BQ6) | 1907 | 25 | 5 | 0 |
+| [Additions to Étale Cohomology](etale-cohomology-additions/) | [Étale Cohomology](https://stacks.math.columbia.edu/tag/03N1) (Tag 03N1) | 931 | 34 | 0 | 0 |
+| [Additions to Crystalline Cohomology](crystalline-additions/) | [Crystalline Cohomology](https://stacks.math.columbia.edu/tag/07GI) (Tag 07GI) | 1042 | 20 | 15 | 0 |
+| [Additions to Relative Cycles](relative-cycles-additions/) | [Relative Cycles](https://stacks.math.columbia.edu/tag/0H4B) (Tag 0H4B) | 61 | 3 | 0 | 0 |
+| [Additions to More Étale Cohomology](more-etale-additions/) | [More Étale Cohomology](https://stacks.math.columbia.edu/tag/0F4U) (Tag 0F4U) | 3 | 2 | 0 | 0 |
+| [Additions to The Trace Formula](trace-additions/) | [The Trace Formula](https://stacks.math.columbia.edu/tag/0F5P) (Tag 0F5P) | 70 | 8 | 0 | 0 |
+| [Additions to Properties of Algebraic Spaces](spaces-properties-additions/) | [Properties of Algebraic Spaces](https://stacks.math.columbia.edu/tag/03BO) (Tag 03BO) | 5 | 2 | 0 | 0 |
+| [Additions to Morphisms of Algebraic Spaces](spaces-morphisms-additions/) | [Morphisms of Algebraic Spaces](https://stacks.math.columbia.edu/tag/03H8) (Tag 03H8) | 3 | 1 | 0 | 0 |
+| [Additions to Cohomology of Algebraic Spaces](spaces-cohomology-additions/) | [Cohomology of Algebraic Spaces](https://stacks.math.columbia.edu/tag/071T) (Tag 071T) | 1 | 1 | 0 | 0 |
+| [Additions to Divisors on Algebraic Spaces](spaces-divisors-additions/) | [Divisors on Algebraic Spaces](https://stacks.math.columbia.edu/tag/0838) (Tag 0838) | 1 | 1 | 0 | 0 |
+| [Additions to Derived Categories of Spaces](spaces-perfect-additions/) | [Derived Categories of Spaces](https://stacks.math.columbia.edu/tag/08EY) (Tag 08EY) | 7 | 2 | 0 | 0 |
+| [Additions to More on Morphisms of Spaces](spaces-more-morphisms-additions/) | [More on Morphisms of Spaces](https://stacks.math.columbia.edu/tag/049F) (Tag 049F) | 2 | 2 | 0 | 0 |
+| [Additions to Groupoids in Algebraic Spaces](spaces-groupoids-additions/) | [Groupoids in Algebraic Spaces](https://stacks.math.columbia.edu/tag/0437) (Tag 0437) | 1 | 1 | 0 | 0 |
+| [Additions to Quotients of Groupoids](groupoids-quotients-additions/) | [Quotients of Groupoids](https://stacks.math.columbia.edu/tag/048A) (Tag 048A) | 11 | 3 | 0 | 0 |
+| [Additions to Simplicial Spaces](spaces-simplicial-additions/) | [Simplicial Spaces](https://stacks.math.columbia.edu/tag/09VI) (Tag 09VI) | 39 | 7 | 0 | 0 |
+| [Additions to Formal Algebraic Spaces](formal-spaces-additions/) | [Formal Algebraic Spaces](https://stacks.math.columbia.edu/tag/0AHW) (Tag 0AHW) | 1 | 1 | 0 | 0 |
+| [Additions to Algebraization of Formal Spaces](restricted-additions/) | [Algebraization of Formal Spaces](https://stacks.math.columbia.edu/tag/0AM7) (Tag 0AM7) | 2 | 1 | 0 | 0 |
+| [Additions to Formal Deformation Theory](formal-defos-additions/) | [Formal Deformation Theory](https://stacks.math.columbia.edu/tag/06G7) (Tag 06G7) | 109 | 3 | 0 | 0 |
+| [Additions to Deformation Theory](defos-additions/) | [Deformation Theory](https://stacks.math.columbia.edu/tag/08KW) (Tag 08KW) | 54 | 3 | 0 | 0 |
+| [Additions to The Cotangent Complex](cotangent-additions/) | [The Cotangent Complex](https://stacks.math.columbia.edu/tag/08P5) (Tag 08P5) | 169 | 12 | 0 | 0 |
+| [Additions to Deformation Problems](examples-defos-additions/) | [Deformation Problems](https://stacks.math.columbia.edu/tag/0DVK) (Tag 0DVK) | 75 | 3 | 0 | 0 |
+| [Additions to Examples of Stacks](examples-stacks-additions/) | [Examples of Stacks](https://stacks.math.columbia.edu/tag/04SL) (Tag 04SL) | 50 | 3 | 0 | 0 |
+| [Additions to Sheaves on Algebraic Stacks](stacks-sheaves-additions/) | [Sheaves on Algebraic Stacks](https://stacks.math.columbia.edu/tag/06TF) (Tag 06TF) | 13 | 1 | 0 | 0 |
+| [Additions to Criteria for Representability](criteria-additions/) | [Criteria for Representability](https://stacks.math.columbia.edu/tag/05XE) (Tag 05XE) | 31 | 4 | 0 | 0 |
+| [Additions to Artin's Axioms](artin-additions/) | [Artin's Axioms](https://stacks.math.columbia.edu/tag/07SZ) (Tag 07SZ) | 1 | 1 | 0 | 0 |
+| [Additions to Quot and Hilbert Spaces](quot-additions/) | [Quot and Hilbert Spaces](https://stacks.math.columbia.edu/tag/05X4) (Tag 05X4) | 12 | 4 | 0 | 0 |
+| [Additions to Introducing Algebraic Stacks](stacks-introduction-additions/) | [Introducing Algebraic Stacks](https://stacks.math.columbia.edu/tag/072H) (Tag 072H) | 15 | 1 | 0 | 0 |
+| [Additions to More on Morphisms of Stacks](stacks-more-morphisms-additions/) | [More on Morphisms of Stacks](https://stacks.math.columbia.edu/tag/0BPK) (Tag 0BPK) | 1 | 1 | 0 | 0 |
+| [Additions to Moduli Stacks](moduli-additions/) | [Moduli Stacks](https://stacks.math.columbia.edu/tag/0DLT) (Tag 0DLT) | 37 | 8 | 0 | 0 |
+| [Additions to Moduli of Curves](moduli-curves-additions/) | [Moduli of Curves](https://stacks.math.columbia.edu/tag/0DMG) (Tag 0DMG) | 369 | 5 | 1 | 0 |
+| [Additions to Examples](examples-additions/) | [Examples](https://stacks.math.columbia.edu/tag/026Z) (Tag 026Z) | 1 | 1 | 0 | 0 |

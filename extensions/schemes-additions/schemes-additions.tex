@@ -1,8 +1,8 @@
 % AI-written extension chapter of the AI-integrated Stacks edition, assembled by script
-% (stacks_format_library/extensions_cut/integrate_cut.py, main 84594201, Claude Opus 5.5 at effort max, 5 December 2026)
-% from the integration pass INTEGRATE_STACKS_ALGEBRAIC_GEOMETRY of GPT-6 Astra (OpenAI), ChatGPT Pro mode, over all the
-% additions of this edition (4-5 December 2026). Original text and proofs: CC0-1.0. The Stacks project's own text is
-% neither modified nor copied here. Provenance, literature and checks: RECORDS.jsonl beside this file.
+% (stacks_format_library/extensions_cut/integrate_cut_all.py, Claude Opus 5.5 at effort max, 7 December 2026)
+% from the integration INTEGRATE_STACKS_ALGEBRAIC_GEOMETRY_ALL of GPT-6 Astra (OpenAI), ChatGPT Pro mode
+% (5-7 December 2026). Original text and proofs: CC0-1.0. The Stacks project's own text is neither modified nor
+% copied here. Provenance, literature and checks: RECORDS.jsonl beside this file.
 
 \input{preamble}
 
@@ -21,10 +21,50 @@
 \label{section-introduction}
 
 \noindent
-This chapter is a suggested addition beside Chapter~\ref{schemes-section-phantom}. It holds 1 results of this project's AI research runs. An integration pass by GPT-6 Astra (OpenAI), ChatGPT Pro mode, read all the additions of this edition on 4--5 December 2026: it merged repeats, placed each result beside the section of the Stacks project it extends, wrote its statement in the Stacks project's conventions, credited each result that the literature states to the earliest work it found, at the place, and completed proofs that had gaps. After each result: where it is from, its relation to the Stacks project, and the check the pass made. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
+This chapter is a suggested addition beside Chapter~\ref{schemes-section-phantom}. It holds 29 results of this project's AI research runs. An integration by GPT-6 Astra (OpenAI), ChatGPT Pro mode, read all of this project's algebraic geometry on 5--7 December 2026: the results library, the index of results, the Grothendieck-series and tome runs and this edition's additions. It merged repeats, placed each result beside the section of the Stacks project it extends, wrote its statement in the Stacks project's conventions, credited each result that the literature states to the earliest work it found, at the place, and completed proofs that had gaps; the gaps it could not close are marked as open points. After each result: where it is from, its relation to the Stacks project, and the check the integration made. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
 
 \noindent
-Three universal constructions fix conventions for the scheme-theoretic arguments that follow. Reduction factors each map from a reduced scheme uniquely (Lemma~\ref{schemes-lemma-reduction-functorial}, Grothendieck and Dieudonné (1960), I (5.1.5)). The diagonal and graph identities in Lemma~\ref{schemes-lemma-diagonal-identities} follow by composing the two projections and apply after every base change (Grothendieck and Dieudonné (1960), I (5.3.1)–5.3.15). For locally closed algebraic sets over an algebraically closed field, Remark~\ref{schemes-remark-classical-products-varieties} identifies the closed points and their sheaf of regular functions in the scheme product, recovering the classical product of Serre (1955), II \S{}1, nos. 33 and 35.
+Reduction retains the points of a scheme and replaces each local ring by its quotient by the nilradical. A homomorphism sends nilpotents to nilpotents, so the induced local maps glue and reduction is functorial. The construction in Lemma~\ref{schemes-lemma-reduction-functorial} gives the morphism described in Grothendieck and Dieudonné (1960), I, (5.1.5).
+
+\noindent
+Fibre products retain residue-field information even when the schemes are varieties. Over an algebraically closed field, pairs of closed rational points give the closed points of the product of finite-type schemes. The scheme also has points above nonclosed points. The comparison in Remark~\ref{schemes-remark-classical-products-varieties} uses Serre (1955), II, \S{}1, no. 33. Diagonals and graphs are most conveniently computed by the universal property of the fibre product, as in Lemma~\ref{schemes-lemma-diagonal-identities}.
+
+\section{Quasi-coherent sheaves on affines}
+\label{section-beside-01i6}
+
+\noindent
+This section stands beside Section~\ref{schemes-section-quasi-coherent-affine} of the Stacks project.
+
+\begin{example}[The direct sum of residue modules has more compatible germs than sections]
+\label{example-vol-iii-d-schemes-23-skyscrapers}
+Let k be an infinite algebraically closed field, A = k{[}t{]} and M the direct sum, over a \ensuremath{\in} k, of the A-modules A/(t\ensuremath{-}a). On X = Spec A the associated quasi-coherent sheaf has stalk k at (t\ensuremath{-}a) and zero at the generic point. Its global sections are the direct sum of copies of k, whereas families of germs compatible under every generization form the product of those copies. The germ map is the usual inclusion and the all-ones family lies outside its image. This sheaf is not coherent.
+\end{example}
+
+\noindent
+\textit{Argument.} Localization commutes with direct sums. At (t\ensuremath{-}a) the polynomial t\ensuremath{-}b is a unit for every b different from a, so just the ath summand survives and is the residue field k. In the fraction field all t\ensuremath{-}b are invertible, so that stalk is zero. Algebraic closure accounts for all closed points and the only proper generizations have the zero generic stalk as target. Thus compatibility imposes no relation among the closed-point coordinates, giving the product. By the affine equivalence Stacks 01IB, global sections are M, and their germs give exactly finite support. Every finite generating set for M would be confined to its finite union of supports and miss another nonzero summand. Hence M is not finite and its quasi-coherent sheaf over the Noetherian affine line is not coherent.
+
+\noindent\textit{Source.} From ``Limits of morphism reconstruction from local rings, after Grothendieck''. Check in the integration: independent re-proof.
+
+\begin{theorem}[Quasi-coherent semimodules on a zero-adjoined spectrum]
+\label{theorem-split-zero-after-fgjm-qc}
+For a commutative unital ring \(R\), \(S=R_0\) adjoins a new additive zero \(\tau\) that absorbs multiplication and retains all ring operations on old elements. Write \(e=0_R\) for the old zero and \(\mathbb B\) for the Boolean semiring. \(\eta\) denotes the generic new point. Quasi-coherence uses sheaves locally associated to semimodules by localization. Put \(Y=\operatorname{Spec} R\) and \(X=\operatorname{Spec} R_0\). In the convention just specified, \(\operatorname{QCoh}(X)\) is equivalent to diagrams \(L\to\operatorname{QCoh}(Y)\) over join-semilattices with zero. For such a diagram \((\mathcal A_l)\), its value on a nonempty open \(\{\eta\}\cup U\) is
+\begin{equation}
+ \coprod_{l\in L}\Gamma(U,\mathcal A_l).
+\end{equation}
+The group over each label is added using the diagram maps. When \(U=\emptyset\), each section group is zero and the value is \(L\) as a \(\mathbb B\)-semimodule. Consequently association and global sections give inverse equivalences between \(R_0\)-semimodules and \(\operatorname{QCoh}(X)\).
+\end{theorem}
+
+\begin{proof}
+Let \(L\to\operatorname{QCoh}(Y)\) be a diagram. Define a presheaf on \(X\) by \(\coprod_{l\in L}\Gamma(U,\mathcal A_l)\) on nonempty opens and by the one-element module on the empty open. Its restrictions keep the label and restrict the ordinary module section. The action of \(\mathcal O_X(\{\eta\}\cup U)=\mathcal O_Y(U)_0\) is the ring action on each fiber, with the new zero sending everything to the global zero.
+
+Consider a cover of a nonempty open by nonempty opens and a compatible family of sections. Each member restricts at \(\eta\) to its label in \(L\). Thus all labels coincide, and the family is a compatible family of sections of one \(\mathcal A_l\). It glues uniquely because \(\mathcal A_l\) is a sheaf. This proves the sheaf axiom. Since \(Y\) is affine, write \(\mathcal A_l=\widetilde{A_l}\) for the module \(A_l=\Gamma(Y,\mathcal A_l)\); naturality identifies the diagram maps as localizations of module maps. Proposition~``Localization of semimodules and the cancellative case'' shows on every distinguished open that the sheaf just constructed is \(\widetilde{M}\) for the diagram semimodule \(M\). It is therefore quasi-coherent.
+
+Conversely let \(\mathcal M\) be quasi-coherent on \(X\). Its restriction to the open point \(\eta\) is a \(\mathbb B\)-semimodule, hence a join-semilattice \(L\). On a distinguished open \(V=\{\eta\}\cup D_R(s)\) where \(\mathcal M\) is associated to a semimodule, Proposition~``Localization of semimodules and the cancellative case'' identifies its support semilattice with this same \(L\). The inverse operation and multiplication by \(e\) are defined locally and commute with restrictions. The idempotent section for each \(l\in L\) is unique locally and therefore glues. The sections restricting to \(l\) at \(\eta\) form an abelian group with this idempotent as identity. Their old scalar action is an \(\mathcal O_Y\)-module action. On overlaps these groups and actions agree, because both are defined from \(\mathcal M\) itself. They consequently define sheaves \(\mathcal A_l\) on \(Y\), with linear maps obtained by adding the idempotent for a larger label.
+
+On the indicated distinguished cover these are the sheaves associated to the localized ring-module fibers. Hence they are quasi-coherent \(\mathcal O_Y\)-modules. Every section of \(\mathcal M\) on a nonempty open has one label, and the preceding construction identifies its group fiber with \(\Gamma(U,\mathcal A_l)\). Thus it recovers \(\coprod_{l\in L}\Gamma(U,\mathcal A_l)\). Morphisms preserve the global generic labels and restrict to compatible linear sheaf maps; conversely those data preserve the sheaf formulas. This proves the equivalence of categories. Taking \(U=Y\) in \(\coprod_{l\in L}\Gamma(U,\mathcal A_l)\) and using the ordinary affine equivalence proves that association and global sections are inverse.
+\end{proof}
+
+\noindent\textit{Source.} From ``Projective semimodules over inverse semirings, after Faul, Goswami, Joubert and Manuell''. Check in the integration: targeted proof check.
 
 \section{Quasi-compact morphisms}
 \label{section-beside-01k2}
@@ -41,16 +81,825 @@ Let f:P\ensuremath{\to}T be a separated local isomorphism of schemes and suppose
 Any fibre of a local isomorphism is discrete, so a quasi-compact fibre is finite. Conversely, work over a Noetherian open of the base and restrict first to one irreducible component C with its reduced structure. The pullback is a separated local isomorphism. Its charts are sections over opens of C, each containing the generic point. Two charts containing the same lift of that point agree over the intersection of their images: the equalizer is open by the local-isomorphism property, closed by separatedness, and contains the generic point. Thus charts with a fixed generic lift glue to a single open isomorphic to an open of C. The finitely many opens obtained this way cover the inverse image, and every open of C is quasi-compact by its Noetherian topology. There are finitely many components on a Noetherian open; their inverse images cover the source there. Over an arbitrary affine open of T use a finite subcover by such Noetherian opens, or note directly that any quasi-compact open in a locally Noetherian space is Noetherian. Restricting to an open keeps the generic points of the components that it meets. This proves quasi-compactness.
 \end{proof}
 
-\noindent\textit{Source.} Sharpens a result of ``Research on Grothendieck’s Descentes, cotes 126–133'', Lemma 1.12, pp. 10–11, separated local isomorphisms with finite fibres over a Noetherian scheme. Check in the integration pass: independent re-proof.
+\noindent\textit{Source.} From ``Research on Grothendieck’s Descentes, cotes 126–133'', Lemma 1.12, pp. 10–11, separated local isomorphisms with finite fibres over a Noetherian scheme. Check in the integration: targeted proof check.
+
+\section{Separation axioms}
+\label{section-beside-01kh}
+
+\noindent
+This section stands beside Section~\ref{schemes-section-separation-axioms} of the Stacks project.
+
+\begin{remark}[Separation of a section functor does not follow from representability on detection centers]
+\label{remark-hexagon-series-i-elements-f84}
+In the criterion on cote 91, scan 026, a proper flat finitely presented source, normally flat centers meeting all geometric associated points, and representability of the section functor on these centers need not give a separated scheme of sections.
+\end{remark}
+
+\noindent
+\textit{Argument.} Take \(X=Z_1=S=\operatorname{Spec} k\) and let \(P\to X\) be the affine line with doubled origin. This scheme is obtained by identifying two affine lines along the nonzero locus by the identity. It is locally of finite presentation. All the source and center assumptions hold: the identity is proper and flat, the ideal of the center is zero, and its underlying set contains the only associated point, also after any field extension. The relative section functor over the center equals \(h_P\), hence is representable. The full section functor is the very same \(h_P\). The two maps \(\operatorname{Spec} k[[t]]\to P\) defined by the two charts and the coordinate \(t\) agree over \(k((t))\), but map the closed point to different origins. Thus \(P\) is not separated.
+
+\noindent\textit{Source.} From ``Through the Trenches of the Elements''. Check in the integration: independent re-proof.
+
+\section{Immersions of schemes}
+\label{section-beside-01im}
+
+\noindent
+This section stands beside Section~\ref{schemes-section-immersions} of the Stacks project.
+
+\begin{remark}[Immersions fail source saturation for a Zariski covering]
+\label{remark-hexagon-series-i-elements-f27}
+There is a morphism of affine schemes \(f:X\to Y\) and a Zariski cover of \(X\) by open immersions \(u_i\) for which every \(fu_i\) is an isomorphism, although \(f\) is not an open immersion. Consequently open immersions fail the source-saturation axiom asserting that these conditions imply \(f\) is an open immersion.
+\end{remark}
+
+\noindent
+\textit{Argument.} Take \(Y=\operatorname{Spec}k\) and \(X=\operatorname{Spec}(k\times k)\). The two summands form a Zariski cover of \(X\). Under the fold map \(f\) each is mapped isomorphically to \(Y\). The two distinct points of \(X\) have the same image, whereas every open immersion is injective on points.
+
+\noindent\textit{Source.} From ``Through the Trenches of the Elements''. Check in the integration: independent re-proof.
+
+\section{Monomorphisms}
+\label{section-beside-01l1}
+
+\noindent
+This section stands beside Section~\ref{schemes-section-monomorphisms} of the Stacks project.
+
+\begin{remark}[A finitely presented monomorphism with flat kernel pair and no immersed faithfully flat image]
+\label{remark-hexagon-series-i-elements-f31}
+Over \(S=\operatorname{Spec}k[t]\), the morphism \(f:D(t)\amalg V(t)\to S\) is a finitely presented monomorphism and both projections of its kernel pair are isomorphisms. It admits no factorization \(X\to S'\to S\) with first map faithfully flat and second map an immersion.
+\end{remark}
+
+\noindent
+\textit{Argument.} On each summand \(f\) is an immersion, and the two summands have empty fibre product over \(S\). Hence the diagonal \(X\to X\times_S X\) is an isomorphism. If a factorization as stated existed, \(X\to S'\) would itself be a monomorphism. A faithfully flat quasi-compact monomorphism is an isomorphism by fpqc descent: its kernel pair is the identity, and its fppf sheaf quotient is the base. Quasi-compactness here follows by base change from the quasi-compact \(f\), since \(S'\to S\) is a monomorphism and \(X\times_S S'=X\). Thus \(f\) would be an immersion. Its underlying continuous bijection cannot be a homeomorphism onto its image: the origin is an open point of the disjoint union and is not open in \(S\).
+
+\noindent\textit{Source.} From ``Through the Trenches of the Elements''. Check in the integration: independent re-proof.
+
+\section{Glueing schemes}
+\label{section-beside-01ja}
+
+\noindent
+This section stands beside Section~\ref{schemes-section-glueing-schemes} of the Stacks project.
+
+\begin{theorem}[Arbitrary bad factors without separatedness]
+\label{theorem-zeta-next-nx-l01}
+Fix a prime \(p\), let \(Y=\mathbb A^d_{\mathbb Z}\), and let
+\(Z\subseteq Y_{\mathbb F_p}\) be any closed subscheme. Glue two copies
+\(Y_1,Y_2\) along the identity of \(U=Y\setminus |Z|\), and call the resulting
+scheme \(X\). Then \(X\) is flat and of finite type over \(\mathbb Z\) and
+admits a \(\Lambda\)-structure. Its generic fibre is \(Y_{\mathbb Q}\) and
+\[\zeta_X(s)=\zeta(s-d)\,Z(Z,p^{-s}).\]
+Thus its \(p\)-factor in the correction of ZETA\_TWO~ZT04 is exactly
+\(Z(Z,p^{-s})\). In particular the proposed cyclotomic integral-Tate
+factor assertion is false as stated.
+\end{theorem}
+
+\begin{proof}
+Write \(\varphi_q:Y\to Y\) for coordinatewise \(q\)th powers. The fold map
+\(r:X\to Y\) is the identity on each chart, and write \(i_1:Y\to X\) for the
+first chart. Because Frobenius on \(Y_{\mathbb F_p}\) is the identity on
+its topological space, \(\varphi_p^{-1}(U)=U\). Consequently the two
+maps \(\varphi_p:Y_a\to Y_a\) glue to an endomorphism \(\psi_p\) of \(X\).
+For \(q\ne p\), set
+\[\psi_q=i_1\circ\varphi_q\circ r.\]
+The identities \(r i_1=1\), \(r\psi_p=\varphi_p r\) and
+\(\psi_p i_1=i_1\varphi_p\), together with
+\(\varphi_q\varphi_{q'}=\varphi_{q'}\varphi_q\), prove pairwise
+commutativity for all primes. At \(q\ne p\) the overlap is the whole
+fibre, so \(r:X_{\mathbb F_q}\simeq Y_{\mathbb F_q}\) and \(\psi_q\)
+restricts to its absolute Frobenius. At \(p\) this assertion holds on
+both affine charts by construction. These commuting Frobenius lifts
+supply the \(\Lambda\)-structure by the flat criterion in Borger~\S{}1.1.
+Flatness and local finite type are local on the source; the two affine
+charts are flat and of finite type, and their finite union is
+quasi-compact. Thus \(X\) satisfies the hypotheses in the assertion.
+
+For each \(r\geq1\), the two copies have precisely the points of
+\(Y(\mathbb F_{p^r})\setminus Z(\mathbb F_{p^r})\) identified. Hence
+\[\#X(\mathbb F_{p^r})=p^{dr}+\#Z(\mathbb F_{p^r}).\]
+All other fibres are those of \(Y\). Taking the exponential of
+\(\sum_{r\geq1}\#X(\mathbb F_{p^r})t^r/r\) proves the local identity,
+then the global Euler product and the stated ZT04 correction.
+
+For a completely explicit choice, take \(p=5\), \(d=2\), and
+\(Z:\ y^2=x^3-x\) in \(\mathbb A^2_{\mathbb F_5}\). Its smooth projective
+completion \(E\) (discriminant \(64\ne0\) in \(\mathbb F_5\)) has one
+point at infinity and eight points over \(\mathbb F_5\): the five affine \(x\)-values give respectively
+\(1,1,2,2,1\) choices for \(y\). Silverman, \emph{The Arithmetic of Elliptic Curves}, second edition,
+Theorem~V.2.4 (p.~143), gives
+\[Z(E,t)=\frac{1+2t+5t^2}{(1-t)(1-5t)},\qquad
+ Z(Z,t)=\frac{1+2t+5t^2}{1-5t}.\]
+The two numerator inverse roots are \(-1+2i,-1-2i\), of absolute value
+\(\sqrt5\), whereas every inverse root of a product of factors
+\((1-\xi5^jt)^{\pm1}\) with \(j\in\mathbb Z\) has absolute value an
+integral power of \(5\). The numerator has no root in common with
+\(1-5t\), so cancellation cannot repair the discrepancy. This proves
+refutation. The chosen \(X\) is not separated: the two sections of \(X\)
+obtained by lifting the point \((0,0)\) agree over \(\mathbb Z[1/5]\) and
+disagree at \(5\). In particular this example says nothing against a
+version that expressly assumes separatedness.
+
+The coordinatewise pth power lifts glue across the shared open; for primes q\ensuremath{\neq}p the distinguished-sheet map followed by qth power respects the fold and forces commutation. Doubling precisely Z on the bad fibre adds its point counts in every extension. Over F\ensuremath{_{5}} the seven affine points of y\ensuremath{^{2}}=x\ensuremath{^{3}}\ensuremath{-}x give eight after projective completion and Frobenius trace \ensuremath{-}2, with eigenvalues \ensuremath{-}1\ensuremath{\pm}2i of absolute value \ensuremath{\surd}5; rows/certificates/lib-0082-double/doubled\_fibre.cjs directly recomputes the first four affine counts 7,31,103,639; the extra local factor violates the claimed integral-Tate cyclotomy.
+\end{proof}
+
+\noindent\textit{Source.} From ``ZETA\_NEXT. Effective class numbers from quadratic zero exclusion, bad fibres of \ensuremath{\Lambda}-schemes, and the non-CM gate''. Check in the integration: targeted proof check.
+
+\section{Schemes}
+\label{section-beside-01ii}
+
+\noindent
+This section stands beside Section~\ref{schemes-section-schemes} of the Stacks project.
+
+\begin{theorem}[Reconstruction from a local-ring network]
+\label{theorem-vol-iii-d-schemes-papers-theorem-network-reconstruction}
+A local-ring network \(\phi:X\to Y\) consists of a point map preserving specializations and local ring homomorphisms \(\mathcal O_{Y,\phi(x)}\to\mathcal O_{X,x}\) commuting with all generization homomorphisms. For schemes over \(S\), the data must also commute with the structure maps to \(S\), and their set is denoted \(\operatorname{Net}_S(X,Y)\). Let \(S\) be a scheme, \(X\) a locally Noetherian \(S\)-scheme, and \(Y\) any \(S\)-scheme. An element \(\phi\) of \(\operatorname{Net}_S(X,Y)\) comes from a unique \(S\)-morphism if and only if each \(x\in X\) has an open neighborhood \(U\) for which \(\phi(U)\) is contained in a finite union of affine open subschemes of \(Y\).
+
+In particular, the map \(\operatorname{Hom}_S(X,Y)\to\operatorname{Net}_S(X,Y)\) is bijective whenever the closure of every point of \(Y\) is quasi-compact. This includes every quasi-compact scheme \(Y\). The same conclusions hold if \(X\) is reduced and its underlying space is locally Noetherian.
+\end{theorem}
+
+\begin{proof}
+For a Noetherian affine source, its finitely many associated-prime localizations detect its ring. For a reduced ring with Noetherian spectrum its finitely many minimal-prime localizations do so. In either case Ferrand, Proposition 3, identifies sections on this affine basis with compatible stalk families; agreement of germs and sheaf gluing give the identification on all opens. If finitely many target affine charts cover each local image, the continuity lemma 182.7 makes the point map continuous; pulling back each affine coordinate gives a compatible family, hence a section. These sections respect the ring laws and restrictions on germs and give the prescribed local maps. Uniqueness and agreement with the structural map over S are both checked on points and stalks. Conversely a genuine morphism has an open preimage of one chart around every point. If each point closure in Y is quasi-compact, the finitely many source irreducible components in a Noetherian neighborhood map into the finitely many closures of the images of their generic points. Each closure has a finite affine cover by target opens. This includes quasi-compact Y since its closed subsets are quasi-compact.
+\end{proof}
+
+\noindent\textit{Source.} From ``Reconstructing scheme morphisms from local rings, after Grothendieck and Ferrand''. Check in the integration: targeted proof check.
+
+\begin{theorem}[Testing the source with the affine line]
+\label{theorem-vol-iii-d-schemes-papers-theorem-network-source}
+A local-ring network \(\phi:X\to Y\) consists of a point map preserving specializations and local ring homomorphisms \(\mathcal O_{Y,\phi(x)}\to\mathcal O_{X,x}\) commuting with all generization homomorphisms. For schemes over \(S\), the data must also commute with the structure maps to \(S\), and their set is denoted \(\operatorname{Net}_S(X,Y)\). Suppose the underlying space of a scheme \(X\) is locally Noetherian. The following conditions are equivalent.
+
+\begin{enumerate}
+\item
+  For each open \(U\subset X\), every network \(U\to\mathbf A^1_{\mathbf Z}\) is induced by a morphism.
+\item
+  For each such \(U\), the map \(\Gamma(U,\mathcal O_U)\to R(U)\) is bijective.
+\item
+  On every such \(U\) and for every scheme target, a network comes from a unique morphism if and only if every source point has a neighborhood whose image is contained in finitely many affine target opens.
+\end{enumerate}
+
+It suffices for these conditions that \(X\) have an affine open basis in which every coordinate ring \(A\) injects into a product of finitely many of its prime localizations. Here \(R(U)=\varprojlim_{x\in U}\mathcal O_{U,x}\) is the ring of families compatible with every generization map, and \(\mathbf A^1_{\mathbf Z}=\operatorname{Spec}\mathbf Z[t]\).
+\end{theorem}
+
+\begin{proof}
+The affine-target identification 182.8 with B=Z{[}T{]} identifies its networks with elements of R(U). Since global sections inject into their families of germs, the first two assertions are equivalent. Given the second assertion and the finite-chart property, 182.7 gives continuity. A function on any affine target open gives a compatible stalk family over its preimage, hence a unique section. Ring operations, restrictions, locality, agreement over the base and uniqueness are all checked on stalks. The converse finite-cover implication holds for every genuine morphism. Taking the affine line in (iii) returns (i). Finally apply Ferrand's Proposition 3 on the prescribed affine basis and glue by uniqueness of germs.
+\end{proof}
+
+\noindent\textit{Source.} From ``Reconstructing scheme morphisms from local rings, after Grothendieck and Ferrand''. Check in the integration: targeted proof check.
+
+\begin{lemma}[Families of germs of morphisms]
+\label{lemma-vol-iii-d-schemes-papers-corollary-network-germ-image}
+A local-ring network \(\phi:X\to Y\) consists of a point map preserving specializations and local ring homomorphisms \(\mathcal O_{Y,\phi(x)}\to\mathcal O_{X,x}\) commuting with all generization homomorphisms. For schemes over \(S\), the data must also commute with the structure maps to \(S\), and their set is denoted \(\operatorname{Net}_S(X,Y)\). Let \(X\) be locally Noetherian, or reduced with locally Noetherian underlying space. For every \(S\)-scheme \(Y\), a compatible family in \(\varprojlim_x(\mathcal F_Y)_x\) comes from an \(S\)-morphism exactly when its images of the points locally lie in finitely many affine target opens. Thus every such family comes from a unique morphism whenever the closure of each target point is quasi-compact. Here \(\mathcal F_Y\) is the sheaf on \(X\) sending an open \(U\) to \(\operatorname{Hom}_S(U,Y)\), and \((\mathcal F_Y)_x\) is its stalk of germs of morphisms. The inverse limits of stalks are indexed by points and all generization maps from a special point to a general point.
+\end{lemma}
+
+\begin{proof}
+Compatible germs induce a network, since a representative near a special point is defined at its generizations. The finite-cover criterion 182.1 yields a morphism with this network. To recover each prescribed germ, a local representative and this morphism agree over Spec O\_{X,x}; shrink so both land in a common affine target. In a Noetherian affine source neighborhood a single further localization injects into O\_{X,x} by the finite kernel lemma, hence detects equality on every target function at once. For a reduced affine neighborhood with Noetherian spectrum discard those finitely many irreducible components missing x; the coordinate ring of a remaining distinguished neighborhood injects into the product of its minimal fraction fields through O\_{X,x}. This gives the same conclusion. A genuine morphism has the stated local image condition; sheaf uniqueness gives the converse direction and uniqueness.
+\end{proof}
+
+\noindent\textit{Source.} From ``Reconstructing scheme morphisms from local rings, after Grothendieck and Ferrand''. Check in the integration: targeted proof check.
+
+\begin{theorem}[Bounds on the hypotheses]
+\label{theorem-vol-iii-d-schemes-papers-theorem-network-boundaries}
+A local-ring network \(\phi:X\to Y\) consists of a point map preserving specializations and local ring homomorphisms \(\mathcal O_{Y,\phi(x)}\to\mathcal O_{X,x}\) commuting with all generization homomorphisms. For schemes over \(S\), the data must also commute with the structure maps to \(S\), and their set is denoted \(\operatorname{Net}_S(X,Y)\). There are integral separated locally Noetherian schemes with isomorphic networks whose network isomorphism in one direction does not come from a scheme morphism. For the example obtained by gluing all \(\operatorname{Spec}k[t]_{(t-a)}\), \(a\in k\), along their common \(\operatorname{Spec}k(t)\), with \(k\) infinite and algebraically closed, the morphism in the other direction is a bijective flat monomorphism. There is also an affine source with Noetherian underlying space and a continuous network to \(\mathbf A^1\) which does not come from a morphism. The continuous counterexample uses \(X=\operatorname{Spec}(k[t]\oplus\bigoplus_{a\in k} k[t]/(t-a))\), with the second summand square-zero, and maps to the origin of \(\mathbf A^1_k\) by choosing nilpotent germ \(1\) in every closed-point summand and \(0\) at the generic point.
+\end{theorem}
+
+\begin{proof}
+Use the construction of Temkin--Tyomkin, \S{}3.3.1. For example let \(D=k[t]\) over an infinite algebraically closed field \(k\), with fraction field \(K\), and put \(C=\operatorname{Spec}D\). Glue the spectra of \(D_{\mathfrak m}\) over all closed points of \(C\) along the common open \(\operatorname{Spec}K\). The natural map \(C'\to C\) is bijective and induces an isomorphism on every stalk and every generization homomorphism. The schemes are integral and locally Noetherian. Flatness follows from the localizations. For distinct maximal ideals \(\mathfrak m,\mathfrak n\) their two localizations tensored over \(D\) give \(K\), since every irreducible polynomial has been inverted in at least one factor. The identical-chart tensor is that chart. Thus the diagonal \(C'\to C'\times_C C'\) is an isomorphism, so \(C'\to C\) is a monomorphism and in particular separated. Composition shows \(C'\) is separated over \(k\). Nevertheless a single chart contains just the generic point and one closed point. Its inverse image under the inverse network is not open in \(C\). Each source neighborhood of the generic point contains infinitely many closed points, whereas each quasi-compact open in \(C'\) meets only finitely many. This is the obstruction isolated in the finite-chart criterion.
+
+For the second assertion take the square-zero ring
+\[B=k[t]\oplus\bigoplus_{a\in k}k_a,\qquad k_a=k[t]/(t-a).\]
+The underlying space of \(\operatorname{Spec}B\) is the Noetherian affine line. At the point \(a\) the nilpotent summand of the stalk is \(k_a\), and at the generic point it is zero. Choosing \(1\) in each of the nilpotent summands and zero at the generic point gives a compatible family. The image of every point of the associated network \(\operatorname{Spec}B\to\mathbf A^1_k\) is the origin, so its point map is continuous. A global section with this family would have zero \(k[t]\)-part and a nonzero coordinate at each \(a\), impossible in the direct sum. The same obstruction occurs on every nonempty open. This constructs a nonreduced source with Noetherian topology for which condition {(i)} fails. The module calculation is the square-zero form of the direct-sum skyscraper example.
+\end{proof}
+
+\noindent\textit{Source.} From ``Reconstructing scheme morphisms from local rings, after Grothendieck and Ferrand''. Check in the integration: targeted proof check.
+
+\begin{theorem}[Compatible local data without a morphism]
+\label{theorem-vol-iii-d-schemes-papers-theorem-network-failure}
+A local-ring network \(\phi:X\to Y\) consists of a point map preserving specializations and local ring homomorphisms \(\mathcal O_{Y,\phi(x)}\to\mathcal O_{X,x}\) commuting with all generization homomorphisms. For schemes over \(S\), the data must also commute with the structure maps to \(S\), and their set is denoted \(\operatorname{Net}_S(X,Y)\). Let \(k\) be an infinite algebraically closed field and
+\(X=\operatorname{Spec}k[t]\), with generic point \(\eta\). Glue
+\(U_*=\operatorname{Spec}k[t]\) and one further chart \(U_a=\operatorname{Spec}k[t]\) for each
+\(a\in k\) by the identity on \(D(t-a)\) between \(U_*\) and \(U_a\).
+For \(a\ne b\), the overlap of \(U_a\) and \(U_b\) is
+\(D((t-a)(t-b))\), again with the identity transition. Denote the
+resulting scheme by \(Y\), its common generic point by \(\eta_Y\),
+and the point \(t=a\) in \(U_a\) by \(a_a\).
+
+The scheme \(Y\) is locally Noetherian and locally of finite type over
+\(k\), is nonseparated, and is not quasi-compact. The assignments
+\[\phi(\eta)=\eta_Y,\qquad \phi(a)=a_a\quad(a\in k),\]
+with identity maps on \(k(t)\) and \(k[t]_{(t-a)}\), define an element
+of \(\operatorname{Net}_k(X,Y)\). It is not induced by a scheme morphism; specifically,
+\[\phi^{-1}(U_a)=\{\eta,a\}\]
+is not open.
+
+Let \(j_*,j_a:X\to Y\) be the chart inclusions with the indicated
+coordinate identifications. The germ of \(j_a\) at each closed point
+\(a\), together with the germ of \(j_*\) at \(\eta\), is a compatible
+family in \(\varprojlim_x(\mathcal F_Y)_x\) that has no global representative. Here \(\mathcal F_Y\) is the sheaf on \(X\) sending an open \(U\) to \(\operatorname{Hom}_S(U,Y)\), and \((\mathcal F_Y)_x\) is its stalk of germs of morphisms. The inverse limits of stalks are indexed by points and all generization maps from a special point to a general point.
+\end{theorem}
+
+\begin{proof}
+The proposed overlaps are open. On three extra charts their common
+overlap is the complement of the corresponding three points, and all
+transition maps are the identity on the coordinate \(t\). The same
+description with one or two excluded points applies when the base
+chart occurs. Thus the cocycle and overlap conditions hold. Scheme
+gluing, {[}lit:Stacks, Tags 01JB--01JC{]}, constructs \(Y\) with
+these charts as open subschemes and with precisely the stated
+intersections. Their structural maps to \(\operatorname{Spec}k\) agree on overlaps,
+so \(Y\) is a \(k\)-scheme.
+
+Each chart is an affine line over \(k\). Hence \(Y\) is locally
+Noetherian and locally of finite type. Its points are the common
+generic point, one base point \(a_*\) for each \(a\in k\), and one extra
+point \(a_a\) for each \(a\in k\). Indeed, for \(b\ne a\), the point
+\(t=b\) of \(U_a\) is identified with \(b_*\) through \(D(t-a)\), while
+the point \(t=a\) of \(U_a\) lies in none of the other charts. No
+identification can merge \(a_a\) with another point because every
+overlap involving \(U_a\) omits that point.
+
+The displayed chart cover has no finite subcover: after finitely
+many \(U_a\) have been selected, an extra point belonging to any
+unselected chart is still missing, even if \(U_*\) is selected.
+Thus \(Y\) is not quasi-compact. It is not separated either. Fix \(a\).
+The maps \(j_*,j_a:X\to Y\) agree on \(D(t-a)\) and differ at \(a\).
+If \(Y\) were separated over \(k\), their equalizer would be a closed
+subscheme of \(X\) by {[}lit:Stacks, Tag 01KM{]}. Its defining
+ideal would map to zero in \(k(t)\), because the generic point factors
+through the equalizer. The injection \(k[t]\hookrightarrow k(t)\)
+would make this ideal zero, forcing equality of the two maps on
+\(X\), a contradiction.
+
+The only nonidentity specializations in \(X\) are
+\(\eta\leadsto a\) with \(a\in k\). In \(Y\) the point
+\(\eta_Y\) specializes to \(a_a\), so \(\phi\) preserves these
+specializations. The chart coordinates identify
+\[\mathcal O_{Y,\eta_Y}=k(t),\qquad
+ \mathcal O_{Y,a_a}=k[t]_{(t-a)}.\]
+The homomorphism from the second ring to the first is the ordinary
+localization. The identity homomorphisms prescribed in the theorem
+are local, are \(k\)-linear, and commute with these localization maps.
+This verifies every condition for a network morphism over \(k\).
+
+The chart \(U_a\) contains \(\eta_Y\) and \(a_a\) but no extra point
+\(b_b\) with \(b\ne a\). Therefore \(\phi^{-1}(U_a)=\{\eta,a\}\).
+Every nonempty open subset of \(\operatorname{Spec}k[t]\) contains a distinguished
+open \(D(h)\) for some nonzero polynomial \(h\). Such a polynomial
+vanishes at only finitely many elements of \(k\), so \(D(h)\) contains
+all but finitely many closed points. Since \(k\) is infinite,
+\(\{\eta,a\}\) cannot be open. The point map of a scheme morphism
+is continuous, so the network has no inducing scheme morphism.
+
+Finally, \(j_a\) and \(j_*\) agree on the open \(D(t-a)\), which contains
+\(\eta\). Their germs at \(\eta\) are consequently equal. This verifies
+compatibility of the prescribed germs for every nonidentity
+generization in \(X\); there are no other conditions to check.
+If \(f:X\to Y\) represented this family, equality of its germ with
+that of \(j_a\) at \(a\) would give \(f(a)=a_a\), and equality at
+\(\eta\) would give \(f(\eta)=\eta_Y\). Its point map would be \(\phi\),
+contradicting the failure of continuity. Thus the compatible family
+is not a global section of \(\mathcal F_Y\).
+\end{proof}
+
+\noindent\textit{Source.} From ``Reconstructing scheme morphisms from local rings, after Grothendieck and Ferrand''. Check in the integration: targeted proof check.
+
+\begin{theorem}[Germ failure for the doubled origin (Stacks 01JD construction)]
+\label{theorem-vol-iii-d-schemes-papers-theorem-network-uniqueness-failure}
+Let \(k\) be a field and let \(Z\) be the line with doubled origin:
+two charts \(Z_+=\operatorname{Spec}k[u]\), \(Z_-=\operatorname{Spec}k[u]\) glued by the identity
+on \(D(u)\). Put \(X=\operatorname{Spec}k[t]\). The two chart morphisms
+\(i_+,i_-:X\to Z\) defined by \(u\mapsto t\) agree on \(\operatorname{Spec}k(t)\)
+but differ on \(X\), although \(k[t]\to k(t)\) is injective.
+The target \(Z\) is Noetherian and of finite type over \(k\).
+Their germs at \((t)\) are different, whereas their germs at
+\(\eta=(0)\) agree.
+
+If \(k\) is infinite and algebraically closed, then for this same fixed
+target \(Z\) the map
+\[(\mathcal F_Z)_{(t-a)}\longrightarrow(\mathcal F_Z)_\eta\]
+is noninjective for every \(a\in k\). Consequently there is no open
+neighborhood \(W\) of \(\eta\) such that all maps
+\((\mathcal F_Z)_z\to(\mathcal F_Z)_\eta\), for \(z\in W\), are injective. Here \(\mathcal F_Z\) is the sheaf \(U\mapsto\operatorname{Hom}_k(U,Z)\) on \(X\), and its stalks are germs of morphisms.
+\end{theorem}
+
+\begin{proof}
+The two affine charts and the specified isomorphism on \(D(u)\)
+define the classical doubled-origin scheme
+{[}lit:Stacks, Tag 01JD{]}. They form a finite cover by
+Noetherian affine schemes, so \(Z\) is Noetherian. They also give a
+quasi-compact scheme locally of finite type over \(k\), hence of
+finite type over \(k\).
+
+The chart maps \(i_+\) and \(i_-\) coincide on \(D(t)\) by the gluing
+identification. In particular their composites with \(\operatorname{Spec}k(t)\)
+coincide. At \(t=0\) they take the two distinct origins as their
+values; they are therefore different maps. The ring \(k[t]\) is a
+domain, so its map to \(k(t)\) is injective. If the two germs at
+\((t)\) were equal, the maps would agree on a neighborhood of that
+point and would have the same value there, a contradiction. At
+\(\eta\) they have the same germ because they already agree on
+\(D(t)\).
+
+Now suppose \(k\) is infinite and algebraically closed. For each
+\(a\in k\), define \(h_{a,+},h_{a,-}:X\to Z\) through the two charts
+by the algebra maps \(u\mapsto t-a\). These morphisms agree on
+\(D(t-a)\) and send \(a\) to the two different origins. Their germs at
+\(a\) are distinct, while their images in \((\mathcal F_Z)_\eta\) agree.
+Thus the specialization map is noninjective at every closed point
+\(a\). Every open neighborhood of \(\eta\) contains a closed point,
+indeed all but finitely many of them. No such neighborhood can
+make all the indicated maps injective.
+\end{proof}
+
+\noindent\textit{Source.} From ``Reconstructing scheme morphisms from local rings, after Grothendieck and Ferrand''. Check in the integration: targeted proof check.
+
+\begin{proposition}[Realizing a single specialization]
+\label{proposition-vol-iii-d-schemes-papers-proposition-network-specializations}
+A local-ring network \(\phi:X\to Y\) consists of a point map preserving specializations and local ring homomorphisms \(\mathcal O_{Y,\phi(x)}\to\mathcal O_{X,x}\) commuting with all generization homomorphisms. For schemes over \(S\), the data must also commute with the structure maps to \(S\), and their set is denoted \(\operatorname{Net}_S(X,Y)\). Let \(y\) be a strict specialization of \(\eta\) in an arbitrary scheme \(Y\).
+The pair occurs as the image of two comparable points under a network
+from a locally Noetherian scheme if and only if \(y\in D_Y(\eta)\).
+If every \(D_Y(\eta)\) is contained in finitely many affine open subsets
+of \(Y\), every network to \(Y\) from a locally Noetherian source is induced
+by a unique morphism. Here \(Z_\eta=\overline{\{\eta\}}_{\mathrm{red}}\), and \(D_Y(\eta)\) consists of \(\eta\) and those strict specializations \(y\) for which a discrete valuation ring of \(\kappa(\eta)\) dominates \(\mathcal O_{Z_\eta,y}\), meaning that the inclusion is local and the valuation is centered at \(y\).
+\end{proposition}
+
+\begin{proof}
+Suppose \(x_0\) specializes to \(x_1\) with these respective images. The
+stalk map at \(x_1\), followed by restriction to \(\kappa(x_0)\), has
+kernel the prime defining \(\eta\) in \(\mathcal O_{Y,y}\). Indeed compatibility
+identifies its composite with the map through the field inclusion
+\(\kappa(\eta)\hookrightarrow\kappa(x_0)\). Thus there is an injective
+local homomorphism
+\[\mathcal O_{Z_\eta,y}\ \longrightarrow\
+ \mathcal O_{\overline{\{x_0\}}_{\rm red},x_1}.\]
+The target is a positive-dimensional Noetherian local domain.
+Choose a discrete valuation ring of \(\kappa(x_0)\) dominating it
+(Stacks, Tag 00PH). Restrict its valuation to
+\(\kappa(\eta)\). A nonzero element of the maximal ideal of
+\(\mathcal O_{Z_\eta,y}\) has positive value; consequently the restricted value
+group is a nonzero subgroup of \(\mathbf Z\) and the restriction is a
+discrete valuation centered at \(y\). In the opposite direction the
+spectrum of the specified valuation ring maps to \(Z_\eta\) by its local
+domination map. Its two points realize the required pair.
+
+A Noetherian open neighborhood has finitely many irreducible components.
+Every point specializes from one of their generic points, so its image
+belongs to the union of finitely many of the indicated sets \(D_Y(\eta)\).
+the finite-chart reconstruction theorem now applies. The valuation
+test decides the realizability of each pair individually; the finite-cover
+test of that theorem concerns the image of a whole neighborhood.
+\end{proof}
+
+\noindent\textit{Source.} From ``Reconstructing scheme morphisms from local rings, after Grothendieck and Ferrand''. Check in the integration: targeted proof check.
+
+\begin{lemma}[Perfect targets]
+\label{lemma-vol-iii-d-schemes-papers-corollary-network-perfect-target}
+A local-ring network \(\phi:X\to Y\) consists of a point map preserving specializations and local ring homomorphisms \(\mathcal O_{Y,\phi(x)}\to\mathcal O_{X,x}\) commuting with all generization homomorphisms. For schemes over \(S\), the data must also commute with the structure maps to \(S\), and their set is denoted \(\operatorname{Net}_S(X,Y)\). Let \(Y\) be any perfect scheme of characteristic \(p>0\) and \(X\) any
+locally Noetherian scheme. Every network \(X\to Y\) comes from a unique
+morphism. For each nonempty connected component \(C\) of \(X\) its restriction
+has the form \(C\to\operatorname{Spec}\kappa(y)\to Y\), for a unique point \(y\) and a
+unique ring map \(\kappa(y)\to\Gamma(C,\mathcal O_C)\). A scheme of characteristic \(p\) is perfect when its absolute Frobenius is an isomorphism.
+\end{lemma}
+
+\begin{proof}
+The local domain of a reduced point closure in a perfect scheme is
+perfect: every prime ideal in a perfect ring is stable under taking
+\(p\)-th roots, and localization preserves perfectness. A strict
+specialization cannot have a dominating discrete valuation, since every
+nonzero element of its maximal ideal has arbitrarily deep \(p\)-power
+roots in that ideal and hence cannot have a positive integer valuation.
+By the specialization criterion, comparable
+source points have identical images. On a Noetherian open, the image
+is constant on each of its finitely many irreducible components. Components
+that meet have the same image. The point map is therefore locally constant,
+and constant on every connected component. Connected components are open
+in a locally Noetherian scheme. the finite-chart reconstruction theorem
+now gives the morphism. On \(C\) it induces
+\(\mathcal O_{Y,y}\to\Gamma(C,\mathcal O_C)\). Every element of \(\mathfrak m_y\) has
+\(p^n\)-th roots in \(\mathfrak m_y\) for all \(n\), so its image in every
+\(\mathcal O_{C,x}\) belongs to \(\bigcap_n\mathfrak m_x^{p^n}=0\) by Krull
+intersection. The map consequently factors through \(\kappa(y)\). Maps
+out of \(C\) into the affine scheme \(\operatorname{Spec}\kappa(y)\) are exactly the stated
+ring maps. Over a specified base the component maps are subject to
+compatibility with the given structure morphisms.
+\end{proof}
+
+\noindent\textit{Source.} From ``Reconstructing scheme morphisms from local rings, after Grothendieck and Ferrand''. Check in the integration: targeted proof check.
+
+\begin{lemma}[The perfect scheme receiving a locally Noetherian scheme]
+\label{lemma-vol-iii-d-schemes-papers-corollary-network-coperfection}
+Let \(X\) be a locally Noetherian scheme of characteristic \(p\). For a nonempty
+connected component \(C\), set
+\[F_C=\varprojlim_{u\mapsto u^p}\Gamma(C,\mathcal O_C).\]
+Projection to the first entry identifies \(F_C\) with the perfect field
+\(\bigcap_{n\geq 0}\Gamma(C,\mathcal O_C)^{p^n}\). The universal morphism from
+\(X\) to a perfect scheme has target
+\[X_{\rm per}=\coprod_{C\in\pi_0(X)}\operatorname{Spec}F_C .\]
+In particular \(X_{\rm per}\) is locally Noetherian. Here \(\pi_0(X)\) is the set of connected components, and the inverse limit consists of sequences \((u_0,u_1,\ldots)\) with \(u_{n+1}^p=u_n\); the universal property is that every map from \(X\) to a perfect scheme factors uniquely through \(X\to X_{\rm per}\).
+\end{lemma}
+
+\begin{proof}
+For \(u=(u_n)\) in the limit and \(x\in C\), if the residue of \(u_0\) is
+zero then all residues of \(u_n\) are zero, and
+\(u_n=u_{n+j}^{p^j}\in\mathfrak m_x^{p^j}\) for every \(j\). Thus every
+germ \(u_n\) at \(x\) vanishes. Otherwise all germs are units. The
+zero-germ locus and unit locus of \(u_0\) are complementary opens.
+Connectedness makes one of them empty. This proves both injectivity of
+the projection and that a nonzero sequence has a componentwise
+inverse. Frobenius is an automorphism of the limit, with inverse the
+shift to the next entry. An element in the intersection of Frobenius
+images restricts, on every Noetherian affine open, to a unique
+compatible sequence by Fontaine--Jannsen, Lemma 6.0.1.
+On overlaps sequences agree by the stalkwise injectivity just proved;
+hence they glue, giving the asserted identification even for a
+non-quasi-compact \(C\).
+
+For a perfect target \(Y\), the perfect-target factorization
+identifies a map \(C\to Y\) with a point \(y\) and a map from the perfect
+field \(\kappa(y)\) to \(\Gamma(C,\mathcal O_C)\). This ring map lifts uniquely
+to \(F_C\) by applying it to the successive unique roots. Such data
+are precisely a map \(\operatorname{Spec}F_C\to Y\). These natural bijections glue
+over the open components of \(X\), proving the universal property.
+\end{proof}
+
+\noindent\textit{Source.} Sharpens a result of Jean-Marc Fontaine and Uwe Jannsen, \emph{Frobenius gauges and a new theory of p-torsion sheaves in characteristic p. I} (2021), Lemma 6.0.1 and pp. 83–84, existence of the outgoing universal perfect scheme, with local Noetherianity left open. From ``Reconstructing scheme morphisms from local rings, after Grothendieck and Ferrand''. Check in the integration: targeted proof check.
+
+\begin{lemma}[Compatible sections of a separated scheme]
+\label{lemma-vol-iii-d-schemes-papers-corollary-network-sections}
+Let \(X\) be locally Noetherian and let \(p:H\to X\) be separated,
+and locally of finite type. Suppose that for
+each \(x\in X\) there is a section
+\[s_x:\operatorname{Spec}\mathcal O_{X,x}\longrightarrow H\]
+of the pullback of \(p\), and these sections are compatible under
+every generization. Then a unique section \(s:X\to H\) induces
+all the \(s_x\).
+\end{lemma}
+
+\begin{proof}
+Regard each local section as a germ of an X-morphism into H. The extension and uniqueness comparison for a locally finite-type target over a locally Noetherian source (Stacks, Tag 0BX6(2)(c)) identifies these germs with the maps on the local spectra. Their compatibility under generization gives a compatible stalk family of the sheaf U\ensuremath{\mapsto}Hom\_X(U,H). For separated H the Noetherian separated-target criterion of Hua \S{}32 applies, locally and then globally, giving the unique morphism with these germs. Being over X, it is the desired section.
+\end{proof}
+
+\noindent\textit{Source.} Stated in Michel Hua, \emph{Énoncés des notes de travail de Grothendieck démontrés en Lean 4, et questions ouvertes} (2026), \S{}32, pp. 157–158, separated-target theorem and following arbitrary-base remark, applied to H/X. From ``Reconstructing scheme morphisms from local rings, after Grothendieck and Ferrand''. Check in the integration: targeted proof check.
+
+\begin{lemma}[Compatible sections of an unramified scheme]
+\label{lemma-vol-iii-d-schemes-23-sections-records-paper23-root-manuscrip}
+Let \(X\) be a locally Noetherian scheme, and let \(p:H\to X\) be a separated, unramified morphism locally of finite presentation. For \(x\in X\), let \(j_x:\operatorname{Spec}\mathcal O_{X,x}\to X\) be the canonical morphism. Suppose that there is a morphism \(s_x:\operatorname{Spec}\mathcal O_{X,x}\to H\) with \(p\circ s_x=j_x\) for every \(x\). For each generization \(y\) of \(x\), let \(j_{y,x}:\operatorname{Spec}\mathcal O_{X,y}\to\operatorname{Spec}\mathcal O_{X,x}\) be induced by localization, and assume \(s_y=s_x\circ j_{y,x}\). Then there is a unique section \(s:X\to H\) of \(p\) such that \(s\circ j_x=s_x\) for every \(x\).
+\end{lemma}
+
+\begin{proof}
+Local finite presentation implies local finite type. The separated finite-type local-section reconstruction theorem therefore applies to the given compatible sections over Spec O\_{X,x}, over the base X. It supplies a unique X-morphism X\ensuremath{\to}H inducing all these local sections. Such an X-morphism is a section of H\ensuremath{\to}X.
+\end{proof}
+
+\noindent\textit{Source.} Stated in Michel Hua, \emph{Énoncés des notes de travail de Grothendieck démontrés en Lean 4, et questions ouvertes} (2026), \S{}32, pp. 157–158, separated-target theorem and following arbitrary-base remark; application to sections. From ``Limits of morphism reconstruction from local rings, after Grothendieck''. Check in the integration: targeted proof check.
+
+\section{Affine schemes}
+\label{section-beside-01hr}
+
+\noindent
+This section stands beside Section~\ref{schemes-section-affine-schemes} of the Stacks project.
+
+\begin{lemma}[Affine targets]
+\label{lemma-vol-iii-d-schemes-papers-lemma-network-affine-target}
+A local-ring network \(\phi:X\to Y\) consists of a point map preserving specializations and local ring homomorphisms \(\mathcal O_{Y,\phi(x)}\to\mathcal O_{X,x}\) commuting with all generization homomorphisms. For schemes over \(S\), the data must also commute with the structure maps to \(S\), and their set is denoted \(\operatorname{Net}_S(X,Y)\). For every scheme \(U\) and ring \(B\), there is a natural bijection
+\[\operatorname{Net}_{\mathbf Z}(U,\operatorname{Spec}B)\simeq\operatorname{Hom}_{\rm rings}(B,R(U)).\]
+Under it, ordinary morphisms correspond to the map induced by \(\Gamma(U,\mathcal O)\to R(U)\). Here \(R(U)=\varprojlim_{u\in U}\mathcal O_{U,u}\) is the ring of local-ring families compatible under generization, and \(\operatorname{Hom}_{\rm rings}\) denotes unital ring homomorphisms.
+\end{lemma}
+
+\begin{proof}
+A network gives for each \(u\) the map from \(B\) to the local ring at its image and then to \(\mathcal O_{U,u}\). These maps are compatible under generization. Conversely a family of ring maps \(g_u:B\to\mathcal O_{U,u}\) defines the prime \(\mathfrak p_u=g_u^{-1}(\mathfrak m_u)\) and a unique local homomorphism \(B_{\mathfrak p_u}\to\mathcal O_{U,u}\). If \(u'\) generalizes \(u\), every element mapping to a unit at \(u\) maps to a unit at \(u'\). Thus \(\mathfrak p_{u'}\subseteq\mathfrak p_u\), and the maps of localizations commute since the original maps from \(B\) do. These operations are inverse. The last assertion is the ordinary affine-target adjunction. Grothendieck gives its unit-germ proof in his Montpellier notes {[}lit:GrothendieckMontpellierCote161, cote 161-4, scan 015{]}.
+\end{proof}
+
+\noindent\textit{Source.} From ``Reconstructing scheme morphisms from local rings, after Grothendieck and Ferrand''. Check in the integration: targeted proof check.
+
+\begin{lemma}[The open locus of geometrically faithful affine period]
+\label{lemma-vol-iv-b-combinatorial-lem-period-open}
+Define \(S_0(U)=1\), \(S_1(U)=U\) and \(S_{j+1}(U)=US_j(U)-S_{j-1}(U)\) for \(j\geq1\). Put \(F_1=F_2=1\), \(F_{2m}=S_{m-1}\) for \(m\geq1\), and \(F_{2m+1}=S_m+S_{m-1}\) for \(m\geq1\). For \(n\geq3\) set \(g_n(U)=\prod_{d\mid n,\ d<n}F_d(U)\).
+
+For a commutative ring \(A\) and \(\alpha\in A\), put \(u_\alpha(x,y)=(1+\alpha x-y,x)\) on the affine plane over \(A\). Let \(\mathcal P_n(A)\) consist of those \(\alpha\) for which \(u_\alpha^n=\mathrm{id}\) over \(A\) and the induced affine transformation has exact order \(n\) after every map from \(A\) to an algebraically closed field; \(\mathcal P_n=\mathcal P_n\) is this parameter functor.
+
+For every \(n\geq3\), the functor \(\mathcal P_n\) is represented by the affine ring \(\bigl(\mathbb Z[U]/(F_n)\bigr)[1/g_n]\), with universal parameter the image of \(U\).
+\end{lemma}
+
+\begin{proof}
+Write the kth image of the origin as (a\ensuremath{_{k}},a\ensuremath{_{k-1}}) with a\ensuremath{_{0}}=a\ensuremath{_{-1}}=0 and a\ensuremath{_{k+1}}=1+Ua\ensuremath{_{k}}\ensuremath{-}a\ensuremath{_{k-1}}. Swapping the coordinates conjugates the affine map to its inverse, so the negative kth image has coordinates reversed. For k\ensuremath{\geq}1, successive differences a\ensuremath{_{k}}\ensuremath{-}a\ensuremath{_{k-1}} obey the homogeneous recurrence with first two values 1,U and thus equal S\ensuremath{_{k-1}}. For n=2m the mth and negative mth images coincide exactly when S\ensuremath{_{m-1}}=0. For n=2m+1 the (m+1)st and negative mth images coincide exactly when S\ensuremath{_{m}}+S\ensuremath{_{m-1}}=0. In each case this says the origin returns at n. Its two adjacent orbit points return as well, and these three points form an affine frame over every ring. The closure equation is therefore exact over the coefficient ring. On a geometric fibre some proper divisor of n gives closure precisely when the corresponding F\_d vanishes. An element avoiding all geometric points' maximal ideals is a unit, by passage to the algebraic closure of any residue field. This gives the indicated universal localization, including for the zero ring.
+\end{proof}
+
+\noindent\textit{Source.} Sharpens a result of Michel Hua, \emph{Énoncés des notes de travail de Grothendieck démontrés en Lean 4, et questions ouvertes} (2026), Theorem 42.1, pp. 209–210, closure over arbitrary commutative rings. From ``Integral parameter rings for pinned affine polygon rotations after Grothendieck''. Check in the integration: targeted proof check.
+
+\begin{theorem}[Integral parameter rings for faithful polygon rotations]
+\label{theorem-vol-iv-b-combinatorial-thm-period-rings}
+For a commutative ring \(A\) and \(\alpha\in A\), put \(u_\alpha(x,y)=(1+\alpha x-y,x)\) on \(\mathbb A_A^2\). The functor \(\mathcal P_n(A)\) consists of the parameters \(\alpha\) for which \(u_\alpha^n=\mathrm{id}\) over \(A\) and the induced affine transformation has exact order \(n\) after every map from \(A\) to an algebraically closed field.
+
+Let \(S_0(U)=1\), \(S_1(U)=U\), and \(S_{j+1}(U)=US_j(U)-S_{j-1}(U)\) for \(j\geq1\). Set \(F_1=F_2=1\), \(F_{2m}=S_{m-1}\) for \(m\geq1\), and \(F_{2m+1}=S_m+S_{m-1}\) for \(m\geq1\). For \(d\geq3\), let \(\Psi_d\in\mathbb Z[U]\) be the monic trace cyclotomic polynomial characterized by \(\Phi_d(T)=T^{\varphi(d)/2}\Psi_d(T+T^{-1})\), where \(\Phi_d\) is the \(d\)th cyclotomic polynomial and \(\varphi\) is Euler's totient function.
+
+For every \(n\geq3\), the functor \(\mathcal P_n\) is represented by
+\begin{equation}
+ D(g_n)\ \subset\ \operatorname{Spec}\bigl(\mathbb Z[U]/(F_n)\bigr),
+ \qquad g_n=\prod_{\substack{d\mid n\\ d<n}}F_d(U).
+\end{equation}
+Here \(D(g_n)\) is the open subset where \(g_n\) is invertible, with its induced scheme structure. It is affine, and its coordinate ring, with the universal parameter given by the image of \(U\), is
+\begin{equation}
+ B_n=
+ \begin{cases}
+ \mathbb Z[U]/(\Psi_p),&n=p\text{ an odd prime},\\[2pt]
+ \mathbb Z[1/2,U]/(\Psi_{2p}),&n=2p,\ p\text{ an odd prime},\\[2pt]
+ \mathbb Z,&n=4,\quad U=0,\\[2pt]
+ \mathbb Z[1/n,U]/(\Psi_n),&\text{all other }n\geq3.
+ \end{cases}
+\end{equation}
+These identifications are natural for all commutative rings, including nonreduced rings.
+\end{theorem}
+
+\begin{proof}
+Intersect the open of exact geometric order with the closure equation. The primitive localization result identifies this open with a standard open of the integral trace ring. At a prime ideal take an algebraic closure of its residue field. If the residue characteristic does not divide n, the rotation has order n. For n=p\ensuremath{^{r}}m with p not dividing m, the order calculation gives m for m\textgreater2, p for m=1 and odd p, 2p for m=2 and odd p, and four for m=1 in characteristic two. Equality to n therefore retains every prime for odd prime n or n=4, excludes just characteristic two for n twice an odd prime, and excludes every prime dividing n otherwise. These are exactly the points where the stated integer is invertible. Two open subschemes of the same scheme on the same open set carry the same restricted sheaf, even in nonreduced fibres. Since the fourth trace polynomial is U, its quotient is the integers. The unique map to the zero ring also gives the required parameter.
+\end{proof}
+
+\noindent\textit{Source.} Sharpens a result of Alexander Grothendieck, \emph{Montpellier mathematical archives, cote 78} (undated manuscript), Cote 78, scans 115–117, especially scan 117 lines 18–24; scan 120 lines 4 and 7, order summary. The formulas, with their exceptional square, are Grothendieck’s. From ``Integral parameter rings for pinned affine polygon rotations after Grothendieck''. Check in the integration: targeted proof check.
+
+\begin{theorem}[Exceptional prime fibres and affine rotation orders]
+\label{theorem-vol-iv-b-combinatorial-thm-period-wild}
+For a commutative ring \(A\) and \(\alpha\in A\), put \(u_\alpha(x,y)=(1+\alpha x-y,x)\) on \(\mathbb A_A^2\). The functor \(\mathcal P_n(A)\) consists of the parameters \(\alpha\) for which \(u_\alpha^n=\mathrm{id}\) over \(A\) and the induced affine transformation has exact order \(n\) after every map from \(A\) to an algebraically closed field.
+
+Let \(B_n\) be the coordinate ring representing \(\mathcal P_n\). For \(n=p\) and \(n=2p\) with \(p\) odd, these rings are \(B_p=\mathbb Z[U]/(\Psi_p)\) and \(B_{2p}=\mathbb Z[1/2,U]/(\Psi_{2p})\), where \(\Phi_d(T)=T^{\varphi(d)/2}\Psi_d(T+T^{-1})\) defines the trace cyclotomic polynomial; \(\Phi_d\) and \(\varphi\) are the cyclotomic polynomial and Euler totient. Also \(B_4=\mathbb Z\) with parameter \(U=0\).
+
+For every odd prime \(p\), the characteristic-\(p\) fibres of the two exceptional rings are
+\begin{align}
+ B_p\otimes_\mathbb Z\mathbf F_p&\simeq
+ \mathbf F_p[U]/\bigl((U-2)^{(p-1)/2}\bigr),\\
+ B_{2p}\otimes_\mathbb Z\mathbf F_p&\simeq
+ \mathbf F_p[U]/\bigl((U+2)^{(p-1)/2}\bigr).
+\end{align}
+They have their displayed nonreduced structure when \(p\geq5\). For \(n=4\), the characteristic-two fibre is \(\operatorname{Spec}\mathbf F_2\), and its affine rotation has exact order four. These are all nonempty fibres of \(\mathcal P_n\) at primes dividing \(n\); every other such fibre is empty.
+\end{theorem}
+
+\begin{proof}
+For n=p or 2p the reduced cyclotomic polynomials in the eigenvalue T are (T\ensuremath{-}1)\^{}(p\ensuremath{-}1) and (T+1)\^{}(p\ensuremath{-}1). If e=(p\ensuremath{-}1)/2, multiplication by T\ensuremath{^{e}} converts (T+T\ensuremath{^{-1}}\ensuremath{\mp}2)\ensuremath{^{e}} to (T\ensuremath{\mp}1)\^{}(p\ensuremath{-}1). Substitution of T+T\ensuremath{^{-1}} into the Laurent ring is injective over the prime field by the leading power of T. Thus the two stated powers are the full trace equations. In the twice-prime case 2 is a unit at p. For p\ensuremath{\geq}5 the class U\ensuremath{\mp}2 is a nonzero nilpotent, whereas p=3 has exponent one. At n=4 the parameter vanishes. The square of the binary affine rotation is translation by (1,1), and squaring it again gives the identity. The description of the localized integral rings excludes every other characteristic dividing n.
+\end{proof}
+
+\noindent\textit{Source.} Sharpens a result of Alexander Grothendieck, \emph{Montpellier mathematical archives, cote 78} (undated manuscript), Cote 78, scans 115–117, especially scan 117 lines 18–24; scan 120 lines 4 and 7, order summary. The formulas, with their exceptional square, are Grothendieck’s. From ``Integral parameter rings for pinned affine polygon rotations after Grothendieck''. Check in the integration: targeted proof check.
+
+\begin{lemma}[Field-defined affine configurations survive nonzero base change]
+\label{lemma-vol-iv-b-combinatorial-lem-poly-field-basechange}
+Let \(k\) be a field and let a finite affine configuration in \(\mathbb A_k^n\) consist of selected \(k\)-rational vertices and selected affine linear subspaces, with their equality and containment relations. Suppose its selected vertices include an affine frame \(v_0,\ldots,v_n\), so \(v_1-v_0,\ldots,v_n-v_0\) form a basis of \(k^n\). Over every nonzero commutative \(k\)-algebra \(A\), the base-changed selected objects have exactly the same equality and containment relations. If an affine \(A\)-automorphism of \(\mathbb A_A^n\) permutes the selected constant vertex sections by one global permutation, that automorphism is the base change of an affine automorphism defined over \(k\).
+\end{lemma}
+
+\begin{proof}
+A failed containment or equality between the field-defined affine subspaces has a nonzero coefficient in an affine equation or a minor distinguishing them. In a nonzero algebra over the field that coefficient is a unit. Existing relations are polynomial identities and persist under any base change. For a symmetry which sends each selected vertex globally to another, evaluate it at the affine frame. All of these images belong to the original field. Solving by the field-valued inverse frame matrix shows that the translation and every linear coefficient are in that field; its determinant is a nonzero field scalar.
+\end{proof}
+
+\noindent\textit{Source.} From ``Counterexamples and integral models for Grothendieck’s regular-polyhedron axioms''. Check in the integration: targeted proof check.
+
+\begin{lemma}[Coordinate simplices preserve subset incidence]
+\label{lemma-vol-iv-b-combinatorial-lem-poly-simplex}
+Let \(R\) be a nonzero commutative ring and \(T\) a finite set. In affine space with coordinates \((t_v)_{v\in T}\), put
+\[X_R=\{(t_v):\textstyle\sum_{v\in T}t_v=1\}.\]
+For \(v\in T\), let \(e_v\) be the coordinate section with \(t_v=1\) and all other coordinates zero. For a nonempty subset \(A\subseteq T\), let \(X_A\) be their affine span; equivalently, \(t_v=0\) for \(v\notin A\) and \(\sum_{v\in A}t_v=1\). Then \(X_A\) is a relative affine subspace isomorphic to \(\mathbb A_R^{|A|-1}\), and for all nonempty \(A,B\subseteq T\),
+\[X_A\subseteq X_B\quad\Longleftrightarrow\quad A\subseteq B.\]
+Every permutation of \(T\) extends uniquely to an affine automorphism of \(X_R\) carrying each \(e_v\) to its prescribed image.
+\end{lemma}
+
+\begin{proof}
+For a nonempty subset of coordinates eliminate one variable using the sum-one equation. Setting all outside coordinates equal to zero then exhibits its affine span as an affine space of dimension the cardinality minus one. Inclusion follows by setting more coordinates to zero. If a coordinate belongs only to the first subset, the unit vector at that coordinate lies in the first span and violates one of the second span's equations over every nonzero ring. Finally the unit vectors give an affine frame of the sum-one hyperplane, so permuting them extends uniquely and the inverse permutation gives the inverse affine map.
+\end{proof}
+
+\noindent\textit{Source.} From ``Counterexamples and integral models for Grothendieck’s regular-polyhedron axioms''. Check in the integration: targeted proof check.
+
+\section{Locally ringed spaces}
+\label{section-beside-01ha}
+
+\noindent
+This section stands beside Section~\ref{schemes-section-locally-ringed-spaces} of the Stacks project.
+
+\begin{proposition}[Faithfulness for arbitrary schemes]
+\label{proposition-vol-iii-d-schemes-papers-proposition-network-faithfulness}
+A local-ring network \(\phi:X\to Y\) consists of a point map preserving specializations and local ring homomorphisms \(\mathcal O_{Y,\phi(x)}\to\mathcal O_{X,x}\) commuting with all generization homomorphisms. For schemes over \(S\), the data must also commute with the structure maps to \(S\), and their set is denoted \(\operatorname{Net}_S(X,Y)\). For any schemes \(X,Y\) over \(S\), the map
+\[\operatorname{Hom}_S(X,Y)\longrightarrow\operatorname{Net}_S(X,Y)\]
+is injective.
+\end{proposition}
+
+\begin{proof}
+Suppose \(f,g:X\to Y\) induce the same network data. Their point
+maps are equal. For each open \(V\subseteq Y\) and each
+\(s\in\mathcal O_Y(V)\), the pullbacks \(f^\sharp(s)\) and \(g^\sharp(s)\)
+are sections on the same open \(f^{-1}(V)=g^{-1}(V)\).
+At every point \(x\) of this open, their germs are the images of the
+germ \(s_{f(x)}\) under the equal local homomorphisms
+\(f^\sharp_x=g^\sharp_x\). Sections with the same germs are equal
+by the sheaf axiom {[}lit:Stacks, Tag 0079{]}. Thus
+\(f^\sharp=g^\sharp\) on every open,
+which together with equality of point maps proves \(f=g\).
+\end{proof}
+
+\noindent\textit{Source.} Stated in the Stacks project, Tags 008C, 01HA, sheaf maps determined by stalk maps and definition of morphisms of locally ringed spaces. From ``Reconstructing scheme morphisms from local rings, after Grothendieck and Ferrand''. Check in the integration: targeted proof check.
+
+\begin{lemma}[Locally nilpotent derivations of local rings]
+\label{lemma-vol-iii-d-schemes-lemma-local-ring-values}
+Here \(\operatorname{Nil}(A)=\{a\in A:a^r=0\text{ for some }r\geq1\}\) is the nilradical and \(A_{\mathrm{red}}=A/\operatorname{Nil}(A)\). Local nilpotence means that for every \(a\in A\) some power \(D^r(a)\) vanishes; hence \(\exp(\pm D)(a)=\sum_{j\geq0}(\pm1)^jD^j(a)/j!\) is a finite sum. A local homomorphism preserves the maximal ideal.
+
+Let \(A\) be a local commutative \(\mathbb Q\)-algebra and \(D\) a locally
+nilpotent derivation of \(A\). Then \(D(A)\subset\operatorname{Nil}(A)\). The
+automorphisms \(\exp(\pm D)\) induce the identity on \(A_{\mathrm{red}}\)
+and are local ring homomorphisms.
+\end{lemma}
+
+\begin{proof}
+For a unit \(a\in A\), the polynomials
+\[\Phi(a)=\sum_{j\geq0}\frac{D^j(a)}{j!}t^j,
+ \qquad
+ \Phi(a^{-1})=\sum_{j\geq0}\frac{D^j(a^{-1})}{j!}t^j\]
+are finite. By the iterated Leibniz identity their product is one.
+Thus \(\Phi(a)\) is a unit of \(A[t]\). The polynomial-unit criterion
+of ConradPolynomialUnits (Theorem 2.2, pp.~1--2) says that
+every positive-degree coefficient is nilpotent. In particular
+\(D(a)\) is nilpotent. If \(b\) is not a unit in the local ring \(A\),
+then \(1-b\) is a unit, so \(D(b)=-D(1-b)\) is nilpotent as well.
+This proves \(D(A)\subset\operatorname{Nil}(A)\).
+
+Each positive iterate \(D^j(b)\) belongs to \(D(A)\), hence is nilpotent.
+The finite sum \((\exp(\pm D)-1)(b)\) is therefore in the nilradical,
+which is an ideal. The exponentials are inverse algebra
+automorphisms by Theorem~B, and both are the identity modulo the
+nilradical. A prime ideal contains the nilradical, so both maps
+preserve every prime, in particular the maximal ideal. They are
+local homomorphisms. The zero-ring case, if allowed in the local-ring
+convention, is immediate and does not require the cited criterion.
+
+In a local ring each a is a unit or 1\ensuremath{-}a is. For a unit u, its locally finite orbit exp(tD)(u) has polynomial inverse exp(tD)(u\ensuremath{^{-1}}); reducing modulo every prime makes the polynomial constant, so Du is nilpotent. Apply this to a or 1\ensuremath{-}a and then to its derivatives. Exponential and inverse are both the identity modulo the nilradical and are local.
+\end{proof}
+
+\noindent\textit{Source.} From ``Exponentials and differential automorphisms in Grothendieck’s characteristic-zero notes''. Check in the integration: targeted proof check.
+
+\begin{example}[Unbounded nilpotence on a one-point scheme]
+\label{example-vol-iii-d-schemes-example-unbounded-stalk}
+All vector spaces and direct sums here are over \(\mathbb Q\), and the square-zero algebra multiplication is \((q,m)(q',m')=(qq',qm'+q'm)\). A derivation is locally nilpotent when each element is killed by a power depending on that element; it is uniformly nilpotent when one power kills the whole algebra. A linear automorphism is locally or uniformly unipotent when its difference from the identity has the corresponding nilpotence property. Differential order at most one means that every double commutator with multiplication operators vanishes. The stalk hypothesis referred to below is local nilpotence at every local ring, with exponent allowed to depend on the point and the germ.
+
+Let \(M\) be the direct sum, over \(r\geq1\), of vector spaces with
+bases \(e_{r,0},\ldots,e_{r,r-1}\). Define
+\[T(e_{r,0})=0,\qquad T(e_{r,j})=e_{r,j-1}\quad(j\geq1).\]
+Every vector has finite support, so \(T\) is locally nilpotent. Since
+\(T^{r-1}(e_{r,r-1})=e_{r,0}\ne0\), it has no uniform bound.
+On \(A=\mathbb Q\oplus M\) with \(M^2=0\), put \(D(q,m)=(0,Tm)\).
+The square-zero multiplication directly gives the derivation identity.
+Every prime of \(A\) contains \(M\), and \(A/M=\mathbb Q\), so \(\operatorname{Spec} A\) has
+one point and its local ring is \(A\). This derivation satisfies the
+stalk hypothesis of Theorem~D, but no power of it vanishes on the
+only nonempty open neighborhood. Its exponential is a differential
+automorphism of order at most one by Theorem~C and is locally,
+but not uniformly, unipotent by Theorem~B.
+\end{example}
+
+\noindent
+\textit{Argument.} Let \(M\) be the direct sum, over \(r\geq1\), of vector spaces with
+bases \(e_{r,0},\ldots,e_{r,r-1}\). Define
+\[T(e_{r,0})=0,\qquad T(e_{r,j})=e_{r,j-1}\quad(j\geq1).\]
+Every vector has finite support, so \(T\) is locally nilpotent. Since
+\(T^{r-1}(e_{r,r-1})=e_{r,0}\ne0\), it has no uniform bound.
+On \(A=\mathbb Q\oplus M\) with \(M^2=0\), put \(D(q,m)=(0,Tm)\).
+The square-zero multiplication directly gives the derivation identity.
+Every prime of \(A\) contains \(M\), and \(A/M=\mathbb Q\), so \(\operatorname{Spec} A\) has
+one point and its local ring is \(A\). This derivation satisfies the
+stalk hypothesis of Theorem~D, but no power of it vanishes on the
+only nonempty open neighborhood. Its exponential is a differential
+automorphism of order at most one by Theorem~C and is locally,
+but not uniformly, unipotent by Theorem~B.
+
+On the other hand, the derivation \(d/dx\) of \(\mathbb Q[x]\) in
+Example~Translation gives a locally nilpotent action without a uniform exponent extends to its localizations,
+but it is not locally nilpotent on \(\mathbb Q[x]_{(x)}\). Indeed
+\[\left(\frac{d}{dx}\right)^n\frac{1}{1-x}
+   =\frac{n!}{(1-x)^{n+1}}\ne0
+ \quad(n\geq0).\]
+Its affine exponential is translation, which moves points of the
+reduced affine line. This verifies the distinction in Theorem~D;
+local nilpotence on an affine coordinate ring does not remain
+local nilpotence on all its local rings.
+
+On a square-zero extension by the sum of Jordan blocks of all finite lengths, the induced derivation kills each vector eventually, but has no single exponent on the unique stalk. On \ensuremath{\mathbf{Q}}{[}x{]}, \ensuremath{\partial} acts locally nilpotently on polynomials but ceases to do so on the germ 1/x at a point where x is a unit, since its nth derivative is (\ensuremath{-}1)\^{}n n!/x\^{}(n+1).
+
+\noindent\textit{Source.} From ``Exponentials and differential automorphisms in Grothendieck’s characteristic-zero notes''. Check in the integration: targeted proof check.
+
+\begin{theorem}[Stalkwise locally nilpotent exponentials on schemes]
+\label{theorem-vol-iii-d-schemes-theorem-stalkwise-exponentials}
+For a locally nilpotent endomorphism on germs, the exponential is the pointwise finite sum \(\exp D=\sum_{j\geq0}D^j/j!\). For the scheme automorphism below, \(E_D^\#=\exp D\) on the structure sheaf, and \(X_{\mathrm{red}}\) denotes the reduction of \(X\).
+
+Let \(X\) be a scheme over \(\mathbb Q\), and let \(D:\mathcal O_X\to\mathcal O_X\) be a
+\(\mathbb Q\)-linear sheaf derivation. Suppose \(D_x\) is locally nilpotent on
+every stalk \(\mathcal O_{X,x}\), with an exponent allowed to depend on both
+the point and the germ. Then the locally finite exponential formulas
+give a sheaf automorphism \(\exp D\) and a scheme automorphism \(E_D\)
+with identity underlying topological map and identity restriction to
+\(X_{\mathrm{red}}\).
+
+If \(f:X\to S\) and \(D\) kills the image of \(f^{-1}\mathcal O_S\), then \(E_D\)
+is an \(S\)-automorphism. If \(D,D'\) satisfy the stalk condition and
+commute, then so does \(D+D'\), and
+\[E_0=\operatorname{id}_X,\qquad E_{D+D'}=E_D\circ E_{D'}.\]
+The stalk condition is strictly weaker than a uniform operator bound
+on a neighborhood of every point. Local nilpotence on the coordinate
+ring of one affine open alone does not imply the stalk condition.
+\end{theorem}
+
+\begin{proof}
+Fix a section \(s\in\mathcal O_X(W)\) and a point \(x\in W\). By hypothesis
+\(D_x^n(s_x)=0\) for some \(n\). The equality of this germ to zero
+means that there is a neighborhood \(V\subset W\) of \(x\) on which
+\(D^n(s)\) vanishes. All higher iterates then vanish on \(V\), and
+\[\sum_{j=0}^{n-1}\frac{D^j(s)|_V}{j!}\]
+defines a section there. At a point in the intersection of two such
+neighborhoods the two sections have the same germ, namely the finite
+exponential of that germ. They therefore agree on the intersection.
+The sheaf axiom glues them to a section, which we call \(\exp D(s)\).
+This construction is compatible with restriction. Its additivity,
+multiplicativity and inverse \(\exp(-D)\) can all be checked on
+stalks, where they follow from Theorem~B.
+
+Locally nilpotent derivations of local rings shows that every induced stalk
+map is local and is the identity modulo its nilradical. Thus the
+identity map of the underlying space together with this sheaf
+automorphism is an isomorphism of locally ringed spaces, hence a
+scheme automorphism. On the reduction its stalk maps are the
+identity; therefore its restriction to \(X_{\mathrm{red}}\) is the
+identity. If \(D\) kills the image of \(f^{-1}\mathcal O_S\), every positive
+exponential term vanishes there. The sheaf map is then compatible
+with \(f\), proving the relative assertion.
+
+For the addition law it remains to justify local nilpotence of the
+sum on each stalk. More generally let \(u,v\) be commuting locally
+nilpotent endomorphisms of a module and fix \(m\). Choose \(s\) with
+\(v^sm=0\). The finitely many vectors \(m,vm,\ldots,v^{s-1}m\) admit
+a common bound \(r\) for \(u\). Thus \(u^iv^jm=0\) whenever \(i\geq r\)
+or \(j\geq s\), and the binomial expansion gives
+\((u+v)^{r+s-1}m=0\). The same finite calculation proves
+\(\exp(u+v)m=\exp u\exp v\,m\).
+Apply this on every stalk. It proves both the required hypothesis
+for \(D+D'\) and the equality of the sheaf exponentials. Scheme
+pullbacks reverse the order of composition, but these two sheaf
+automorphisms commute, so the asserted order for
+\(E_D\circ E_{D'}\) gives the same equality.
+The strictness statements follow from the next example and the
+calculation after it.
+
+For a germ killed by a power of D, its section is killed on a neighbourhood depending on that germ. The resulting finite exponentials agree on overlaps and glue without a uniform neighbourhood bound for all inputs. On a local ring exp(tD) sends units to polynomial units, forcing positive-degree coefficients into the nilradical, and hence exp(\ensuremath{\pm}D) induces the identity on reductions. Commuting local derivations add by the binomial formula. A block-length example gives the strict distinction of bounds.
+\end{proof}
+
+\noindent\textit{Source.} From ``Exponentials and differential automorphisms in Grothendieck’s characteristic-zero notes''. Check in the integration: targeted proof check.
+
+\section{A representability criterion}
+\label{section-beside-01jf}
+
+\noindent
+This section stands beside Section~\ref{schemes-section-representable} of the Stacks project.
+
+\begin{proposition}[Two obstructions to finite-type configuration representability]
+\label{proposition-research-sa04-a1-notfinite}
+For a string type \(\tau=(p_1,\ldots,p_{m-1})\), use the pinned reflection model on \(\widehat V=R^{m+1}\) with basis \(e_0,\ldots,e_m\), affine hyperplane \(E=\{\sum x_j=1\}\), vectors \(a_i=e_{i+1}-e_i\), functionals \(h_i=e_i^*-e_{i+1}^*+(1+\alpha_i)\sum_{j=i+2}^m e_j^*\) and generators \(s_i=1+a_i h_i\) for \(0\leq i<m\); the sum is empty at \(i=m-1\). The pinned flag consists of the affine spans of \(e_0,\ldots,e_i\). A faithful realization requires exactly the prescribed face incidences on every geometric fiber; the unrigidified configuration groupoid retains all geometric automorphisms. The configuration groupoid of 70/122--123 is not a scheme. Furthermore,
+even after pinning, the functor requiring faithful geometric incidences
+for every allowed infinite type is not in general representable by a
+scheme of finite type. In particular, the finite-type assertion in
+A.1(a), with all its requested types and incidences, is false.
+\end{proposition}
+
+\begin{proof}
+A scheme, considered as a groupoid-valued functor, has only identity
+automorphisms. A regular triangle over \(\mathbb R\), with its centre and
+line at infinity if these are retained, has nonidentity symmetries.
+Thus the unrigidified configuration groupoid cannot be that functor.
+Passing to isomorphism classes is a change of functor, not a cure for
+this argument about groupoids; passing to all descended forms naturally
+retains torsors under the symmetry group.
+
+There is also a separate obstruction, independent of automorphisms.
+The manuscript explicitly allows \(p_i=\infty\) on 70/4. Over
+\(\mathbb C\), let \(t\in\mathbb G_m\setminus\{1,-1\}\) and put
+\[v_j=(t^j,t^{-j})\quad(j\in\mathbb Z),\qquad
+ r(x,y)=(y,x),\quad s(x,y)=(ty,t^{-1}x).\]
+The vertices lie on the smooth conic \(xy=1\), consecutive vertices
+define the edges, and \(r,s\) generate the usual infinite-dihedral action
+when \(t\) is not a root of unity. Three consecutive vertices are
+affinely independent: a line meets this conic in at most two geometric
+points. The same fact proves that there are exactly the incidences of
+the infinite polygon if and only if \(t\) is not a root of unity.
+After normalizing these three vertices this is the one-parameter pinned
+family with \(\alpha=t+t^{-1}\). Thus the inverse image of the faithful
+realization functor in this parameter curve has complex points precisely
+the non-roots of unity.
+
+If it were of finite type, its morphism to the pinned parameter scheme
+and its base change to this curve would be of finite type. Chevalley's
+theorem, in the exact form of Stacks Project, Tag 054K
+stacks054K, would make its image constructible. A constructible
+subset of an irreducible complex algebraic curve is finite or cofinite.
+The set in question and its complement are both infinite, a
+contradiction. The map to the pinned parameter scheme is natural
+because the trace is invariant under the unique pinned isomorphism.
+
+The unrigidified groupoid can have a nontrivial stabilizer over a field. Separately, for the infinite polygon a faithful pinned geometric realization exists in characteristic zero while each algebraic closure of a finite field supplies only finite generator orbits. Chevalley excludes this generic-only image for a finite-type model; the two obstructions concern different functors.
+\end{proof}
+
+\noindent\textit{Source.} From ``Regular configurations, tame Euler characteristic and local duality in Grothendieck’s notes''. Check in the integration: targeted proof check.
 
 \section{What was learned}
 \label{section-learned}
 
 \noindent
-The topology of a classical product can be finer than the product topology. Applying projection identities to schemes, then restricting to closed points, prevents a false topological identification. A different use of generic points strengthens ``Research on Grothendieck’s Descentes, cotes 126–133'', Lemma 1.12. For a separated local isomorphism with locally Noetherian underlying target space, Lemma~\ref{lemma-a-localiso-qc} detects quasi-compactness by finite fibres at the generic points of its components. Separation controls the coincidences between local sheets, so this test reaches special points as well.
+The closed-point description is sufficient for a classical algebraic set over an algebraically closed field. The scheme-theoretic description supplies the maps on residue fields that are needed for base change and the diagonal.
 
 \noindent
-The chapter follows the Stacks project, Grothendieck and Dieudonné (1960), Serre (1955), ``Research on Grothendieck’s Descentes, cotes 126–133''.
+The chapter follows the Stacks project, Grothendieck and Dieudonné (1960), Serre (1955).
 
 \bibliography{schemes-additions}
 \bibliographystyle{amsalpha}

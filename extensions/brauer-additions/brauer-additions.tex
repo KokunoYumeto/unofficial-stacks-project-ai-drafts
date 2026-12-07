@@ -1,8 +1,8 @@
 % AI-written extension chapter of the AI-integrated Stacks edition, assembled by script
-% (stacks_format_library/extensions_cut/integrate_cut.py, main 84594201, Claude Opus 5.5 at effort max, 5 December 2026)
-% from the integration pass INTEGRATE_STACKS_ALGEBRAIC_GEOMETRY of GPT-6 Astra (OpenAI), ChatGPT Pro mode, over all the
-% additions of this edition (4-5 December 2026). Original text and proofs: CC0-1.0. The Stacks project's own text is
-% neither modified nor copied here. Provenance, literature and checks: RECORDS.jsonl beside this file.
+% (stacks_format_library/extensions_cut/integrate_cut_all.py, Claude Opus 5.5 at effort max, 7 December 2026)
+% from the integration INTEGRATE_STACKS_ALGEBRAIC_GEOMETRY_ALL of GPT-6 Astra (OpenAI), ChatGPT Pro mode
+% (5-7 December 2026). Original text and proofs: CC0-1.0. The Stacks project's own text is neither modified nor
+% copied here. Provenance, literature and checks: RECORDS.jsonl beside this file.
 
 \input{preamble}
 
@@ -21,13 +21,22 @@
 \label{section-introduction}
 
 \noindent
-This chapter is a suggested addition beside Chapter~\ref{brauer-section-phantom}. It holds 9 results of this project's AI research runs. An integration pass by GPT-6 Astra (OpenAI), ChatGPT Pro mode, read all the additions of this edition on 4--5 December 2026: it merged repeats, placed each result beside the section of the Stacks project it extends, wrote its statement in the Stacks project's conventions, credited each result that the literature states to the earliest work it found, at the place, and completed proofs that had gaps. After each result: where it is from, its relation to the Stacks project, and the check the pass made. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
+This chapter is a suggested addition beside Chapter~\ref{brauer-section-phantom}. It holds 58 results of this project's AI research runs. An integration by GPT-6 Astra (OpenAI), ChatGPT Pro mode, read all of this project's algebraic geometry on 5--7 December 2026: the results library, the index of results, the Grothendieck-series and tome runs and this edition's additions. It merged repeats, placed each result beside the section of the Stacks project it extends, wrote its statement in the Stacks project's conventions, credited each result that the literature states to the earliest work it found, at the place, and completed proofs that had gaps; the gaps it could not close are marked as open points. After each result: where it is from, its relation to the Stacks project, and the check the integration made. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
 
 \noindent
-Local Brauer invariants and the centralizer theorem constrain which roots of unity may occur in a central simple algebra or in its maximal subfields. Lemma~\ref{lemma-lem-local} applies the degree constraints over the 2-adics to possible noncentral scalar cube roots. The splitting-field results also include the incompressibility statement Lemma~\ref{lemma-lem-incompressible} for the indicated prime-power index [Serre (1973 English edition), Karpenko (2013 (preprint 2009))].
+Quaternion algebras turn several calculations in this chapter into tests of one Brauer class. For a nonsingular diagonal ternary form \ensuremath{\langle}a,b,c\ensuremath{\rangle} in characteristic different from two, the products of the first two and of the first and third basis vectors anticommute. Their squares identify the even Clifford algebra with (\ensuremath{-}ab,\ensuremath{-}ac) in Remark~\ref{remark-hexagon-series-iv-combinatorial-f54} [Voight (2011)]. In Proposition~\ref{proposition-prop-local-brauer-frame} the Hilbert symbol of (\ensuremath{-}1,\ensuremath{-}3) over Q\ensuremath{_{3}} determines a sign from two matrix traces. The same class occurs globally in Proposition~\ref{proposition-vol-i-a-tower-papers-prop-lm1-two-brauer-symbols}. The class (\ensuremath{-}3,3) splits because 3 is a norm from Q(\ensuremath{\surd}\ensuremath{-}3), while (\ensuremath{-}3,\ensuremath{-}3)=(\ensuremath{-}1,\ensuremath{-}3) ramifies at 3 and at the real place [Serre (1973 English edition), Milne (2020)].
 
 \noindent
-The effective part takes an algebra presented by structure constants and asks for its division factor. Theorem~\ref{theorem-c-henselian-central-simple-algorithms} separates the field operations and congruence decisions supplied as input from the algebraic transformations needed to produce a division algebra and a matrix size. Reduced norm and reduced characteristic polynomial can be computed directly from multiplication identities. The global function-field algorithm combines the explicitly presented base tower and local splitting data under its stated effective hypotheses.
+The distinction controls a marked lifting problem. The dicyclic group of order twelve is the fibre product of S\ensuremath{_{3}} and C\ensuremath{_{4}} over their sign quotients. For a fixed S\ensuremath{_{3}} representation with nontrivial quadratic sign a, its lift exists exactly when the quaternion class (a,\ensuremath{-}1) vanishes. The possible lifts differ by quadratic characters. When only the quadratic field is prescribed, one must also realize an S\ensuremath{_{3}} extension with that field as its sign field. Proposition~\ref{proposition-vol-i-a-tower-papers-prop-lm1-fixed-dicyclic-lift} and Theorem~\ref{theorem-vol-i-a-tower-papers-thm-lm1-constant-dicyclic-lifts} distinguish these questions. The latter produces the required cubic character from a ray class group [Milne (2020), Milne and S. (2020)].
+
+\noindent
+Centralizer and degree arguments give other tests for splitting. In Lemma~\ref{lemma-lem-local} an element with scalar cube c\ensuremath{^{3}} in a degree-three division algebra over Q\ensuremath{_{2}} must equal c. A different root would generate the unramified quadratic cyclotomic field, which cannot embed in a degree-three division algebra. The global companion Lemma~\ref{lemma-lem-torsion} applies the same subfield-degree constraint over Q(\ensuremath{\surd}\ensuremath{-}23). Over a general ring, the trace and determinant hypotheses of Proposition~\ref{proposition-vol-i-a-tower-papers-prop-lm1-algebraic-pinning} produce four matrix units that split a rank-four Azumaya algebra. For a division algebra of prime-power degree, every rational self-map of its Severi–Brauer variety is dominant, as recorded in Lemma~\ref{lemma-lem-incompressible} [the Stacks project, Karpenko (2013 (preprint 2009))].
+
+\noindent
+The effective results begin with a multiplication table. Theorem~\ref{theorem-c-henselian-central-simple-algorithms} computes the division factor and an actual matrix decomposition under explicit assumptions on the presentation of a henselian field. Congruence decisions and Greenberg approximation enter the valued-field argument. Over a global function field, a local place can witness failure to split; Theorem~\ref{theorem-c-global-function-central-simple-algorithms} also constructs matrix units in characteristic dividing the degree [Greenberg (1966), the Stacks project]. Two applications require further structure. The twisted-sheaf index and determinant yield a divisibility obstruction even for positive virtual rank in Theorem~\ref{theorem-thm-semireg-residual-tensor-rank}. In the third algebraic case of Berger–Klosin, Lemma 6.8, the alternating outer block in Example~\ref{example-kt-bk2026-long-root-sign-scope} permits a negative long-root sign; a symmetric polarization forces the positive sign [Polishchuk (2013), Lieblich (2008), Berger and Klosin (2026)].
+
+\noindent
+Let D be a central division algebra of degree three over Q\ensuremath{_{2}}. If x\ensuremath{^{3}}=c\ensuremath{^{3}} with c\ensuremath{\in}Q\ensuremath{_{2}}\ensuremath{\times} and x\ensuremath{\neq}c, then x/c solves T\ensuremath{^{2}}+T+1=0. That polynomial stays irreducible modulo 2, so Q\ensuremath{_{2}}(x/c) would be quadratic. Extending this subfield to a maximal subfield of D would make 2 divide 3, contrary to the maximal-subfield degree theorem (the Stacks project, Tag 074W). Thus x=c.
 
 \section{The Brauer group of a field}
 \label{section-beside-074j}
@@ -73,40 +82,40 @@ Both traces are unchanged by independent conjugation, which proves
 its invariance on the entire stated domain.
 \end{proof}
 
-\noindent\textit{Source.} Check in the integration pass: targeted proof check.
+\noindent\textit{Source.} From ``The arithmetic quotient of the profinite Grothendieck--Teichm"uller group''. Check in the integration: independent re-proof.
 
 \begin{theorem}[Residual tensor algebra and reduced rank]
 \label{theorem-thm-semireg-residual-tensor-rank}
 Here \(\widehat X=\operatorname{Pic}^0(X)\), \(P_t\) is the degree-zero line bundle represented by \(t\), and a coherent equivariant lift means an object equipped with isomorphisms from its translated and tensored transforms satisfying the specified multiplication coherence. Virtual rank is the alternating sum of the ranks of cohomology sheaves. In the equivariant perfect category, simple means scalar endomorphisms and gluable means vanishing of negative self-Ext. Full semiregularity means injectivity of the degree-two categorical trace map to Hochschild homology of degree \(-2\); in the effective translation--tensor setting this is the full Buchweitz--Flenner trace--Atiyah map on invariant self-Ext, with target \(\bigoplus_{j\ge0}H^{j+2}(X,\Omega_X^j)\) in the fixed Hochschild--Kostant--Rosenberg convention.
 
 Let \(X\) be a complex abelian variety and let \(T\subset\widehat X\) be a finite subgroup. Fix a coherent action by the tensor functors \[\Phi_t(-)=P_t\otimes(-),\qquad t\in T,\] where \(P_t\) represents the indicated point of \(\widehat X\). A choice of the coherent multiplication maps makes \[\mathcal{A}=\bigoplus_{t\in T}P_t
- \qquad(\text{S38.1})\] an associative strongly graded algebra; replacing every \(P_t\) by its inverse or passing to the opposite algebra only changes the conventions, not the conclusions. Let \(b:T\times T\to\mathbf C^*\) be its scalar commutator, let \(R=\operatorname{rad}(b)\), and put \[r=|R|,\qquad d=\sqrt{|T|/r}.
- \qquad(\text{S38.2})\]
+ \qquad(\text{1})\] an associative strongly graded algebra; replacing every \(P_t\) by its inverse or passing to the opposite algebra only changes the conventions, not the conclusions. Let \(b:T\times T\to\mathbf C^*\) be its scalar commutator, let \(R=\operatorname{rad}(b)\), and put \[r=|R|,\qquad d=\sqrt{|T|/r}.
+ \qquad(\text{2})\]
 
 \textbf{(a) Center and reduced rank.} The integer \(d\) is positive. The center is \(\bigoplus_{t\in R}P_t\), its spectrum is a connected finite étale cover \[p:B\longrightarrow X,\qquad\deg p=r,
- \qquad(\text{S38.3})\] and, after choosing an origin above zero, \(B\) is an abelian variety and \(p\) is an isogeny. Viewed over its center, \(\mathcal{A}\) is an Azumaya algebra \(\mathcal{A}_B\) of degree \(d\) on \(B\). A further finite étale isogeny trivializes \(\mathcal{A}_B\) as a matrix algebra.
+ \qquad(\text{3})\] and, after choosing an origin above zero, \(B\) is an abelian variety and \(p\) is an isogeny. Viewed over its center, \(\mathcal{A}\) is an Azumaya algebra \(\mathcal{A}_B\) of degree \(d\) on \(B\). A further finite étale isogeny trivializes \(\mathcal{A}_B\) as a matrix algebra.
 
 Suppose a perfect object \(\mathcal E\) on \(X\) of positive virtual rank \(N\) has a coherent \(T\)-equivariant lift. Then \[m:=\frac{N}{rd}\in\mathbf Z_{>0},\qquad
  |T|r=(rd)^2\mid N^2.
- \qquad(\text{S38.4})\] If \(\beta=[\mathcal{A}_B]\in\operatorname{Br}(B)\), then \[m\beta=0,\qquad d\beta=0,
+ \qquad(\text{4})\] If \(\beta=[\mathcal{A}_B]\in\operatorname{Br}(B)\), then \[m\beta=0,\qquad d\beta=0,
  \qquad\operatorname{ind}(\beta_{\mathbf C(B)})\mid m.
- \qquad(\text{S38.5})\] In particular, \(m=1\), or more generally \(\gcd(m,d)=1\), forces \(\beta=0\). Here the index is the usual index over the function field; no assertion that a minimal generic splitting rank is realized by a global bundle is needed.
+ \qquad(\text{5})\] In particular, \(m=1\), or more generally \(\gcd(m,d)=1\), forces \(\beta=0\). Here the index is the usual index over the function field; no assertion that a minimal generic splitting rank is realized by a global bundle is needed.
 
 \textbf{(b) Exact character conversion when the Brauer class splits.} If \(\beta=0\), choose a vector bundle \(S\) of rank \(d\) with \(\mathcal{A}_B\simeq\mathcal End(S)\). Then \[\operatorname{ch}(S)=d\exp\!\left(\frac{c_1(S)}d\right).
- \qquad(\text{S38.6})\] There is an ordinary perfect object \(F\) of virtual rank \(m\) on \(B\) such that \[p^*\operatorname{ch}(\mathcal E)
+ \qquad(\text{6})\] There is an ordinary perfect object \(F\) of virtual rank \(m\) on \(B\) such that \[p^*\operatorname{ch}(\mathcal E)
        =rd\exp\!\left(\frac{c_1(S)}d\right)\operatorname{ch}(F).
- \qquad(\text{S38.7})\] For the numerical conclusion it is enough to construct \(F\) from the alternating sum of the equivariant cohomology sheaves. Thus (S38.7) does not require an unproved comparison of equivariant derived categories.
+ \qquad(\text{7})\] For the numerical conclusion it is enough to construct \(F\) from the alternating sum of the equivariant cohomology sheaves. Thus (7) does not require an unproved comparison of equivariant derived categories.
 
 \textbf{(c) Balanced real multiplication.} Suppose now that \(X\) is a polarized abelian fourfold with a Rosati-invariant rational real-quadratic action \(\mathbf Q(\sqrt{\Delta_0})\), of type \((2,2)\), where \(\Delta_0>1\) is squarefree. Write \(\theta=\theta_1+\theta_2\) for the orthogonal polarization components along the two real-multiplication eigenspaces, and use \[D=\int_X\frac{\theta^4}{24},\qquad
  C=\frac{\theta_1^2+\theta_2^2}{2},\qquad
  v_q=1-qC+q^2\frac{\theta^4}{24},\qquad q>0.\] Assume \[e^{-c_1(\mathcal E)/N}\operatorname{ch}(\mathcal E)=Nv_q.
- \qquad(\text{S38.8})\] If \(\beta=0\), the ordinary object \(F\) in (b), with the integral polarization \(\theta_B=p^*\theta\), satisfies \[e^{-c_1(F)/m}\operatorname{ch}(F)=m\,p^*v_q,
+ \qquad(\text{8})\] If \(\beta=0\), the ordinary object \(F\) in (b), with the integral polarization \(\theta_B=p^*\theta\), satisfies \[e^{-c_1(F)/m}\operatorname{ch}(F)=m\,p^*v_q,
  \qquad D_B=rD.
- \qquad(\text{S38.9})\]
+ \qquad(\text{9})\]
 
 If the original \(T\)-equivariant lift is simple, gluable and fully semiregular, the numerical identity for the equivariant simple, gluable, fully semiregular object gives \[k=\frac{4DN^2q^2}{|T|}\in\{2,4\}.
- \qquad(\text{S38.10})\] Then, whenever \(\beta=0\), \[\boxed{\Delta_0\mid m,\qquad k=2\Longrightarrow 2\mid m.}
- \qquad(\text{S38.11})\] In particular \textbf{reduced rank \(m=1\) is impossible for every coherent pure-tensor action}, including nondegenerate commutator actions. This conclusion applies to positive virtual rank, not merely to vector bundles. It does not assume that the ordinary \(F\) is semiregular.
+ \qquad(\text{10})\] Then, whenever \(\beta=0\), \[\boxed{\Delta_0\mid m,\qquad k=2\Longrightarrow 2\mid m.}
+ \qquad(\text{11})\] In particular \textbf{reduced rank \(m=1\) is impossible under these balanced numerical, simplicity, gluability and semiregularity assumptions for every coherent pure-tensor action}, including nondegenerate commutator actions. This conclusion applies to positive virtual rank, not merely to vector bundles. It does not assume that the ordinary \(F\) is semiregular.
 \end{theorem}
 
 \begin{proof}
@@ -115,7 +124,7 @@ If the original \(T\)-equivariant lift is simple, gluable and fully semiregular,
 The coherence maps identify \(P_t\otimes P_u\) with \(P_{t+u}\) and are associative. Comparing the maps for \((t,u)\) and \((u,t)\) gives a scalar \(b(t,u)\) because an automorphism of a line bundle on the connected projective variety \(X\) is scalar. Associativity shows that \(b\) is an alternating bicharacter. Polishchuk's finite Heisenberg representation theorem identifies every central-character block of the twisted group algebra with a matrix algebra of size \(d=\sqrt{|T|/r}\); see Polishchuk, Section 1.1, printed pp.4--5, with its reduction by the radical in Lemma 1.2.1, printed pp.6--7. These are imported background statements, not a new representation-theoretic claim.
 
 The grading also identifies the center directly. A component in \(P_t\) commutes with every \(P_u\) exactly when \(b(t,u)=1\) for every \(u\). Since the graded components are independent, sums do not introduce further central terms. Hence \[Z(\mathcal{A})=\bigoplus_{t\in R}P_t.
- \qquad(\text{S38.12})\]
+ \qquad(\text{12})\]
 
 Let \(M\) be an exponent of \(T\). Pullback by \([M]:X\to X\) trivializes every \(P_t\). The resulting multiplication maps are constant, because they are holomorphic functions on a connected projective variety. Thus \([M]^*\mathcal{A}\) is a constant twisted group algebra and its center is the constant algebra \(\mathbf C^r\). It follows by finite étale descent that \(\operatorname{Spec}_X Z(\mathcal{A})\) is a finite étale cover of degree \(r\), and that the corresponding algebra over this cover is étale locally \(\operatorname{Mat}_d\).
 
@@ -124,35 +133,555 @@ The cover is connected. For a nontrivial \(P\in\operatorname{Pic}^0(X)\) one has
 \textbf{2. Virtual rank and Brauer divisibility}\quad
 
 Tensoring by a line bundle is exact for the usual coherent-sheaf \(t\)-structure. Thus every cohomology sheaf \(\mathcal H^i(\mathcal E)\) inherits its coherent tensor equivariance, equivalently a left \(\mathcal{A}\)-module structure. Passing to the center identifies it with a coherent \(\mathcal{A}_B\)-module \(M_i\) on \(B\), whose pushforward is \(\mathcal H^i(\mathcal E)\). Étale locally \(\mathcal{A}_B=\operatorname{Mat}_d\), and a module is a column module of rank \(d\) tensored with an ordinary coherent sheaf. Its generic rank is therefore \(d\) times an integer. Since \(B\) is connected, these ranks are well defined, and \[N=r\sum_i(-1)^i\operatorname{rk}(M_i)
-   =rd\sum_i(-1)^i m_i.\] This gives \(m=\sum_i(-1)^im_i=N/(rd)>0\) and (S38.4).
+   =rd\sum_i(-1)^i m_i.\] This gives \(m=\sum_i(-1)^im_i=N/(rd)>0\) and (4).
 
 On the gerbe of local splittings of \(\mathcal{A}_B\), local Morita transforms of the \(M_i\) are twisted coherent sheaves of ranks \(m_i\), with the opposite Brauer sign if the alternative left/right convention is used. This gerbe is smooth over the regular variety \(B\), so these sheaves are perfect. Their alternating class has virtual rank \(m\). The determinant of that perfect class is an invertible \(m\)-fold twisted sheaf: a scalar \(z\) acts on it by \(z^m\), directly from the alternating determinant formula. Lieblich, Lemma 3.1.1.8 and Theorem A.3, therefore give \(m\beta=0\). The same determinant argument applied to the tautological local splitting bundle of rank \(d\) gives \(d\beta=0\); see also Stacks, Lemma 59.62.2.
 
-At the generic point, the rank of every twisted coherent sheaf is divisible by the central division-algebra index, by the standard module classification, recorded in Lieblich, Proposition 3.1.2.1(ii). That index consequently divides the alternating rank \(m\). If \(\gcd(m,d)=1\), the two annihilation equations for \(\beta\) force \(\beta=0\). This proves all of (S38.5). Notice that no global vector bundle of rank equal to the generic index was asserted.
+At the generic point, the rank of every twisted coherent sheaf is divisible by the central division-algebra index, by the standard module classification, recorded in Lieblich, Proposition 3.1.2.1(ii). That index consequently divides the alternating rank \(m\). If \(\gcd(m,d)=1\), the two annihilation equations for \(\beta\) force \(\beta=0\). This proves all of (5). Notice that no global vector bundle of rank equal to the generic index was asserted.
 
 \textbf{3. Splitting bundles have exponential character}\quad
 
 Assume \(\beta=0\). The gerbe of splittings then has a global section, which is a vector bundle \(S\) of rank \(d\) with \(\mathcal End(S)\simeq\mathcal{A}_B\). Let \(f:Y\to B\) be the isogeny from Step 1. It gives \[\mathcal End(f^*S)\simeq\operatorname{Mat}_d(\mathcal O_Y)
                       =\mathcal End(\mathcal O_Y^{\oplus d}).\] By Stacks, Lemma 59.62.1, there is a line bundle \(Q\) on \(Y\) such that \(f^*S\simeq Q^{\oplus d}\). Consequently \[f^*\operatorname{ch}(S)=d e^{c_1(Q)},\qquad
- f^*c_1(S)=d c_1(Q).\] Pullback by a finite isogeny is injective in rational cohomology, since \(f_*f^*=(\deg f)\operatorname{id}\). This proves the full identity (S38.6), including its odd Chern-character components. It uses no classification of semihomogeneous bundles.
+ f^*c_1(S)=d c_1(Q).\] Pullback by a finite isogeny is injective in rational cohomology, since \(f_*f^*=(\deg f)\operatorname{id}\). This proves the full identity (6), including its odd Chern-character components. It uses no classification of semihomogeneous bundles.
 
 Ordinary Morita equivalence now writes \(M_i=S\otimes F_i\) for coherent sheaves \(F_i\) on \(B\). Since \(B\) is smooth, each \(F_i\) is perfect. Let \(F\) be the direct sum of the \(F_i\) placed in the cohomological degrees \(i\); its virtual rank is \(m\). Additivity of the Chern character and Riemann--Roch for the finite étale map \(p\), whose source and target have trivial tangent bundles, give \[\operatorname{ch}(\mathcal E)
-    =p_*\bigl(\operatorname{ch}(S)\operatorname{ch}(F)\bigr).\] For an isogeny, \(p^*p_*\) on rational cohomology is the sum of translations by the kernel, and each translation acts trivially; thus \(p^*p_*=r\operatorname{id}\). Inserting (S38.6) proves (S38.7). This cohomology-sheaf construction is sufficient even if no comparison functor for equivariant derived categories has been chosen.
+    =p_*\bigl(\operatorname{ch}(S)\operatorname{ch}(F)\bigr).\] For an isogeny, \(p^*p_*\) on rational cohomology is the sum of translations by the kernel, and each translation acts trivially; thus \(p^*p_*=r\operatorname{id}\). Inserting (6) proves (7). This cohomology-sheaf construction is sufficient even if no comparison functor for equivariant derived categories has been chosen.
 
 \textbf{4. Normalization and the arithmetic obstruction}\quad
 
-Taking the degree-two component in (S38.7), and using \(N=rdm\), gives \[\frac{p^*c_1(\mathcal E)}N
+Taking the degree-two component in (7), and using \(N=rdm\), gives \[\frac{p^*c_1(\mathcal E)}N
       =\frac{c_1(S)}d+\frac{c_1(F)}m.
- \qquad(\text{S38.13})\] Multiplying (S38.7) by the exponential of the negative of (S38.13), and applying (S38.8), proves (S38.9). The rational real-multiplication action transports through the isogeny, is Rosati-invariant for \(p^*\theta\), and has the same two eigenspace dimensions. The polarization \(p^*\theta\) is integral and its volume is \(D_B=rD\).
+ \qquad(\text{13})\] Multiplying (7) by the exponential of the negative of (13), and applying (8), proves (9). The rational real-multiplication action transports through the isogeny, is Rosati-invariant for \(p^*\theta\), and has the same two eigenspace dimensions. The polarization \(p^*\theta\) is integral and its volume is \(D_B=rD\).
 
-When the original equivariant numerical identity (S38.10) holds, its expression in the reduced variables is exactly \[k=\frac{4DN^2q^2}{|T|}
+When the original equivariant numerical identity (10) holds, its expression in the reduced variables is exactly \[k=\frac{4DN^2q^2}{|T|}
    =4D\frac{r^2d^2m^2q^2}{rd^2}
    =4D_Bm^2q^2.
- \qquad(\text{S38.14})\] Apply the integral Chern-class conclusion AS 02A7 to the ordinary perfect object \(F\) in (S38.9). It yields \[m^4D_Bq^2=\frac{m^2k}{4}\in\Delta_0\mathbf Z_{>0}.
- \qquad(\text{S38.15})\] If \(k=4\), squarefreeness gives \(\Delta_0\mid m\). If \(k=2\), integrality first forces \(m\) even, and the same divisibility gives \(\Delta_0\mid m\). These prove (S38.11). In particular \(m=1\) first forces \(\beta=0\) by Step 2 and then contradicts (S38.15), since \(\Delta_0>1\). No property of the full semiregularity map on \(F\) has entered the argument. For the equivariant numerical step in (c), AS 02MC gives the two possible tangent dimensions and \(e_1^T=10-k/2\) for an equivariantly simple gluable object with injective full trace; equivalently \(k\) is 2 or 4. Apply this to the original object, before passing through Morita equivalence. In the subsequent integrality test the normalization identifies \(m^2q\,p^*C\) with an integral class: it is \(mc_2(F)-(m-1)c_1(F)^2/2\), and \(c_1(F)^2/2\) is integral on the complex torus by the integral exterior-algebra presentation. AS 02A7 now gives \(\Delta_0\mid m^4q^2D_B\) independently of the semiregularity of \(F\).
+ \qquad(\text{14})\] Apply the integral Chern-class conclusion chow-additions-theorem-thm-semireg-rm-integral-obstruction to the ordinary perfect object \(F\) in (9). It yields \[m^4D_Bq^2=\frac{m^2k}{4}\in\Delta_0\mathbf Z_{>0}.
+ \qquad(\text{15})\] If \(k=4\), squarefreeness gives \(\Delta_0\mid m\). If \(k=2\), integrality first forces \(m\) even, and the same divisibility gives \(\Delta_0\mid m\). These prove (11). In particular \(m=1\) first forces \(\beta=0\) by Step 2 and then contradicts (15), since \(\Delta_0>1\). No property of the full semiregularity map on \(F\) has entered the argument. For the equivariant numerical step in (c), equiv-additions-proposition-prop-semireg-rm-tangent-gate gives the two possible tangent dimensions and \(e_1^T=10-k/2\) for an equivariantly simple gluable object with injective full trace; equivalently \(k\) is 2 or 4. Apply this to the original object, before passing through Morita equivalence. In the subsequent integrality test the normalization identifies \(m^2q\,p^*C\) with an integral class: it is \(mc_2(F)-(m-1)c_1(F)^2/2\), and \(c_1(F)^2/2\) is integral on the complex torus by the integral exterior-algebra presentation. chow-additions-theorem-thm-semireg-rm-integral-obstruction now gives \(\Delta_0\mid m^4q^2D_B\) independently of the semiregularity of \(F\).
 \end{proof}
 
-\noindent\textit{Source.} Check in the integration pass: targeted proof check.
+\noindent\textit{Source.} From ``Degrees, theta norms, and semiregularity in the 032 construction'', DEG\_L, thm:semireg-residual-tensor-rank, equations (S38.1)–(S38.15); statement and complete proof in library unit 195.38. Check in the integration: targeted proof check.
+
+\begin{proposition}[Local order-three obstruction]
+\label{proposition-ser-alpoge-ii-l-functions-prop-dm-local-obstruction}
+Fix a rational prime \(p\). For a finite field \(B=\mathbb F_q\) of characteristic \(p\), or \(B=\overline{\mathbb F}_p\), let \(\mathcal A_B\) be the rational semisimple category of abelian numerical motives with finite étale factors and Tate twists; it is generated by summands of finite sums of \(h^i(A)(n)\otimes h^0(S)\) for abelian varieties \(A\) and finite étale \(S\). Let \(\Gamma=\operatorname{Gal}(\overline{\mathbb Q}/\mathbb Q)\), and let \(W(q)\) be the multiplicative group of algebraic numbers of an integer Weil weight \(w\): every complex conjugate has absolute value \(q^{w/2}\) and every finite valuation away from \(p\) is zero. A germ \([\pi,b]\), with \(\pi\in W(p^b)\), is considered equal to \([\alpha,a]\) when \((\pi^a/\alpha^b)^n=1\) for some \(n\ge1\). Let \(\xi=[\pi,b]\) be such a germ, with stable centre \(K=\mathbb Q(\pi^n)\) for every \(n\ge1\). Let \(S_\xi\) denote its rational geometric simple object, \(d=d_\xi\) the index of its endomorphism division algebra, and \(h=h_\xi\) the least positive exponent for a representative in \(K\). Write \(H_a(\xi)=\{r\in\mathbb N_0:S_\xi^{\oplus r}\text{ is the geometric image of an object over }\mathbb F_{p^a}\}\). An aligned source label \(\alpha\in W(p^a)\) means that \([\alpha,a]=\xi\) itself, not just a conjugate germ. The source index \(d_\alpha\) is the least common denominator of its local division-algebra invariants: \(w/2\) at a real place, \(-\operatorname{ord}_v(\alpha)[\mathbb Q(\alpha)_v:\mathbb Q_p]/\operatorname{ord}_v(p^a)\) at \(v\mid p\), and zero elsewhere, in \(\mathbb Q/\mathbb Z\). The geometric multiplicity is \(r_\alpha=[\mathbb Q(\alpha):K]d_\alpha/d\). Let \(\xi=[\gamma,9]\) be stabilized, with centre \(K\) having no real embeddings.
+Assume
+\[3\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax [K:\mathbb Q],\qquad h_\xi=9,\qquad d_\xi=3.\]
+Suppose a place \(v\mid p\) of \(K\) satisfies all three conditions:
+its geometric invariant has exact order three in \(\mathbb Q/\mathbb Z\);
+\(\gamma\) is a cube in \(K_v\);
+and \(\mu_{27}\subset K_v\).
+Then
+\[H_3(\xi)=3\mathbb N_0.\]
+For the simple finite target with label \(\beta=\gamma^3\) over \(\mathbb F_{p^{27}}\), the multiplicity monoid for extension from \(\mathbb F_{p^3}\) is also \(3\mathbb N_0\).
+These statements hold in every integer weight in \(\mathcal A_q\).
+For integral weight-one data they hold in the classical isogeny category.
+\end{proposition}
+
+\begin{proof}
+An aligned source at exponent three has centre L of relative degree c divisible by three. Its p-invariant denominators divide three by the formula \ensuremath{-}ord\_z(\ensuremath{\alpha})f\_z/3, and all other ones vanish. If its multiplicity c d\_\ensuremath{\alpha}/3 were prime to three then v\ensuremath{_{3}}(c)=1 and d\_\ensuremath{\alpha}=1. Write \ensuremath{\theta}=\ensuremath{\alpha}\ensuremath{^{3}}/\ensuremath{\gamma}. Its primary part has order at most nine, since \ensuremath{\varphi}(3\ensuremath{^{j}}) divides {[}L:Q{]} and three does not divide {[}K:Q{]}. Cancel the prime-to-three part by dividing \ensuremath{\alpha} by its cube root chosen within the cyclic group it generates. The new \ensuremath{\alpha}\ensuremath{'} in L satisfies (\ensuremath{\alpha}\ensuremath{'})\ensuremath{^{27}}=\ensuremath{\gamma}\ensuremath{^{9}}. The norm bound gives 3\ensuremath{\mid}{[}K(\ensuremath{\alpha}\ensuremath{'}):K{]}, so {[}L:K(\ensuremath{\alpha}\ensuremath{'}){]} is prime to three. At the distinguished completion all roots of T\ensuremath{^{27}}\ensuremath{-}\ensuremath{\gamma}\ensuremath{^{9}} are local because \ensuremath{\gamma} is a cube there and \ensuremath{\mu}\ensuremath{_{27}} is present. Thus every local degree for K(\ensuremath{\alpha}\ensuremath{'})/K at that place is one. Over one such factor, the sum of the local degrees of L equals its global degree over K(\ensuremath{\alpha}\ensuremath{'}). Some local degree is prime to three; multiplying the target invariant of order three by it leaves order three, contradicting d\_\ensuremath{\alpha}=1. Conversely \ensuremath{\alpha}\ensuremath{_{0}}\ensuremath{^{3}}=\ensuremath{\gamma} has relative degree three by its equation and the norm bound. This cubic splits locally at the chosen place, so an order-three invariant remains and the source index equals three. Its multiplicity is three; its ninth power is \ensuremath{\gamma}\ensuremath{^{3}}, realizing the same multiplicity over the specified finite target. Sums and the geometric necessity finish both assertions.
+\end{proof}
+
+\noindent\textit{Source.} From ``Descent multiplicities for Honda–Tate isogeny classes and numerical motives''. Check in the integration: targeted proof check.
+
+\begin{lemma}[Simultaneous index and multiplicity recurrence]
+\label{lemma-ser-alpoge-ii-l-functions-lem-dm-index-recurrence}
+Fix a rational prime \(p\). For a finite field \(B=\mathbb F_q\) of characteristic \(p\), or \(B=\overline{\mathbb F}_p\), let \(\mathcal A_B\) be the rational semisimple category of abelian numerical motives with finite étale factors and Tate twists; it is generated by summands of finite sums of \(h^i(A)(n)\otimes h^0(S)\) for abelian varieties \(A\) and finite étale \(S\). Let \(\Gamma=\operatorname{Gal}(\overline{\mathbb Q}/\mathbb Q)\), and let \(W(q)\) be the multiplicative group of algebraic numbers of an integer Weil weight \(w\): every complex conjugate has absolute value \(q^{w/2}\) and every finite valuation away from \(p\) is zero. A germ \([\pi,b]\), with \(\pi\in W(p^b)\), is considered equal to \([\alpha,a]\) when \((\pi^a/\alpha^b)^n=1\) for some \(n\ge1\). Let \(\xi=[\pi,b]\) be such a germ, with stable centre \(K=\mathbb Q(\pi^n)\) for every \(n\ge1\). Let \(S_\xi\) denote its rational geometric simple object, \(d=d_\xi\) the index of its endomorphism division algebra, and \(h=h_\xi\) the least positive exponent for a representative in \(K\). Write \(H_a(\xi)=\{r\in\mathbb N_0:S_\xi^{\oplus r}\text{ is the geometric image of an object over }\mathbb F_{p^a}\}\). An aligned source label \(\alpha\in W(p^a)\) means that \([\alpha,a]=\xi\) itself, not just a conjugate germ. The source index \(d_\alpha\) is the least common denominator of its local division-algebra invariants: \(w/2\) at a real place, \(-\operatorname{ord}_v(\alpha)[\mathbb Q(\alpha)_v:\mathbb Q_p]/\operatorname{ord}_v(p^a)\) at \(v\mid p\), and zero elsewhere, in \(\mathbb Q/\mathbb Z\). The geometric multiplicity is \(r_\alpha=[\mathbb Q(\alpha):K]d_\alpha/d\). For a least representative \(\xi=[\gamma,h]\), let \(E/\mathbb Q\) be the splitting field of \(\operatorname{N}_{K/\mathbb Q}(X^h-\gamma^a)\), set \(M=[E:\mathbb Q]\) and \(\mathcal P=\{\ell:\ell\text{ prime and }\ell\mid h\}\). Put \(\epsilon_\ell=1\) for odd \(\ell\) and \(\epsilon_2=2\), and \(b_\ell=\max(\{v_\ell(r-1):r\in\mathcal P\setminus\{p,\ell\}\}\cup\{0\})\). Define \(c_p=\epsilon_p\) when \(p\in\mathcal P\), \(c_\ell=v_\ell(p^{\ell-1}-1)+b_\ell\) for odd \(\ell\ne p\), and \(c_2=v_2(p^2-1)+b_2\) if \(2\ne p\). Put \(C_\ell=c_\ell+v_\ell(M!)\) and \(B_\ell=C_\ell+v_\ell(h)\). Here \(U_\ell(s)=1+\ell^s\mathbb Z_\ell\), \(\epsilon_\ell=1\) for odd \(\ell\) and \(\epsilon_2=2\); \(\mu_{\mathcal P^\infty}\) denotes all roots of unity of order supported on \(\mathcal P\). An action supported at \(\ell\) acts trivially on every other prime component. Assume \(K\) has no real embeddings.
+Choose \(\alpha_0\in E\) with \(\alpha_0^h=\gamma^a\).
+Fix \(\ell\in\mathcal P\) and a root of unity \(\eta\) supported on the other primes.
+Put
+\[\alpha_k=\alpha_0\zeta_{\ell^k}\eta,\qquad
+ \alpha_{k+1}=\alpha_0\zeta_{\ell^{k+1}}\eta,
+ \qquad \zeta_{\ell^{k+1}}^\ell=\zeta_{\ell^k}.\]
+For \(k\geq B_\ell\), their centre degrees and source indices satisfy
+\begin{equation}
+ \begin{split}
+ [\mathbb Q(\alpha_{k+1}):K]&=\ell[\mathbb Q(\alpha_k):K],\\
+ d_{k+1}&=\frac{d_k}{\gcd(d_k,\ell)},\\
+ r_{\alpha_{k+1}}&=
+       \frac{\ell}{\gcd(d_k,\ell)}\,r_{\alpha_k}
+       \in\{r_{\alpha_k},\ell r_{\alpha_k}\}.
+ \end{split}
+\end{equation} Here \(d_k=d_{\alpha_k}\) is the source index and \(r_{\alpha_k}\) its geometric multiplicity.
+\end{lemma}
+
+\begin{proof}
+The splitting field E contains K (a power of \ensuremath{\gamma} generates it) and \ensuremath{\mu}\_h (ratios of the roots of a binomial). Apply the orbit-degree lemma to the fixed hth root over K with the other primary components held fixed. The simultaneous principal-unit bound gives the stated increase of relative degree by \ensuremath{\ell}. For every embedding of the common Galois closure into an algebraic closure of Q\ensuremath{_{p}}, apply the same lemma to E\_w/K\_v at the resulting places. This multiplies the corresponding local degrees by \ensuremath{\ell} with the same threshold. Every place of either centre appears by extending its embedding to the common Galois closure, although the successive centre fields need not be nested. The labels differ by a root of unity, so slopes agree. All p-invariants are multiplied by \ensuremath{\ell}, and all other invariants vanish since the stable centre has no real embeddings. Hence their common denominator becomes d\_k/gcd(d\_k,\ensuremath{\ell}). Substitution in the orbit-index formula gives r\_(k+1)=\ensuremath{\ell}r\_k/gcd(d\_k,\ensuremath{\ell}).
+\end{proof}
+
+\noindent\textit{Source.} From ``Descent multiplicities for Honda–Tate isogeny classes and numerical motives''. Check in the integration: targeted proof check.
+
+\begin{proposition}[Rationality and Brauer groups of four surfaces]
+\label{proposition-ser-selmer-ogg-prop-selmer-rational-brauer}
+The four relatively minimal elliptic surfaces are
+\[\begin{aligned}
+\mathcal S_1:&\ Y^2=X^3+16t^2(t-1)^2,\\
+\mathcal S_2:&\ y^2=x^3-t(t-1)x,\\
+\mathcal S_3:&\ Y^2=X^3-1728j^2(j-1728)^3,\\
+\mathcal S_4:&\ y^2+t^2(t-1)y=x^3-\tfrac34t^3(t-1)x.
+\end{aligned}\]
+Each of the four surfaces in
+the proposition ``Four rational elliptic surfaces and their lattices'' {[}E:SER\_SELMER\_OGG:prop-selmer-four-surfaces{]} is rational over \(\mathbb Q\).
+For a smooth proper model \(S\), the structure map induces an
+isomorphism
+\[\operatorname{Br}(\mathbb Q)\xrightarrow{\sim}\operatorname{Br}(S).\]
+Moreover \(\operatorname{Br}(S_{\overline{\mathbb Q}})=0\).
+\end{proposition}
+
+\begin{proof}
+We exhibit inverse coordinates on dense open sets. Write the
+parameter of the first two surfaces as \(t\). On \(\mathcal S_1\) put
+\(r=(Y-4t(t-1))/X\) and \(s=t/X\). Its equation, after cancellation
+of \(X^2\), is \(8rs(sX-1)+r^2=X\). Consequently
+\[X=\frac{8rs-r^2}{8rs^2-1},\qquad
+ t=sX,\qquad Y=4t(t-1)+rX.\]
+On \(\mathcal S_2\) put \(r=y/x\) and \(s=t/x\). Cancellation of
+\(x^2\) gives \(r^2=x(1-s^2)+s\), and hence
+\[x=\frac{r^2-s}{1-s^2},\qquad t=sx,\qquad y=rx.\]
+On \(\mathcal S_3\) take
+\(r=X/[j(j-1728)]\) and \(s=Y/[j(j-1728)^2]\).
+The equation becomes \((j-1728)s^2=jr^3-1728\), so
+\[j=\frac{1728(s^2-1)}{s^2-r^3},\qquad
+ X=j(j-1728)r,\qquad Y=j(j-1728)^2s.\]
+For \(\mathcal S_4\), use its marked equation
+\(y^2=x^3+\kappa^3x+\kappa^4\) from
+Lemma~\ref{groupoids-additions-lemma-ser-selmer-ogg-lem-selmer-universal-twist}.
+Set \(r=x/\kappa\) and \(s=y/\kappa^2\). Its equation reads
+\(\kappa(s^2-r-1)=r^3\), giving
+\[\kappa=\frac{r^3}{s^2-r-1},\qquad
+ x=\kappa r,\qquad y=\kappa^2s.\]
+In all four cases the displayed denominator is a nonzero polynomial
+in the independent coordinates \(r,s\). Substitution verifies the
+original equation and both compositions on the corresponding
+nonempty open sets. These are birational parametrizations over \(\mathbb Q\).
+
+For a smooth proper integral variety, the Brauer group identifies
+with the unramified Brauer group of its function field. The
+identification is compatible with pullback from the ground field.
+Birational invariance and the projective-space formula therefore
+identify the structure pullback with
+\(\operatorname{Br}(\mathbb Q)\simeq\operatorname{Br}(\mathbf P^2_\mathbb Q)
+\simeq\operatorname{Br}(S)\); see
+[CTSkBrauer, Theorem~5.1.3, Proposition~5.2.2 and
+Corollaries~5.2.5--5.2.6].
+The same argument over \(\overline{\mathbb Q}\), whose Brauer group is zero,
+proves the last assertion.
+\end{proof}
+
+\noindent\textit{Source.} From ``Selmer curves on the three-point line, after Koymans and Smith: primary groups, boundary norms, and ...''. Check in the integration: targeted proof check.
+
+\begin{lemma}[Quadratic and quaternion form decisions over global function fields]
+\label{lemma-research-sa17-global-function-local-form-algorithms}
+Let \(k\) be a supplied finite field tower over \(\mathbb F_q(t)\) for odd \(q\), and let \(v\) be a specified place with its finite certificate giving a uniformizer, finite residue field and computable Laurent expansions. Write \(k_v\) for its completion. A pure quaternion \(\lambda\) satisfies \(\bar\lambda=-\lambda\) for canonical conjugation, and representation by a skew-hermitian form \(h\) means \(h(w,w)=\lambda\) for some vector \(w\). The finite algebraic local names in the statement are algebraic roots specified by finite Hensel certificates with computable approximations to every precision.
+
+Put \(F=k_v\).
+Isometry of nonsingular quadratic forms given over \(k\),
+and representation of a specified invertible pure quaternion
+\(\lambda\) by a nonsingular skew-hermitian form over a
+quaternion algebra \((a,b)_k\) with canonical involution,
+are decidable after extension to \(F\).
+The same quadratic procedures apply to the finite algebraic
+local names constructed in the proof.
+
+Over \(k\) itself, quadratic isometry, isotropy, square
+membership and norms from any specified quadratic field
+extension are decidable. A positive decision permits
+construction of an actual global solution.
+\end{lemma}
+
+\begin{proof}
+Over a nondyadic completion implement quadratic equivalence using its two residue forms and unit square tests. For a split quaternion algebra the skew-hermitian test passes through an explicit splitting and Morita equivalence to quadratic forms. In the division case use the local skew-hermitian rank/discriminant classification and test existence of an orthogonal complement to the target pure line; a pure quaternion of prescribed square is found by the anisotropic ternary norm test. Algebraic local names can be separated and their valuations calculated from arbitrarily precise simple-root approximations. For the global quadratic tests run enumeration of exact vectors or matrices against an enumeration of places giving a negative local certificate; Hasse--Minkowski ensures termination. Square and quadratic-norm tests are the binary and ternary isotropy specializations.
+\end{proof}
+
+\noindent\textit{Source.} From ``Research on Grothendieck’s Descentes, cotes 126–133''. Check in the integration: independent re-proof.
+
+\begin{lemma}[Binary changes connect orthogonal hermitian bases]
+\label{lemma-research-sa17-division-binary-chain}
+Let \(D\) be a division algebra finite-dimensional over its center, let \(\sigma\) be an involution, and let \(\epsilon\in\{1,-1\}\). An \(\epsilon\)-hermitian space is a finite-dimensional right \(D\)-vector space with a nonsingular sesquilinear form satisfying \(h(y,x)=\epsilon\sigma(h(x,y))\); \(Z(D)^\sigma\) is the fixed subfield of the center.
+
+Suppose the fixed field \(F=Z(D)^\sigma\) is infinite.
+Any two orthogonal bases of a nonsingular \(\epsilon\)-hermitian
+space which admits such a basis are connected by a finite sequence
+of changes affecting at most two basis vectors at a time.
+\end{lemma}
+
+\begin{proof}
+For each of the two orthogonal bases require a prospective common vector w to have all its initial partial norms nonzero. A nonzero fixed-field scalar polynomial coordinate of each norm exists by evaluating at the first basis vector of its family. The fixed center is infinite, so their finite product has a nonzero value at some w. Starting from either basis, an invertible one-vector scaling and successive nondegenerate changes in two-planes replace the first vector by each partial sum in turn. Both resulting bases now start with w. Induct on its nondegenerate orthogonal complement.
+\end{proof}
+
+\noindent\textit{Source.} From ``Research on Grothendieck’s Descentes, cotes 126–133''. Check in the integration: independent re-proof.
+
+\begin{theorem}[Scalar presentation of hermitian Grothendieck groups]
+\label{theorem-research-sa17-hermitian-scalar-presentation}
+Let \(D\) be a division algebra finite-dimensional over its center, with an involution \(\sigma\), in characteristic different from \(2\), and let \(\epsilon\in\{1,-1\}\). Put \(S_\epsilon=\{a\in D^\times:\sigma(a)=\epsilon a\}\), and let \(GW^\epsilon(D,\sigma)\) be the group completion of nonsingular \(\epsilon\)-hermitian forms on finite-dimensional right \(D\)-spaces under orthogonal sum; \([a]\) denotes the one-dimensional form with Gram matrix \(a\).
+
+Unless \((D,\sigma,\epsilon)=(F,\mathrm{id},-1)\) for a commutative
+field \(F\), the split hermitian Grothendieck group
+\(GW^\epsilon(D,\sigma)\) has generators \([a]\), \(a\in S_\epsilon\),
+and precisely the following scalar relations:
+\[[\sigma(c)ac]=[a]\qquad(c\in D^\times),                \qquad(\text{1})\]
+and, for \(a,b\in S_\epsilon\) and \(x\in D\) such that
+\(a'=a+\sigma(x)bx\ne0\), put
+\[y=-a^{-1}\sigma(x)b,\qquad b'=b+\sigma(y)ay.\]
+Then \(a',b'\in S_\epsilon\) and the second relation is
+\[[a]+[b]=[a']+[b'].                 \qquad(\text{2})\]
+These are explicit relations in at most three division-algebra
+scalars; they contain no unknown higher-rank isometry predicate.
+In the excluded alternating case the group is \(\mathbb Z\) on
+the standard alternating plane, with coordinate half the dimension.
+The statement is a presentation, not a claim that its word problem
+is decidable from arbitrary field arithmetic.
+\end{theorem}
+
+\begin{proof}
+Diagonalize the nonsingular hermitian space except for the strictly alternating commutative case. Scaling a vector and changing an orthogonal two-plane basis give precisely the two scalar relations: solving the orthogonality condition gives y=\ensuremath{-}a\ensuremath{^{-1}}\ensuremath{\sigma}(x)b and a nonzero complement when the new first norm is nonzero. Over an infinite fixed center the binary-chain lemma generates every isometry relation. Over a finite center D is a finite field, and the unitary norm map is onto; the symmetric case reduces to one nonsquare and two nonsquare lines are isometric to two square lines. Rank and determinant give the matching lower bound. The remaining alternating case is free on a symplectic plane.
+\end{proof}
+
+\noindent\textit{Source.} From ``Research on Grothendieck’s Descentes, cotes 126–133''. Check in the integration: independent re-proof.
+
+\begin{lemma}[Certificates for finite endomorphism algebras over effective C1 fields]
+\label{lemma-research-sa17-c1-algebra-certificates}
+Let \(k\) be an infinite countable perfect \(C_1\) field of characteristic \(p>2\), supplied with a computable enumeration, exact decidable arithmetic and equality, and terminating univariate factorization over every explicitly presented finite tower with monic irreducible defining polynomials.
+
+With these effective field data, an algorithm computes the
+Jacobson radical of every finite-dimensional unital \(k\)-algebra \(E\)
+given by a multiplication table, together with an explicit isomorphism
+\[E/\operatorname{rad}E\ \simeq\
+          \prod_{j=1}^t M_{r_j}\bigl(k[z]/(f_j)\bigr),      \qquad(\text{1})\]
+where the \(f_j\) are monic irreducible polynomials. It also computes
+primitive idempotent lifts. In particular, it decides whether \(E\)
+is local. When \(E\) is the endomorphism algebra of a given rational
+representation, it produces its indecomposable summands.
+\end{lemma}
+
+\begin{proof}
+Enumerate monic irreducibles and possible matrix block sizes bounded by dim\_k E, and all k-linear proposed maps to their matrix products. Verify multiplicativity, unitality, surjectivity and J\^{}(dim E+1)=0 for the candidate kernel by finite matrix arithmetic. Every accepted kernel is the radical. For a perfect C\ensuremath{_{1}} field the centers are finite separable and all finite-dimensional division algebras over them are commutative, so the actual quotient has such a certificate. Lift primitive diagonal idempotents through the nilpotent radical in successive complementary corners; this yields real direct summands, not just their dimensions.
+\end{proof}
+
+\noindent\textit{Source.} From ``Research on Grothendieck’s Descentes, cotes 126–133''. Check in the integration: independent re-proof.
+
+\begin{theorem}[Decidable hermitian isometry over effective henselian valued fields]
+\label{theorem-research-sa17-henselian-hermitian-isometry}
+Explicitly, \(F\) is a countable henselian discretely valued field supplied with decidable exact finite names, equality and arithmetic, a computable normalized valuation \(v:F^\times\to\mathbb Z\), a uniformizer, and a finite residue field with computable residue map and lifts. The field \(\widehat F\) is its completion; regularity of \(\widehat F/F\) means a separable extension with \(F\) algebraically closed in \(\widehat F\). A least Gram code is the smallest code of an isometric nonsingular Gram matrix in the fixed enumeration; a least pair is the corresponding smallest ordered positive/negative pair under stable orthogonal-sum equivalence.
+
+Let \(F\) have the effective data of
+the lemma ``Deciding projective points over effective henselian valued fields'' {[}varieties-additions-lemma-c-henselian-projective-decisions{]}, with
+\(\operatorname{char}F\ne2\) and \(\widehat F/F\) regular.
+Let \(D\) be a finite-dimensional division algebra, supplied by
+a multiplication table over its center \(L\), and let \(\sigma\)
+be an involution with \(L^\sigma=F\), supplied as an \(F\)-linear map.
+Thus \(L=F\) or \(L/F\) is a separable quadratic extension.
+For each \(\varepsilon\in\{1,-1\}\), isometry of nonsingular
+\(\varepsilon\)-hermitian forms over \((D,\sigma)\) is decidable
+by an ordinary algorithm. Positive decisions construct actual
+isometry matrices.
+
+Isometry classes have a decidable literal least-Gram-code
+index set. Their orthogonal-sum Grothendieck group has
+decidable literal least-pair coordinates, computable group
+operations and actual positive/negative form representatives.
+No local classification or unknown hermitian-isometry quotient
+is part of the output.
+\end{theorem}
+
+\begin{proof}
+For equal rank n define a projective locus in Gr\_{n dim\_FD}(D\^{}{2n}) of half-dimensional D-stable subspaces isotropic for h\ensuremath{\perp}\ensuremath{-}g. Right multiplication and Gram-vanishing are closed Plücker equations. Such a subspace is a half-rank isotropic D-subspace, hence gives a hyperbolic difference; conversely the graph of an isometry works. Witt cancellation gives the converse equivalence even for the unitary case. Use the arbitrary-projective rational-point decision valid under regular completion, then enumerate actual isometry matrices on a positive answer. Finite tests over previous Gram codes and stable cancellation give least group-pair coordinates and representatives.
+\end{proof}
+
+\noindent\textit{Source.} From ``Research on Grothendieck’s Descentes, cotes 126–133''. Check in the integration: independent re-proof.
+
+\begin{theorem}[Decidable quaternion skew-hermitian isometry over global function fields]
+\label{theorem-research-sa17-global-function-skew-hermitian-isometry}
+Let \(k\) be a supplied finite field tower over \(\mathbf F_q(t)\) with \(q\) odd; arithmetic is represented by that finite tower. Let \(D\) be a quaternion division algebra over \(k\)
+with canonical involution. Isometry of arbitrary
+nonsingular skew-hermitian forms over \(D\) is
+decidable by an ordinary terminating algorithm.
+A positive decision constructs an actual
+isometry. The algorithm retains the
+rank-one global norm obstruction, so it
+does not assert the false local--global
+principle for isometry of these forms.
+\end{theorem}
+
+\begin{proof}
+Diagonalize a nonsingular skew-hermitian form over the quaternion division algebra of the global function field. For rank at least two, the Kneser--Springer representation principle for a specified invertible pure quaternion reduces finding a first diagonal vector to dovetailing exact global witnesses and local obstructions. After finding it cancel the common line and recurse. In rank one solve \ensuremath{\alpha}x=x\ensuremath{\delta} by linear algebra for each possible square root c of the reduced-norm ratio, and test c/Nrd(u) as norm from k(\ensuremath{\alpha}). The explicit identity for zu reconstructs an isometry. Both signs must be tried; this last norm check avoids a false general local--global isometry assertion.
+\end{proof}
+
+\noindent\textit{Source.} From ``Research on Grothendieck’s Descentes, cotes 126–133''. Check in the integration: independent re-proof.
+
+\begin{theorem}[Effective finite-algebra decomposition over global function fields]
+\label{theorem-research-sa17-global-function-finite-algebra-algorithms}
+For every finite-dimensional associative unital algebra \(E\)
+given by its multiplication table over a field \(K\) supplied as a finite tower over a finite-field function field \(\mathbf F_q(t)\), its Jacobson
+radical and a complete semisimple decomposition are computable:
+\[E/\operatorname{rad}E\ \xrightarrow{\ \sim\ }
+                  \prod_j M_{r_j}(D_j).\]
+The output includes the quotient map and its kernel basis,
+explicit finite-tower presentations of the centers \(L_j/K\),
+actual central division algebras \(D_j/L_j\) with multiplication
+tables, mutually inverse decomposition maps, and a complete
+orthogonal family of primitive idempotents in \(E\) lifting
+the diagonal primitive idempotents of the quotient.
+The centers and supplied ground-field towers need not be
+separable. Reduced norms in every simple quotient factor
+are computable.
+\end{theorem}
+
+\begin{proof}
+Enumerate quotients with explicit product of simple factors, specifying finite tower centers and proving each displayed central algebra simple by invertibility of the multiplication map C\ensuremath{\otimes}C\ensuremath{^{op}}\ensuremath{\to}End(C). Kernels of a fixed nilpotence exponent and semisimple quotients certify precisely the radical. The actual Artin--Wedderburn decomposition ensures termination, without assuming separable residue centers or a complement in the algebra. Global function field splitting/index and search for matrix units identify each central factor with a matrix algebra over an explicit division algebra. Orthogonalize idempotents successively modulo the nilpotent kernel and verify primitivity on the resulting factors.
+\end{proof}
+
+\noindent\textit{Source.} From ``Research on Grothendieck’s Descentes, cotes 126–133''. Check in the integration: independent re-proof.
+
+\begin{theorem}[Radical and division-factor algorithms over henselized global fields]
+\label{theorem-research-sa17-henselian-global-finite-algebra-algorithms}
+Let \(K\) be a supplied finite field tower over \(\mathbb F_q(t)\) for odd \(q\), let \(v\) be a place of \(K\) specified as follows, and put \(H=\operatorname{Frac}(\mathcal O_{K,v}^h)\), where \(\mathcal O_{K,v}\) is the valuation ring and \(h\) denotes local henselization. The supplied place certificate consists of elements \(u,a\) with \(K=\mathbb F_q(u,a)\) and a monic polynomial \(f(U,T)\in\mathbb F_q[U,T]\) irreducible over \(\mathbb F_q(U)\) with \(f(u,a)=0\), rational expressions for the original tower generators in \(u,a\), and a finite residue field \(\kappa=\mathbb F_q(a_0)\) with \(f(0,a_0)=0\) and \(f_T(0,a_0)\ne0\). The place is obtained by sending \(u\) to \(U\) and \(a\) to the unique formal root with constant term \(a_0\).
+
+Let \(k/H\) be any supplied finite field tower.
+Every finite-dimensional associative unital
+\(k\)-algebra \(E\), supplied by a multiplication
+table, has ordinary terminating algorithms
+computing its Jacobson radical and an actual
+isomorphism
+\[E/\operatorname{rad}E
+       \simeq\prod_j M_{r_j}(D_j).                       \qquad(\text{1})\]
+The centers of the division algebras are
+computed finite extensions of \(k\), including
+inseparable ones when they occur.
+The output includes their multiplication
+tables, all quotient and matrix-unit maps,
+and a complete family of actual orthogonal
+primitive idempotents of \(E\) lifting the
+diagonal matrix idempotents in (1).
+No division index is left undecided.
+\end{theorem}
+
+\begin{proof}
+Enumerate proposed finite centers and central simple multiplication tables over them, and candidate quotient maps from E. Verify multiplication, surjectivity and nilpotence of the kernel by exact linear algebra, and central simplicity by the action of A\ensuremath{\otimes}A\ensuremath{^{op}}\ensuremath{\to}End(A). The actual radical quotient is among these finite certificates, including inseparable centers. Apply the already established finite-extension division test to split each simple factor and construct its matrix units; nilpotent-lift diagonal idempotents by polynomial correction and pass to complementary corners. Their sum is 1 and their images are primitive, giving actual idempotents.
+\end{proof}
+
+\noindent\textit{Source.} From ``Research on Grothendieck’s Descentes, cotes 126–133''. Check in the integration: independent re-proof.
+
+\begin{theorem}[Decidable hermitian isometry and group coordinates over global function fields]
+\label{theorem-research-sa17-global-function-hermitian-isometry}
+Let \(k\) be a field supplied as a finite tower over \(\mathbf F_q(t)\) for an odd prime power \(q\), with exact finite-tower arithmetic. Let \(D\) be a finite-dimensional division \(k\)-algebra,
+with center a specified finite extension \(K/k\),
+and let \(\sigma\) be a specified \(k\)-linear involution.
+For either sign \(\varepsilon\), nonsingular
+\(\varepsilon\)-hermitian forms over \((D,\sigma)\)
+have decidable actual isometry and a literal
+decidable least-code index set.
+The additive Grothendieck group of their
+orthogonal-sum monoid has decidable canonical
+finite coordinates, computable addition and
+inverse, and computable actual representatives
+of every finite virtual input.
+No division-algebra hermitian isometry
+predicate remains as an oracle. Here \(\varepsilon\in\{1,-1\}\), and matrices and matrix pairs are ordered by fixed natural-number codes in the supplied exact arithmetic presentation.
+\end{theorem}
+
+\begin{proof}
+For a first-kind involution the central division algebra has exponent \ensuremath{\leq}2, hence index \ensuremath{\leq}2 over the global function field. Ordinary field quadratic and alternating tests, quaternion-conjugation hermitian norm surjectivity and the dedicated skew-hermitian prescribed-vector algorithm exhaust that case after an inner twist. For the second kind pass to the fixed center and use Landherr's local-global unitary isometry test; at split places only rank matters and at nonsplit places compare the local determinant norms at the finitely relevant places. Positive cases enumerate actual matrices and verify their inverses. Witt cancellation and searching only predecessors in a finite code order produce canonical Gram pairs and exact coordinates.
+\end{proof}
+
+\noindent\textit{Source.} From ``Research on Grothendieck’s Descentes, cotes 126–133''. Check in the integration: independent re-proof.
+
+\begin{theorem}[A local obstruction for every prime]
+\label{theorem-ser-alpoge-ii-l-functions-papers-thm-dm-local-prime}
+Let \(\mathcal A_q\) denote rational numerical motives of abelian type over \(\mathbb F_q\), including finite étale objects and Tate twists. \(H_a(\xi)\) consists of the multiplicities \(r\ge0\) for which \(r\) copies of the geometric simple object with Weil germ \(\xi\) descend to \(\mathbb F_{p^a}\). Let \(\ell\) be a prime and let \(\xi=[\gamma,\ell^2]\) be a stabilized
+Weil germ with centre \(K\), least central exponent \(h_\xi=\ell^2\),
+and geometric division-algebra index \(d_\xi=\ell\).
+Assume that \(K\) has no real embeddings and put
+\(c_K=v_\ell([K:\mathbb Q])\).
+Suppose that some place \(v\mid p\) has geometric Brauer invariant of
+exact order \(\ell\), that \(\gamma\in K_v^{\times\ell}\), and that
+\(\mu_{\ell^{c_K+3}}\subset K_v\). Then
+\[H_\ell(\xi)=\ell\mathbb N_0.\]
+The same monoid describes extension from \(\mathbb F_{p^\ell}\) to the simple
+finite target with label \(\gamma^\ell\) over \(\mathbb F_{p^{\ell^3}}\).
+The assertion holds in every integer weight in the numerical category \(\mathcal A_q\), and for classical isogeny classes when the germ has
+integral weight-one representatives.
+\end{theorem}
+
+\begin{proof}
+For a source centre L at exponent \ensuremath{\ell} the norm bound forces \ensuremath{\ell} to divide c={[}L:K{]}, and each source invariant has denominator dividing \ensuremath{\ell}. If the multiplicity c d\_L/\ensuremath{\ell} were prime to \ensuremath{\ell}, it would follow that v\ensuremath{\ell}(c)=1 and d\_L=1. Write \ensuremath{\theta}=\ensuremath{\alpha}\^{}\ensuremath{\ell}/\ensuremath{\gamma}. Its \ensuremath{\ell}-primary component has order at most \ensuremath{\ell}\^{}(c\_K+2), because \ensuremath{\varphi}(\ensuremath{\ell}\ensuremath{^{j}}) divides {[}L:Q{]}, of \ensuremath{\ell}-adic valuation c\_K+1. Cancel the prime-to-\ensuremath{\ell} component entirely by dividing by its \ensuremath{\ell}th root taken within the cyclic group it generates. The new \ensuremath{\alpha}\ensuremath{'} has (\ensuremath{\alpha}\ensuremath{'})\^{}(\ensuremath{\ell}\^{}(c\_K+3))=\ensuremath{\gamma}\^{}(\ensuremath{\ell}\^{}(c\_K+2)). Its centre L\ensuremath{'} is between K and L, and {[}L:L\ensuremath{'}{]} is prime to \ensuremath{\ell} by the norm bound applied to \ensuremath{\alpha}\ensuremath{'}. All roots of that binomial lie in K\_v: they are a local \ensuremath{\ell}th root of \ensuremath{\gamma} multiplied by the indicated roots of unity. Hence L\ensuremath{'} splits completely at v. The completion degrees of L over any place of L\ensuremath{'} above v sum to {[}L:L\ensuremath{'}{]}, so at least one is prime to \ensuremath{\ell}. That place retains the order-\ensuremath{\ell} Brauer invariant, contradicting d\_L=1. Conversely an \ensuremath{\ell}th root \ensuremath{\alpha}\ensuremath{_{0}} of \ensuremath{\gamma} has relative degree exactly \ensuremath{\ell} by the norm bound and its defining equation. Its polynomial splits locally, giving index \ensuremath{\ell}, and its multiplicity is \ensuremath{\ell}. The power \ensuremath{\alpha}\ensuremath{_{0}}\^{}(\ensuremath{\ell}\ensuremath{^{2}})=\ensuremath{\gamma}\^{}\ensuremath{\ell} gives the same \ensuremath{\ell} copies over the finite target. Sums suffice and finite-target necessity follows geometrically. Integral weight-one roots are Honda--Tate labels.
+\end{proof}
+
+\noindent\textit{Source.} From ``Descent multiplicities for Honda–Tate isogeny classes and numerical motives (revised edition)''. Check in the integration: targeted proof check.
+
+\begin{lemma}[Simultaneous index and multiplicity recurrence]
+\label{lemma-ser-alpoge-ii-l-functions-papers-lem-dm-index-recurrence}
+A Weil germ \([\pi,b]\) is the class of a Weil \(p^b\)-number under passage to positive powers, with \([\pi,b]=[\pi^m,bm]\). A stable representative has \(K=\mathbb Q(\pi^n)\) for all \(n\ge1\). Write \(h\) for the least positive exponent of a representative in the stable centre \(K\), and \(d\) for the index of the endomorphism division algebra of the geometric simple object. For a prime \(\ell\) put \(U_\ell(s)=1+\ell^s\mathbb Z_\ell\) and let \(\epsilon_\ell=1\) for odd \(\ell\) and \(\epsilon_2=2\). For primes \(\mathcal P\) dividing \(h\), let \(E\) split \(\operatorname{N}_{K/\mathbb Q}(X^h-\gamma^a)\), \(M=[E:\mathbb Q]\), and \(b_\ell=\max(\{0\}\cup\{v_\ell(t-1):t\in\mathcal P\setminus\{p,\ell\}\})\). Set \(c_p=\epsilon_p\), \(c_\ell=v_\ell(p^{\ell-1}-1)+b_\ell\) for odd \(\ell\ne p\), and \(c_2=v_2(p^2-1)+b_2\) if \(2\ne p\). Put \(C_\ell=c_\ell+v_\ell(M)\) and \(B_\ell=C_\ell+v_\ell(h)\). Take \([\gamma,h]\) at its least exponent and write \(d_k\) and \(r_{\alpha_k}\) for the source division-algebra index and the geometric multiplicity of the label \(\alpha_k\) over \(\mathbb F_{p^a}\). Assume \(K\) has no real embeddings.
+Choose \(\alpha_0\in E\) with \(\alpha_0^h=\gamma^a\).
+Fix \(\ell\in\mathcal P\) and a root of unity \(\eta\) supported on the other primes.
+Put
+\[\alpha_k=\alpha_0\zeta_{\ell^k}\eta,\qquad
+ \alpha_{k+1}=\alpha_0\zeta_{\ell^{k+1}}\eta,
+ \qquad \zeta_{\ell^{k+1}}^\ell=\zeta_{\ell^k}.\]
+For \(k\geq B_\ell\), their centre degrees and source indices satisfy
+\begin{equation}
+ \begin{split}
+ [\mathbb Q(\alpha_{k+1}):K]&=\ell[\mathbb Q(\alpha_k):K],\\
+ d_{k+1}&=\frac{d_k}{\gcd(d_k,\ell)},\\
+ r_{\alpha_{k+1}}&=
+       \frac{\ell}{\gcd(d_k,\ell)}\,r_{\alpha_k}
+       \in\{r_{\alpha_k},\ell r_{\alpha_k}\}.
+ \end{split}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The splitting field E contains K (a power of \ensuremath{\gamma} generates it) and \ensuremath{\mu}\_h (ratios of the roots of a binomial). Apply the orbit-degree lemma to the fixed hth root over K with the other primary components held fixed. The simultaneous principal-unit bound gives the stated increase of relative degree by \ensuremath{\ell}. For every embedding of the common Galois closure into an algebraic closure of Q\ensuremath{_{p}}, apply the same lemma to E\_w/K\_v at the resulting places. This multiplies the corresponding local degrees by \ensuremath{\ell} with the same threshold. Every place of either centre appears by extending its embedding to the common Galois closure, although the successive centre fields need not be nested. The labels differ by a root of unity, so slopes agree. All p-invariants are multiplied by \ensuremath{\ell}, and all other invariants vanish since the stable centre has no real embeddings. Hence their common denominator becomes d\_k/gcd(d\_k,\ensuremath{\ell}). Substitution in the orbit-index formula gives r\_(k+1)=\ensuremath{\ell}r\_k/gcd(d\_k,\ensuremath{\ell}).
+\end{proof}
+
+\noindent\textit{Source.} From ``Descent multiplicities for Honda–Tate isogeny classes and numerical motives (revised edition)''. Check in the integration: targeted proof check.
+
+\begin{proposition}[Two Brauer symbols for quadratic signs and a dihedral lift]
+\label{proposition-vol-i-a-tower-papers-prop-lm1-two-brauer-symbols}
+For the quadratic Kummer characters over \(\mathbf{Q}\),
+\[\chi_{-3}\smile(\chi_{-3}+\chi_{-1})
+           =(-3,3)=0 .\]
+The different class
+\[\chi_{-3}\smile\chi_{-3}=(-3,-3)=(-1,-3)\]
+is nonzero of order two, ramified exactly at \(3\) and
+the real place. It splits over \(\mathbf{Q}(i)\) and
+\(\mathbf{Q}(\sqrt{-3})\), but not over \(\mathbf{Q}(\sqrt3)\).
+The first class has the full dihedral lift
+\(\mathbf{Q}(\sqrt[4]{3},i)/\mathbf{Q}\).
+\end{proposition}
+
+\begin{proof}
+Kummer multiplication identifies
+\(\chi_{-3}+\chi_{-1}=\chi_3\). We use the usual
+identification of quadratic cup products with
+quaternion classes; its local norm formulation is
+MilneCFT2020, Chapter III, Theorem 4.4(d) and Remark 4.7.
+The quaternion algebra \((-3,3)\) is the matrix algebra:
+the matrices
+\[I=\begin{pmatrix}0&-3\\1&0\end{pmatrix},\qquad
+ J=\begin{pmatrix}0&3\\1&0\end{pmatrix}\]
+satisfy \(I^2=-3\), \(J^2=3\), \(IJ=-JI\), and
+\(1,I,J,IJ\) are linearly independent.
+For the second identity, in \((a,a)\) the element
+\(ij/a\) has square \(-1\) and anticommutes with \(j\),
+giving \((a,a)\simeq(-1,a)\).
+
+The algebra \((-1,-3)\) is nonsplit over \(\mathbf{R}\).
+At three, \(\mathbf{Q}_3(i)\) is unramified quadratic and its
+norms have even valuation, whereas \(-3\) has odd
+valuation. At any odd prime other than three,
+either \(i\) is present or the extension is unramified
+and every unit is a norm. At two use
+\(-3=(\sqrt{-7})^2+2^2\), where \(-7\) has a square
+root since it is one modulo eight.
+The norm criterion for a quadratic cyclic algebra,
+obtained directly from its two-dimensional splitting
+representation, therefore gives exactly the stated
+local nonsplitting places. A quaternion class has
+order at most two and is nonzero here. The first
+two field extensions make one entry a square;
+the real embeddings of \(\mathbf{Q}(\sqrt3)\) preserve the
+nonsplitting at infinity.
+
+Put \(\theta=\sqrt[4]{3}>0\).
+The quartic is Eisenstein at three, and its real
+root field acquires degree two on adjoining \(i\).
+Its splitting group is generated by
+\(R(\theta)=i\theta,\ R(i)=i\) and complex conjugation
+\(B\), with \(R^4=B^2=1\) and \(BRB=R^{-1}\).
+The fixed field of its center is \(\mathbf{Q}(i,\sqrt3)\).
+On this biquadratic field \(R\) has character values
+\((u,v)=(1,0)\) and \(B\) has \((1,1)\).
+Their lift orders agree with \(q(u,v)=u+uv\),
+identifying the extension with the required marked
+dihedral lift.
+\end{proof}
+
+\noindent\textit{Source.} From ``Integral modular groups and schematic envelopes''. Check in the integration: targeted proof check.
+
+\begin{proposition}[Azumaya comparison and characteristic-two symmetry]
+\label{proposition-vol-iii-a-motives-papers-prop-deuring-azumaya-comparison}
+Let \(k\) be a field of characteristic \(p>0\), \(L=k\otimes_{\mathbb F_p}\mathbb F_{p^2}\), \(\sigma\) its nontrivial \(k\)-automorphism, and \(N(a)=a\sigma(a)\). Put \(B=L\oplus Lz\), with \(z^2=0\) and \(za=\sigma(a)z\), and equip rank-one right \(B\)-modules with the specialized reduced-norm line, whose polynomial law on \(B\) is \(n(a+bz)=N(a)\). Write \(\mathcal G(k)\) for the monoidal groupoid of \(k\)-linear self-equivalences of this category together with an identification of the norm functor; its arrows are norm-compatible natural isomorphisms.
+
+For a central simple algebra of degree two over a field \(k\), the analogous norm-rigidified groupoid of rank-one modules admits a symmetric Picard structure; its groups of isomorphism classes and identity automorphisms are \(k^\times/k^{\times2}\) and \(\mu_2(k)\), respectively. In the ramified situation of Components and commutators of norm-rigidified equivalences, if \(k\) has characteristic two, the groupoid over \(k\) admits a braiding exactly when \(N(L^\times)\subset k^{\times2}\). This always holds for a perfect field of characteristic two.
+\end{proposition}
+
+\begin{proof}
+For a central simple algebra all \(k\)-algebra automorphisms are inner by Skolem--Noether {[}lit:Stacks{]}. With the inverse norm coordinate of Norm-compatible natural transformations, one may thus represent every object by \((\mathrm{id},r)\). An arrow between two such representatives is central, hence is a scalar \(c\in k^\times\), and changes \(r\) to \(rc^2\). The full subcategory on these representatives is closed under multiplication and contains the unit; it is monoidally equivalent to the original groupoid. Products of both objects and arrows are simply products of field scalars. It is strictly commutative in this description, with the two indicated groups.
+
+In the ramified case in characteristic two, \(\mu_2(k)=\{1\}\), so every automorphism group of every object is trivial, by tensor-invertibility. If the classes commute, there is a unique isomorphism between the two orders of each product. All naturality, symmetry and coherence diagrams commute by uniqueness. Conversely any braiding forces the classes to commute. The commutator formula of Components and commutators of norm-rigidified equivalences is therefore the claimed criterion. Perfection makes every nonzero element of \(k\) a square. This statement concerns the groupoid over a field; the group scheme \(\mu_2\) need not be reduced.
+\end{proof}
+
+\noindent\textit{Source.} From ``Norms in Grothendieck’s Deuring category: braidings and crystalline determinants''. Check in the integration: targeted proof check.
+
+\begin{proposition}[Real quaternionic realizations and their two isometries]
+\label{proposition-vol-iii-a-motives-papers-prop-deuring-real-sign}
+For a supersingular elliptic curve \(E_0\) over an algebraic closure
+of \(\mathbb F_p\) fix an identification
+\(\operatorname{End}^0(E_0)\otimes\mathbb R=\mathbb H\).
+The real realization on a supersingular curve \(E\) is the right
+quaternionic line \(V_E=\operatorname{Hom}(E_0,E)\otimes\mathbb R\),
+with positive Hermitian form \((x,y)=x^\vee y\). Isogenies have norm
+multiplier equal to their degree. Two such realizations have precisely
+two isometric natural isomorphisms.
+\end{proposition}
+
+\begin{proof}
+A nonzero isogeny identifies the real Hom space with the regular
+rank-one quaternionic module. Rosati involution on the real
+endomorphism algebra is conjugation and \(x^\vee x\) is the positive
+reduced norm, up to the positive degree of the chosen isogeny.
+Postcomposition by \(f\) multiplies the form by \(f^\vee f=\deg f\).
+Comparison of two choices of the base line and of its identification
+with \(\mathbb H\) uses an isogeny and an inner automorphism
+{[}lit:Stacks, Theorem 11.6.1{]}. The resulting intertwiner has a
+positive norm and can be scaled to unit norm. A natural endomorphism
+commutes with all left quaternion multiplications on the base line,
+and it is also right linear. Therefore it is a real scalar, and
+naturality along isogenies determines it everywhere. Exactly the
+scalars \(1,-1\) preserve the form. Positive orientation fixes a real
+comparison class with this automorphism group.
+\end{proof}
+
+\noindent\textit{Source.} From ``Norms in Grothendieck’s Deuring category: braidings and crystalline determinants''. Check in the integration: targeted proof check.
+
+\begin{lemma}[Brandt comparison and the quaternion splitting gerbe]
+\label{lemma-vol-iii-a-motives-papers-cor-deuring-brandt-comparison}
+Let \(p\) be the characteristic of the supersingular elliptic curves, and set \(A_0=(\prod_\ell\mathbb Z_\ell)\times\mathbb R\). The odd Brandt comparison is the comparison induced by the ramified two-sided prime ideal of a maximal order in the quaternion algebra over \(\mathbb Q\) ramified at \(p\) and infinity; its norm is \((p)\).
+
+Write \(U=\prod_{\ell\ne p}\mathbb Z_\ell^*/\mathbb Z_\ell^{*2}\),
+\(V=\mathbb Z_p^*/\mathbb Z_p^{*2}\) and
+\(W=\mathbb R^*/\mathbb R^{*2}\). In the comparison group
+\(U\times V\times\mathbb Z/2\times W\) the diagonal odd Brandt
+comparison has class \(f=([p],1,1,[p])\). The quotient by \(f\) is the
+group of integral families \(H^1(A_0,\mu_2)=U\times V\times W\) of
+Local squareclasses arising from a rational unit. The supersingular
+quaternion splitting gerbe has Brauer invariant \(1/2\) at \(p\) and
+infinity and zero elsewhere. Fixing instead a neutral \(p\)-component
+in the gerbe of comparisons gives a degree-one torsor of choices.
+\end{lemma}
+
+\begin{proof}
+The norm of the ramified two-sided prime ideal is \((p)\) and its square
+is \((p)\) times the maximal order. Localizing it away from \(p\) records
+the unit \(p\) on the determinant, at \(p\) its normalized norm has unit
+part one and odd parity, and over the reals its norm is positive.
+Thus division of the two outside components by \([p]^e\) for parity \(e\)
+has kernel \(\langle f\rangle\) and is onto. This is the group
+calculation on scans 46--48, with the determinant rigidification
+fixed. The quaternion invariants follow from the defining ramification
+of \(B\) {[}lit:HodgeRefVoightQuaternion94cb1, Theorem 13.3.11{]}. Away from \(p\) use the
+Tate module and its alternating pairing as the comparison, at infinity
+use Real quaternionic realizations and their two isometries, and use the chosen unit
+object at \(p\). These form an object of the specified comparison gerbe.
+The isomorphisms from this object to another form a \(\mu_2\)-torsor;
+conversely twisting by that torsor recovers the object. This proves
+the assertion about degree one without neutralizing the quaternion
+splitting class at either ramified place.
+\end{proof}
+
+\noindent\textit{Source.} From ``Norms in Grothendieck’s Deuring category: braidings and crystalline determinants''. Check in the integration: targeted proof check.
 
 \section{The centralizer theorem}
 \label{section-beside-074s}
@@ -185,7 +714,7 @@ index two. This also excludes \(K\subset\mathbf Q(\zeta_7)\).
 Only orders \(1\) and \(2\) remain.
 \end{proof}
 
-\noindent\textit{Source.} It is a special case of \ref{brauer-lemma-maximal-subfield} of the Stacks project. Check in the integration pass: targeted proof check.
+\noindent\textit{Source.} From ``Thakur’s descent bound and Grothendieck’s finite-field realization question: An abelian threefold, Kummer ...''. Check in the integration: independent re-proof.
 
 \begin{lemma}[No noncentral scalar cube roots over the 2-adics]
 \label{lemma-lem-local}
@@ -204,7 +733,7 @@ It would define a quadratic subfield of \(D_2\), which is impossible
 by Stacks, Tag 074W.
 \end{proof}
 
-\noindent\textit{Source.} It is a special case of \ref{brauer-lemma-maximal-subfield} of the Stacks project. Check in the integration pass: targeted proof check.
+\noindent\textit{Source.} From ``Thakur’s descent bound and Grothendieck’s finite-field realization question: An abelian threefold, Kummer ...''. Check in the integration: independent re-proof.
 
 \begin{example}[An alternating outer block in a self-dual algebra]
 \label{example-kt-bk2026-long-root-sign-scope}
@@ -217,7 +746,7 @@ Let \(F\) have characteristic different from two and let \(\mathcal B\simeq M_2(
  \left\{\begin{pmatrix}a&0&b\\0&t&0\\ c&0&d\end{pmatrix}
            :a,b,c,d,t\in F\right\},\qquad
  C=\begin{pmatrix}0&0&1\\0&1&0\\-1&0&0\end{pmatrix},
- \qquad \tau_C(X)=CX^tC^{-1}.                                \qquad(\text{AF.13})\]
+ \qquad \tau_C(X)=CX^tC^{-1}.                                \qquad(\text{1})\]
 Then \(\mathcal B\simeq M_2(F)\times F\), \(\tau_C\) is an
 anti-automorphism, and
 \[\begin{gathered}
@@ -225,14 +754,113 @@ anti-automorphism, and
  \tau_C^2|_{\mathcal B}=1,\\
  \tau_C(E_{11})=E_{33},\qquad \tau_C(E_{22})=E_{22},\qquad
  \tau_C(E_{13})=-E_{13},\quad \tau_C(E_{31})=-E_{31}.
- \end{gathered}                                               \qquad(\text{AF.14})\]
-The diagonal matrix in (AF.14) lies in the centralizer of
+ \end{gathered}                                               \qquad(\text{2})\]
+The diagonal matrix in (2) lies in the centralizer of
 \(\mathcal B\) but is not scalar on \(F^3\). The determinant
 pseudorepresentation is invariant under \(\tau_C\). Thus
 determinant self-duality and outer-idempotent interchange alone
 do not force the asserted positive action on the long block. In the proof of Berger--Klosin, Lemma 6.8, case 3, the matrix implementing transpose conjugation need only have \(CC^{-t}\) in the centralizer of the image. The displayed centralizer allows distinct outer and middle scalars. If one assumes involutivity on all of \(M_3(F)\), then \(CC^{-t}\) is a scalar, so \(C^t=\pm C\); an invertible skew-symmetric matrix of odd size is impossible when \(2\ne0\). Thus \(C\) is symmetric, and the opposite diagonal entries agree. This identifies the precise algebraic step where more information about the polarization is needed; the arithmetic deformation-rings assertion has additional hypotheses.
 
-\noindent\textit{Source.} Sharpens a result of Tobias Berger and Krzysztof Klosin, \emph{On p-adic modularity of abelian threefolds with imaginary multiplication and rational p-isogeny} (2026), Proof of Lemma 6.8, numbered case 3, final paragraph imposing involutivity to conclude B\ensuremath{^{t}}=B; the counterexample supplies the missing block-centralizer condition. Check in the integration pass: targeted proof check.
+\noindent\textit{Source.} Sharpens a result of Tobias Berger and Krzysztof Klosin, \emph{On p-adic modularity of abelian threefolds with imaginary multiplication and rational p-isogeny} (2026), Proof of Lemma 6.8, numbered case 3, final paragraph imposing involutivity to conclude B\ensuremath{^{t}}=B; the counterexample supplies the missing block-centralizer condition. From ``KTOWER The Galois action on the tower, the K-groups of $\mathbf Z$, and cote 149''. Check in the integration: independent re-proof.
+
+\begin{proposition}[Pinning a rank-four Azumaya algebra]
+\label{proposition-vol-i-a-tower-papers-prop-lm1-algebraic-pinning}
+Let \(A\) be an Azumaya algebra of rank four over a ring \(R\).
+Suppose \(r_0,s_0\in A^\times\) satisfy, for reduced trace
+and determinant,
+\[\det r_0=\det s_0,\qquad \det(r_0+s_0)=0,\qquad
+ u=\operatorname{tr}(r_0+s_0)\in R^\times.\]
+There is a unique algebra isomorphism with \(M_2(R)\)
+in which
+\[r_0=\begin{pmatrix}0&u\\v&w\end{pmatrix},\qquad
+ s_0=\begin{pmatrix}0&-u\\-v&u-w\end{pmatrix},
+ \qquad v=-\det(r_0)/u,\quad w=\operatorname{tr} r_0.\]
+In particular these hypotheses split the Azumaya algebra.
+\end{proposition}
+
+\begin{proof}
+Put \(p=(r_0+s_0)/u\). Cayley--Hamilton gives
+\(p^2=p\), \(\operatorname{tr} p=1\) and \(\det p=0\).
+After a faithfully flat splitting it is a
+rank-one projector. Put \(q=1-p\) and choose
+locally a basis in which \(p=E_{22}\).
+If \(r_0=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)\),
+then
+\(s_0=\left(\begin{smallmatrix}-a&-b\\-c&u-d\end{smallmatrix}\right)\)
+and \(\det s_0-\det r_0=-ua\). Thus \(a=0\)
+and \(bc=-\det r_0\) is a unit.
+The global elements
+\[E_{22}=p,\quad E_{11}=q,\quad
+ E_{12}=u^{-1}qr_0p,\quad
+ E_{21}=-u(\det r_0)^{-1}pr_0q\]
+are matrix units: this is checked in the local
+basis, and faithfully flat descent gives
+their identities over \(R\). They give the
+desired isomorphism and the stated
+coefficients. Every compatible isomorphism
+must preserve these four specified units,
+which proves uniqueness.
+\end{proof}
+
+\noindent\textit{Source.} From ``Integral modular groups and schematic envelopes''. Check in the integration: targeted proof check.
+
+\begin{lemma}[Embedding a field in a central division algebra]
+\label{lemma-vol-iii-a-motives-papers-embedding}
+Let \(D\) be a central division algebra of degree \(d\) over a
+characteristic-zero field \(K\), and let \(L/K\) be finite of degree
+\(r\). Put \(c=\mathop{\mathrm{ind}}(D\otimes_K L)\). Then \(L\) embeds as a
+\(K\)-subfield of \(D\) if and only if \(rc=d\). Under such an
+embedding, \(C_D(L)\) is a division algebra of center \(L\),
+degree \(d/r\), and Brauer class \([D\otimes_K L]\).
+\end{lemma}
+
+\begin{proof}
+Write \(D\otimes_K L=M_s(C)\), where \(C\) is a division algebra
+of degree \(c\) over \(L\) and \(sc=d\). Its simple left module
+\(C^s\) has dimension \(sc^2=dc\) over \(L\), hence dimension
+\(rdc\) over \(K\). Restricted to \(D\), it is a free left
+\(D\)-module, so \(d\mid rc\).
+
+If \(L\) embeds in \(D\), left multiplication by \(D\) and right
+multiplication by \(L\) make \(D\) a module for \(D\otimes_K L\).
+Its dimension is \(d^2\) over \(K\). Every finite module for the
+matrix algebra is a direct sum of simple modules, so \(rc\mid d\).
+Together these divisibilities force \(rc=d\).
+
+Conversely, if \(rc=d\), a simple module for \(D\otimes_K L\)
+has dimension \(d^2\) over \(K\) and is free of rank one over
+\(D\). The commuting action of \(L\) embeds it in
+\(\mathop{\mathrm{End}}_D(D)\simeq D^{\mathrm{op}}\), hence also in \(D\), because
+\(L\) is commutative. The centralizer theorem gives center \(L\) and
+degree \(d/r\) for \(C_D(L)\). The same module calculation identifies
+its Brauer class with the scalar extension of \(D\); equivalently,
+\(D\otimes_K L\simeq M_r(C_D(L))\).
+\end{proof}
+
+\noindent\textit{Source.} From ``Thakur’s descent bound and the minimum field of a geometric isogeny class''. Check in the integration: targeted proof check.
+
+\begin{lemma}[Roots of unity in subfields of the degree-three division algebra]
+\label{lemma-vol-iii-a-motives-papers-torsion}
+Let \(K=\mathbf Q(\sqrt{-23})\) and \(D\) be the geometric division algebra of the Honda--Tate threefold with Frobenius \(12-4\sqrt{-23}\) over \(\mathbf F_{512}\). A subfield \(L\subseteq D\) containing \(K\) has degree one or
+three over \(K\), and its roots of unity are \(\{1,-1\}\).
+\end{lemma}
+
+\begin{proof}
+A maximal subfield of a division algebra of degree three has
+degree three over its center Stacks, Lemma 11.7.4.
+Thus \([L:\mathbf Q]\) is two or six. If a primitive \(m\)th root of
+unity lies in \(L\), then \(\varphi(m)\) divides six, leaving
+\(m=1,2,3,4,6,7,9,14,18\). Orders divisible by three or four
+would put \(\mathbf Q(\sqrt{-3})\) or \(\mathbf Q(i)\) in \(L\); its
+compositum with \(K\) has degree four and cannot lie in \(L\).
+For orders seven or fourteen, \(L\) would be \(\mathbf Q(\zeta_7)\),
+whose unique quadratic subfield is \(\mathbf Q(\sqrt{-7})\), not
+\(K\). To see that identification directly,
+\(z=\zeta_7+\zeta_7^2+\zeta_7^4\) satisfies \(z^2+z+2=0\).
+Only orders one and two remain.
+\end{proof}
+
+\noindent\textit{Source.} From ``Thakur’s descent bound and the minimum field of a geometric isogeny class''. Check in the integration: targeted proof check.
 
 \section{Splitting fields}
 \label{section-beside-074x}
@@ -262,7 +890,7 @@ This is an explicit projective scheme. In Pluecker coordinates
 \(w\in\bigwedge^{nj}A\) use the usual Grassmannian equations
 and, for every basis element \(b\) of \(A\) and every basis
 \((nj-1)\)-covector \(\xi\), impose
-\[L_b(\iota_\xi w)\wedge w=0.             \qquad(\text{C.3.HP4})\]
+\[L_b(\iota_\xi w)\wedge w=0.             \qquad(\text{1})\]
 For a decomposable nonzero \(w\) the contractions span its
 subspace, so these equations express precisely left stability.
 
@@ -275,7 +903,7 @@ this correspondence over every algebra over the splitting field,
 so this is an identification of schemes, not only of field points.
 Grassmannian graph charts are affine spaces; smoothness descends
 along the splitting field extension.
-Apply the smooth projective point criterion AS 021K to every \(X_j\).
+Apply the smooth projective point criterion varieties-additions-lemma-c-henselian-projective-decisions to every \(X_j\).
 
 If \(A\simeq M_r(D)\) with \(\dim_FD=d^2\) and \(n=rd\),
 every left ideal has \(F\)-dimension a multiple of \(nd\),
@@ -283,7 +911,7 @@ and all multiples \(nd,2nd,\ldots,n^2\) occur.
 This follows directly by viewing left ideals as sums of
 simple column modules, each of dimension \(rd^2=nd\).
 Consequently
-\[d=\min\{j\ge1:X_j(F)\ne\emptyset\}.          \qquad(\text{C.3.HP5})\]
+\[d=\min\{j\ge1:X_j(F)\ne\emptyset\}.          \qquad(\text{2})\]
 This computes the index without a period--index theorem.
 
 Enumerate \(e\in A\) until \(e^2=e\) and
@@ -303,7 +931,7 @@ All searches use exact arithmetic and a proved existing witness.
 For every input \(a\), compute the ordinary characteristic polynomial \(P(T)\) of left multiplication by \(a\) on the \(n^2\)-dimensional regular representation. After a finite separable splitting extension (Stacks, Tag 0752), left multiplication on matrices acts on the \(n\) columns by the same matrix. Thus \(P=Q^n\), with \(Q\) the monic reduced characteristic polynomial of degree \(n\) (Elkies, definition of the reduced characteristic polynomial). Over a finite Galois splitting extension conjugating the matrix changes its realization by an inner automorphism (Stacks, Tag 074Q); hence the coefficients of \(Q\) lie in the ground field. Enumerate monic polynomials of degree \(n\) over that countably presented field until \(Q^n=P\) holds. A solution is guaranteed and is unique by unique factorization and monicity, also if the characteristic divides \(n\). The reduced norm is \((-1)^n Q(0)\). This search needs only the base presentation and arithmetic.
 \end{proof}
 
-\noindent\textit{Source.} Check in the integration pass: targeted proof check.
+\noindent\textit{Source.} From ``Research on Grothendieck’s Descentes, cotes 126–133''. Check in the integration: targeted proof check.
 
 \begin{lemma}[Division-algebra and hermitian decisions from congruence decisions]
 \label{lemma-c-greenberg-valued-algebra-decisions}
@@ -327,16 +955,16 @@ A least-Gram coordinate is the least finite code of a nonsingular Gram matrix in
 \begin{proof}
 For a projective variety specified by homogeneous equations, use finitely many unit-coordinate charts on projective space, clearing denominators in each equation. A point over \(F\) has some integral chart representation over the valuation ring using a unit coordinate. Conversely compatible integral solutions are unnecessary: on each fixed chart, Greenberg, Theorem 1, implies that arbitrarily high-order congruence solutions already imply an integral point. Run in parallel a positive enumeration of exact points and the negative search over levels for which no chart has a solution. Both implications are valid for an arbitrary residue field under the stated decision assumptions. No knowledge of Greenberg's precision constant is required.
 
-Apply this procedure to the projective schemes of left ideals in AS 00QA and reconstruct the index, primitive idempotents and matrix units there. Its proof by taking the monic root of the regular characteristic polynomial gives reduced coefficients on the base alone. For the additional factorization claim, existence of a factor of each given positive degree is a projective question on pairs of homogenized binary forms, since their multiplication is a morphism between projective coefficient spaces and its fibre over the given form is closed. A monic degree-n affine polynomial has no root at infinity, so a projective factor pair dehomogenizes to factors of exactly their declared degrees, with nonzero leading coefficients. Normalize to monic and enumerate the witnesses. Recursively certify irreducibility or factor and thus check each new tower stage before calling its promised algorithms.
+Apply this procedure to the projective schemes of left ideals in brauer-additions-theorem-c-henselian-central-simple-algorithms and reconstruct the index, primitive idempotents and matrix units there. Its proof by taking the monic root of the regular characteristic polynomial gives reduced coefficients on the base alone. For the additional factorization claim, existence of a factor of each given positive degree is a projective question on pairs of homogenized binary forms, since their multiplication is a morphism between projective coefficient spaces and its fibre over the given form is closed. A monic degree-n affine polynomial has no root at infinity, so a projective factor pair dehomogenizes to factors of exactly their declared degrees, with nonzero leading coefficients. Normalize to monic and enumerate the witnesses. Recursively certify irreducibility or factor and thus check each new tower stage before calling its promised algorithms.
 
 For nonsingular same-rank hermitian forms \(h,g\) over \((D,\sigma)\) take the form \(b=h\perp(-g)\) in rank \(2m\). In the Grassmannian of subspaces of half its \(F\)-dimension, impose right \(D\)-stability by all basis multiplications and vanishing of every \(F\)-coordinate of \(b\) on the tautological subspace. Both are closed conditions on a projective scheme. A half-dimensional isotropic \(D\)-subspace is a lagrangian. A nonsingular lagrangian form is hyperbolic in characteristic different from two, by choosing a dual complement and subtracting half its Gram matrix to make it isotropic. The diagonal graph shows \(g\perp(-g)\) is hyperbolic. Witt cancellation applied to \(h\perp(-g)\simeq g\perp(-g)\) gives \(h\simeq g\). Conversely the graph of an isometry is a lagrangian. This reasoning works for either sign; equivalently the cancellation theorem for sesquilinear forms on finite-dimensional division-algebra modules applies directly. Decide the projective point question. For a positive answer enumerate and verify invertible matrices until an actual isometry is obtained. Different ranks cannot be isometric. The zero rank has its unique isometry. Least-code representatives require testing only the finitely many smaller codes; for group-completion pairs the equality test is cancellation on the crossed orthogonal sums.
 \end{proof}
 
-\noindent\textit{Source.} Check in the integration pass: targeted proof check.
+\noindent\textit{Source.} From ``Research on Grothendieck’s Descentes, cotes 126–133''. Check in the integration: targeted proof check.
 
 \begin{theorem}[Effective division factors of central simple global function-field algebras]
 \label{theorem-c-global-function-central-simple-algorithms}
-Let \(K\) be an explicit finite extension tower of the rational function field \(\mathbb F_q(t)\), with exact field operations, equality and enumeration of places with residue expansions as in AS 00JQ. The index of a central simple algebra \(A\cong M_r(D)\) is \(\sqrt{\dim_KD}\).
+Let \(K\) be an explicit finite extension tower of the rational function field \(\mathbb F_q(t)\), with exact field operations, equality and enumeration of places with residue expansions as in fields-additions-lemma-c-global-function-field-arithmetic. The index of a central simple algebra \(A\cong M_r(D)\) is \(\sqrt{\dim_KD}\).
 
 Let \(A\)
 be a finite-dimensional central simple \(K\)-algebra given by
@@ -364,11 +992,11 @@ One explicit construction uses the Plücker coordinates of
 \(w\in\bigwedge^n A\). Impose the usual Plücker equations.
 For each basis left multiplication \(L_b\) and each basis
 \((n-1)\)-fold contraction \(\iota_\xi\), also impose
-\[L_b(\iota_\xi w)\wedge w=0.       \qquad(\text{C.3.GA1})\]
+\[L_b(\iota_\xi w)\wedge w=0.       \qquad(\text{1})\]
 These are homogeneous quadratic equations, computable from
 the structure constants. For a nonzero decomposable \(w\),
 its contractions span its associated subspace \(W\), and
-\(z\wedge w=0\) is equivalent to \(z\in W\). Thus (C.3.GA1)
+\(z\wedge w=0\) is equivalent to \(z\in W\). Thus (1)
 is exactly left stability, in every characteristic.
 
 For any field extension \(L/K\), the points of \(X_A(L)\)
@@ -380,7 +1008,7 @@ The simple left module has precisely that dimension.
 It follows that
 \[X_A(L)\ne\emptyset
                \quad\Longleftrightarrow\quad A_L\text{ is split}.
-                                                               \qquad(\text{C.3.GA2})\]
+                                                               \qquad(\text{2})\]
 These module facts follow directly from matrix-algebra
 Morita equivalence; see
 Stacks, Tag 074E.
@@ -393,7 +1021,7 @@ conditions are finite equality and linear-algebra tests.
 This search terminates exactly when \(A\) is split.
 
 The negative search enumerates all place certificates of
-AS 00JQ and all
+fields-additions-lemma-c-global-function-field-arithmetic and all
 positive integers \(N\). For each place, multiply each
 homogeneous defining equation of \(X_A\) by a suitable power
 of its named uniformizer so that all coefficients are
@@ -417,7 +1045,7 @@ equations by separatedness. It would be a point of
 
 If \(A\) is nonsplit, the injectivity part of the
 Albert--Brauer--Hasse--Noether theorem gives a place \(v\)
-where \(A_{K_v}\) is nonsplit. Hence (C.3.GA2) and the last
+where \(A_{K_v}\) is nonsplit. Hence (2) and the last
 paragraph guarantee a terminating negative search.
 We use the theorem for all global fields, including
 positive characteristic, as stated and proved in Poonen, Theorem 1.5.36(i), pp. 25--26.
@@ -436,7 +1064,7 @@ Poonen, Proposition 1.5.17 and Theorem 1.5.36(iv). There is no restriction that
 
 Enumerate \(e\in A\) until
 \[e^2=e,
-              \qquad \dim_K Ae=nd.                    \qquad(\text{C.3.GA3})\]
+              \qquad \dim_K Ae=nd.                    \qquad(\text{3})\]
 The image of right multiplication by \(e\) gives \(Ae\), so
 both conditions are decidable. The matrix-algebra structure
 theorem guarantees such an \(e\). The left ideal \(Ae\) is
@@ -459,7 +1087,7 @@ This also produces all the diagonal primitive idempotents.
 \emph{Reduced norms.} For every input \(a\), compute the ordinary characteristic polynomial \(P(T)\) of left multiplication by \(a\) on the \(n^2\)-dimensional regular representation. After a finite separable splitting extension (Stacks, Tag 0752), left multiplication on matrices acts on the \(n\) columns by the same matrix. Thus \(P=Q^n\), with \(Q\) the monic reduced characteristic polynomial of degree \(n\) (Elkies, definition of the reduced characteristic polynomial). Over a finite Galois splitting extension conjugating the matrix changes its realization by an inner automorphism (Stacks, Tag 074Q); hence the coefficients of \(Q\) lie in the ground field. Enumerate monic polynomials of degree \(n\) over that countably presented field until \(Q^n=P\) holds. A solution is guaranteed and is unique by unique factorization and monicity, also if the characteristic divides \(n\). The reduced norm is \((-1)^n Q(0)\). This search needs only the base presentation and arithmetic.
 \end{proof}
 
-\noindent\textit{Source.} Check in the integration pass: targeted proof check.
+\noindent\textit{Source.} From ``Research on Grothendieck’s Descentes, cotes 126–133''. Check in the integration: targeted proof check.
 
 \begin{lemma}[Incompressibility in prime-power degree]
 \label{lemma-lem-incompressible}
@@ -478,16 +1106,692 @@ Here \(h_1,h_2\) are the hyperplane classes on the two split factors. Its first 
 Modulo \(\ell\) this is the number of coefficients not divisible by \(\ell\). It must be zero modulo \(\ell\), and \(a_0=1\) ensures that this number is positive. There are exactly \(\ell\) coefficients, so all are nonzero modulo \(\ell\). In particular \(a_n\ne0\). But \(a_n\) is the multiplicity of the second projection and would be zero for a nondominant map. This is the required contradiction. The argument uses ordinary correspondence composition and refined diagonal intersection, and works in arbitrary characteristic.
 \end{proof}
 
-\noindent\textit{Source.} Stated in Nikita A. Karpenko, \emph{Upper motives of algebraic groups and incompressibility of Severi-Brauer varieties} (2013 (preprint 2009)), Introduction p. 1, explicit ordinary incompressibility of X(1;D) in arbitrary prime-power degree; Theorem 4.3 with m=0 proves the stronger p-incompressibility. Check in the integration pass: targeted proof check.
+\noindent\textit{Source.} Stated in Nikita A. Karpenko, \emph{Upper motives of algebraic groups and incompressibility of Severi-Brauer varieties} (2013 (preprint 2009)), Introduction p. 1, explicit ordinary incompressibility of X(1;D) in arbitrary prime-power degree; Theorem 4.3 with m=0 proves the stronger p-incompressibility. From ``Grothendieck’s generic Frobenius ranks for primitive odd polarizations, after Cartier, Sun, and Karpenko''. Check in the integration: independent re-proof.
+
+\begin{proposition}[Lifting an S3 representation to the constant dicyclic group]
+\label{proposition-vol-i-a-tower-papers-prop-lm1-fixed-dicyclic-lift}
+Here \(G_k\) denotes the absolute Galois group of \(k\) and \(\operatorname{Dic}_3=C_3\mathchar\numexpr"2000+\symAMSb*"100+"6F\relax  C_4\to S_3\) is the central double cover with inversion action. Let \(k\) have characteristic different from two, and
+let \(q:G_k\to S_3\) be continuous with nontrivial
+quadratic sign \(\chi_a\). The map \(q\) lifts to the
+constant group \(\operatorname{Dic}_3\) if and only if
+\[(a,-1)=0\quad\text{in }\operatorname{Br}(k),
+ \qquad\text{equivalently}\qquad
+ a\in N_{k(i)/k}(k(i)^\times).\]
+The split quadratic algebra is intended when \(i\in k\).
+The choices, when nonempty, form a torsor under
+\(H^1(G_k,C_2)\). If \(q\) is surjective, every lift is
+surjective.
+For a nontrivial squarefree integer \(d\), the criterion
+over \(\mathbf{Q}\) is exactly
+\[d>0,\qquad
+ p\equiv1\pmod4\text{ for every odd prime }p\mid d.\]
+\end{proposition}
+
+\begin{proof}
+The marked group is
+\(\operatorname{Dic}_3=S_3\times_{C_2}C_4\):
+its quotient by the normal \(C_3\) is \(C_4\), and pairing
+this quotient with its \(S_3\) quotient is injective
+between groups of order twelve. Thus a lift is
+exactly a character \(\eta:G_k\to C_4\) reducing to
+\(\chi_a\). The obstruction cocycle is \(\chi_a^2\),
+which is the quaternion class \((a,a)=(a,-1)\).
+The ratio of two lifts is a character to the kernel
+\(C_2\), proving the torsor assertion.
+An image surjecting to \(S_3\) has order six or twelve.
+The former would give a section of the dicyclic
+extension; this is impossible because every lift
+of a transposition has order four.
+
+For completeness the norm criterion is elementary.
+If \(k(i)\) is a field, write the algebra \((-1,a)\) as
+\(k(i)\oplus k(i)j\) with \(jz=\bar z j\) and \(j^2=a\).
+When \(a=N(b)\), multiplication by \(k(i)\) and the map
+\(v\mapsto b\bar v\) give its faithful action on the
+two-dimensional vector space \(k(i)\), hence a matrix
+algebra. Conversely a split algebra has a nonzero
+zero divisor \(z+w j\). Its reduced norm is
+\(N(z)-aN(w)=0\). Necessarily \(w\ne0\), giving
+\(a=N(z/w)\). The split quadratic case is immediate.
+
+Over \(\mathbf{Q}\) a norm from \(\mathbf{Q}(i)\) is a sum of two
+rational squares. It is positive, and each prime
+\(3\bmod4\) has even valuation: for primitive integer
+numerators a divisibility \(p\mid x^2+y^2\) forces
+\(p\mid x,y\), since \(-1\) is not a square modulo \(p\).
+Conversely \(\mathbf{Z}[i]\) is Euclidean, as proved in
+Proposition~``Regular commutator torsors and the norm obstruction to conjugacy''.
+For \(p\equiv1\bmod4\), a root of \(T^2+1\) modulo \(p\)
+gives a nontrivial factor of \(p\) in this ring.
+Unique factorization and norms give an element of
+norm \(p\). Also \(N(1+i)=2\). Multiplying these elements
+proves that every positive squarefree integer with
+the stated prime divisors is a norm.
+\end{proof}
+
+\noindent\textit{Source.} From ``Integral modular groups and schematic envelopes''. Check in the integration: targeted proof check.
+
+\begin{theorem}[Which quadratic fields occur as the sign of a constant dicyclic extension]
+\label{theorem-vol-i-a-tower-papers-thm-lm1-constant-dicyclic-lifts}
+Let \(K=\mathbf{Q}(\sqrt d)\) be a nontrivial quadratic field and
+\[H=\operatorname{Dic}_3=C_3\mathchar\numexpr"2000+\symAMSb*"100+"6F\relax  C_4,\]
+where a generator of \(C_4\) acts by inversion.
+There is a continuous surjection \(G_\mathbf{Q}\to H\) whose
+quadratic quotient is \(K\) if and only if
+\((d,-1)=0\) in \(\operatorname{Br}(\mathbf{Q})\).
+Equivalently, \(K\) embeds in a cyclic quartic extension.
+In particular an imaginary quadratic sign admits no
+such constant-group homomorphism.
+\end{theorem}
+
+\begin{proof}
+The quotient of \(H\) by its normal \(C_3\) is \(C_4\).
+The obstruction to lifting the quadratic character
+to \(C_4\) is its Bockstein, represented by
+\((u,x)\mapsto ux\). This is \(\chi_d^2=(d,d)=(d,-1)\).
+A vanishing class gives a continuous lift; because
+its reduction modulo two is nontrivial, its image
+must be all of \(C_4\). This proves necessity and the
+cyclic-quartic equivalence.
+
+We prove sufficiency with the full \(C_3\) image, rather
+than just the central lift. Every quadratic \(K\)
+occurs as the sign field of an \(S_3\) extension.
+Here is a class-field construction with the necessary
+nonzero character. Put
+\(s=\dim_{\mathbf{F}_3}\mathrm{Cl}(K)/3\) and choose
+\(r=s+2\) distinct rational primes splitting completely
+in \(K(\zeta_3)\), by Chebotarev
+MilneCFT2020, Chapter V, Theorem 3.23.
+For their product modulus \(\mathfrak m\),
+the minus eigenspace of
+\[\operatorname{Hom}((\mathcal O_K/\mathfrak m)^\times,\mathbf{F}_3)\]
+under quadratic conjugation has dimension \(r\):
+each split pair of residue fields contributes one
+anti-invariant difference character.
+The image of the units modulo cubes has dimension
+at most one, by the unit theorem
+MilneANT, Theorem 5.1; the possible cubic
+roots of unity in an imaginary quadratic field
+also contribute at most one.
+Thus at least \(r-1\) dimensions of these characters
+kill the units and define characters of their
+image \(U\) in the ray class group.
+
+The exact sequence
+\(0\to U\to\mathrm{Cl}_{\mathfrak m}(K)
+\to\mathrm{Cl}(K)\to0\) shows that the obstruction
+to extending such a character belongs to
+\(\operatorname{Ext}^1(\mathrm{Cl}(K),\mathbf{F}_3)\),
+of dimension \(s\). Taking minus eigenspaces remains
+exact, since two is invertible in \(\mathbf{F}_3\).
+Since \(r-1>s\), a nonzero anti-invariant character
+extends to the ray class group. Reciprocity and
+existence MilneCFT2020, Chapter V, Theorems 5.3 and 5.5
+give a cyclic cubic extension of \(K\) stable under
+quadratic conjugation, which acts by inversion.
+Its group over \(\mathbf{Q}\) is \(S_3\): an outside element's
+square is in \(C_3\) and fixed by inversion, hence is
+one, while its conjugation on \(C_3\) is nontrivial.
+
+Now let \(L/\mathbf{Q}\) be this \(S_3\) extension and
+\(N/\mathbf{Q}\) the cyclic quartic containing \(K\).
+Their intersection is exactly \(K\), since every
+abelian quotient of \(S_3\) factors through its sign.
+Consequently
+\[\operatorname{Gal}(LN/\mathbf{Q})=S_3\times_{C_2}C_4
+                          \simeq C_3\mathchar\numexpr"2000+\symAMSb*"100+"6F\relax  C_4=H .\]
+This proves full surjectivity. Finally every element
+of \(H\) outside its index-two subgroup has order four.
+An order-two complex conjugation cannot map there,
+so an imaginary quadratic sign is excluded directly.
+\end{proof}
+
+\noindent\textit{Source.} From ``Integral modular groups and schematic envelopes''. Check in the integration: targeted proof check.
+
+\begin{theorem}[Local coefficient degrees for a simple abelian motive]
+\label{theorem-vol-iii-a-motives-papers-thm-gerbe-coefficient-fields}
+Work in the sign-modified semisimple category of rational numerical motives generated by abelian varieties and Artin motives over the stated finite field, with the all-powers Tate input used in the source. A fibre functor with coefficient field \(L\) is an exact faithful tensor functor to finite-dimensional \(L\)-vector spaces. For a Galois character module \(C\), write \(D(C)\) for the group of multiplicative type with character group \(C\). Cohomology of these groups is faithfully flat cohomology. For every prime \(p\) there is an imaginary quadratic field \(K\), split at \(p\), with the following property for every \(r\ge3\). There is an absolutely simple abelian \(r\)-fold \(A_r/\mathbf F_{p^r}\) with endomorphism algebra of centre \(K\). Over \(\mathbf F_{p^r}\), over any finite extension of that field, and over \(\overline{\mathbb F}_p\), the category \(\langle h^1(A_r)\rangle\) admits a fibre functor with number-field coefficients \(L\) if and only if \[r\mid [L_v:\mathbf Q_p]\qquad\text{for every }v\mid p .\] The least possible degree of \(L\) over \(\mathbb Q\) is \(r\). Its global degree alone need not suffice.
+\end{theorem}
+
+\begin{proof}
+Write \(D=\mathop{\mathrm{End}}^0(A_r)\). Shapiro and change of base identify the condition on \(L\) with triviality of \(D\otimes_\mathbb Q L\) in the Brauer group of the finite étale \(L\)-algebra \(K\otimes_\mathbb Q L\). For each finite place \(v\mid p\) of \(L\), the two factors of \(K\otimes\mathbf Q_p=\mathbf Q_p\times\mathbf Q_p\) each become \(L_v\). Their new invariants are therefore \([L_v:\mathbf Q_p]/r\) and its negative modulo one. Everywhere else the local classes were zero. Local--global reciprocity for the Brauer group on each number-field factor gives the criterion {[}lit:HodgeHDMilneCFT2020, Chapter III, \S{}2, and Chapter VIII, Theorem 4.2{]}. Summing the local degrees over \(p\) gives \([L:\mathbb Q]\), which must be a multiple of \(r\). To attain \(r\), lift a monic irreducible polynomial of degree \(r\) over \(\mathbf F_p\) to a monic integral polynomial. It is irreducible over \(\mathbb Q\) and defines an unramified extension of degree \(r\) over \(\mathbf Q_p\), hence gives the required field. Conversely one can prescribe a simple linear factor over \(\mathbf Q_p\) in an irreducible rational polynomial of degree \(r\): take a separable split polynomial with distinct integer roots, approximate its coefficients sufficiently closely \(p\)-adically to preserve splitting by Hensel's lemma, and impose Eisenstein at an auxiliary prime by the Chinese remainder theorem. Such a field has a degree-one completion above \(p\) and fails the criterion.
+\end{proof}
+
+\noindent\textit{Source.} From ``Kontsevich’s fibre-functor question for finite-field abelian motives, after Honda, Tate and Milne''. Check in the integration: targeted proof check.
+
+\begin{lemma}[No number-field fibre for the full geometric category]
+\label{lemma-vol-iii-a-motives-papers-cor-gerbe-geometric-nonneutral}
+Work in the sign-modified semisimple category of rational numerical motives generated by abelian varieties and Artin motives over the stated finite field, with the all-powers Tate input used in the source. A fibre functor with coefficient field \(L\) is an exact faithful tensor functor to finite-dimensional \(L\)-vector spaces. For a Galois character module \(C\), write \(D(C)\) for the group of multiplicative type with character group \(C\). Cohomology of these groups is faithfully flat cohomology. The standard geometric Artin fibre sends a finite etale scheme to the rational vector space on its geometric points. The rational tensor category generated by all abelian varieties over \(\overline{\mathbb F}_p\) admits no fibre functor over any number field. In the finite-field category generated by abelian varieties and Artin motives over a fixed \(\mathbf F_q\), the same conclusion holds for fibre functors required to extend the standard geometric fibre on the Artin objects, with that extension identified.
+\end{lemma}
+
+\begin{proof}
+For a fixed \(L\) take \(r>[L:\mathbb Q]\). Restriction of a fibre functor to the single generated geometric subcategory contradicts Local coefficient degrees for a simple abelian motive. For \(k=\mathbf F_q\), write \(q=p^n\) and take \(A_r\) over \(k'=\mathbf F_{q^r}\) by extending \(\mathbf F_{p^r}\). Set \(B=\mathop{\mathrm{Res}}_{k'/k} A_r\). The finite étale algebra object \(C=h^0(\operatorname{Spec}k')\) acts on \(h^1(B)\): after extension to \(k'\), its factors are the projections onto the conjugate factors of \(B\). The action descends by Galois invariance of the sum of the graph correspondences and rational transfer. The identified Artin fibre makes the \(r\) primitive idempotents of \(C\) individually defined over \(L\). A selected summand of the fibre of \(h^1(B)\) has \(L\)-dimension \(2r\), as seen on geometric realizations or by equality of tensor traces of these idempotents after the Artin identification. It carries a unital action of \(D\) by restriction of scalars of the endomorphisms over \(k'\). Over \(L\otimes K\) its two geometric multiplicities equal \(r\), by the same trace comparison. Thus \(D\) must split over every factor of \(L\otimes K\): a faithful \(r\)-dimensional module of a central simple algebra of degree \(r\) exists over its centre only for a matrix algebra. The local invariant at \(p\) contradicts \(r>[L:\mathbb Q]\) as above.
+\end{proof}
+
+\noindent\textit{Source.} From ``Kontsevich’s fibre-functor question for finite-field abelian motives, after Honda, Tate and Milne''. Check in the integration: targeted proof check.
+
+\begin{lemma}[Geometrically simple Honda–Tate generators]
+\label{lemma-vol-iii-a-motives-papers-lem-gerbe-honda}
+Fix a prime \(p\) and an integer \(r\ge3\). Choose an imaginary quadratic field \(K\) with \(p\mathcal O_K=\mathfrak p\bar{\mathfrak p}\) principal, and a generator \(a\) of \(\mathfrak p\) with \(a\bar a=p\); one such choice is \(a=(1+\sqrt{1-4p})/2\), \(K=\mathbb Q(a)\). Put \(\pi=a^{r-1}\bar a\), and let \(A_r/\mathbb F_{p^r}\) be its Honda--Tate simple isogeny class, of dimension \(r\). Write \(D_r=\operatorname{End}^0(A_r)\) and \(\mathcal G_r\) for the fibre-functor gerbe of \(\langle h^1(A_r)\rangle\). Its band is \(T=\operatorname{Res}_{K/\mathbb Q}\mathbb G_m\); let \(c\) denote the conjugation automorphism of this band. There is a simple abelian variety \(A_r/\mathbf F_{p^r}\) with Frobenius \(\pi\), of dimension \(r\). Every positive power of \(\pi\) generates \(K\) and \(A_r\) acquires neither new endomorphisms up to isogeny nor an isogeny splitting over \(\overline{\mathbb F}_p\). Its division endomorphism algebra has local invariants \(1/r\) and \(-1/r\) at the two primes above \(p\) in some order and zero elsewhere.
+\end{lemma}
+
+\begin{proof}
+Honda--Tate gives the simple isogeny class for the integral Weil \(p^r\)-number \(\pi\) {[}lit:MotivesRefHTf5086, Théorème 1(i)--(ii){]}. The vectors of normalized ideal orders for \(\pi\) and \(\bar\pi\), using integral uniformizers, are \((r-1,1)\) and \((1,r-1)\). Since \(r>2\), their multiples by the same positive integer remain distinct. Thus no power of \(\pi\) lies in \(\mathbb Q\). The local invariant formula gives \((r-1)/r\) and \(1/r\), up to taking the opposite algebra, since both \(p\)-adic local degrees of \(K\) are one. The centre has no real place. Index equals period over number fields, so the dimension formula gives \(2\dim A_r=[K:\mathbb Q]r=2r\). For a finite extension of the ground field of degree \(s\) the polynomial has conjugate roots \(\pi^s,\bar\pi^s\), each with multiplicity \(r\). The local ratios, dividing now by the order of \(p^{rs}\), and the centre are unchanged. The associated simple factor still has dimension \(r\), hence occurs exactly once. Its endomorphism algebra has unchanged dimension and contains the original one. Every geometric endomorphism and abelian subvariety descends to a finite extension. This proves the assertions.
+\end{proof}
+
+\noindent\textit{Source.} From ``Kontsevich’s fibre-functor question for finite-field abelian motives, after Honda, Tate and Milne''. Check in the integration: targeted proof check.
+
+\begin{lemma}[The quadratic Weil band and its Brauer class]
+\label{lemma-vol-iii-a-motives-papers-lem-gerbe-shapiro}
+Work in the sign-modified semisimple category of rational numerical motives generated by abelian varieties and Artin motives over the stated finite field, with the all-powers Tate input used in the source. A fibre functor with coefficient field \(L\) is an exact faithful tensor functor to finite-dimensional \(L\)-vector spaces. For a Galois character module \(C\), write \(D(C)\) for the group of multiplicative type with character group \(C\). Cohomology of these groups is faithfully flat cohomology. Fix a prime \(p\) and an integer \(r\ge3\). Choose an imaginary quadratic field \(K\) with \(p\mathcal O_K=\mathfrak p\bar{\mathfrak p}\) principal, and a generator \(a\) of \(\mathfrak p\) with \(a\bar a=p\); one such choice is \(a=(1+\sqrt{1-4p})/2\), \(K=\mathbb Q(a)\). Put \(\pi=a^{r-1}\bar a\), and let \(A_r/\mathbb F_{p^r}\) be its Honda--Tate simple isogeny class, of dimension \(r\). Write \(D_r=\operatorname{End}^0(A_r)\) and \(\mathcal G_r\) for the fibre-functor gerbe of \(\langle h^1(A_r)\rangle\). Its band is \(T=\operatorname{Res}_{K/\mathbb Q}\mathbb G_m\); let \(c\) denote the conjugation automorphism of this band. For the tensor category \(\langle h^1(A_r)\rangle\), the band of its gerbe of fibre functors is \(T=\mathop{\mathrm{Res}}_{K/\mathbb Q}\mathbf G_m\). Under \(H^2(\mathbb Q,T)=\mathop{\mathrm{Br}}(K)\) the class goes to the class of \(\mathop{\mathrm{End}}^0(A_r)\) or its opposite according to the choice of covariant convention. In particular the splitting criterion is independent of that choice.
+\end{lemma}
+
+\begin{proof}
+Choose an \(\ell\)-adic realization, \(\ell\ne p\). The two eigencharacters of the split Frobenius torus on \(h^1\) occur with multiplicity \(r\) each. They generate its character lattice freely: an equality \(\pi^a\bar\pi^b\) equal to a root of unity implies \((r-1)a+b=a+(r-1)b=0\) from the two valuations. The determinant \(r(r-2)\) is nonzero. The Zariski closure of Frobenius, and of every positive power, is therefore the full split two-dimensional torus on the two eigenspaces. To identify it as the motivic group, take any mixed tensor product of the object and its dual and any invariant vector. Such a vector, using duality and Künneth projectors, is a Frobenius-fixed class of the appropriate twist on a power of \(A_r\). The Tate theorem there makes its invariant subspace spanned by algebraic classes; Frobenius on the power is semisimple. The equality of homological and numerical equivalence here follows from the nondegenerate pairing on fixed classes in dual tensor degrees and the same surjectivity. Invariant tensors thus give precisely the constraints defining the tensor automorphism group. Tannakian reconstruction gives this Frobenius torus, as in {[}lit:MilneMot94, Proposition 2.6 and the discussion preceding Remark 2.24{]}. Tensors defined over the algebraic closure are already present over some finite extension, whose Frobenius has the same torus. Galois acts on its two weights through the two embeddings of the rational centre \(K\) (equivalently through its two central eigenspaces). Thus their free rank-two character lattice is the permutation lattice for \(K\), proving the stated rational form.
+
+For the statement about the class, choose a fibre functor over \(\overline{\mathbb Q}\) and semilinear identifications with its conjugates. Their defects of composition give a cocycle with values in \(T\). After restricting to \(\operatorname{Gal}(\overline{\mathbb Q}/K)\), evaluate it on the first character. On its \(r\)-dimensional weight space, the identifications give a projective descent datum with exactly this scalar defect. Descent on the matrix endomorphisms of the weight space therefore defines the corresponding Brauer class, up to passage to the opposite algebra. These descended matrices are precisely the endomorphism algebra of \(h^1(A_r)\) over its centre: after base change the endomorphisms are the two matrix blocks, and the second is the Galois conjugate of the first. The endomorphisms of the abelian variety act faithfully on \(h^1\), since every nonzero one here is an isogeny. They exhaust the endomorphisms of the motive by dimension: the two commuting matrix blocks have total dimension \(2r^2\), precisely the rational dimension of \(D\). Here \(D=\mathop{\mathrm{End}}^0(A_r)\). Evaluation on one of the permuted characters is Shapiro's isomorphism for \(\mathop{\mathrm{Res}}_{K/\mathbb Q}\mathbf G_m\), so no additional gerbe component remains. Banded commutative gerbes are neutral exactly when their class vanishes {[}lit:AMilne2003, \S{}5{]}.
+\end{proof}
+
+\noindent\textit{Source.} From ``Kontsevich’s fibre-functor question for finite-field abelian motives, after Honda, Tate and Milne''. Check in the integration: targeted proof check.
+
+\begin{theorem}[Endomorphisms of a nonneutral quadratic-band gerbe]
+\label{theorem-vol-iii-a-motives-papers-thm-gerbe-band-endomorphisms}
+Work in the sign-modified semisimple category of rational numerical motives generated by abelian varieties and Artin motives over the stated finite field, with the all-powers Tate input used in the source. A fibre functor with coefficient field \(L\) is an exact faithful tensor functor to finite-dimensional \(L\)-vector spaces. For a Galois character module \(C\), write \(D(C)\) for the group of multiplicative type with character group \(C\). Cohomology of these groups is faithfully flat cohomology. Fix a prime \(p\) and an integer \(r\ge3\). Choose an imaginary quadratic field \(K\) with \(p\mathcal O_K=\mathfrak p\bar{\mathfrak p}\) principal, and a generator \(a\) of \(\mathfrak p\) with \(a\bar a=p\); one such choice is \(a=(1+\sqrt{1-4p})/2\), \(K=\mathbb Q(a)\). Put \(\pi=a^{r-1}\bar a\), and let \(A_r/\mathbb F_{p^r}\) be its Honda--Tate simple isogeny class, of dimension \(r\). Write \(D_r=\operatorname{End}^0(A_r)\) and \(\mathcal G_r\) for the fibre-functor gerbe of \(\langle h^1(A_r)\rangle\). Its band is \(T=\operatorname{Res}_{K/\mathbb Q}\mathbb G_m\); let \(c\) denote the conjugation automorphism of this band. Every rational band endomorphism is uniquely \(aI+bc\), for \(a,b\in\mathbb Z\) in additive endomorphism notation. It lifts to a morphism \(\mathcal G_r\longrightarrow\mathcal G_r\) if and only if \(a-b\equiv1\pmod r\). Its only realizable band automorphisms are \(I,-c\). Over a number field \(L\) the same test for these rationally defined band endomorphisms uses the modulus \[r_L=\mathop{\rm lcm}_{v\mid p} \frac{r}{\gcd(r,[L_v:\mathbf Q_p])}.\] Each specified liftable band map has one isomorphism class of lifts over \(L\), with automorphism group \((K\otimes_{\mathbb Q}L)^\times\).
+\end{theorem}
+
+\begin{proof}
+On the character lattice, Galois permutes two basis vectors.
+The integral matrices commuting with this transposition are precisely
+the matrices \(aI+bc\). Let \(h\) denote the gerbe class in \(H^2(\mathbb Q,T)\).
+Under Shapiro, conjugation on the band permutes the two \(p\)-adic
+invariants of its Brauer class. These are opposites, with denominator
+\(r\), and all other invariants vanish. The local invariant theorem
+therefore gives \(c_*h=-h\) and \(\operatorname{ord}(h)=r\).
+
+For clarity write the group operation on the geometric band
+additively. Choose a Galois cocycle \(z\) representing \(h\). In the
+associated extension the product of \((u,\sigma)\) and \((v,\tau)\)
+has first coordinate \(u+\sigma v+z(\sigma,\tau)\). A morphism
+inducing the specified map \(A\) on the band has, after an
+identification over the separable closure, the form
+\((u,\sigma)\mapsto(Au+b_\sigma,\sigma)\). Its multiplication law
+is exactly \(\delta b=Az-z\). Thus it exists precisely when
+\(A_*h=h\), equivalently \((a-b-1)h=0\). Isomorphisms between two
+choices change \(b\) by a coboundary, so the nonempty set of
+isomorphism classes is a torsor under \(H^1(L,T_L)\), and the
+automorphisms of each lift form \(T(L)\). Shapiro and Hilbert~90
+over each field factor of \(K\otimes L\) give \(H^1(L,T_L)=0\).
+
+The determinant of the band map is \(a^2-b^2\). The only integer
+solutions of \((a-b)(a+b)=\pm1\) give \(I,-I,c,-c\).
+Over \(\mathbb Q\) only \(I,-c\) satisfy the congruence because \(r\ge3\).
+Over \(L\) each \(v\mid p\) gives two invariants multiplied by
+\([L_v:\mathbf Q_p]\), since \(p\) splits in \(K\). Taking the least common
+multiple of their orders gives the asserted modulus, including \(1\)
+for a neutral gerbe. This last assertion concerns the original
+rational band maps. A split torus over \(L\) can have additional
+endomorphisms defined only after scalar extension.
+\end{proof}
+
+\noindent\textit{Source.} From ``Kontsevich’s fibre-functor question for finite-field abelian motives, after Honda, Tate and Milne''. Check in the integration: targeted proof check.
+
+\begin{lemma}[Gerbe morphisms between different indices]
+\label{lemma-vol-iii-a-motives-papers-cor-gerbe-maps-between-indices}
+Work in the sign-modified semisimple category of rational numerical motives generated by abelian varieties and Artin motives over the stated finite field, with the all-powers Tate input used in the source. A fibre functor with coefficient field \(L\) is an exact faithful tensor functor to finite-dimensional \(L\)-vector spaces. For a Galois character module \(C\), write \(D(C)\) for the group of multiplicative type with character group \(C\). Cohomology of these groups is faithfully flat cohomology. Fix a prime \(p\) and an integer \(r\ge3\). Choose an imaginary quadratic field \(K\) with \(p\mathcal O_K=\mathfrak p\bar{\mathfrak p}\) principal, and a generator \(a\) of \(\mathfrak p\) with \(a\bar a=p\); one such choice is \(a=(1+\sqrt{1-4p})/2\), \(K=\mathbb Q(a)\). Put \(\pi=a^{r-1}\bar a\), and let \(A_r/\mathbb F_{p^r}\) be its Honda--Tate simple isogeny class, of dimension \(r\). Write \(D_r=\operatorname{End}^0(A_r)\) and \(\mathcal G_r\) for the fibre-functor gerbe of \(\langle h^1(A_r)\rangle\). Its band is \(T=\operatorname{Res}_{K/\mathbb Q}\mathbb G_m\); let \(c\) denote the conjugation automorphism of this band. For a number field \(L\) put \(r_L=\operatorname{lcm}_{v\mid p}r/\gcd(r,[L_v:\mathbb Q_p])\). Fix \(p\) and the field \(K\) specified above. For \(r,s\ge3\), a rational morphism \(\mathcal G_r\to\mathcal G_s\) exists exactly when \(s\mid r\). Choose the order of the two \(p\)-adic places so the first invariant of \(h_r\) is \(1/r\) consistently for all \(r\). When \(s\mid r\), the possible band maps are precisely \(aI+bc\) with \(a-b\equiv r/s\pmod r\). If \(L\) contains \(K\), then in the split coordinates every band endomorphism of \((\mathcal G_r)_L\) is an integral matrix \(A\); it is realized by a gerbe endomorphism exactly when \[A\binom{1}{-1}\equiv\binom{1}{-1}\pmod{r_L}.\] The realized band automorphisms are obtained by intersecting this set with \(\mathrm{GL}_2(\mathbb Z)\). If \(K\not\subset L\), all band endomorphisms over \(L\) are the rationally defined ones of the form \(aI+bc\).
+\end{lemma}
+
+\begin{proof}
+The cocycle condition for distinct gerbes is \(A_*h_r=h_s\).
+The local invariant at the chosen place gives
+\((a-b)/r=1/s\) in \(\mathbb Q/\mathbb Z\). At its conjugate we get its negative,
+and the remaining invariants on both sides vanish. This equation
+has the asserted solutions. If \(K\subset L\), the band is the
+split torus of rank two. The restricted class is
+\((\delta,-\delta)\) in \(\mathop{\mathrm{Br}}(L)^2\), with \(\delta\) of order
+\(r_L\) by the same local calculation. Multiplication by an arbitrary
+cocharacter-coordinate matrix \(A\) gives the displayed test.
+If \(K\not\subset L\), the splitting extension still acts by the
+same nontrivial transposition, giving the integral centralizer
+already computed.
+\end{proof}
+
+\noindent\textit{Source.} From ``Kontsevich’s fibre-functor question for finite-field abelian motives, after Honda, Tate and Milne''. Check in the integration: targeted proof check.
+
+\begin{theorem}[Realization with a fixed quadratic centre]
+\label{theorem-vol-iii-a-motives-papers-thm-gerbe-fixed-centre}
+Work in the sign-modified semisimple category of rational numerical motives generated by abelian varieties and Artin motives over the stated finite field, with the all-powers Tate input used in the source. A fibre functor with coefficient field \(L\) is an exact faithful tensor functor to finite-dimensional \(L\)-vector spaces. For a Galois character module \(C\), write \(D(C)\) for the group of multiplicative type with character group \(C\). Cohomology of these groups is faithfully flat cohomology. Let \(K\) be imaginary quadratic, let \(p\mathcal O_K=\mathfrak p\bar{\mathfrak p}\) split, and let \(h\) be the order of \([\mathfrak p]\) in \(\operatorname{Cl}(K)\). Fix coprime integers \(a,r\) with \(0<a<r/2\). There is an absolutely simple abelian \(r\)-fold over \(\mathbf F_{p^e}\) with centre \(K\) and Newton slopes \(a/r,1-a/r\) if and only if \[\frac{rh}{\gcd(h,r-2a)}\mid e .\] Every variety with these data has endomorphism index \(r\) over all finite extensions and over \(\overline{\mathbb F}_p\). At each of these levels its category generated by \(h^1\) has a fibre functor over a number field \(L\) precisely when \(r\mid[L_v:\mathbf Q_p]\) at every \(v\mid p\).
+\end{theorem}
+
+\begin{proof}
+By Honda--Tate the centre of a simple isogeny class is generated by its Frobenius \(\pi\) and \(\pi\bar\pi=p^e\). Orient the split pair by the slope \(a/r\). The integral orders of \(\pi\) force \(e=rt\), and
+\[(\pi)=\mathfrak p^{at}\bar{\mathfrak p}^{(r-a)t}.\]
+Conjugate ideals have inverse classes, so this ideal is principal precisely when \(h\mid(r-2a)t\). Conversely, any generator of this integral ideal has positive rational norm \(p^{rt}\), as its absolute ideal norm is \(p^{rt}\). It is therefore an integral Weil \(p^{rt}\)-number. Its two ideal orders are distinct, so every positive power still generates \(K\). The local division invariants supplied by Honda--Tate have denominator \(r\), and the remaining invariants vanish. The dimension formula and its application to every positive power give dimension \(r\), geometric simplicity, and constancy of the endomorphism algebra, as in Geometrically simple Honda--Tate generators. The directions \((a,r-a)\) and \((r-a,a)\) have determinant \(r(2a-r)\ne0\). Their independence gives the band \(\mathop{\mathrm{Res}}_{K/\mathbb Q}\mathbf G_m\) by The quadratic Weil band and its Brauer class. The local Brauer invariants after extension of coefficients vanish exactly when \(r\mid[L_v:\mathbf Q_p]\), since \(a\) is prime to \(r\).
+\end{proof}
+
+\noindent\textit{Source.} From ``Kontsevich’s fibre-functor question for finite-field abelian motives, after Honda, Tate and Milne''. Check in the integration: targeted proof check.
+
+\begin{theorem}[The framed gerbe has infinite-order class]
+\label{theorem-vol-iii-a-motives-papers-thm-gerbe-infinite-framed}
+Work in the sign-modified semisimple category of rational numerical motives generated by abelian varieties and Artin motives over the stated finite field, with the all-powers Tate input used in the source. A fibre functor with coefficient field \(L\) is an exact faithful tensor functor to finite-dimensional \(L\)-vector spaces. For a Galois character module \(C\), write \(D(C)\) for the group of multiplicative type with character group \(C\). Cohomology of these groups is faithfully flat cohomology. Let \(q=p^a\) with \(a\ge1\). Let \(W(q)\) be the multiplicative group of nonzero algebraic numbers \(z\) such that \(p^Nz\) is integral for some \(N\ge0\) and all complex conjugates have absolute value \(q^{w(z)/2}\) for an integer weight \(w(z)\). Put \(W_0(q)=\ker w\) and \(M=W_0(q)/\mu_\infty\), where \(\mu_\infty\) is the group of all roots of unity. Let \(\mathcal H\) be the gerbe of fibre functors on the full finite-field category with an identified standard geometric Artin fibre and an identified Tate line. Its band is \(U=D(M)\times\mu_2\); write \(h\in H^2(\mathbb Q,U)\) for its class. For each \(r\ge3\) there is an imaginary quadratic coefficient extension \(K/\mathbb Q\) and a character \(U_K\to\mathbf G_m\) taking \(h|_K\) to a Brauer class of order \(r\). The class \(h\) has infinite order. Inversion on the band does not lift to a self-equivalence of the framed gerbe. The same conclusions apply to any larger motivic category with abelian band and these rigidifications, by restriction.
+\end{theorem}
+
+\begin{proof}
+Use \(k'=\mathbf F_{q^r}\) and choose an embedding \(k'\hookrightarrow\bar k\).
+In Geometrically simple Honda--Tate generators replace \(\pi\) with \(\pi^n\); its
+slopes, quadratic centre \(K\), the endomorphism division algebra \(D\)
+and the dimension \(r\) are unchanged. Call the resulting variety over
+\(k'\) \(A\). Put \(B=\mathop{\mathrm{Res}}_{k'/k} A\) and \(C=h^0(\operatorname{Spec}k')\).
+There is an action of the finite étale algebra object \(C\) on
+\(h^1(B)\). Over \(k'\) its primitive idempotents are the projectors
+to the \(r\) conjugate factors of the Weil restriction. Galois permutes
+idempotents and factors together. The invariant correspondence
+descends by transfer divided by \(r\), and the algebra action identities
+can be checked after the same injective base change. Restriction of
+scalars of each endomorphism of \(A\) commutes with this action.
+
+For an object of \(\mathcal H\) over a \(K\)-algebra \(R\), its Artin
+identification distinguishes the summand of \(\omega(h^1(B))\)
+belonging to the chosen embedding of \(k'\). This summand has rank
+\(2r\) and carries \(D^{\rm op}\) in the contravariant convention.
+The two central idempotents of \(K\otimes_{\mathbb Q}R\) cut it into two
+summands of rank \(r\): this rank is computed on any geometric fibre
+from the two conjugate Frobenius eigenvalues, each of multiplicity
+\(r\). On the identity-embedding summand \(V\) the map
+\(D^{\rm op}\otimes_K R\to\operatorname{End}_R(V)\) is an isomorphism.
+This can be checked on geometric fibres, since a unital representation
+of \(M_r\) in dimension \(r\) is faithful and both sides have rank \(r^2\).
+
+This construction commutes with base change and arrows of framed
+functors. It defines a morphism to the gerbe of splitting modules
+of \(D^{\rm op}\). Its band map is a character because the commutant
+of the full endomorphism algebra of \(V\) is the scalars.
+Its pushforward class is consequently \([D^{\rm op}]\) up to the
+simultaneous sign convention for splitting gerbes. This class has
+order \(r\). The chosen Tate trivialization stays part of the source
+object throughout. An integer killing \(h\) would be divisible by
+every \(r\ge3\). Finally inversion sends \(h\) to \(-h\), so a lift would
+imply \(2h=0\). Restriction from a larger category preserves the stated
+objects and actions and gives the same splitting modules.
+\end{proof}
+
+\noindent\textit{Source.} From ``Kontsevich’s fibre-functor question for finite-field abelian motives, after Honda, Tate and Milne''. Check in the integration: targeted proof check.
+
+\begin{theorem}[A sharp dyadic period and coefficient degree]
+\label{theorem-vol-iii-a-motives-papers-thm-gerbe-sharp-dyadic-degree}
+Work in the sign-modified semisimple category of rational numerical motives generated by abelian varieties and Artin motives over the stated finite field, with the all-powers Tate input used in the source. A fibre functor with coefficient field \(L\) is an exact faithful tensor functor to finite-dimensional \(L\)-vector spaces. For a Galois character module \(C\), write \(D(C)\) for the group of multiplicative type with character group \(C\). Cohomology of these groups is faithfully flat cohomology. The period of the arithmetic fibre-functor gerbe is the order of its class in degree-two faithfully flat cohomology of its band. For every \(a\ge1\) there is a finitely generated weight-zero tensor subcategory of the numerical motives of abelian and Artin type over \(\mathbf F_{2^a}\) whose arithmetic gerbe class has order \(2a\). Its least coefficient-field degree for a fibre functor is also \(2a\). Its character module is \(\mu_8\cdot\delta^{\mathbb Z}\) for \(\delta=(1+\sqrt{-7})/(2\sqrt2)\). This assertion uses the abelian Tate theorem and the canonical geometric gerbe with the slope normalized by \(v_p(p^a)=1\).
+\end{theorem}
+
+\begin{proof}
+Write \(q=2^a\), \(K_0=\mathbb Q(\sqrt{-7})\), and \(b=(1+\sqrt{-7})/2\). We have \(b\bar b=2\). The prime two splits in \(K_0\) and the valuations of \(b\) at its two primes are \(1\) and \(0\). Thus \(\delta=b/\sqrt2\) has valuations \(1/2,-1/2\), absolute value one at every complex embedding, and is a unit away from two. Its conjugates are among \(\delta,-\delta,\delta^{-1},-\delta^{-1}\). It has infinite order, so the torsion in \(\Gamma=\mu_8\cdot\delta^{\mathbb Z}\) is exactly \(\mu_8\). Conjugation acts on \(\Gamma/\mu_8\) by the quadratic character of \(K_0\). Therefore its geometric band \(T\) is the norm-one torus of \(K_0/\mathbb Q\).
+
+For realization, put \(\sigma=\sqrt q>0\) and \(\lambda=\sigma\delta\). These are integral Weil \(q\)-numbers of weight one. At two their valuations are \(a/2\) and \((a\pm1)/2\), respectively, and neither has a pole at another finite prime. Honda--Tate gives abelian varieties with labels \(\lambda\) and \(\sigma\), including the real Weil label. Their first cohomologies, tensoring the first with the dual of the second, contain the eigenlabel \(\delta\). Take the rational isotypic summand for its Galois orbit, using the algebraic Frobenius projector and semisimplicity. Generate a tensor category by this summand and the cyclic degree-eight Artin object \(h^0(\mathbf F_{q^8})\). Its labels generate precisely \(\Gamma\), including every eighth root of unity. The Tate theorem on abelian powers identifies its arithmetic band with \(D(\Gamma)\). Multiplicity of the isotypic summand has no effect on this band.
+
+The class \(\xi\) on the geometric band evaluates at the two primes of \(K_0\) over two as \(1/(2a)\) and \(-1/(2a)\). Indeed the geometric germ of a number \(\pi\) at \(p^a\) is \([\pi]/a\) relative to \(p\): passage from \(p^a\) to \(p^{ad}\) replaces \(\pi\) by \(\pi^d\). The universal geometric slope class thus gives \(v_2(\delta)/a\). This normalization also appears in {[}lit:MotivesRefM06b6b74, formula (1){]}, with denominator the valuation of \(q\). The remaining finite invariants are zero, and \(K_0\) has no real places.
+
+A possible correction to \(d\xi\) comes from a global character \(\chi:G_{\mathbb Q}\to\mathbb Z/8\). At either prime over two the cyclic-algebra evaluation uses \(\delta^8\). On the positive branch it is \(16\bar b^{-8}\), with \(\bar b\) a \(2\)-adic unit; on the other branch one may use its inverse. For every such global character \(\chi_2(2)\) is even. Under Kronecker--Weber its \(2\)-power-conductor component kills the local Artin image of \(2\) itself. An odd-prime-conductor component of order at most four has even values. A component of order eight requires a conductor prime \(t\equiv1\pmod8\), where \(2\) is a square; the pro-\(t\) principal units do not affect this calculation. Thus the cyclic symbol evaluates as \(\pm4\chi_2(2)/8=0\) in \(\mathbb Q/\mathbb Z\). A vanishing arithmetic class \(d\xi\) consequently requires \(2a\mid d\).
+
+By Hilbert 90 and the norm sequence, \(H^2(\mathbb Q,T)\hookrightarrow\mathop{\mathrm{Br}}(K_0)\). Hence the local invariants just computed also show \(2a\xi=0\) by Brauer--Hasse--Noether. Take \(L=\mathbb Q(2^{1/(2a)})\), with the positive real root. Its degree and its unique local degree at two are both \(2a\) by Eisenstein. Its real embedding gives \(L\cap K_0=\mathbb Q\). On \(K_0L\) each of the two dyadic invariants becomes zero by the local restriction formula. The norm sequence over \(L\) still detects the geometric class in \(\mathop{\mathrm{Br}}(K_0L)\), so \(\xi_L=0\). Every neutralizing number field has degree divisible by the period, by restriction and corestriction. This proves both assertions.
+\end{proof}
+
+\noindent\textit{Source.} From ``Kontsevich’s fibre-functor question for finite-field abelian motives, after Honda, Tate and Milne''. Check in the integration: targeted proof check.
+
+\begin{theorem}[Sharp periods in every odd characteristic]
+\label{theorem-vol-iii-a-motives-papers-thm-gerbe-sharp-odd-q}
+Work in the sign-modified semisimple category of rational numerical motives generated by abelian varieties and Artin motives over the stated finite field, with the all-powers Tate input used in the source. A fibre functor with coefficient field \(L\) is an exact faithful tensor functor to finite-dimensional \(L\)-vector spaces. For a Galois character module \(C\), write \(D(C)\) for the group of multiplicative type with character group \(C\). Cohomology of these groups is faithfully flat cohomology. The gerbe period is the order of its degree-two faithfully flat cohomology class. Its canonical geometric class evaluates a label represented by \(\pi\) over \(E/\mathbb Q_p\) with invariant \([E:\mathbb Q_p]v_p(\pi)/a\), where \(v_p(p)=1\). For every odd prime \(p\) and every \(a\ge1\) there is a finitely generated weight-zero tensor subcategory over \(\mathbf F_{p^a}\) whose arithmetic gerbe has order \(2a\). Its least rational coefficient extension degree admitting a fibre functor is \(2a\). The construction uses tensor subobjects of abelian and Artin motives with the finite-field Tate input and the geometric class normalization just specified.
+\end{theorem}
+
+\begin{proof}
+Choose \(s\ge3\) so that \(-1\notin\langle p\rangle\) in \((\mathbb Z/2^s)^\times\). When \(p\equiv1\bmod4\) this already holds modulo four. Otherwise write \(p=-u\) with \(u\in1+4\mathbf Z_2\) and choose \(s>v_2(p+1)\), so \(u\bmod 2^s\) has nontrivial \(2\)-power order. An odd power cannot make it one. Put
+\[K_0=\mathbb Q(\mu_{2^s})^{\langle p\rangle}.\]
+This Galois field is CM because complex conjugation survives, and \(p\) splits completely. Its degree is a power of two and the only possible finite ramification is at two. For a prime ideal \(\mathfrak p\mid p\) choose an odd \(h_0\) and \(z\) such that \(\mathfrak p^{h_0}=(z)\), by One finite ramified prime. Choose one member of each complex-conjugate pair of embeddings in \(\operatorname{Gal}(K_0/\mathbb Q)\) and call the resulting set \(\Phi\). Then
+\[b_0=\prod_{\sigma\in\Phi}\sigma(z),\qquad
+ b_0\bar b_0=N_{K_0/\mathbb Q}(z)=p^{h_0}.\]
+The norm is positive because \(K_0\) is CM, and \(\mathfrak p\) has residue degree one. This identity removes any choice of units in a norm equation.
+
+Choose a prime \(d\equiv7\bmod8\) with \(-d\) a nonzero square modulo \(p\); the Chinese remainder theorem and Dirichlet's theorem give such a prime. Put \(K_1=\mathbb Q(\sqrt{-d})\). Both \(2\) and \(p\) split in \(K_1\), and only \(d\) ramifies. One finite ramified prime now gives \(b_1\in K_1\) generating an odd power \(h_1\) of a prime over \(p\), so \(b_1\bar b_1=p^{h_1}\). Finally set
+\[b_*=(1+\sqrt{\,1-4p\,})/2,\qquad K_*=\mathbb Q(b_*),\qquad h_*=1 .\]
+Here \(b_*\bar b_*=p\) and \(p\) splits in \(K_*\) because \(T^2-T+p\) has distinct roots modulo \(p\). For \(j\in\{0,1,*\}\) set \(\delta_j=b_j/p^{h_j/2}\) using the positive real square root. These are weight-zero numbers, units away from \(p\). Let \(\Gamma\) be generated by all their conjugates and \(\mu_{2^s}\), with \(N=|\Gamma_{\rm tors}|\). All generators are in a fixed number field and \(2^s\mid N\). No equality of \(N\) with \(2^s\) or independence among the three sets of conjugates is required.
+
+These generators occur in the indicated motivic category. For each \(\delta_j\), take \(m\ge1\) large enough that all \(p\)-valuations of \(\sqrt{p^a}\,\delta_j^{1/m}\) are nonnegative. Every conjugate of the chosen \(m\)th root has complex absolute value one and is integral away from \(p\). Both \(\sqrt{p^a}\,\delta_j^{1/m}\) and \(\sqrt{p^a}\) are integral Weil numbers of weight one for \(\mathbf F_{p^a}\). Honda--Tate realizes them in degree one; the tensor product with the dual of the second has eigenlabel \(\delta_j^{1/m}\). In its \(m\)th tensor power take the rational Frobenius isotypic subobject for the orbit of \(\delta_j\). The Tate realization on products and semisimplicity yield this rational subobject. A cyclic Artin object supplies \(\mu_{2^s}\). Only the resulting generator orbits need be retained.
+
+Suppose \(D\) times the arithmetic class vanishes. Exactness of the band sequence gives a \emph{single} global character \(\chi:G_\mathbb Q\to\mathbb Z/N\) whose boundary is \(D\) times the geometric class. We use only the necessity of its local evaluations. Write \(\theta_t\) for its inertia restrictions as in Character conditions for finite-stage neutrality. At every finite \(t\ne p\) the geometric evaluations vanish. If \(t\) is odd and \(\theta_t(p)\) is odd, its \(2\)-primary inertia image has full order \(2^{v_2(N)}\). This image is tame and factors through \(\mathbf F_t^\times\). Hence \(t\equiv1\bmod 2^s\), so it splits in \(K_0\). In the chosen completion the parameter
+\[\alpha_0=\delta_0^N=b_0^N/p^{h_0N/2}\]
+is a unit already over \(\mathbf Q_t\). The boundary on this parameter has numerator \(-(h_0N/2)\theta_t(p)\) modulo \(N\), nonzero since \(h_0\) and \(\theta_t(p)\) are odd. This contradicts the vanishing. At \(t=2\) the same argument applies to \(\alpha_1=\delta_1^N\): two splits in \(K_1\), \(b_1\) is a unit there, and \(h_1\) is odd. Thus all \(\theta_t(p)\) are even for \(t\ne p\). Global reciprocity on the positive rational number \(p\) makes \(\chi(\operatorname{rec}_p(p))\) even as well.
+
+Choose the \(p\)-adic embedding with \(v_p(b_*)=1\). Then \(\alpha_*=\delta_*^N=p^{N/2}\bar b_*^{-N}\) lies in \(\mathbf Q_p^\times\). Every such global character has zero local boundary evaluation on \(\alpha_*\): its unit contribution is an \(N\)th power and its uniformizer value is even. The geometric evaluation equals \(v_p(\alpha_*)/(aN)=1/(2a)\). Consequently \(2a\mid D\). No local-to-global injectivity for the connected band of this category was required. Conversely its finite orbit of generators lies in a signed stage by the cofinality argument above. The degree-\(2a\) field of Uniform degree \(2a\) neutralizes it, so restriction and corestriction give the opposite period divisibility. Every finite splitting degree is divisible by this period, and the common field attains it.
+\end{proof}
+
+\noindent\textit{Source.} From ``Kontsevich’s fibre-functor question for finite-field abelian motives, after Honda, Tate and Milne''. Check in the integration: targeted proof check.
+
+\begin{theorem}[Optimal uniform fields for finite collections of all weights]
+\label{theorem-vol-iii-a-motives-papers-thm-gerbe-all-weights-uniform}
+A fibre functor with coefficient field \(L\) is an exact faithful tensor functor to finite-dimensional \(L\)-vector spaces. Fix \(q=p^a\). In the sign-modified semisimple category of rational numerical motives generated over \(\mathbf F_q\) by abelian varieties and Artin motives, let \(\mathcal A\) be the full tensor subcategory generated by any finite set of objects. Every CM number field \(L\) of degree \(2a\) inert and unramified at \(p\) admits a fibre functor on \(\mathcal A\). The least degree of a single number field that works for every such finite set, with independent choices of functor, is \(2a\). The whole weight-zero category over \(\mathbf F_q\) has no fibre functor over a number field. These statements use the all-powers Tate input of {[}lit:MotivesRefVHSe6b92, Theorem I{]}, {[}lit:MilneHTSDecember2026, Theorems 3.1 and 3.6{]} and the geometric gerbe normalization of {[}lit:MilneMot94, \S{}2{]}.
+\end{theorem}
+
+\begin{proof}
+Put \(\sigma=\sqrt q>0\). It is an integral Weil \(q\)-number of weight one, realized by Honda--Tate {[}lit:MotivesRefHTf5086, Théorème 1{]}. Each generator of \(\mathcal A\) is a finite sum of pure summands. For every Frobenius label \(\pi\) of weight \(w\) in these summands, \(\pi\sigma^{-w}\) has weight zero and is a unit away from \(p\). Include its complete Galois orbit and \(-1\) in one signed weight-zero stage \(\Gamma_0\), as in Uniform degree \(2a\). The group \(\Gamma=\Gamma_0\langle\sigma\rangle\) is Galois invariant because the conjugates of \(\sigma\) differ by a sign. Its torsion equals that of \(\Gamma_0\), by taking weights. For \(N=|(\Gamma_0)_{\rm tors}|\), which is even, its lattice of \(N\)th powers decomposes over \(\mathbb Q\):
+\[P=P_0\oplus\langle q^{N/2}\rangle,\qquad P_0=\Gamma_0^N.\]
+The second generator is rational and has nonzero weight. Thus the connected band is the product of the weight-zero torus and \(\mathbf G_m\). This decomposition is only used after taking \(N\)th powers. Signs in the original Galois action on \(\sigma\) still enter the Artin boundary.
+
+In The local character of a CM field choose the normal CM field \(F'\) to contain all the stage labels, including \(\sigma\). The resulting single character \(\chi\) over \(L\) already gives the correct boundary on \(P_0\). On the extra generator, the geometric slope is \(v_p(\sigma)/a=1/2\), so its invariant becomes zero over the completion of \(L\) of degree \(2a\) at \(p\). The character is unramified there and takes \(p\) to \(2\) modulo \(N\). Its cyclic symbol on \(q^{N/2}=p^{aN/2}\) has numerator \(aN\) modulo \(N\). At the possible conductor prime \(\sigma\) belongs to the rational completion, so \(q^{N/2}\) is an \(N\)th power. At the other finite places away from \(p\) it is a unit and the character is unramified. The geometric class has invariant zero away from \(p\) and infinity by {[}lit:MilneMot94, \S{}2{]}. All infinite places of \(L\) are complex. The equality on the extra factor follows from the Brauer--Hasse--Noether injection on \(\mathop{\mathrm{Br}}(L)\). The corresponding equality on \(P_0\) was proved in Uniform degree \(2a\). Hence the arithmetic class of the entire enlarged category is zero. Restriction gives the required functor. The weight-zero examples of Theorems~A sharp dyadic period and coefficient degree and~Exact coefficient degree for all odd \(p\) force every universal coefficient degree to be a multiple of \(2a\).
+
+Finally base extension from \(\mathbf F_p\) to \(\mathbf F_q\) preserves the weight-zero category and is an exact faithful tensor functor. Intersection tests for numerical correspondences commute with finite pushforward by the projection formula. The pushforward of the pullback is multiplication by \(a\), so the map on rational correspondence spaces is injective. Exactness follows from semisimplicity. Composing a fibre functor over \(\mathbf F_q\) with base extension would give one over \(\mathbf F_p\), contradicting Two unframed directions force infinite order.
+\end{proof}
+
+\noindent\textit{Source.} From ``Kontsevich’s fibre-functor question for finite-field abelian motives, after Honda, Tate and Milne''. Check in the integration: targeted proof check.
+
+\begin{theorem}[CM coefficient fields with sufficient real residue degrees]
+\label{theorem-vol-iii-a-motives-papers-thm-gerbe-cm-split-primes}
+Work in the sign-modified semisimple category of rational numerical motives generated by abelian varieties and Artin motives over the stated finite field, with the all-powers Tate input used in the source. A fibre functor with coefficient field \(L\) is an exact faithful tensor functor to finite-dimensional \(L\)-vector spaces. For a Galois character module \(C\), write \(D(C)\) for the group of multiplicative type with character group \(C\). Cohomology of these groups is faithfully flat cohomology. Fix \(q=p^a\) with \(a\ge1\). A finite subcategory means the full tensor subcategory generated by a finite collection of objects; fibre functors for different collections may be chosen independently. For a finite prime \(v\), \(f(v/p)\) is its absolute residue degree. Let \(L\) be a CM field, \(c\) its complex conjugation, and \(f_v\) the residue degree over \(\mathbb Q\) of a prime \(v\mid p\). Write \(R=L^+\) and suppose \(a\) divides the residue degree of every prime of \(R\) over \(p\). Then \(L\) admits a fibre functor on every individually prescribed finite subcategory of arbitrary weights. In particular, if \(R/\mathbb Q\) is totally real of degree \(a\) with \(p\) inert and unramified, every CM quadratic extension of \(R\) attains the optimal uniform degree \(2a\), including the split, inert and ramified cases above \(p\). For \(q=p\), every CM coefficient field works; in particular every imaginary quadratic field attains the least possible degree.
+\end{theorem}
+
+\begin{proof}
+Put \(m_v=f_v/a\). The local invariant calculation requires a single global character with values in \(\mathbb Z/N\), unramified at every \(v\mid p\) and taking arithmetic Frobenius there to \(m_v\). We construct it with conductor dividing one auxiliary prime \(\lambda\) split over a finite normal CM field \(F'\) containing \(L\), the stage characters and \(\mu_N\).
+
+Choose finitely many prime ideals prime to \(p\) whose classes generate \(\operatorname{Cl}(L)\), and let \(D\) be the free subgroup of the fractional ideals that they generate together with all the primes above \(p\). Let \(B=\{x\in L^\times:(x)\in D\}\). Its unit subgroup and its quotient by the units are finitely generated. Define \(S(x)=\sum_{v\mid p}m_v\operatorname{ord}_v(x)\) on \(B\). Suppose \(x=y^N\) with \(y\in F'^\times\). As in The local character of a CM field, \(yc(y)\) belongs to \(L\): its \(N\)th power is \(xc(x)\) and every conjugate of \(yc(y)\) is positive real. Therefore
+\[N\mid \operatorname{ord}_v(x)+\operatorname{ord}_{cv}(x)
+  \qquad (v\mid p).\]
+On each distinct pair the coefficients \(m_v\) and \(m_{cv}\) coincide. For a fixed prime inert over \(R\), its residue degree is twice that of the underlying prime of \(R\), so \(m_v\) is even. At a fixed prime ramified over \(R\), the positive element \(yc(y)\) actually belongs to \(R\). Its integral order at \(v\) is therefore even. The equality \(2\operatorname{ord}_v(x)=N\operatorname{ord}_v(yc(y))\) now implies \(N\mid\operatorname{ord}_v(x)\). Summing gives \(N\mid S(x)\), even when some primes ramify over \(\mathbb Q\). Hence \(x\mapsto\zeta_N^{S(x)}\) is well defined on the image of \(B\) in \(F'^\times/F'^{\times N}\). Kummer duality, extension to a normal closure over \(\mathbb Q\), and Chebotarev, exactly as in The local character of a CM field, produce a rational prime \(t\) splitting in \(F'\) and a prime \(\lambda\) of \(L\) over \(t\) where the residue character \(\theta\) takes every \(x\in B\) to \(S(x)\bmod N\). Avoid the supports of all the chosen ideal generators and \(N\).
+
+Write \(I_\lambda\) for the fractional ideals prime to \(\lambda\). Every element has the form \(\mathfrak d(z)\), with \(\mathfrak d\in D\) and \(z\) a \(\lambda\)-unit, since \(D\) surjects onto the ordinary ideal class group. On \(D\) use \(m(\mathfrak d)=\sum_{v\mid p}m_v\operatorname{ord}_v(\mathfrak d)\) and on \((z)\) use \(\theta(z\bmod\lambda)\). The latter is well defined since all global units lie in \(B\) and have \(S=0\). On the intersection the two maps agree by construction. Their sum on products therefore gives a character of \(I_\lambda\) killing principals congruent to one at \(\lambda\). With arithmetic Frobenius normalization its ray class character has the prescribed values at every prime above \(p\).
+
+For a parameter \(\alpha=\pi^N\) defined over a completion \(E/L_v\), the cyclic invariant from this character is
+\[\frac{m_v f(E/L_v)\operatorname{ord}_E(\alpha)}{N}
+ =\frac{[E:\mathbf Q_p]v_p(\alpha)}{aN}.\]
+Here \(v_p(p)=1\); the absolute ramification index cancels in the formula. Outside \(p\) and \(\lambda\) the parameters are units, and at \(\lambda\) every parameter is an \(N\)th power. There are no real coefficient places. The weight-zero signed torus and the additional weight coordinate are jointly detected as in Optimal uniform fields for finite collections of all weights. Restriction from this enlarged stage gives the required functor. For the last assertions a split prime over \(R\) gives two conjugate primes of residue degree \(a\), an inert prime gives a fixed prime of degree \(2a\), and a ramified prime gives a fixed prime of degree \(a\) with even valuation on \(R^\times\).
+\end{proof}
+
+\noindent\textit{Source.} From ``Kontsevich’s fibre-functor question for finite-field abelian motives, after Honda, Tate and Milne''. Check in the integration: targeted proof check.
+
+\begin{proposition}[Residue-degree obstructions for a fixed coefficient field]
+\label{proposition-vol-iii-a-motives-papers-prop-gerbe-uniform-coefficient-nece}
+Work in the sign-modified semisimple category of rational numerical motives generated by abelian varieties and Artin motives over the stated finite field, with the all-powers Tate input used in the source. A fibre functor with coefficient field \(L\) is an exact faithful tensor functor to finite-dimensional \(L\)-vector spaces. For a Galois character module \(C\), write \(D(C)\) for the group of multiplicative type with character group \(C\). Cohomology of these groups is faithfully flat cohomology. Fix \(q=p^a\) with \(a\ge1\). A finite subcategory means the full tensor subcategory generated by a finite collection of objects; fibre functors for different collections may be chosen independently. For a finite prime \(v\), \(f(v/p)\) is its absolute residue degree. Let \(L\) be any number field. If each finitely generated weight-zero subcategory at \(q=p^a\) has a fibre functor over \(L\), then \[a\mid f(v/p)\qquad(v\mid p).\] Each failed divisibility is witnessed by a finite orbit of one weight-zero number, realizable in the abelian-type category with the finite-field Tate input and geometric slope normalization \(v_p(p^a)=1\). If the assertion is required for all weights, \(L\) must also be totally imaginary.
+\end{proposition}
+
+\begin{proof}
+Fix \(v\) and put \(F=L_v\), with integer valuation \(\operatorname{ord}_F\) and ramification index \(e_v=\operatorname{ord}_F(p)\). We construct an algebraic weight-zero \(p\)-unit \(\gamma\in F\) with \(\operatorname{ord}_F(\gamma)=1\). First choose a totally real number field \(K\) having one \(p\)-adic completion \(K_w\simeq F\) and at least one other place \(w'\) over \(p\). To see this, over \(\mathbf Q_p\) take the product of the separable minimal polynomial of a primitive element of \(F\) and a coprime linear factor. Its sufficiently small perturbations have the same two local factors up to isomorphism by Hensel's lemma and Krasner's lemma. At the real place require all roots to be distinct and real, an open nonempty condition. At an auxiliary prime require a monic Eisenstein polynomial, an open nonempty condition giving global irreducibility. Weak approximation on the coefficients of a monic polynomial of degree \([F:\mathbf Q_p]+1\) meets all three requirements.
+
+By strong approximation for the additive group of \(K\) away from \(w'\), choose \(x\in K\) with \(|\sigma(x)|<2\) for every real embedding, \(\operatorname{ord}_w(x)=-1\), and \(x\) integral outside \(\{w,w'\}\). The quadratic equation \(Y^2-xY+1=0\) gives algebraic numbers of absolute value one at every complex embedding; both a root and its inverse are integral away from \(p\). Over \(K_w\) write \(Y=z/x\). The resulting equation \(x^{-2}z^2-z+1=0\) has a simple root \(1\) modulo the maximal ideal. Hensel's lemma gives a unit \(z\) even in residue characteristic two. Its associated root \(\gamma\in K_w=F\) has integer valuation one.
+
+Take the category generated by the orbit of \(\gamma\), adjoining a finite Artin object if desired. To realize the orbit, choose an integer \(m\) large enough that every \(p\)-valuation of the weight-one number \(\sqrt q\,\gamma^{1/m}\) is nonnegative. Its other finite valuations are nonnegative, and every archimedean absolute value is \(\sqrt q\). Apply Honda--Tate to this number and to \(\sqrt q\). Tensor their degree-one objects with the second dualized, take the \(m\)-fold tensor power, and use the rational Frobenius isotypic projector for \(\gamma\). This construction takes place over the original finite field.
+
+Let \(N\) be the order of the actual torsion in the character group of the chosen stage. In the connected character lattice the label \(\alpha=\gamma^N\) is defined over \(F\). Every local Artin boundary has zero invariant on \(\alpha\), an actual \(N\)th power in \(F^\times\). By the geometric evaluation formula its invariant must therefore vanish in \(\mathbb Q/\mathbb Z\) if a fibre functor over \(L\) exists. With \(v_p(p)=1\) it equals
+\[\frac{[F:\mathbf Q_p]v_p(\gamma^N)}{aN}
+       =\frac{e_v f(v/p)}{a e_v}
+       =\frac{f(v/p)}a .\]
+This proves the necessity without a local-to-global injectivity assertion.
+
+Finally take the weight-one Weil number \(\beta=\sqrt q\) and adjoin \(\mu_2\). On the connected character defined by \(\beta^N=q^{N/2}>0\), the real geometric invariant is \(1/2\) by the real-place formula for a real weight-one Weil number (equivalently the quaternionic real invariant of the Honda--Tate endomorphism algebra). At any real completion of \(L\) every possible Artin boundary vanishes on this positive number by real reciprocity. This precludes a fibre functor.
+\end{proof}
+
+\noindent\textit{Source.} From ``Kontsevich’s fibre-functor question for finite-field abelian motives, after Honda, Tate and Milne''. Check in the integration: targeted proof check.
+
+\begin{lemma}[Relative degree over a fixed real coefficient field]
+\label{lemma-vol-iii-a-motives-papers-cor-gerbe-relative-odd-degree}
+Work in the sign-modified semisimple category of rational numerical motives generated by abelian varieties and Artin motives over the stated finite field, with the all-powers Tate input used in the source. A fibre functor with coefficient field \(L\) is an exact faithful tensor functor to finite-dimensional \(L\)-vector spaces. For a Galois character module \(C\), write \(D(C)\) for the group of multiplicative type with character group \(C\). Cohomology of these groups is faithfully flat cohomology. Fix \(q=p^a\) with \(a\ge1\). A finite subcategory means the full tensor subcategory generated by a finite collection of objects; fibre functors for different collections may be chosen independently. For a finite prime \(v\), \(f(v/p)\) is its absolute residue degree. Fix a totally real coefficient field \(R\) and let \[b=\mathop{\rm lcm}_{w\mid p}\frac a{\gcd(a,f(w/p))}.\] The minimum relative degree \([L:R]\) of a number field admitting a fibre functor on each finitely generated subcategory of arbitrary weights over \(\mathbf F_{p^a}\) is \(2b\) if \(b\) is odd. In general this minimum belongs to \(\{b,2b\}\).
+\end{lemma}
+
+\begin{proof}
+For each \(w\) of \(R\) above \(p\), Residue-degree obstructions for a fixed coefficient field gives \(a/\gcd(a,f(w/p))\mid f(v/w)\) for every \(v\mid w\) of \(L\). Summing the local degrees over \(w\) gives \(b\mid [L:R]\). Moreover \(L\) is totally imaginary. The embeddings above any one real embedding of \(R\) thus occur in conjugate pairs, so \([L:R]\) is even.
+
+There is a totally real extension \(R'/R\) of degree \(b\) inert and unramified at every \(w\mid p\). When \(b=1\) take \(R'=R\). Otherwise prescribe a separable irreducible monic polynomial of degree \(b\) over each finite residue field, and at each real embedding require a polynomial with \(b\) distinct real roots. Weak approximation on the lower coefficients meets the local conditions; irreducibility at a single finite place ensures global irreducibility. All primes of \(R'\) over \(p\) have residue degrees divisible by \(a\). A CM quadratic extension of \(R'\) therefore works by CM coefficient fields with sufficient real residue degrees. It has relative degree \(2b\) over \(R\). This gives the claimed alternatives; the even-degree condition settles the odd case.
+\end{proof}
+
+\noindent\textit{Source.} From ``Kontsevich’s fibre-functor question for finite-field abelian motives, after Honda, Tate and Milne''. Check in the integration: targeted proof check.
+
+\begin{theorem}[Sharp relative obstruction over the real quadratic field of five]
+\label{theorem-vol-iii-a-motives-papers-thm-gerbe-real-five}
+Work in the sign-modified semisimple category of rational numerical motives generated by abelian varieties and Artin motives over the stated finite field, with the all-powers Tate input used in the source. A fibre functor with coefficient field \(L\) is an exact faithful tensor functor to finite-dimensional \(L\)-vector spaces. For a Galois character module \(C\), write \(D(C)\) for the group of multiplicative type with character group \(C\). Cohomology of these groups is faithfully flat cohomology. The period is the order of the arithmetic gerbe class; its least relative splitting degree is the minimum \([L:R]\) for a coefficient extension admitting a fibre functor. Put \(R=\mathbb Q(\sqrt5)\). For every \(a\geq1\) there is a finitely generated weight-zero subcategory over \(\mathbf F_{5^a}\) whose arithmetic class, after extension of coefficients from \(\mathbb Q\) to \(R\), still has period and least relative splitting degree \(2a\).
+\end{theorem}
+
+\begin{proof}
+Put \(\phi=(1+\sqrt5)/2\) and \(r=\phi^2+1=(5+\sqrt5)/2\). The number \(r\) is totally positive of norm \(5\). It generates the unique prime of \(R\) above \(5\), and \(v_5(r)=1/2\) for \(v_5(5)=1\). Take \(b_0=\phi+i\) and let \(b_1\) be a root of
+\[T^2-\phi^2T+r=0.\]
+Complex conjugation gives \(b_j\overline b_j=r\) for \(j=0,1\). Indeed \(\phi^4-4r=-\phi-6<0\) at both real embeddings. Both \(b_j\) are algebraic integers and units away from \(5\). The unique dyadic prime of \(R\) has residue field \(\mathbf F_4\) with \(\bar\phi^2+\bar\phi+1=0\). Dividing the polynomial for \(b_1\) by \(\phi^4\) after substituting \(T=\phi^2Y\) gives \(Y^2-Y+r/\phi^4\). Its constant term reduces to \(1\) since \(r\equiv\phi\equiv\phi^4\) there. The two distinct roots of \(Y^2+Y+1\) in \(\mathbf F_4\) therefore lift. In particular both conjugates of \(b_1\) are defined over \(R\) at its dyadic completion.
+
+Use \(\Gamma\) generated by \(\mu_4\) and all conjugates of \(\delta_j=b_j/\sqrt r\) for \(j=0,1\). These are weight-zero numbers, with the positive square root in the chosen embedding, and are units away from \(5\). The Honda--Tate construction in Exact coefficient degree for all odd \(p\) realizes their orbits over \(\mathbf F_{5^a}\). Its actual torsion order \(N\) is divisible by \(4\). Suppose \(D\) times the class is zero over \(R\). There is a single character \(\chi:G_R\to\mathbb Z/N\) whose boundary equals \(D\) times the geometric class. Use local reciprocity to write \(\chi_v(x)\) for evaluation on \(x\in R_v^\times\). At any \(v\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax  5\), the geometric invariant is zero. If \(v\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax  10\) and \(\chi_v(r)\) is odd, the inertia character has full \(2\)-primary order; its tame quotient implies \(4\mid |\kappa(v)^\times|\). Thus \(i\in R_v\). On the local character labelled by
+\[\delta_0^N=b_0^N r^{-N/2}\]
+the Artin boundary has invariant \(-\chi_v(r)/2\), a contradiction. At the dyadic place \(b_1\in R_v\) gives exactly the same contradiction using \(\delta_1^N\). The infinite places contribute zero to reciprocity on the totally positive element \(r\). Global reciprocity now forces \(\chi_v(r)\) even at the unique prime \(v\) above \(5\).
+
+Here \(i\in\mathbf Q_5\). Choose the conjugate of \(b_0\) of integer order one in \(R_v\); the two orders are \(0,1\) because their product generates the maximal ideal. The corresponding \(\delta_0^N=r^{N/2}\overline b_0^{-N}\) is defined over \(R_v\). Every possible boundary just obtained vanishes on it. The geometric invariant equals
+\[\frac{[R_v:\mathbf Q_5]}{aN}\,v_5(\delta_0^N)
+             =\frac{2}{aN}\cdot\frac N4=\frac1{2a}.\]
+Thus \(2a\mid D\). The common splitting field of Uniform degree \(2a\) gives a splitting field of degree at most \(2a\) over \(R\) by taking the compositum. Its degree is divisible by the period. This proves both equalities.
+\end{proof}
+
+\noindent\textit{Source.} From ``Kontsevich’s fibre-functor question for finite-field abelian motives, after Honda, Tate and Milne''. Check in the integration: targeted proof check.
+
+\begin{lemma}[Equal local completions with different uniform behaviour]
+\label{lemma-vol-iii-a-motives-papers-cor-gerbe-same-completions}
+Work in the sign-modified semisimple category of rational numerical motives generated by abelian varieties and Artin motives over the stated finite field, with the all-powers Tate input used in the source. A fibre functor with coefficient field \(L\) is an exact faithful tensor functor to finite-dimensional \(L\)-vector spaces. For a Galois character module \(C\), write \(D(C)\) for the group of multiplicative type with character group \(C\). Cohomology of these groups is faithfully flat cohomology. Two totally imaginary quartic coefficient fields can have isomorphic completions above the characteristic and give different answers to the uniform finite-stage question. Over \(\mathbf F_{25}\), the CM field \(L_+=\mathbb Q(\sqrt2,\sqrt{-5})\) admits a fibre functor on every finitely generated subcategory of arbitrary weights. The CM field \(L_-=\mathbb Q(\sqrt5,\sqrt{-2})\) fails already on one finite weight-zero subcategory. Each field has one prime over five of ramification and residue degrees \(2,2\).
+\end{lemma}
+
+\begin{proof}
+Five is inert in \(\mathbb Q(\sqrt2)\), so CM coefficient fields with sufficient real residue degrees applies to \(L_+\). The preceding category has period four over \(R\), whereas \([L_-:R]=2\). Locally \(-1\) is a square in \(\mathbf Q_5\); the two completions are therefore both \(\mathbf Q_5(\sqrt2,\sqrt5)\). The quadratic extension by \(\sqrt2\) is unramified there and the one by \(\sqrt5\) is totally ramified.
+\end{proof}
+
+\noindent\textit{Source.} From ``Kontsevich’s fibre-functor question for finite-field abelian motives, after Honda, Tate and Milne''. Check in the integration: targeted proof check.
+
+\section{Noncommutative algebras}
+\label{section-beside-073y}
+
+\noindent
+This section stands beside Section~\ref{brauer-section-algebras} of the Stacks project.
+
+\begin{remark}[The even Clifford algebra of a diagonal nonsingular ternary form]
+\label{remark-hexagon-series-iv-combinatorial-f54}
+Over a field of characteristic different from two let q=\ensuremath{\langle}a,b,c\ensuremath{\rangle} with abc\ensuremath{\neq}0. Its even Clifford algebra is the quaternion algebra (\ensuremath{-}ab,\ensuremath{-}ac).
+\end{remark}
+
+\noindent
+\textit{Argument.} Take orthogonal Clifford generators e\ensuremath{_{1}},e\ensuremath{_{2}},e\ensuremath{_{3}} with squares a,b,c. Let i=e\ensuremath{_{1}}e\ensuremath{_{2}} and j=e\ensuremath{_{1}}e\ensuremath{_{3}}. Anticommutation gives i\ensuremath{^{2}}=\ensuremath{-}ab, j\ensuremath{^{2}}=\ensuremath{-}ac and ij=\ensuremath{-}ji=\ensuremath{-}a e\ensuremath{_{2}}e\ensuremath{_{3}}. Since a is nonzero the elements 1,i,j,ij are exactly a rescaling of the usual even Clifford basis. The defining quaternion homomorphism is therefore a bijection on bases.
+
+\noindent\textit{Source.} Stated in John Voight, \emph{Characterizing quaternion rings over an arbitrary base} (2011), \S{}1, even Clifford multiplication on an orthogonal free basis. From ``The Detour through Combinatorial Geometry''. Check in the integration: used and rechecked in this run.
+
+\section{Skolem-Noether}
+\label{section-beside-074p}
+
+\noindent
+This section stands beside Section~\ref{brauer-section-skolem-noether} of the Stacks project.
+
+\begin{lemma}[Special fibre of a ramified quaternion order]
+\label{lemma-vol-iii-a-motives-papers-lem-deuring-special-fibre}
+Let \(k\) be a field of characteristic \(p>0\), \(L=k\otimes_{\mathbb F_p}\mathbb F_{p^2}\) with nontrivial automorphism \(\sigma\), and \(B\) the base change to \(k\) of the reduction modulo \(p\) of the maximal order in the ramified quaternion division algebra over \(\mathbb Q_p\).
+
+There is a presentation
+\[B=L\oplus Lz,\qquad z^2=0,\qquad za=\sigma(a)z\quad(a\in L).\]
+Its radical is \(J=Lz\), and the specialized reduced norm satisfies \(n(a+bz)=a\sigma(a)\) as a polynomial law. The centralizer of \(L\) in \(B\) is \(L\), and the centre of \(B\) is \(k\).
+\end{lemma}
+
+\begin{proof}
+Let \(K/\mathbb Q_p\) be the unramified quadratic extension, let \(S\) be its integer ring and let \(\tau\) be its nonidentity automorphism. The local classification gives the division algebra \(K\oplus Kj\) with \(j^2=p\) and \(ja=\tau(a)j\), and its unique maximal order \(S\oplus Sj\) {[}lit:HodgeRefVoightQuaternion94cb1, Theorem 13.3.11{]}. Quaternion conjugation gives
+\[\operatorname{nrd}(a+bj)=a\tau(a)-p\,b\tau(b).\]
+This is a polynomial identity in integral coordinates, so reducing modulo \(p\) and extending scalars to \(k\) gives both the presentation and the claimed identity of laws. The ideal \(J\) has square zero and \(B/J=L\) is semisimple, which proves the radical assertion. In particular, \(a+bz\) is invertible exactly when \(a\in L^\times\).
+
+Choose \(\theta\in\mathbb F_{p^2}\setminus\mathbb F_p\) and use the same letter for its image in \(L\). Then \(L=k[\theta]\), and \(\sigma(\theta)-\theta\) is a unit because it comes from a nonzero element of \(\mathbb F_{p^2}\). For \(a+bz\) to commute with \(\theta\) requires \(b(\sigma(\theta)-\theta)=0\), so its coefficient \(b\) vanishes. An element \(a\in L\) also commutes with \(z\) precisely when \(\sigma(a)=a\). The fixed subalgebra is \(k\) in both quadratic étale cases. This proof includes characteristic two.
+\end{proof}
+
+\noindent\textit{Source.} From ``Norms in Grothendieck’s Deuring category: braidings and crystalline determinants''. Check in the integration: targeted proof check.
+
+\begin{lemma}[Norm-compatible natural transformations]
+\label{lemma-vol-iii-a-motives-papers-lem-deuring-norm-arrows}
+Let \(k\) be a field of characteristic \(p>0\), \(L=k\otimes_{\mathbb F_p}\mathbb F_{p^2}\), \(\sigma\) its nontrivial \(k\)-automorphism, and \(N(a)=a\sigma(a)\). Put \(B=L\oplus Lz\), with \(z^2=0\) and \(za=\sigma(a)z\), and equip rank-one right \(B\)-modules with the specialized reduced-norm line, whose polynomial law on \(B\) is \(n(a+bz)=N(a)\). Write \(\mathcal G(k)\) for the monoidal groupoid of \(k\)-linear self-equivalences of this category together with an identification of the norm functor; its arrows are norm-compatible natural isomorphisms.
+
+On the full subcategory with single object \(B_B\), a rigidified equivalence is given by a pair \((\phi,r)\in\operatorname{Aut}_k(B)\times k^\times\), where \(r\) is the inverse scalar of the norm identification. A morphism from \((\phi,r)\) to \((\psi,s)\) is a unit \(v\in B^\times\) satisfying
+\[\psi=\operatorname{Int}(v)\circ\phi,\qquad s=r\,n(v).\]
+Composition of equivalences multiplies their scalar coordinates. The automorphisms of the identity rigidified equivalence form \(\mu_2(k)\).
+\end{lemma}
+
+\begin{proof}
+A right-linear endomorphism of \(B_B\) is left multiplication by its value on \(1\). Hence \(\operatorname{End}_B(B_B)=B\) with its given multiplication. A \(k\)-linear self-equivalence on the single object therefore acts on all maps by a unital \(k\)-algebra automorphism \(\phi\), and every such automorphism gives an equivalence. Transport along bases extends it to all rank-one modules. This passage to a full subcategory on one representative preserves the groupoid of equivalences with their natural isomorphisms.
+
+Each \(\phi\) preserves the radical and acts on \(L=B/J\) by the identity or by \(\sigma\). Special fibre of a ramified quaternion order shows that \(n\circ\phi=n\) as polynomial laws. On the free module the norm line has its standard basis and a map with coefficient \(x\) acts by \(n(x)\). Every nonzero scalar thus defines a natural identification of the two norm functors. Write this scalar as \(r^{-1}\). A natural isomorphism with component \(v\) at the free object satisfies \(v\phi(x)=\psi(x)v\) for every \(x\in B\). Compatibility on the norm line gives \(s^{-1}n(v)=r^{-1}\), which proves the two equations. Composing two identifications multiplies their scalars and hence also their inverses.
+
+At the identity the first equation requires \(v\) to be central and the second requires \(n(v)=1\). The central units are \(k^\times\) by Special fibre of a ramified quaternion order, and their norm is the square. Thus the automorphisms in question are exactly \(\{v\in k^\times:v^2=1\}\).
+\end{proof}
+
+\noindent\textit{Source.} From ``Norms in Grothendieck’s Deuring category: braidings and crystalline determinants''. Check in the integration: targeted proof check.
+
+\begin{theorem}[Obstruction to a braiding compatible with base change]
+\label{theorem-vol-iii-a-motives-papers-thm-deuring-base-change}
+Let \(k\) be a field of characteristic \(p>0\), \(L=k\otimes_{\mathbb F_p}\mathbb F_{p^2}\), \(\sigma\) its nontrivial \(k\)-automorphism, and \(N(a)=a\sigma(a)\). Put \(B=L\oplus Lz\), with \(z^2=0\) and \(za=\sigma(a)z\), and equip rank-one right \(B\)-modules with the specialized reduced-norm line, whose polynomial law on \(B\) is \(n(a+bz)=N(a)\). Write \(\mathcal G(k)\) for the monoidal groupoid of \(k\)-linear self-equivalences of this category together with an identification of the norm functor; its arrows are norm-compatible natural isomorphisms.
+
+For no field \(k/\mathbf F_p\) does the family of norm-rigidified equivalence groupoids of the ramified rank-one category admit a braiding compatible with extension to commutative \(k\)-algebras. A splitting field \(k'/k\) of degree at most two followed by passage to \(k'(t)\) already detects the obstruction. In characteristic two, the smaller base \(k'[\epsilon]/(\epsilon^2)\) suffices. Over a perfect field of characteristic two the latter obstruction appears even though the original field-valued groupoid has a unique symmetry.
+\end{theorem}
+
+\begin{proof}
+We prove Obstruction to a braiding compatible with base change by writing down two equivalences for which a single component of a braiding is impossible. After a separable extension \(k'/k\) of degree at most two the residual quadratic algebra splits. Let \(R\) be a commutative local \(k'\)-algebra. The base-changed order has basis \(e_0,e_1,x,y\) with the two orthogonal idempotents, opposite arrows \(x=e_0xe_1,\ y=e_1ye_0\) and all products of arrows zero. Its norm sends \(a e_0+b e_1+c x+d y\) to \(ab\). For a unit \(t\in R^\times\) let \(S\) interchange the idempotents and arrows, and let \(T\) scale \(x\) by \(t\) and fix \(y\) and the idempotents. Their identity norm trivializations define rigidified self-equivalences by twisting the action, also when the base is nonreduced.
+
+Conjugation by \(v=t e_0+e_1\) identifies the composites \(ST\) and \(TS\) in the ordinary category. All possible components of such an identification at the free module are \(uv\) with \(u\) a central unit. Indeed naturality for endomorphisms of the free object imposes the intertwining identity for every element of the order. An element commuting with the idempotents has zero arrow coefficients, and commuting with \(x\) forces its two diagonal entries equal, even over \(R\) with zero divisors. Thus \(u\in R^\times\) is scalar and the norm of the component is \(u^2t\). A norm-compatible component exists only if \(t\) is a square. In \(k'(t)\) the uniformizer \(t\) has odd valuation at zero. In \(R=k'[\epsilon]/(\epsilon^2)\) in characteristic two the square of \(a+b\epsilon\) is \(a^2\), so \(t=1+\epsilon\) is a nonsquare unit. For this last choice the two operations commute after reduction modulo \(\epsilon\) and fail to commute up to norm-compatible isomorphism before reduction. A braiding compatible with base change would give such an isomorphism over each indicated algebra, a contradiction. This proves Obstruction to a braiding compatible with base change.
+\end{proof}
+
+\noindent\textit{Source.} From ``Norms in Grothendieck’s Deuring category: braidings and crystalline determinants''. Check in the integration: targeted proof check.
+
+\begin{proposition}[Normal forms for norm-rigidified equivalences]
+\label{proposition-vol-iii-a-motives-papers-prop-deuring-normal-forms}
+Let \(k\) be a field of characteristic \(p>0\), \(L=k\otimes_{\mathbb F_p}\mathbb F_{p^2}\), \(\sigma\) its nontrivial \(k\)-automorphism, and \(N(a)=a\sigma(a)\). Put \(B=L\oplus Lz\), with \(z^2=0\) and \(za=\sigma(a)z\), and equip rank-one right \(B\)-modules with the specialized reduced-norm line, whose polynomial law on \(B\) is \(n(a+bz)=N(a)\). Write \(\mathcal G(k)\) for the monoidal groupoid of \(k\)-linear self-equivalences of this category together with an identification of the norm functor; its arrows are norm-compatible natural isomorphisms. Here \(H=(L^\times\times k^\times)/\{(u/\sigma(u),N(u)):u\in L^\times\}\), and the nonidentity element of \(C_2\) acts by \([(d,r)]\mapsto[(\sigma(d),r)]\).
+
+Each class has a representative \((P(d,e),r)\), with \(d\in L^\times\), \(e\in\mathbb Z/2\mathbb Z\), and \(r\in k^\times\), where \(P(d,e)\) acts on \(L\) by \(\sigma^e\) and sends \(z\) to \(dz\). Two representatives are isomorphic precisely when their \(e\)'s agree and their other coordinates satisfy
+\[(d',r')=\bigl(d\,u/\sigma(u),\ rN(u)\bigr)\qquad\text{for some }u\in L^\times.\]
+In particular \(\pi_0\mathcal G(k)\simeq H\mathchar\numexpr"2000+\symAMSb*"100+"6F\relax  C_2\) with the action of Components and commutators of norm-rigidified equivalences.
+\end{proposition}
+
+\begin{proof}
+The presentation in Special fibre of a ramified quaternion order gives the indicated automorphisms \(P(d,e)\), with composition
+\[P(d,e)P(d',e')=P\bigl(d\,\sigma^e(d'),e+e'\bigr).\]
+Set \(T=P(1,1)\). For an arbitrary \(\phi\), let \(\sigma^e\) be its action on \(B/J\), so that \(\phi\circ T^e\) acts trivially on this quotient. It takes the element \(\theta\) of the proof of Special fibre of a ramified quaternion order to \(\theta+bz\) for some \(b\in L\). Since \(J^2=0\), one has
+\[(1+cz)\theta(1-cz)=\theta+c\bigl(\sigma(\theta)-\theta\bigr)z.\]
+Take \(c=b/(\sigma(\theta)-\theta)\). Undoing this conjugation makes \(\phi\circ T^e\) fix \(\theta\) and hence all of \(L\). The conjugating unit has norm one, so the scalar coordinate stays \(r\). The resulting automorphism restricts to an invertible \(L\)-linear map on the free left \(L\)-module \(J=Lz\). It sends \(z\) to \(dz\) for some unit \(d\). Restoring \(T^e\) on the right gives the asserted normal form for \(\phi\).
+
+Conjugation by any unit induces the identity on the commutative quotient \(B/J\), so a unit relating two normal forms must preserve their exponent \(e\). Their restrictions to \(L\) now agree, with image all of \(L\), so that unit centralizes \(L\) and belongs to \(L^\times\). Conversely, conjugation by \(u\in L^\times\) multiplies \(z\) by \(u/\sigma(u)\), and its norm contribution in Norm-compatible natural transformations is \(N(u)\). This proves the orbit relation. The classes with \(e=0\) consequently form \(H\), and \((T,1)\) splits the projection onto \(C_2\). Its conjugation acts by \([(d,r)]\mapsto[(\sigma(d),r)]\).
+\end{proof}
+
+\noindent\textit{Source.} From ``Norms in Grothendieck’s Deuring category: braidings and crystalline determinants''. Check in the integration: targeted proof check.
+
+\begin{lemma}[Split and finite-field component groups]
+\label{lemma-vol-iii-a-motives-papers-cor-deuring-field-groups}
+Let \(k\) be a field of characteristic \(p>0\), \(L=k\otimes_{\mathbb F_p}\mathbb F_{p^2}\), \(\sigma\) its nontrivial \(k\)-automorphism, and \(N(a)=a\sigma(a)\). Put \(B=L\oplus Lz\), with \(z^2=0\) and \(za=\sigma(a)z\), and equip rank-one right \(B\)-modules with the specialized reduced-norm line, whose polynomial law on \(B\) is \(n(a+bz)=N(a)\). Write \(\mathcal G(k)\) for the monoidal groupoid of \(k\)-linear self-equivalences of this category together with an identification of the norm functor; its arrows are norm-compatible natural isomorphisms. Here \(H=(L^\times\times k^\times)/\{(u/\sigma(u),N(u)):u\in L^\times\}\), and the nonidentity element of \(C_2\) acts by \([(d,r)]\mapsto[(\sigma(d),r)]\).
+
+The map \([r]\mapsto[(1,r)]\) embeds \(k^\times/k^{\times2}\) in \(H\), and the commutator subgroup of \(\pi_0\mathcal G(k)\) equals the image there of \(N(L^\times)\). The component group after forgetting the norm identification is abelian for every \(k\). If \(L=k\times k\), then \(H\simeq k^\times\times k^\times/k^{\times2}\), with involution \((t,c)\mapsto(t,[t]c)\). If \(k=\mathbb F_q\) has odd cardinality, the component group is nonabelian; in the nonsplit case \(H\) is cyclic of order \(2(q-1)\) and the involution is the \(q\)-th power map. For \(k=\mathbb F_3\) this is the dihedral group of order eight.
+\end{lemma}
+
+\begin{proof}
+The equation \(u/\sigma(u)=1\) forces \(u\in k^\times\), in which case \(N(u)=u^2\). The orbit relation therefore gives the claimed embedding. Both factors of \(H\mathchar\numexpr"2000+\symAMSb*"100+"6F\relax  C_2\) are abelian. Writing \(T\) also for the class of \((T,1)\), the derived group is generated by the commutators with \(h=[(d,r)]\in H\). They satisfy
+\[ThT^{-1}h^{-1}=[(\sigma(d)/d,1)]=[(1,N(d))].\]
+The second equality uses the orbit relation with \(u=d\). As \(d\) ranges through \(L^\times\), the elements on the right already form a subgroup, giving the assertion.
+
+If the norm identification is forgotten, any unit implementing the conjugation gives a natural isomorphism. The same normal forms then identify the unrigidified component group with
+\[\bigl(L^\times/\{u/\sigma(u):u\in L^\times\}\bigr)\mathchar\numexpr"2000+\symAMSb*"100+"6F\relax  C_2.\]
+For each \(d\in L^\times\) the ratio \(\sigma(d)/d\) has the form \(u/\sigma(u)\) with \(u=d^{-1}\). The action on this quotient is trivial. This proves the asserted commutativity over every field in the theorem.
+
+Suppose first that \(L=k\times k\) and write \(d=(a,b)\). Taking \(u=(b,1)\) rewrites the pair \(((a,b),r)\) as \(((ab,1),rb)\). A unit preserving this normalization has equal entries and therefore multiplies \(rb\) by a square. Consequently
+\[[(d,r)]\longmapsto(t,c)=(ab,[rb])\]
+is a multiplicative bijection \(H\to k^\times\times k^\times/k^{\times2}\). Interchanging \(a,b\) changes the square class by \([a/b]=[ab]=[t]\), giving the involution \((t,c)\mapsto(t,[t]c)\).
+
+For a finite field \(k=\mathbb F_q\) with \(q\) odd, the norm onto \(k^\times\) is surjective. In the split case this is the product map. In the nonsplit case \(L=\mathbb F_{q^2}\), and a generator \(g\) of \(L^\times\) maps to \(g^{q+1}\), a generator of \(k^\times\). Thus the commutator subgroup has order two in either case. To determine \(H\) in the nonsplit case, use exponents with respect to \(g\) in the first coordinate and \(g^{q+1}\) in the second. The additive relations are generated by
+\[(q^2-1,0),\qquad(0,q-1),\qquad(1-q,1).\]
+The last relation identifies the second generator with \(q-1\) times the first. It follows that the class of \((g,1)\) generates \(H\), with exact order
+\[\gcd\bigl(q^2-1,(q-1)^2\bigr)
+   =(q-1)\gcd(q+1,q-1)=2(q-1).\]
+The involution takes \((g,1)\) to \((g^q,1)\), hence raises each class to its \(q\)-th power. At \(k=\mathbb F_3\) this is inversion on a cyclic group of order four. Its semidirect product with \(C_2\) is dihedral of order eight.
+\end{proof}
+
+\noindent\textit{Source.} From ``Norms in Grothendieck’s Deuring category: braidings and crystalline determinants''. Check in the integration: targeted proof check.
+
+\begin{proposition}[Integral maximal-order examples]
+\label{proposition-vol-iii-a-motives-papers-prop-deuring-integral-example}
+Let \(D=(-1,-3)_{\mathbb Q}\), with generators \(i,j\) satisfying \(i^2=-1,\ j^2=-3,\ ji=-ij\). Put \(e=(1+j)/2\), \(S_0=\mathbb Z[e]\), and \(\mathcal M=S_0\oplus S_0i\). This is a maximal order. Base change of its rank-one module category with the reduced-norm line to \(\mathbb F_3\) gives a norm-rigidified group of classes of order eight with the dihedral multiplication. Over \(\mathbb F_9\) it gives a nonabelian group of order 32. In each case the group after forgetting the norm identification is abelian.
+\end{proposition}
+
+\begin{proof}
+The equations \(e^2=e-1\) and \(ie=(1-e)i\) show that \(\mathcal M\) is a ring and a full lattice. Over \(\mathbb Q_3\) the field \(K=\mathbb Q_3(i)\) is unramified quadratic with integer ring \(\mathbb Z_3[i]\), since \(X^2+1\) is irreducible and separable modulo three. The reduced norm of \(a+bj\), for \(a,b\in K\), is \(N_{K/\mathbb Q_3}(a)+3N_{K/\mathbb Q_3}(b)\). When both summands are nonzero they have opposite valuation parity. The norm is therefore anisotropic, and it is integral precisely when both coefficients are integral. This proves that \(D\) is division at three and that \(\mathbb Z_3[i]\oplus\mathbb Z_3[i]j\) contains every local order: elements of an order have integral reduced norms. Since two is a unit at three, this is \(\mathcal M\otimes\mathbb Z_3\).
+
+On \(1,e,i,ei\) the matrix of \((x,y)\mapsto\operatorname{trd}(xy)\) is block diagonal with blocks
+\[\begin{pmatrix}2&1\\1&-1\end{pmatrix},\qquad
+ \begin{pmatrix}-2&-1\\-1&-2\end{pmatrix}.\]
+For example \(\operatorname{trd}(e)=1\), \(e^2=e-1\), and \((ei)^2=-1\). The determinant is \(-9\). The square of the index of an overorder divides 9 by integrality of its trace pairing. A proper index could therefore only be divisible by three, which local maximality excludes.
+
+The category over \(\mathbb Z\) has the right \(\mathcal M\)-modules locally free of rank one on the base. Their morphism modules commute with scalar extension because their sources are finite projective over \(\mathcal M\). Local freeness at three makes each reduction free of rank one, and the free object itself occurs. The resulting category is therefore the full rank-one category over the new field. The identity basis of the original free object provides its positive norm generator; reducing this object and its norm law gives precisely the free object and norm line used in Norm-compatible natural transformations. This is an actual change of base of the original data. The quadratic algebra over \(\mathbb F_3\) is \(\mathbb F_9\), so Split and finite-field component groups gives the dihedral group of order eight. Over \(k=\mathbb F_9\), the algebra \(L=k\times k\) splits, and \(\#H=8\cdot2=16\). The formula of Normal forms for norm-rigidified equivalences and the nontrivial square class give the second nonabelian group. On forgetting the norm, \(d\) is taken modulo \(u/\sigma(u)\); hence \(\sigma\) acts trivially on its quotient. The resulting group is abelian in both examples.
+\end{proof}
+
+\noindent\textit{Source.} From ``Norms in Grothendieck’s Deuring category: braidings and crystalline determinants''. Check in the integration: targeted proof check.
+
+\begin{theorem}[Components and commutators of norm-rigidified equivalences]
+\label{theorem-vol-iii-a-motives-papers-thm-deuring-norm-components}
+Let \(k\) be a field of characteristic \(p>0\), \(L=k\otimes_{\mathbb F_p}\mathbb F_{p^2}\), \(\sigma\) its nontrivial \(k\)-automorphism, and \(N(a)=a\sigma(a)\). Put \(B=L\oplus Lz\), with \(z^2=0\) and \(za=\sigma(a)z\), and equip rank-one right \(B\)-modules with the specialized reduced-norm line, whose polynomial law on \(B\) is \(n(a+bz)=N(a)\). Write \(\mathcal G(k)\) for the monoidal groupoid of \(k\)-linear self-equivalences of this category together with an identification of the norm functor; its arrows are norm-compatible natural isomorphisms.
+
+Define the abelian group
+\[H=\frac{L^\times\times k^\times}{\{(u/\sigma(u),N(u)):u\in L^\times\}} .\]
+Then \(\pi_0\mathcal G(k)\simeq H\mathchar\numexpr"2000+\symAMSb*"100+"6F\relax  C_2\), where the nonidentity element of the cyclic group \(C_2\) acts by \([(d,r)]\mapsto[(\sigma(d),r)]\). The map \([r]\mapsto[(1,r)]\) embeds \(k^\times/k^{\times2}\) in \(H\). Under this embedding the commutator subgroup is exactly the image of \(N(L^\times)\) in \(k^\times/k^{\times2}\). Moreover \(\pi_1\mathcal G(k)=\mu_2(k)\).
+
+If \(L\) splits, then \(H\simeq k^\times\times k^\times/k^{\times2}\) and the involution is \((t,c)\mapsto(t,[t]c)\). Over a finite field \(k\) of odd cardinality \(q\), the component group is nonabelian. If \(L\) is the nonsplit quadratic field in this case, \(H\) is cyclic of order \(2(q-1)\) and the involution raises elements to their \(q\)-th power. Over \(\mathbb F_3\) this gives the dihedral group of order eight. The examples over \(\mathbb F_3\) and \(\mathbb F_9\) both arise by base change of a maximal order over \(\mathbb Z\); the group of unrigidified equivalence classes in both cases is abelian.
+\end{theorem}
+
+\begin{proof}
+The presentation and the identity automorphisms follow from Lemmas~Special fibre of a ramified quaternion order and~Norm-compatible natural transformations and Normal forms for norm-rigidified equivalences. Split and finite-field component groups computes the field cases and their commutators. Integral maximal-order examples realizes the two reductions over \(\mathbb Z\). Noncommuting isomorphism classes exclude a braiding, as asserted.
+\end{proof}
+
+\noindent\textit{Source.} From ``Norms in Grothendieck’s Deuring category: braidings and crystalline determinants''. Check in the integration: targeted proof check.
+
+\begin{theorem}[Braiding criterion for the ramified norm groupoid]
+\label{theorem-vol-iii-a-motives-papers-thm-deuring-braiding-criterion}
+Let \(k\) be a field of characteristic \(p>0\), \(L=k\otimes_{\mathbb F_p}\mathbb F_{p^2}\), \(\sigma\) its nontrivial \(k\)-automorphism, and \(N(a)=a\sigma(a)\). Put \(B=L\oplus Lz\), with \(z^2=0\) and \(za=\sigma(a)z\), and equip rank-one right \(B\)-modules with the specialized reduced-norm line, whose polynomial law on \(B\) is \(n(a+bz)=N(a)\). Write \(\mathcal G(k)\) for the monoidal groupoid of \(k\)-linear self-equivalences of this category together with an identification of the norm functor; its arrows are norm-compatible natural isomorphisms.
+
+The ramified groupoid \(\mathcal G(k)\) admits a braiding if and only if \(k\) is perfect of characteristic two. When it exists, the braiding is unique and is a symmetry.
+\end{theorem}
+
+\begin{proof}
+In characteristic two, Azumaya comparison and characteristic-two symmetry gives the equivalence between a braiding and the condition that every norm from \(L\) be a square. If \(L=k\times k\), its norms fill \(k^\times\), so this forces perfection. Otherwise take \(\omega\in\mathbb F_4\subset L\) with \(\omega^2+\omega+1=0\). For every \(s\in k\) the element \(s+\omega\) is nonzero, as \(L\) is nonsplit. Then
+\[N(s+\omega)=s^2+s+1,\qquad s=N(s+\omega)+(s+1)^2 .\]
+If the norm is a square, so too is \(s\), as a sum of two squares in characteristic two. Conversely, perfection makes the norm condition automatic. The unique isomorphisms of Azumaya comparison and characteristic-two symmetry give the asserted unique symmetry.
+
+Now suppose \(p\) is odd. If the classes commute, Components and commutators of norm-rigidified equivalences forces all norms from \(L\) to be squares in \(k\). Choose a nonsquare \(\eta\in\mathbb F_p^\times\). It is the norm of a constant from \(\mathbb F_{p^2}^\times\), by cyclicity of finite-field unit groups. Thus \(\eta\) is a square in \(k\), whence \(\mathbb F_{p^2}=\mathbb F_p(\sqrt\eta)\) embeds in \(k\) and \(L\) splits. It remains to exclude a braiding in the split case even when the classes commute.
+
+Use the one-object model of Norm-compatible natural transformations, with strict composition. Let \(S\) exchange the two idempotents and the two arrows \(x,y\) of the preceding example; let \(T\) fix the idempotents and \(y\), and take \(x\) to \(-x\). Give both the identity norm identification. Now \(T^2=1\) as a rigidified functor. The component of a putative braiding \(c_{S,T}:ST\to TS\) must be an intertwiner of norm one. The calculation above with \(t=-1\) shows that it has the form
+\[v=d(-e_0+e_1),\qquad -d^2=1.\]
+If no such \(d\) exists the conclusion follows already. Otherwise \(T(v)=v\) and \(v^2=-1\) as an element of \(B\). The hexagon for \(S,T,T\) identifies \(c_{S,T^2}\) with the composite of \(c_{S,T}\) on the right by \(T\) and \(c_{S,T}\) on the left by \(T\). At the free object their components are respectively \(v\) and \(T(v)\), so the composite is \(-1\). But the braiding with the unit is the identity, with component \(+1\). These are distinct arrows in odd characteristic. Restricting to a strict model along a monoidal equivalence preserves the existence of a braiding, so the contradiction proves the assertion for the original groupoid.
+\end{proof}
+
+\noindent\textit{Source.} From ``Norms in Grothendieck’s Deuring category: braidings and crystalline determinants''. Check in the integration: targeted proof check.
+
+\begin{proposition}[Maximal quadratic orders and rational two-torsion]
+\label{proposition-vol-iii-a-motives-papers-prop-deuring-trace-zero-descent}
+Write \(\pi\) for the Frobenius endomorphism of the elliptic curve in the statement.
+
+If a supersingular elliptic curve over \(\mathbb F_p\) has trace zero
+and \(p\equiv3\pmod4\), its Frobenius embedding
+\(\mathbb Z[\sqrt{-p}]\hookrightarrow\mathrm{End}(E)\) extends to the
+maximal order of \(\mathbb Q(\sqrt{-p})\) exactly when all of \(E[2]\)
+is rational. The equation \(\pi^2=-p\) alone does not ensure this.
+\end{proposition}
+
+\begin{proof}
+The extra generator is \((1+\pi)/2\). It is integral as an
+endomorphism exactly when \(1+\pi\) factors through the isogeny
+\([2]\), equivalently when it kills the whole kernel. Since \(p\) is
+odd this asks exactly that \(\pi\) fix the geometric two-torsion.
+Over \(\mathbb F_7\) the curve \(y^2=x^3+x\) has eight points, by
+substitution of the seven possible \(x\). It has trace zero, but
+\(x(x^2+1)\) has only one root over \(\mathbb F_7\). For \(p=2\) or
+\(p\equiv1\pmod4\), \(\mathbb Z[\sqrt{-p}]\) is already maximal.
+This specifies the order missing from the proposed identification
+in cote 15, scan 056.
+\end{proof}
+
+\noindent\textit{Source.} From ``Norms in Grothendieck’s Deuring category: braidings and crystalline determinants''. Check in the integration: targeted proof check.
 
 \section{What was learned}
 \label{section-learned}
 
 \noindent
-A splitting field proves a structural theorem but a search for one does not by itself give a terminating algorithm over a presented field. Removing that search from the reduced-norm step avoids an extra oracle. Centralizer bounds also concern actual embedded subfields, so the degree of an abstract cyclotomic extension cannot on its own decide the local question.
+A quaternion class can settle the obstruction to lifting one representation as soon as its local invariants are known. Constructing a surjective representation from a prescribed quadratic field needs a separate argument that supplies the cubic image. A similar distinction occurs for effective splitting: subfield degrees can rule out a candidate, while producing an explicit Wedderburn decomposition requires computable field operations and a terminating decision procedure. Trace identities can supply matrix units outright when a rank-four algebra comes with a suitable generating pair. For algebras with a polarization, the sign on an outer block has to be checked on the structure on which involutivity is assumed.
 
 \noindent
-The chapter follows the Stacks project, Serre (1973 English edition), Karpenko (2013 (preprint 2009)), Berger and Klosin (2026).
+For a division algebra of prime-power degree, a rational self-map of its Severi–Brauer variety determines a correspondence of multiplicity one on the source. The p-incompressibility theorem forces its image to have full dimension (Karpenko (2013 (preprint 2009)), Theorem 4.3 with m=0). The local cube-root argument requires a division algebra; the rational-map result concerns its associated projective variety.
+
+\noindent
+The chapter follows the Stacks project, Voight (2011), Serre (1973 English edition), Milne (2020), Milne and S. (2020), Karpenko (2013 (preprint 2009)), Greenberg (1966), Polishchuk (2013), Lieblich (2008), Berger and Klosin (2026).
 
 \bibliography{brauer-additions}
 \bibliographystyle{amsalpha}

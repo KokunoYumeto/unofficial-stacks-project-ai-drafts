@@ -1,8 +1,8 @@
 % AI-written extension chapter of the AI-integrated Stacks edition, assembled by script
-% (stacks_format_library/extensions_cut/integrate_cut.py, main 84594201, Claude Opus 5.5 at effort max, 5 December 2026)
-% from the integration pass INTEGRATE_STACKS_ALGEBRAIC_GEOMETRY of GPT-6 Astra (OpenAI), ChatGPT Pro mode, over all the
-% additions of this edition (4-5 December 2026). Original text and proofs: CC0-1.0. The Stacks project's own text is
-% neither modified nor copied here. Provenance, literature and checks: RECORDS.jsonl beside this file.
+% (stacks_format_library/extensions_cut/integrate_cut_all.py, Claude Opus 5.5 at effort max, 7 December 2026)
+% from the integration INTEGRATE_STACKS_ALGEBRAIC_GEOMETRY_ALL of GPT-6 Astra (OpenAI), ChatGPT Pro mode
+% (5-7 December 2026). Original text and proofs: CC0-1.0. The Stacks project's own text is neither modified nor
+% copied here. Provenance, literature and checks: RECORDS.jsonl beside this file.
 
 \input{preamble}
 
@@ -21,13 +21,19 @@
 \label{section-introduction}
 
 \noindent
-This chapter is a suggested addition beside Chapter~\ref{sets-section-phantom}. It holds 2 results of this project's AI research runs. An integration pass by GPT-6 Astra (OpenAI), ChatGPT Pro mode, read all the additions of this edition on 4--5 December 2026: it merged repeats, placed each result beside the section of the Stacks project it extends, wrote its statement in the Stacks project's conventions, credited each result that the literature states to the earliest work it found, at the place, and completed proofs that had gaps. After each result: where it is from, its relation to the Stacks project, and the check the pass made. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
+This chapter is a suggested addition beside Chapter~\ref{sets-section-phantom}. It holds 3 results of this project's AI research runs. An integration by GPT-6 Astra (OpenAI), ChatGPT Pro mode, read all of this project's algebraic geometry on 5--7 December 2026: the results library, the index of results, the Grothendieck-series and tome runs and this edition's additions. It merged repeats, placed each result beside the section of the Stacks project it extends, wrote its statement in the Stacks project's conventions, credited each result that the literature states to the earliest work it found, at the place, and completed proofs that had gaps; the gaps it could not close are marked as open points. After each result: where it is from, its relation to the Stacks project, and the check the integration made. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
 
 \noindent
-Two elementary counting arguments recur in the categorical chapters. In Lemma~\ref{lemma-cat-i2}, the regular cardinal \ensuremath{\kappa} determines how many upper bounds must be adjoined to a subdiagram of a directed poset. Iterating closure and taking the union gives a directed subposet containing the prescribed elements. The cofinality of the poset of small subsets controls the size of the family of such subdiagrams. This is the set-theoretic input for the accessibility arguments of ResearchSa23Archive.
+Two elementary counting arguments recur in the categorical chapters. In Lemma~\ref{lemma-cat-i2}, the regular cardinal \ensuremath{\kappa} determines how many upper bounds must be adjoined to a subdiagram of a directed poset. Iterating closure and taking the union gives a directed subposet containing the prescribed elements. The cofinality of the poset of small subsets controls the size of the family of such subdiagrams. This bounds the sizes of the directed diagrams used to test accessibility.
 
 \noindent
-For the finite combinatorial maps of Proposition~\ref{proposition-prop-pinning-count}, assigning an identification of the unpinned type with a fixed type gives a finite group action. Its orbits count pinned isomorphism classes and its kernel records the automorphisms left after pinning. This form of the orbit–stabilizer calculation supplies the weights used in PolishDividedPowersArchive.
+For the finite combinatorial maps of Proposition~\ref{proposition-prop-pinning-count}, assigning an identification of the unpinned type with a fixed type gives a finite group action. Its orbits count pinned isomorphism classes and its kernel records the automorphisms left after pinning. The resulting weight is the orbit size divided by the number of compatible markings.
+
+\noindent
+A family of analytic germs can have a large domain even when only countably many germs enter a construction. Start with a countable family and allow a countable collection of operations. Suppose each operation takes finitely many earlier germs and has at most countably many outputs on each tuple. The set obtained at one stage is countable because the finite powers of a countable set and their countable union are countable. Iterating this operation for the natural numbers gives a closed countable family. Every finite tuple of elements in the union already occurs at a common finite stage.
+
+\noindent
+Let \ensuremath{\kappa} be an infinite regular cardinal, let \ensuremath{\mu}\ensuremath{\geq}\ensuremath{\kappa} satisfy \ensuremath{\mu}\^{}{<\ensuremath{\kappa}}=\ensuremath{\mu}, and take a \ensuremath{\kappa}-directed poset I. Starting from at most \ensuremath{\mu} prescribed elements, adjoin an upper bound for each subset of size <\ensuremath{\kappa}, including the empty subset. Iterate for \ensuremath{\kappa} stages. Each stage still has size at most \ensuremath{\mu}, and regularity puts every <\ensuremath{\kappa}-sized subset of the union inside a single stage. The \ensuremath{\kappa}-directed subsets obtained this way are cofinal in the inclusion poset of all subsets of size \ensuremath{\leq}\ensuremath{\mu} (Low (2015), Theorem 0.2.34(ii); Monk (2024), Proposition 24a.10).
 
 \section{Cofinality}
 \label{section-beside-000e}
@@ -67,7 +73,7 @@ of size at most \(\mu\) in a set of size at most \(\nu\) is at most
 The last assertion is the definition of cofinality.
 \end{proof}
 
-\noindent\textit{Source.} From ``Grothendieck's EGA Drafts and Letters [0.6em] Discrete formal smoothness, Cohen factorizations, regular...'', RESEARCH\_SA23/sections/category\_I.tex, cat:I2 (line 98). Check in the integration pass: independent re-proof.
+\noindent\textit{Source.} Sharpens a result of Tibor Beke and Jiří Rosický, \emph{Abstract elementary classes and accessible categories} (2012 (preprint 2010)), Proof of Proposition 4.1, pp. 7–8, the small ordinary directed subposets and their directedness. The present result also specifies the exact minimum outer cofinality, and treats \ensuremath{\kappa}-directed subposets under the stated arithmetic bound. From ``Grothendieck's EGA Drafts and Letters [0.6em] Discrete formal smoothness, Cohen factorizations, regular ...''. Check in the integration: independent re-proof.
 
 \section{Sets with group action}
 \label{section-beside-000t}
@@ -87,7 +93,23 @@ Every pinning of \(C\) has automorphism group \(K_C\). The equality \(N_T=\gamma
 Fix a pinning \(b:T\to T(C)\). Composition identifies the set of pinnings with a torsor of cardinality \(\gamma_T\). An automorphism \(g\) fixes \(b\) exactly when its map on \(T(C)\) is the identity, by cancelling \(b\). Hence the orbit of each pinning has \(|A_C|/|K_C|=|I_C|\) elements (Isaacs, Theorem 1.4). Dividing and summing yields the formula. Each summand is bounded above by \(\gamma_T\), with equality exactly for trivial image. Changing \(b\) only conjugates the identified image. These arguments also cover the empty family, disconnected maps, and the single pinning of the empty map when its type is empty. For a clean map the darts occur in pairs under its fixed-point-free edge involution, so a nonempty clean map has even dart count.
 \end{proof}
 
-\noindent\textit{Source.} From ``Grothendieck’s tensor divided-power categories and cellwise dessins after Mulase and Penkava'', papers/06\_divided\_powers/dessin\_extensions.tex, prop:pinning-count (line 31). Check in the integration pass: independent re-proof.
+\noindent\textit{Source.} Sharpens a result of Motohico Mulase and Michael Penkava, \emph{Ribbon graphs, quadratic differentials on Riemann surfaces, and algebraic curves defined over the algebraic numbers} (1998), Theorem 3.7, proof of (3.25)–(3.26), pp. 896–897: orbit count and common stabilizer for the boundary-label torsor; \S{}1, pp. 881–882, an exceptional graph. From ``Grothendieck’s tensor divided-power categories and cellwise dessins after Mulase and Penkava''. Check in the integration: independent re-proof.
+
+\section{Cardinality}
+\label{section-beside-000d}
+
+\noindent
+This section stands beside Section~\ref{sets-section-cardinals} of the Stacks project.
+
+\begin{remark}[Countable closure of a family of germs under finitary operations]
+\label{remark-hexagon-series-d-gate-f64}
+A countable initial family of germs in finitely many variables per germ remains countable after closure under countably many finite-arity operations having at most countably many outputs for each input tuple.
+\end{remark}
+
+\noindent
+\textit{Argument.} At a countable stage the finite tuples form a countable set. The union of all outputs over those tuples and the countable list of operations is countable. Iteration for the natural numbers and union gives a countable family. Every finite tuple from the union occurs together at a finite stage, so the union is closed. Unrestricted evaluation at arbitrary real points does not satisfy the output condition.
+
+\noindent\textit{Source.} From ``The View from the Gate: the Esquisse d’un programme as a map''. Check in the integration: independent re-proof.
 
 \section{What was learned}
 \label{section-learned}
@@ -96,7 +118,13 @@ Fix a pinning \(b:T\to T(C)\). Composition identifies the set of pinnings with a
 The two size counts answer different questions. Closing under upper bounds uses regularity and includes a bound for the empty subset. For a pinning the action on identifications can have a kernel, so knowing the number of unpinned classes alone does not determine their contribution.
 
 \noindent
-The chapter follows the Stacks project, ``Grothendieck's EGA Drafts and Letters [0.6em] Discrete formal smoothness, Cohen factorizations, regular...'', ``Grothendieck’s tensor divided-power categories and cellwise dessins after Mulase and Penkava''.
+The restriction on outputs matters as much as finite arity. Evaluating a single nonconstant real germ at every point of an interval can produce uncountably many constants. When a point of evaluation is needed as an input to a countable construction, specifying a countable collection of allowed points restores the finite-tuple argument.
+
+\noindent
+For a finite object C with a fixed type T, its pinnings form a torsor for Aut(T). If I is the image of Aut(C) on the type, every orbit has |I| elements; the stabilizer is the kernel. Thus C contributes |Aut(T)|/|I| isomorphism classes, and each retains the same kernel as automorphism group (Isaacs (2008), Theorem 1.4).
+
+\noindent
+The chapter follows the Stacks project, Low (2015), Monk (2024), Isaacs (2008).
 
 \bibliography{sets-additions}
 \bibliographystyle{amsalpha}

@@ -1407,56 +1407,11 @@ shows that $f$ is an isomorphism and we win.
 
 \begin{lemma}[Artinian and discrete valuation tests]
 \label{lemma-surjective-monomorphism-tests}
-Let $f : T \to S$ be a surjective monomorphism of finite type, where $S$ is
-locally Noetherian.
-\begin{enumerate}
-\item The morphism $f$ is an isomorphism if and only if, for every $s \in S$
-and every $n \geq 0$, its base change to
-$$
-S_{s, n} =
-\Spec(\mathcal{O}_{S, s}/\mathfrak m_s^{n + 1})
-$$
-is an isomorphism.
-\item If $S$ is reduced, then $f$ is an isomorphism if and only if, for every
-morphism $\Spec(V) \to S$ from the spectrum of a discrete valuation ring,
-the base change $T_V \to \Spec(V)$ has a section.
-\end{enumerate}
+Let f:T\ensuremath{\to}S be a surjective monomorphism of finite type over a locally Noetherian scheme. It is an isomorphism precisely when for every s\ensuremath{\in}S its pullback to Spec(O_{S,s}/\ensuremath{\mathfrak{m}}_s^{n+1}) is an isomorphism for a cofinal set of n. When S is reduced, it is also equivalent that every Spec(V)\ensuremath{\to}S for a complete discrete valuation ring V lift to T. Testing all n or all discrete valuation rings gives the same criteria. Without reducedness the valuation criterion is equivalent to f being a surjective closed immersion.
 \end{lemma}
 
 \begin{proof}
-Only the reverse implications require proof. Suppose first that the
-infinitesimal neighbourhood condition in (1) holds. For $s \in S$, let
-$t \in T$ be the unique point over $s$ and put
-$$
-A = \mathcal{O}_{S, s}, \qquad B = \mathcal{O}_{T, t}.
-$$
-The case $n = 0$ identifies the residue fields. For every $n$, the asserted
-isomorphism after base change gives
-$$
-A/\mathfrak m_A^{n + 1}
-\longrightarrow
-B/\mathfrak m_A^{n + 1}B
-$$
-as an isomorphism. In particular $\mathfrak m_B = \mathfrak m_A B$, and
-passing to inverse limits shows that $A^\wedge \to B^\wedge$ is an
-isomorphism. The local rings are Noetherian and $B$ is essentially of finite
-type over $A$. Thus
-Lemma \ref{lemma-characterize-etale-completions} shows that $A \to B$ is
-\'etale. Hence $f$ is \'etale. An \'etale monomorphism is an open immersion by
-Theorem \ref{theorem-etale-radicial-open}; since $f$ is surjective, it is an
-isomorphism.
-
-Assume now that $S$ is reduced and the condition in (2) holds. Consider a
-valuative diagram for $f$ with valuation ring a discrete valuation ring $V$.
-The section of $T_V \to \Spec(V)$ restricts on the generic point to the given
-map: both maps have the same composition with the monomorphism $T_V \to
-\Spec(V)$, so they agree. It is also the unique lift. The Noetherian discrete
-valuation criterion, Limits, Lemma
-\ref{limits-lemma-Noetherian-dvr-valuative-proper}, therefore shows that $f$
-is proper. A proper monomorphism is a closed immersion by
-Lemma \ref{lemma-characterize-closed-immersion}. Its image is all of $S$.
-The defining ideal is consequently locally nilpotent, and it is zero because
-$S$ is reduced. Thus $f$ is an isomorphism.
+Base change from any larger index gives the tests at all smaller indices. At the unique t over s put A=O_{S,s}, B=O_{T,t}. Since the fibre is Spec \ensuremath{\kappa}(s), \ensuremath{\mathfrak{m}}_B=\ensuremath{\mathfrak{m}}_A B. Thus the tested quotients are precisely the quotients defining the two completions. The induced map of completions is an isomorphism, so stacks:039M gives étaleness at t. By stacks:025G the étale monomorphism is an open immersion, hence an isomorphism by surjectivity. For the valuation test, complete a DVR V faithfully flatly. A section over its completion has equal pullbacks to the two projections out of the tensor square by monomorphy. Effective fpqc descent of morphisms (stacks:023Q) gives a section over V. It automatically extends any given generic lift, by monomorphy again. Stacks:0208 gives properness and stacks:04XV makes f a closed immersion. The defining ideal is locally nilpotent by surjectivity and local Noetherianity. Conversely a map from a domain annihilates this ideal, so every valuation test lifts. A reduced S annihilates the ideal already. An isomorphism plainly passes both tests.
 \end{proof}
 
 \noindent
@@ -2068,19 +2023,11 @@ another indication that we have the right definition.
 \begin{reference}
 \cite[Expos\'e 190, n\textsuperscript{o} 3, p. 308]{FGA}.
 \end{reference}
-Let $f : X \to Y$ be a morphism of schemes of finite type over
-$\mathbf{C}$. Then $f$ is \'etale if and only if the associated morphism
-$$
-f^{an} : X^{an} \longrightarrow Y^{an}
-$$
-of complex analytic spaces is a local isomorphism.
+For a morphism f:X\ensuremath{\to}Y of finite-type complex schemes, f is étale if and only if the analytification near each point is an isomorphism onto an analytic open neighbourhood in Y\ensuremath{^{an}}. The analytic spaces retain the nilpotents in their structure sheaves.
 \end{lemma}
 
 \begin{proof}
-This is the local analytic criterion for \'etaleness; see
-\cite[Expos\'e XII]{SGA1}. It can also be proved from the structure theorem
-for \'etale morphisms and the compatibility of analytification with completed
-local rings.
+FGA 190 A.3, p. 308, states the comparison. SGA 1 XII, Proposition 3.1(iii) and Remark 3.3(a), proves it locally even for locally finite-type schemes: comparison of the two completed local-ring maps detects flatness and unramifiedness at complex points. The étale locus is open and the closed points detect its complement. In analytic local coordinates the étale condition is precisely the analytic implicit-function criterion, giving the local isomorphisms.
 \end{proof}
 
 

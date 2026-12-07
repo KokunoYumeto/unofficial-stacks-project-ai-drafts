@@ -1,0 +1,1410 @@
+% AI-written extension chapter of the AI-integrated Stacks edition, assembled by script
+% (stacks_format_library/extensions_cut/integrate_cut_all.py, Claude Opus 5.5 at effort max, 7 December 2026)
+% from the integration INTEGRATE_STACKS_ALGEBRAIC_GEOMETRY_ALL of GPT-6 Astra (OpenAI), ChatGPT Pro mode
+% (5-7 December 2026). Original text and proofs: CC0-1.0. The Stacks project's own text is neither modified nor
+% copied here. Provenance, literature and checks: RECORDS.jsonl beside this file.
+
+\input{preamble}
+
+\begin{document}
+
+\title{Additions to Simplicial Spaces}
+
+\maketitle
+
+\phantomsection
+\label{section-phantom}
+
+\tableofcontents
+
+\section{Introduction}
+\label{section-introduction}
+
+\noindent
+This chapter is a suggested addition beside Chapter~\ref{spaces-simplicial-section-phantom}. It holds 39 results of this project's AI research runs. An integration by GPT-6 Astra (OpenAI), ChatGPT Pro mode, read all of this project's algebraic geometry on 5--7 December 2026: the results library, the index of results, the Grothendieck-series and tome runs and this edition's additions. It merged repeats, placed each result beside the section of the Stacks project it extends, wrote its statement in the Stacks project's conventions, credited each result that the literature states to the earliest work it found, at the place, and completed proofs that had gaps; the gaps it could not close are marked as open points. After each result: where it is from, its relation to the Stacks project, and the check the integration made. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
+
+\noindent
+A section of a torsor identifies the torsor locally with its group. For a flat relative group scheme over a locally ringed topos and a torsor admitting sections on an epimorphic cover, the action nerve is the \v{C}ech nerve of the projection. A module with equivariance has an isomorphism on the double fibre product whose two composites agree on the triple product. Pulling it back along a local section recovers the descended module. Flatness gives exact pullback for all modules. In the bounded derived category, a complex on the nerve descends exactly when its transition maps give derived pullback isomorphisms.
+
+\noindent
+The torsor equivalence is Theorem~\ref{theorem-lq1023-q37-thm-4-1} and its bounded derived form is Theorem~\ref{theorem-lq1023-q37-thm-4-2}. They use the augmented descent comparison of BCE-DeligneHodgeIII1974. The diagram calculation Theorem~\ref{theorem-vol-iii-d-schemes-theorem-star} tests the one-sided axiom from Chapter VI of IllusieCC2.
+
+\section{Simplicial sites and topoi}
+\label{section-beside-09wb}
+
+\noindent
+This section stands beside Section~\ref{spaces-simplicial-section-simplicial-sites} of the Stacks project.
+
+\begin{theorem}[Defects of the two induced nerve comparisons in degrees at least two]
+\label{theorem-vol-iii-d-schemes-theorem-star}
+Fix \(d\ge2\) and let \(K=\Delta[d+1]/\operatorname{sk}_{d-1}\Delta[d+1]\) be the pointed simplicial set formed by collapsing the indicated skeleton to \(*\). Let \(C_n\) be the category with objects the elements of \(K_n\), identities and one arrow \(a\to *\) for each \(a\ne *\). Give \(X_n=\operatorname{Fun}(C_n,\mathbf{Set})\) its constant coefficient ring \(R\), with \(R=\mathbf Z\) or any field. Simplicial restrictions of \(C_n\) induce the geometric morphisms between these diagram topoi by precomposition as inverse image. The transition inverse images have exact left adjoints preserving flat modules, and the vertex inverse images preserve injectives. The first base-change axiom for a simplicial pseudocategory holds: the canonical maps \(v_n^*s_*\to d_{n+1,*}e_{n,n+1}^*\) are invertible. Here \(v_i\) takes a vertex, \(e_{ij}\) takes an edge, \(s=v_0,t=v_1\) on edges, and \(d_i\) deletes vertex \(i\).
+
+For the constant module \(L=R\) on \(X_0\), write \(M=t_!s^*L\). In the décalage \(Y_n=X_{n+1}\) with maps preserving the first vertex, let \(q'_n=d_0:Y_n\to X_n\) and \(\pi_n=v_0:Y_n\to X_0\). The levelwise second-total induced-nerve comparison \(d_{0!}\pi_n^*L\to v_0^*M\) evaluates at the word \(x=(1,\ldots,d+1)\) in level \(d\) as addition \(R^2\to R\). The first-total derived image \((\mathbf Lq'_!\pi^*L)_d\) has cohomology the constant diagram \(R\) in degree zero and the diagram \(R_x\) supported at \(x\) in degree \(-d\), with no other cohomology. The augmented first-total bar therefore fails to be acyclic. First-total modules here have transition maps from the inverse image in lower degree to the higher-degree module, and second-total modules use the reverse direction. The second base-change maps \(t^*v_{0*}\to e_{01*}d_0^*\) need not be isomorphisms on set diagrams in this example, and some transitions are not localizations.
+\end{theorem}
+
+\begin{proof}
+For a pointed functor \(f:C\to D\) between the indicated stars, a left Kan extension at \(*\) is evaluation at the source terminal object, while at \(a\ne *\) it is the direct sum over \(f^{-1}(a)\) of the original values. This follows immediately from the terminal or discrete comma categories (E:VOL\_III\_D\_SCHEMES:lemma-derived-stars). Exactness and flatness of diagrams are objectwise, so these functors are exact and preserve flats. Since \(d\ge2\) the vertices and edges are all the basepoint: \(C_0=C_1=\{*\}\). Vertex inverse image is the constant diagram; its left adjoint is evaluation at \(*\), hence is exact and the vertex inverse image preserves injectives. For first base change the requisite right Kan extension of a constant set at \(c\) is its limit over \((c\downarrow d_{n+1})\). This category has the terminal object given by \(*\), so is nonempty and connected. Its constant-set limit is the original set, and the comparison is the identity.
+
+The induced module on the edge level is \(M=R\). A surviving word \(w=(w_0,\ldots,w_n)\) in \(K_n\) admits one prefix for each integer \(0\le a\le w_0\). The Kan extension takes the direct sum of one \(R\) for each prefix, and the map to the constant induced nerve is the sum. The value at the basepoint is just \(R\). At level \(d\) the surviving words are all the \(d\)-faces of \(\Delta[d+1]\). Only \(x\) starts at one; the others start at zero. Thus the second-total comparison at \(x\) is the asserted sum.
+
+By the derived décalage bar formula (E:VOL\_III\_D\_SCHEMES:proposition-derived-decalage), which applies because the \(d_{0!}\) are exact, the first-total derived image is computed by the bar of these prefix labels. At \(x\), restriction along \(\alpha:[i]\to[d]\) has two labels when \(\alpha\) is surjective and one when it is not. Under a further restriction labels are preserved until the word collapses, when the two labels are identified. These are exactly the simplices over \(\alpha\) of \(D=\Delta[d]\amalg_{\partial\Delta[d]}\Delta[d]\). Thus the bar is the nerve-chain complex of the opposite simplex category of \(D\). This category has the homotopy type of the finite poset of nondegenerate faces (with order reversed): assigning a simplex its unique nondegenerate carrier gives a retraction of the inclusion of faces, and the degeneracy maps give a natural comparison with the identity. The realization consists of two closed \(d\)-simplices glued along their common boundary, hence is a \(d\)-sphere. At every other level-\(d\) word and at the basepoint there is just one label over each restriction. The same bar is then the complex of a single simplex and has only its constant degree-zero class. The maps to the basepoint identify degree-zero generators. This gives exactly the two claimed cohomology diagrams for every \(R\) and detects the failed augmentation.
+
+For the second set-theoretic base-change square take a diagram with a two-element set at \(x\) and singleton values elsewhere. Its limit over \(C_d\) has two elements; after precomposition by \(d_0\) its limit has four, since the two lifts of \(x\) can be chosen independently. The comparison is diagonal. Finally the morphism \(X_d\to\mathbf{Set}\) is not a localization. Its set left adjoint sends the terminal object to a singleton, so if it were equivalent to \(\mathbf{Set}/U\to\mathbf{Set}\) then \(U\) would be a singleton. Yet \(X_d\) has \(1+2^{d+2}\) subterminal objects: when the value at \(*\) is a singleton any subset of the \(d+2\) leaves is allowed, and when that value is empty only the empty diagram is allowed.
+\end{proof}
+
+\noindent\textit{Source.} From ``Results library, version 1'', 713.6, theorem-star, source in lib-0713, section 7 and the definition immediately before Theorem D (lines 406–416). Check in the integration: independent re-proof.
+
+\section{Ringed simplicial sites}
+\label{section-beside-0d71}
+
+\noindent
+This section stands beside Section~\ref{spaces-simplicial-section-simplicial-sites-modules} of the Stacks project.
+
+\begin{theorem}[Descent of all modules along a locally split relative torsor]
+\label{theorem-lq1023-q37-thm-4-1}
+Let Y\ensuremath{\to}S be a local morphism of locally ringed topoi, G a flat relative group scheme over S, and f:X\ensuremath{\to}Y a relative geometric left G-torsor. This means (g,x)\ensuremath{\mapsto}(gx,x) identifies G\_Y\ensuremath{\times}\_YX with X\ensuremath{\times}\_YX and f has sections locally for an epimorphic covering of the base topos. Equivariance on modules means an isomorphism from action pullback to projection pullback satisfying the unit and cocycle equations.
+
+Under these hypotheses, \(f\) is flat and \(f^{G*}\) is an exact equivalence. Its quasi-inverse is the invariant direct-image functor \(f^G_*\). Neither the statement nor its proof requires a quasi-coherence hypothesis.
+\end{theorem}
+
+\begin{proof}
+Over a patch with a section \(s:Y\to X\), the map
+
+\[G_Y\longrightarrow X,\qquad g\longmapsto gs\]
+
+is an isomorphism: its inverse is obtained from \(\vartheta^{-1}(x,sf(x))\). Hence \(f\) is locally a base change of the flat morphism \(G\to S\). Flatness is local for restriction to covering objects, so \(f\) is flat.
+
+Let \(p_1,p_2:X\times_YX\to X\) be the first and second projections. Through (4.1), equivariance is exactly an isomorphism
+
+\[\delta:p_1^*M\xrightarrow{\sim}p_2^*M\]
+
+whose pullback to the diagonal is the identity and which satisfies
+
+\[p_{23}^*\delta\circ p_{12}^*\delta=p_{13}^*\delta\]
+
+on \(X\times_YX\times_YX\). This specifies the orientation of the descent datum.
+
+First suppose that \(s\) is global. Set \(E=s^*M\). Pull back \(\delta\) along
+
+\[j=(sf,\mathrm{id}_X):X\longrightarrow X\times_YX.\]
+
+Since \(p_1j=sf\) and \(p_2j=\mathrm{id}_X\), this gives the actual comparison map
+
+\[\theta_M:f^*s^*M\xrightarrow{\sim}M.\qquad(\text{4.2})\]
+
+Pulling the cocycle equation back along
+
+\[X\times_YX\longrightarrow X\times_YX\times_YX,
+\qquad(x_1,x_2)\longmapsto(sf(x_1),x_1,x_2),\]
+
+shows that (4.2) respects descent data. Its pullback along \(s\) is the identity by the diagonal condition. Conversely \(s^*f^*E=E\) because \(fs=\mathrm{id}_Y\). These constructions act on morphisms by pullback and are mutually inverse. Thus descent is an equivalence in a split patch; no exactness of \(s^*\) was assumed.
+
+For the given covering family \(V_i\), construct \(E_i=s_i^*(M|_{X_i})\). On every overlap \(Y/(V_i\times V_j)\), full faithfulness in the split case supplies the unique isomorphism between \(E_i\) and \(E_j\) compatible with their identifications after pullback to \(X\). The uniqueness gives the cocycle on triple overlaps. Modules on a ringed topos satisfy descent for an epimorphic family of objects: this is the sheaf gluing axiom applied to their underlying objects and operations. Thus the \(E_i\), their morphisms, and the comparisons (4.2) glue. This proves the asserted equivalence.
+
+For completeness, its invariant quasi-inverse has a global definition. Put \(h=fb=f\operatorname{pr}\). Define
+
+\[f^G_*M=\operatorname{Eq}\left(
+f_*M\ \substack{\longrightarrow\\[-6pt]\longrightarrow}\ h_*\operatorname{pr}^*M
+\right).
+\qquad(\text{4.3})\]
+
+The first arrow is obtained from the adjunction unit \(M\to\operatorname{pr}_*\operatorname{pr}^*M\). The second is obtained from \(M\to b_*b^*M\), followed by \(h_*m\). Both are morphisms of \(O_Y\)-modules. The unit \(E\to f^G_*f^{G*}E\) is induced by the unit for \(f^*\dashv f_*\), and the counit \(f^{G*}f^G_*M\to M\) is induced by the inclusion of the equalizer into \(f_*M\) followed by the counit for \(f\). In each split patch these are the maps already proved to be isomorphisms. They are therefore isomorphisms globally. Finally, \(f^*\) is exact because \(f\) is flat; an equivalence of abelian categories has an exact quasi-inverse.
+\end{proof}
+
+\noindent\textit{Source.} From ``Q37 — Relative torsors, the universal torsor, and the classifying pullback''. Check in the integration: targeted proof check.
+
+\begin{lemma}[An adapted class for first-total décálage resolutions]
+\label{lemma-lq1023-q39-lem-d-2a}
+Let X be a good one-sided simplicial ringed topos, with cartesian coefficient rings and exact pullbacks, let Y=Dec\ensuremath{_{1}}X, and let q:Y\ensuremath{\to}X forget the first vertex. The first total topos uses transports g*E\_{i\ensuremath{'}}\ensuremath{\to}E\_i; write e\_! for its free-from-levels functor, r for restriction, and T=e\_!r. A bounded-above class is adapted when it resolves every object and sends its acyclic members to acyclic complexes.
+
+Let \(Y=\operatorname{Dec}_1X\), let \(q'=q:Y\to X\) have level morphisms \(q_i=d_{0,i}:X_{i+1}\to X_i\), and let the rings be pulled back from a ring of \(B'X\). Assume \(X\) is good and that each \(q_{i!}\) carries short exact sequences of flat modules to exact sequences. Put
+\[\mathcal A=\operatorname{Mod}(\mathcal O_{\operatorname{Top}Y}),\qquad
+\mathcal B=\operatorname{Mod}(\mathcal O_{\operatorname{Top}X}),\qquad F=q_!:\mathcal A\to\mathcal B.\]
+Write \(R=e_Y^*:\mathcal A\to\prod_i\operatorname{Mod}(\mathcal O_{i+1})\), \(E=e_{Y!}\), and \(T=ER\). Then the full class \(\mathcal P\) of bounded above complexes whose terms have the form \(EP\), with \(P\) levelwise flat, is an adapted computing class for \(LF\). In particular, for \(L\) flat on \(X_0\), the standard augmented complex
+\[S_r=T^{r+1}\pi^*L\longrightarrow\pi^*L,
+\qquad \partial=\sum_{a=0}^r(-1)^aT^a\epsilon T^{r-a},\]
+with \(S_r\) in cohomological degree \(-r\), computes \(Lq'_!\pi^*L\) after applying \(q'_!\).
+\end{lemma}
+
+\begin{proof}
+First-total inverse images along every simplicial operator here are the inverse images of sheaves, because the rings are cartesian. Consequently they are exact and preserve flat modules. The first-total free-from-levels functor is
+\[(EP)_k=\bigoplus_{\beta:[i]\to[k]}Y(\beta)^*P_i.
+\qquad(\text{1})\]
+It is exact, preserves flat modules at every level, and preserves direct sums. The restriction \(R\) is exact and conservative.
+
+We first prove the formula needed to use the hypothesis. For \(N\) in the product of level module categories and \(B\in\mathcal B\), the adjunctions give naturally
+\[\begin{aligned}
+\operatorname{Hom}_{\mathcal B}(FE N,B)
+&=\operatorname{Hom}_{\mathcal A}(E N,q^*B)\\
+&=\prod_i\operatorname{Hom}_{\mathcal O_{i+1}}(N_i,q_i^*B_i)\\
+&=\prod_i\operatorname{Hom}_{\mathcal O_i}(q_{i!}N_i,B_i)\\
+&=\operatorname{Hom}_{\mathcal B}(e_{X!}(q_{i!}N_i)_i,B).
+\end{aligned}\]
+Yoneda therefore identifies these objects and all their maps. In particular
+\[(FE N)_n=\bigoplus_{\alpha:[i]\to[n]}X(\alpha)^*q_{i!}N_i.
+\qquad(\text{2})\]
+For completeness, \(F\) itself is obtained by this formula on \(E N\) and by cokernels of \(E\)-presentations: the counit \(ER A\to A\) is an epimorphism, its identity-arrow summands being identities. The same holds for its kernel. The displayed Hom calculation then proves the left adjunction for the resulting cokernel, independently of the presentation.
+
+Every module of \(\mathcal A\) admits an epimorphism \(EP\to A\) with \(P\) levelwise flat: choose an epimorphism from a sum of free modules on objects onto each level of \(RA\), and compose \(EP\to ERA\to A\). Hence every bounded above complex admits a quasi-isomorphism from a complex in \(\mathcal P\). An explicit downward construction avoids any lifting assumption on the individual modules \(EP\). If the chain map \(P^{>k}\to A^{>k}\) has been constructed, take an epimorphism from a module of the prescribed class onto
+\[U^k=\{(a,p)\in A^k\oplus Z^{k+1}P:\ d_Aa=f^{k+1}p\}.\]
+The two projections define \(f^k\) and \(d_P^k\). Begin with \(P^N\twoheadrightarrow A^N\) above the highest nonzero degree. A cycle \(a\in A^k\) lifts through \((a,0)\); if a cycle \(p\in P^k\) maps to \(d_Aa\), then \((a,p)\in U^{k-1}\) lifts to an element with differential \(p\). Thus the resulting map is a quasi-isomorphism. The argument is a statement about epimorphisms and fiber products and applies to sheaves without assuming epimorphisms are surjective on global sections.
+
+The essential adaptedness assertion is that \(F\) carries every acyclic complex in \(\mathcal P\) to an acyclic complex, with arbitrary differentials. Let \(P^\bullet\) be such a complex, vanishing in degrees \(m>N\), and form
+\[B_{r,m}=T^{r+1}P^m\qquad(r\geq0).\]
+The total degree is \(m-r\), with differential \(d_v+(-1)^m\partial\); only \(0\leq r\leq N-k\) occur in total degree \(k\).
+
+For fixed \(r\), write \(B_{r,\bullet}=E(RT^rP^\bullet)\). By (1), \(RT^rP^\bullet\) is an acyclic bounded above complex of flat modules. Every cycle of a bounded above acyclic complex of flat modules is flat: start at the highest degree and use the short exact sequences \(0\to Z^m\to P^m\to Z^{m+1}\to0\) downwards. Splitting \(RT^rP^\bullet\) into these short exact sequences, the hypothesis on \(q_{i!}\), exactness of \(X(\alpha)^*\), exactness of direct sums, and (2) show that \(FB_{r,\bullet}\) is acyclic. The total complex \(\operatorname{Tot}(FB)\) is therefore acyclic, by the filtration of this double complex; the finite number of summands in each degree makes the usual filtration argument convergent.
+
+For fixed \(m\) choose a presentation of its term as \(P^m=EU_m\); no compatibility of these presentations with \(d_P\) is required. The augmented comonad bar on \(EU_m\) has extra degeneracy
+\[h_r=T^{r+1}E(\eta_{U_m}):T^{r+1}EU_m\longrightarrow T^{r+2}EU_m
+\quad(r\geq-1),\]
+where \(\eta:\mathrm{id}\to RE\) is the unit and at \(r=-1\) the formula is \(E\eta_{U_m}\). Its last face is the identity and all earlier faces commute with it. Thus \(H_r=(-1)^{r+1}h_r\) satisfies \(\partial H+H\partial=\mathrm{id}\) on the augmented chain complex. The additive functor \(F\) preserves this contraction. Consequently \(\operatorname{Tot}(FB)\to FP^\bullet\) is a quasi-isomorphism, again by finite diagonals. Although the chosen contractions need not commute with the arbitrary vertical differentials, the rowwise quasi-isomorphism and the convergent double-complex filtration give this conclusion without such compatibility. Since its source is acyclic, \(FP^\bullet\) is acyclic.
+
+The class \(\mathcal P\) is closed under shifts and mapping cones: in a cone, each term is a finite direct sum of modules \(EP\), and \(EP\oplus EQ=E(P\oplus Q)\) with \(P\oplus Q\) flat. Hence a quasi-isomorphism between objects of \(\mathcal P\) has acyclic cone in \(\mathcal P\), and \(F\) carries it to a quasi-isomorphism. Together with the constructed resolutions, these are the adapted-class conditions of Stacks, Tag 06XN (applied in the opposite orientation for a left derived functor). Therefore \(LF\) exists on \(D^-(\mathcal A)\) and is computed on \(\mathcal P\).
+
+Finally let \(H=\pi^*L\) with \(L\) flat. All levels of \(H\) are flat. By (1), every \(S_r=T^{r+1}H=E(RT^rH)\) belongs to the prescribed class. The augmentation \(S_\bullet\to H\) is a quasi-isomorphism: after \(R\), the extra degeneracy inserting the unit \(\eta\) at the left satisfies \(d_0h=\mathrm{id}\) and \(d_ih=hd_{i-1}\) for \(i>0\), so \(\partial h+h\partial=\mathrm{id}\). Since \(R\) is exact and conservative, the original augmentation is exact. Thus \(S_\bullet\to H\) is a resolution in the adapted class, and \(FS_\bullet\) represents \(LF(H)\).
+\end{proof}
+
+\noindent\textit{Source.} From ``Q39: derived left adjoints and induced nerves beyond the usual hypotheses''. Check in the integration: targeted proof check.
+
+\begin{proposition}[A one-sided pseudo-category with a rank defect in its second-total nerve]
+\label{proposition-lq1023-q39-prop-c-2}
+There is a good pseudo-category over the constant ring \(\mathbf Z\) for which every transition left adjoint is exact and preserves flat modules, but \(\Psi_{\mathbf Z}\) is not an isomorphism. At level \(2\) its source and target are not isomorphic by any module isomorphism.
+
+Construction and proof.
+
+Let
+\[K=\Delta[3]/\operatorname{sk}_1\Delta[3]\]
+as a pointed simplicial set. Explicitly, \(K_n\) has a basepoint \(*\) and one further element for every nondecreasing map \(\varphi:[n]\to[3]\) whose image has at least three elements. A simplicial operator acts by precomposition; if the composite has at most two distinct values, its value is \(*\). In particular \(K_0=K_1=\{*\}\).
+
+Let \(C_n\) be the category whose objects are \(K_n\), with identities and a single morphism \(a\to *\) for each \(a\ne *\), and no other morphisms. Thus \(*\) is terminal. Every pointed map \(K_n\to K_m\) defines a functor \(C_n\to C_m\), so \(C\) is a simplicial category. Define
+\[X_n=\operatorname{Fun}(C_n,\mathbf{Set})=\operatorname{PSh}(C_n^{\mathrm{op}}).\]
+For a simplicial operator, its inverse-image functor is restriction along \(C_n\to C_m\). It preserves all limits and colimits and has both Kan-extension adjoints. Therefore it is the inverse image of an essential geometric morphism, and \(X\) is good. Take the constant ring \(\mathcal O=\mathbf Z\) and \(L=\mathbf Z\) on \(X_0=\mathbf{Set}\). This ring has identity equivariance and belongs to \(B'X\).
+\end{proposition}
+
+\begin{proof}
+Verification of the first pseudo-category condition for every n
+
+Here \(X_0=X_1=\mathbf{Set}\) and \(s=t=\mathrm{id}\). For \(Q\in\mathbf{Set}\) the first base-change map is
+\[\underline Q_{C_n}\longrightarrow
+\operatorname{Ran}_{d_{n+1}:C_{n+1}\to C_n}\underline Q_{C_{n+1}}.\]
+At \(c\in C_n\) the target is the limit of the constant diagram \(Q\) over \((c\downarrow d_{n+1})\). This comma category has terminal object \((*,c\to*)\): every other object admits its unique arrow to it. It is nonempty and connected, so the limit of its constant diagram is \(Q\). The base-change map is the diagonal map to this constant-family limit, hence an isomorphism. This proves the condition for every \(n\geq1\), on all sheaves, not merely modules.
+
+Exactness, flatness, (L), and (H\^{}o)
+
+More generally, for any pointed map of these star categories \(f:C\to D\) and any abelian diagram \(E:C\to\mathbf{Ab}\),
+\[(\operatorname{Lan}_fE)(*)=E(*),\qquad
+(\operatorname{Lan}_fE)(a)=\bigoplus_{x:\ f(x)=a}E(x)\quad(a\ne *).
+\qquad(\text{1})\]
+Indeed \((f\downarrow *)\) is \(C\) and has terminal object \(*\), so its colimit is \(E(*)\). If \(a\ne *\), the only arrow with target \(a\) in \(D\) is its identity; \((f\downarrow a)\) is the discrete fiber of \(f\) over \(a\). Formula (1) proves that every transition left adjoint is exact. Tensor products and exact sequences in \(\operatorname{Mod}(\mathbf Z_{X_n})=\operatorname{Fun}(C_n,\mathbf{Ab})\) are pointwise, so a diagram with flat values is flat. Conversely, tensoring with constant diagrams of an arbitrary short exact sequence of abelian groups shows that a flat diagram has flat values. Thus flatness is exactly pointwise, and (1) also preserves flat modules. In particular all transitions satisfy (F).
+
+The maps \(d_{0,n}\) and all their composites with transition maps satisfy (L), (H), and (H\^{}o); indeed their left adjoints are composites of exact functors (1). This verifies every exactness assumption used in the first-total derived statement, with the stronger property of exactness on all modules.
+
+All levels and the failed base-change map
+
+Since \(s=t=\mathrm{id}\), \(M=\operatorname{ind}(L)=L\) and its action is the identity. Both nerves are the constant diagram \(L\) at every level. For arbitrary \(L\in\mathbf{Ab}\), put \(A_n=d_{0,n!}\underline L_{C_{n+1}}\). Formula (1) gives
+\[A_n(*)=L,\qquad
+A_n(\varphi)=\bigoplus_{a=0}^{\varphi(0)}L
+\quad (\#\operatorname{im}\varphi\geq3).
+\qquad(\text{2})\]
+The summand indexed by \(a\) corresponds to the simplex \((a,\varphi(0),\ldots,\varphi(n))\). These are exactly the simplices with \(d_0\) equal to \(\varphi\). Necessarily \(\varphi(0)\in\{0,1\}\). Every map \(A_n(\varphi)\to A_n(*)\) is the fold map, and so is
+\[\psi_n(\varphi):\bigoplus_{a=0}^{\varphi(0)}L\longrightarrow L.\]
+At \(*\), \(\psi_n\) is the identity. For \(\beta:[m]\to[n]\), if \(\varphi\beta\) remains nonbasepoint then \(b'_\beta\) carries the summand indexed by \(a\) to the summand indexed by the same \(a\); if \(\varphi\beta=*\) it is the fold map. These formulas also explicitly verify (C.2) in the example.
+
+At level 2 there are four nonbasepoint triangles \(012,013,023,123\). The values of \(A_2(\mathbf Z)\) are \(\mathbf Z\) at \(*\) and the first three triangles, and \(\mathbf Z^2\) at \(x=123\). The two lifts of \(x\) are \(1123=s_0x\) and \(0123\). Thus
+\[\psi_2(x):\mathbf Z^2\to\mathbf Z,\qquad (u,v)\longmapsto u+v.\]
+This is the second-square left base-change map at \(s^*L=L\). It is not an isomorphism, and the two level-2 modules cannot be isomorphic by any morphism, since evaluation at \(x\) has different ranks. This disproves (C2).
+
+Nonlocalization transitions
+
+Each face \(X_2\to X_1=\mathbf{Set}\) is essential but is not a localization morphism. Its left adjoint on sheaves carries the terminal object to the terminal set. If it were a slice localization \(\mathbf{Set}/U\to\mathbf{Set}\), then \(U=f_!1=1\) and \(X_2\simeq\mathbf{Set}\). But \(X_2\) has seventeen subterminal objects: either all values are empty, or its value at \(*\) is a singleton and one independently chooses an empty set or a singleton at each of the four triangles. The topos of sets has only two subterminal objects. This proves the claimed nonlocalization property directly.
+\end{proof}
+
+\noindent\textit{Source.} From ``Q39: derived left adjoints and induced nerves beyond the usual hypotheses''. Check in the integration: targeted proof check.
+
+\begin{proposition}[Integral cohomology of the first-total two-simplex defect]
+\label{proposition-lq1023-q39-prop-d-3}
+Let X be a good one-sided simplicial ringed topos, with cartesian coefficient rings and exact pullbacks, let Y=Dec\ensuremath{_{1}}X, and let q:Y\ensuremath{\to}X forget the first vertex. The first total topos uses transports g*E\_{i\ensuremath{'}}\ensuremath{\to}E\_i; write e\_! for its free-from-levels functor, r for restriction, and T=e\_!r. A bounded-above class is adapted when it resolves every object and sends its acyclic members to acyclic complexes.
+
+In the example of Proposition C.2, the augmented first-total standard resolution has nonzero homology in degree \(2\). The module \((Lq'_!\pi^*\mathbf Z)_2\) has cohomology in exactly the two degrees \(0\) and \(-2\) described below. Thus both strengthenings in (D) fail under all their stated hypotheses.
+\end{proposition}
+
+\begin{proof}
+Fix \(n=2\) and evaluate (D.2) at the object \(x=123\in C_2\). For \(\alpha:[i]\to[2]\),
+\[G_{2,\mathbf Z}(\alpha)(x)=
+\begin{cases}
+\mathbf Z^2,&\alpha\text{ is surjective},\\
+\mathbf Z,&\alpha\text{ is not surjective}.
+\end{cases}
+\qquad(\text{1})\]
+Within the first case the maps preserve the two labels; a map to the second case folds them; between single copies they are the identity. Let
+\[S=\Delta[2]\amalg_{\partial\Delta[2]}\Delta[2].\]
+An \(i\)-simplex of \(S\) above \(\alpha:[i]\to[2]\) has two choices exactly when \(\alpha\) is surjective. Thus (1) is \(\mathbf Z[H(-)]\) for the functor \(H:J_2\to\mathbf{Set}\) whose category of elements is \((\Delta/S)^{\mathrm{op}}\). Expanding the simplicial replacement gives a literal chain isomorphism
+\[C_\bullet(J_2,G_{2,\mathbf Z}(-)(x))
+=\mathbf Z[N_\bullet((\Delta/S)^{\mathrm{op}})].
+\qquad(\text{2})\]
+The coefficient attached to the first object of a string is the chosen lift of that first simplex; it determines all the successive lifted simplices, which proves (2) including the zeroth face.
+
+For completeness, the passage from this infinite simplex category to a finite computation can be made explicit. Let \(P\) be the finite poset of nondegenerate faces of \(S\): three vertices, three edges, and two distinct triangles, with the evident containment relations. Every simplex of \(S\) has a unique nondegenerate carrier and a unique surjection onto it. Taking the carrier defines \(p:\Delta/S\to P\), with the inclusion \(j:P\to\Delta/S\), \(pj=\mathrm{id}\) and a natural transformation \(\mathrm{id}\to jp\). In the opposite categories this becomes \(jp\to\mathrm{id}\). For a natural transformation \(\tau:F\to G\), the explicit prism
+\[H_r[x_0\to\cdots\to x_r]
+=\sum_{k=0}^r(-1)^k
+[Fx_0\to\cdots\to Fx_k\xrightarrow{\tau}Gx_k\to\cdots\to Gx_r]\]
+satisfies \(\partial H+H\partial=G_*-F_*\). The two middle faces at each insertion telescope to \(G_*-F_*\); all other faces cancel in pairs with signs \((-1)^{j+k}\) and \((-1)^{j+k-1}\). Hence (2) is chain homotopy equivalent to the nerve chains of \(P^{\mathrm{op}}\).
+
+Passing to normalized chains does not change homology: Stacks Project, Lemma 14.23.6, Tag 019A, splits the degenerate summand, and Lemma 14.23.9, Tag 019C, proves it acyclic. The hypotheses hold because these are simplicial abelian groups. Both statements were checked in the freely accessible online version.
+
+The finite normalized nerve has ranks \(8,18,12\) in degrees \(0,1,2\) and vanishes above degree 2. A finite enumeration of its strict chains gives boundary ranks \(7,11\), with every nonzero Smith invariant equal to 1. It follows that its homology is \(\mathbf Z\) in degrees 0 and 2 and zero otherwise. The included computation can serve as an exhaustive finite certificate of this statement.
+
+Here is an independent integral proof of the same homology, which also identifies its generator. Write \(P=P_0\cup P_1\), where \(P_i\) contains the faces of triangle \(T_i\), and put \(B=P_0\cap P_1\). Every chain in \(P^{\mathrm{op}}\) is in one \(P_i^{\mathrm{op}}\), because it cannot contain both triangles. Consequently their normalized nerve chain complexes fit into a short exact sequence
+\[0\longrightarrow C_\bullet(B^{\mathrm{op}})
+\xrightarrow{\ a\mapsto(a,-a)\ }
+C_\bullet(P_0^{\mathrm{op}})\oplus C_\bullet(P_1^{\mathrm{op}})
+\xrightarrow{\ (a,b)\mapsto a+b\ }
+C_\bullet(P^{\mathrm{op}})\longrightarrow0.
+\qquad(\text{3})\]
+Each \(P_i^{\mathrm{op}}\) has initial object \(T_i\). Prepending this initial object, with coefficient \(+1\), contracts its augmented nerve complex. The nerve of \(B^{\mathrm{op}}\) is the six-edge cycle with vertices the three vertices and three edges of the original triangle. Its differential is the incidence matrix of this cycle: along a spanning path, the five independent edge boundaries generate all vertex differences, and its one remaining edge closes the path. Hence \(H_0(B^{\mathrm{op}})=\mathbf Z\), \(H_1(B^{\mathrm{op}})=\mathbf Z\), and its other homology vanishes. A generator is
+\[c=[e_{01},v_1]-[e_{01},v_0]
+  +[e_{12},v_2]-[e_{12},v_1]
+  -[e_{02},v_2]+[e_{02},v_0].
+\qquad(\text{4})\]
+The map on \(H_0\) in (3) is \(1\mapsto(1,-1)\). The long exact sequence of (3) therefore gives \(H_2(P^{\mathrm{op}})=\mathbf Z\), \(H_1(P^{\mathrm{op}})=0\), \(H_0(P^{\mathrm{op}})=\mathbf Z\), and no higher homology.
+
+To fix the generator and every orientation, for an unordered pair \(\{i,j\}\) write \(e_{ij}=e_{ji}\). With \(\operatorname{sgn}(\rho)=(-1)^{\#\{i<j:\rho(i)>\rho(j)\}}\), define
+\[z=\sum_{\rho\in\mathfrak S_3}\operatorname{sgn}(\rho)
+\bigl([T_0,e_{\rho(0)\rho(1)},v_{\rho(0)}]
+      -[T_1,e_{\rho(0)\rho(1)},v_{\rho(0)}]\bigr).
+\qquad(\text{5})\]
+Put \(U_i=\sum_{\rho\in\mathfrak S_3}\operatorname{sgn}(\rho)[T_i,e_{\rho(0)\rho(1)},v_{\rho(0)}]\). Then \(U_i\) is the negative of \(T_i\) prepended to \(c\), so \(\partial U_i=-c\), while \(z=U_0-U_1\). Therefore \(\partial z=0\). With the exact-sequence convention in (3), lift \(z\) to \((U_0,-U_1)\); its boundary is \((-c,c)\), so the connecting map sends \(z\) to \(-c\). It follows that \(z\) is an integral generator. The certificate checks this same cycle, all boundary entries, and the unimodular reductions of both matrices.
+
+One can also obtain the same calculation from the two-triangle chain complex
+\[0\longrightarrow\mathbf Z\{\tau_0,\tau_1\}
+\xrightarrow{\partial_2}
+\mathbf Z\{e_{01},e_{02},e_{12}\}
+\xrightarrow{\partial_1}
+\mathbf Z\{v_0,v_1,v_2\}\longrightarrow0,\]
+where
+\[\partial_2\tau_0=\partial_2\tau_1=e_{12}-e_{02}+e_{01},
+\qquad \partial_1e_{ij}=v_j-v_i.\]
+Its matrices, in the displayed orders, are
+\[\partial_1=\begin{pmatrix}-1&-1&0\\1&0&-1\\0&1&1\end{pmatrix},
+\qquad
+\partial_2=\begin{pmatrix}1&1\\-1&-1\\1&1\end{pmatrix}.\]
+The degree-2 generator is \(\tau_0-\tau_1\). The finite-poset calculation is the subdivision version of these matrices.
+
+Consequently
+\[H_r((q'_!S_\bullet)_2(x))=
+\begin{cases}\mathbf Z,&r=0,2,\\0,&\text{otherwise},\end{cases}\]
+and the degree-0 augmentation is the usual augmentation to \(\mathbf Z\). Thus the augmented complex is not even acyclic, and cannot be homotopy equivalent to zero. Since \(L=\mathbf Z\) is flat and every \(d_{0!}\) is exact, (D.4) applies and yields
+\[\mathcal H^{-2}(Lq'_!\pi^*\mathbf Z)_2(x)=\mathbf Z,
+\qquad
+\mathcal H^0(Lq'_!\pi^*\mathbf Z)_2(x)=\mathbf Z.\]
+The nerve of \(\operatorname{ind}\mathbf Z\) is concentrated in cohomological degree 0. This disproves both the homotopy assertion and the derived assertion in (D), while the underived assertion remains true by (D.3).
+
+At each of the other four objects \(*,012,013,023\) of \(C_2\), every value of the diagram \(G_{2,\mathbf Z}(-)\) is \(\mathbf Z\), and every map is the identity. For a nonsurjective simplex its value is at \(*\); for a surjective simplex above one of those three triangles, its first value is \(0\), so (X.2) gives one copy. The category \(J_2\) has initial object \(\mathrm{id}_{[2]}\), and prepending it contracts its constant-coefficient augmented nerve. Thus the full level-\(2\) result is
+\[\mathcal H^0((Lq'_!\pi^*\mathbf Z)_2)=\underline{\mathbf Z}_{C_2},\]
+\[\mathcal H^{-2}((Lq'_!\pi^*\mathbf Z)_2)(c)=
+\begin{cases}\mathbf Z,&c=123,\\0,&c\in\{*,012,013,023\},\end{cases}
+\qquad
+\mathcal H^k((Lq'_!\pi^*\mathbf Z)_2)=0\quad(k\ne0,-2).
+\qquad(\text{6})\]
+The only potentially nonzero outgoing map of the degree-\(-2\) module is \(123\to *\), and it is zero. This describes the higher cohomology as an actual module on \(X_2\), not only as an evaluated group.
+\end{proof}
+
+\noindent\textit{Source.} From ``Q39: derived left adjoints and induced nerves beyond the usual hypotheses''. Check in the integration: targeted proof check.
+
+\begin{theorem}[Restricted second base change and the exact first-total obstruction]
+\label{theorem-lq1023-q39-thm-r-1}
+Let X be a good one-sided simplicial ringed topos, with cartesian coefficient rings and exact pullbacks, let Y=Dec\ensuremath{_{1}}X, and let q:Y\ensuremath{\to}X forget the first vertex. The first total topos uses transports g*E\_{i\ensuremath{'}}\ensuremath{\to}E\_i; write e\_! for its free-from-levels functor, r for restriction, and T=e\_!r. A bounded-above class is adapted when it resolves every object and sends its acyclic members to acyclic complexes. For a fixed level-zero module L, the second-total nerve comparison is invertible if and only if the second-square left base-change transformation is invertible in every degree on s*L. For the first-total comparison let \ensuremath{\theta} be the canonical map from the actual coefficient diagram G on the level comma category to the final-vertex coefficient diagram F\ensuremath{\circ}inf, and let T\_{n,L} be the homological mapping cone of the induced chain map of their bars. The levelwise homotopy comparison is a homotopy equivalence if and only if every such cone is contractible. Under the flatness and left-adjoint exactness hypotheses of the derived décálage theorem, the derived comparison is an isomorphism if and only if all cones are acyclic. The restricted base-change condition is sufficient for both criteria.
+\end{theorem}
+
+\begin{proof}
+For a specified \(L\), the exact additional condition for (C2) is
+\[(\mathrm{BC}_L)\qquad
+d_{0,n!}r_{n+1}^*L\longrightarrow r_n^*t_!s^*L
+\text{ is an isomorphism for every }n\geq0.\]
+This tests the second-square left base-change map only on \(s^*L\), not on all modules on \(X_1\). Under \((\mathrm{BC}_L)\), equation (C.2) upgrades to the second-total nerve isomorphism, and (D.1) is an isomorphism of diagrams. Formula (D.2), followed by the explicit signed contraction constructed below, proves the homotopy assertion. Under the flatness and exactness hypotheses of (D.4), it proves the derived assertion. For a theorem uniform in \(L\), impose \((\mathrm{BC}_L)\) for every \(\mathcal O_0\)-module \(L\); this is necessary and sufficient for the uniform second-total assertion. Two-sidedness implies it, but asks for additional base-change tests on all objects of \(X_1\).
+
+Proposition R.2 below proves that even the condition uniform over all modules of the constant nonzero ring \(\mathbf Z\) is strictly weaker than two-sidedness.
+
+Here is a fully signed contraction for the bar complex used in this replacement. Put \(J=J_n\), \(p=\inf:J\to[n]\), and let \(j:[n]\to J\) send \(k\) to the suffix inclusion \([n-k]\hookrightarrow[n]\). Then \(pj=\mathrm{id}\) and factorization of a simplex through its suffix gives a natural transformation \(\tau:jp\to\mathrm{id}_J\) with \(p\tau=\mathrm{id}\). Let \(P:C(J,Fp)\to C([n],F)\) and \(J_*:C([n],F)\to C(J,Fp)\) be the maps on bars. The coefficient version of the prism above inserts \(\tau\) with the same sign \((-1)^k\) and leaves the coefficient unchanged, because \(p\tau=\mathrm{id}\). It satisfies \(\partial H+H\partial=\mathrm{id}-J_*P\). On \(C([n],F)\) define
+\[k_r(x;j_0\to\cdots\to j_r)=(-1)^{r+1}(x;j_0\to\cdots\to j_r\to n),\]
+and let \(s:F(n)\to C_0([n],F)\) be the inclusion at \(n\). Direct cancellation of faces gives \(\partial k+k\partial=\mathrm{id}-s\epsilon\), where \(\epsilon(x;j)=F(j\leq n)x\). Thus \(K_r=H_r+J_*k_rP\) for \(r\geq0\), together with \(K_{-1}=J_*s\), contracts the augmented complex \(C(J,Fp)\to F(n)\): \(\partial K+K\partial=\mathrm{id}\) in every degree including degree \(-1\).
+
+There is an even sharper, fully computable obstruction for the two first-total conclusions. Form the chain map
+\[C_\bullet(\theta_{n,L}):C_\bullet(J_n,G_{n,L})\longrightarrow
+C_\bullet(J_n,F_{n,L}\inf)\]
+and its homological cone \(T_{n,L}\), with
+\[(T_{n,L})_r=C_r(J_n,F_{n,L}\inf)\oplus C_{r-1}(J_n,G_{n,L}),\]
+\[\partial(y,x)=(\partial y+C(\theta)x,-\partial x).\]
+The target bar complex is homotopy equivalent to \(F_{n,L}(n)\) by the explicit \(\inf\) contraction. Therefore the first-total augmentation is a homotopy equivalence at every level if and only if every \(T_{n,L}\) is contractible. Under the assumptions ensuring (D.4), the derived comparison is an isomorphism if and only if every \(T_{n,L}\) is acyclic. This is a necessary-and-sufficient test in terms of the actual left-base-change diagrams; \((\mathrm{BC}_L)\) makes those cones contractible immediately. It separates the chain-level obstruction from the underived colimit, which is always correct.
+For clarity, the augmentation factors as \(\epsilon\,C(\theta)\), and \(\epsilon\) is a chain homotopy equivalence by the displayed contraction. The two-out-of-three property for homotopy equivalences and the elementary mapping-cone criterion give the asserted equivalence with contractibility. One direction of that criterion is visible from a contraction of \(\operatorname{Cone}(f)\): its block from \(B_r\) to \(A_r\) is a chain map \(g\), and the two diagonal block equations give homotopies \(fg\simeq\mathrm{id}_B\) and \(gf\simeq\mathrm{id}_A\). Conversely, the cone of a chain homotopy equivalence is homotopy equivalent to the cone of an identity, hence contractible. For the sufficient condition used here no abstract criterion is needed: if \(f=C(\theta)\) is a chain isomorphism, then
+\[h_r(y,x)=(0,f^{-1}y)\]
+on its cone satisfies \(\partial h+h\partial=\mathrm{id}\) by substitution into the stated differential. For the derived criterion the same argument uses quasi-isomorphisms, whose cones are acyclic; exact conservative evaluation on total modules makes that levelwise test necessary and sufficient for an isomorphism in the derived category. The homotopy criterion throughout is for the levelwise homotopy equivalence asked in (D); no global chain contraction in the category of total modules is inferred from evaluation.
+\end{proof}
+
+\noindent\textit{Source.} From ``Q39: derived left adjoints and induced nerves beyond the usual hypotheses''. Check in the integration: targeted proof check.
+
+\begin{lemma}[Exactness and full faithfulness of both abelian nerves]
+\label{lemma-vol-iii-d-schemes-papers-lemma-exact-nerves}
+Let \(X_\bullet\) be a one-sided pseudo-category of Grothendieck topoi with cartesian ring objects \(R_n\), so simplicial inverse images identify the rings. Write \(\mathcal A_n=\operatorname{Mod}(X_n,R_n)\) and \(X(\alpha):X_n\to X_m\) for an ordinal map \(\alpha:[m]\to[n]\). Let \(v_i:X_n\to X_0\) select vertex \(i\), let \(s=v_0,t=v_1:X_1\to X_0\), and let \(\sigma:X_0\to X_1\) be the identity degeneracy. Let \(\mathcal A\) be the category of equivariant modules: an underlying \(M\in\mathcal A_0\) has \(a^M:s^*M\to t^*M\) with unit and cocycle identities \(a^M_{ii}=1\) and \(a^M_{jk}a^M_{ij}=a^M_{ik}\) on simplices; \(U:\mathcal A\to\mathcal A_0\) forgets the action. The one-sided base-change axiom used here is that \(v_n^*s_*\to d_{n+1*}e_{n,n+1}^*\) is invertible, where \(d_{n+1}\) deletes the last vertex and \(e_{ij}\) selects an edge. Let \(\mathcal B\) be the category of total modules with transitions \(X(\alpha)^*K_m\to K_n\), and \(\mathcal B^{\mathrm o}\) the opposite-transition total category with transitions \(K_n\to X(\alpha)^*K_m\), satisfying identity and composition compatibilities. Their equivariant nerves are \((NM)_n=v_n^*UM\) and \((N^{\mathrm o}M)_n=v_0^*UM\), with transitions induced by the endpoint actions. The category \(\mathcal A\) is abelian, and \(U\) is exact and conservative.
+It creates coproducts and filtered colimits, which are exact.
+For the two total categories just defined, \(N\) and \(N^{\mathrm o}\)
+are exact, fully faithful and preserve coproducts.
+\end{lemma}
+
+\begin{proof}
+Compute a kernel or cokernel after forgetting and give it the induced action using exactness of both endpoint pullbacks. Its action identities follow from the universal properties, and an inverse to an equivariant isomorphism of underlying modules is equivariant. Form sums and filtered colimits on underlying modules since pullback preserves them; exactness follows levelwise. A map of ordinary nerves is forced at each level by its final-vertex transition to be the pullback of its level-zero component. The other vertex in degree one says that this component commutes with the action, which implies compatibility with every edge by the cocycle. The reversed nerve has the same proof with the first vertex determining its components. Both nerves are exact and preserve sums by their levelwise formulas.
+\end{proof}
+
+\noindent\textit{Source.} Stated in Luc Illusie, \emph{Complexe cotangent et déformations II} (1972), VI \S{}\S{}8.1.4–8.1.7, especially Proposition 8.1.6, pp. 88–90. From ``Equivariant derived Hom and the cohomology of nonflat group schemes, after Illusie''. Check in the integration: independent re-proof.
+
+\begin{lemma}[Injectives for an equivariant diagram and its final vertices]
+\label{lemma-vol-iii-d-schemes-papers-lemma-injectives}
+Let \(X_\bullet\) be a one-sided pseudo-category of Grothendieck topoi with cartesian ring objects \(R_n\), so simplicial inverse images identify the rings. Write \(\mathcal A_n=\operatorname{Mod}(X_n,R_n)\) and \(X(\alpha):X_n\to X_m\) for an ordinal map \(\alpha:[m]\to[n]\). Let \(v_i:X_n\to X_0\) select vertex \(i\), let \(s=v_0,t=v_1:X_1\to X_0\), and let \(\sigma:X_0\to X_1\) be the identity degeneracy. Let \(\mathcal A\) be the category of equivariant modules: an underlying \(M\in\mathcal A_0\) has \(a^M:s^*M\to t^*M\) with unit and cocycle identities \(a^M_{ii}=1\) and \(a^M_{jk}a^M_{ij}=a^M_{ik}\) on simplices; \(U:\mathcal A\to\mathcal A_0\) forgets the action. The one-sided base-change axiom used here is that \(v_n^*s_*\to d_{n+1*}e_{n,n+1}^*\) is invertible, where \(d_{n+1}\) deletes the last vertex and \(e_{ij}\) selects an edge. Goodness means that the simplicial transition inverse images have left adjoints; on modules these are denoted by an exclamation mark. Condition (I) means that every last-vertex inverse image \(v_n^*:\mathcal A_0\to\mathcal A_n\), \(n\ge1\), preserves injective modules. Let \(Q\) be the right adjoint of \(U\), with \(UQJ=s_*t^*J\). Every \(M\in\mathcal A\) embeds in \(QJ\) for an injective \(J\in\mathcal A_0\);
+\(QJ\) is injective. Every injective \(I\in\mathcal A\) is a summand of
+such a \(QJ\). Under {(I)}, \(UI\) and all \(v_n^*UI\) are
+injective. For good \(X\), {(I)} is equivalent to exactness
+of \(v_{n!}\) for each \(n\geq1\).
+\end{lemma}
+
+\begin{proof}
+Embed \(UM\) in an injective \(J\). Transpose to \(M\to QJ\); evaluation at the identity edge factors the original embedding, so the transpose is monic. Exactness of forgetting implies \(QJ\) is injective. Splitting the embedding for injective \(M\) proves the assertion about summands. Under the final-vertex assumption, \(t^*J\) is injective and so is \(s_*t^*J\) because \(s^*\) is exact. Its summand \(UI\) and then its final pullbacks are injective. When left adjoints exist, exactness of a left adjoint implies preservation of injectives on the right; conversely test images of monomorphisms under the left adjoint against all injectives and use its right exactness.
+\end{proof}
+
+\noindent\textit{Source.} Stated in Luc Illusie, \emph{Complexe cotangent et déformations II} (1972), VI \S{}8.2.3, Remark 8.2.6 and Corollary 8.2.7 with its proof, pp. 94–96. From ``Equivariant derived Hom and the cohomology of nonflat group schemes, after Illusie''. Check in the integration: independent re-proof.
+
+\begin{lemma}[Free and cofree extension from a simplicial level]
+\label{lemma-vol-iii-d-schemes-papers-lemma-evaluation-adjoints}
+Let \(X_\bullet\) be a one-sided pseudo-category of Grothendieck topoi with cartesian ring objects \(R_n\), so simplicial inverse images identify the rings. Write \(\mathcal A_n=\operatorname{Mod}(X_n,R_n)\) and \(X(\alpha):X_n\to X_m\) for an ordinal map \(\alpha:[m]\to[n]\). Let \(v_i:X_n\to X_0\) select vertex \(i\), let \(s=v_0,t=v_1:X_1\to X_0\), and let \(\sigma:X_0\to X_1\) be the identity degeneracy. Let \(\mathcal A\) be the category of equivariant modules: an underlying \(M\in\mathcal A_0\) has \(a^M:s^*M\to t^*M\) with unit and cocycle identities \(a^M_{ii}=1\) and \(a^M_{jk}a^M_{ij}=a^M_{ik}\) on simplices; \(U:\mathcal A\to\mathcal A_0\) forgets the action. The one-sided base-change axiom used here is that \(v_n^*s_*\to d_{n+1*}e_{n,n+1}^*\) is invertible, where \(d_{n+1}\) deletes the last vertex and \(e_{ij}\) selects an edge. Let \(\mathcal B\) be the category of total modules with transitions \(X(\alpha)^*K_m\to K_n\), and \(\mathcal B^{\mathrm o}\) the opposite-transition total category with transitions \(K_n\to X(\alpha)^*K_m\), satisfying identity and composition compatibilities. Their equivariant nerves are \((NM)_n=v_n^*UM\) and \((N^{\mathrm o}M)_n=v_0^*UM\), with transitions induced by the endpoint actions. Evaluation \(r_n:\mathcal B\to\mathcal A_n\) has an exact left adjoint and
+therefore preserves injectives. Evaluation
+\(r_n^{\mathrm o}:\mathcal B^{\mathrm o}\to\mathcal A_n\) has the right
+adjoint
+\begin{align}
+ (r_{n!}L)_m&=\bigoplus_{\alpha:[n]\to[m]}X(\alpha)^*L,
+ \\
+ (r_{n*}^{\mathrm o}L)_m&=
+ \prod_{\alpha:[n]\to[m]}X(\alpha)^*L.
+\end{align}
+The latter sends injectives to injectives.
+\end{lemma}
+
+\begin{proof}
+For a map out of the direct-sum formula, its component on the identity summand determines all others by the target transitions. Postcomposition on ordinal maps constructs the required total structure and inverts evaluation at the identity. The summands are exact pullbacks and sums of modules are exact, so this free extension is exact. Dually, in the product formula the component associated with an ordinal map is the corresponding source transition followed by pullback of the prescribed map in level \(n\). The product is finite at each level and inverse images preserve it. Projection to the identity gives the inverse correspondence. Exactness of evaluation makes the cofree extension preserve injectives.
+\end{proof}
+
+\noindent\textit{Source.} From ``Equivariant derived Hom and the cohomology of nonflat group schemes, after Illusie''. Check in the integration: independent re-proof.
+
+\section{Cohomology and augmentations of ringed simplicial sites}
+\label{section-beside-0d9d}
+
+\noindent
+This section stands beside Section~\ref{spaces-simplicial-section-cohomology-augmentation-ringed-simplicial-sites} of the Stacks project.
+
+\begin{theorem}[Bounded derived descent and the quasi-cartesian essential image of a torsor nerve]
+\label{theorem-lq1023-q37-thm-4-2}
+Let Y\ensuremath{\to}S be a local morphism of locally ringed topoi, G a flat relative group scheme over S, and f:X\ensuremath{\to}Y a relative geometric left G-torsor. This means (g,x)\ensuremath{\mapsto}(gx,x) identifies G\_Y\ensuremath{\times}\_YX with X\ensuremath{\times}\_YX and f has sections locally for an epimorphic covering of the base topos. Equivariance on modules means an isomorphism from action pullback to projection pullback satisfying the unit and cocycle equations. Let a:C\_•\ensuremath{\to}Y be the augmented action nerve, identified with the \v{C}ech nerve by successive action on the chosen vertex. A bounded complex on its total ringed topos is quasi-cartesian when derived inverse image along each simplicial transition identifies its level complexes.
+
+The adjunction unit
+
+\[\eta_E:E\longrightarrow Ra_*a^*E\qquad(\text{4.5})\]
+
+is an isomorphism for every \(E\in D^+(O_Y)\). Consequently \(a^*:D^b(O_Y)\to D^b(O_{C_\bullet})\) is fully faithful, and its essential image is exactly the quasi-cartesian bounded complexes.
+\end{theorem}
+
+\begin{proof}
+We first prove (4.5) for a module \(E\). The claim is local for restriction to the objects \(V_i\). Indeed, restriction to a slice is exact, has an exact extension-by-zero left adjoint on modules, and hence preserves injectives. The localization square therefore identifies restriction of the derived direct image with the derived direct image of the restricted diagram. The family of restriction functors for an epimorphic covering is conservative.
+
+Choose a section \(s\) on such a patch. For \(n\ge0\) set
+
+\[h_n:C_n\longrightarrow C_{n+1},\qquad
+(x_0,\ldots,x_n)\longmapsto(s(y),x_0,\ldots,x_n),\]
+
+and set \(h_{-1}=s:Y\to C_0\). With \(d_i\) denoting the faces, the identities are
+
+\[d_0h_n=\mathrm{id},\qquad d_{i+1}h_n=h_{n-1}d_i.\qquad(\text{4.6})\]
+
+We must justify their use on derived cohomology without assuming that \(s\) or \(h_n\) is flat. If \(u:C_m\to C_n\) is any morphism over \(Y\), define
+
+\[Ra_{n*}a_n^*E\longrightarrow Ra_{m*}a_m^*E\qquad(\text{4.7})\]
+
+by applying \(Ra_{n*}\) to the derived adjunction unit
+
+\[a_n^*E\longrightarrow Ru_*Lu^*a_n^*E\]
+
+and then using \(Lu^*a_n^*E\simeq a_m^*E\). The latter identification follows from the composition law for derived inverse images and the flatness of \(a_n\) and \(a_m\). These maps are functorial in \(u\), by the composition law for adjunction units. They induce maps on all cohomology modules and respect (4.6).
+
+The spectral sequence for an augmented simplicial ringed topos is
+
+\[E_1^{p,q}=R^qa_{p*}(a_p^*E)\Longrightarrow R^{p+q}a_*a^*E;\qquad(\text{4.8})\]
+
+this is {[}Stacks, Lemma 85.11.4, Tag 0D7F{]}. Its horizontal differential is \(\partial=\sum_i(-1)^id_i^*\). On the augmented row, the map \(H=h_{p-1}^*\) supplied by (4.7) satisfies
+
+\[H\partial+\partial H=\mathrm{id}.\qquad(\text{4.9})\]
+
+Indeed, the term \(d_0h_p\) gives the identity and the remaining terms cancel in pairs by \(d_{i+1}h_p=h_{p-1}d_i\), with their displayed alternating signs. At augmentation degree \(-1\), the row is \(E\) for \(q=0\) and zero for \(q>0\), because it is the direct image under \(\mathrm{id}_Y\). Thus the \(E_2\) page of the unaugmented spectral sequence is \(E\) in bidegree \((0,0)\) and zero elsewhere. The edge map is the adjunction unit (4.5). This proves the claim for a module, first on every patch and then on \(Y\).
+
+For \(E\in D^+(O_Y)\), apply the same assertion to its cohomology modules and use bounded-below truncations. Since \(a^*\) is exact, for any fixed cohomological degree only a bounded truncation contributes. This is precisely the argument of {[}Stacks, Lemma 21.28.4, Tag 0D7T{]}, and proves (4.5). Derived adjunction now proves full faithfulness; equivalently, apply {[}Stacks, Lemma 21.28.1, Tag 0D7Q{]}.
+
+Every \(a^*E\) is quasi-cartesian by derived inverse-image composition. Conversely, suppose \(K\in D^b(O_{C_\bullet})\) is quasi-cartesian. Face inverse images are exact, so each \(H^r(K)\) has invertible face structure maps. The simplicial identities make the degeneracy structure maps invertible as well: a degeneracy has a face retraction, and its structure map is the inverse after the already invertible face identification. Hence the cohomology modules are cartesian and descend by Theorem 4.1.
+
+Induct on the number of nonzero cohomology modules of \(K\). A single nonzero cohomology module descends by Theorem 4.1 and a shift. For the induction step, the Postnikov triangle expresses \(K\) as an extension of a shorter bounded truncation by its top cohomology module with a shift. Both end terms descend by induction. Their connecting morphism descends uniquely by the full faithfulness already proved. A cone of this descended morphism gives an object whose inverse image is isomorphic to \(K\). This proves the essential-image assertion. It also shows that, in this flat-face situation, quasi-cartesianness is equivalent to cartesianness of the cohomology modules for bounded complexes.
+\end{proof}
+
+\noindent\textit{Source.} From ``Q37 — Relative torsors, the universal torsor, and the classifying pullback''. Check in the integration: targeted proof check.
+
+\section{Cohomology on ringed simplicial sites}
+\label{section-beside-0d7b}
+
+\noindent
+This section stands beside Section~\ref{spaces-simplicial-section-cohomology-simplicial-sites-modules} of the Stacks project.
+
+\begin{lemma}[Coinduction and evaluation on the vertices]
+\label{lemma-oq1022-q28-lem-2-1}
+Let \(X\) be a simplicial ringed topos satisfying the one-sided pseudo-category base-change identity \(X(v_n)^*s_*\simeq d_{n+1*}X(e_{n,n+1})^*\), including the underlying set version. Let \(\mathcal A\) be its equivariant modules, \(U\) the forgetful functor, \(\mathcal A_n\) its level modules, and \(\mathcal B,\mathcal B^{\rm o}\) the total module categories with forward and reverse transitions, respectively. \(N,N^{\rm o}\) use the last and first vertices. Goodness means all inverse images have left adjoints; (I) requires last-vertex pullbacks of injective modules to be injective; (E) requires the module left adjoints to preserve flats and exact sequences of flats.
+
+For \(J\in\mathcal A_0\), put \(UQ=s_*t^*J\). It has a uniquely specified equivariant structure making \(Q=\operatorname{coind}J\) right adjoint to \(U\). Let
+\[\epsilon:s^*UQ\longrightarrow t^*J
+\quad\text{in }\mathcal A_1\]
+be the counit. On \(X_r\) write
+\[\epsilon_{ij}=X(e_{ij})^*\epsilon:
+X(v_i)^*UQ\longrightarrow X(v_j)^*J.\]
+If \(c_{ij}=a^Q_{ij}\), then
+\[\epsilon_{jk}c_{ij}=\epsilon_{ik}
+\qquad(0\le i\le j\le k\le r).                            \qquad(\text{2.1})\]
+The adjunction is
+\[\operatorname{Hom}_{\mathcal A}(M,Q)
+\simeq\operatorname{Hom}_{\mathcal A_0}(UM,J),              \qquad(\text{2.2})\]
+and a map \(u:UM\to J\) corresponds to the map \(UM\to s_*t^*J\) whose \(s^*\dashv s_*\) adjoint is
+\[s^*UM\xrightarrow{a^M}t^*UM\xrightarrow{t^*u}t^*J.        \qquad(\text{2.3})\]
+\end{lemma}
+
+\begin{proof}
+Proof
+
+For \(P\in\mathcal A_n\), (1.3) and adjunction give the bijection
+\[\operatorname{Hom}_{\mathcal A_n}(P,X(v_n)^*UQ)
+\simeq
+\operatorname{Hom}_{\mathcal A_{n+1}}
+       (d_{n+1}^*P,X(v_{n+1})^*J),                       \qquad(\text{2.4})\]
+which sends \(\varphi\) to \(\epsilon_{n,n+1}d_{n+1}^*\varphi\). For \(n=0\), the same formula is the ordinary adjunction \(s^*\dashv s_*\).
+
+Use (2.4) for \(n=1\) and \(P=s^*UQ\) to define
+\(c_{01}:s^*UQ\to t^*UQ\) by
+\[\epsilon_{12}X(e_{01})^*c_{01}=\epsilon_{02}
+\quad\text{on }X_2.\]
+Pulling this equation along every \([2]\to[r]\) gives (2.1).
+For the unit, pull it along \([2]\to[1]\) with values \((0,0,1)\); (2.4) in degree zero shows that the pullback of \(c_{01}\) along the unit is the identity.
+For the cocycle, on \(X_3\),
+\[\epsilon_{23}c_{12}c_{01}
+=\epsilon_{13}c_{01}
+=\epsilon_{03}
+=\epsilon_{23}c_{02}.\]
+The injectivity of the bijection (2.4) in degree two gives \(c_{12}c_{01}=c_{02}\) on \(X_2\).
+
+For \(u:UM\to J\), let \(g:UM\to UQ\) be the adjoint of (2.3). To check that \(g\) is equivariant, compare \(c_{01}s^*g\) and \(t^*g\,a^M\) using (2.4) in degree one. Their composites with evaluation on \(X_2\) are respectively
+\[X(v_2)^*u\,a^M_{02}
+\quad\text{and}\quad
+X(v_2)^*u\,a^M_{12}a^M_{01};\]
+they are equal by (1.1).
+Conversely, for equivariant \(g\), put
+\(u=\rho\,Ug\), where \(\rho:UQ\to J\) is the pullback of \(\epsilon\) along the unit. Pulling (2.1) to repeated endpoints gives
+\(t^*\rho\,c_{01}=\epsilon_{01}\), so equivariance of \(g\) gives (2.3). The unit condition also shows that these constructions are inverse. This proves (2.2).
+
+Apply the one-sided base-change isomorphism to s\_*t\^{}* and take the counit to get an action satisfying \ensuremath{\varepsilon}\_jk c\_ij=\ensuremath{\varepsilon}\_ik. Checking at identity arrows recovers the original adjoint morphism.
+\end{proof}
+
+\noindent\textit{Source.} From ``Failure of induced-nerve formulas and validity of derived Hom comparison''. Check in the integration: targeted proof check.
+
+\begin{lemma}[Last-vertex pullback of injective equivariant modules]
+\label{lemma-oq1022-q28-lem-2-2}
+Let \(X\) be a simplicial ringed topos satisfying the one-sided pseudo-category base-change identity \(X(v_n)^*s_*\simeq d_{n+1*}X(e_{n,n+1})^*\), including the underlying set version. Let \(\mathcal A\) be its equivariant modules, \(U\) the forgetful functor, \(\mathcal A_n\) its level modules, and \(\mathcal B,\mathcal B^{\rm o}\) the total module categories with forward and reverse transitions, respectively. \(N,N^{\rm o}\) use the last and first vertices. Goodness means all inverse images have left adjoints; (I) requires last-vertex pullbacks of injective modules to be injective; (E) requires the module left adjoints to preserve flats and exact sequences of flats.
+
+Assume (I). Every injective \(I\in\mathcal A\) has \(UI\) injective in \(\mathcal A_0\), and
+\[X(v_n)^*UI\text{ is injective in }\mathcal A_n
+\quad(n\ge0).                                           \qquad(\text{2.5})\]
+\end{lemma}
+
+\begin{proof}
+Proof
+
+The exactness of \(U\) and the adjunction (2.2) imply that \(\operatorname{coind}\) preserves injectives. Every \(M\in\mathcal A\) embeds in some \(\operatorname{coind}J\) with \(J\) injective in \(\mathcal A_0\): choose a monomorphism \(UM\to J\) and use (2.2). The underlying composite of the resulting map with \(\rho\) is the chosen monomorphism, so the resulting map is monic. This also proves that \(\mathcal A\) has enough injectives. An injective \(I\) is therefore a summand of such a \(\operatorname{coind}J\).
+
+By (I), \(t^*J\) is injective. The functor \(s_*\) preserves injectives because its left adjoint \(s^*\) is exact. Thus \(U\operatorname{coind}J=s_*t^*J\) is injective, and so is its summand \(UI\). Apply (I) again to obtain (2.5). The adjoint criterion just used follows directly by applying the adjunction to the extension property defining injectivity; see also {[}S, Tag 015Z{]}.
+
+**Remark 2.3.** If \(X\) is good, (I) is equivalent to exactness of the left adjoints \(X(v_n)_!\). Indeed, for a monomorphism \(A\to B\), test whether \(X(v_n)_!A\to X(v_n)_!B\) is monic by applying \(\operatorname{Hom}(-,J)\) for every injective \(J\in\mathcal A_0\) and using adjunction. The reverse implication is the same extension argument. This observation is useful, but the proofs of Q2 and Q3 below do not invoke these left adjoints.
+
+An injective equivariant object splits off its coinduced enlargement; because the right adjoint formulas preserve injectivity with the stated hypotheses, the vertex pullbacks of the summand do also.
+\end{proof}
+
+\noindent\textit{Source.} From ``Failure of induced-nerve formulas and validity of derived Hom comparison''. Check in the integration: targeted proof check.
+
+\begin{theorem}[Contraction of the mixed cochain complex with coinduced coefficients]
+\label{theorem-oq1022-q28-thm-3-1}
+Let \(X\) be a simplicial ringed topos satisfying the one-sided pseudo-category base-change identity \(X(v_n)^*s_*\simeq d_{n+1*}X(e_{n,n+1})^*\), including the underlying set version. Let \(\mathcal A\) be its equivariant modules, \(U\) the forgetful functor, \(\mathcal A_n\) its level modules, and \(\mathcal B,\mathcal B^{\rm o}\) the total module categories with forward and reverse transitions, respectively. \(N,N^{\rm o}\) use the last and first vertices. Goodness means all inverse images have left adjoints; (I) requires last-vertex pullbacks of injective modules to be injective; (E) requires the module left adjoints to preserve flats and exact sequences of flats.
+
+For every \(M\in\mathcal A\) and every \(J\in\mathcal A_0\), the augmented cochain complex
+\[\operatorname{Hom}_{\mathcal A}(M,\operatorname{coind}J)
+\longrightarrow C^0(M,\operatorname{coind}J)
+\longrightarrow C^1(M,\operatorname{coind}J)
+\longrightarrow\cdots                                  \qquad(\text{3.4})\]
+is contractible as a complex of abelian groups. This assertion needs only the one-sided pseudo-category axiom; it needs neither (I), (E), nor goodness.
+\end{theorem}
+
+\begin{proof}
+Proof
+
+Put \(Q=\operatorname{coind}J\) and use the notation of Lemma 2.1. Let \(\Delta_{\mathrm{last}}\) have all objects \([r]\) and only the maps preserving the last vertex. Define a covariant functor
+\[\Psi:\Delta_{\mathrm{last}}\longrightarrow\mathbf{Ab},
+\qquad
+\Psi([r])=
+\operatorname{Hom}_{\mathcal A_r}
+    (X(v_0)^*UM,X(v_r)^*J).\]
+For \(\beta:[r]\to[s]\) with \(\beta(r)=s\), set
+\[\Psi(\beta)(f)=X(\beta)^*f\,a^M_{0,\beta(0)}.
+                                                               \qquad(\text{3.5})\]
+The codomain of this composite is \(X(v_s)^*J\); (1.1) proves the functor law.
+
+The bijections (2.4) give
+\[\beta_n:C^n(M,Q)\xrightarrow{\ \sim\ }\Psi([n+1]),
+\qquad
+\beta_n(\varphi)=\epsilon_{n,n+1}d_{n+1}^*\varphi.          \qquad(\text{3.6})\]
+For \(\alpha:[m]\to[n]\), let \(\alpha^+:[m+1]\to[n+1]\) agree with \(\alpha\) on \([m]\) and send \(m+1\) to \(n+1\). Then
+\[\beta_n C(\alpha)=\Psi(\alpha^+)\beta_m.                  \qquad(\text{3.7})\]
+To verify (3.7), pull (3.2) to \(X_{n+1}\). Its first two factors after evaluation become
+\[\epsilon_{n,n+1}c_{\alpha(m),n}
+=\epsilon_{\alpha(m),n+1}
+=X(\alpha^+)^*\epsilon_{m,m+1}\]
+by (2.1); the remaining factors are the pullback of \(\varphi\) and \(a^M_{0,\alpha(0)}\). Both sides of (3.7) are therefore the same map
+\(X(v_0)^*UM\to X(v_{n+1})^*J\) in \(\mathcal A_{n+1}\).
+
+By (2.3), the augmentation in (3.4), under
+\(\operatorname{Hom}_{\mathcal A}(M,Q)=\Psi([0])\), is
+\(\Psi(\delta^0):\Psi([0])\to\Psi([1])\), where \(\delta^0(0)=1\).
+Thus (3.4) is the augmented décalage of \(\Psi\):
+\[B^{-1}=\Psi([0]),\qquad B^n=\Psi([n+1])\quad(n\ge0).\]
+Its differentials are
+\[D_{-1}=\Psi(\delta^0),\qquad
+D_n=\sum_{i=0}^{n+1}(-1)^i\Psi(\delta^i).\]
+Here \(\delta^i:[n+1]\to[n+2]\) omits \(i\); all these maps preserve the last vertex.
+
+Let \(\sigma^n:[n+1]\to[n]\) identify the last two vertices, and define
+\[h^n=(-1)^n\Psi(\sigma^n):B^n\longrightarrow B^{n-1}
+\quad(n\ge0).                                            \qquad(\text{3.8})\]
+The identities
+\[\sigma^{n+1}\delta^{n+1}=1,\qquad
+\sigma^{n+1}\delta^i=\delta^i\sigma^n\quad(0\le i\le n)\]
+give
+\[\begin{aligned}
+h^{n+1}D_n
+ &=1+\sum_{i=0}^{n}(-1)^{n+1+i}\Psi(\delta^i)\Psi(\sigma^n),\\
+D_{n-1}h^n
+ &=\sum_{i=0}^{n}(-1)^{n+i}\Psi(\delta^i)\Psi(\sigma^n).
+\end{aligned}\]
+The sums cancel, so \(h^{n+1}D_n+D_{n-1}h^n=1\). In degree \(-1\),
+\(h^0D_{-1}=\Psi(\sigma^0\delta^0)=1\).
+Transporting this homotopy through (3.6) proves the theorem.
+
+The homotopy appends a last vertex and then evaluates the coinduced action. Terms away from the last face cancel via the cosimplicial identities; the last face is identity by the counit and unit.
+\end{proof}
+
+\noindent\textit{Source.} From ``Failure of induced-nerve formulas and validity of derived Hom comparison''. Check in the integration: targeted proof check.
+
+\begin{lemma}[The mixed augmentation for injective coefficients]
+\label{lemma-oq1022-q28-cor-3-2}
+Let \(X\) be a simplicial ringed topos satisfying the one-sided pseudo-category base-change identity \(X(v_n)^*s_*\simeq d_{n+1*}X(e_{n,n+1})^*\), including the underlying set version. Let \(\mathcal A\) be its equivariant modules, \(U\) the forgetful functor, \(\mathcal A_n\) its level modules, and \(\mathcal B,\mathcal B^{\rm o}\) the total module categories with forward and reverse transitions, respectively. \(N,N^{\rm o}\) use the last and first vertices. Goodness means all inverse images have left adjoints; (I) requires last-vertex pullbacks of injective modules to be injective; (E) requires the module left adjoints to preserve flats and exact sequences of flats.
+
+For every \(M\in\mathcal A\) and injective \(I\in\mathcal A\), the augmentation
+\[\operatorname{Hom}_{\mathcal A}(M,I)[0]
+\longrightarrow C^\bullet(M,I)                          \qquad(\text{3.9})\]
+is a quasi-isomorphism.
+\end{lemma}
+
+\begin{proof}
+Proof
+
+Write \(I\) as a summand of a coinduced injective by Lemma 2.2's embedding argument, which does not require (I) for the summand assertion. The augmented complex for \(I\) is a summand of (3.4), hence exact. Its degree-zero identification is (3.3).
+
+Every injective splits off a coinduced object. Apply that retraction to the augmented complex and use the explicit contraction in Theorem 3.1.
+\end{proof}
+
+\noindent\textit{Source.} From ``Failure of induced-nerve formulas and validity of derived Hom comparison''. Check in the integration: targeted proof check.
+
+\begin{proposition}[A simplicial resolution of the first nerve]
+\label{proposition-oq1022-q28-prop-4-1}
+Let \(X\) be a simplicial ringed topos satisfying the one-sided pseudo-category base-change identity \(X(v_n)^*s_*\simeq d_{n+1*}X(e_{n,n+1})^*\), including the underlying set version. Let \(\mathcal A\) be its equivariant modules, \(U\) the forgetful functor, \(\mathcal A_n\) its level modules, and \(\mathcal B,\mathcal B^{\rm o}\) the total module categories with forward and reverse transitions, respectively. \(N,N^{\rm o}\) use the last and first vertices. Goodness means all inverse images have left adjoints; (I) requires last-vertex pullbacks of injective modules to be injective; (E) requires the module left adjoints to preserve flats and exact sequences of flats.
+
+For \(M\in\mathcal A\), the objects
+\[P_n(M)=r_{n!}(X(v_0)^*UM)\in\mathcal B
+\quad(n\ge0)                                             \qquad(\text{4.4})\]
+form an augmented simplicial resolution of \(NM\). If (I) holds and \(I\in\mathcal A\) is injective, its terms satisfy
+\[\operatorname{Ext}^k_{\mathcal B}(P_n(M),NI)=0
+\qquad(k>0).                                             \qquad(\text{4.5})\]
+Under the Hom convention (1.6), this resolution identifies
+\(R\operatorname{Hom}_{\mathcal B}(NM,NI)\) with \(C^\bullet(M,I)\), with precisely the differential (3.2).
+\end{proposition}
+
+\begin{proof}
+Proof
+
+At level \(m\), (4.4) is
+\[P_n(M)_m=
+\bigoplus_{0\le j_0\le\cdots\le j_n\le m}M_{j_0}^{(m)}.
+                                                               \qquad(\text{4.6})\]
+The face \(d_i\) deletes \(j_i\); for \(i=0\) it applies
+\(a^M_{j_0j_1}\) to the coefficient, and for \(i>0\) it uses the identity. Degeneracies repeat the selected vertex and use the identity. The augmentation
+\(P_0(M)\to NM\) is \(a^M_{jm}\) on the summand indexed by \(j\) at level \(m\). The simplicial identities and compatibility with the transitions of \(\mathcal B\) follow from (1.1).
+
+For fixed \(m\), let \(s_n\) append \(m\) to a string in (4.6), without changing the coefficient, and let \(s_{-1}\) include \(M_m^{(m)}\) in the summand \((m)\). With
+\[h_n=(-1)^{n+1}s_n\quad(n\ge-1),\qquad
+\partial_n=\sum_{i=0}^{n}(-1)^id_i,\]
+where \(\partial_0\) is the augmentation, the identities
+\(d_{n+1}s_n=1\) and \(d_is_n=s_{n-1}d_i\) for \(i\le n\) give
+\[\partial_{n+1}h_n+h_{n-1}\partial_n=1,\qquad
+\partial_0h_{-1}=1.                                     \qquad(\text{4.7})\]
+For \(n=0\), the latter identities use the specified augmentation. Hence the augmented complex is exact at every level and is a resolution in \(\mathcal B\).
+
+Exact adjunction, (4.1), and Lemma 2.2 give
+\[\operatorname{Ext}_{\mathcal B}^k(P_n(M),NI)
+\simeq
+\operatorname{Ext}_{\mathcal A_n}^k
+       (X(v_0)^*UM,X(v_n)^*UI)=0\quad(k>0).\]
+To justify this derived adjunction directly, apply \(r_n\) to an injective resolution of \(NI\): it stays exact and injective because \(r_{n!}\) is exact.
+
+For the sign in the Hom identification, use the cochain resolution
+\[\widetilde P^{-n}=P_n(M),\qquad
+d_{\widetilde P}^{-n}=(-1)^n\partial_n\quad(n\ge1).         \qquad(\text{4.8})\]
+Changing these degreewise scalar signs does not change its exactness or its augmentation. A degree-\(n\) Hom term from \(\widetilde P^{-n}\) to \(NI\) has differential
+\[-(-1)^n f\,d_{\widetilde P}^{-(n+1)}=f\partial_{n+1}.\]
+Thus it is the alternating coface differential with no additional scalar factor.
+
+By adjunction, its degree-\(n\) term is (3.1). At the first face, the coefficient map in (4.6) supplies the transport of \(M\) along \((0,1)\). At the last face, the transition in \(NI\) supplies the transport of \(I\) along \((n,n+1)\). The other faces are pullbacks. These are exactly (3.2).
+
+Finally, take an injective resolution \(NI\to J^\bullet\) in \(\mathcal B\). The map from \(\operatorname{Hom}(\widetilde P,NI)\) to the double total complex \(\operatorname{Hom}(\widetilde P,J^\bullet)\) is a quasi-isomorphism by (4.5). The map from \(\operatorname{Hom}(NM,J^\bullet)\) to that same total complex, induced by the augmentation, is a quasi-isomorphism because each \(J^q\) is injective and \(\widetilde P\to NM\) is a resolution. The diagonals are finite. This constructs the claimed identification in \(D(\mathbf{Ab})\). The map out of \(\operatorname{Hom}_{\mathcal A}(M,I)\) is the augmentation (3.9), since at level zero it is the underlying map.
+
+The left adjoints to evaluation form the simplicial resolution; after degreewise evaluation an extra degeneracy contracts the augmentation. Apply the adjunction to the last-vertex injectives to identify termwise higher Ext with zero.
+\end{proof}
+
+\noindent\textit{Source.} From ``Failure of induced-nerve formulas and validity of derived Hom comparison''. Check in the integration: targeted proof check.
+
+\begin{proposition}[An injective resolution of the second nerve]
+\label{proposition-oq1022-q28-prop-4-2}
+Let \(X\) be a simplicial ringed topos satisfying the one-sided pseudo-category base-change identity \(X(v_n)^*s_*\simeq d_{n+1*}X(e_{n,n+1})^*\), including the underlying set version. Let \(\mathcal A\) be its equivariant modules, \(U\) the forgetful functor, \(\mathcal A_n\) its level modules, and \(\mathcal B,\mathcal B^{\rm o}\) the total module categories with forward and reverse transitions, respectively. \(N,N^{\rm o}\) use the last and first vertices. Goodness means all inverse images have left adjoints; (I) requires last-vertex pullbacks of injective modules to be injective; (E) requires the module left adjoints to preserve flats and exact sequences of flats.
+
+Assume (I). For injective \(I\in\mathcal A\), put
+\[R^n(I)=r_{n*}^{\mathrm o}(X(v_n)^*UI)\in\mathcal B^{\mathrm o}
+\quad(n\ge0).                                             \qquad(\text{4.9})\]
+There is an injective resolution \(N^{\mathrm o}I\to R^\bullet(I)\), and applying
+\(\operatorname{Hom}_{\mathcal B^{\mathrm o}}(N^{\mathrm o}M,-)\) gives exactly \(C^\bullet(M,I)\).
+\end{proposition}
+
+\begin{proof}
+Proof
+
+Every term (4.9) is injective by (4.2) and Lemma 2.2. At level \(m\),
+\[R^n(I)_m=
+\prod_{0\le j_0\le\cdots\le j_n\le m}I_{j_n}^{(m)}.        \qquad(\text{4.10})\]
+On a component \((j_0,\ldots,j_{n+1})\), the coface \(d^i\) for \(i\le n\) takes the component obtained by deleting \(j_i\). The last coface takes the component \((j_0,\ldots,j_n)\) and applies \(a^I_{j_nj_{n+1}}\). Codegeneracies take components with a repeated vertex. The augmentation \(N^{\mathrm o}I\to R^0(I)\) has components \(a^I_{0j}\). Equations (1.1) verify that these are maps in \(\mathcal B^{\mathrm o}\) satisfying the cosimplicial identities.
+
+For fixed \(m\), let \(h^0:R^0(I)_m\to I_0^{(m)}\) be projection at \(j=0\). For \(n\ge1\), the component of
+\(h^n:R^n(I)_m\to R^{n-1}(I)_m\) at \((j_0,\ldots,j_{n-1})\) is the old component at \((0,j_0,\ldots,j_{n-1})\). There is no sign multiplying \(h^n\). Deleting the newly prepended zero gives the identity, and the other face terms cancel in pairs. Therefore, with \(d^n=\sum_{i=0}^{n+1}(-1)^id^i\),
+\[h^{n+1}d^n+d^{n-1}h^n=1,\qquad h^0d^{-1}=1.              \qquad(\text{4.11})\]
+For example, in degree zero the two contributions at component \(j\) are
+\(c_j-a^I_{0j}c_0\) and \(a^I_{0j}c_0\). This proves levelwise exactness and hence proves that (4.9) is an injective resolution.
+
+The adjunction (4.3) identifies its Hom term with (3.1). Explicitly, \(\varphi\in C^n(M,I)\) gives the component
+\[M_0^{(m)}
+\xrightarrow{a^M_{0,\alpha(0)}}M_{\alpha(0)}^{(m)}
+\xrightarrow{X(\alpha)^*\varphi}I_{\alpha(n)}^{(m)}
+\quad\bigl(\alpha:[n]\to[m]\bigr).                        \qquad(\text{4.12})\]
+Evaluating a coface of (4.12) at the identity simplex of \([n+1]\) gives
+\[\varphi\longmapsto
+(NI)_{\delta^i}\,X(\delta^i)^*\varphi\,
+(N^{\mathrm o}M)_{\delta^i}.\]
+This is (3.2), including the first and last endpoint transports. The alternating signs are the signs in \(d^n\). The augmentation also agrees with (3.9).
+
+The second nerve uses right adjoints to evaluation of injectives. Right adjunction makes them injective because evaluation is exact; the augmented cosimplicial resolution is exact after each evaluation.
+\end{proof}
+
+\noindent\textit{Source.} From ``Failure of induced-nerve formulas and validity of derived Hom comparison''. Check in the integration: targeted proof check.
+
+\begin{lemma}[Ext acyclicity of both equivariant nerves]
+\label{lemma-oq1022-q28-cor-4-3}
+Let \(X\) be a simplicial ringed topos satisfying the one-sided pseudo-category base-change identity \(X(v_n)^*s_*\simeq d_{n+1*}X(e_{n,n+1})^*\), including the underlying set version. Let \(\mathcal A\) be its equivariant modules, \(U\) the forgetful functor, \(\mathcal A_n\) its level modules, and \(\mathcal B,\mathcal B^{\rm o}\) the total module categories with forward and reverse transitions, respectively. \(N,N^{\rm o}\) use the last and first vertices. Goodness means all inverse images have left adjoints; (I) requires last-vertex pullbacks of injective modules to be injective; (E) requires the module left adjoints to preserve flats and exact sequences of flats.
+
+Assume that \(X\) is good and satisfies (I). For every \(M\in\mathcal A\), every injective \(I\in\mathcal A\), and every \(k>0\),
+\[\operatorname{Ext}_{\mathcal B}^k(NM,NI)=0,\qquad
+\operatorname{Ext}_{\mathcal B^{\mathrm o}}^k
+            (N^{\mathrm o}M,N^{\mathrm o}I)=0.             \qquad(\text{4.13})\]
+In particular these vanishings hold for \(I=\operatorname{coind}J\) with \(J\) injective in \(\mathcal A_0\), exactly as requested in Q2.
+\end{lemma}
+
+\begin{proof}
+Proof
+
+Propositions 4.1 and 4.2 identify both derived Hom complexes with \(C^\bullet(M,I)\). Corollary 3.2 identifies its cohomology with \(\operatorname{Hom}_{\mathcal A}(M,I)\) in degree zero and zero in positive degrees.
+
+Both resolutions compute the same mixed contraction when the target is injective. This kills positive Ext in the two different total categories, despite their opposite transition directions.
+\end{proof}
+
+\noindent\textit{Source.} From ``Failure of induced-nerve formulas and validity of derived Hom comparison''. Check in the integration: targeted proof check.
+
+\begin{theorem}[The mixed derived Hom comparison for good pseudo-categories]
+\label{theorem-oq1022-q28-thm-5-1}
+Let \(X\) be a simplicial ringed topos satisfying the one-sided pseudo-category base-change identity \(X(v_n)^*s_*\simeq d_{n+1*}X(e_{n,n+1})^*\), including the underlying set version. Let \(\mathcal A\) be its equivariant modules, \(U\) the forgetful functor, \(\mathcal A_n\) its level modules, and \(\mathcal B,\mathcal B^{\rm o}\) the total module categories with forward and reverse transitions, respectively. \(N,N^{\rm o}\) use the last and first vertices. Goodness means all inverse images have left adjoints; (I) requires last-vertex pullbacks of injective modules to be injective; (E) requires the module left adjoints to preserve flats and exact sequences of flats. \[K^a=\operatorname{Hom}_{\mathcal A}^a(E^\bullet,I^\bullet),\]
+and
+\[G^{a,n}=
+\prod_{q-p=a}
+\operatorname{Hom}_{\mathcal A_n}
+   (X(v_0)^*UE^p,X(v_n)^*UI^q).                          \qquad(\text{5.3})\] The mixed comparison is induced by the equivariant augmentation to the derived limit of this cosimplicial Hom.
+
+For a good pseudo-category satisfying (I), the map (5.4) is an isomorphism for every \(E\in D^-(\mathcal A)\) and \(F\in D^+(\mathcal A)\).
+\end{theorem}
+
+\begin{proof}
+Proof
+
+For fixed internal degree \(a\), Corollary 3.2 makes the augmented row
+\[K^a\longrightarrow G^{a,0}\longrightarrow G^{a,1}
+\longrightarrow\cdots\]
+exact: it is a finite product of the corresponding rows for \(M=E^p\) and \(I=I^q\).
+If \(E^p=0\) for \(p>p_0\) and \(I^q=0\) for \(q<q_0\), then \(a\ge q_0-p_0\) in (5.3). Each internal product and each total diagonal is finite. Filtering the total complex by internal degree first computes the cohomology of these cosimplicial rows. The resulting spectral sequence has only the row of \(K^\bullet\), with its differential (1.6). It converges because both indices are bounded below after shifting \(a\).
+Hence the actual augmentation \(\kappa\) is a quasi-isomorphism. Neither (E) nor two-sidedness has occurred.
+
+The product totalization of the mixed nerve complex computes the derived limit. For a bounded-above first and bounded-below injective second argument there are only finitely many terms on the relevant diagonals; the coinduced contraction on each row yields the comparison.
+\end{proof}
+
+\noindent\textit{Source.} From ``Failure of induced-nerve formulas and validity of derived Hom comparison''. Check in the integration: targeted proof check.
+
+\begin{lemma}[Derived full faithfulness from acyclicity on injectives]
+\label{lemma-oq1022-q28-lem-6-1}
+Suppose \(\Phi:\mathcal A\to\mathcal D\) is exact and fully faithful, both categories have enough injectives, and
+\[\operatorname{Ext}_{\mathcal D}^{k}(\Phi M,\Phi I)=0
+\quad(k>0)\]
+for every \(M\in\mathcal A\) and injective \(I\in\mathcal A\).
+Then (6.1) is an isomorphism for \(E\in D^-(\mathcal A)\), \(F\in D^+(\mathcal A)\).
+\end{lemma}
+
+\begin{proof}
+Proof
+
+The first arrow in (6.1) is an isomorphism of complexes by full faithfulness. Let \(C\) be the cone of \(\Phi I^\bullet\to J^\bullet\). It is bounded below and exact, and every \(C^q=\Phi I^{q+1}\oplus J^q\) is \(\operatorname{Hom}_{\mathcal D}(\Phi M,-)\)-acyclic for every \(M\).
+Writing \(Z^q=\ker(C^q\to C^{q+1})\), the exact sequences
+\[0\longrightarrow Z^q\longrightarrow C^q\longrightarrow Z^{q+1}
+\longrightarrow0\]
+and induction from the zero terms in sufficiently small degrees show
+\(\operatorname{Ext}^{k}_{\mathcal D}(\Phi M,Z^q)=0\) for all \(k>0\). The same sequences then remain exact after \(\operatorname{Hom}_{\mathcal D}(\Phi M,-)\).
+Thus \(\operatorname{Hom}_{\mathcal D}(\Phi E^p,C^\bullet)\) is exact for every \(p\). Its double total complex is exact, since \(E\) is bounded above, \(C\) is bounded below, and the diagonals are finite. This is exactly the cone of the second arrow in (6.1).
+
+Resolve the bounded-below target by injectives and compare first on modules. Filter both bounded complexes by degrees and use the assumed acyclicity and full faithfulness; the bounds give the stated convergence.
+\end{proof}
+
+\noindent\textit{Source.} From ``Failure of induced-nerve formulas and validity of derived Hom comparison''. Check in the integration: targeted proof check.
+
+\begin{theorem}[Both equivariant nerves compute derived Hom]
+\label{theorem-oq1022-q28-thm-6-2}
+Let \(X\) be a simplicial ringed topos satisfying the one-sided pseudo-category base-change identity \(X(v_n)^*s_*\simeq d_{n+1*}X(e_{n,n+1})^*\), including the underlying set version. Let \(\mathcal A\) be its equivariant modules, \(U\) the forgetful functor, \(\mathcal A_n\) its level modules, and \(\mathcal B,\mathcal B^{\rm o}\) the total module categories with forward and reverse transitions, respectively. \(N,N^{\rm o}\) use the last and first vertices. Goodness means all inverse images have left adjoints; (I) requires last-vertex pullbacks of injective modules to be injective; (E) requires the module left adjoints to preserve flats and exact sequences of flats.
+
+Let \(X\) be a good pseudo-category satisfying (I). For every \(E\in D^-(BX)\) and \(F\in D^+(BX)\), both maps
+\[R\operatorname{Hom}_{BX}(E,F)
+\xrightarrow{\chi_N}
+R\operatorname{Hom}_{\operatorname{Top}X}(NE,NF)\]
+and
+\[R\operatorname{Hom}_{BX}(E,F)
+\xrightarrow{\chi_{N^{\mathrm o}}}
+R\operatorname{Hom}_{\operatorname{Top}^{\mathrm o}X}
+             (N^{\mathrm o}E,N^{\mathrm o}F)\]
+are isomorphisms in \(D(\mathbf{Ab})\).
+\end{theorem}
+
+\begin{proof}
+Proof
+
+Apply Lemma 6.1 with the vanishings of Corollary 4.3.
+
+Apply the preceding criterion to the exact fully faithful nerves and their Ext-acyclic images of injectives. The one-sided pseudo-category and (I) suffice even though derived induction can fail.
+\end{proof}
+
+\noindent\textit{Source.} From ``Failure of induced-nerve formulas and validity of derived Hom comparison''. Check in the integration: targeted proof check.
+
+\begin{lemma}[Arbitrary first arguments and bounded-below second arguments]
+\label{lemma-oq1022-q28-cor-6-3}
+Let \(X\) be a simplicial ringed topos satisfying the one-sided pseudo-category base-change identity \(X(v_n)^*s_*\simeq d_{n+1*}X(e_{n,n+1})^*\), including the underlying set version. Let \(\mathcal A\) be its equivariant modules, \(U\) the forgetful functor, \(\mathcal A_n\) its level modules, and \(\mathcal B,\mathcal B^{\rm o}\) the total module categories with forward and reverse transitions, respectively. \(N,N^{\rm o}\) use the last and first vertices. Goodness means all inverse images have left adjoints; (I) requires last-vertex pullbacks of injective modules to be injective; (E) requires the module left adjoints to preserve flats and exact sequences of flats.
+
+Theorems 5.1 and 6.2 remain true for arbitrary \(E\in D(BX)\) and \(F\in D^+(BX)\). For Q3, the unbounded derived limit is understood by the product model (5.2). In particular this proves Q3 even if its omission of a bounded-above condition is read literally.
+\end{lemma}
+
+\begin{proof}
+Proof
+
+For a representative of \(E\), put \(E_N=\tau_{\le N}E\), \(N\ge0\), using the smart truncations. The canonical map
+\[\operatorname{hocolim}_N E_N\longrightarrow E             \qquad(\text{6.2})\]
+is a quasi-isomorphism. Indeed, the telescope is
+\[\operatorname{Cone}\left(
+1-S:\bigoplus_NE_N\longrightarrow\bigoplus_NE_N
+\right);\]
+the kernel of \(1-S\) on the direct sum is zero, and its cokernel is the filtered colimit, which is \(E\) degreewise. Coproducts and filtered colimits in \(\mathcal A\) are exact because they are computed by \(U\) in \(\mathcal A_0\).
+
+Both nerves are exact and preserve coproducts, so they preserve this telescope. A bounded-below injective resolution in each target category computes derived Hom for arbitrary first arguments. Hom takes direct sums in its first argument to products and takes the telescope to the homotopy inverse limit of the Hom complexes. Consequently each of the ordinary comparisons for \(E\) is the homotopy inverse limit of the comparisons for \(E_N\).
+
+For completeness, this also holds for the mixed target. Fix \(I^\bullet\) as above. Its nerves have injective levels, so
+\(\operatorname{Hom}^{!}(N^{\mathrm o}E,NI^\bullet)\) computes mixed derived Hom even for unbounded \(E\), by the same levelwise K-injectivity argument. This contravariant functor takes the telescope to a homotopy inverse limit in complexes of cosimplicial abelian groups. Formula (5.2) commutes with products and with cone triangles: products are exact in \(\mathbf{Ab}\) and in \(\mathcal C\), and the two product indices in \(\operatorname{Hom}(T,G)\) may be interchanged. It therefore commutes with
+\[\operatorname{holim}_N G_N
+=\operatorname{Cone}\left(
+1-S:\prod_NG_N\longrightarrow\prod_NG_N
+\right)[-1].\]
+Thus the mixed comparison for \(E\) is also the homotopy inverse limit of the comparisons for \(E_N\).
+
+All these identifications respect the comparison maps: (6.1) is induced by the nerves, and (5.4) is induced by the natural augmentation \(T\to\underline{\mathbf Z}\). Every comparison for \(E_N\) is an isomorphism by Theorems 5.1 and 6.2, so their homotopy inverse limits are isomorphisms.
+
+To specify the contravariant cone sign explicitly, if a degree-\(r\) element of \(\operatorname{Hom}(\operatorname{Cone}f,I)\) is \((b,a)\), with \(b\in\operatorname{Hom}(B,I)^r\) and \(a\in\operatorname{Hom}(A,I)^{r-1}\), its isomorphism to \(\operatorname{Cone}(\operatorname{Hom}(f,I))[-1]\) is
+\[(b,a)\longmapsto((-1)^{r-1}a,b).\]
+This is a cochain map for the conventions in \S{}1.4.
+
+For a fixed output degree, truncating the first argument sufficiently far above leaves its derived Hom into a fixed bounded-below target unchanged in that degree. Product totalization along nonnegative nerve degrees gives the same stabilization for the mixed comparison.
+\end{proof}
+
+\noindent\textit{Source.} From ``Failure of induced-nerve formulas and validity of derived Hom comparison''. Check in the integration: targeted proof check.
+
+\begin{proposition}[A one-sided simplicial topos satisfying both exactness conditions]
+\label{proposition-oq1022-q28-prop-7-1}
+Let \(X\) be a simplicial ringed topos satisfying the one-sided pseudo-category base-change identity \(X(v_n)^*s_*\simeq d_{n+1*}X(e_{n,n+1})^*\), including the underlying set version. Let \(\mathcal A\) be its equivariant modules, \(U\) the forgetful functor, \(\mathcal A_n\) its level modules, and \(\mathcal B,\mathcal B^{\rm o}\) the total module categories with forward and reverse transitions, respectively. \(N,N^{\rm o}\) use the last and first vertices. Goodness means all inverse images have left adjoints; (I) requires last-vertex pullbacks of injective modules to be injective; (E) requires the module left adjoints to preserve flats and exact sequences of flats. Fix a field \(k\). For \(K=\Delta[3]/\operatorname{sk}_1\Delta[3]\) let \(C_n\) be its set of \(n\)-simplices ordered with basepoint terminal and all remaining elements incomparable. Take \(X_n=\operatorname{Fun}(C_n,\mathbf{Set})\) with constant coefficient ring \(k\), and let the face/degeneracy maps act by restriction.
+
+The simplicial topos just constructed is good and is a one-sided pseudo-category. It satisfies (I) and (E); in fact every module left adjoint \(X(\alpha)_!\) is exact. It is not two-sided.
+\end{proposition}
+
+\begin{proof}
+Proof: all left adjoints and (E)
+
+For any terminal-object-preserving functor \(u:C\to D\) between the above star posets, left Kan extension of a module diagram \(A\) is
+\[(u_!A)(d)=
+\begin{cases}
+\displaystyle\bigoplus_{c:\,u(c)=d}A(c),&d\ne *,\\[3pt]
+A(*),&d=*.
+\end{cases}                                               \qquad(\text{7.4})\]
+For \(d\ne *\), the comma category \((u\downarrow d)\) is the discrete fiber \(u^{-1}(d)\). Its objects cannot include \(*\), because \(u(*)=*\) is not below \(d\). For \(d=*\), the comma category is \(C\) and has terminal object \(*\), so the colimit is \(A(*)\).
+The structure map from a nonterminal \(d\) to \(*\) is the sum of the maps \(A(c)\to A(*)\) over that fiber.
+This proves (7.4), including the diagram's structure maps.
+
+Direct sums of vector spaces and evaluation are exact. Formula (7.4) therefore proves exactness of every module \(u_!\). Every module in (7.3) is flat, since tensor products and exactness are objectwise over the field \(k\). Consequently all \(u_!\) preserve flat objects and exact sequences of flat objects. This proves (E) and, in particular, every exactness requirement on \(d_{0!}\) in Q1.
+
+Proof: (I)
+
+Each vertex functor \(C_n\to C_0\) is the unique functor to a point. Its inverse image is the constant-diagram functor. Its left adjoint is \(\operatorname{colim}_{C_n}\), which is evaluation at the terminal object \(*\) and is exact. Explicitly,
+\[\operatorname{Hom}_{\mathcal A_n}(A,\underline J)
+=\operatorname{Hom}_k(A(*),J).\]
+For injective \(J\) this is exact contravariantly in \(A\). Thus every vertex inverse image preserves injectives, proving (I) for every degree.
+
+Proof: the one-sided pseudo-category axiom
+
+By (7.2), a sheaf on \(X_1\) is a set \(S\), and both relevant vertex/edge inverse images of \(S\) are constant diagrams. At \(c\in C_n\), the right side of the first base-change map is
+\[\bigl(\operatorname{Ran}_{d_{n+1}}\underline S\bigr)(c)
+=\varprojlim_{(c\downarrow d_{n+1})}S.\]
+The comma category has terminal object \((*,c\to *)\) because
+\(d_{n+1}(*)=*\) and every object has its unique arrow to \(*\).
+It is therefore nonempty and connected. The limit of the constant diagram \(S\) is \(S\), via the diagonal bijection. The canonical base-change transformation is exactly this diagonal map: this follows either from its defining counit formula, or from the unit formula for right Kan extension. Hence it is an isomorphism for every \(n\ge1\), on sheaves of sets. The identical calculation also verifies the module base-change map.
+
+Proof: failure of two-sidedness
+
+Put
+\[p=(1,2,3)\in C_2.\]
+There are precisely two objects in the fiber of \(d_0:C_3\to C_2\) over \(p\):
+\[a=(0,1,2,3),\qquad b=(1,1,2,3).                          \qquad(\text{7.5})\]
+Indeed an extension of \((1,2,3)\) by a new first entry must have that entry equal to \(0\) or \(1\).
+
+Define \(V:C_2\to k\text{-}\operatorname{Vect}\) by \(V(p)=k\) and \(V(c)=0\) for every \(c\ne p\), including \(*\). All nonidentity maps are zero. Then
+\[\varprojlim_{C_2}V=k,\qquad
+\varprojlim_{C_3}d_0^*V=k^2.\]
+For \(n=2\), (1.4) is precisely the map between these two limits, since \(X_0=X_1=\mathbf{Set}\). It sends \(x\) to \((x,x)\) and is not invertible.
+To check failure at the level of sheaves of sets as well, put a two-element set at \(p\) and a singleton elsewhere. The same base-change map is the diagonal from that two-element set to its square, so is not bijective. This completes every assertion.
+
+All maps are restrictions between finite pointed-star posets and their left Kan extensions are exact sums with the terminal-object prescription. K\ensuremath{_{0}}=K\ensuremath{_{1}} is a point, so first-vertex base change is one-sided; the required opposite base-change map at the chosen 2-simplex has unequal fibre sizes.
+\end{proof}
+
+\noindent\textit{Source.} From ``Failure of induced-nerve formulas and validity of derived Hom comparison''. Check in the integration: targeted proof check.
+
+\begin{proposition}[Failure of the second-total induction formula]
+\label{proposition-oq1022-q28-prop-8-1}
+Let \(X\) be a simplicial ringed topos satisfying the one-sided pseudo-category base-change identity \(X(v_n)^*s_*\simeq d_{n+1*}X(e_{n,n+1})^*\), including the underlying set version. Let \(\mathcal A\) be its equivariant modules, \(U\) the forgetful functor, \(\mathcal A_n\) its level modules, and \(\mathcal B,\mathcal B^{\rm o}\) the total module categories with forward and reverse transitions, respectively. \(N,N^{\rm o}\) use the last and first vertices. Goodness means all inverse images have left adjoints; (I) requires last-vertex pullbacks of injective modules to be injective; (E) requires the module left adjoints to preserve flats and exact sequences of flats. Fix a field \(k\). For \(K=\Delta[3]/\operatorname{sk}_1\Delta[3]\) let \(C_n\) be its set of \(n\)-simplices ordered with basepoint terminal and all remaining elements incomparable. Take \(X_n=\operatorname{Fun}(C_n,\mathbf{Set})\) with constant coefficient ring \(k\), and let the face/degeneracy maps act by restriction.
+
+For the example of \S{}7, the comparison
+\[\theta^{\mathrm o}:
+q'^{\mathrm o}_!\pi^{\mathrm o*}k
+\longrightarrow N^{\mathrm o}(\operatorname{ind}k)
+\quad\text{in }\mathcal B^{\mathrm o},                    \qquad(\text{8.1})\]
+defined as the mate of (7.8), is not an isomorphism. Its source and target are not even abstractly isomorphic.
+\end{proposition}
+
+\begin{proof}
+Proof
+
+The left adjoint on second-total modules is levelwise:
+\[(q'^{\mathrm o}_!H^{\mathrm o})_n=d_{0!}H^{\mathrm o}_n.
+                                                               \qquad(\text{8.2})\]
+To verify (8.2), form its transitions as mates of the transitions of \(H^{\mathrm o}\). A map from the resulting object to \(E\in\mathcal B^{\mathrm o}\) is, by the level adjunction \(d_{0!}\dashv d_0^*\), exactly a compatible family
+\(H^{\mathrm o}_n\to d_0^*E_n\). This is the defining adjunction for \(q'^{\mathrm o}_!\).
+
+By (7.4)--(7.5),
+\[(q'^{\mathrm o}_!H^{\mathrm o})_2(p)=k^2,\qquad
+(N^{\mathrm o}(\operatorname{ind}k))_2(p)=k.\]
+The mate of the identity map (7.8) sends each of the two summands to \(k\) by the identity. Thus (8.1) evaluates to
+\[k^2\longrightarrow k,\qquad (x,y)\longmapsto x+y.          \qquad(\text{8.3})\]
+It is not invertible. The unequal finite dimensions also rule out any isomorphism between the two objects.
+
+At the face (1,2,3) there are two lifts, (0,1,2,3) and (1,1,2,3). Each contributes the identity to the counit, giving the noninvertible fold k\ensuremath{^{2}}\ensuremath{\to}k.
+\end{proof}
+
+\noindent\textit{Source.} From ``Failure of induced-nerve formulas and validity of derived Hom comparison''. Check in the integration: targeted proof check.
+
+\begin{proposition}[Failure in degree minus two of derived first-total induction]
+\label{proposition-oq1022-q28-prop-9-1}
+Let \(X\) be a simplicial ringed topos satisfying the one-sided pseudo-category base-change identity \(X(v_n)^*s_*\simeq d_{n+1*}X(e_{n,n+1})^*\), including the underlying set version. Let \(\mathcal A\) be its equivariant modules, \(U\) the forgetful functor, \(\mathcal A_n\) its level modules, and \(\mathcal B,\mathcal B^{\rm o}\) the total module categories with forward and reverse transitions, respectively. \(N,N^{\rm o}\) use the last and first vertices. Goodness means all inverse images have left adjoints; (I) requires last-vertex pullbacks of injective modules to be injective; (E) requires the module left adjoints to preserve flats and exact sequences of flats. Fix a field \(k\). For \(K=\Delta[3]/\operatorname{sk}_1\Delta[3]\) let \(C_n\) be its set of \(n\)-simplices ordered with basepoint terminal and all remaining elements incomparable. Take \(X_n=\operatorname{Fun}(C_n,\mathbf{Set})\) with constant coefficient ring \(k\), and let the face/degeneracy maps act by restriction.
+
+For the same \(X\) and \(L=k\), the derived comparison
+\[\theta:Lq'_!\pi^*k\longrightarrow N(\operatorname{ind}k)
+\quad\text{in }D^-(\mathcal B),                            \qquad(\text{9.1})\]
+defined by the derived adjoint of (7.7), is not an isomorphism. More precisely,
+\[\left(\mathcal H^r(Lq'_!\pi^*k)\right)_2(p)
+\simeq
+\begin{cases}
+k,&r=0,-2,\\
+0,&r\ne0,-2.
+\end{cases}                                               \qquad(\text{9.2})\]
+The target of (9.1) is concentrated in degree zero. In particular, the nonzero group in degree \(-2\) disproves the identity in Q1 despite flatness of \(L\) and exactness of every \(d_{0!}\).
+\end{proposition}
+
+\begin{proof}
+Proof
+
+We first justify the derived-functor computation and then reduce it to a six-by-six matrix.
+
+9.1. A resolution that really computes \(Lq'_!\)
+
+For either first total category, let \(e^*\) denote restriction to the family of all levels, and let \(e_!\) be its left adjoint. For a family \(B=(B_i)\),
+\[(e_!B)_n
+=\bigoplus_{\alpha:[i]\to[n]}X(\alpha)^*B_i.               \qquad(\text{9.3})\]
+Both \(e^*\) and \(e_!\) are exact, and \(e^*\) is conservative.
+Each level category (7.3) has enough projectives: sums of the covariant representables tensored with vector spaces supply projective generators. Its product over all levels also has enough projectives. Since \(e^*\) is exact, \(e_!\) takes projectives to projectives. The counit \(e_!e^*A\to A\) is an epimorphism, because its evaluation at any level contains the identity summand. It follows that the first total categories themselves have enough projectives.
+
+Distinguish the two instances of \(e_!\) by subscripts \(Y\) and \(X\). Adjunction gives
+\[q'_!e_{Y!}B
+\simeq e_{X!}(d_{0!}B_i)_i.                              \qquad(\text{9.4})\]
+Indeed, maps from either side to \(E\in\mathcal B\) identify with
+\(\prod_i\operatorname{Hom}_{\mathcal A_{i+1}}(B_i,d_0^*E_i)\).
+The right side of (9.4) is exact in \(B\), by (7.4) and (9.3). Apply \(e_{Y!}\) to a projective resolution of \(B\). It remains a projective resolution, and applying \(q'_!\) leaves it exact. Thus every \(e_{Y!}B\) is \(q'_!\)-acyclic.
+
+Let \(\mathsf T=e_{Y!}e_Y^*\), with counit \(\varepsilon\) and comultiplication from the adjunction. The standard augmented simplicial resolution of \(H=\pi^*k\) is
+\[S_r=\mathsf T^{r+1}H\longrightarrow H,\qquad
+d_i=\mathsf T^i\varepsilon\,\mathsf T^{r-i}
+\quad(0\le i\le r).                                      \qquad(\text{9.5})\]
+Its boundary is \(\partial_r=\sum_{i=0}^r(-1)^id_i\).
+After \(e_Y^*\), the extra degeneracy is the unit
+\[e_Y^*S_r\longrightarrow e_Y^*e_{Y!}e_Y^*S_r
+=e_Y^*S_{r+1}.\]
+It satisfies \(d_0s=1\) and \(d_is=sd_{i-1}\) for \(i>0\), including the augmentation. Consequently \(\partial s+s\partial=1\), with **no scalar sign multiplying this prepended-unit degeneracy**. The augmented complex (9.5) is therefore exact. All its terms are \(q'_!\)-acyclic by (9.4).
+
+It follows that \(q'_!S_\bullet\), with \(S_r\) placed in cohomological degree \(-r\) and differential \(\partial_r\), represents \(Lq'_!H\). One can verify this last acyclic-resolution assertion by replacing the resolution by projective resolutions of its terms and taking the double total complex; one filtration uses exactness of (9.5), and the other uses their just-proved \(q'_!\)-acyclicity. The double homological degrees are nonnegative, so each total diagonal is finite.
+
+9.2. The diagram whose homotopy colimit is evaluated
+
+Put
+\[\mathcal J=(\Delta/[2])^{\mathrm{op}}.\]
+An object is a map \(\alpha:[i]\to[2]\). A morphism
+\(\alpha\to\alpha'\) is a map \(\gamma:[i']\to[i]\) with
+\(\alpha'=\alpha\gamma\). Define
+\[D(\alpha)=\bigl(d_{0!}\underline k\bigr)(u_\alpha(p))
+\quad\text{in }k\text{-}\operatorname{Vect}.               \qquad(\text{9.6})\]
+Here \(d_0:C_{i+1}\to C_i\) and \(\underline k\) is the constant diagram on \(C_{i+1}\).
+
+For the specified morphism \(\gamma\), the cartesian identity for the constant diagram \(H\) and the left mate of its pullback square give
+\[d_{0!}H_i\longrightarrow X(\gamma)^*d_{0!}H_{i'}.\]
+Applying \(X(\alpha)^*\) and evaluating at \(p\) gives
+\(D(\alpha)\to D(\alpha\gamma)\). These mates compose because their adjunct maps are composites of the corresponding units; hence this defines a covariant functor \(D:\mathcal J\to k\text{-}\operatorname{Vect}\). We do not assert that these mates are invertible.
+
+Expanding (9.3) in (9.5), then using (9.4), shows that the evaluation of \(q'_!S_\bullet\) at \((2,p)\) is the simplicial replacement
+\[C_r(\mathcal J,D)=
+\bigoplus_{x_0\to\cdots\to x_r}D(x_0).                   \qquad(\text{9.7})\]
+In detail, the repeated occurrences of \(e_!\) index composable simplex maps ending at \([2]\). Reading their composites with that last map yields a chain in \((\Delta/[2])^{\mathrm{op}}\); the coefficient is (9.6) at its first object. The first face uses the just-defined mate \(D(x_0\to x_1)\); every other face composes adjacent simplex maps or deletes the final object. Thus the boundary is exactly
+\[\partial=\sum_{j=0}^r(-1)^jd_j,                           \qquad(\text{9.8})\]
+where \(d_0\) applies \(D(x_0\to x_1)\) and the other faces leave the coefficient unchanged. This also checks the orientation of \(\mathcal J\).
+
+If \(\alpha\) hits all three vertices of \([2]\), \(u_\alpha(p)\) is a word with entries \(1,2,3\), beginning with \(1\). It has exactly two first-entry extensions, labeled \(0\) and \(1\). If \(\alpha\) does not hit all three vertices, \(u_\alpha(p)=*\). Formula (7.4) gives
+\[D(\alpha)=
+\begin{cases}
+k^2,&\operatorname{im}\alpha=\{0,1,2\},\\
+k,&\operatorname{im}\alpha\text{ is proper}.
+\end{cases}                                               \qquad(\text{9.9})\]
+For a morphism in \(\mathcal J\), the image can only shrink. The maps are identities if both images are full, with the two extension labels retained, or if both are proper. A map from full to proper image is \((x,y)\mapsto x+y\). To check the last assertion from the mate definition, each extension summand maps to the value of the constant diagram at \(*\) by its structure map, which is the identity. Thus both summands contribute with coefficient \(+1\).
+
+9.3. Reduction to seven faces
+
+Let \(\mathcal P\) be the poset of nonempty subsets of \(\{0,1,2\}\), ordered by reverse inclusion. The image functor
+\[r:\mathcal J\to\mathcal P\]
+has a section \(j:\mathcal P\to\mathcal J\) sending a subset to its increasing inclusion in \([2]\). Factorization of a map through its image gives a natural transformation
+\[\tau:jr\longrightarrow\operatorname{id}_{\mathcal J},
+\qquad rj=1,\quad r\tau=1.                               \qquad(\text{9.10})\]
+The diagram (9.9) is \(D=Fr\), where \(F:\mathcal P\to k\text{-}\operatorname{Vect}\) is \(k^2\) at the full face and \(k\) at the other six faces, with the same folds and identities.
+
+The induced maps on the bar complexes are homotopy inverses. We give the homotopy to ensure that the reduction uses no unproved cofinality assertion. For a chain \(x_0\to\cdots\to x_n\) with its coefficient, identify that coefficient with the one at \(jr(x_0)\) by \(D(\tau_{x_0})=1\) and put
+\[h=\sum_{i=0}^n(-1)^i
+[jr(x_0)\to\cdots\to jr(x_i)
+\xrightarrow{\tau}x_i\to\cdots\to x_n].                  \qquad(\text{9.11})\]
+Naturality of \(\tau\) and the alternating face formula cancel the terms with faces outside the inserted arrow in pairs. The two faces bordering the inserted arrow telescope to the endpoints, giving
+\[\partial h+h\partial=1-j_*r_*.\]
+In degree zero the identity is
+\(\partial[jr(x)\to x]=[x]-[jr(x)]\), which fixes its sign.
+Since \(r_*j_*=1\), (9.11) proves that
+\(C_\bullet(\mathcal J,D)\) and \(C_\bullet(\mathcal P,F)\) are homotopy equivalent.
+
+9.4. The nonzero degree-two homology class
+
+There is a split surjection \(F\to\underline k\), the fold at the full face and the identity elsewhere. A section is \(a\mapsto(0,a)\) at the full face and the identity elsewhere. Thus
+\[F\simeq\underline k\oplus A,
+\qquad
+A(T)=k e,\quad e=(1,-1),\quad
+A(B)=0\text{ for }B\ne T,                                \qquad(\text{9.12})\]
+where \(T=\{0,1,2\}\).
+The category \(\mathcal P\) has initial object \(T\). For constant coefficients, prepending \(T\) to a chain, with no sign, contracts the augmented chain complex to \(k\). Hence the constant summand contributes only \(k\) in degree zero.
+
+We use the following precise normalization fact: for a simplicial object \(V\) in an abelian category, its alternating chain complex splits into its normalized complex and the complex generated by degeneracies; the degenerate complex is acyclic. This is Stacks, Lemmas 14.23.6 and 14.23.9, together with Remark 14.23.7 {[}S, Tag 0194{]}. The hypotheses hold here because (9.7) is a simplicial object of the abelian category \(k\)-Vect, and its degeneracies insert identity arrows. Its quotient by degenerate chains is therefore the complex indexed by strict chains in the poset, with the induced boundary (9.8).
+
+For the coefficient diagram \(A\) in (9.12), this normalized complex is
+\[0\longrightarrow k^6\xrightarrow{\partial_2}k^6
+\xrightarrow{\partial_1}k\longrightarrow0,               \qquad(\text{9.13})\]
+in homological degrees \(2,1,0\). The six degree-one basis elements are
+\([T\to B]\), one for each nonempty proper face. The six degree-two basis elements are
+\([T\to E\to v]\), with \(E\) an edge and \(v\in E\) a vertex. Suppressing the common coefficient \(e\),
+\[\partial_1[T\to B]=-[T],\qquad
+\partial_2[T\to E\to v]=[T\to E]-[T\to v].                \qquad(\text{9.14})\]
+The first face in each case has coefficient zero because the target is a proper face, which explains these signs.
+
+The matrix of \(\partial_2\) is the signed incidence matrix of the connected six-cycle whose vertices are the three edges and three vertices of a triangle. Each column has coordinate sum zero. The columns from any spanning tree are independent: remove a leaf, whose row occurs in just one of those columns, and proceed inductively. Thus \(\partial_2\) has rank five over **every** field, with image the coordinate-sum-zero subspace. Since \(\partial_1\) is minus the coordinate sum and is surjective,
+\[H_0(C_\bullet(\mathcal P,A))=H_1(C_\bullet(\mathcal P,A))=0,
+\qquad
+H_2(C_\bullet(\mathcal P,A))=k.                           \qquad(\text{9.15})\]
+
+For an explicit cycle, abbreviate a face \(\{i,j\}\) to \(ij\) and a vertex \(\{i\}\) to \(i\). Then
+\[\begin{aligned}
+z={}&[T\to12\to2]-[T\to12\to1]\\
+   &-[T\to02\to2]+[T\to02\to0]\\
+   &+[T\to01\to1]-[T\to01\to0],
+\end{aligned}                                             \qquad(\text{9.16})\]
+with coefficient \(e=(1,-1)\) in each term. Substitution in (9.14) gives \(\partial_2z=0\). The vector is nonzero in every characteristic, and there are no strict chains of length three in \(\mathcal P\), so it cannot be a boundary.
+
+Combining the constant summand with (9.15), the homology of (9.7) is \(k\) in degrees \(0\) and \(2\) and zero otherwise. Evaluation at \((2,p)\) is exact, and the chain degree \(r\) in \S{}9.1 was placed in cohomological degree \(-r\). This proves (9.2), and therefore proves Proposition 9.1.
+
+The true left-derived adjoint is computed with the free-evaluation bar resolution. Shrinking to nonempty faces by the image functor has an explicit natural homotopy. The fold summand gives the augmented incidence matrix of a six-cycle, with rank five in every characteristic by a spanning tree. Its primitive cycle produces H\ensuremath{^{-2}}=k.
+\end{proof}
+
+\noindent\textit{Source.} From ``Failure of induced-nerve formulas and validity of derived Hom comparison''. Check in the integration: targeted proof check.
+
+\begin{lemma}[Bounded essential images are detected on cohomology]
+\label{lemma-oq1022-q28-cor-10-1}
+Let \(X\) be a simplicial ringed topos satisfying the one-sided pseudo-category base-change identity \(X(v_n)^*s_*\simeq d_{n+1*}X(e_{n,n+1})^*\), including the underlying set version. Let \(\mathcal A\) be its equivariant modules, \(U\) the forgetful functor, \(\mathcal A_n\) its level modules, and \(\mathcal B,\mathcal B^{\rm o}\) the total module categories with forward and reverse transitions, respectively. \(N,N^{\rm o}\) use the last and first vertices. Goodness means all inverse images have left adjoints; (I) requires last-vertex pullbacks of injective modules to be injective; (E) requires the module left adjoints to preserve flats and exact sequences of flats.
+
+Under the hypotheses of Theorem 6.2, the essential image of
+\[N:D^b(\mathcal A)\longrightarrow D^b(\mathcal B)\]
+consists exactly of the objects whose cohomology modules lie in \(N(\mathcal A)\). The identical assertion holds for \(N^{\mathrm o}\) and \(\mathcal B^{\mathrm o}\).
+\end{lemma}
+
+\begin{proof}
+Proof
+
+Exactness of the nerve proves the forward inclusion. For the converse, induct on the number of nonzero cohomology objects of a bounded complex \(K\). A single cohomology object gives a shifted nerve. For the induction step, let \(b\) be the largest degree with nonzero cohomology. The standard truncation triangle expresses \(K\) as an extension of \(\tau_{\le b-1}K\) by \(\mathcal H^b(K)[-b]\). By induction these outside objects have the form \(NA\) and \(NC\) for \(A,C\in D^b(\mathcal A)\). Theorem 6.2 lifts their connecting morphism \(NC\to NA[1]\) to a unique \(\widetilde\delta:C\to A[1]\). After replacing \(A\) by a bounded-below injective representative, represent this lift by a chain map. In the cone convention of \S{}1.4 take \(E=\operatorname{Cone}(\widetilde\delta)[-1]\), with differential on \(A^r\oplus C^r\)
+\[(a,c)\longmapsto(d_Aa-\widetilde\delta(c),d_Cc).\]
+With the inclusion of \(A\), projection to \(C\), and the positive projection as the last map of the ordinary cone triangle, the resulting triangle is \(A\to E\to C\xrightarrow{\widetilde\delta}A[1]\). To verify the sign, the quasi-isomorphism \(\operatorname{Cone}(A\to E)\to C\) has a chain section \(c\mapsto((0,c),\widetilde\delta(c))\), which represents its inverse in the derived category; projection to \(A[1]\) is therefore \(\widetilde\delta\). Applying the nerve to this triangle gives the truncation triangle of \(K\), so \(E\) is a preimage of \(K\). This proves the assertion for either nerve.
+
+Induct on the number of nonzero cohomology groups using truncation triangles. Derived full faithfulness lifts the connecting maps for two objects already in the essential image; taking the cone reconstructs the next object.
+\end{proof}
+
+\noindent\textit{Source.} From ``Failure of induced-nerve formulas and validity of derived Hom comparison''. Check in the integration: targeted proof check.
+
+\begin{theorem}[Coinduction and the contraction for equivariant Hom]
+\label{theorem-vol-iii-d-schemes-papers-theorem-coinduction}
+Let \(X_\bullet\) be a one-sided pseudo-category of Grothendieck topoi with cartesian ring objects \(R_n\), so simplicial inverse images identify the rings. Write \(\mathcal A_n=\operatorname{Mod}(X_n,R_n)\) and \(X(\alpha):X_n\to X_m\) for an ordinal map \(\alpha:[m]\to[n]\). Let \(v_i:X_n\to X_0\) select vertex \(i\), let \(s=v_0,t=v_1:X_1\to X_0\), and let \(\sigma:X_0\to X_1\) be the identity degeneracy. Let \(\mathcal A\) be the category of equivariant modules: an underlying \(M\in\mathcal A_0\) has \(a^M:s^*M\to t^*M\) with unit and cocycle identities \(a^M_{ii}=1\) and \(a^M_{jk}a^M_{ij}=a^M_{ik}\) on simplices; \(U:\mathcal A\to\mathcal A_0\) forgets the action. The one-sided base-change axiom used here is that \(v_n^*s_*\to d_{n+1*}e_{n,n+1}^*\) is invertible, where \(d_{n+1}\) deletes the last vertex and \(e_{ij}\) selects an edge. Goodness means that the simplicial transition inverse images have left adjoints; on modules these are denoted by an exclamation mark. Condition (I) means that every last-vertex inverse image \(v_n^*:\mathcal A_0\to\mathcal A_n\), \(n\ge1\), preserves injective modules. For equivariant \(M,F\), put \(C^n(M,F)=\operatorname{Hom}_{\mathcal A_n}(v_0^*UM,v_n^*UF)\), with \(C(\alpha)(f)=a^F_{\alpha(m),n}X(\alpha)^*f\,a^M_{0,\alpha(0)}\) for \(\alpha:[m]\to[n]\) and differential the alternating sum of cofaces. Let \(Q\) denote coinduction, with \(UQJ=s_*t^*J\). Goodness and {(I)} are not required for the assertions
+before the paragraph beginning ``Under {(I)}.''
+The forgetful functor \(U:\mathcal A\to\mathcal A_0\) has
+a right adjoint \(Q\) with \(UQJ=s_*t^*J\). If
+\(\epsilon:s^*UQJ\to t^*J\) is the counit and \(c\) is the action on
+\(QJ\), then its pullbacks satisfy
+\begin{equation}
+ \epsilon_{jk}c_{ij}=\epsilon_{ik}\qquad(0\leq i\leq j\leq k).
+\end{equation}
+The adjunction sends \(u:UM\to J\) to the map whose \(s\)-adjoint is
+\(t^*u\,a^M\). Its inverse composes with
+\(\rho=\sigma^*\epsilon:UQJ\to J\).
+
+For every \(M\) and \(J\), the augmented complex
+\[\operatorname{Hom}_{\mathcal A}(M,QJ)\longrightarrow C^0(M,QJ)
+ \longrightarrow C^1(M,QJ)\longrightarrow\cdots\]
+is contractible, with the augmentation term in degree \(-1\).
+The category \(\mathcal A\) has enough injectives; every injective \(I\) is a
+summand of \(QJ\) for an injective \(J\in\mathcal A_0\). Consequently
+\(\operatorname{Hom}_{\mathcal A}(M,I)[0]\to C^\bullet(M,I)\) is a quasi-isomorphism.
+
+Under {(I)}, \(UI\) and every \(v_n^*UI\), including \(n=0\),
+are injective. If \(X\) is good, {(I)} is equivalent to
+exactness of all module left adjoints \(v_{n!}\), \(n\geq1\).
+\end{theorem}
+
+\begin{proof}
+For \(V=s_*t^*J\), the last-edge base-change isomorphism identifies maps \(P\to v_n^*V\) with maps \(d_{n+1}^*P\to v_{n+1}^*J\). Evaluating after one more edge uniquely defines the action \(c\) by \(\epsilon_{jk}c_{ij}=\epsilon_{ik}\) and detects its unit and cocycle. An equivariant map to \(QJ\) restricts at the identity edge to a map to \(J\); the inverse transposes \(t^*u\,a^M\). In the resulting shifted cosimplicial complex the cofaces fix the extra final vertex. Collapsing the last two vertices with sign \((-1)^n\) contracts the augmented complex, since the final composite is identity and earlier cofaces cancel in pairs. Embed \(UM\) into an injective \(J\) and transpose to a monomorphism \(M\to QJ\) using identity-edge evaluation. Exactness of \(U\) makes \(QJ\) injective, and injective \(M\) splits off. If the final pullbacks preserve injectives, \(t^*J\) and \(s_*t^*J\) are injective, as is every summand of the latter. For a left adjoint to a final pullback the preservation condition is equivalent to exactness by testing monomorphisms against injectives.
+\end{proof}
+
+\noindent\textit{Source.} From ``Equivariant derived Hom and the cohomology of nonflat group schemes, after Illusie''. Check in the integration: independent re-proof.
+
+\begin{theorem}[Mixed derived Hom and the unbounded product total]
+\label{theorem-vol-iii-d-schemes-papers-theorem-mixed}
+Let \(X_\bullet\) be a one-sided pseudo-category of Grothendieck topoi with cartesian ring objects \(R_n\), so simplicial inverse images identify the rings. Write \(\mathcal A_n=\operatorname{Mod}(X_n,R_n)\) and \(X(\alpha):X_n\to X_m\) for an ordinal map \(\alpha:[m]\to[n]\). Let \(v_i:X_n\to X_0\) select vertex \(i\), let \(s=v_0,t=v_1:X_1\to X_0\), and let \(\sigma:X_0\to X_1\) be the identity degeneracy. Let \(\mathcal A\) be the category of equivariant modules: an underlying \(M\in\mathcal A_0\) has \(a^M:s^*M\to t^*M\) with unit and cocycle identities \(a^M_{ii}=1\) and \(a^M_{jk}a^M_{ij}=a^M_{ik}\) on simplices; \(U:\mathcal A\to\mathcal A_0\) forgets the action. The one-sided base-change axiom used here is that \(v_n^*s_*\to d_{n+1*}e_{n,n+1}^*\) is invertible, where \(d_{n+1}\) deletes the last vertex and \(e_{ij}\) selects an edge. Goodness means that the simplicial transition inverse images have left adjoints; on modules these are denoted by an exclamation mark. Condition (I) means that every last-vertex inverse image \(v_n^*:\mathcal A_0\to\mathcal A_n\), \(n\ge1\), preserves injective modules. Let \(\mathcal B\) be the category of total modules with transitions \(X(\alpha)^*K_m\to K_n\), and \(\mathcal B^{\mathrm o}\) the opposite-transition total category with transitions \(K_n\to X(\alpha)^*K_m\), satisfying identity and composition compatibilities. Their equivariant nerves are \((NM)_n=v_n^*UM\) and \((N^{\mathrm o}M)_n=v_0^*UM\), with transitions induced by the endpoint actions. For opposite-transition \(A^{\prime}\) and ordinary-transition \(B^{\prime}\), mixed Hom has at level \(n\) the complex \(\operatorname{Hom}^{\bullet}_{\mathcal A_n}(A^{\prime}_n,B^{\prime}_n)\); its cosimplicial maps compose the transition of \(A^{\prime}\), inverse image of Hom, and the transition of \(B^{\prime}\). Its derived functor in the injective second argument is denoted \(\mathbf R\operatorname{Hom}^{!}\) and takes values in \(D(\operatorname{Fun}(\Delta,\mathbf{Ab}))\). Here \(\Delta\) is the category of finite nonempty ordered sets and monotone maps. Assume goodness and condition (I), the canonical
+augmentation is an isomorphism for \(E,F\in D(\mathcal A)\):
+\begin{equation}
+ \kappa:R\operatorname{Hom}_{\mathcal A}(E,F)\xrightarrow{\sim}
+ R\!\varprojlim_{\Delta}\mathbf R\operatorname{Hom}^!(N^{\mathrm o}E,NF).
+\end{equation}
+Here \(\mathbf R\varprojlim\) is the unbounded derived limit of cosimplicial abelian
+groups. For a representative \(E\) and a K-injective
+representative \(I\) of \(F\), put
+\begin{equation}
+ G^{a,n}=\prod_p\operatorname{Hom}_{\mathcal A_n}
+       (v_0^*UE^p,v_n^*UI^{p+a}).
+\end{equation}
+The right side of the displayed comparison is computed by
+\begin{equation}
+ (\operatorname{Tot}_{\Pi}G)^r=\prod_{n\geq0}G^{r-n,n},\qquad
+ d_{\operatorname{Tot}}=d_{\rm int}+(-1)^a\delta\quad\text{on }G^{a,n}.
+\end{equation}
+The map \(\kappa\) places an equivariant Hom family in degree \(n=0\)
+and has zero higher cosimplicial components.
+
+For modules \(M,F\in\mathcal A\) there is a natural convergent first-quadrant
+spectral sequence
+\begin{equation}
+ E_1^{n,q}=\operatorname{Ext}^q_{\mathcal A_n}(v_0^*UM,v_n^*UF)
+ \quad\Longrightarrow\quad\operatorname{Ext}^{n+q}_{\mathcal A}(M,F).
+\end{equation}
+Its first differential is
+\((-1)^q\sum_{i=0}^{n+1}(-1)^i(d^i)_*\), with cofaces induced by
+the mixed transition formula just given and the stated endpoint actions.
+\end{theorem}
+
+\begin{proof}
+Let \(P\) denote induction, left adjoint to forgetting. In simplicial degree \(n\), \(D_n(M)=Pv_{n!}v_0^*UM\) represents the coefficient functor \(F\mapsto C^n(M,F)\). Transpose its cofaces to boundaries and augment to \(M\). Applying Hom into arbitrary \(J\) after forgetting gives the augmented coinduction complex with coefficient \(QJ\). Its contraction by the last degeneracy is natural in both \(M\) and \(J\). Yoneda therefore contracts the forgotten augmented resolution naturally in \(M\). On \(D_n(E^p)\) in total degree \(p-n\) take the direct-sum total with differential \((-1)^n(d_E+\partial)\) and omit the horizontal boundary at \(n=0\). The horizontal contraction, multiplied by \((-1)^{n+1}\), anticommutes with the vertical differential and contracts the augmentation after forgetting. Thus the augmentation to \(E\) is a quasi-isomorphism. Hom into a K-injective \(I\) representing \(F\) turns this sum into the claimed product total; in bidegree \((a,n)\) the coface sign is \((-1)^a\). The final-vertex restrictions of \(I\) remain K-injective by exact left adjoints, giving the mixed model levelwise. The representable resolution of the constant ordinal functor computes the derived limit of that model. The canonical comparison is precomposition with the augmentation. For modules take an ordinary nonnegative injective resolution in the second slot. The finite first-quadrant diagonals converge and internal cohomology gives the stated Ext terms with coface sign \((-1)^q\).
+\end{proof}
+
+\noindent\textit{Source.} Sharpens a result of Luc Illusie, \emph{Complexe cotangent et déformations II} (1972), VI Theorem 8.4.8 and Corollaries 8.4.8.1–2, pp. 113–114. From ``Equivariant derived Hom and the cohomology of nonflat group schemes, after Illusie''. Check in the integration: independent re-proof.
+
+\begin{proposition}[A first-vertex resolution of the ordinary nerve]
+\label{proposition-vol-iii-d-schemes-papers-proposition-first-resolution}
+Let \(X_\bullet\) be a one-sided pseudo-category of Grothendieck topoi with cartesian ring objects \(R_n\), so simplicial inverse images identify the rings. Write \(\mathcal A_n=\operatorname{Mod}(X_n,R_n)\) and \(X(\alpha):X_n\to X_m\) for an ordinal map \(\alpha:[m]\to[n]\). Let \(v_i:X_n\to X_0\) select vertex \(i\), let \(s=v_0,t=v_1:X_1\to X_0\), and let \(\sigma:X_0\to X_1\) be the identity degeneracy. Let \(\mathcal A\) be the category of equivariant modules: an underlying \(M\in\mathcal A_0\) has \(a^M:s^*M\to t^*M\) with unit and cocycle identities \(a^M_{ii}=1\) and \(a^M_{jk}a^M_{ij}=a^M_{ik}\) on simplices; \(U:\mathcal A\to\mathcal A_0\) forgets the action. The one-sided base-change axiom used here is that \(v_n^*s_*\to d_{n+1*}e_{n,n+1}^*\) is invertible, where \(d_{n+1}\) deletes the last vertex and \(e_{ij}\) selects an edge. Goodness means that the simplicial transition inverse images have left adjoints; on modules these are denoted by an exclamation mark. Condition (I) means that every last-vertex inverse image \(v_n^*:\mathcal A_0\to\mathcal A_n\), \(n\ge1\), preserves injective modules. Let \(\mathcal B\) be the category of total modules with transitions \(X(\alpha)^*K_m\to K_n\), and \(\mathcal B^{\mathrm o}\) the opposite-transition total category with transitions \(K_n\to X(\alpha)^*K_m\), satisfying identity and composition compatibilities. Their equivariant nerves are \((NM)_n=v_n^*UM\) and \((N^{\mathrm o}M)_n=v_0^*UM\), with transitions induced by the endpoint actions. For equivariant \(M,F\), put \(C^n(M,F)=\operatorname{Hom}_{\mathcal A_n}(v_0^*UM,v_n^*UF)\), with \(C(\alpha)(f)=a^F_{\alpha(m),n}X(\alpha)^*f\,a^M_{0,\alpha(0)}\) for \(\alpha:[m]\to[n]\) and differential the alternating sum of cofaces. Let \(Q\) denote coinduction, with \(UQJ=s_*t^*J\). Let \(r_{n!}:\mathcal A_n\to\mathcal B\) be the left adjoint of evaluation, with \((r_{n!}L)_m=\bigoplus_{\alpha:[n]\to[m]}X(\alpha)^*L\). For \(M\in\mathcal A\), the objects \(P_n(M)=r_{n!}(v_0^*UM)\) form
+an augmented simplicial resolution of \(NM\). Under
+{(I)}, for an injective \(I\in\mathcal A\) its terms satisfy
+\[\operatorname{Ext}^k_{\mathcal B}(P_n(M),NI)=0\qquad(k>0).\]
+There is a natural identification
+\begin{equation}
+ R\operatorname{Hom}_{\mathcal B}(NM,NI)\simeq C^\bullet(M,I)
+\end{equation}
+which identifies the nerve-induced map from
+\(\operatorname{Hom}_{\mathcal A}(M,I)\) with the augmentation.
+\end{proposition}
+
+\begin{proof}
+At level \(m\) a summand is a nondecreasing string \(j_0,\ldots,j_n\) in \([m]\) with coefficient at \(j_0\). Deletion of its first vertex applies the action to the next; the other faces and repetitions keep the coefficient. The augmentation on a singleton applies the action to \(m\). These are simplicial by the cocycle. Appending \(m\) and multiplying by \((-1)^{n+1}\) contracts the augmented chains, with augmented section the singleton \((m)\). For injective equivariant \(I\), evaluation adjunction sends Ext from the free extension to Ext into the injective \(v_n^*UI\), because the free extension is exact and evaluation preserves injectives. Thus the augmented resolution computes derived Hom, with cochain groups obtained by evaluation and cofaces given by the two endpoint actions. Its comparison of degree zero is forgetting equivariance.
+\end{proof}
+
+\noindent\textit{Source.} From ``Equivariant derived Hom and the cohomology of nonflat group schemes, after Illusie''. Check in the integration: independent re-proof.
+
+\begin{proposition}[A final-vertex injective resolution of the opposite nerve]
+\label{proposition-vol-iii-d-schemes-papers-proposition-second-resolution}
+Let \(X_\bullet\) be a one-sided pseudo-category of Grothendieck topoi with cartesian ring objects \(R_n\), so simplicial inverse images identify the rings. Write \(\mathcal A_n=\operatorname{Mod}(X_n,R_n)\) and \(X(\alpha):X_n\to X_m\) for an ordinal map \(\alpha:[m]\to[n]\). Let \(v_i:X_n\to X_0\) select vertex \(i\), let \(s=v_0,t=v_1:X_1\to X_0\), and let \(\sigma:X_0\to X_1\) be the identity degeneracy. Let \(\mathcal A\) be the category of equivariant modules: an underlying \(M\in\mathcal A_0\) has \(a^M:s^*M\to t^*M\) with unit and cocycle identities \(a^M_{ii}=1\) and \(a^M_{jk}a^M_{ij}=a^M_{ik}\) on simplices; \(U:\mathcal A\to\mathcal A_0\) forgets the action. The one-sided base-change axiom used here is that \(v_n^*s_*\to d_{n+1*}e_{n,n+1}^*\) is invertible, where \(d_{n+1}\) deletes the last vertex and \(e_{ij}\) selects an edge. Goodness means that the simplicial transition inverse images have left adjoints; on modules these are denoted by an exclamation mark. Condition (I) means that every last-vertex inverse image \(v_n^*:\mathcal A_0\to\mathcal A_n\), \(n\ge1\), preserves injective modules. Let \(\mathcal B\) be the category of total modules with transitions \(X(\alpha)^*K_m\to K_n\), and \(\mathcal B^{\mathrm o}\) the opposite-transition total category with transitions \(K_n\to X(\alpha)^*K_m\), satisfying identity and composition compatibilities. Their equivariant nerves are \((NM)_n=v_n^*UM\) and \((N^{\mathrm o}M)_n=v_0^*UM\), with transitions induced by the endpoint actions. For equivariant \(M,F\), put \(C^n(M,F)=\operatorname{Hom}_{\mathcal A_n}(v_0^*UM,v_n^*UF)\), with \(C(\alpha)(f)=a^F_{\alpha(m),n}X(\alpha)^*f\,a^M_{0,\alpha(0)}\) for \(\alpha:[m]\to[n]\) and differential the alternating sum of cofaces. Let \(Q\) denote coinduction, with \(UQJ=s_*t^*J\). Let \(r_{n*}^{\mathrm o}:\mathcal A_n\to\mathcal B^{\mathrm o}\) be the right adjoint of evaluation, with \((r_{n*}^{\mathrm o}L)_m=\prod_{\alpha:[n]\to[m]}X(\alpha)^*L\). Under {(I)}, an injective \(I\in\mathcal A\) has an
+injective resolution
+\[N^{\mathrm o}I\longrightarrow R^\bullet(I),\qquad
+ R^n(I)=r_{n*}^{\mathrm o}(v_n^*UI).\]
+For every \(M\in\mathcal A\), its Hom complex is
+\(C^\bullet(M,I)\), including the augmentation from
+\(\operatorname{Hom}_{\mathcal A}(M,I)\).
+\end{proposition}
+
+\begin{proof}
+At level \(m\) the cofree term in degree \(n\) is the product over nondecreasing strings in \([m]\) of the coefficient at their final vertex. Cofaces omit a vertex, using its action only for the final coface. The augmentation has components \(a^I_{0j}\). The cocycle gives compatibility with the reversed transitions. A homotopy selects the component at the string with a prepended zero, with projection to the zero vertex in degree zero. Deletion of the prepended vertex is identity; other deletions cancel with the corresponding terms in the other composite, including the final action. The terms are injective by evaluation adjunction and last-vertex injectivity. Applying Hom from an opposite nerve gives the mixed coface formulas by the identity-component adjunction.
+\end{proof}
+
+\noindent\textit{Source.} From ``Equivariant derived Hom and the cohomology of nonflat group schemes, after Illusie''. Check in the integration: independent re-proof.
+
+\begin{theorem}[Unbounded derived Hom for the two equivariant nerves]
+\label{theorem-vol-iii-d-schemes-papers-theorem-ordinary}
+Let \(X_\bullet\) be a one-sided pseudo-category of Grothendieck topoi with cartesian ring objects \(R_n\), so simplicial inverse images identify the rings. Write \(\mathcal A_n=\operatorname{Mod}(X_n,R_n)\) and \(X(\alpha):X_n\to X_m\) for an ordinal map \(\alpha:[m]\to[n]\). Let \(v_i:X_n\to X_0\) select vertex \(i\), let \(s=v_0,t=v_1:X_1\to X_0\), and let \(\sigma:X_0\to X_1\) be the identity degeneracy. Let \(\mathcal A\) be the category of equivariant modules: an underlying \(M\in\mathcal A_0\) has \(a^M:s^*M\to t^*M\) with unit and cocycle identities \(a^M_{ii}=1\) and \(a^M_{jk}a^M_{ij}=a^M_{ik}\) on simplices; \(U:\mathcal A\to\mathcal A_0\) forgets the action. The one-sided base-change axiom used here is that \(v_n^*s_*\to d_{n+1*}e_{n,n+1}^*\) is invertible, where \(d_{n+1}\) deletes the last vertex and \(e_{ij}\) selects an edge. Goodness means that the simplicial transition inverse images have left adjoints; on modules these are denoted by an exclamation mark. Condition (I) means that every last-vertex inverse image \(v_n^*:\mathcal A_0\to\mathcal A_n\), \(n\ge1\), preserves injective modules. Let \(\mathcal B\) be the category of total modules with transitions \(X(\alpha)^*K_m\to K_n\), and \(\mathcal B^{\mathrm o}\) the opposite-transition total category with transitions \(K_n\to X(\alpha)^*K_m\), satisfying identity and composition compatibilities. Their equivariant nerves are \((NM)_n=v_n^*UM\) and \((N^{\mathrm o}M)_n=v_0^*UM\), with transitions induced by the endpoint actions. Assume \(X\) is a good one-sided pseudo-category and satisfies
+{(I)}. For \(E,F\in D(\mathcal A)\) the canonical
+maps induced by the exact nerves are isomorphisms:
+\begin{align}
+ R\operatorname{Hom}_{\mathcal A}(E,F)&\xrightarrow{\sim}R\operatorname{Hom}_{\mathcal B}(NE,NF),\\
+ R\operatorname{Hom}_{\mathcal A}(E,F)&\xrightarrow{\sim}
+ R\operatorname{Hom}_{\mathcal B^{\mathrm o}}(N^{\mathrm o}E,N^{\mathrm o}F).
+\end{align}
+For every module \(M\), injective \(I\in\mathcal A\) and \(k>0\), in particular,
+\[\operatorname{Ext}^k_{\mathcal B}(NM,NI)=0,\qquad
+ \operatorname{Ext}^k_{\mathcal B^{\mathrm o}}(N^{\mathrm o}M,N^{\mathrm o}I)=0;\]
+the degree-zero groups are \(\operatorname{Hom}_{\mathcal A}(M,I)\). Both nerves induce
+fully faithful functors on \(D(\mathcal A)\), and hence on its boundedness subcategories.
+\end{theorem}
+
+\begin{proof}
+Represent \(F\) by a K-injective \(I\). The mixed product total with columns \(\operatorname{Hom}^{\bullet}(v_0^*UE,v_n^*UI)\) represents \(\mathbf R\operatorname{Hom}(E,F)\) by the natural contracted induction resolution. For the ordinary nerve resolve \(NE\) by the signed direct-sum total of the free degree-\(n\) extensions of \(v_0^*UE\). At each evaluation, appending the final vertex contracts its augmentation compatibly with the internal differential. Replace \(NI\) by a K-injective \(J\) in the total category. The column maps \(v_n^*UI\to J_n\) are homotopy equivalences between K-injectives, so Hom from arbitrary source terms preserves them. Finite-column truncation followed by the degreewise surjective inverse limit preserves these quasi-isomorphisms of product totals. For the opposite nerve, take the product total of the cofree degree-\(n\) extensions of \(v_n^*UI\). Prepending vertex zero gives a contraction of its augmentation at each evaluation; its sign is \((-1)^q\) in coefficient degree \(q\). Goodness lets transitions preserve these products. The total is K-injective, since Hom from an acyclic complex is a product total of acyclic columns. Its Hom from the opposite nerve is the same mixed total by evaluation adjunction, with the component in bidegree \((n,p)\) multiplied by \((-1)^{np}\) for source degree \(p\). Both Hom comparisons agree with the map into column zero, because each augmentation evaluates there. Taking cohomology gives the asserted Ext and full faithfulness.
+\end{proof}
+
+\noindent\textit{Source.} Sharpens a result of Luc Illusie, \emph{Complexe cotangent et déformations II} (1972), VI Definition 8.2.2 and Theorem 8.4.2, pp. 93, 105–106. From ``Equivariant derived Hom and the cohomology of nonflat group schemes, after Illusie''. Check in the integration: independent re-proof.
+
+\begin{lemma}[Equivariant injectives are Ext-acyclic for both nerves]
+\label{lemma-vol-iii-d-schemes-papers-corollary-ext}
+Let \(X_\bullet\) be a one-sided pseudo-category of Grothendieck topoi with cartesian ring objects \(R_n\), so simplicial inverse images identify the rings. Write \(\mathcal A_n=\operatorname{Mod}(X_n,R_n)\) and \(X(\alpha):X_n\to X_m\) for an ordinal map \(\alpha:[m]\to[n]\). Let \(v_i:X_n\to X_0\) select vertex \(i\), let \(s=v_0,t=v_1:X_1\to X_0\), and let \(\sigma:X_0\to X_1\) be the identity degeneracy. Let \(\mathcal A\) be the category of equivariant modules: an underlying \(M\in\mathcal A_0\) has \(a^M:s^*M\to t^*M\) with unit and cocycle identities \(a^M_{ii}=1\) and \(a^M_{jk}a^M_{ij}=a^M_{ik}\) on simplices; \(U:\mathcal A\to\mathcal A_0\) forgets the action. The one-sided base-change axiom used here is that \(v_n^*s_*\to d_{n+1*}e_{n,n+1}^*\) is invertible, where \(d_{n+1}\) deletes the last vertex and \(e_{ij}\) selects an edge. Goodness means that the simplicial transition inverse images have left adjoints; on modules these are denoted by an exclamation mark. Condition (I) means that every last-vertex inverse image \(v_n^*:\mathcal A_0\to\mathcal A_n\), \(n\ge1\), preserves injective modules. Let \(\mathcal B\) be the category of total modules with transitions \(X(\alpha)^*K_m\to K_n\), and \(\mathcal B^{\mathrm o}\) the opposite-transition total category with transitions \(K_n\to X(\alpha)^*K_m\), satisfying identity and composition compatibilities. Their equivariant nerves are \((NM)_n=v_n^*UM\) and \((N^{\mathrm o}M)_n=v_0^*UM\), with transitions induced by the endpoint actions. Under goodness, the one-sided axiom and {(I)},
+for every \(M\in\mathcal A\), every injective \(I\in\mathcal A\) and \(k>0\),
+\[\operatorname{Ext}^k_{\mathcal B}(NM,NI)=
+ \operatorname{Ext}^k_{\mathcal B^{\mathrm o}}(N^{\mathrm o}M,N^{\mathrm o}I)=0.\]
+For either nerve the degree-zero comparison is the
+fully faithful identification with \(\operatorname{Hom}_{\mathcal A}(M,I)\).
+\end{lemma}
+
+\begin{proof}
+Resolve the ordinary source by free extensions from its first vertices and the opposite target by cofree extensions from its final vertices. Both Hom complexes identify with the cosimplicial mixed Hom complex with injective target coefficient. This coefficient is a summand of a coinduced module; evaluating at an extra final edge contracts its augmented complex. The positive cohomology vanishes. The degree-zero equalizer is precisely equivariant Hom.
+\end{proof}
+
+\noindent\textit{Source.} Stated in Luc Illusie, \emph{Complexe cotangent et déformations II} (1972), VI Theorem 8.4.2 and its proof after Lemma 8.4.3, pp. 106–108, degree-zero source and injective target. From ``Equivariant derived Hom and the cohomology of nonflat group schemes, after Illusie''. Check in the integration: independent re-proof.
+
+\begin{proposition}[Bounded mixed Hom for an equivariant diagram]
+\label{proposition-vol-iii-d-schemes-papers-proposition-mixed-bounded}
+Let \(X_\bullet\) be a one-sided pseudo-category of Grothendieck topoi with cartesian ring objects \(R_n\), so simplicial inverse images identify the rings. Write \(\mathcal A_n=\operatorname{Mod}(X_n,R_n)\) and \(X(\alpha):X_n\to X_m\) for an ordinal map \(\alpha:[m]\to[n]\). Let \(v_i:X_n\to X_0\) select vertex \(i\), let \(s=v_0,t=v_1:X_1\to X_0\), and let \(\sigma:X_0\to X_1\) be the identity degeneracy. Let \(\mathcal A\) be the category of equivariant modules: an underlying \(M\in\mathcal A_0\) has \(a^M:s^*M\to t^*M\) with unit and cocycle identities \(a^M_{ii}=1\) and \(a^M_{jk}a^M_{ij}=a^M_{ik}\) on simplices; \(U:\mathcal A\to\mathcal A_0\) forgets the action. The one-sided base-change axiom used here is that \(v_n^*s_*\to d_{n+1*}e_{n,n+1}^*\) is invertible, where \(d_{n+1}\) deletes the last vertex and \(e_{ij}\) selects an edge. Goodness means that the simplicial transition inverse images have left adjoints; on modules these are denoted by an exclamation mark. Condition (I) means that every last-vertex inverse image \(v_n^*:\mathcal A_0\to\mathcal A_n\), \(n\ge1\), preserves injective modules. Let \(\mathcal B\) be the category of total modules with transitions \(X(\alpha)^*K_m\to K_n\), and \(\mathcal B^{\mathrm o}\) the opposite-transition total category with transitions \(K_n\to X(\alpha)^*K_m\), satisfying identity and composition compatibilities. Their equivariant nerves are \((NM)_n=v_n^*UM\) and \((N^{\mathrm o}M)_n=v_0^*UM\), with transitions induced by the endpoint actions. For opposite-transition \(A^{\prime}\) and ordinary-transition \(B^{\prime}\), mixed Hom has at level \(n\) the complex \(\operatorname{Hom}^{\bullet}_{\mathcal A_n}(A^{\prime}_n,B^{\prime}_n)\); its cosimplicial maps compose the transition of \(A^{\prime}\), inverse image of Hom, and the transition of \(B^{\prime}\). Its derived functor in the injective second argument is denoted \(\mathbf R\operatorname{Hom}^{!}\) and takes values in \(D(\operatorname{Fun}(\Delta,\mathbf{Ab}))\). Here \(\Delta\) is the category of finite nonempty ordered sets and monotone maps. Assume goodness and condition (I). For \(E\in D^-(\mathcal A)\) and \(F\in D^+(\mathcal A)\), the canonical augmentation \(\kappa:\mathbf R\operatorname{Hom}_{\mathcal A}(E,F)\to\mathbf R\!\varprojlim_\Delta\mathbf R\operatorname{Hom}^{!}(N^{\mathrm o}E,NF)\) is an isomorphism; the limit is the derived cosimplicial limit and the augmentation puts the equivariant Hom family in cosimplicial degree zero.
+\end{proposition}
+
+\begin{proof}
+Use a bounded-above representative \(E\) and a bounded-below equivariant injective resolution \(I\). The equivariant Hom complex is the equalizer of the two endpoint cofaces in cosimplicial degree zero. The map to the derived limit places this equalizer in the zeroth column. At each internal degree the horizontal augmented complex is a finite product of acyclic augmented rows with coefficients \(I^q\), since each is a retract of a contractible coinduced row. After a shift the double complex has nonnegative internal and horizontal degrees. Taking horizontal cohomology first gives just the equivariant Hom complex and the finite filtration in each total degree converges. This proves that the specified augmentation is an isomorphism.
+\end{proof}
+
+\noindent\textit{Source.} Stated in Luc Illusie, \emph{Complexe cotangent et déformations II} (1972), VI Theorem 8.4.8, pp. 113–114. From ``Equivariant derived Hom and the cohomology of nonflat group schemes, after Illusie''. Check in the integration: independent re-proof.
+
+\section{Unbounded cohomological descent for hypercoverings}
+\label{section-beside-0dc1}
+
+\noindent
+This section stands beside Section~\ref{spaces-simplicial-section-unbounded-cohomological-descent} of the Stacks project.
+
+\begin{theorem}[Cohomological recognition of the two unbounded equivariant nerves]
+\label{theorem-vol-iii-d-schemes-papers-theorem-images}
+Let \(X_\bullet\) be a one-sided pseudo-category of Grothendieck topoi with cartesian ring objects \(R_n\), so simplicial inverse images identify the rings. Write \(\mathcal A_n=\operatorname{Mod}(X_n,R_n)\) and \(X(\alpha):X_n\to X_m\) for an ordinal map \(\alpha:[m]\to[n]\). Let \(v_i:X_n\to X_0\) select vertex \(i\), let \(s=v_0,t=v_1:X_1\to X_0\), and let \(\sigma:X_0\to X_1\) be the identity degeneracy. Let \(\mathcal A\) be the category of equivariant modules: an underlying \(M\in\mathcal A_0\) has \(a^M:s^*M\to t^*M\) with unit and cocycle identities \(a^M_{ii}=1\) and \(a^M_{jk}a^M_{ij}=a^M_{ik}\) on simplices; \(U:\mathcal A\to\mathcal A_0\) forgets the action. The one-sided base-change axiom used here is that \(v_n^*s_*\to d_{n+1*}e_{n,n+1}^*\) is invertible, where \(d_{n+1}\) deletes the last vertex and \(e_{ij}\) selects an edge. Goodness means that the simplicial transition inverse images have left adjoints; on modules these are denoted by an exclamation mark. Condition (I) means that every last-vertex inverse image \(v_n^*:\mathcal A_0\to\mathcal A_n\), \(n\ge1\), preserves injective modules. Let \(\mathcal B\) be the category of total modules with transitions \(X(\alpha)^*K_m\to K_n\), and \(\mathcal B^{\mathrm o}\) the opposite-transition total category with transitions \(K_n\to X(\alpha)^*K_m\), satisfying identity and composition compatibilities. Their equivariant nerves are \((NM)_n=v_n^*UM\) and \((N^{\mathrm o}M)_n=v_0^*UM\), with transitions induced by the endpoint actions. Assume goodness and condition (I), an object \(K\in D(\mathcal B)\) belongs to the essential image of \(N:D(\mathcal A)\to D(\mathcal B)\) if and only if every \(H^r(K)\) is isomorphic to \(NM_r\) for an equivariant module \(M_r\). Equivalently, the last-vertex maps \(v_n^*K_0\to K_n\) must be quasi-isomorphisms. For \(N^{\mathrm o}\) the analogous assertions hold in \(D(\mathcal B^{\mathrm o})\), using the first-vertex maps \(K_n\to v_0^*K_0\). Both descriptions restrict to \(D^+\) and \(D^b\).
+\end{theorem}
+
+\begin{proof}
+For either exact nerve \(N'\), a bounded complex with cohomology in its abelian image lifts by finite truncation, lifting the connecting morphisms by full faithfulness. For a bounded-below complex lift its upper truncations and their transition maps. Their mapping telescope lifts the original complex because coproducts are exact and preserved by \(N'\). Now let \(L\) be the derived left adjoint. Since \(N'\) is t-exact, testing by adjunction against objects in degrees at least \(a+1\) shows that \(L\) preserves the upper bound \(a\). For arbitrary \(K\) compare the adjunction units for \(K\) and \(\tau_{\ge a}K\). Both vertical fibres have degrees at most \(a-1\), even after applying \(N'L\). The truncation has invertible unit by the bounded-below case. Taking \(a<j\) makes the unit on \(H^j(K)\) invertible. This proves sufficiency; exactness gives necessity. For ordinary modules invert the final-vertex isomorphism in level one and compose with the initial-vertex transition to recover the action. The two-simplex identity gives composition, the repeated vertex gives the unit, and arbitrary ordinal transitions are then the corresponding endpoint actions. Reversing transitions exchanges first and last vertices for the other nerve. Apply this reconstruction to cohomology using exact pullbacks.
+\end{proof}
+
+\noindent\textit{Source.} Sharpens a result of Luc Illusie, \emph{Complexe cotangent et déformations II} (1972), VI Corollary 8.4.2.1 and reference there to 8.1.6, p. 106. From ``Equivariant derived Hom and the cohomology of nonflat group schemes, after Illusie''. Check in the integration: independent re-proof.
+
+\section{Fppf hypercoverings of algebraic spaces: modules}
+\label{section-beside-0dhb}
+
+\noindent
+This section stands beside Section~\ref{spaces-simplicial-section-fppf-hypercovering-modules} of the Stacks project.
+
+\begin{theorem}[Unbounded equivariant cohomology for a group action on a slice topos]
+\label{theorem-vol-iii-d-schemes-papers-theorem-actions}
+Let \(S\) be a scheme, let \(G\) be a group scheme over \(S\), and let \(Y\) be an \(S\)-scheme with a \(G\)-action. In the big fppf topos \(\mathcal T\) of \(S\), form its internal action groupoid with nerve \(C_n=G^n\times_S Y\) and put \(X_n=\mathcal T/C_n\). Equip these slices with restrictions of a ring object \(R\) of \(\mathcal T\). Every transition inverse image on modules has an exact left adjoint. The last-edge and first-edge base-change mates are isomorphisms, so this is a good two-sided pseudo-category and all last-vertex inverse images preserve injectives. Let \(\mathcal A\) be equivariant \(R\)-modules on \(Y\), and let \(\mathcal B\) and \(\mathcal B^{\mathrm o}\) be modules over the nerve with transitions respectively \(X(\alpha)^*K_m\to K_n\) and \(K_n\to X(\alpha)^*K_m\). The nerves \((NM)_n=v_n^*M\) and \((N^{\mathrm o}M)_n=v_0^*M\) give the ordinary derived-Hom comparisons, the mixed derived-limit comparison, and the cohomological essential-image descriptions (ordinary derived Hom is preserved by both nerves, mixed levelwise derived Hom has derived limit equal to equivariant derived Hom, and the ordinary final-vertex and opposite first-vertex maps detect their respective images), for unbounded derived categories. For modules \(M,F\in\mathcal A\), the resulting first-quadrant spectral sequence is \(E_1^{n,q}=\operatorname{Ext}^q_{\mathcal A_n}(v_0^*M,v_n^*F)\Longrightarrow\operatorname{Ext}^{n+q}_{\mathcal A}(M,F)\), where \(\mathcal A_n=\operatorname{Mod}(X_n,R|_{X_n})\). No flatness or smoothness of \(G\) is required.
+\end{theorem}
+
+\begin{proof}
+The nerve of the internal action groupoid is the simplicial object with level \(G^n\times_S Y\). A localization along an arrow in the big fppf topos has exact dependent direct sum on module sheaves. Appending and prepending an arrow give cartesian edge squares, and base change for dependent products on a slice gives both edge mates. Exactness of the last-vertex left adjoints makes final pullbacks preserve injectives. Apply the ordinary and mixed nerve comparisons and their cohomological vertex tests to this simplicial topos. For modules, the mixed complex with a nonnegative injective resolution in the second variable has finite diagonals and gives the displayed spectral sequence.
+\end{proof}
+
+\noindent\textit{Source.} Sharpens a result of Luc Illusie, \emph{Complexe cotangent et déformations II} (1972), VI \S{}8.4.4 and eq. (8.4.4.5), pp. 108–110. From ``Equivariant derived Hom and the cohomology of nonflat group schemes, after Illusie''. Check in the integration: independent re-proof.
+
+\begin{theorem}[Structure-sheaf cohomology of a group supported on a closed fibre]
+\label{theorem-vol-iii-d-schemes-papers-theorem-diagram-pinched}
+Let \(A\to k\) be a surjection of commutative rings and \(H=\operatorname{Spec} R\) an affine group scheme over \(k\), with counit \(R\to k\). Then \(C=A\times_k R\) has a natural Hopf \(A\)-algebra structure. The group scheme \(G=\operatorname{Spec} C\) restricts to \(H\) on \(\operatorname{Spec} k\) and to the trivial group on its open complement. There is a natural isomorphism of graded \(A\)-algebras
+\[H^*(BG,\mathcal O)\simeq A\times_k H^*(BH,\mathcal O),\]
+where the right-hand map is the projection to degree zero. The cochain description giving this formula is functorial under arbitrary change of the base ring \(A\). It does not require the formation of the cohomology of \(H\) to commute with nonflat base change. Here \(BG\) and \(BH\) denote the classifying group topoi, \(\mathcal O\) their structure-sheaf coefficients, and the map \(H^*(BH,\mathcal O)\to k\) is the augmentation given by projection to \(H^0(BH,\mathcal O)=k\).
+\end{theorem}
+
+\begin{proof}
+Write \(J=\ker(R\to k)\). Then \(C=A\oplus J\) as an augmented \(A\)-algebra and \(A\) acts on \(J\) through \(k\). Expand \(C^{\otimes_A n}\) over subsets of \(\{1,\ldots,n\}\). Its empty summand is \(A\), and a subset of cardinality \(s>0\) gives \(J^{\otimes_k s}\) since \(A\to k\) is onto. The natural map therefore identifies the tensor algebra at level \(n\) with \(A\times_k R^{\otimes_k n}\), multiplicatively. Comultiplication, counit and antipode on the two factors give compatible Hopf operations. It restricts to \(R\) over \(k\), while \(J\) vanishes off the closed fibre. On base change \(A\to A'\) the decomposition is \(A'\oplus (J\otimes_k (k\otimes_A A'))\). The nerve of the trivial torsor is an epimorphic cover in the big classifying topos; its levels are affine powers of the group, acyclic for the structure sheaf by fppf comparison and affine quasi-coherent vanishing. Thus normalized cochains of the tensor powers compute cohomology, with their front/back cup product. The reduced part of the normalized cosimplicial algebra agrees in all positive degrees with that of \(R^{\otimes_k\bullet}\) and is zero in degree zero. Constants act through \(k\) on it. The resulting graded algebra is exactly the asserted fibre product, with functoriality of cochains under any change of base.
+\end{proof}
+
+\noindent\textit{Source.} From ``Equivariant derived Hom and the cohomology of nonflat group schemes, after Illusie''. Check in the integration: independent re-proof.
+
+\begin{lemma}[The cohomology ring of an additive height-one closed fibre]
+\label{lemma-vol-iii-d-schemes-papers-corollary-diagram-alpha}
+Let \(p\) be a prime. For \(A=\mathbf F_p[t]\), put \(G=\operatorname{Spec} A[z]/(tz,z^p)\) with addition of the coordinate. The cohomology ring \(H^*(BG,\mathcal O)\) of its classifying group topos with structure-sheaf coefficients is
+\[\begin{cases}
+ A\times_{\mathbf F_2}\mathbf F_2[u],&p=2,\quad |u|=1,\\
+ A\times_{\mathbf F_p}(\bigwedge(u)\otimes\mathbf F_p[v]),&
+ p>2,\quad |u|=1,\ |v|=2 .
+ \end{cases}\] Each fiber product uses evaluation \(t\mapsto0\) on \(A\) and the augmentation onto degree zero on the displayed graded \(\mathbf F_p\)-algebra; \(\bigwedge(u)\) is the exterior algebra on \(u\).
+\end{lemma}
+
+\begin{proof}
+The coordinate algebra is the pinched Hopf algebra for \(A\to\mathbf F_p\) and \(R=\mathbf F_p[z]/z^p\) with primitive \(z\). The linear dual \(D\) is \(\mathbf F_p[e]/e^p\): \(e\) extracts the coefficient of \(z\) and the binomial coproduct gives \(e^i=i!\) times the extraction of the coefficient of \(z^i\) for \(i<p\). Cobar cohomology with its cup product is \(\operatorname{Ext}^*_D(\mathbf F_p,\mathbf F_p)\) with Yoneda multiplication. The alternating maps \(e,e^{p-1}\) form a free rank-one resolution in all degrees as their annihilator ideals are each other. Dualizing into the residue field makes every differential zero. The identity shift by two realizes a degree-two Yoneda generator whose multiplication is bijective in every degree. For \(p=2\) a shift by one does the same. For odd \(p\) the degree-one class squares to zero by graded commutativity. Applying the general pinched-group calculation gives the indicated ring and shows that \(t\) annihilates every positive degree.
+\end{proof}
+
+\noindent\textit{Source.} From ``Equivariant derived Hom and the cohomology of nonflat group schemes, after Illusie''. Check in the integration: independent re-proof.
+
+\section{Morphisms of ringed simplicial sites}
+\label{section-beside-0dgy}
+
+\noindent
+This section stands beside Section~\ref{spaces-simplicial-section-morphism-simplicial-sites-modules} of the Stacks project.
+
+\begin{lemma}[Coinduction by evaluation at the last edge]
+\label{lemma-vol-iii-d-schemes-papers-lemma-coinduction}
+Let \(X_\bullet\) be a one-sided pseudo-category of Grothendieck topoi with cartesian ring objects \(R_n\), so simplicial inverse images identify the rings. Write \(\mathcal A_n=\operatorname{Mod}(X_n,R_n)\) and \(X(\alpha):X_n\to X_m\) for an ordinal map \(\alpha:[m]\to[n]\). Let \(v_i:X_n\to X_0\) select vertex \(i\), let \(s=v_0,t=v_1:X_1\to X_0\), and let \(\sigma:X_0\to X_1\) be the identity degeneracy. Let \(\mathcal A\) be the category of equivariant modules: an underlying \(M\in\mathcal A_0\) has \(a^M:s^*M\to t^*M\) with unit and cocycle identities \(a^M_{ii}=1\) and \(a^M_{jk}a^M_{ij}=a^M_{ik}\) on simplices; \(U:\mathcal A\to\mathcal A_0\) forgets the action. The one-sided base-change axiom used here is that \(v_n^*s_*\to d_{n+1*}e_{n,n+1}^*\) is invertible, where \(d_{n+1}\) deletes the last vertex and \(e_{ij}\) selects an edge. For \(J\in\mathcal A_0\), the module \(V=s_*t^*J\) has a unique action
+specified by \(\epsilon_{jk}c_{ij}=\epsilon_{ik}\), where \(\epsilon:s^*s_*t^*J\to t^*J\) is the counit and subscripts mean edge pullbacks. It defines \(QJ\in\mathcal A\),
+functorially in \(J\), and \(Q\) is right adjoint to \(U\). For
+\(P\in\mathcal A_n\) there is a natural bijection
+\begin{equation}
+ \operatorname{Hom}_{\mathcal A_n}(P,v_n^*V)
+ \xrightarrow{\sim}
+ \operatorname{Hom}_{\mathcal A_{n+1}}(d_{n+1}^*P,v_{n+1}^*J),\qquad
+ \varphi\longmapsto\epsilon_{n,n+1}d_{n+1}^*\varphi.
+\end{equation}
+For \(n=0\) the same formula means \(s^*\dashv s_*\).
+\end{lemma}
+
+\begin{proof}
+Apply the base-change isomorphism to \(t^*J\) and use the adjunction for deletion of the last vertex. Its counit formula is the displayed evaluation. At \(n=1\) evaluating on \(P=s^*V\) uniquely determines the action from \(\epsilon_{12}c_{01}=\epsilon_{02}\). Inserting a repeated vertex shows it restricts to the identity. On the three-simplex both composites evaluate to \(\epsilon_{03}\); injectivity of the evaluation on the two-simplex gives the cocycle. Transposing \(t^*u\,a^M\) defines a map to \(V\), equivariant because its two candidate composites evaluate to \(v_2^*u\,a^M_{02}\). Pullback to the identity edge recovers \(u\), and evaluating an equivariant map and transposing back recovers that map by uniqueness. The counit construction also proves naturality in \(J\).
+\end{proof}
+
+\noindent\textit{Source.} Stated in Luc Illusie, \emph{Complexe cotangent et déformations II} (1972), VI Definition 8.2.2, Proposition 8.2.5 and Remark 8.2.6(i), pp. 93–95. From ``Equivariant derived Hom and the cohomology of nonflat group schemes, after Illusie''. Check in the integration: independent re-proof.
+
+\begin{lemma}[Base change for prefix projection on final-vertex coefficients]
+\label{lemma-vol-iii-d-schemes-papers-lemma-diagram-restricted-mate}
+Let \(X_\bullet\) be a one-sided pseudo-category of Grothendieck topoi with cartesian ring objects \(R_n\), so simplicial inverse images identify the rings. Write \(\mathcal A_n=\operatorname{Mod}(X_n,R_n)\) and \(X(\alpha):X_n\to X_m\) for an ordinal map \(\alpha:[m]\to[n]\). Let \(v_i:X_n\to X_0\) select vertex \(i\), let \(s=v_0,t=v_1:X_1\to X_0\), and let \(\sigma:X_0\to X_1\) be the identity degeneracy. Let \(\mathcal A\) be the category of equivariant modules: an underlying \(M\in\mathcal A_0\) has \(a^M:s^*M\to t^*M\) with unit and cocycle identities \(a^M_{ii}=1\) and \(a^M_{jk}a^M_{ij}=a^M_{ik}\) on simplices; \(U:\mathcal A\to\mathcal A_0\) forgets the action. The one-sided base-change axiom used here is that \(v_n^*s_*\to d_{n+1*}e_{n,n+1}^*\) is invertible, where \(d_{n+1}\) deletes the last vertex and \(e_{ij}\) selects an edge. Let \(p_{a,r}:X_{a+r}\to X_a\) retain the initial \(a+1\) vertices, and let \(\alpha:[a]\to[b]\) preserve the last vertex. Extend it by \(r\) new final vertices to \(\alpha^{+r}:[a+r]\to[b+r]\). The canonical base-change map in the prefix square is an isomorphism on every coefficient \(v_{a+r}^*J\) pulled back from the final vertex. In particular the first-edge base-change mate \(t^*v_{0*}\to e_{01*}d_0^*\) for the first-edge square is an isomorphism on \(v_n^*J\) for every module \(J\) on \(X_0\), even under the one-sided hypothesis alone.
+\end{lemma}
+
+\begin{proof}
+Put \(T=s_*t^*\). For one appended vertex, the one-sided mate gives \(v_a^*TJ\simeq p_{a,1*}v_{a+1}^*J\). Under adjunction the defining morphism is the counit on the last edge. Pulling it back along the extended ordinal map gives the counit on the new last edge since the original map fixes the last vertex. Transposing shows the canonical base-change morphism agrees with the identity between the two descriptions as \(v_b^*TJ\). Factor a prefix with \(r\) appended vertices into the last deletion and one with \(r-1\). Base-change mates compose, so applying the one-step result and then induction to \(TJ\) identifies both sides canonically with \(v_b^*T^rJ\). Selecting the last vertex of \([1]\) from \([0]\) gives the claimed first-edge mate on final-vertex pullbacks.
+\end{proof}
+
+\noindent\textit{Source.} From ``Equivariant derived Hom and the cohomology of nonflat group schemes, after Illusie''. Check in the integration: independent re-proof.
+
+\begin{lemma}[Exact slice extension and both edge base-change maps]
+\label{lemma-vol-iii-d-schemes-papers-lemma-slice-mates}
+Let \(C_\bullet\) be the nerve of an internal category in a
+Grothendieck topos \(\mathcal T\). With \(X_n=\mathcal T/C_n\) and with a
+ring pulled back from \(\mathcal T\), all transition geometric morphisms are essential, meaning their inverse-image functors admit left adjoints
+and all transition module inverse images have exact
+left adjoints. Both the last-edge and first-edge base-change mates are invertible, on sets and modules. These are the mates for the cartesian nerve squares \(C_{n+1}=C_n\times_{C_0,s}C_1\) and \(C_{n+1}=C_1\times_{t,C_0}C_n\), respectively, using the last and first vertices of \(C_n\).
+\end{lemma}
+
+\begin{proof}
+For any map of objects in a topos, left adjoint to pullback on slices is composition with that map. On sheaves of modules over the restricted ring it is the dependent direct sum, whose exactness can be checked after sheafifying the ordinary sums over the fibres. A simplex in the nerve is a string of composable arrows. Appending or prepending an arrow gives exactly the two stated fibre products, in the topos itself. For a cartesian square of slice objects, pulling back a dependent product identifies its fibre of sections with the sections over the corresponding pulled-back fibre; evaluation shows that the isomorphism is the canonical mate. Module operations are pointwise. These constructions prove both edge statements and exactness of all the indicated module left adjoints.
+\end{proof}
+
+\noindent\textit{Source.} Stated in Luc Illusie, \emph{Complexe cotangent et déformations II} (1972), VI \S{}2.2.3(vi), \S{}8.2.1.4 and Definition 8.2.2, internal categories and both partial compositions. From ``Equivariant derived Hom and the cohomology of nonflat group schemes, after Illusie''. Check in the integration: independent re-proof.
+
+\section{What was learned}
+\label{section-learned}
+
+\noindent
+The direction of a transition matters for a general simplicial diagram of topoi. Collapse the skeleton of dimension d\ensuremath{-}1 in the standard (d+1)-simplex, for d\ensuremath{\geq}2, and form the diagram categories with a single arrow from each nonbasepoint to the basepoint. At a specific d-simplex the second-total comparison is the addition map from two copies of the coefficient ring to one. The first-total derived comparison has extra cohomology supported at that simplex in degree \ensuremath{-}d. The first base-change axiom still holds. This calculation identifies precisely where an attempted proof by the augmented bar resolution fails.
+
+\noindent
+The chapter follows Illusie (1972), Deligne and Pierre (1974).
+
+\bibliography{spaces-simplicial-additions}
+\bibliographystyle{amsalpha}
+
+\end{document}

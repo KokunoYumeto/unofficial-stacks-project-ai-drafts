@@ -1,0 +1,98 @@
+% AI-written extension chapter of the AI-integrated Stacks edition, assembled by script
+% (stacks_format_library/extensions_cut/integrate_cut_all.py, Claude Opus 5.5 at effort max, 7 December 2026)
+% from the integration INTEGRATE_STACKS_ALGEBRAIC_GEOMETRY_ALL of GPT-6 Astra (OpenAI), ChatGPT Pro mode
+% (5-7 December 2026). Original text and proofs: CC0-1.0. The Stacks project's own text is neither modified nor
+% copied here. Provenance, literature and checks: RECORDS.jsonl beside this file.
+
+\input{preamble}
+
+\begin{document}
+
+\title{Additions to Examples}
+
+\maketitle
+
+\phantomsection
+\label{section-phantom}
+
+\tableofcontents
+
+\section{Introduction}
+\label{section-introduction}
+
+\noindent
+This chapter is a suggested addition beside Chapter~\ref{examples-section-phantom}. It holds 1 results of this project's AI research runs. An integration by GPT-6 Astra (OpenAI), ChatGPT Pro mode, read all of this project's algebraic geometry on 5--7 December 2026: the results library, the index of results, the Grothendieck-series and tome runs and this edition's additions. It merged repeats, placed each result beside the section of the Stacks project it extends, wrote its statement in the Stacks project's conventions, credited each result that the literature states to the earliest work it found, at the place, and completed proofs that had gaps; the gaps it could not close are marked as open points. After each result: where it is from, its relation to the Stacks project, and the check the integration made. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
+
+\noindent
+A property of a scheme with descent data must be checked in the category where the descended object is to live. The doubled-origin construction of the Stacks project, Section 06E7, gives a flat group scheme whose identity section does not force separation. Section 08J0 exhibits failure of projectivity as a base-local property, and Section 08KE exhibits ineffective descent data for projective schemes. These three Stacks examples supply the sections of this chapter and explain the need for effective descent in the abelian examples elsewhere in the reference.
+
+\noindent
+For a projective abelian scheme over a finite étale cover of a regular integral base, an identification of its generic fibre supplies a descent datum on the generic overlap. Rational homomorphisms of the abelian schemes extend component by component over the regular double overlap. Uniqueness makes the extended maps satisfy the cocycle on the triple overlap, and projective descent produces the required model. This is Proposition~\ref{examples-proposition-abelian-model-finite-etale-descent}, following Grothendieck (1960 (talk, December 1959)), Proposition 5.1. Over a discrete valuation ring, Proposition~\ref{examples-proposition-abelian-good-reduction-quotient} takes the flat schematic closure of the generic kernel and represents the fppf quotient, following Grothendieck (1961), Proposition 7.1.
+
+\section{Sheaves and constructible functions}
+\label{section-beside-05lg}
+
+\noindent
+This section stands beside Section~\ref{examples-section-constructible-functions} of the Stacks project.
+
+\begin{theorem}[O-minimal Euler characteristic as compact-support Euler characteristic]
+\label{theorem-research-sa04-c1-4}
+Write \(\mathcal C_\infty\) for the source class of compact Hausdorff recursively locally conical spaces, starting from finite discrete spaces and using compact links of lower recursive rank. Write \(\mathcal E_\infty\) for the locally compact spaces whose one-point compactification \(X^+\) lies in that class; for compact \(X\), \(X^+\) includes an isolated added point. A cone is \(CS=(S\times[0,1])/(S\times\{0\})\). Here \(\chi_!\) is Euler characteristic computed by compact-support cohomology over a field. For every o-minimal expansion of the ordered real field and every locally
+closed definable set \(X\subset\mathbb R^m\), the underlying topological
+space belongs to \(\mathcal E_\infty\), and its o-minimal Euler
+characteristic equals \(\chi_!(X)\).
+\end{theorem}
+
+\begin{proof}
+The coordinatewise semialgebraic homeomorphism
+\(t\mapsto t/\sqrt{1+t^2}\) replaces \(X\) by a bounded definable locally
+closed set \(Y\subset(-1,1)^m\). Put \(Z=\overline Y\) and \(F=Z\setminus Y\).
+Since \(Y\) is locally closed, it is open in \(Z\), so \(F\) is compact and
+closed. If \(F\) is empty, \(Y\) is compact and its one-point compactification
+is \(Y\) with an isolated point. Otherwise let \(d(z,F)\) denote Euclidean
+distance and define the continuous definable map
+\[q:Z\longrightarrow\mathbb R^{m+1},\qquad
+ q(z)=(d(z,F),d(z,F)z).\]
+Its zero fibre is exactly \(F\), and it is injective on \(Y\): division by
+the nonzero first coordinate recovers \(z\). Consequently \(q\) induces a
+continuous bijection \(Z/F\to q(Z)\). The domain is compact and the target
+Hausdorff, so this is a homeomorphism. The restriction to \(Y\) identifies
+the complement of the collapsed point with \(Y\), making \(q(Z)\) precisely
+its one-point compactification. This gives an explicit definable
+compactification without assuming a theorem about definable quotients.
+
+The definable triangulation theorem, in the opened formulation
+Coste1999 (Theorem 4.4) (compare VanDenDries1998 (Chapter 8, (1.7))), triangulates this compact definable set and
+its distinguished point. Every finite polyhedron is recursively locally
+conical: its link at a point is a finite polyhedron of smaller dimension,
+after subdividing to make that point a vertex. Hence \(X^+\in\mathcal
+C_\infty\).
+
+Triangulate \((Z,F)\) compatibly. Each open simplex outside \(F\) has
+compact-support Euler characteristic \((-1)^{\dim\sigma}\), since its one-point compactification is a sphere and its compact-support cohomology is the reduced cohomology of that sphere. Closed-skeleton induction therefore gives
+\[\chi_!(Y)=\sum_{\sigma^\circ\subset Y}(-1)^{\dim\sigma}.\]
+The o-minimal Euler characteristic is the same finite alternating cell
+sum, independent of definable decomposition and invariant under definable
+bijections by VanDenDries1998 (Chapter 4, (2.2),(2.4)). Thus it has the same value.
+The argument applies to every expansion of the real field; it does not
+assert the analogous statement for the order topology of an arbitrary
+non-Archimedean real closed field, which need not be locally compact.
+
+After bounded semialgebraic reparameterization, collapsing the closed boundary F with z\ensuremath{\mapsto}(d(z,F),d(z,F)z) gives a definable one-point compactification. A compatible triangulation gives both Euler characteristics as the alternating sum over cells outside F. Local compactness uses the actual ordered real field.
+\end{proof}
+
+\noindent\textit{Source.} From ``Regular configurations, tame Euler characteristic and local duality in Grothendieck’s notes''. Check in the integration: targeted proof check.
+
+\section{What was learned}
+\label{section-learned}
+
+\noindent
+A finite étale descent datum for an abelian model has extra information that is missing from a bare projective scheme: a uniquely extending generic isomorphism and a polarization whose norm provides a relatively ample bundle. In the quotient argument, taking schematic closure keeps the possibly nonreduced part of the generic kernel, which is essential for recovering the specified quotient by flat descent. The concrete limits of these two arguments can be compared with the noneffective descent example in the Stacks project, Section 08KE, and the abelian arguments in Proposition~\ref{examples-proposition-abelian-model-finite-etale-descent} and Proposition~\ref{examples-proposition-abelian-good-reduction-quotient}, Grothendieck (1960 (talk, December 1959)) and FGA212.
+
+\noindent
+The chapter follows the Stacks project, Grothendieck (1960 (talk, December 1959)), Grothendieck (1961).
+
+\bibliography{examples-additions}
+\bibliographystyle{amsalpha}
+
+\end{document}

@@ -1,8 +1,8 @@
 % AI-written extension chapter of the AI-integrated Stacks edition, assembled by script
-% (stacks_format_library/extensions_cut/integrate_cut.py, main 84594201, Claude Opus 5.5 at effort max, 5 December 2026)
-% from the integration pass INTEGRATE_STACKS_ALGEBRAIC_GEOMETRY of GPT-6 Astra (OpenAI), ChatGPT Pro mode, over all the
-% additions of this edition (4-5 December 2026). Original text and proofs: CC0-1.0. The Stacks project's own text is
-% neither modified nor copied here. Provenance, literature and checks: RECORDS.jsonl beside this file.
+% (stacks_format_library/extensions_cut/integrate_cut_all.py, Claude Opus 5.5 at effort max, 7 December 2026)
+% from the integration INTEGRATE_STACKS_ALGEBRAIC_GEOMETRY_ALL of GPT-6 Astra (OpenAI), ChatGPT Pro mode
+% (5-7 December 2026). Original text and proofs: CC0-1.0. The Stacks project's own text is neither modified nor
+% copied here. Provenance, literature and checks: RECORDS.jsonl beside this file.
 
 \input{preamble}
 
@@ -21,10 +21,13 @@
 \label{section-introduction}
 
 \noindent
-This chapter is a suggested addition beside Chapter~\ref{spaces-groupoids-section-phantom}. It holds 1 results of this project's AI research runs. An integration pass by GPT-6 Astra (OpenAI), ChatGPT Pro mode, read all the additions of this edition on 4--5 December 2026: it merged repeats, placed each result beside the section of the Stacks project it extends, wrote its statement in the Stacks project's conventions, credited each result that the literature states to the earliest work it found, at the place, and completed proofs that had gaps. After each result: where it is from, its relation to the Stacks project, and the check the pass made. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
+This chapter is a suggested addition beside Chapter~\ref{spaces-groupoids-section-phantom}. It holds 1 results of this project's AI research runs. An integration by GPT-6 Astra (OpenAI), ChatGPT Pro mode, read all of this project's algebraic geometry on 5--7 December 2026: the results library, the index of results, the Grothendieck-series and tome runs and this edition's additions. It merged repeats, placed each result beside the section of the Stacks project it extends, wrote its statement in the Stacks project's conventions, credited each result that the literature states to the earliest work it found, at the place, and completed proofs that had gaps; the gaps it could not close are marked as open points. After each result: where it is from, its relation to the Stacks project, and the check the integration made. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
 
 \noindent
-Changing the structure group of an abelian torsor preserves schematicity when the given torsor is a scheme. The group homomorphism in Theorem~\ref{theorem-thm-schematic-abelian-pushout} may have an arbitrary kernel and the abelian schemes need no chosen relative polarizations. The contracted product is an fppf torsor. Schematicity is the further conclusion of ``Picard schemes, very ample surfaces and metabelian local groups [0.3em]After Grothendieck, Raynaud and Suzuki'', Theorem 1.2 and \S{}3, pp. 12–14. The local argument uses ample opens and the descent theorem in Bosch et al. (1990), \S{}6.6, Theorem 2.
+Changing the structure group of an abelian torsor preserves schematicity when the given torsor is a scheme. The group homomorphism in Theorem~\ref{theorem-thm-schematic-abelian-pushout} may have an arbitrary kernel and the abelian schemes need no chosen relative polarizations. The contracted product is an fppf torsor. A separate step provides the common affine neighbourhoods needed for schematicity. The local argument uses ample opens and the descent theorem in Bosch et al. (1990), \S{}6.6, Theorem 2.
+
+\noindent
+After an fppf change giving the original torsor a section, the pushout becomes the new group B acting on itself. This is the quotient-sheaf construction in the Stacks project, Tags 04TV and 044H. The additional step in Theorem~\ref{theorem-thm-schematic-abelian-pushout} is to produce common affine neighbourhoods for the finite orbits needed by descent. Their finiteness places no condition on the kernel of the group homomorphism.
 
 \section{Actions of group algebraic spaces}
 \label{section-beside-043p}
@@ -121,10 +124,10 @@ restrict the model to the open and closed locus through which
 the original base factors. The fibres are then geometrically
 connected. The resulting base is excellent and noetherian.
 The pushout is compatible with base change, so the result there
-proves schematicity over the original base. {[}lit:PolishAlgebraicGeometryPaper02Archive, Theorem 1.2, p. 2, and proof in \S{}3, pp. 12--14, main.tex:49.{]}
+proves schematicity over the original base.
 \end{proof}
 
-\noindent\textit{Source.} From ``Picard schemes, very ample surfaces and metabelian local groups [0.3em]After Grothendieck, Raynaud and Suzuki'', Theorem 1.2, p. 2, and proof in \S{}3, pp. 12–14, main.tex:49. Check in the integration pass: targeted proof check.
+\noindent\textit{Source.} From ``Picard schemes, very ample surfaces and metabelian local groups [0.3em]After Grothendieck, Raynaud and Suzuki''. Check in the integration: targeted proof check.
 
 \section{What was learned}
 \label{section-learned}
@@ -133,7 +136,10 @@ proves schematicity over the original base. {[}lit:PolishAlgebraicGeometryPaper0
 An fppf presentation gives an algebraic space immediately. Descending the affine neighbourhoods needed for a scheme requires control of finite sets in the fibres. A semilocal multisection and ample opens provide this control over an excellent local base. The torsor, both group laws, and their finite-presentation identities can all be approximated before taking the contracted product.
 
 \noindent
-The chapter follows the Stacks project, ``Picard schemes, very ample surfaces and metabelian local groups [0.3em]After Grothendieck, Raynaud and Suzuki'', Bosch et al. (1990).
+Along the zero homomorphism the pushout is the trivial B-torsor. Along an isomorphism it is the original torsor with the acting group renamed. Between those extremes the same trivialization gives a torsor algebraic space, and the common affine neighbourhoods and the descent criterion of Bosch et al. (1990), \S{}6.6, Theorem 2, give schematicity when the original torsor is a scheme.
+
+\noindent
+The chapter follows the Stacks project, Bosch et al. (1990).
 
 \bibliography{spaces-groupoids-additions}
 \bibliographystyle{amsalpha}

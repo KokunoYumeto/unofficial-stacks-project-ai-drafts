@@ -1,8 +1,8 @@
 % AI-written extension chapter of the AI-integrated Stacks edition, assembled by script
-% (stacks_format_library/extensions_cut/integrate_cut.py, main 84594201, Claude Opus 5.5 at effort max, 5 December 2026)
-% from the integration pass INTEGRATE_STACKS_ALGEBRAIC_GEOMETRY of GPT-6 Astra (OpenAI), ChatGPT Pro mode, over all the
-% additions of this edition (4-5 December 2026). Original text and proofs: CC0-1.0. The Stacks project's own text is
-% neither modified nor copied here. Provenance, literature and checks: RECORDS.jsonl beside this file.
+% (stacks_format_library/extensions_cut/integrate_cut_all.py, Claude Opus 5.5 at effort max, 7 December 2026)
+% from the integration INTEGRATE_STACKS_ALGEBRAIC_GEOMETRY_ALL of GPT-6 Astra (OpenAI), ChatGPT Pro mode
+% (5-7 December 2026). Original text and proofs: CC0-1.0. The Stacks project's own text is neither modified nor
+% copied here. Provenance, literature and checks: RECORDS.jsonl beside this file.
 
 \input{preamble}
 
@@ -21,10 +21,1558 @@
 \label{section-introduction}
 
 \noindent
-This chapter is a suggested addition beside Chapter~\ref{examples-stacks-section-phantom}. It holds 2 results of this project's AI research runs. An integration pass by GPT-6 Astra (OpenAI), ChatGPT Pro mode, read all the additions of this edition on 4--5 December 2026: it merged repeats, placed each result beside the section of the Stacks project it extends, wrote its statement in the Stacks project's conventions, credited each result that the literature states to the earliest work it found, at the place, and completed proofs that had gaps. After each result: where it is from, its relation to the Stacks project, and the check the pass made. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
+This chapter is a suggested addition beside Chapter~\ref{examples-stacks-section-phantom}. It holds 50 results of this project's AI research runs. An integration by GPT-6 Astra (OpenAI), ChatGPT Pro mode, read all of this project's algebraic geometry on 5--7 December 2026: the results library, the index of results, the Grothendieck-series and tome runs and this edition's additions. It merged repeats, placed each result beside the section of the Stacks project it extends, wrote its statement in the Stacks project's conventions, credited each result that the literature states to the earliest work it found, at the place, and completed proofs that had gaps; the gaps it could not close are marked as open points. After each result: where it is from, its relation to the Stacks project, and the check the integration made. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
 
 \noindent
-A marked point of a proper flat family gives an evaluation map from its stack of G-torsors to BG. Taking the fibre over the trivial torsor equips each object with a trivialization on the section. For finite locally free G this gives the algebraic stack with affine diagonal of Theorem~\ref{theorem-c-finite-flat-stack} (``Grothendieck's questions on cohomological dimension, Picard schemes, pointed torsors, and fundamental...'', Theorem 3.14, p. 88). For commutative G and universally constant relative functions, Cartier duality identifies the resulting algebraic space with the group homomorphisms from the Cartier dual into the relative Picard functor (Raynaud (1970), Proposition 6.2.1(1)).
+Let X be a proper flat finitely presented family with a section and universally constant relative functions, and let G be finite locally free over the base. A map from X to BG is an fppf G-torsor; its restriction to the section is another torsor. The fibre of this evaluation map over the trivial torsor remembers a specified trivialization on the section. This describes the algebraic stack with affine diagonal in Theorem~\ref{theorem-c-finite-flat-stack}. When G is commutative, pointing kills the automorphisms and Cartier duality identifies the resulting space with homomorphisms from G's Cartier dual into the relative Picard sheaf. For the torsor stack and the Cartier-dual comparison, see the Stacks project, Section 036Z, and Raynaud (1970), Proposition 6.2.1(1).
+
+\noindent
+The stabilizer also affects comparisons between quotient presentations. If a slice meets each H-orbit once, the points of the G-orbit of x on that slice are indexed by the double cosets H\ensuremath{\setminus}G/Stab(x), as in Remark~\ref{remark-hexagon-series-iii-long-march-f272}. Finite stabilizers can persist even when their tangent spaces vanish. The flat projective-line bundle on a genus-two curve in Remark~\ref{remark-hexagon-series-iii-long-march-f269} has Klein four automorphism group, zero infinitesimal automorphisms and six adjoint first de Rham parameters. The corresponding archival stabilizer data are in Grothendieck (undated manuscript), folios 015–018 and 030–034.
+
+\section{Quotient stacks}
+\label{section-beside-04ui}
+
+\noindent
+This section stands beside Section~\ref{examples-stacks-section-quotient-stacks} of the Stacks project.
+
+\begin{theorem}[Bounded orthogonal product coordinates with full square classes]
+\label{theorem-research-sa17-c1-coherent-products-wg}
+For the split orthogonal group \(O_m\) over a ring \(R\) with \(2\) invertible, \(WG_{\rm sp}(BO_{m,R})\) is the group completion of isometry classes of finite projective rational \(O_m\)-representations with invariant nonsingular symmetric bilinear forms under orthogonal sum. Multiplication is tensor product and \(\lambda^j\) is the induced exterior-power operation; hyperbolic forms are retained in this split group. For an indecomposable \(M_j\), let \(D_j\) be its endomorphism ring modulo its Jacobson radical. A self-dual index has a chosen nonsingular invariant reference form of sign \(\varepsilon_j\) and its adjoint involution \(\sigma_j\) on \(D_j\). The symmetric type has \((\varepsilon_j,\sigma_j)=(1,1)\), the alternating type has \((-1,1)\), and the unitary type has \(\sigma_j\ne1\); a paired type selects one representative of a non-self-dual dual pair. In symmetric type the scalar coordinate is the determinant square class of its multiplicity form. The coefficient degree of a representation is the least \(d\) for which its coaction coefficients belong to the finite free integral coalgebra \(C_d\subset\mathbb Z[1/2][O_m]\), after base change. For \(m\geq3\), \(C_d\) is the image of polynomials of total matrix-coordinate degree at most \(d\); for \(m=0\) it is the constant ring, for \(m=1\) the whole coordinate ring \(\mathbb Z[1/2][z]/(z^2-1)\), and for \(m=2\) it is spanned by \(u^j e_\epsilon\) with \(|j|\leq d\) on \(\mathbb G_m\mathchar\numexpr"2000+\symAMSb*"100+"6F\relax  C_2\). In the symmetric block write \(K_j=D_j\) for the residue endomorphism field.
+
+The local families under consideration are: effective henselian discrete valuation rings with finite odd residue fields; henselizations \((S_{\mathfrak m})^h\) where \(S\) is a supplied finitely presented algebra over a supplied finite odd field or over \(\mathbb Z\), with a supplied surjection to a finite odd residue field and kernel \(\mathfrak m\); strict henselizations \((S_{\mathfrak m})^{\rm sh}\) of the latter arithmetic rings with a specified embedding of the residue field in its algebraic closure; and computably supplied sequential filtered colimits of these Noetherian henselian local rings along computable flat local maps inducing the identity on one fixed effective finite odd residue field or specified algebraic closure of a finite odd field. The effective inputs are computably enumerable finite exact coefficient names with decidable equality and computable arithmetic, residues and unit inversion, with the supplied valuation, uniformizer, exact division whenever the divisor divides, and finite congruence arithmetic in the discrete valuation case; the finite-presentation and transition data are part of the inputs in the other cases. Two further families are allowed: \((S_{\mathfrak m})^h\) for a supplied finite presentation \(S=k[z_1,\ldots,z_s]/I\) and supplied surjection to a finite tower \(\kappa/k\) with kernel \(\mathfrak m\); and \(B^h\) for a countable local ring \(B\) with exact finite names, decidable validity and equality, computable arithmetic and residue map to \(\kappa\), and an ordinary terminating algorithm computing generators of the full kernel of every finite matrix over \(B\). Here the first family uses an infinite countable \(C_1\) field \(k\) of characteristic \(p>2\) with computable enumeration, exact decidable arithmetic and equality, and univariate factorization through every explicitly presented finite tower, including inseparable ones; the second has either a supplied finite odd residue field or such effective infinite \(C_1\) residue data. A \(C_1\) field means that every homogeneous form of degree \(d\) in more than \(d\) variables has a nonzero zero. For each \(i\) let \(R_i\) be a ring from these families, with its specified inputs and hence its canonical local classification algorithms, and put \(R=\prod_iR_i\).
+
+At a symmetric indecomposable index \(j\) of
+one factor write its coordinate as
+\((a_j,\gamma_j)\in
+\mathbf Z\oplus K_j^\times/(K_j^\times)^2\),
+where \(\gamma_j\) has its proved canonical
+representative. For a finite residue field
+this is the earlier determinant bit, and
+for algebraically closed residue
+\(\gamma_j=1\).
+All other types have an integer coordinate
+\(a_j\). Each factor's coordinate list has
+finite support.
+Let \(n_j,d_j\) be its canonical module's
+rank and minimal coefficient degree, and put
+\[w_j=\begin{cases}
+ n_j,&j\text{ symmetric or unitary},\\
+ 2n_j,&j\text{ alternating or paired},
+ \end{cases}
+ \qquad
+ \delta_j=\begin{cases}
+ 1,&j\text{ symmetric},\ a_j=0,\ \gamma_j\ne1,\\
+ 0,&\text{otherwise}.
+ \end{cases}                                             \qquad(\text{1})\]
+Define, in each factor,
+\[\begin{split}
+ r_+(\xi)&=\sum_jw_j\max(a_j,0)
+                +\sum_{j\text{ symmetric}}n_j\delta_j,\\
+ r_-(\xi)&=\sum_jw_j\max(-a_j,0)
+                +\sum_{j\text{ symmetric}}n_j\delta_j,\\
+ c(\xi)&=\max\bigl(\{d_j:a_j\ne0\text{ or }
+                   (j\text{ symmetric},\gamma_j\ne1)\}\cup\{0\}\bigr).
+ \end{split}                                             \qquad(\text{2})\]
+These are computable simultaneous minima of the
+positive rank, negative rank and common degree
+of a difference of actual forms representing
+\(\xi\).
+
+The canonical map
+\[WG_{\rm sp}(BO_{m,R})\longrightarrow
+                    \prod_iWG_{\rm sp}(BO_{m,R_i})       \qquad(\text{3})\]
+is injective. Its image is exactly the families
+for which \(r_+\), \(r_-\) and \(c\) are uniformly
+bounded on the index set of factors.
+Products and every exterior operation are
+coordinatewise, and each requested coordinate
+is obtained by its ordinary local algorithm.
+This is an exact description also when the
+square-class groups are infinite. No finite
+decision procedure for equality or boundedness
+of an arbitrary infinitely supplied family
+is asserted.
+\end{theorem}
+
+\begin{proof}
+For every symmetric residue index of nonzero rank difference put its whole discriminant on the nonzero side; for rank difference zero a nonsquare determinant requires one line on each side, and two such lines suffice. Unitary, alternating and dual-pair indices contribute their given unit weights. Direct summands preserve the coefficient-degree upper bound, hence the maximum active degree is both necessary and attained. Assemble these minimizing witnesses over the product using a common matrix size and finite degree coefficient basis for the Hopf algebra; isometries are coefficientwise identities. This works with infinitely many determinant classes per factor because each input coordinate has finite support. Computability is only per requested finite coordinate.
+\end{proof}
+
+\noindent\textit{Source.} From ``Research on Grothendieck’s Descentes, cotes 126–133''. Check in the integration: independent re-proof.
+
+\begin{proposition}[Simultaneous minimum ranks and coefficient degrees of virtual forms]
+\label{proposition-research-sa17-henselian-minimal-form-bounds}
+For the split orthogonal group \(O_m\) over a ring \(R\) with \(2\) invertible, \(WG_{\rm sp}(BO_{m,R})\) is the group completion of isometry classes of finite projective rational \(O_m\)-representations with invariant nonsingular symmetric bilinear forms under orthogonal sum. Multiplication is tensor product and \(\lambda^j\) is the induced exterior-power operation; hyperbolic forms are retained in this split group. For an indecomposable \(M_j\), let \(D_j\) be its endomorphism ring modulo its Jacobson radical. A self-dual index has a chosen nonsingular invariant reference form of sign \(\varepsilon_j\) and its adjoint involution \(\sigma_j\) on \(D_j\). The symmetric type has \((\varepsilon_j,\sigma_j)=(1,1)\), the alternating type has \((-1,1)\), and the unitary type has \(\sigma_j\ne1\); a paired type selects one representative of a non-self-dual dual pair. In symmetric type the scalar coordinate is the determinant square class of its multiplicity form. The coefficient degree of a representation is the least \(d\) for which its coaction coefficients belong to the finite free integral coalgebra \(C_d\subset\mathbb Z[1/2][O_m]\), after base change. For \(m\geq3\), \(C_d\) is the image of polynomials of total matrix-coordinate degree at most \(d\); for \(m=0\) it is the constant ring, for \(m=1\) the whole coordinate ring \(\mathbb Z[1/2][z]/(z^2-1)\), and for \(m=2\) it is spanned by \(u^j e_\epsilon\) with \(|j|\leq d\) on \(\mathbb G_m\mathchar\numexpr"2000+\symAMSb*"100+"6F\relax  C_2\). Let \(R\) be a local coefficient ring with the proved canonical indecomposable and actual-form classification referred to here as a solved local factor: each symmetric block has actual-form monoid \((r,b)\) with \(r\in\mathbb N\), \(b\in\mathbb Z/2\) and \(b=0\) when \(r=0\), and each other block has monoid \(\mathbb N\), with computable canonical module, form and coefficient data. Write \(\boldsymbol{\mathcal{I}}_{\rm s},\boldsymbol{\mathcal{I}}_{\rm a},\boldsymbol{\mathcal{I}}_{\rm u},\boldsymbol{\mathcal{I}}_{\rm h}\) for the symmetric, alternating, unitary and paired index sets. The class \(e_j\) is a reference symmetric form in symmetric type, the chosen unitary multiplicity-one symmetric form in unitary type, and the hyperbolic form \(H(M_j)\) in alternating or paired type; \(t_j\) is the nonsquare symmetric form minus its reference form.
+
+Write an element \(\xi\) in
+its canonical form coordinates as
+\[\xi=\sum_{j\in\boldsymbol{\mathcal{I}}_{\rm s}}(a_j e_j+b_j t_j)
+       +\sum_{j\notin\boldsymbol{\mathcal{I}}_{\rm s}}a_j e_j,
+ \qquad a_j\in\mathbf Z,\quad b_j\in\{0,1\},             \qquad(\text{1})\]
+with finite support. Let \(n_j\) and \(d_j\) be the free rank
+and minimal coefficient degree of the indexed indecomposable
+\(M_j\), and put
+\[w_j=\begin{cases}
+ n_j,&j\in\boldsymbol{\mathcal{I}}_{\rm s}\cup\boldsymbol{\mathcal{I}}_{\rm u},\\
+ 2n_j,&j\in\boldsymbol{\mathcal{I}}_{\rm a}\cup\boldsymbol{\mathcal{I}}_{\rm h},
+ \end{cases}
+ \qquad
+ \delta_j=\begin{cases}
+ 1,&j\in\boldsymbol{\mathcal{I}}_{\rm s},\ a_j=0,\ b_j=1,\\
+ 0,&\text{otherwise}.
+ \end{cases}\]
+Define
+\[\begin{split}
+ r_+(\xi)&=\sum_jw_j\max(a_j,0)
+                       +\sum_{j\in\boldsymbol{\mathcal{I}}_{\rm s}}n_j\delta_j,\\
+ r_-(\xi)&=\sum_jw_j\max(-a_j,0)
+                       +\sum_{j\in\boldsymbol{\mathcal{I}}_{\rm s}}n_j\delta_j,\\
+ c(\xi)&=\max\bigl(\{d_j:a_j\ne0\text{ or }
+                      (j\in\boldsymbol{\mathcal{I}}_{\rm s},b_j=1)\}\cup\{0\}\bigr).
+ \end{split}                                             \qquad(\text{2})\]
+For every expression \(\xi=[P,q]-[Q,h]\) by two actual
+symmetric representations,
+\[\operatorname{rank}P\geq r_+(\xi),\qquad
+ \operatorname{rank}Q\geq r_-(\xi),\qquad
+ \max(\deg P,\deg Q)\geq c(\xi).\]
+All three bounds are attained simultaneously by a computable
+pair of actual forms. In particular \(\xi\) is such a difference
+with both ranks at most \(B\) and both coefficient degrees at
+most \(D\) if and only if
+\[r_+(\xi),r_-(\xi)\leq B,
+                    \qquad c(\xi)\leq D.                \qquad(\text{3})\]
+This is an ordinary decidable test from its finite coordinates.
+\end{proposition}
+
+\begin{proof}
+In an actual difference, every multiplicity coordinate a\_j already forces w\_j max(\ensuremath{\pm}a\_j,0) on its corresponding side. A nonzero determinant bit at zero rank difference forces at least one rank-n\_j block on each side; one pair of inequivalent one-dimensional residue forms suffices. At nonzero rank put the bit on the nonempty side. Unitary, paired and alternating indices use the given rank weights. An actual direct summand of a coaction of degree D still has degree \ensuremath{\leq}D by constant projections and inclusions. The assembled minimizing local blocks attain both ranks and the greatest active degree together, including the empty support case.
+\end{proof}
+
+\noindent\textit{Source.} From ``Research on Grothendieck’s Descentes, cotes 126–133''. Check in the integration: independent re-proof.
+
+\begin{theorem}[Bounded product coordinates for henselian orthogonal rings]
+\label{theorem-research-sa17-extended-henselian-products-wg}
+For the split orthogonal group \(O_m\) over a ring \(R\) with \(2\) invertible, \(WG_{\rm sp}(BO_{m,R})\) is the group completion of isometry classes of finite projective rational \(O_m\)-representations with invariant nonsingular symmetric bilinear forms under orthogonal sum. Multiplication is tensor product and \(\lambda^j\) is the induced exterior-power operation; hyperbolic forms are retained in this split group. For an indecomposable \(M_j\), let \(D_j\) be its endomorphism ring modulo its Jacobson radical. A self-dual index has a chosen nonsingular invariant reference form of sign \(\varepsilon_j\) and its adjoint involution \(\sigma_j\) on \(D_j\). The symmetric type has \((\varepsilon_j,\sigma_j)=(1,1)\), the alternating type has \((-1,1)\), and the unitary type has \(\sigma_j\ne1\); a paired type selects one representative of a non-self-dual dual pair. In symmetric type the scalar coordinate is the determinant square class of its multiplicity form. The coefficient degree of a representation is the least \(d\) for which its coaction coefficients belong to the finite free integral coalgebra \(C_d\subset\mathbb Z[1/2][O_m]\), after base change. For \(m\geq3\), \(C_d\) is the image of polynomials of total matrix-coordinate degree at most \(d\); for \(m=0\) it is the constant ring, for \(m=1\) the whole coordinate ring \(\mathbb Z[1/2][z]/(z^2-1)\), and for \(m=2\) it is spanned by \(u^j e_\epsilon\) with \(|j|\leq d\) on \(\mathbb G_m\mathchar\numexpr"2000+\symAMSb*"100+"6F\relax  C_2\).
+
+The local families under consideration are: effective henselian discrete valuation rings with finite odd residue fields; henselizations \((S_{\mathfrak m})^h\) where \(S\) is a supplied finitely presented algebra over a supplied finite odd field or over \(\mathbb Z\), with a supplied surjection to a finite odd residue field and kernel \(\mathfrak m\); strict henselizations \((S_{\mathfrak m})^{\rm sh}\) of the latter arithmetic rings with a specified embedding of the residue field in its algebraic closure; and computably supplied sequential filtered colimits of these Noetherian henselian local rings along computable flat local maps inducing the identity on one fixed effective finite odd residue field or specified algebraic closure of a finite odd field. The effective inputs are computably enumerable finite exact coefficient names with decidable equality and computable arithmetic, residues and unit inversion, with the supplied valuation, uniformizer, exact division whenever the divisor divides, and finite congruence arithmetic in the discrete valuation case; the finite-presentation and transition data are part of the inputs in the other cases. For each index \(i\) choose a ring \(R_i\) from one of these families, with its specified finite input access, and put \(R=\prod_iR_i\). Different odd residue characteristics and Noetherian and non-Noetherian factors may occur.
+
+Use each factor's proved canonical indecomposable indices.
+For a symmetric index write its coordinate as \((a_j,b_j)\),
+where \(a_j\in\mathbf Z\) and \(b_j\in\mathbf Z/2\) in
+finite residue, and put \(b_j=0\) in algebraically closed
+residue. All other indices have one integer coordinate.
+For each canonical indecomposable let \(n_j\) be its free rank and \(d_j\) its minimal coefficient degree, and define the following quantities, with the convention just given.
+\[w_j=\begin{cases}n_j,&j\text{ symmetric or unitary},\\2n_j,&j\text{ alternating or paired},\end{cases}
+ \quad
+ \delta_j=\begin{cases}1,&j\text{ symmetric},\ a_j=0,\ b_j=1,\\0,&\text{otherwise},\end{cases}\]
+\[r_+=\sum_jw_j\max(a_j,0)+\sum_{j\text{ symmetric}}n_j\delta_j,\quad
+ r_-=\sum_jw_j\max(-a_j,0)+\sum_{j\text{ symmetric}}n_j\delta_j,\quad
+ c=\max(\{d_j:a_j\ne0\text{ or }(j\text{ symmetric},b_j=1)\}\cup\{0\}).\] Then
+\[WG_{\rm sp}(BO_{m,R})\hookrightarrow
+             \prod_i WG_{\rm sp}(BO_{m,R_i})             \qquad(\text{1})\]
+is injective, and its image consists exactly of the
+families with uniformly bounded \(r_+\), \(r_-\) and \(c\).
+At each coordinate these three integers are computable
+from its finite canonical data and are the simultaneous
+minimum positive rank, negative rank and common
+coefficient degree of a difference of actual forms.
+
+Products and every prescribed exterior operation in
+(1) are coordinatewise. Each requested coordinate
+is computed by the ordinary terminating local algorithm.
+No finite decision algorithm for equality or boundedness
+of an arbitrary infinitely supplied family is asserted.
+In particular it gives these coordinates for products of henselizations and strict henselizations of \(\mathbb F_q[x_1,x_2,\ldots]_{(x_1,x_2,\ldots)}\) and \(\mathbb Z[x_1,x_2,\ldots]_{(p,x_1,x_2,\ldots)}\), where \(q\) is a power of an odd prime \(p\) and strict henselization uses the fixed algebraic residue closure.
+\end{theorem}
+
+\begin{proof}
+Each local algorithm gives exact positive and negative minimum ranks and minimum coefficient degree, with witnesses realizing all three. A global form has bounded idempotent size and coaction degree, hence bounds them uniformly on its restrictions. Conversely pad the uniformly bounded local free modules as summands of a common free module; entries in the common finite degree coalgebra assemble to actual matrices over the product. The metric, coassociativity and inverse identities are finite coefficient equations, so they hold globally. Factorwise isometries also assemble in the product, using cancellation for actual forms at each factor; this gives injectivity on the group completion. Tensor and exterior operations commute with restriction.
+\end{proof}
+
+\noindent\textit{Source.} From ``Research on Grothendieck’s Descentes, cotes 126–133''. Check in the integration: independent re-proof.
+
+\begin{theorem}[Canonical representation templates over a finite local algebra]
+\label{theorem-research-sa17-artinian-algclosed-templates}
+Let \(k\) be algebraically closed of characteristic \(p>2\), let \(R\) be a finite-dimensional commutative local \(k\)-algebra of dimension \(c\) with a fixed multiplication-table basis, and let \(G_R=O_{m,R}\) be the split orthogonal group for a fixed \(m\geq0\). The coefficient degree is the least \(d\) for which the coaction coefficients lie in the degree-\(d\) coordinate coalgebra of \(O_m\); eigenvalue parameters use the fixed order employed in the canonical matrix templates of the chapter. Rational modules here have finite free underlying \(R\)-module.
+
+For every \(n\geq1\) and \(d\geq0\), a finite algorithm constructs polynomial
+matrix templates over \(k\), with polynomial/eigenvalue-order domains, for
+exactly one representative of each indecomposable rational \(G_R\)-module
+of \(R\)-rank \(n\) and minimal coefficient degree \(d\).
+The templates encode the \(R\)-action and the rational group action on the
+underlying \(cn\)-dimensional \(k\)-space. The algorithm recovers an \(R\)-basis
+of every specialized member and its coaction matrices over \(R\).
+
+The union of these templates gives a parameter set \(\boldsymbol{\mathcal{I}}_R\) with no
+remaining isomorphism quotient. \(R\)-duality is computable on this set.
+The symmetric and alternating types are specified by finite Boolean
+polynomial conditions on each canonical domain; every self-dual
+indecomposable has exactly one of those types.
+\end{theorem}
+
+\begin{proof}
+Encode both the finite local R-action and degree-d group coaction as a simultaneous representation of R\ensuremath{\otimes}C\_d*. Freeness is a rank/nonsingularity test for a candidate module basis and is decidable by the polynomial minors of its universal coefficient matrix. Minimal coefficient degree and indecomposability are constructible using the prior simultaneous-matrix canonical templates, restricting their domains to these tests. A specialized free basis is obtained by choosing a nonzero minor and solving the resulting equations. Duality uses inverse transpose and the antipode; invariant symmetric and alternating forms use linear equations and determinant tests. Over an algebraically closed odd base the endomorphism division algebra of an indecomposable is k, so precisely one sign is possible.
+\end{proof}
+
+\noindent\textit{Source.} From ``Research on Grothendieck’s Descentes, cotes 126–133''. Check in the integration: independent re-proof.
+
+\begin{theorem}[Special exterior-power identities for split orthogonal groups over fields]
+\label{theorem-research-sa17-bo-field-lambda}
+\(WG_{\mathrm{sp}}(B_G)\) denotes the group completion of isometry classes of finite projective rational \(G\)-representations with nonsingular invariant symmetric forms, with orthogonal sum as addition, tensor product as multiplication, and exterior-power operations; only orthogonal direct-sum relations are imposed.
+
+Let \(k\) be any field of characteristic \(p>2\), and let \(O_m\) be the split
+orthogonal group, including \(O_0=1\). Then exterior powers make
+\(WG_{\mathrm{sp}}(B_{O_m})\) a special \(\lambda\)-ring if and only if
+\(m\leq2\). Thus the low-rank cases left by the bound \(m\geq p+4\) are
+all decided. The negative assertion holds over arbitrary perfect fields
+and arbitrary algebraically closed fields, with no distinction in the
+criterion.
+\end{theorem}
+
+\begin{proof}
+For ranks \ensuremath{\leq}2 equivariant sequences split by weights for the split torus and averaging its order-two symmetry, so split and exact form operations give the special identities. For m\ensuremath{\geq}4 restrict the rank-four witness to a constant cyclic unipotent subgroup; the defect contains a nonzero multiple of w\ensuremath{-}1 in the free indecomposable basis. In rank three use SO\ensuremath{_{3}}=PGL\ensuremath{_{2}}, representations H(Sym\^{}(2p\ensuremath{-}2)) and Sym\^{}(p\ensuremath{-}1) descending from SL\ensuremath{_{2}}, and the upper-unitriangular cyclic restriction to detect the defect. The form on Sym\^{}(p\ensuremath{-}1) is symmetric and nondegenerate since (p\ensuremath{-}1)! is invertible. Extend it to O\ensuremath{_{3}} using g\ensuremath{\mapsto}det(g)g. These witnesses work over the prime field and over every odd-characteristic field.
+\end{proof}
+
+\noindent\textit{Source.} From ``Research on Grothendieck’s Descentes, cotes 126–133''. Check in the integration: independent re-proof.
+
+\begin{theorem}[Galois indices for indecomposable orthogonal representations]
+\label{theorem-research-sa17-perfect-galois-indices}
+Let \(k\) be a perfect field of characteristic \(p>2\), fix \(m\geq0\), and let \(O_{m,k}\) be the split orthogonal group. Let \(\boldsymbol{\mathcal{I}}_{\bar k}\) index the isomorphism classes of nonzero indecomposable finite-dimensional rational \(O_{m,\bar k}\)-modules \(U_i\), and let \(\boldsymbol{\mathcal{O}}_k\) be the set of its orbits under \(\operatorname{Gal}(\bar k/k)\). Then \(\boldsymbol{\mathcal{O}}_k\) is in bijection with
+the indecomposable finite-dimensional rational \(O_{m,k}\)-modules.
+Write \(M_\Omega\) for the module attached to the orbit \(\Omega\).
+There is a positive integer \(s_\Omega\) such that
+\[(M_\Omega)_{\bar k}
+       \simeq\bigoplus_{i\in\Omega}U_i^{\oplus s_\Omega}.
+                                                        \qquad(\text{1})\]
+The integer is the degree of the residue division algebra
+\(D_\Omega=\operatorname{End}(M_\Omega)/\operatorname{rad}\) over
+its center \(K_\Omega\):
+\[[K_\Omega:k]=|\Omega|,\qquad
+ s_\Omega^2=\dim_{K_\Omega}D_\Omega.
+                                                        \qquad(\text{2})\]
+All this data can be obtained from one explicitly constructed
+finite-dimensional endomorphism algebra over \(k\): choose a finite
+Galois extension \(L/k\) defining one \(U_i\), form the restriction of
+scalars \(W=\operatorname{Res}_{L/k}U_i\), and compute
+\(E=\operatorname{End}_{O_{m,k}}(W)\) by linear equations.
+Then \(E/\operatorname{rad}E\simeq M_r(D_\Omega)\) for some \(r\),
+and the image on \(W\) of any lifted primitive idempotent of this
+simple algebra is \(M_\Omega\). Different choices give isomorphic
+modules and the same index and division-algebra isomorphism class.
+The least coefficient degree is constant on \(\Omega\) and is also
+the least coefficient degree of \(M_\Omega\).
+
+Coefficient degree refers to the filtration of the coordinate Hopf algebra of the split orthogonal group by polynomial degree in its matrix-coordinate functions.
+\end{theorem}
+
+\begin{proof}
+For an indecomposable M the finite endomorphism algebra is local. Over perfect k the center K of its residue division algebra is separable, so extension to \ensuremath{\bar{k}} preserves the radical and its quotient splits as {[}K:k{]} equal-size matrices. Krull--Schmidt identifies their sizes with multiplicities s and their transitively permuted factors with the single Galois orbit. Conversely descend an absolute summand to a finite Galois extension and restrict scalars; the one-orbit semisimple quotient is simple, so a lifted primitive idempotent selects the unique indecomposable over k. Uniqueness follows from the same block description or Noether--Deuring. Coefficient degree is unchanged under Galois functions and bracketed by scalar extension versus restriction and passage to constant-matrix direct summands.
+\end{proof}
+
+\noindent\textit{Source.} From ``Research on Grothendieck’s Descentes, cotes 126–133''. Check in the integration: independent re-proof.
+
+\begin{proposition}[Split orthogonal form parameters over perfect C1 fields]
+\label{proposition-research-sa17-c1-galois-wg}
+Here \(O_{m,k}\) is the split orthogonal group over \(k\), and \(WG_{\mathrm{sp}}(BO_m/k)\) is the group completion, under orthogonal sum, of isometry classes of finite projective rational \(O_{m,k}\)-representations with nonsingular invariant symmetric forms; tensor products and exterior powers give its ring and exterior operations, and hyperbolic forms are retained.
+
+Let \(k\) be perfect and \(C_1\) of characteristic \(p>2\).
+Let the Galois indices be the \(\operatorname{Gal}(\bar k/k)\)-orbits of indecomposable finite-dimensional rational representations of the split \(O_{m,\bar k}\); each orbit determines an indecomposable rational \(O_{m,k}\)-module. The Schur index is the common multiplicity of the geometric constituents of that module, and all these indices are one.
+For each self-dual Galois index \(i\) choose an invariant nonsingular
+\(\varepsilon_i\)-symmetric form \(q_i\) on its associated \(k\)-module \(M_i\).
+Its residue endomorphism algebra is a finite field extension \(K_i/k\);
+let \(\sigma_i\) be the adjoint involution on that field. Partition
+the indices into symmetric type \((\sigma_i=1,\varepsilon_i=1)\),
+alternating type \((\sigma_i=1,\varepsilon_i=-1)\), unitary type
+\((\sigma_i\ne1)\), and one index from every non-self-dual pair.
+Then the split orthogonal-sum group is
+\[WG_{\rm sp}(BO_m/k)\simeq
+ \bigoplus_{i\in\boldsymbol{\mathcal{J}}_{\rm s}}
+    \bigl(\mathbb Z\oplus K_i^\times/(K_i^\times)^2\bigr)
+ \ \oplus\!
+ \bigoplus_{i\in\boldsymbol{\mathcal{J}}_{\rm a}\cup\boldsymbol{\mathcal{J}}_{\rm u}
+                      \cup\boldsymbol{\mathcal{J}}_{\rm h}}\mathbb Z .    \qquad(\text{1})\]
+The integer in symmetric or unitary type is multiplicity dimension;
+in alternating type it is half that dimension; in a paired type it
+is the common multiplicity of the two members. In symmetric type
+the second coordinate is the determinant of the residual multiplicity
+form. These are explicit field-form parameters, without a residual
+hermitian-form isometry quotient.
+
+The symbols \(\boldsymbol{\mathcal{J}}_{\rm s},\boldsymbol{\mathcal{J}}_{\rm a},\boldsymbol{\mathcal{J}}_{\rm u},\boldsymbol{\mathcal{J}}_{\rm h}\) denote respectively the symmetric, alternating, unitary, and paired index sets just described; \(m\geq0\) is fixed.
+\end{proposition}
+
+\begin{proof}
+For perfect C\ensuremath{_{1}} fields all finite centers are again C\ensuremath{_{1}}. The reduced norm on a nontrivial finite division algebra would have a nonzero isotropic vector by the C\ensuremath{_{1}} dimension criterion, so all residue division algebras equal their center and all Schur indices are 1. Radical transfer separates self-dual and paired indices. Over these C\ensuremath{_{1}} fields unitary norms are onto, symmetric forms are classified by rank and square determinant by cancelling hyperbolic planes, and alternating forms by half-rank; nonselfdual pairs give their common multiplicity.
+\end{proof}
+
+\noindent\textit{Source.} From ``Research on Grothendieck’s Descentes, cotes 126–133''. Check in the integration: independent re-proof.
+
+\begin{theorem}[Canonical split form groups over henselian global-field bases]
+\label{theorem-research-sa17-henselian-global-coefficient-wg}
+Here \(O_{m,R}\) is the split orthogonal group over \(R\), and \(WG_{\mathrm{sp}}(BO_m/R)\) is the group completion, under orthogonal sum, of isometry classes of finite projective rational \(O_{m,R}\)-representations with nonsingular invariant symmetric forms; tensor products and exterior powers give its ring and exterior operations, and hyperbolic forms are retained.
+
+Let \(K\) be a supplied finite field tower over \(\mathbb F_q(t)\) with \(q\) odd, and let \(v\) be a specified place of the global function field \(K\). Put \(H=\operatorname{Frac}((\mathcal O_{K,v})^h)\), the fraction field of the henselization of its valuation ring, and let \(k/H\) be a supplied finite field tower, possibly inseparable.
+For every \(m\geq0\) the following coefficient
+rings have complete ordinary terminating
+classification and split-\(WG\) operation
+algorithms for rational \(O_{m,R}\)-representations:
+
+\begin{enumerate}
+\item
+  every finite-dimensional commutative
+  \(k\)-algebra \(R\) given by its multiplication
+  table;
+\item
+  \(R=B^h\), where \(B\) is a countable
+  commutative local ring with exact decidable
+  finite names, computable arithmetic and
+  residue map, and an ordinary algorithm
+  computing finite generators of every
+  finite matrix kernel over \(B\), whose
+  residue field is a supplied finite
+  extension of \(k\).
+\end{enumerate}
+
+In each case all finite projective
+indecomposable rational representations
+have a decidable literal canonical
+index set \(\boldsymbol{\mathcal{I}}_R\subseteq\mathbf N\).
+Module isomorphism, indecomposability,
+duality, existence of either invariant
+nonsingular form sign, actual equivariant
+isometry, and equality in
+\(WG_{\rm sp}(BO_{m,R})\) are decidable.
+
+For each self-dual index \(i\), one computes
+a reference form \(q_i\) of sign
+\(\varepsilon_i\), the actual residue
+division algebra \(D_i\) of its
+endomorphism ring, and the induced
+adjoint involution \(\sigma_i\).
+There is a canonical additive description
+\[WG_{\rm sp}(BO_{m,R})\simeq
+ \bigoplus_{i=i^*}\mathcal G(D_i,\sigma_i,\varepsilon_i)
+ \ \oplus\
+ \bigoplus_{\{i,i^*\},\ i\ne i^*}\mathbf Z,              \qquad(\text{1})\]
+where \(\mathcal G\) is the literal
+decidable least-Gram-pair group of
+the theorem ``Decidable hermitian isometry over effective henselian valued fields'' {[}E:RESEARCH\_SA17:C:henselian-hermitian-isometry{]}.
+Every finite coordinate vector has
+computable actual positive and negative
+representatives.
+Products and every specified exterior
+coefficient of finite virtual inputs
+are computed in finite time.
+No unresolved division-algebra or
+hermitian-isometry quotient is part
+of the output.
+
+Here \(i^*\) denotes the \(R\)-dual index and \(\mathcal G(D,\sigma,\varepsilon)\) is the group completion of nonsingular \(\varepsilon\)-hermitian forms on finite-dimensional right \(D\)-spaces, with a class represented canonically by the least finite code of a pair of Gram matrices whose difference is that class. A non-self-dual pair contributes the hyperbolic integer coordinate.
+\end{theorem}
+
+\begin{proof}
+Use finite global henselian field arithmetic to compute the actual division factors and radicals of endomorphism algebras, with possible inseparable centers retained. For finite coefficient algebras solve linear equations over k; for the B\ensuremath{^{h}} alternative, descend finite matrices to a pointed étale stage and use flatness on the supplied computable full kernel. Henselian radical lifting supplies actual summands and reference forms. Residual multiplicity is decided by the separate hermitian-isometry algorithm; running through earlier Gram-pair codes gives a literal least representative. Balanced tensor products and exterior minors give all finite virtual coefficients by finite inverse-series recursion.
+\end{proof}
+
+\noindent\textit{Source.} From ``Research on Grothendieck’s Descentes, cotes 126–133''. Check in the integration: independent re-proof.
+
+\begin{theorem}[Bounded canonical coordinates for products of henselian bases]
+\label{theorem-research-sa17-henselian-products-wg}
+Here \(O_{m,R}\) is the split orthogonal group over \(R\), and \(WG_{\mathrm{sp}}(BO_m/R)\) is the group completion, under orthogonal sum, of isometry classes of finite projective rational \(O_{m,R}\)-representations with nonsingular invariant symmetric forms; tensor products and exterior powers give its ring and exterior operations, and hyperbolic forms are retained.
+
+Let \((R_i)_{i\in I}\) be any family of the solved henselian local coefficient factors: each carries canonical indecomposable and residue-form indices, the finite-residue or algebraically-closed-residue split form classification, and the ordinary isomorphism, isometry and operation algorithms. Here finite-residue symmetric types have coordinates \(\mathbb Z\oplus\mathbb Z/2\), and the other types, as well as all algebraically-closed-residue types, have integer coordinates.
+Put \(R=\prod_{i\in I}R_i\).
+There is an injective homomorphism preserving products
+and every exterior operation,
+\[WG_{\rm sp}(BO_{m,R})\longrightarrow
+                 \prod_{i\in I}WG_{\rm sp}(BO_{m,R_i}).   \qquad(\text{1})\]
+In the literal canonical coordinates of the local factors,
+its image is exactly the set of families \((\xi_i)\) for
+which the following three nonnegative integer functions
+are bounded on \(I\):
+\[i\longmapsto r_+(\xi_i),\qquad
+              i\longmapsto r_-(\xi_i),\qquad
+              i\longmapsto c(\xi_i).                    \qquad(\text{2})\]
+Each value in (2) is obtained by a finite calculation
+on that coordinate. Products and exterior operations in
+this presentation are coordinatewise and are computed
+by the ordinary local algorithms at every requested
+coordinate. No finite algorithm deciding equality or
+boundedness of an arbitrary infinite family is asserted.
+
+This includes infinite non-Noetherian products of the
+noncomplete rings \((\mathbf F_q[t]_{(t)})^h\).
+For example the countable product of one such ring
+admits no profinite ring topology, so this case is not
+contained in the preceding profinite classification.
+
+For the canonical local form coordinates, write \(\xi=\sum_{j\in\boldsymbol{\mathcal{I}}_{\mathrm s}}(a_je_j+b_jt_j)+\sum_{j\notin\boldsymbol{\mathcal{I}}_{\mathrm s}}a_je_j\), with \(a_j\in\mathbb Z\), \(b_j\in\{0,1\}\) and finite support; omit \(b_j\) when there is no square-class bit. Let \(n_j,d_j\) be the rank and least coefficient degree of the indexed indecomposable, and set \(w_j=n_j\) for symmetric or unitary type and \(w_j=2n_j\) for alternating or paired type. Put \(\delta_j=1\) when \(j\) is symmetric, \(a_j=0\) and \(b_j=1\), and \(\delta_j=0\) otherwise. Then \(r_+(\xi)=\sum_jw_j\max(a_j,0)+\sum_{j\in\boldsymbol{\mathcal{I}}_{\mathrm s}}n_j\delta_j\), \(r_-(\xi)=\sum_jw_j\max(-a_j,0)+\sum_{j\in\boldsymbol{\mathcal{I}}_{\mathrm s}}n_j\delta_j\), and \(c(\xi)\) is the maximum of \(0\) and the \(d_j\) for nonzero coordinates. Symmetric and alternating types have trivial residue adjoint and the respective sign of a reference form, unitary type has nontrivial residue adjoint, and paired type selects one non-self-dual pair.
+
+Coefficient degree refers to the filtration of the coordinate Hopf algebra of the split orthogonal group by polynomial degree in its matrix-coordinate functions.
+\end{theorem}
+
+\begin{proof}
+Assemble local minimizing forms of uniformly bounded ranks and degree by padding their coaction and Gram matrices as bounded idempotent records. The finite integral coefficient bases permit arbitrary product coordinates inside one Hopf degree. Conversely restriction bounds these three quantities, and local isometries realizing fiberwise equality assemble to a global one without assuming cancellation over the product. For the countable power of the countable infinite henselization, each coordinate quotient would be a compact Hausdorff infinite countable group in a profinite topology if its kernel were closed; the defining principal-idempotent kernel is a compact image and hence closed. Such a compact group is uncountable by the nested two-branch argument. This distinguishes the product example from profinite coefficients.
+\end{proof}
+
+\noindent\textit{Source.} From ``Research on Grothendieck’s Descentes, cotes 126–133''. Check in the integration: independent re-proof.
+
+\begin{theorem}[Canonical polynomial templates for orthogonal modules]
+\label{theorem-research-sa17-om-canonical-templates}
+Let \(k\) be an algebraically closed field of characteristic \(p>2\) in the source's exact field-arithmetic and polynomial-root-access model, with the fixed eigenvalue order used for canonical matrix tuples. Fix \(m\geq0\) and a split nonsingular symmetric Gram matrix \(J\) over \(k\), and let \(O_m\) be its orthogonal group. Coefficient degree is the least \(d\) for which all coaction matrix coefficients lie in the image \(C_d\) of polynomials of total degree at most \(d\) in \(k[x_{ij}]/(X^{\mathsf t}JX-J)\).
+
+For every \(n\geq1\) and \(d\geq0\), a finite algorithm constructs a finite list
+of polynomial matrix templates and polynomial/eigenvalue-order domains
+parametrizing, without repetitions, all indecomposable \(n\)-dimensional
+rational \(O_m\)-modules of minimal coefficient degree \(d\). Their union over
+\((n,d)\) is an explicit parameter set \(\boldsymbol{\mathcal{I}}\) for all nonzero
+indecomposable rational \(O_m\)-modules.
+
+Duality is a finite algorithm on \(\boldsymbol{\mathcal{I}}\). The self-dual part is
+partitioned by explicit polynomial conditions into symmetric and
+alternating types. The remaining parameters occur in computable
+two-element duality orbits. There is no unclassified isomorphism quotient
+in any of these assertions.
+\end{theorem}
+
+\begin{proof}
+Choose nested monomial bases of the bounded coefficient coalgebras of the split orthogonal coordinate algebra; coassociativity becomes the finite-dimensional dual algebra multiplication equations. Matrices for its basis are classified by simultaneous similarity in the prescribed canonical-matrix reduction and field-access model. Apply the reductions to fixed (n,d), restricting by polynomial identities, exclusion of d\ensuremath{-}1 and absence of nontrivial centralizing idempotents. The resulting parameter domains retain the chosen eigenvalue ordering. Duals are canonicalized using antipode transpose. Invariant Gram matrices of each sign form a linear space, and determinant nonvanishing is a finite polynomial test; at an absolutely indecomposable self-dual module the one-dimensional residue division field forbids both signs.
+\end{proof}
+
+\noindent\textit{Source.} From ``Research on Grothendieck’s Descentes, cotes 126–133''. Check in the integration: independent re-proof.
+
+\begin{theorem}[Canonical orthogonal representation and form algorithms over finite fields]
+\label{theorem-research-sa17-om-finite-field-algorithm}
+For the split orthogonal group \(O_m\) over a ring \(R\) with \(2\) invertible, \(WG_{\rm sp}(BO_{m,R})\) is the group completion of isometry classes of finite projective rational \(O_m\)-representations with invariant nonsingular symmetric bilinear forms under orthogonal sum. Multiplication is tensor product and \(\lambda^j\) is the induced exterior-power operation; hyperbolic forms are retained in this split group. The coefficient degree of a representation is the least \(d\) for which its coaction coefficients belong to the finite free integral coalgebra \(C_d\subset\mathbb Z[1/2][O_m]\), after base change. For \(m\geq3\), \(C_d\) is the image of polynomials of total matrix-coordinate degree at most \(d\); for \(m=0\) it is the constant ring, for \(m=1\) the whole coordinate ring \(\mathbb Z[1/2][z]/(z^2-1)\), and for \(m=2\) it is spanned by \(u^j e_\epsilon\) with \(|j|\leq d\) on \(\mathbb G_m\mathchar\numexpr"2000+\symAMSb*"100+"6F\relax  C_2\).
+
+Let \(k=\mathbb F_q\) with \(q\) odd, let \(m\geq0\), and fix a split
+nonsingular symmetric matrix \(J\) defining \(O_m\). Fix an ordering of
+the finite set \(k\). For each \(n,d\), enumerate all \(n\)-dimensional action-matrix tuples for the finite algebra \(C_d(k)^*\) satisfying its unit and multiplication equations, require minimal coefficient degree \(d\), discard tuples whose centralizer contains an idempotent other than \(0,I\), and retain the least simultaneous conjugate under \(\mathrm{GL}_n(k)\). This produces a repetition-free index set \(\boldsymbol{\mathcal{J}}\) for all indecomposable rational \(O_m\)-modules and computes duality and multiplicity-form data. For each
+dimension \(n\) and minimal coefficient degree \(d\) the list is finite.
+
+Let \(U_i\) be its indexed modules. For each self-dual \(i\), choose the first
+invariant nonsingular \(\varepsilon_i\)-symmetric form in the finite
+enumeration of form matrices, searching the symmetric case first.
+Write \(D_i=\operatorname{End}_{O_m}(U_i)/\operatorname{rad}\) and let \(\sigma_i\) be
+its adjoint involution. These are explicitly computed finite fields
+with involution. Partition the indices into
+\[\begin{array}{c|l}
+ \boldsymbol{\mathcal{J}}_{\mathrm s}&U_i\simeq U_i^*,\quad
+       \sigma_i=1,\quad\varepsilon_i=1,\\
+ \boldsymbol{\mathcal{J}}_{\mathrm a}&U_i\simeq U_i^*,\quad
+       \sigma_i=1,\quad\varepsilon_i=-1,\\
+ \boldsymbol{\mathcal{J}}_{\mathrm u}&U_i\simeq U_i^*,\quad\sigma_i\ne1,\\
+ \boldsymbol{\mathcal{J}}_{\mathrm h}&\text{the smaller index in each non-self-dual pair.}
+ \end{array}\]
+Then there is the explicit additive decomposition
+\[WG_{\mathrm{sp}}(BO_m)=
+ \bigoplus_{i\in\boldsymbol{\mathcal{J}}_{\mathrm s}}
+       (\mathbb Z e_i\oplus(\mathbb Z/2)t_i)
+ \ \oplus\!
+ \bigoplus_{i\in\boldsymbol{\mathcal{J}}_{\mathrm a}\cup
+                    \boldsymbol{\mathcal{J}}_{\mathrm u}\cup\boldsymbol{\mathcal{J}}_{\mathrm h}}
+       \mathbb Z e_i.                                      \qquad(\text{1})\]
+In symmetric type take \(e_i=[q_i]\) and \(t_i=[q_i a]-[q_i]\), where \(a\) is an invertible self-adjoint lift in \(\operatorname{End}(U_i)\) of the first nonsquare in \(D_i\). In alternating and paired types take \(e_i=[H(U_i)]\), where \(H(U_i)=U_i\oplus U_i^*\) has its hyperbolic evaluation pairing. In unitary type choose the first nonzero \(c\in D_i\) with \(\sigma_i(c)=\varepsilon_i c\), lift it to \(b\), put \(a=(b+\varepsilon_i b^*)/2\) for the \(q_i\)-adjoint \(*\), and take \(e_i=[q_i a]\).
+Their products, and every exterior-power coefficient of any finite
+integral combination, are determined by terminating finite procedures.
+Thus (1), with those procedures, determines the entire split ring
+and its exterior operations over \(k\).
+\end{theorem}
+
+\begin{proof}
+For each (rank, least degree) choose a basis of the bounded coefficient coalgebra. Over F\_q the space of coaction tuples is finite. Check the identities, discard decomposables by looking for idempotents, and quotient by finite GL conjugation using the least representative. The residual endomorphism division algebra is a finite field; test the possible form signs by solving for a nonsingular invariant form. Symmetric identity-involution blocks have rank and determinant (\ensuremath{\mathbf{Z}}\ensuremath{\oplus}\ensuremath{\mathbf{Z}}/2 after completion), unitary and alternating blocks have their ordinary rank generator and nonselfdual pairs one hyperbolic generator. Form the actual tensor and exterior matrices with determinant pairings and reclassify; virtual coefficients follow by inverse series. Arithmetic and all searches terminate for finite input.
+\end{proof}
+
+\noindent\textit{Source.} From ``Research on Grothendieck’s Descentes, cotes 126–133''. Check in the integration: independent re-proof.
+
+\begin{theorem}[Canonical orthogonal form indices over finite bases]
+\label{theorem-research-sa17-om-finite-base-algorithm}
+Here \(O_{m,R}\) is the split orthogonal group over \(R\), and \(WG_{\mathrm{sp}}(BO_m/R)\) is the group completion, under orthogonal sum, of isometry classes of finite projective rational \(O_{m,R}\)-representations with nonsingular invariant symmetric forms; tensor products and exterior powers give its ring and exterior operations, and hyperbolic forms are retained.
+
+Coefficient degree refers to the filtration of the coordinate Hopf algebra of the split orthogonal group by polynomial degree in its matrix-coordinate functions.
+
+For every finite commutative ring \(R\) with \(2\in R^\times\) and every
+split \(O_m\) over \(R\), there is a uniform algorithm giving explicit
+canonical indices for all indecomposable finite projective rational
+representations, all their duality and residue-form data, and the
+entire ring \(WG_{\mathrm{sp}}(BO_m/R)\) with its exterior operations.
+
+More precisely, write the computable finite local decomposition as
+\(R=\prod_{\nu=1}^sR_\nu\). Over each \(R_\nu\), the index set
+\(\boldsymbol{\mathcal{J}}(R_\nu)\) is a union of explicit finite lists, one for each
+free rank \(n\geq1\) and minimal polynomial coefficient degree \(d\geq0\).
+For a self-dual index choose a nonsingular invariant form of sign
+\(\varepsilon_i\), and compute the finite residue endomorphism field
+\(D_i\) with its adjoint involution \(\sigma_i\). Define the symmetric,
+alternating, unitary and non-self-dual-pair index sets
+\(\boldsymbol{\mathcal{J}}_{\mathrm s},\boldsymbol{\mathcal{J}}_{\mathrm a},
+\boldsymbol{\mathcal{J}}_{\mathrm u},\boldsymbol{\mathcal{J}}_{\mathrm h}\) by \(\boldsymbol{\mathcal{J}}_{\mathrm s}=\{i:\sigma_i=1,\varepsilon_i=1\}\), \(\boldsymbol{\mathcal{J}}_{\mathrm a}=\{i:\sigma_i=1,\varepsilon_i=-1\}\), \(\boldsymbol{\mathcal{J}}_{\mathrm u}=\{i:\sigma_i\ne1\}\), and one index from each pair of non-self-dual mutually dual modules for \(\boldsymbol{\mathcal{J}}_{\mathrm h}\).
+Then, with the concrete generators constructed below,
+\[\begin{split}
+ WG_{\mathrm{sp}}(BO_m/R_\nu)
+   &\simeq
+    \bigoplus_{i\in\boldsymbol{\mathcal{J}}_{\mathrm s}(R_\nu)}
+       \bigl(\mathbb Z e_i\oplus(\mathbb Z/2)t_i\bigr)\\
+   &\hspace{8mm}\oplus
+    \bigoplus_{i\in
+      \boldsymbol{\mathcal{J}}_{\mathrm a}(R_\nu)\cup
+      \boldsymbol{\mathcal{J}}_{\mathrm u}(R_\nu)\cup
+      \boldsymbol{\mathcal{J}}_{\mathrm h}(R_\nu)}
+       \mathbb Z e_i,\\
+ WG_{\mathrm{sp}}(BO_m/R)
+   &\simeq \prod_{\nu=1}^s WG_{\mathrm{sp}}(BO_m/R_\nu).
+ \end{split}                                             \qquad(\text{1})\]
+The second line is an isomorphism of rings with exterior operations,
+computed componentwise. Every requested product and every specified
+exterior-power coefficient of a virtual element is obtained in
+finite time. No uncomputed representation or form isomorphism
+quotient remains in these indices or coefficients.
+The indices over \(R\) itself are obtained by extending each local
+indecomposable by zero on the other factors.
+
+For a symmetric index with chosen form \(q_i\), take \(e_i=[q_i]\) and \(t_i=[q_i a]-[q_i]\), where \(a\) is a self-adjoint unit lifting a fixed nonsquare of \(D_i\). For alternating and paired indices, \(e_i\) is the hyperbolic form on the indexed module and its dual. For a unitary index choose a unit \(a\) in its endomorphism algebra with \(a^*=\varepsilon_i a\) and put \(e_i=[q_i a]\); the proof constructs these lifts by finite searches.
+\end{theorem}
+
+\begin{proof}
+Split a finite commutative ring by its finitely many local idempotents; on a local factor finite projectives are free. For bounded rank and polynomial degree the coordinate-ring coefficients form an effectively finite set, even if their span is not free. Check coassociativity in the tensor Hopf presentation, remove lower degrees and conjugate duplicates by finite enumeration. A commuting idempotent gives an actual module splitting. Endomorphism rings are finite with nilpotent radical and finite residual division fields. Enumerating invertible intertwiners and signed Gram matrices, then applying hermitian radical transfer, gives rank/determinant, unitary, alternating and hyperbolic coordinates. Tensor products and exterior minors are finite computations, followed by reclassification; the zero ring gives the zero group.
+\end{proof}
+
+\noindent\textit{Source.} From ``Research on Grothendieck’s Descentes, cotes 126–133''. Check in the integration: independent re-proof.
+
+\begin{theorem}[Filtered continuity of split orthogonal form rings]
+\label{theorem-research-sa17-splitwg-filtered-colimits}
+For the split orthogonal group \(O_m\) over a ring \(R\) with \(2\) invertible, \(WG_{\rm sp}(BO_{m,R})\) is the group completion of isometry classes of finite projective rational \(O_m\)-representations with invariant nonsingular symmetric bilinear forms under orthogonal sum. Multiplication is tensor product and \(\lambda^j\) is the induced exterior-power operation; hyperbolic forms are retained in this split group. Fix \(m\geq0\) and write \(\mathcal W(R)=WG_{\rm sp}(BO_{m,R})\). A ring is locally finite when every finite subset lies in a finite unital subring; the filtered colimit is taken in commutative rings and in the corresponding groups with their operations.
+
+For every filtered system \((R_i)\) of commutative rings with \(2\)
+invertible, scalar extension induces an isomorphism
+\[\mathop{\rm colim}_i\mathcal W(R_i)
+       \ \xrightarrow{\ \sim\ }\ 
+ \mathcal W\bigl(\mathop{\rm colim}_iR_i\bigr) .             \qquad(\text{1})\]
+It preserves products and every exterior operation. Two classes
+represented at finite stages have the same image if and only if
+their scalar extensions are equal at some common later stage.
+
+Consequently, for every locally finite \(R\) with \(2\) invertible,
+\(\mathcal W(R)\) is the explicitly specified directed limit of the
+finite-base groups and operations of
+the theorem ``Canonical orthogonal form indices over finite bases'' {[}E:RESEARCH\_SA17:C:Om-finite-base-algorithm{]}, indexed by the finite unital
+subrings of \(R\). Every transition map is computed by the finite
+matrix procedures described below. This is an exact finite-witness
+equality criterion; it does not assert that an arbitrary presentation
+of a locally finite ring permits one to decide whether such a later
+witness exists.
+\end{theorem}
+
+\begin{proof}
+Represent every finite projective by a finite idempotent matrix, and write its coaction, metric, inverse metric and any isometry/inverse using finite Hopf-algebra polynomial representatives. All equations expressing these data hold at a finite stage of a filtered system. Equality of virtual classes means an actual stable isometry, including its finite auxiliary form; that witness descends to some common stage. Conversely scalar extension transports every such identity. The determinant pairing commutes with base change in every exterior degree. A locally finite ring is the union of its finite unital subrings, in which 2 remains invertible if invertible in the locally finite ring; this gives the stated finite-witness description, not a uniform halting test for non-equality.
+\end{proof}
+
+\noindent\textit{Source.} From ``Research on Grothendieck’s Descentes, cotes 126–133''. Check in the integration: independent re-proof.
+
+\begin{theorem}[Bounded finite-coordinate classification over profinite rings]
+\label{theorem-research-sa17-profinite-wg}
+Here \(O_{m,R}\) is the split orthogonal group over \(R\), and \(WG_{\mathrm{sp}}(BO_m/R)\) is the group completion, under orthogonal sum, of isometry classes of finite projective rational \(O_{m,R}\)-representations with nonsingular invariant symmetric forms; tensor products and exterior powers give its ring and exterior operations, and hyperbolic forms are retained.
+
+A record of bounds \(B,D\) means four matrices \((e,\rho,q,q^\sharp)\): \(e^2=e\) presents a finite projective summand of \(A^B\), \(\rho\) has entries in the fixed finite free degree-\(D\) coefficient coalgebra \(C_D(A)\) of \(O_{m,A}\) and is its counital coassociative coaction on that summand, and \(q=q^t=e^tqe\) is invariant with inverse \(q^\sharp\) on the summand. Explicitly, \(\rho=e\rho e\), \(\varepsilon(\rho)=e\), \(\Delta(\rho_{ij})=\sum_a\rho_{ia}\otimes\rho_{aj}\), \(q^\sharp=e q^\sharp e^t\), \(q^\sharp q=e\), \(qq^\sharp=e^t\), and \(\rho^tq\rho=q\); \(\Delta,\varepsilon\) are the Hopf comultiplication and counit.
+
+Let
+\[R=\varprojlim_{\alpha\in\Lambda} R_\alpha\]
+be a directed inverse limit of finite commutative
+rings with \(2\) invertible and surjective transition
+maps. Thus \(R\) is an arbitrary profinite commutative
+ring with \(2\) invertible, in a chosen finite quotient
+presentation. Put
+\(G_\alpha=WG_{\rm sp}(BO_{m,R_\alpha})\), in the
+explicit canonical coordinates of
+the theorem ``Canonical orthogonal form indices over finite bases'' {[}E:RESEARCH\_SA17:C:Om-finite-base-algorithm{]}.
+
+There is an injective homomorphism preserving all
+exterior operations,
+\[WG_{\rm sp}(BO_{m,R})\longrightarrow
+                       \varprojlim_\alpha G_\alpha.     \qquad(\text{1})\]
+Its image is exactly the set of compatible canonical
+coordinate families \((\xi_\alpha)\) satisfying
+\[\begin{split}
+ \exists B,D\ \forall\alpha:\quad
+ \xi_\alpha\text{ is the difference of the classes}\\
+ \text{of two records (C.3.PF1)--(C.3.PF2)
+ over }R_\alpha\text{ of the same bounds }B,D .
+\end{split}                                             \qquad(\text{2})\]
+For fixed \(B,D,\alpha\), this is a finite decidable
+test. All transition maps, products and specified
+exterior coefficients in these coordinates are
+computed by the finite-base algorithms.
+Hence (1)--(2) give the entire split ring
+as a literal bounded subset of compatible explicitly
+solved finite-coordinate groups, without an
+unclassified isomorphism quotient.
+No ordinary finite decision procedure for equality
+of arbitrary infinite families is asserted.
+
+This includes genuinely non-Noetherian local
+profinite rings, for example
+\[R=\mathbf F_p\mathchar\numexpr"2000+\symAMSb*"100+"6E\relax \prod_{j\geq1}\mathbf F_p\epsilon_j,
+ \qquad
+ \left(\prod_{j\geq1}\mathbf F_p\epsilon_j\right)^2=0,
+ \qquad p>2,                                           \qquad(\text{3})\]
+with the topology of truncation in the \(\epsilon_j\).
+\end{theorem}
+
+\begin{proof}
+A global projective form gives a finite idempotent/coaction/Gram record with one ambient size and bounded degree at every finite quotient. At each level cancellation for actual forms converts equality into an isometry. The solution sets of bounded isometry matrices are finite, so compactness of their product yields compatible choices whenever all finite systems have solutions (a common upper index tests any finite family). For a bounded compatible difference apply the same argument to all pairs of realizing records. Their compatible matrices over the inverse limit satisfy the finite identities, giving actual forms. This handles arbitrary directed finite quotients without a countable cofinality or global freeness assumption; exterior operations commute levelwise.
+\end{proof}
+
+\noindent\textit{Source.} From ``Research on Grothendieck’s Descentes, cotes 126–133''. Check in the integration: independent re-proof.
+
+\begin{theorem}[Finite-image coordinates for powers of a finite ring]
+\label{theorem-research-sa17-finite-ring-powers}
+Here \(O_{m,R}\) is the split orthogonal group over \(R\), and \(WG_{\mathrm{sp}}(BO_m/R)\) is the group completion, under orthogonal sum, of isometry classes of finite projective rational \(O_{m,R}\)-representations with nonsingular invariant symmetric forms; tensor products and exterior powers give its ring and exterior operations, and hyperbolic forms are retained.
+
+Fix \(m\geq0\) and write \(\mathcal W(R)=WG_{\mathrm{sp}}(BO_m/R)\).
+
+Let \(A\) be any finite commutative ring with \(2\) invertible and let
+\(I\) be any set. Coordinate evaluation gives an isomorphism
+\[\mathcal W(A^I)\ \simeq\
+ \bigl\{f:I\longrightarrow\mathcal W(A):
+                    f(I)\text{ is finite}\bigr\}.           \qquad(\text{1})\]
+Addition, multiplication and all exterior operations on the right
+are pointwise. The values in \(\mathcal W(A)\) have the explicit
+canonical indices and coordinates of
+the theorem ``Canonical orthogonal form indices over finite bases'' {[}E:RESEARCH\_SA17:C:Om-finite-base-algorithm{]}.
+
+A unique description of an element is therefore its finite list of
+distinct nonzero values \(b\), together with their disjoint nonempty
+level sets \(I_b\subset I\); the function is zero on the complement.
+This leaves no unclassified representation or form isomorphism
+quotient. On inputs given by finite partitions and their values,
+the operations are finite procedures using Boolean operations
+and equality for the represented subsets of \(I\), and the
+finite-base procedures on the values. For an arbitrary set \(I\),
+an effective representation of its subsets is part of this
+computational access model, not an implicit assumption.
+\end{theorem}
+
+\begin{proof}
+Every finite set of functions I\ensuremath{\to}A with A finite takes values constant on one finite partition. Thus A\^{}I is the filtered union of finite products A\^{}\ensuremath{\Pi}. Orthogonal forms over a finite product split via its idempotents, and passage to a partition refinement simply repeats coordinates. Filtered continuity now gives exactly the finite-image functions I\ensuremath{\to}W(A), with equality visible in a common refinement. Multiplication and all exterior operations act pointwise.
+\end{proof}
+
+\noindent\textit{Source.} From ``Research on Grothendieck’s Descentes, cotes 126–133''. Check in the integration: independent re-proof.
+
+\begin{theorem}[Split orthogonal form rings over finite local coefficient algebras]
+\label{theorem-research-sa17-artinian-algclosed-wg}
+Let \(k\) be algebraically closed of characteristic \(p>2\) in the exact field-arithmetic and polynomial-root-access model, let \(R\) be a finite-dimensional commutative local \(k\)-algebra supplied by a multiplication table, and let \(G_R=O_{m,R}\) be split. Let \(\boldsymbol{\mathcal{I}}_R\) be the canonical index set of nonzero indecomposable finite free rational \(G_R\)-modules \(U_i\); \(i^*\) denotes \(R\)-duality, \(q_i\) a nonsingular invariant symmetric reference form, and \(H(U_i)\) the hyperbolic symmetric form on \(U_i\oplus U_i^*\). Here \(O_{m,R}\) is the split orthogonal group over \(R\), and \(WG_{\mathrm{sp}}(BO_m/R)\) is the group completion, under orthogonal sum, of isometry classes of finite projective rational \(O_{m,R}\)-representations with nonsingular invariant symmetric forms; tensor products and exterior powers give its ring and exterior operations, and hyperbolic forms are retained.
+
+Partition \(\boldsymbol{\mathcal{I}}_R\) into symmetric self-dual indices
+\(\boldsymbol{\mathcal{I}}_{R,\mathrm s}\), alternating self-dual indices
+\(\boldsymbol{\mathcal{I}}_{R,\mathrm a}\), and non-self-dual pairs. Choose the smaller
+index of each pair in the fixed canonical order, giving
+\(\boldsymbol{\mathcal{I}}_{R,\mathrm h}\). Then
+\(WG_{\mathrm{sp}}(B_{G_R})\) is free abelian on
+\[(U_i,q_i)\quad(i\in\boldsymbol{\mathcal{I}}_{R,\mathrm s}),\qquad
+ H(U_i)\quad(i\in\boldsymbol{\mathcal{I}}_{R,\mathrm a}\cup
+                         \boldsymbol{\mathcal{I}}_{R,\mathrm h}).\]
+Forgetting forms is injective into the split Green ring of finite free
+\(R\)-representations, and sends these generators to
+\[[U_i],\qquad 2[U_i],\qquad [U_i]+[U_{i^*}],\]
+respectively. All multiplication coefficients and exterior powers of
+finite virtual inputs are computable in finitely many exact operations.
+Tensor degrees are bounded by \(d+e\), and the \(j\)th exterior-power degree
+by \(jd\).
+
+Coefficient degree refers to the filtration of the coordinate Hopf algebra of the split orthogonal group by polynomial degree in its matrix-coordinate functions. The split Green ring is the group completion of representation classes under direct sum, with tensor product over \(R\).
+\end{theorem}
+
+\begin{proof}
+In the Artinian local coefficient category all finite endomorphism radicals are nilpotent and residue division rings over the algebraically closed field equal the ground field. The split hermitian transfer therefore gives one integer for each symmetric indecomposable, one for each alternating pair of copies, and one for each pair of nonselfdual duals. The template procedure finds the module matrices; invariant-form spaces and primitive idempotents determine the blocks and actual coordinate generators. Tensor and exterior coefficient matrices with their determinant forms are computed and decomposed in this same category, avoiding extra relations from exact sequences.
+\end{proof}
+
+\noindent\textit{Source.} From ``Research on Grothendieck’s Descentes, cotes 126–133''. Check in the integration: independent re-proof.
+
+\begin{lemma}[The geometric image of the split Green ring]
+\label{lemma-research-sa17-perfect-green-image}
+Let \(k\) be a perfect field of characteristic \(p>2\), let \(m\geq0\), and let \(O_m\) be split. Over an algebraic closure \(\bar k\), let \(U_i\) represent the indecomposable finite-dimensional rational modules and let \(\boldsymbol{\mathcal{O}}_k\) be their finite \(\operatorname{Gal}(\bar k/k)\)-orbits. For each orbit \(\Omega\), let \(M_\Omega\) be the corresponding indecomposable over \(k\) and \(s_\Omega\) its Schur index, characterized by \((M_\Omega)_{\bar k}\simeq\bigoplus_{i\in\Omega}U_i^{\oplus s_\Omega}\). A split Green ring is the group completion under direct sum, with tensor product as multiplication.
+
+Let \(A_k(O_m)\) denote the split Green ring of finite-dimensional
+rational representations. Extension to \(\bar k\) is injective,
+and its image is the free abelian subgroup with basis
+\[s_\Omega\sum_{i\in\Omega}[U_i]
+                        \quad(\Omega\in\boldsymbol{\mathcal{O}}_k).
+                                                        \qquad(\text{1})\]
+This subgroup is closed under tensor products and all exterior
+operations. Its products and exterior operations are obtained
+from the algorithms over \(\bar k\): the coefficient of \(M_\Psi\)
+is the coefficient of any \(U_j\), \(j\in\Psi\), divided by
+\(s_\Psi\). In particular the division is always integral.
+The dual index is the orbit obtained by dualizing the indices
+in \(\Omega\); its Schur index equals \(s_\Omega\).
+\end{lemma}
+
+\begin{proof}
+Geometric extension sends each indecomposable over the perfect field to s\_\ensuremath{\Omega} copies of every member of its single finite orbit. Their supports are pairwise disjoint, hence the displayed orbit multiples form a basis of the image and give injectivity of the split group on extension. Actual tensor and exterior operations commute with scalar extension. Coefficients on a target orbit therefore agree and are divisible by its Schur index, giving the stated rule. Duality permutes the orbit and preserves the multiplicities.
+\end{proof}
+
+\noindent\textit{Source.} From ``Research on Grothendieck’s Descentes, cotes 126–133''. Check in the integration: independent re-proof.
+
+\begin{theorem}[Split orthogonal rings over algebraic extensions of finite fields]
+\label{theorem-research-sa17-all-algebraic-fields-wg}
+Fix an odd prime \(p\), an algebraic extension \(k\subseteq\overline{\mathbb F}_p\), and \(m\geq0\). Let \(N_k\) be the supernatural least common multiple of the degrees \(n\) for which \(\mathbb F_{p^n}\subseteq k\), put \(h_2(k)=\sup_{n\mid N_k}v_2(n)\), and set \(T_k=0\) if \(h_2(k)=\infty\) and \(T_k=\mathbb Z/2\) otherwise. Here \(O_{m,k}\) is the split orthogonal group over \(k\), and \(WG_{\mathrm{sp}}(BO_m/k)\) is the group completion, under orthogonal sum, of isometry classes of finite projective rational \(O_{m,k}\)-representations with nonsingular invariant symmetric forms; tensor products and exterior powers give its ring and exterior operations, and hyperbolic forms are retained.
+
+Let \(\boldsymbol{\mathcal{I}}\) be the explicit absolute canonical index set over
+\(\overline{\mathbb F}_p\) of
+the theorem ``Canonical polynomial templates for orthogonal modules'' {[}E:RESEARCH\_SA17:C:Om-canonical-templates{]}. For an index represented
+by matrices over \(\mathbb F_{p^n}\), its Galois orbit over \(k\)
+is the finite orbit under coefficient Frobenius
+\[x\longmapsto x^{p^{\gcd(n,N_k)}},       \qquad(\text{1})\]
+followed by canonicalization. These orbits, represented by their
+least indices, give all indecomposable representations over \(k\),
+with Schur index one. The orbit is independent of the chosen
+finite field of coefficients.
+
+Use actual invariant forms and residue adjoints to partition the
+self-dual indices into symmetric, alternating and unitary types
+\(\boldsymbol{\mathcal{J}}_{\rm s},\boldsymbol{\mathcal{J}}_{\rm a},\boldsymbol{\mathcal{J}}_{\rm u}\),
+and let \(\boldsymbol{\mathcal{J}}_{\rm h}\) choose one member of each other dual
+pair, as in the proposition ``Split orthogonal form parameters over perfect C1 fields'' {[}E:RESEARCH\_SA17:C:C1\_Galois\_WG{]}. Then
+\[WG_{\rm sp}(BO_m/k)\simeq
+ \bigoplus_{i\in\boldsymbol{\mathcal{J}}_{\rm s}}(\mathbb Z\oplus T_k)
+ \ \oplus\!
+ \bigoplus_{i\in\boldsymbol{\mathcal{J}}_{\rm a}\cup\boldsymbol{\mathcal{J}}_{\rm u}
+                         \cup\boldsymbol{\mathcal{J}}_{\rm h}}\mathbb Z .\qquad(\text{2})\]
+The integer coordinate is the residual multiplicity dimension in symmetric and unitary type, half that dimension in alternating type, and the common multiplicity of the two dual members in paired type; the possible bit is the determinant square class of
+the residual multiplicity form. This has no remaining division
+algebra or hermitian-isometry classification input.
+
+All ring products and exterior operations have terminating
+procedures when the field is supplied as the indicated subfield
+of the computable algebraic closure, together with decisions for
+\(n\mid N_k\) for finite \(n\). Formula (2) additionally uses
+the explicit datum \(h_2(k)\in\mathbb N\cup\{\infty\}\) to
+decide whether its bit is present and to choose a uniform
+nonsquare representative when it is present. No procedure for
+recovering these data from an arbitrary computable presentation
+of \(k\) is asserted.
+
+The absolute canonical indices represent indecomposable finite-dimensional rational \(O_{m,\overline{\mathbb F}_p}\)-modules. Symmetric and alternating types have trivial residue adjoint involution and the corresponding sign of an invariant reference form; unitary type has nontrivial residue involution. The Schur index is the common multiplicity of constituents after extension to \(\overline{\mathbb F}_p\).
+\end{theorem}
+
+\begin{proof}
+For a locally finite field the intersection with F\_{p\ensuremath{^{n}}} is F\_{p\^{}gcd(n,N)}. Hence absolute indices break into orbits under the explicit Frobenius subgroup. By finite-field descent and commutativity of locally finite division algebras their Schur index is 1. Split form arithmetic leaves a determinant bit precisely for bounded 2-primary supernatural degree. Under the stated degree access, put each finite input and its candidate endomorphism calculation in a common finite subfield, compute the intersection degrees and factor irreducibles over the algebraic union by its known Frobenius orbits. This terminates without waiting for eventual splitting; a positive square-class decision additionally provides the displayed parity bit when needed.
+\end{proof}
+
+\noindent\textit{Source.} From ``Research on Grothendieck’s Descentes, cotes 126–133''. Check in the integration: independent re-proof.
+
+\begin{theorem}[Effective representation and form coordinates over perfect C1 fields]
+\label{theorem-research-sa17-om-effective-c1}
+Let \(k\) be an infinite countable perfect \(C_1\) field of characteristic \(p>2\), with a computable enumeration, exact decidable arithmetic and equality, and univariate factorization over explicitly presented finite field extensions; \(C_1\) means every homogeneous degree-\(d\) form in more than \(d\) variables has a nonzero zero. Fix \(m\geq0\). The coefficient degree is the least degree of a coordinate coalgebra containing the coaction coefficients. For an indecomposable \(M_i\), put \(K_i=\operatorname{End}(M_i)/\operatorname{rad}\) and let \(\sigma_i\) be the adjoint of a chosen invariant symmetric or alternating form, of sign \(\varepsilon_i\). The coordinates (C.3.Q2) are \(\mathbb Z\oplus K_i^\times/(K_i^\times)^2\) for \((\sigma_i,\varepsilon_i)=(1,1)\), and \(\mathbb Z\) for alternating, nontrivial-involution, and dual-pair types; their integers are respectively dimension, half dimension, dimension, and paired multiplicity. \(WG_{\mathrm{sp}}(B_G)\) is the group completion of isometry classes of finite projective rational \(G\)-representations with nonsingular invariant symmetric forms, with orthogonal sum, tensor product, and exterior-power operations; only orthogonal direct-sum relations are imposed.
+
+For every field with the effective data above and every split \(O_m/k\),
+there is a decidable, repetition-free set of matrix indices for all
+indecomposable rational representations. An index specifies dimension,
+minimal coefficient degree, and a canonical natural-number code for
+its coefficient matrices. Duality, all data in (C.3.Q2), equality of
+form coordinates, all products, and every prescribed exterior-power
+coefficient of a finite virtual input are computable in finite time.
+
+The square-class coordinates in (C.3.Q2) have canonical representatives
+in the explicit enumeration of \(K_i\). Thus no undecided representation
+or form isomorphism quotient remains. The indices at fixed dimension
+and degree may be infinite; this is a recursive matrix classification,
+not an assertion of finitely many polynomial templates over \(k\).
+\end{theorem}
+
+\begin{proof}
+Over the effective C\ensuremath{_{1}} field compute finite coefficient systems and endomorphism multiplication tables. Enumerate nilpotent-kernel certificates for finite semisimple quotients, using the hypothesis on finite-extension arithmetic to test primitivity, involutions and square classes. Search for actual idempotents only after those tests guarantee existence; the dimension decreases in each split. A nonsingular invariant form of either sign is tested from its determinant polynomial on the linear solution space. Radical transfer and the field classification leave just rank, determinant classes and the prescribed half ranks, all with concrete canonical codes, and exact matrix operations give each requested exterior coefficient.
+\end{proof}
+
+\noindent\textit{Source.} From ``Research on Grothendieck’s Descentes, cotes 126–133''. Check in the integration: independent re-proof.
+
+\begin{lemma}[Quadratic-form coordinates over arbitrary powers of F3]
+\label{lemma-research-sa17-finite-ring-powers-scalar}
+\(WG_{\mathrm{sp}}(B_G)\) is the group completion of isometry classes of finite projective rational \(G\)-representations with nonsingular invariant symmetric forms, with orthogonal sum, tensor product, and exterior-power operations; only orthogonal direct-sum relations are imposed. Here \(G=O_0=1\), \(I\) is any index set, \(a\) is the virtual rank function, and \(b\) is the coefficient of \([\langle2\rangle]-[\langle1\rangle]\) at each coordinate.
+
+For \(R=\mathbb F_3^I\) and the trivial group \(O_0\), every split
+quadratic-form class has a unique pair of coordinates \((a,b)\),
+where \(a:I\to\mathbb Z\) is bounded and
+\(b:I\to\mathbb F_2\) is arbitrary. Addition is componentwise and
+\[(a,b)(c,d)=(ac,\overline a\,d+\overline c\,b),\qquad
+ \lambda^r(a,b)=
+ \left(\binom ar,\,
+       b\,\overline{\binom{a-1}{r-1}}\right)\quad(r\geq1).    \qquad(\text{1})\]
+The bars mean reduction modulo \(2\), and all functions and
+binomial coefficients are evaluated pointwise; the usual
+integer-valued binomial coefficients are used also for negative
+integers. For infinite \(I\), this is a complete answer over a
+non-Noetherian coefficient ring.
+\end{lemma}
+
+\begin{proof}
+Over F\ensuremath{_{3}} let t=\ensuremath{\langle}2\ensuremath{\rangle}\ensuremath{-}1, so 2t=0 by the displayed binary congruence and t\ensuremath{^{2}}=\ensuremath{-}2t=0 because \ensuremath{\langle}2\ensuremath{\rangle}\ensuremath{^{2}}=1. The rank determines the free integer summand and the determinant distinguishes t. Therefore \ensuremath{\lambda}\_z(a+bt)=(1+z)\^{}a(1+btz/(1+z)), giving the binomial coefficient formula for any integer a, including negative ones. The finite-image theorem over the product of F\ensuremath{_{3}} requires a bounded integer rank function; the bit function can be arbitrary. This proves all operations pointwise.
+\end{proof}
+
+\noindent\textit{Source.} From ``Research on Grothendieck’s Descentes, cotes 126–133''. Check in the integration: independent re-proof.
+
+\begin{lemma}[Split orthogonal-form rings over finite-dimensional algebraically closed algebras]
+\label{lemma-research-sa17-finite-algclosed-algebra-wg}
+Fix \(m\geq0\) and use the split orthogonal group \(O_{m,R}\). The finite-template classification means polynomial matrix templates, with specified polynomial and eigenvalue-order domains, for one representative of each indecomposable finite projective rational representation at each rank and least coaction-coefficient degree on each local factor. It includes duality and the symmetric, alternating, and paired types; symmetric types contribute a form on the indecomposable and the other types contribute its hyperbolic form. These generators describe the additive group, and tensor and exterior matrices compute its ring and exterior operations. \(WG_{\mathrm{sp}}(B_G)\) is the group completion of isometry classes of finite projective rational \(G\)-representations with nonsingular invariant symmetric forms, with orthogonal sum, tensor product, and exterior-power operations; only orthogonal direct-sum relations are imposed.
+
+For every finite-dimensional commutative \(k\)-algebra \(R\), with \(k\)
+algebraically closed of characteristic \(p>2\), the split ring
+\(WG_{\mathrm{sp}}(B_{O_{m,R}})\) has the same explicit finite-template
+classification and finite operation procedures, applied separately to
+the finitely many local factors of \(R\). No reducedness hypothesis is
+required.
+\end{lemma}
+
+\begin{proof}
+A finite-dimensional commutative algebra over algebraically closed k is Artinian. Compute its radical and primitive central idempotents and split into finitely many local factors. All coactions and nonsingular forms restrict independently across these idempotents; their orthogonal sum reconstructs the input. Apply the established Artinian-local canonical template and operation algorithm factor by factor. Invertible symmetric forms on free modules are diagonalized and their units have square roots in these local algebras (Hensel over algebraically closed residue with 2 invertible), giving the final change to the standard orthogonal group.
+\end{proof}
+
+\noindent\textit{Source.} From ``Research on Grothendieck’s Descentes, cotes 126–133''. Check in the integration: independent re-proof.
+
+\begin{theorem}[Galois indices over finite coefficient algebras]
+\label{theorem-research-sa17-artinian-perfect-galois-indices}
+Let \(k\) be a perfect field of characteristic \(p>2\), let \(R\) be a finite-dimensional commutative \(k\)-algebra, set \(\bar R=R\otimes_k\bar k\), and let \(G_R=O_{m,R}\) be the split orthogonal group for fixed \(m\geq0\). Let \(U_i\) run through one representative of every isomorphism class of indecomposable finite projective rational \(G_{\bar R}\)-representations, including their support on the local factors of \(\bar R\). The Galois group \(\operatorname{Gal}(\bar k/k)\) acts by conjugating these data.
+
+The resulting finite Galois orbits \(\Omega\) are in bijection
+with all indecomposable finite projective rational
+\(G_R\)-representations \(M_\Omega\).
+There are specified division algebras
+\(D_\Omega=\operatorname{End}_{R,G}(M_\Omega)/\operatorname{rad}\)
+with centers \(K_\Omega\) and positive integers \(s_\Omega\) such that
+\[(M_\Omega)_{\bar k}\simeq
+       \bigoplus_{i\in\Omega}U_i^{\oplus s_\Omega},\qquad
+ [K_\Omega:k]=|\Omega|,\qquad
+ s_\Omega^2=\dim_{K_\Omega}D_\Omega .                       \qquad(\text{1})\]
+There is no remaining module-isomorphism quotient in these
+indices. The representative and its division algebra are obtained
+from a finite-dimensional endomorphism algebra by the construction
+in the proof. Coefficient degree is preserved by this
+correspondence. Scalar extension embeds the split Green ring
+of these projective representations into its geometric split
+Green ring, with image the subgroup having basis
+\[s_\Omega\sum_{i\in\Omega}[U_i].          \qquad(\text{2})\]
+Products, duals and exterior operations in this subgroup are
+computed geometrically over \(\bar R\), with coefficient division
+by the corresponding \(s_\Omega\).
+
+The split Green ring is the group completion of rational representation classes under direct sum, with tensor product over the coefficient ring. Here \((M_\Omega)_{\bar k}=M_\Omega\otimes_k\bar k\) and \(s_\Omega\) is its geometric multiplicity, or Schur index. Coefficient degree refers to the filtration of the coordinate Hopf algebra of the split orthogonal group by polynomial degree in its matrix-coordinate functions.
+\end{theorem}
+
+\begin{proof}
+Geometric base change of a finite-dimensional local endomorphism algebra over a perfect field preserves its radical and splits the semisimple quotient into equal matrix factors, one per embedding of its separable center. Geometric projective coactions also descend to a finite Galois extension: descend the finite idempotent, coaction and coefficient equations. Restrict a descended geometric module to scalars. Its absolute constituents form one conjugacy orbit; the semisimple quotient has one simple factor, so a lifted primitive idempotent cuts out the unique desired indecomposable. Finite faithfully flat comparison detects projectivity and least coefficient degree and hence the claimed Schur indices.
+\end{proof}
+
+\noindent\textit{Source.} From ``Research on Grothendieck’s Descentes, cotes 126–133''. Check in the integration: independent re-proof.
+
+\begin{theorem}[Projective equivariant forms reduce to residue hermitian arithmetic]
+\label{theorem-research-sa17-artinian-perfect-wg-reduction}
+Let \(k\) be a perfect field of characteristic \(p>2\), let \(R\) be a finite-dimensional commutative \(k\)-algebra, and put \(G_R=O_{m,R}\) for fixed \(m\geq0\). The index \(\Omega\) labels an indecomposable finite projective rational \(G_R\)-module \(M_\Omega\) via its geometric Galois orbit; \(\Omega^*\) labels its \(R\)-linear dual and \(D_\Omega=\operatorname{End}_{G_R}(M_\Omega)/\operatorname{rad}\) is its residue division algebra. Write \(H(M)=M\oplus M^*\) with the hyperbolic symmetric form and \(GW^\varepsilon(D,\sigma)\) for the orthogonal-sum group completion of nonsingular \(\varepsilon\)-hermitian forms. \(WG_{\mathrm{sp}}(B_G)\) is the group completion of isometry classes of finite projective rational \(G\)-representations with nonsingular invariant symmetric forms, with orthogonal sum, tensor product, and exterior-power operations; only orthogonal direct-sum relations are imposed.
+
+Use the complete indices of
+the theorem ``Galois indices over finite coefficient algebras'' {[}E:RESEARCH\_SA17:C:artinian\_perfect\_Galois\_indices{]}.
+For each self-dual \(\Omega\), choose an actual nonsingular
+\(\varepsilon_\Omega\)-symmetric \(R\)-linear form
+\(q_\Omega\) on \(M_\Omega\), where
+\(\varepsilon_\Omega\in\{1,-1\}\), and let \(\sigma_\Omega\) be
+the resulting adjoint involution on \(D_\Omega\).
+Choose one member of each other dual pair.
+There is an exact additive decomposition
+\[WG_{\mathrm{sp}}(BG_R)=
+ \bigoplus_{\Omega=\Omega^*}
+      GW^{\varepsilon_\Omega}(D_\Omega,\sigma_\Omega)
+ \ \oplus\
+ \bigoplus_{\{\Omega,\Omega^*\},\,\Omega\ne\Omega^*}
+      \mathbb Z\,h_\Omega .                              \qquad(\text{1})\]
+The groups on the right are the split groups of nonsingular
+hermitian multiplicity forms, and
+\(h_\Omega=[H(M_\Omega)]\).
+The algebras, involutions and representative matrices are
+specified by finite-dimensional constructions. Products
+and exterior operations are determined by actual tensors
+and exterior powers over \(R\), decomposition, and transfer
+of the resulting multiplicity forms to these residue algebras.
+
+This reduces the nonfield problem to the indicated arithmetic
+of explicit division algebras with involution. It does not
+classify hermitian forms over every arbitrary perfect field
+by numerical invariants, or assert a uniform algorithm for
+that arithmetic. When algorithms for the indicated
+finite-dimensional algebras and hermitian forms are provided,
+the construction computes every specified ring or exterior
+coefficient in finitely many such operations.
+\end{theorem}
+
+\begin{proof}
+For finite coefficient algebras over a perfect field, Galois orbit--Schur indices give the actual indecomposable projective modules, with finite-dimensional local endomorphism rings. For each self-dual factor take a reference form and compute the adjoint on its residual division algebra. Radical transfer identifies the remaining contribution with its hermitian multiplicity-form group; nonselfdual pairs contribute one free integer. If the input provides arithmetic and decision procedures for these division forms, diagonalization and lifting compute actual products and exterior coefficients. This is a conditional reduction to that explicitly stated arithmetic in arbitrary perfect fields.
+\end{proof}
+
+\noindent\textit{Source.} From ``Research on Grothendieck’s Descentes, cotes 126–133''. Check in the integration: independent re-proof.
+
+\begin{lemma}[Scalar presentation and finite extraction of split form operations]
+\label{lemma-research-sa17-wg-hermitian-scalar-operations}
+Here \(O_{m,R}\) is the split orthogonal group over \(R\), and \(WG_{\mathrm{sp}}(BO_m/R)\) is the group completion, under orthogonal sum, of isometry classes of finite projective rational \(O_{m,R}\)-representations with nonsingular invariant symmetric forms; tensor products and exterior powers give its ring and exterior operations, and hyperbolic forms are retained.
+
+For each self-dual indecomposable rational orthogonal representation \(U\), let \(q_U\) be a nonsingular invariant reference form of sign \(\varepsilon_U\), put \(E_U=\operatorname{End}(U)\) and \(D_U=E_U/\operatorname{rad}E_U\), and let \(\sigma_U\) be its residue adjoint involution; these are the residual hermitian factors of the split form decomposition. A non-self-dual pair contributes the hyperbolic integer factor. For a finite-dimensional division algebra \(D\) with involution \(\sigma\) and sign \(\varepsilon\), put \(S_\varepsilon=\{a\in D^\times:\sigma(a)=\varepsilon a\}\). Except for a commutative field with identity involution and sign \(-1\), its hermitian group has generators \([a]\), \(a\in S_\varepsilon\), with relations \([\sigma(c)ac]=[a]\) for \(c\in D^\times\) and \([a]+[b]=[a+\sigma(x)bx]+[b+\sigma(y)ay]\), where \(a+\sigma(x)bx\ne0\) and \(y=-a^{-1}\sigma(x)b\). The exceptional alternating group is \(\mathbb Z\) on the alternating plane.
+
+In the decomposition of the split form group into the residual hermitian groups of its self-dual indecomposables and one infinite cyclic hyperbolic summand for each non-self-dual pair and
+the theorem ``Projective equivariant forms reduce to residue hermitian arithmetic'' {[}E:RESEARCH\_SA17:C:artinian\_perfect\_WG\_reduction{]}, replace each residual
+hermitian group by the scalar presentation of
+the theorem ``Scalar presentation of hermitian Grothendieck groups'' {[}E:RESEARCH\_SA17:C:hermitian\_scalar\_presentation{]}, or by the alternating
+plane coordinate in its exceptional case. Together with the integer
+coordinates on non-self-dual pairs, this gives an explicit additive
+presentation of the indicated split \(WG\) group.
+
+Suppose actual representative matrices, their endomorphism radicals,
+and Krull--Schmidt decompositions of the input and resulting
+tensor or exterior representations have been supplied by the preceding
+classification constructions. Then every product and exterior
+operation is expressed in the stated scalar generators by finitely
+many linear algebra operations and tests of equality in the supplied
+division algebras. No residual higher-rank hermitian-isometry oracle
+is used. The result is a finite expression in the presentation;
+deciding equality of arbitrary such expressions over arbitrary
+coefficient fields is not asserted.
+
+The field case uses finite-dimensional rational representations, and the finite-coefficient-algebra case uses finite projective rational representations with their coefficient-ring duals; all the supplied form decompositions and arithmetic data in the assertion are part of its hypotheses.
+\end{lemma}
+
+\begin{proof}
+At each self-dual summand transfer the Gram pairing to its multiplicity space by using the chosen reference form and reducing endomorphisms modulo the radical. Gram--Schmidt gives unary scalar symbols except in alternating type, where use the symplectic plane. Conversely lift scalar coefficients in the endomorphism ring and symmetrize to lift each residual generator to an actual form, with nonsingularity from its residue. Apply this to tensor and exterior matrices and expand the inverse exterior series for negatives. This gives a finite presentation expression using actual decompositions, not a general word-problem algorithm.
+\end{proof}
+
+\noindent\textit{Source.} From ``Research on Grothendieck’s Descentes, cotes 126–133''. Check in the integration: independent re-proof.
+
+\begin{theorem}[Split orthogonal-form generators over complete algebraically closed coefficient rings]
+\label{theorem-research-sa17-complete-algclosed-wg}
+Let \((R,\mathfrak m)\) be a complete noetherian local \(k\)-algebra with residue field \(k\) algebraically closed of characteristic \(p>2\), with the finite-dimensional \(k\)-algebra truncations \(R_a=R/\mathfrak m^a\) supplied in the coefficient and field-access model of the chapter. The indices are compatible canonical coefficient-matrix sequences at these finite levels, representing global indecomposable finite free rational \(O_{m,R}\)-modules \(U_i\); \(\boldsymbol{\mathcal{I}}_s\) and \(\boldsymbol{\mathcal{I}}_a\) are their symmetric and alternating self-dual types, and \(\boldsymbol{\mathcal{I}}_h\) selects one index from each other dual pair. Put \(H(U)=U\oplus U^*\) with the hyperbolic symmetric form. \(WG_{\mathrm{sp}}(B_G)\), also written \(W_G(B_G)\) here, is the group completion of isometry classes of finite projective rational \(G\)-representations with nonsingular invariant symmetric forms, with orthogonal sum, tensor product, and exterior-power operations; only orthogonal direct-sum relations are imposed.
+
+For every complete local coefficient ring \(R\) in this
+subsection and every \(m\geq0\), the split group is free abelian
+on the following explicitly indexed generators:
+\[W_G(BO_{m,R})=
+   \bigoplus_{i\in\boldsymbol{\mathcal{I}}_s}\mathbf Z[U_i,q_i]
+   \ \oplus\!
+   \bigoplus_{i\in\boldsymbol{\mathcal{I}}_a\cup\boldsymbol{\mathcal{I}}_h}
+                         \mathbf Z[H(U_i)].             \qquad(\text{1})\]
+Here \(q_i\) is any invariant nonsingular symmetric form on
+\(U_i\); its isometry class is unique. Forgetting the forms
+is injective, with images \([U_i]\), \(2[U_i]\), and
+\([U_i]+[U_i^*]\), respectively.
+
+All tensor products and exterior operations in (1)
+are determined by eventual finite-level computations as
+follows. Form the actual coaction of the tensor product or
+exterior power. For each candidate global indecomposable
+\(U_j\), its multiplicity is the eventual constant multiplicity
+of \((U_j)_a\) in the resulting module over \(R_a\), at the
+levels where \((U_j)_a\) is indecomposable. These finite-level
+multiplicities are computed by the finite coefficient-algebra
+algorithm already proved. For an orthogonal generator of
+alternating type divide that multiplicity by \(2\); for a
+symmetric or paired generator take it unchanged. The
+resulting coefficient function has finite support and is
+exactly the requested product or exterior coefficient.
+Virtual exterior powers follow from
+\(\lambda_t(x-y)=\lambda_t(x)/\lambda_t(y)\).
+
+This is an explicit inverse-limit classification with
+eventually constant formulas, not a claim that their
+stabilization level can be recognized from arbitrary formal
+series input. It applies, for example, to every
+\(\overline{\mathbf F}_p[[x_1,\ldots,x_s]]/I\) with its
+finite truncations supplied, including singular and
+nonreduced rings of positive dimension.
+\end{theorem}
+
+\begin{proof}
+Finite endomorphism algebras are radical-complete and semiperfect; over algebraically closed residue k their residual division fields equal k. The two possible invariant signs are exclusive and nonselfdual pairs are distinguished at sufficiently fine levels by Artin--Rees. Transfer therefore gives integer generators from symmetric types, hyperbolic alternating pairs and nonselfdual pairs. Finite stages eventually recover all constituent multiplicities for each fixed tensor or exterior object. Divide alternating multiplicities by two and take one of each paired equal multiplicity. Finite prefixes and eventual multiplicities do not imply a uniform computable stabilization bound.
+\end{proof}
+
+\noindent\textit{Source.} From ``Research on Grothendieck’s Descentes, cotes 126–133''. Check in the integration: independent re-proof.
+
+\begin{theorem}[No uniform form-equality algorithm from locally finite field arithmetic]
+\label{theorem-research-sa17-locally-finite-equality-obstruction}
+\(WG_{\mathrm{sp}}(B_G)\), also written \(W_G(B_G)\) here, is the group completion of isometry classes of finite projective rational \(G\)-representations with nonsingular invariant symmetric forms, with orthogonal sum, tensor product, and exterior-power operations; only orthogonal direct-sum relations are imposed. Here \(O_{m,K}\) is the split orthogonal group over \(K\), and \(\langle a\rangle\) is the rank-one symmetric form with Gram matrix \((a)\).
+
+There is no uniform ordinary algorithm which, from a computable
+presentation of a locally finite field of odd characteristic
+with exact arithmetic and equality, decides all equalities in
+\(WG_{\mathrm{sp}}(BO_m/K)\), for any fixed \(m\geq0\).
+This failure already occurs for the two trivial-action forms
+\(\langle1\rangle\) and \(\langle2\rangle\) over uniformly computable
+locally finite fields of characteristic \(3\).
+
+More precisely, a computable increasing tower of finite fields
+can be constructed uniformly from a Turing machine \(e\), such
+that the difference
+\(\delta_e=[\langle2\rangle]-[\langle1\rangle]\) is zero in the
+union if and only if \(e\) halts on its fixed input. The claim is
+a uniform obstruction across presentations. It does not assert
+that the equality problem is undecidable for every one of these
+individual fields. A root-decision or splitting oracle supplies
+additional information and is not ruled out by this statement.
+\end{theorem}
+
+\begin{proof}
+Uniformly simulate machine e and take the nested finite fields of degrees 3\^{}(s+1) until a first halt, doubling those degrees from that point on. Divisibility of successive degrees gives explicit inclusions and exact common-stage arithmetic without deciding whether e halts. The union contains a square root of 2 exactly on halting. Equality of the two rank-one scalar forms in the split group implies equality of their determinants after cancellation of any positive common stabilizing discriminant, hence is equivalent to 2 being a square. Thus a purported uniform equality algorithm on computable locally finite fields would decide halting. The obstruction directly concerns split form classes even with trivial group action.
+\end{proof}
+
+\noindent\textit{Source.} From ``Research on Grothendieck’s Descentes, cotes 126–133''. Check in the integration: independent re-proof.
+
+\begin{theorem}[Canonical form generators over effective separably closed coefficient bases]
+\label{theorem-research-sa17-separably-closed-coefficient-wg}
+Let \(q\) be an odd prime power of characteristic \(p\), let \(r\geq1\) be finite, and let \(S_r=\mathbb F_q(t_1,\ldots,t_r)^{\mathrm{sep}}\) be the supplied effective separable closure with its computable \(p\)-basis components, exact arithmetic and finite polynomial-system decision procedures. In case (2), \(B\) is a countable commutative local ring with decidable exact names and equality, computable arithmetic and residue map, and an algorithm returning finite generators for the kernel of every finite matrix over \(B\); \(B^h\) denotes its local henselization. The residue field has the specified effective finite extension presentation over \(k\). Put \(O_{m,R}\) for the split orthogonal group and \(H(M)=M\oplus M^*\) with its hyperbolic symmetric form. \(WG_{\mathrm{sp}}(B_G)\), also written \(W_G(B_G)\) here, is the group completion of isometry classes of finite projective rational \(G\)-representations with nonsingular invariant symmetric forms, with orthogonal sum, tensor product, and exterior-power operations; only orthogonal direct-sum relations are imposed.
+
+Let \(k\) be a supplied finite extension of
+\(S_r\) from
+the theorem ``A computable separable closure with effective p-components and equation solving'' {[}fields-additions-theorem-c-separably-closed-effective-arithmetic{]}.
+For each \(m\ge0\), complete ordinary
+canonical classification, equality,
+product and exterior-operation algorithms
+for \(WG_{\rm sp}(BO_{m,R})\) hold for:
+
+\begin{enumerate}
+\item
+  every finite-dimensional commutative
+  \(k\)-algebra \(R\) given by its table;
+\item
+  every \(R=B^h\) with the effective
+  coherent local input of
+  the theorem ``Effective henselization from full matrix-kernel access'' {[}E:RESEARCH\_SA17:C:effective-coherent-henselization-WG{]},
+  except that its residue field is now
+  a supplied finite extension of \(k\).
+\end{enumerate}
+
+All indecomposable finite projective
+rational representations have a literal
+decidable canonical index set.
+Every self-dual indecomposable has
+exactly one nonsingular invariant
+form sign.
+Let \(\boldsymbol{\mathcal{I}}_+\) and \(\boldsymbol{\mathcal{I}}_-\)
+be respectively its positive and
+negative sign indices, and let
+\(\boldsymbol{\mathcal{P}}\) be the unordered
+nonself-dual pairs.
+There is a canonical free abelian
+description
+\[WG_{\rm sp}(BO_{m,R})\simeq
+ \bigoplus_{i\in\boldsymbol{\mathcal{I}}_+}\mathbf Z[q_i]
+ \ \oplus\
+ \bigoplus_{i\in\boldsymbol{\mathcal{I}}_-}\mathbf Z[H(M_i)]
+ \ \oplus\
+ \bigoplus_{\{i,i^*\}\in\boldsymbol{\mathcal{P}}}\mathbf Z[H(M_i)] . \qquad(\text{1})\]
+Here \(q_i\) is a computed reference
+symmetric form and \(H(M_i)\) is the
+actual hyperbolic form.
+Every finite coordinate vector has
+computed positive and negative
+representatives. All actual isometry
+decisions and all finite virtual
+operations terminate.
+The residue division fields of the
+indecomposables are computed finite
+purely inseparable extensions of
+the ground or residue field; they
+are not silently identified with
+that field.
+\end{theorem}
+
+\begin{proof}
+Each finite extension of the supplied separably closed odd-characteristic field stays separably closed; finite central simple algebras split over a finite separable extension, so they split already over every such center. A nontrivial unitary involution on a finite (purely inseparable) extension cannot fix the base: its order-two orbit gives a separable quadratic extension. Every nonzero scalar is a square. Enumerate matrix-algebra quotient certificates with nilpotent kernel, compute residue signs and lift idempotents and Gram matrices as in the henselian proof. The remaining symmetric/alternating/paired coordinates are free integers. Field access and positive witnessed searches supply actual representatives and operations.
+\end{proof}
+
+\noindent\textit{Source.} From ``Research on Grothendieck’s Descentes, cotes 126–133''. Check in the integration: independent re-proof.
+
+\begin{lemma}[The scalar exterior ring over a locally finite odd field]
+\label{lemma-research-sa17-algebraic-fields-scalar}
+Let \(k\subseteq\overline{\mathbb F}_p\) be any algebraic extension of \(\mathbb F_p\) for an odd prime \(p\). Let \(N_k=\operatorname{lcm}\{n:\mathbb F_{p^n}\subseteq k\}\) be the supernatural degree and let \(h_2(k)\) be its \(2\)-adic exponent, possibly infinite. The group \(WG_{\mathrm{sp}}(k)\) is the group completion under orthogonal sum of nonsingular symmetric forms over \(k\), with tensor product and exterior powers; \(1=[\langle1\rangle]\) and \(\langle a\rangle\) is the rank-one form with coefficient \(a\).
+
+For the trivial group \(O_0\) the answer is
+\[WG_{\rm sp}(k)\simeq
+ \begin{cases}
+ \mathbb Z,&h_2(k)=\infty,\\
+ \mathbb Z[t]/(2t,t^2),&h_2(k)<\infty.
+ \end{cases}                                              \qquad(\text{1})\]
+In the second case \(t=[\langle a\rangle]-1\) for any nonsquare
+\(a\in k\). For \(r\ge1\) its full virtual exterior structure is
+\[\lambda^r(n+bt)=\binom nr+
+       b\binom{n-1}{r-1}t,
+       \qquad n\in\mathbb Z,\quad b\in\{0,1\}.            \qquad(\text{2})\]
+In the first case \(\lambda^r(n)=\binom nr\).
+\end{lemma}
+
+\begin{proof}
+A locally finite odd field has either no nonsquare or a unique nonsquare class, as determined by the unboundedness of the 2-part of its supernatural degree. In the former case rank gives \ensuremath{\mathbf{Z}}. In the latter set u=\ensuremath{\langle}a\ensuremath{\rangle} for a nonsquare, t=u\ensuremath{-}1; rank and determinant give 2t=0 and u\ensuremath{^{2}}=1 gives t\ensuremath{^{2}}=0. Since u is a line, \ensuremath{\lambda}\_z(u)=1+uz and \ensuremath{\lambda}\_z(1)=1+z. Formal division in the exterior series yields every coefficient for any signed virtual rank, exactly as in the displayed formula.
+\end{proof}
+
+\noindent\textit{Source.} From ``Research on Grothendieck’s Descentes, cotes 126–133''. Check in the integration: independent re-proof.
+
+\begin{proposition}[An explicit orthogonal representation over a non-Gorenstein Artin algebra]
+\label{proposition-research-sa17-artinian-algclosed-example}
+Let \(R=k[a,b]/(a,b)^2\), where \(k\) is algebraically closed of
+characteristic \(p>2\). The canonical polynomial-template classification of finite free rational split-orthogonal representations, with \(R\)-linear duality and split symmetric-form operations, applies to \(R\), although the ordinary \(k\)-dual of its regular module is not
+free over \(R\). In the basis \((1,a,b)\) its regular multiplication matrices
+are
+\[Q_a=\begin{pmatrix}0&0&0\\1&0&0\\0&0&0\end{pmatrix},\qquad
+ Q_b=\begin{pmatrix}0&0&0\\0&0&0\\1&0&0\end{pmatrix}.
+                                                               \qquad(\text{1})\]
+On \(R^2\) put
+\[P=\begin{pmatrix}1&a\\ b&1\end{pmatrix},\quad
+ D=\operatorname{diag}(1,-1),\quad
+ T=PDP^{-1},\quad B=P^{-\mathsf t}P^{-1}.
+                                                               \qquad(\text{2})\]
+Then \(T^2=I\), \(T^{\mathsf t}BT=B\), and \(\det_R B=1\).
+Thus \(T\) defines a rational \(O_1=\mu_2\) representation with an
+invariant nonsingular symmetric \(R\)-form. Its \(R\)-dual action is
+\(T^{\mathsf t}\), with the regular \(R\)-action retained; its exterior
+square is the sign representation.
+\end{proposition}
+
+\begin{proof}
+In R=k{[}a,b{]}/(a,b)\ensuremath{^{2}} the two multiplication matrices have zero pairwise products. Their centralizer on R\ensuremath{^{n}} consists precisely of the block matrices for R-linear endomorphisms, of dimension 3n\ensuremath{^{2}}; the socle has dimension two, so this is genuinely non-Gorenstein and the correct R-dual differs from the ordinary k-dual. The exhibited basis shear P has P\ensuremath{^{-1}}=I\ensuremath{-}N because N\ensuremath{^{2}}=0. Conjugating the form and the involution gives the listed weight classes and determinant \ensuremath{-}1, hence the exterior-square character. This checks the Artinian template on a nonfield coefficient ring.
+\end{proof}
+
+\noindent\textit{Source.} From ``Research on Grothendieck’s Descentes, cotes 126–133''. Check in the integration: independent re-proof.
+
+\begin{theorem}[Canonical split form basis and finite exterior algorithms]
+\label{theorem-research-sa17-om-canonical-wg}
+Let \(k\) be an algebraically closed field of characteristic \(p>2\) and let \(O_m\) be the split orthogonal group over \(k\). Fix the field-access model of exact arithmetic, equality, polynomial roots, and a total order on scalar parameters. \(C_d\) denotes the finite-dimensional coefficient coalgebra spanned by the images of coordinate polynomials of degree at most \(d\) in \(\mathcal O(O_m)\), using a fixed degree-compatible standard-monomial basis. Let \(\boldsymbol{\mathcal{I}}\) be the repetition-free template index set for the nonzero indecomposable rational \(O_m\)-modules, obtained from the finite coefficient-algebra matrix equations with indecomposability and minimal-degree conditions; denote its module by \(U_i\). An index \((d,n,\alpha,\lambda)\) records minimal coefficient degree, dimension, polynomial matrix-template label, and its parameter vector.
+Partition its self-dual indices into \(\boldsymbol{\mathcal{I}}_{\mathrm s}\) and
+\(\boldsymbol{\mathcal{I}}_{\mathrm a}\) according to symmetric and alternating type.
+Order indices lexicographically by \((d,n,\alpha,\lambda)\), using the fixed
+order on \(k\) for the parameter vector. Let \(\boldsymbol{\mathcal{I}}_{\mathrm h}\) contain
+the smaller index in each non-self-dual pair.
+
+Then \(WG_{\mathrm{sp}}(BO_m)\) is the free abelian group on the following
+explicitly parametrized basis:
+\[\begin{array}{c|c|c}
+ \text{index}&\text{orthogonal representative}&
+       \text{underlying Green-ring class}\\ \hline
+ i\in\boldsymbol{\mathcal{I}}_{\mathrm s}&(U_i,q_i)&[U_i]\\
+ i\in\boldsymbol{\mathcal{I}}_{\mathrm a}&H(U_i)&2[U_i]\\
+ i\in\boldsymbol{\mathcal{I}}_{\mathrm h}&H(U_i)&[U_i]+[U_{i^\vee}]
+ \end{array}                                             \qquad(\text{1})\]
+Here \(H(U)=U\oplus U^\vee\) carries its hyperbolic symmetric form, the Green-ring class is taken in the group completion of modules under direct sum, and \(q_i\) is a nonsingular invariant symmetric form constructed by testing the determinant on a finite scalar grid in the space of invariant symmetric forms.
+All product structure constants and every exterior power of every finite
+integral linear combination of these basis elements are computable by a
+finite algorithm in the stated field-access model. For actual modules of
+coefficient degrees \(d,e\), tensor products require only \(C_{d+e}\);
+the \(r\)th exterior power of a module of degree \(d\) requires only \(C_{rd}\).
+
+\(WG_{\mathrm{sp}}(BO_m)\) denotes the group completion, under orthogonal sum, of isometry classes of finite-dimensional rational representations of the split orthogonal group \(O_m\) equipped with nonsingular invariant symmetric bilinear forms; hyperbolic forms are retained. Multiplication and exterior operations are induced by tensor products and exterior powers with their determinant forms.
+\end{theorem}
+
+\begin{proof}
+Classify each constructive matrix template by duality and the sign of an invertible invariant form. The quotient endomorphism division field is algebraically closed k, so the multiplicity of an alternating type in a symmetric form is even; the two multiplicities of a nonselfdual pair agree. The coefficient is its multiplicity on a symmetric type, half on an alternating type, or the common multiplicity on a dual pair. Krull--Schmidt and hermitian cancellation give both existence and uniqueness. Tensoring the actual matrices and taking their exterior minors with determinant pairings, then reapplying the templates, yields the coefficients. Formal series inversion computes virtual powers to each specified degree.
+\end{proof}
+
+\noindent\textit{Source.} From ``Research on Grothendieck’s Descentes, cotes 126–133''. Check in the integration: independent re-proof.
+
+\begin{lemma}[Perfect-residue Artinian rings reduce to finite coefficient algebras]
+\label{lemma-research-sa17-perfect-residue-artin-reduction}
+Let \(R\) be a commutative Artinian ring of characteristic \(p>2\) whose residue fields are perfect, and let \(G_R=O_{m,R}\) be the split orthogonal group. Each local factor has a canonical coefficient-field section: if its maximal ideal is \(\mathfrak m\), its residue field is \(K\), and \(\mathfrak m^{p^N}=0\), the section sends \(a\in K\) to \(b^{p^N}\) for any lift \(b\) of \(a^{1/p^N}\). Each factor is finite-dimensional over this field. Thus the finite-dimensional coefficient-algebra classification applies without requiring a coefficient field as an initial input. Indecomposable projective rational representations are indexed by finite Galois orbits \(\Omega\) of geometric indecomposables; their residual endomorphism division algebras \(D_\Omega\) have centers \(K_\Omega\) and Schur indices \(s_\Omega\) with \([K_\Omega:K]=|\Omega|\) and \(s_\Omega^2=\dim_{K_\Omega}D_\Omega\). Scalar extension identifies the split Green group with the subgroup generated by \(s_\Omega\sum_{i\in\Omega}[U_i]\), where \(U_i\) are the geometric indecomposables. For each self-dual index choose a reference form of sign \(\varepsilon_\Omega\) and its residual adjoint involution \(\sigma_\Omega\); the split form group is the direct sum of \(GW^{\varepsilon_\Omega}(D_\Omega,\sigma_\Omega)\) over self-dual indices and one hyperbolic \(\mathbb Z\) summand for each other dual pair. Here \(GW^\varepsilon\) is the group completion of nonsingular \(\varepsilon\)-hermitian multiplicity forms, and the split Green group is the group completion of representations under direct sum. Products and exterior operations are computed by tensor and exterior powers and these residual transfers. Apply the construction separately to the finite local factors of \(R\). The retained inputs are precisely finite algebra structure, explicit geometric indices, and residual division-algebra and form arithmetic; no unconditional algorithm for arbitrary perfect-field hermitian arithmetic is asserted.
+\end{lemma}
+
+\begin{proof}
+In a local Artin factor in characteristic p choose N with m\^{}(p\^{}N)=0. For each residue a lift its unique p\^{}N-root to x and put s(a)=x\^{}(p\^{}N). The value is independent of x since Frobenius kills the difference, and Frobenius makes s additive and multiplicative. Every residue section must agree on these powers. The finite m-adic filtration has finite-dimensional residue quotients, so the local factor is finite-dimensional over this canonical coefficient field. Applying the split and hermitian classifications to each factor proves the extension of their input domain.
+\end{proof}
+
+\noindent\textit{Source.} From ``Research on Grothendieck’s Descentes, cotes 126–133''. Check in the integration: independent re-proof.
+
+\begin{proposition}[Wild Schur modules embed in split orthogonal form classes]
+\label{proposition-research-sa17-bo3-wild-gate}
+Let \(k\) be algebraically closed of characteristic \(p>2\), and put
+\(d=p^2+1\) if \(p\geq5\), and \(d=12\) if \(p=3\). There is a fully faithful
+exact functor
+\[F:\operatorname{mod}S_k(2,d)\longrightarrow
+             \operatorname{Rep}^{\mathrm{fd}}_k(O_3),\]
+where \(S_k(2,d)\) is the algebra dual to homogeneous degree-\(d\) coordinate polynomials on \(2\times2\) matrices, \(\operatorname{mod}\) denotes finite-dimensional modules, and this Schur algebra has wild representation type. The functor restricts the degree-\(d\) polynomial \(GL_2\) representation to \(SL_2\), descends to \(PGL_2\simeq SO_3\), and extends to \(O_3\) through \(g\mapsto\det(g)g\).
+The functor preserves indecomposables. With
+\(M^\dagger=M^*\otimes\det^d\), viewed as a degree-\(d\) polynomial
+\(GL_2\)-module, for indecomposable \(M,N\) one has
+\[[H(FM)]=[H(FN)]\text{ in }WG_{\mathrm{sp}}(BO_3)
+ \quad\Longleftrightarrow\quad N\simeq M\text{ or }N\simeq M^\dagger.
+                                                               \qquad(\text{1})\]
+Thus the additive split group retains these wild modules up to the
+specified duality. This is a rigorous reduction of the outstanding
+classification problem, not an enumeration of the indecomposables
+and not a completed answer to the full modular-ring question.
+
+\(WG_{\mathrm{sp}}(BO_3)\) denotes the group completion, under orthogonal sum, of isometry classes of finite-dimensional rational representations of the split orthogonal group \(O_3\) equipped with nonsingular invariant symmetric bilinear forms; hyperbolic forms are retained. Multiplication and exterior operations are induced by tensor products and exterior powers with their determinant forms. The hyperbolic representation \(H(V)=V\oplus V^*\) has its standard evaluation pairing.
+\end{proposition}
+
+\begin{proof}
+Use homogeneous degree-d polynomial representations of GL\ensuremath{_{2}}. Restriction to SL\ensuremath{_{2}} stays fully faithful since scalar matrices act with the same weight on both modules and generate GL\ensuremath{_{2}} together with SL\ensuremath{_{2}} over an algebraically closed field. Even d kills the central involution, so extend from PGL\ensuremath{_{2}}=SO\ensuremath{_{3}} to O\ensuremath{_{3}} through g\ensuremath{\mapsto}det(g)g. Endomorphisms and indecomposables are preserved. The conjugate dual is polynomial after twisting by det\^{}d, and duality on restriction agrees. Equality of hyperbolic classes forces the underlying Krull--Schmidt pair of indecomposables to agree, sufficient in either ordering. The specified p,d are in the wild range by Doty--Erdmann--Martin--Nakano \S{}3.4 and its checked correction, and by Hemmer--Kujawa--Nakano.
+\end{proof}
+
+\noindent\textit{Source.} From ``Research on Grothendieck’s Descentes, cotes 126–133''. Check in the integration: independent re-proof.
+
+\begin{proposition}[The split orthogonal ring has no finite exterior generating set]
+\label{proposition-research-sa17-bo3-not-finitely-generated}
+For the split orthogonal group \(O_3\) over \(k\), \(WG_{\mathrm{sp}}(BO_3)\) denotes the group completion of isometry classes of finite-dimensional rational \(O_3\)-representations with invariant nondegenerate symmetric bilinear forms, with orthogonal sum as addition and tensor product as multiplication; \(\lambda^j\) is the induced exterior-power operation.
+
+For every algebraically closed field \(k\) of characteristic \(p>2\),
+the split ring \(WG_{\mathrm{sp}}(BO_3)\) is not finitely generated
+as a ring. More strongly, no finite subset generates it under
+addition, additive inverses, multiplication and all the exterior
+operations \(\lambda^j\). This assertion includes
+\(k=\overline{\mathbb F}_p\); it does not rest on uncountability.
+\end{proposition}
+
+\begin{proof}
+A fixed right-free wild Schur bimodule gives pairwise nonisomorphic indecomposable rational O\ensuremath{_{3}}-modules M\_a indexed by a\ensuremath{\in}k. Krull--Schmidt shows their hyperbolic classes coincide only for isomorphic or dual modules, hence with at most one further parameter. A finite proposed generating list and the bimodule are defined over one finitely generated subfield L. All their exterior expressions are fixed by Aut(k/L), whereas a finite-field element of degree \textgreater2 over the algebraic constant field of L has orbit of size \textgreater2. Its hyperbolic class moves. This argument covers the countable algebraic closure of F\ensuremath{_{p}} too.
+\end{proof}
+
+\noindent\textit{Source.} From ``Research on Grothendieck’s Descentes, cotes 126–133''. Check in the integration: independent re-proof.
+
+\begin{proposition}[No uniform truncation or stream-only split form equality test]
+\label{proposition-research-sa17-complete-unbounded-detection}
+Put \(k=\overline{\mathbf F}_3\) and \(R=k[[t]]\).
+There is a fixed finite coefficient degree \(d\) such that, for
+every \(b\geq1\), a rational \(O_{3,R}\)-module \(E_b\) has rank five
+and coefficient degree at most \(d\), is indecomposable over \(R\),
+but has decomposable reduction modulo \(t^a\) for every \(a\leq b\).
+Thus no stabilization level depending only on rank, coefficient
+degree and this fixed ring can replace the object-dependent
+level of the lemma ``Finite-level detection of rational orthogonal intertwiners'' {[}E:RESEARCH\_SA17:C:complete\_Hom\_detection{]}.
+
+Moreover there is no uniform algorithm deciding equality in
+\(W_G(BO_{3,R})\) from coefficient-stream presentations of
+rational coaction and Gram matrices alone. Here a coefficient
+stream returns any requested coefficient of a formal series;
+an oracle deciding equality of entire formal series is not
+part of that input model.
+
+\(C_d\) denotes the finite-dimensional coefficient coalgebra spanned by the images of coordinate polynomials of degree at most \(d\) in \(\mathcal O(O_m)\), using a fixed degree-compatible standard-monomial basis. Here the same coordinate-degree filtration is extended from \(k\) to \(R\); a representation has coefficient degree at most \(d\) when every coaction entry lies in \(C_d(R)\). \(W_G(BO_{3,R})\) denotes the group completion, under orthogonal sum, of isometry classes of finite projective rational representations of the split orthogonal group \(O_{3,R}\) equipped with nonsingular invariant symmetric bilinear forms; hyperbolic forms are retained. Multiplication and exterior operations are induced by tensor products and exterior powers with their determinant forms.
+\end{proposition}
+
+\begin{proof}
+In Sym\ensuremath{^{4}}(Fbar\ensuremath{_{3}}\ensuremath{^{2}}) the monomials x\ensuremath{^{4}},x\ensuremath{^{3}}y,xy\ensuremath{^{3}},y\ensuremath{^{4}} span a simple submodule: the torus separates their four weights and the two elementary substitutions connect the extreme weights to all four. The remaining trivial quotient has no invariant lift, so the extension cocycle c is nonsplit. Replace c by t\^{}b c, leaving the matrix coefficient degree fixed. The first b truncations split; the generic field sees the original nonsplit extension, precluding any integral decomposition. Encoding the time of a first machine halt in the first nonzero coefficient of the extension parameter gives a computable stream. Decide its hyperbolic class against the split sum and Krull--Schmidt detects whether it halted, which proves the uniform impossibility.
+\end{proof}
+
+\noindent\textit{Source.} From ``Research on Grothendieck’s Descentes, cotes 126–133''. Check in the integration: independent re-proof.
+
+\begin{theorem}[Split form coordinates and algorithms over perfect C1 coefficient algebras]
+\label{theorem-research-sa17-artinian-effective-c1}
+Let \(k\) be a perfect \(C_1\) field of characteristic \(p>2\),
+and let \(R\) be a finite-dimensional commutative \(k\)-algebra.
+Put \(G_R=O_{m,R}\), the split orthogonal group. Here \(C_1\) means that every homogeneous polynomial of degree less than its number of variables has a nonzero zero. The indecomposable projective rational representations are indexed by the finite Galois orbits of geometric indecomposables, and all their Schur indices are one.
+For each self-dual index choose a nonsingular invariant reference form \(q_i\) of sign \(\varepsilon_i\in\{1,-1\}\), and write its residue equivariant-endomorphism field and induced adjoint involution as \((K_i,\sigma_i)\).
+The complete additive answer is
+\[\begin{split}
+ WG_{\mathrm{sp}}(BG_R)
+   &\simeq
+    \bigoplus_{i\in\boldsymbol{\mathcal{J}}_{\mathrm s}}
+       \bigl(\mathbb Z\oplus K_i^\times/(K_i^\times)^2\bigr)\\
+   &\quad\oplus
+    \bigoplus_{i\in\boldsymbol{\mathcal{J}}_{\mathrm a}\cup
+                    \boldsymbol{\mathcal{J}}_{\mathrm u}\cup
+                    \boldsymbol{\mathcal{J}}_{\mathrm h}}\mathbb Z .
+ \end{split}                                               \qquad(\text{1})\]
+Here \(\boldsymbol{\mathcal{J}}_{\rm s}\) consists of \((\varepsilon_i,\sigma_i)=(1,1)\), \(\boldsymbol{\mathcal{J}}_{\rm a}\) of \((-1,1)\), \(\boldsymbol{\mathcal{J}}_{\rm u}\) of \(\sigma_i\ne1\), and \(\boldsymbol{\mathcal{J}}_{\rm h}\) selects one member of each non-self-dual pair; duality is \(\operatorname{Hom}_R(-,R)\).
+
+Assume in addition that \(k\) is infinite and countable with computable enumeration, decidable exact arithmetic and equality, and univariate factorization over every explicitly presented finite field-extension tower, and that \(R\) is
+given by a finite \(k\)-basis with multiplication constants.
+Then all finite projective rational \(G_R\)-representations
+have decidable, repetition-free natural-number matrix indices.
+The indecomposable indices, duality, all fields and involutions
+in (1), canonical square-class coordinates, equality,
+products and every specified exterior-power coefficient are
+computed by terminating algorithms. The indices use the
+underlying \(k\)-dimension and least coaction degree; they do
+not require a free \(R\)-module or a constant rank on all factors.
+There is no remaining representation or form isomorphism
+quotient in this effective answer.
+
+For finite \(k\), the same conclusion follows instead from
+the theorem ``Canonical orthogonal form indices over finite bases'' {[}E:RESEARCH\_SA17:C:Om-finite-base-algorithm{]}, since \(R\) is a finite
+ring. In particular, the infinite nonclosed fields
+\(k_{p,\ell}=\bigcup_{a\geq0}\mathbf F_{p^{\ell^a}}\) for any prime \(\ell\), with any
+finite-dimensional coefficient algebra over them, give
+concrete nonfield families to which the ordinary terminating
+algorithm applies.
+
+\(WG_{\mathrm{sp}}(BG_R)\) denotes the group completion, under orthogonal sum, of isometry classes of finite projective rational representations of the split orthogonal group \(O_{m,R}\) equipped with nonsingular invariant symmetric bilinear forms; hyperbolic forms are retained. Multiplication and exterior operations are induced by tensor products and exterior powers with their determinant forms. \(C_d\) denotes the finite-dimensional coefficient coalgebra spanned by the images of coordinate polynomials of degree at most \(d\) in \(\mathcal O(O_m)\), using a fixed degree-compatible standard-monomial basis.
+\end{theorem}
+
+\begin{proof}
+Write each input representation over the finite k-algebra R by explicit R-linear action, checking projectivity through a matrix splitting. Compute its actual R-dual by the linear equations for Hom\_R(M,R). Semisimple multiplicity algebras split over the supplied perfect C\ensuremath{_{1}} field and its finite extensions; signs and the residual symmetric square-class determinant, alternating rank and unitary norm cases decide the hermitian forms. Finite predecessor comparison gives literal indices. Tensoring explicit idempotent presentations, exterior minors and their determinant forms compute the positive operations; cancellation and inversion of a series of constant term one give virtual coordinates.
+\end{proof}
+
+\noindent\textit{Source.} From ``Research on Grothendieck’s Descentes, cotes 126–133''. Check in the integration: independent re-proof.
+
+\begin{theorem}[Canonical orthogonal form algorithms over global-function coefficients]
+\label{theorem-research-sa17-global-function-coefficient-wg}
+For the split orthogonal group \(O_m\) over a ring \(R\) with \(2\) invertible, \(WG_{\rm sp}(BO_{m,R})\) is the group completion of isometry classes of finite projective rational \(O_m\)-representations with invariant nonsingular symmetric bilinear forms under orthogonal sum. Multiplication is tensor product and \(\lambda^j\) is the induced exterior-power operation; hyperbolic forms are retained in this split group. Here \(B^h\) denotes local henselization, \(i^*\) indexes \(\operatorname{Hom}_R(M_i,R)\), and \(\mathcal G(D,\sigma,\varepsilon)\) is the additive group of virtual nonsingular \(\varepsilon\)-hermitian forms over \((D,\sigma)\). Its canonical coordinate is the least finite pair of Gram-matrix codes representing a positive and a negative form, with two pairs equivalent when their cross orthogonal sums are isometric; the ordering is the fixed effective ordering of the input codes.
+
+Let \(k\) be a supplied finite field tower over
+\(\mathbf F_q(t)\), where \(q\) is odd.
+The following coefficient rings \(R\) have complete
+ordinary terminating classification and operation
+algorithms for every split \(O_{m,R}\), \(m\geq0\):
+
+\begin{enumerate}
+\item
+  every finite-dimensional commutative \(k\)-algebra
+  given by its multiplication table;
+\item
+  \(B^h\), where \(B\) is a countable local ring
+  with exact decidable finite names, computable
+  arithmetic and residue map, a terminating finite
+  matrix-kernel algorithm, and residue field a
+  supplied finite tower over \(k\).
+\end{enumerate}
+
+There is a decidable literal index set
+\(\boldsymbol{\mathcal{I}}_R\subseteq\mathbf N\) for all
+indecomposable finite projective rational
+\(O_{m,R}\)-modules.
+Isomorphism, indecomposability, duality,
+invariant nonsingular form sign, actual
+equivariant isometry, and equality in
+\(WG_{\rm sp}(BO_{m,R})\) are decidable.
+
+For each self-dual index \(i\) we compute a
+reference form of sign \(\varepsilon_i\),
+a residue division algebra \(D_i\) by its
+multiplication table over an explicit
+global center, and its adjoint involution
+\(\sigma_i\).
+Then
+\[WG_{\rm sp}(BO_{m,R})\simeq
+   \bigoplus_{i=i^*}
+       \mathcal G(D_i,\sigma_i,\varepsilon_i)
+   \ \oplus\
+   \bigoplus_{\{i,i^*\},\ i\ne i^*}\mathbf Z .             \qquad(\text{1})\]
+The canonical group coordinates just defined have computed abelian-group operations.
+Thus (1) contains no undecided
+division index or hermitian-isometry quotient.
+Actual representatives of every finite
+coordinate vector are computable.
+All products and every specified
+exterior coefficient of finite virtual
+inputs are computed in finite time.
+\end{theorem}
+
+\begin{proof}
+Coactions of fixed degree give finite systems of linear intertwiner equations. In the finite algebra case compute them directly over the global field; for B\ensuremath{^{h}} finite systems descend to an étale neighbourhood and flatness transports computed generators. Compute the residue image of each endomorphism algebra in a finite matrix algebra, and its semisimple factors and division algebras by the global-field algorithms. Radical idempotents and nonsingular isometries lift henselianly, so equality and splitting reduce to decidable residue tests; whenever an actual preimage is needed enumerate exact matrices after proving existence. Least representatives of finite codes thus give literal indices and Gram-pair coordinates. Tensor products and determinant pairings for exterior powers are calculated on actual matrices, with finite inverse-series recursion for virtual negatives.
+\end{proof}
+
+\noindent\textit{Source.} From ``Research on Grothendieck’s Descentes, cotes 126–133''. Check in the integration: independent re-proof.
+
+\begin{proposition}[Explicit orthogonal split form products in characteristics three and five]
+\label{proposition-research-sa17-om-canonical-example}
+Let \(k\) be an algebraically closed field of characteristic \(p>2\). Let \(V=k^3\) be the standard \(O_3\)-module with Gram matrix \(I_3\), and
+write \(\delta=\det(V)\). Both \(V\) and \(\delta\otimes V\) are absolutely
+indecomposable of symmetric type, and
+\[\Lambda^2 V\simeq\delta\otimes V,\qquad
+ \Lambda^3 V\simeq\delta .
+                                                        \qquad(\text{1})\]
+In characteristic \(3\), \(S=\operatorname{Sym}^2 V\) is an absolutely
+indecomposable symmetric-type module of dimension \(6\). In characteristic
+\(5\) it decomposes as \(\mathbf1\oplus W\), where \(W\) is the trace-zero symmetric-matrix summand and is absolutely
+indecomposable of symmetric type and dimension \(5\). In the split Grothendieck group of nonsingular symmetric rational \(O_3\)-representations, using the symmetric-type generators represented by these named modules,
+\[[V]^2=
+ \begin{cases}
+ [S]+[\delta\otimes V],&p=3,\\
+ 1+[W]+[\delta\otimes V],&p=5,
+ \end{cases}
+ \qquad
+ \lambda^2[V]=[\delta\otimes V],\quad
+ \lambda^3[V]=[\delta].                                 \qquad(\text{2})\]
+
+\(WG_{\rm sp}(BO_3)\) denotes the group completion, under orthogonal sum, of isometry classes of finite-dimensional rational representations of the split orthogonal group \(O_3\) equipped with nonsingular invariant symmetric bilinear forms; hyperbolic forms are retained. Multiplication and exterior operations are induced by tensor products and exterior powers with their determinant forms. Here \(\lambda^j\) is the operation induced by the \(j\)th exterior power with its determinant form; the class \(1\) is the trivial one-dimensional form.
+\end{proposition}
+
+\begin{proof}
+Sign changes and permutations force End(V)=k, and the volume pairing gives \ensuremath{\Lambda}\ensuremath{^{2}}V=det(V)\ensuremath{\otimes}V. Tensor-square splits into symmetric and alternating parts since 2 is invertible. On Sym\ensuremath{^{2}} the equivariant operators have basis I and K:A\ensuremath{\mapsto}tr(A)I, K\ensuremath{^{2}}=3K; this follows by the signed permutations plus the nondiagnonal orthogonal reflection in the primary. In characteristic three the dual number algebra is local, whereas in characteristic five K/3 is the projection onto the scalar line, complementary to the trace-zero indecomposable. The trace pairing is nonsingular in both cases; restriction to the components and the Gram determinant give the displayed split product formulas. These operator constraints remain valid over every field extension. The rank-34 reflection constraint check at p=3 is in rows/certificates/lib-0699-swan/finite\_witnesses.py (python rows/certificates/lib-0699-swan/finite\_witnesses.py; expected rows/certificates/lib-0699-swan/results.txt). A reflection and its field conjugate both impose intertwining equations, so the two F\ensuremath{_{3}}-coefficient parts of each equation remain necessary after scalar extension.
+\end{proof}
+
+\noindent\textit{Source.} From ``Research on Grothendieck’s Descentes, cotes 126–133''. Check in the integration: independent re-proof.
+
+\begin{proposition}[A nonzero finite-field determinant bit on a six-dimensional module]
+\label{proposition-research-sa17-om-finite-field-form-example}
+Let \(O_3\) be the split orthogonal group of the standard form on \(\mathbb F_3^3\), and identify its symmetric square with symmetric \(3\)-by-\(3\) matrices, on which \(g\) acts by \(A\mapsto gAg^{\mathsf t}\). Here \(O_{3,\mathbb F_3}\) is the split orthogonal group over \(\mathbb F_3\), and \(WG_{\mathrm{sp}}(BO_3/\mathbb F_3)\) is the group completion, under orthogonal sum, of isometry classes of finite projective rational \(O_{3,\mathbb F_3}\)-representations with nonsingular invariant symmetric forms; tensor products and exterior powers give its ring and exterior operations, and hyperbolic forms are retained.
+
+Over \(\mathbb F_3\), let \(S=\operatorname{Sym}^2(\mathbb F_3^3)\) with
+its rational \(O_3\)-action and invariant form \(Q(A,B)=\operatorname{tr}(AB)\).
+The forms \(Q\) and \(2Q\) are not equivariantly isometric. Their difference
+is a nonzero element of exact order two in \(WG_{\mathrm{sp}}(BO_3)\),
+although the underlying representations agree. The isotypic contribution
+of \(S\) is \(\mathbb Z\oplus\mathbb Z/2\).
+\end{proposition}
+
+\begin{proof}
+On Sym\ensuremath{^{2}}(F\ensuremath{_{3}}\ensuremath{^{3}}) identify vectors with symmetric matrices. I and N(A)=tr(A)I commute with all orthogonal conjugations, N\ensuremath{^{2}}=0 and both are self-adjoint for tr(AB). In the six-coordinate basis our independent reflection computation over F\ensuremath{_{9}} gives rank 34 for the linear constraints on the 36 F\ensuremath{_{3}} entries of an endomorphism. Thus the end ring is precisely F\ensuremath{_{3}}{[}N{]}/N\ensuremath{^{2}}. The six units c+dN act on nonsingular forms (a+bN)Q by (a,b)\ensuremath{\mapsto}(ac\ensuremath{^{2}},bc\ensuremath{^{2}}+2acd), with two orbits of size three determined by a=\ensuremath{\pm}1. The residue determinant is nontrivial for 2Q\ensuremath{-}Q, while the 2-by-2 matrix with transpose-product 2I gives twice this class zero. Independent finite verification: from the integration directory run python rows/certificates/lib-0699-swan/finite\_witnesses.py; output rows/certificates/lib-0699-swan/results.txt.
+\end{proof}
+
+\noindent\textit{Source.} From ``Research on Grothendieck’s Descentes, cotes 126–133''. Check in the integration: independent re-proof.
+
+\begin{proposition}[A two-torsion split form class over the integers modulo nine]
+\label{proposition-research-sa17-om-finite-base-form-example}
+Put \(R=\mathbb Z/9\), let \(V=R^3\) with Gram matrix \(I_3\), and
+let \(S=\operatorname{Sym}^2V\), identified with symmetric \(3\times3\) matrices with its rational orthogonal action; \(A,B\) below are such matrices and \(E=\operatorname{End}_{O_3}(S)\).
+The group \(O(I_3)\) is isomorphic to the split \(O_3\) over \(R\).
+The module \(S\) is indecomposable, and the
+invariant symmetric forms
+\[Q(A,B)=\operatorname{tr}(AB),\qquad 2Q\]
+give different classes whose difference has exact order two
+in \(WG_{\mathrm{sp}}(BO_3/R)\). Its isotypic contribution is
+\(\mathbb Z\oplus\mathbb Z/2\). More precisely,
+\[\operatorname{End}_{O_3}(S)=R[I,K],\qquad
+ K(A)=\operatorname{tr}(A)I_3,\qquad K^2=3K,\qquad
+ E/\operatorname{rad}E=\mathbb F_3 .                     \qquad(\text{1})\]
+
+\(WG_{\mathrm{sp}}(BO_3/R)\) denotes the group completion, under orthogonal sum, of isometry classes of finite projective rational representations of the split orthogonal group \(O_{3,R}\) equipped with nonsingular invariant symmetric bilinear forms; hyperbolic forms are retained. Multiplication and exterior operations are induced by tensor products and exterior powers with their determinant forms.
+\end{proposition}
+
+\begin{proof}
+The primitive isotropic vector (1,1,4) over \ensuremath{\mathbf{Z}}/9 and its unit pairing split off a hyperbolic plane. On symmetric matrices, the signed permutations restrict equivariant operators to diagonal/off-diagonal patterns; the additional orthogonal test forces the scalar relation leaving I and K:A\ensuremath{\mapsto}tr(A)I with K\ensuremath{^{2}}=3K. These are linearly independent over \ensuremath{\mathbf{Z}}/9, the quotient by (3,K) is F\ensuremath{_{3}}, and this ideal is nilpotent, so the module is indecomposable. Self-adjoint units give invariant forms with two residue determinant classes; the explicit 2-by-2 change of basis with transpose-product 2I shows that 2Q\ensuremath{-}Q has exact additive order two. The forms cannot be distinguished by their underlying module alone. Reproduce all 81 endomorphism elements, 54 units, two trivial idempotents and the two 27-element symmetric unit orbits with python rows/certificates/lib-0699-swan/finite\_witnesses.py from integration; expected output rows/certificates/lib-0699-swan/results.txt.
+\end{proof}
+
+\noindent\textit{Source.} From ``Research on Grothendieck’s Descentes, cotes 126–133''. Check in the integration: independent re-proof.
+
+\begin{theorem}[Effective split form classification over imperfect C1 fields]
+\label{theorem-research-sa17-artinian-effective-imperfect-c1}
+Let \(k\) be any infinite countable \(C_1\) field of characteristic
+\(p>2\), supplied with computable enumeration, exact decidable
+arithmetic and equality, and univariate factorization over
+every explicitly presented finite tower of field extensions
+\[k=K_0\subset K_1\subset\cdots\subset K_t,\qquad
+             K_{j+1}=K_j[z_j]/(f_j),                     \qquad(\text{1})\]
+where every \(f_j\) is monic irreducible. No perfectness or
+separability assumption is made.
+For every finite-dimensional commutative \(k\)-algebra \(R\)
+given by its multiplication table, for every \(m\geq0\) there are decidable canonical indices for finite projective rational \(O_{m,R}\)-modules and their indecomposable summands, computable duality, residual endomorphism fields and involutions, nonsingular form types and canonical square-class coordinates, and terminating algorithms for actual isometry, split form-class equality, products and all specified exterior coefficients. The additive form coordinates are specified below. Here the indices are the
+natural-number matrix indices, without any Galois-orbit
+interpretation.
+
+For each indecomposable projective representation choose its residual endomorphism field \(K_i\); on a self-dual index choose a reference form of sign \(\varepsilon_i\) and its residual adjoint involution \(\sigma_i\). The symmetric type has \((\varepsilon_i,\sigma_i)=(1,1)\), the alternating type has \((-1,1)\), and the unitary type has \(\sigma_i\ne1\); hyperbolic indices select one member of each non-self-dual pair. The additive coordinates are \(\mathbb Z\oplus K_i^\times/(K_i^\times)^2\) for each symmetric index and \(\mathbb Z\) for each alternating, unitary, or hyperbolic index, with finite support. \(WG_{\rm sp}(BO_{m,R})\) denotes the group completion, under orthogonal sum, of isometry classes of finite projective rational representations of the split orthogonal group \(O_{m,R}\) equipped with nonsingular invariant symmetric bilinear forms; hyperbolic forms are retained. Multiplication and exterior operations are induced by tensor products and exterior powers with their determinant forms. Here \(C_1\) means that every homogeneous polynomial of degree less than its number of variables has a nonzero zero; duality is \(\operatorname{Hom}_R(-,R)\).
+\end{theorem}
+
+\begin{proof}
+For an arbitrary imperfect C\ensuremath{_{1}} field do not assume a primitive element for every finite center. Enumerate all finite towers of monic irreducibles with the supplied factorizations and certificates for a nilpotent-kernel quotient onto a product of matrix algebras. Endomorphism division algebras over finite extensions of C\ensuremath{_{1}} fields split by the reduced norm criterion; Artin--Wedderburn gives a real certificate even with inseparable centers. Complete primitive idempotent splitting follows by lifting over the radical. On selfdual factors compute the fixed subfield and test symmetric/alternating or unitary multiplicity forms, using square classes and norms; every subsequent finite residue extension again has the tower data. This supplies actual and virtual operations without perfection.
+\end{proof}
+
+\noindent\textit{Source.} From ``Research on Grothendieck’s Descentes, cotes 126–133''. Check in the integration: independent re-proof.
+
+\begin{theorem}[Split form algorithms over imperfect algebraic function fields]
+\label{theorem-research-sa17-function-field-wg}
+Fix an odd prime \(p\). Let \(K\) be any field supplied as
+an explicit finite tower over
+\(\overline{\mathbf F}_p(t)\), and let \(R\) be a
+finite-dimensional commutative \(K\)-algebra supplied
+by a multiplication table. For every \(m\geq0\),
+there are ordinary terminating algorithms giving
+canonical indices for all indecomposable finite
+projective rational \(O_{m,R}\)-modules, the explicit additive form coordinates specified below, and equality,
+products and every specified exterior coefficient
+in the split group \(W_G(BO_{m,R})\).
+No unclassified isomorphism quotient or unspecified
+factorization oracle occurs in this assertion.
+The module indices are enumerable natural-number
+matrix indices at each finite dimension and coefficient
+degree, not a finite list of all dimensions.
+
+\(WG_{\rm sp}(BO_{m,R})\) denotes the group completion, under orthogonal sum, of isometry classes of finite projective rational representations of the split orthogonal group \(O_{m,R}\) equipped with nonsingular invariant symmetric bilinear forms; hyperbolic forms are retained. Multiplication and exterior operations are induced by tensor products and exterior powers with their determinant forms. Here \(W_G\) uses this same split convention. For each indecomposable projective representation choose its residual endomorphism field \(K_i\); on a self-dual index choose a reference form of sign \(\varepsilon_i\) and its residual adjoint involution \(\sigma_i\). The symmetric type has \((\varepsilon_i,\sigma_i)=(1,1)\), the alternating type has \((-1,1)\), and the unitary type has \(\sigma_i\ne1\); hyperbolic indices select one member of each non-self-dual pair. The additive coordinates are \(\mathbb Z\oplus K_i^\times/(K_i^\times)^2\) for each symmetric index and \(\mathbb Z\) for each alternating, unitary, or hyperbolic index, with finite support.
+\end{theorem}
+
+\begin{proof}
+The stipulated finite tower over the effective algebraic-closure constant field in one variable is countable, has exact arithmetic and is a global function field over algebraically closed constants in the geometric sense. Tsen's property and its stability under finite extensions give the C\ensuremath{_{1}} norm and form tests. The proved factorization/finite tower procedures apply after concatenating arbitrary further input towers, including inseparable ones, so the imperfect C\ensuremath{_{1}} artinian/henselian coefficient algorithm can be applied directly. In the basic field \ensuremath{\Omega}(t) the valuation of t is 1, excluding a pth root, so perfection was not used.
+\end{proof}
+
+\noindent\textit{Source.} From ``Research on Grothendieck’s Descentes, cotes 126–133''. Check in the integration: independent re-proof.
+
+\begin{theorem}[Uniformly bounded split form coordinates over arbitrary complete-ring products]
+\label{theorem-research-sa17-complete-finite-products}
+Fix \(m\geq0\). Let \((R_i,\mathfrak m_i)_{i\in I}\) be any family of complete
+Noetherian local rings with finite residue fields of odd
+characteristic, and put \(R=\prod_{i\in I}R_i\).
+No Noetherian hypothesis is imposed on this product.
+There is an injective map, preserving products and all
+exterior operations,
+\[WG_{\rm sp}(BO_{m,R})\longrightarrow
+                \prod_{i\in I}WG_{\rm sp}(BO_{m,R_i}).    \qquad(\text{1})\]
+Its image consists exactly of the families admitting
+one uniform rank bound \(B\) and one uniform coefficient
+bound \(D\): each coordinate is a difference of two
+actual symmetric forms of ranks at most \(B\) and
+coaction degree at most \(D\).
+
+Equivalently, the entire group and its operations have
+the following explicit description using only solved
+finite rings. Take the arrays
+\[(\xi_{i,N})_{i\in I,\ N\geq1},\qquad
+  \xi_{i,N}\in WG_{\rm sp}
+        (BO_{m,R_i/\mathfrak m_i^N}),\]
+compatible in \(N\) for each \(i\), and impose the single
+uniform condition
+\[\begin{gathered}
+ \exists B,D\quad\forall i\in I\quad\forall N\geq1:\\
+ \xi_{i,N}\text{ has a pair of representing forms}\\
+ \text{of ranks }\leq B\text{ and degrees }\leq D.
+ \end{gathered}                                       \qquad(\text{2})\]
+Each fixed-coordinate test is the finite decidable
+test of the theorem ``Bounded image of split form classes in finite-quotient coordinates'' {[}E:RESEARCH\_SA17:C:complete-finite-bounded-image{]}.
+The operations are coordinatewise, and each specified
+coordinate of each operation is computed by the
+finite-base algorithms. The assertion does not
+claim a finite procedure for the universal
+quantifiers over \(I\) or all \(N\).
+
+\(WG_{\rm sp}(BO_{m,R})\) denotes the group completion, under orthogonal sum, of isometry classes of finite projective rational representations of the split orthogonal group \(O_{m,R}\) equipped with nonsingular invariant symmetric bilinear forms; hyperbolic forms are retained. Multiplication and exterior operations are induced by tensor products and exterior powers with their determinant forms. Coefficient degree at most \(D\) means that the coaction entries lie in the chosen degree-\(D\) finite free coefficient coalgebra of the split orthogonal coordinate ring; the same integral basis and its base changes are used at every factor and quotient.
+\end{theorem}
+
+\begin{proof}
+Use an idempotent in a matrix ring of one finite size for each global projective. Its coaction and Gram and inverse forms have a common finite coefficient space. Conversely pad uniformly bounded local pairs to fixed free ranks and assemble their idempotents, Gram maps and coactions coefficient by coefficient in the product ring. The uniform degree bound makes the coaction algebraic over the product. All necessary identities hold componentwise. If a difference vanishes on every local factor, local hermitian cancellation gives actual isometries whose matrices and inverses also assemble after padding. Finally apply the bounded-truncation characterization to each factor; the same rank and degree bounds apply uniformly to all of them.
+\end{proof}
+
+\noindent\textit{Source.} From ``Research on Grothendieck’s Descentes, cotes 126–133''. Check in the integration: independent re-proof.
+
+\begin{proposition}[Symmetric multiplicity-form description for split orthogonal groups]
+\label{proposition-research-sa17-orthogonal-representation-ring}
+Let \(k\) be a field of characteristic zero and let \(O_m\) be the split
+orthogonal group. Choose one nondegenerate invariant symmetric form \(q_\lambda\)
+on each simple representation \(V_\lambda\). Then
+\[WG_{\mathrm{sp}}(B_{O_m})
+   =\bigoplus_{\lambda\in\operatorname{Irr}(O_m)}GW(k)[V_\lambda,q_\lambda]\]
+as a \(GW(k)\)-module. This gives a complete ring description by the following
+finite multiplicity-form rule: the coefficient of \([V_\nu,q_\nu]\) in a
+product is the class of the symmetric multiplicity space
+\[\operatorname{Hom}_{O_m}(V_\nu,V_\lambda\otimes V_\mu),\]
+whose form is uniquely specified by requiring evaluation to identify the
+\(\nu\)-isotypic summand with \(V_\nu\) tensored with that space. Exterior powers
+are calculated by the identical rule with \(\Lambda^r(V_\lambda\otimes U)\).
+Over an algebraically closed \(k\), forgetting forms identifies this ring and
+its \(\lambda\)-structure with the ordinary representation ring \(R(O_m)\).
+
+\(WG_{\mathrm{sp}}(B_{O_m})\) denotes the group completion, under orthogonal sum, of isometry classes of finite-dimensional rational representations of the split orthogonal group \(O_m\) equipped with nonsingular invariant symmetric bilinear forms; hyperbolic forms are retained. Multiplication and exterior operations are induced by tensor products and exterior powers with their determinant forms. Here \(GW(k)\) is the Grothendieck-Witt group of nonsingular symmetric forms on finite-dimensional \(k\)-spaces, \(\operatorname{Irr}(O_m)\) indexes simple rational representations, and \(U\) is a symmetric multiplicity space; \(R(O_m)\) is the ordinary characteristic-zero representation ring.
+\end{proposition}
+
+\begin{proof}
+In characteristic zero each simple of split O\_m is symmetric selfdual with endomorphism field k, as in Zibrowius 3.17(c). Thus distinct isotypic spaces are orthogonal and an invariant form on V\ensuremath{\lambda}\ensuremath{\otimes}U is q\ensuremath{\lambda}\ensuremath{\otimes}b. Tensor products and actual exterior powers yield precisely their multiplicity-space pairings through evaluation. Over algebraically closed k the multiplicity spaces are classified by dimension, hence forgetting forms identifies the complete pre-lambda ring with the usual representation ring. This explicit algebraically-closed forgetful consequence is not separately stated by the rational-affine multiplicity result.
+\end{proof}
+
+\noindent\textit{Source.} From ``Research on Grothendieck’s Descentes, cotes 126–133''. Check in the integration: independent re-proof.
+
+\begin{theorem}[Failure of special exterior identities in every odd characteristic]
+\label{theorem-research-sa17-odd-characteristic-failure}
+Let \(k\) be a field of characteristic \(p>2\), and let \(C_p\) be the cyclic group of order \(p\). Exterior powers on
+\(WG_{\mathrm{sp}}(B_{C_p})\) do not give a special \(\lambda\)-ring. The failure
+can be detected by the \(p\)-th Adams operation on two actual symmetric
+representations. For every algebraically closed such \(k\) there is also a
+smooth projective connected curve \(X/k\) for which \(WG_{\mathrm{sp}}(X)\) is
+not special under exterior powers.
+
+\(WG_{\mathrm{sp}}(B_{C_p})\) is the group completion under orthogonal sum of finite-dimensional \(C_p\)-representations with nonsingular invariant symmetric forms; \(WG_{\mathrm{sp}}(X)\) uses nonsingular symmetric vector bundles on \(X\) with the same split convention. Products and exterior powers use tensor and determinant forms; the Adams operations are defined by the Newton identities in these exterior operations.
+\end{theorem}
+
+\begin{proof}
+In the cyclic Jordan basis the tensor and exterior recursions give \ensuremath{\psi}\ensuremath{^{p}}(V\ensuremath{_{2}})=2(V\_p\ensuremath{-}V\_{p\ensuremath{-}1}) and \ensuremath{\psi}\ensuremath{^{p}}(V\_p)=p. Forgetting forms on A=H(V\ensuremath{_{2}}), B=V\_p gives the nonzero vector 4p(V\_p\ensuremath{-}V\_{p\ensuremath{-}1}\ensuremath{-}1). To transfer to curves use an elliptic curve over F\_p with trace one and quotient by its p rational points. Its connected étale C\_p-torsor over the algebraic closure has H\ensuremath{^{0}}=k, which identifies all maps of associated bundles with equivariant maps. The proper curve has Krull--Schmidt vector bundles, so distinct cyclic indecomposables remain distinct, and their determinant exterior forms commute with descent. The two cyclic and curve conclusions occur as separate earlier statements.
+\end{proof}
+
+\noindent\textit{Source.} From ``Research on Grothendieck’s Descentes, cotes 126–133''. Check in the integration: independent re-proof.
 
 \section{Classifying torsors}
 \label{section-beside-036z}
@@ -85,10 +1633,10 @@ quasi-finite or étale. Taking \(G=\mu_p\) instead gives \(X[p]\),
 which is finite but non-étale.
 
 The claimed failure of the sheaf condition for a noncommutative finite
-group is proved by the next proposition. {[}lit:ResearchSa12Archive, Theorem 3.14, printed p. 88 ff.; parts/C/paper\_C.tex, label C:finite-flat-stack.{]}
+group is proved by the next proposition.
 \end{proof}
 
-\noindent\textit{Source.} From ``Grothendieck's questions on cohomological dimension, Picard schemes, pointed torsors, and fundamental...'', Theorem 3.14, printed p. 88 ff.; parts/C/paper\_C.tex, label C:finite-flat-stack. Check in the integration pass: targeted proof check.
+\noindent\textit{Source.} From ``Grothendieck's questions on cohomological dimension, Picard schemes, pointed torsors, and fundamental ...''. Check in the integration: targeted proof check.
 
 \begin{proposition}[Pointed torsor classes need not form a sheaf]
 \label{proposition-c-non-sheaf}
@@ -144,19 +1692,96 @@ would be a coboundary in the full pointed automorphism sheaf
 \(\mathbb G_a\), contrary to \(\eta\ne0\). Hence two distinct elements
 of the class functor become equal on a Zariski cover. A representable
 functor is a sheaf, so no scheme or algebraic space represents this
-class functor. {[}lit:ResearchSa12Archive, Proposition 3.15, printed p. 89 ff.; parts/C/paper\_C.tex, label C:non-sheaf.{]}
+class functor.
 \end{proof}
 
-\noindent\textit{Source.} From ``Grothendieck's questions on cohomological dimension, Picard schemes, pointed torsors, and fundamental...'', Proposition 3.15, printed p. 89 ff.; parts/C/paper\_C.tex, label C:non-sheaf. Check in the integration pass: targeted proof check.
+\noindent\textit{Source.} From ``Grothendieck's questions on cohomological dimension, Picard schemes, pointed torsors, and fundamental ...''. Check in the integration: targeted proof check.
+
+\section{Quotients by group actions}
+\label{section-beside-04uv}
+
+\noindent
+This section stands beside Section~\ref{examples-stacks-section-group-quotient-stacks} of the Stacks project.
+
+\begin{remark}[A genus-two flat projective-line bundle with four automorphisms and six infinitesimal deformation parameters]
+\label{remark-hexagon-series-iii-long-march-f269}
+On a smooth complex projective genus-two curve there is a flat PGL\ensuremath{_{2}}-bundle with automorphism group the Klein four group, no infinitesimal automorphisms, and six-dimensional first de Rham cohomology with adjoint coefficients.
+\end{remark}
+
+\noindent
+\textit{Argument.} Map two generators of the abelianization of the surface group onto z\ensuremath{\mapsto}\ensuremath{-}z and z\ensuremath{\mapsto}1/z, the other generators to the identity. The generators commute in PGL\ensuremath{_{2}}. Anything centralizing the first must preserve {0,\ensuremath{\infty}}, so is z\ensuremath{\mapsto}az or a/z. Centralizing the second forces a\ensuremath{^{2}}=1. Thus there are four elements and the Lie centralizer is zero. For the rank-three adjoint local system V the invariant trace pairing and Poincaré duality give h\ensuremath{^{2}}=h\ensuremath{^{0}}=0. The Euler characteristic is 3(2\ensuremath{-}2g)=\ensuremath{-}6. Comparison of flat de Rham and local-system cohomology yields h\ensuremath{^{1}}=6. This counts first-order bundle deformations modulo infinitesimal conjugation.
+
+\noindent\textit{Source.} From ``The Long March through Galois Theory''. Check in the integration: used and rechecked in this run.
+
+\begin{remark}[Orbit points on a normalization slice with stabilizers]
+\label{remark-hexagon-series-iii-long-march-f272}
+Suppose G acts on X, H\ensuremath{\leq}G and a subset S meets each H-orbit exactly once with trivial H-stabilizer. For fixed x\ensuremath{\in}S the points of Gx lying in S are naturally indexed by H\ensuremath{\setminus}G/Stab\_G(x). In particular, H\ensuremath{\times}K acting on H by translation in the first factor gives a singleton slice even though there are \textbar K\textbar{} left H-cosets.
+\end{remark}
+
+\noindent
+\textit{Argument.} Map g to the unique point of S in Hgx. The map is constant on double cosets. If two elements give the same point, hgx=h\ensuremath{'}g\ensuremath{'}x for some h,h\ensuremath{'}\ensuremath{\in}H, hence g\ensuremath{'}\ensuremath{\in}Hg Stab\_G(x). Conversely that membership gives the same intersection. In the example the stabilizer is the second factor K; the double quotient has just one element.
+
+\noindent\textit{Source.} From ``The Long March through Galois Theory''. Check in the integration: used and rechecked in this run.
+
+\begin{proposition}[Sections and points of elliptic quotient stacks; unique lifting on the torsor locus]
+\label{proposition-ghosts-and-bsd-runb-stack}
+Work over a number field \(K\) and write \(TE\) for the full Tate module and \(\operatorname{Sec}\) for geometric-conjugacy classes of arithmetic sections. Suppose \(G=\mu_n\) acts on an elliptic curve \(E/K\) fixing
+the origin. Choose a twist \(E^{(d)}\) for each
+\(d\in H^1(K,G)\). Then
+\[\pi_0([E/G](K))=\coprod_d E^{(d)}(K)/G(K),\qquad
+\operatorname{Sec}([E/G]/K)=
+\coprod_d H^1(K,TE^{(d)})/G(K).\]
+The locally point-theoretic and rational-point loci are
+respectively the quotients of
+\(\varprojlim_m\operatorname{Sel}_m(E^{(d)})\) and of the Kummer images
+of \(E^{(d)}(K)\). A rational point of the coarse quotient on the free locus, meaning that the fibre of E\ensuremath{\to}E/G is a G-torsor, determines exactly one torsor
+class and one \(G(K)\)-orbit on its twist. The last uniqueness
+assertion fails at branch points.
+\end{proposition}
+
+\begin{proof}
+For a fixed torsor the equivariant maps are the points of
+the contracted twist. Its automorphisms are \(G(K)\), since
+\(G\) is commutative. This proves the first formula.
+On the free locus the fibre of \(X\to X/G\) is
+itself a \(G\)-torsor, proving uniqueness. In contrast the
+fixed origin gives an object for every torsor class.
+
+The origin splits the geometric fundamental group extension,
+giving \(TE\mathchar\numexpr"2000+\symAMSb*"100+"6F\relax  G(\overline K)\), and splits its
+arithmetic extension. A section projects to a cocycle
+\(d:G_K\to G(\overline K)\). Its first coordinate is
+then a cocycle in the twisted module \(TE^{(d)}\).
+Conjugation by \(TE\) adds a coboundary. Conjugations
+preserving the chosen cocycle project to \(G(K)\).
+This proves the second formula. The same calculation at
+each completion and the proposition ``Inverse Kummer sequences and actual local points'' {[}E:SER\_SELMER\_OGG:prop-selmer-general-inverse-kummer{]}
+give the assertions about the local and global point loci.
+\end{proof}
+
+\noindent\textit{Corrected} (integration, December 2026). As first written, the statement was false. For the trivial action of \ensuremath{\mu}\ensuremath{_{2}} on an elliptic curve E/\ensuremath{\mathbf{Q}}, the coarse map on the atlas E\ensuremath{\to}E/\ensuremath{\mu}\ensuremath{_{2}}=E is the identity, hence has empty branch locus. Each rational x instead has a lift for every quadratic torsor, including the trivial class and the class of 2. The point and section decompositions remain correct because the origin splits the extension. The later 0095 proposition assumes the action faithful. The corrected statement is the statement above.
+
+\noindent\textit{Source.} From ``Selmer’s curves and Grothendieck’s section conjecture on spheres of twists: exact first-level obstructions''. Check in the integration: independent re-proof.
+
+\begin{lemma}[Reduction of structure group along a monomorphism of sheaves]
+\label{lemma-vol-iii-d-schemes-lemma-homogeneous-classifying}
+For a monomorphism G \ensuremath{\to} H of fppf sheaves of groups, right G-torsors are equivalent to right H-torsors E with a map f to the sheaf of right cosets H/G satisfying f(eh) = h\ensuremath{^{-1}}f(e). In particular BG is equivalent to {[}(H/G)/H{]}.
+\end{lemma}
+
+\begin{proof}
+Given P form the contracted product E of P and H by (p,h) \ensuremath{\sim} (pg,g\ensuremath{^{-1}}h). Put f({[}p,h{]}) = h\ensuremath{^{-1}}G. Conversely take the fibre P over the neutral coset. Locally trivialize E and lift the coset of a section to H after refinement; translating the section by the lift gives a section of P. Two sections of P differ by a unique element of H and their equal cosets put this element in G by the sheaf property. Thus P is a G-torsor. The maps P \ensuremath{\to} E and {[}p,h{]} \ensuremath{\mapsto} ph recover the original data, as can be checked after local trivialization. They commute with equivariant morphisms and base change.
+\end{proof}
+
+\noindent\textit{Source.} Stated in Jean Giraud, \emph{Cohomologie non abélienne} (1971), Chapter III, \S{}1.3, contracted products and induction of torsors; the inverse is the fibre over the identity of the coset sheaf. From ``Flatness and torsor descent in Grothendieck’s quotient questions''. Check in the integration: targeted proof check.
 
 \section{What was learned}
 \label{section-learned}
 
 \noindent
-Pointing can remove the inertia for commutative G. For a noncommutative semidirect product in characteristic three, the pointed object in Proposition~\ref{proposition-c-non-sheaf} retains an additive automorphism group. Twisting by a nonzero class in first cohomology of the structure sheaf produces two globally distinct objects which become isomorphic Zariski locally (``Grothendieck's questions on cohomological dimension, Picard schemes, pointed torsors, and fundamental...'', Proposition 3.15, p. 89). Recording the automorphisms in the stack recovers effective descent. Even in the commutative case supersingular elliptic curves yield positive-dimensional or nonétale parameter spaces.
+For finite étale groups a geometric fibre with a marked point and geometric connectedness has trivial pointed automorphisms: their equalizer is open and closed and contains the mark. For finite flat groups the equalizer can retain infinitesimal structure. In characteristic three the semidirect-product example Proposition~\ref{proposition-c-non-sheaf} has a pointed automorphism group with additive parameters. Twisting by a nonzero additive cohomology class gives globally different pointed torsors which are locally isomorphic, so the class presheaf even fails Zariski descent. Keeping the morphisms retains the descent datum. For pointed torsor descent as a groupoid, see the Stacks project, Section 036Z.
 
 \noindent
-The chapter follows the Stacks project, Raynaud (1970), ``Grothendieck's questions on cohomological dimension, Picard schemes, pointed torsors, and fundamental...''.
+The chapter follows the Stacks project, Raynaud (1970), Grothendieck (undated manuscript).
 
 \bibliography{examples-stacks-additions}
 \bibliographystyle{amsalpha}

@@ -1,0 +1,76 @@
+% AI-written extension chapter of the AI-integrated Stacks edition, assembled by script
+% (stacks_format_library/extensions_cut/integrate_cut_all.py, Claude Opus 5.5 at effort max, 7 December 2026)
+% from the integration INTEGRATE_STACKS_ALGEBRAIC_GEOMETRY_ALL of GPT-6 Astra (OpenAI), ChatGPT Pro mode
+% (5-7 December 2026). Original text and proofs: CC0-1.0. The Stacks project's own text is neither modified nor
+% copied here. Provenance, literature and checks: RECORDS.jsonl beside this file.
+
+\input{preamble}
+
+\begin{document}
+
+\title{Additions to Formal Algebraic Spaces}
+
+\maketitle
+
+\phantomsection
+\label{section-phantom}
+
+\tableofcontents
+
+\section{Introduction}
+\label{section-introduction}
+
+\noindent
+This chapter is a suggested addition beside Chapter~\ref{formal-spaces-section-phantom}. It holds 1 results of this project's AI research runs. An integration by GPT-6 Astra (OpenAI), ChatGPT Pro mode, read all of this project's algebraic geometry on 5--7 December 2026: the results library, the index of results, the Grothendieck-series and tome runs and this edition's additions. It merged repeats, placed each result beside the section of the Stacks project it extends, wrote its statement in the Stacks project's conventions, credited each result that the literature states to the earliest work it found, at the place, and completed proofs that had gaps; the gaps it could not close are marked as open points. After each result: where it is from, its relation to the Stacks project, and the check the integration made. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
+
+\noindent
+A formal coordinate at a point of a smooth relative curve is given by a power series with invertible linear coefficient. Truncating it modulo the next power of the parameter gives a frame of a fixed finite order. Composition of truncated series gives the group action and makes frames compatible with étale changes of coordinates. The inverse limit of the frame torsors records every coefficient independently. To test whether an action factors through a particular truncation, one can apply a change of variable that induces the identity on that truncation and compute its next coefficient. For an étale change of chart, the unique compatible lifts over successive nilpotent thickenings follow from formal étaleness (the Stacks project, Tags 00UQ and 00UR).
+
+\section{Completion along a closed subset}
+\label{section-beside-0aix}
+
+\noindent
+This section stands beside Section~\ref{formal-spaces-section-completion} of the Stacks project.
+
+\begin{example}[Formal-frame and non-quasi-compact counterexamples to bounded order]
+\label{example-research-sa23-geo-f-infinite}
+For a smooth relative curve \(X/T\), let \(\mathcal F_n(X/T)\) be the torsor of order-\(n\) local coordinate frames, namely augmented identifications of the truncated standard disk with the order-\(n\) neighbourhood of the diagonal; let \(\mathcal F_\infty\) be their inverse limit, the full formal-coordinate torsor. An assignment has order \(n\) when its local coordinate action depends only on the \(n\)-jet, and is formally local when it depends only on the full formal neighbourhood.
+
+Over \(\mathbf Q\), take \(d=1\) and assign the full formal coordinate torsor
+\(\mathcal F_\infty(X/T)=\varprojlim_n\mathcal F_n(X/T)\). It is an affine
+\(X\)-scheme, locally an infinite polynomial extension of \(\mathbf G_m\);
+its construction commutes with base change and étale pullback. Thus it is a cartesian bundle assignment under these base changes and pullbacks. It is not of finite
+order. For every \(n\geq1\) the map \(t\mapsto t+t^{n+1}\) is étale on
+a neighbourhood of zero and has the identity \(n\)-jet, but acts nontrivially
+on formal frames (already on their \((n+1)\)st jet). This directly violates
+\(n\)-locality for every \(n\). Its fibre has infinitely many algebraically
+independent coordinate coefficients, so it is not finitely presented.
+The coefficient calculation for orders \(1\) through \(8\) is checked in
+\texttt{code/geometry\_finite\_checks.py}; the displayed coefficient
+\(t^{n+1}\) proves the assertion for every \(n\).
+
+A uniform order also needs a global boundedness condition on the base. On
+\(S=\coprod_{m\geq1}\operatorname{Spec}\mathbf Q\), prescribe the order-\(m\)
+frame torsor on the \(m\)th component. Its values are locally of finite
+presentation and formally local; no single \(n\) works on all components.
+This does not contradict the quasi-compact-base theorem.
+\end{example}
+
+\noindent
+\textit{Argument.} In relative dimension one formal coordinates have a\ensuremath{_{1}} invertible and the higher coefficients a\ensuremath{_{2}},a\ensuremath{_{3}},\ensuremath{\ldots}{} algebraically independent. Formal composition gives base change and étale restriction at each finite level. In characteristic zero t\ensuremath{\mapsto}t+t\ensuremath{^{n+1}} is étale near zero and trivial on n-jets but changes the next coefficient, so the infinite torsor cannot have finite order. On the disjoint union of rational points indexed by m assign the actual m-jet torsor separately. Each is finitely presented and formally local, yet the same substitutions violate any globally proposed bound on some component.
+
+\noindent\textit{Source.} From ``Grothendieck's EGA Drafts and Letters [0.6em] Discrete formal smoothness, Cohen factorizations, regular ...''. Check in the integration: independent re-proof.
+
+\section{What was learned}
+\label{section-learned}
+
+\noindent
+Over the rationals the change of variable t\ensuremath{\mapsto}t+t\ensuremath{^{n+1}} fixes every n-jet for n\ensuremath{\geq}1 and changes the next coefficient. Thus each proposed finite bound for the full frame torsor fails on an explicit étale germ. There is a separate obstruction on an infinite disjoint union of base points. Put the m-jet torsor on its mth component. Each component has a finite-order construction, while the required orders are unbounded across the base. This explains the role of quasi-compactness in passing from locally chosen bounds to one global order.
+
+\noindent
+The chapter follows the Stacks project.
+
+\bibliography{formal-spaces-additions}
+\bibliographystyle{amsalpha}
+
+\end{document}

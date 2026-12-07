@@ -1,8 +1,8 @@
 % AI-written extension chapter of the AI-integrated Stacks edition, assembled by script
-% (stacks_format_library/extensions_cut/integrate_cut.py, main 84594201, Claude Opus 5.5 at effort max, 5 December 2026)
-% from the integration pass INTEGRATE_STACKS_ALGEBRAIC_GEOMETRY of GPT-6 Astra (OpenAI), ChatGPT Pro mode, over all the
-% additions of this edition (4-5 December 2026). Original text and proofs: CC0-1.0. The Stacks project's own text is
-% neither modified nor copied here. Provenance, literature and checks: RECORDS.jsonl beside this file.
+% (stacks_format_library/extensions_cut/integrate_cut_all.py, Claude Opus 5.5 at effort max, 7 December 2026)
+% from the integration INTEGRATE_STACKS_ALGEBRAIC_GEOMETRY_ALL of GPT-6 Astra (OpenAI), ChatGPT Pro mode
+% (5-7 December 2026). Original text and proofs: CC0-1.0. The Stacks project's own text is neither modified nor
+% copied here. Provenance, literature and checks: RECORDS.jsonl beside this file.
 
 \input{preamble}
 
@@ -21,13 +21,30 @@
 \label{section-introduction}
 
 \noindent
-This chapter is a suggested addition beside Chapter~\ref{quot-section-phantom}. It holds 7 results of this project's AI research runs. An integration pass by GPT-6 Astra (OpenAI), ChatGPT Pro mode, read all the additions of this edition on 4--5 December 2026: it merged repeats, placed each result beside the section of the Stacks project it extends, wrote its statement in the Stacks project's conventions, credited each result that the literature states to the earliest work it found, at the place, and completed proofs that had gaps. After each result: where it is from, its relation to the Stacks project, and the check the pass made. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
+This chapter is a suggested addition beside Chapter~\ref{quot-section-phantom}. It holds 12 results of this project's AI research runs. An integration by GPT-6 Astra (OpenAI), ChatGPT Pro mode, read all of this project's algebraic geometry on 5--7 December 2026: the results library, the index of results, the Grothendieck-series and tome runs and this edition's additions. It merged repeats, placed each result beside the section of the Stacks project it extends, wrote its statement in the Stacks project's conventions, credited each result that the literature states to the earliest work it found, at the place, and completed proofs that had gaps; the gaps it could not close are marked as open points. After each result: where it is from, its relation to the Stacks project, and the check the integration made. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
 
 \noindent
-For a flat quotient with kernel K and quotient F, its lifts across a square-zero ideal I form, when locally nonempty, a torsor under the sheaf of maps from K to F tensored with I. The retraction of a split thickening selects an origin and gives the tangent calculation in Lemma~\ref{quot-lemma-cotangent-space-quot} (Grothendieck (1957–1962), Exposé 221, Proposition 5.1 and Corollaries 5.2–5.3). In the Picard problem one instead lifts invertible sheaves modulo pullbacks from the base. A section supplies rigidification, and the square-zero units sequence gives the tangent in degree one. This yields Proposition~\ref{quot-proposition-formal-picard-prorepresentable-tangent} (Grothendieck (1957–1962), Exposé 195 C, Proposition 3.1, with the separability correction on p. 301).
+Fix a quotient F\ensuremath{\to}G in a flat family and write K for its kernel. Over a square-zero extension of the base with ideal J, two lifts of the quotient differ locally by a map K\ensuremath{\to}G\ensuremath{\otimes}J. If local lifts exist, their differences form a \v{C}ech class in the first cohomology of this Hom sheaf. Its vanishing gives a global lift, and global lifts then form a torsor under the global Hom sections. This is Lemma~\ref{quot-lemma-quotient-lifts-torsor} and the construction in Grothendieck (1957–1962), Exposé 221, Proposition 5.1.
 
 \noindent
-Global geometry adds restrictions invisible to the tangent calculation. For a proper geometrically normal scheme over a field, a finite family of smooth curves detects its torsion Picard components by a closed immersion, as in Proposition~\ref{proposition-h0a2-1-37} (Grothendieck (1957–1962), Exposé 236, proof of Theorem 2.1(ii), p. 232, and ``Picard. Notes and correspondence, cote 57'', leaves 100–101). Over a one-dimensional base one also obtains generic affineness for the indicated pullbacks (``Grothendieck’s Picard and Jacobian dossiers'', Theorems H11.N and H11.G). A regular genus-one family with a double fibre supplies Proposition~\ref{proposition-b-picard-double-fibre}, where the relative Picard identity component fails to be schematic.
+Over the split square-zero extension of a field the original quotient gives the reference lift. The same calculation identifies the tangent space of Quot at that point with Hom(K,G). More generally it characterizes pullback of the sheaf of differentials by its maps to each coefficient module, as in Lemma~\ref{quot-lemma-cotangent-space-quot} and Grothendieck (1957–1962), Exposé 221, Corollary 5.3.
+
+\section{The functor of quotients}
+\label{section-beside-082l}
+
+\noindent
+This section stands beside Section~\ref{quot-section-functor-quotients} of the Stacks project.
+
+\begin{proposition}[Three boundedness criteria for differences of vector bundles]
+\label{proposition-hexagon-series-ii-motives-2-bce-bounded-k}
+Let X be projective over a field with O(1) ample. A subset M of K\ensuremath{_{0}}(X) lies in differences of two finite-type families of vector bundles if and only if there are n,N and finitely many Hilbert polynomials such that every \ensuremath{\xi}\ensuremath{\in}M is {[}F{]}\ensuremath{-}{[}G{]} for locally free quotients F,G of O(\ensuremath{-}n)\^{}N with those polynomials. Equivalently the P\ensuremath{\xi} form a finite set and there are fixed vector bundles A,B such that every \ensuremath{\xi}+{[}A{]} is represented by a locally free quotient of B.
+\end{proposition}
+
+\begin{proof}
+Uniform regularity on each of finitely many finite-type parameter spaces bounds the twists and numbers of generators. Flatness of vector-bundle families gives finitely many Hilbert polynomials. Conversely the locally free loci of the finitely many Quot schemes give the required bounded families. For the translate assertion set H=O(\ensuremath{-}n)\^{}N and write R=ker(H\ensuremath{\to}G). Then \ensuremath{\xi}+{[}H{]}={[}F\ensuremath{\oplus}R{]}. The kernels on those locally free loci form a bounded family of vector bundles, and hence have a common quotient source after a further twist. Together with H this supplies a common source B. In the opposite direction the polynomials for the quotients of B are the finitely many P\ensuremath{\xi}+P\_A. Their Quot schemes give a bounded family, from which subtract A.
+\end{proof}
+
+\noindent\textit{Source.} From ``The Climb to the Motives, expanded Book II working return''. Check in the integration: independent re-proof.
 
 \section{The Picard functor}
 \label{section-beside-0d24}
@@ -48,7 +65,7 @@ on \(Y=E\times\operatorname{Spec}R'\) has a scheme quotient \(X=Y/C_2\). The mor
 Let Y=E\ensuremath{\times}Spec k{[}{[}s{]}{]}. Every nonidentity element moves the E-coordinate at each geometric point. The constant group is étale, hence its action is free scheme-theoretically. Y is projective over k{[}{[}t{]}{]} and the quotient is a scheme and a finite étale torsor by 07S7. It is separated by 0BBM. Flatness and finite presentation descend, and universal closedness descends along the finite surjection. Regularity is étale local. Over k((s)) the generic fibre is E, so the generic fibre is a smooth proper geometrically connected genus-one curve. The reduced special fibre is C=E/\ensuremath{\langle}T\ensuremath{\rangle}. Étale pullback preserves divisor multiplicities, so div\_X(t)=mC. Raynaud, Théorème 8.2.1, applies over this strictly henselian trait with regular total space and perfect residue field: the multiplicity differs from one, so Pic\ensuremath{^{0}} is nonseparated and is not a scheme. For any k{[}{[}t{]}{]}-algebra A the global functions on Y\_A are \ensuremath{\oplus}\_{j=0}\^{}{m\ensuremath{-}1}As\ensuremath{^{j}}. On this module the summand j has character \ensuremath{\zeta}\ensuremath{_{m}}\ensuremath{^{j}}. The invariants are A because each nontrivial character minus one is a unit in k. Thus the universal-functions hypothesis of 0D2C holds, giving the Picard algebraic space. Taking k=\ensuremath{\mathbf{C}}, m=2 and (E,T) as displayed recovers the original example.
 \end{proof}
 
-\noindent\textit{Source.} Sharpens a result of ``Grothendieck's conformal surgery, thesis questions, and algebra Verification of cotes 66, 67, and 68'', Part B, Proposition B:Picard-double-fibre and Theorem B:subject17, characteristic-zero involution and regular double fibre. Check in the integration pass: targeted proof check.
+\noindent\textit{Source.} From ``Grothendieck's conformal surgery, thesis questions, and algebra Verification of cotes 66, 67, and 68'', Part B, Proposition B:Picard-double-fibre and Theorem B:subject17, characteristic-zero involution and regular double fibre. Check in the integration: targeted proof check.
 
 \begin{proposition}[Properness of normal Picard identity and torsion components]
 \label{proposition-h0a2-1-36}
@@ -59,7 +76,7 @@ Let \(X\) be a geometrically normal proper scheme over a field \(k\). Then \(\op
 Grothendieck's notes on image 101 state properness for normal proper X, with an indistinct superscript on the Picard functor. FGA 236, Théorème 2.1(ii), proves properness of the identity component by Chow's lemma and restriction to finitely many smooth curves (and also gives an affine-line invariance argument). Over an algebraic closure, the torsion in the finitely generated Néron--Severi group is finite. Thus Pic\^{}\ensuremath{\tau} is a finite disjoint union of translates of the proper identity component. Properness descends to the ground field. This accounts for both precise readings of the manuscript.
 \end{proof}
 
-\noindent\textit{Source.} Stated in Alexander Grothendieck, \emph{Fondements de la géométrie algébrique} (1957–1962), Exposé 236, Théorème 2.1(ii) and its proof pp. 231–232, properness for geometrically normal proper X. Check in the integration pass: targeted proof check.
+\noindent\textit{Source.} Stated in Alexander Grothendieck, \emph{Fondements de la géométrie algébrique} (1957–1962), Exposé 236, Théorème 2.1(ii) and its proof pp. 231–232, properness for geometrically normal proper X. Check in the integration: targeted proof check.
 
 \begin{proposition}[Finite curve families detect Picard-tau by a closed immersion]
 \label{proposition-h0a2-1-37}
@@ -70,7 +87,7 @@ Let \(X\) be a normal connected projective variety over an algebraically closed 
 The manuscript, Montpellier 57 images 100--101, sketches successive restriction to normal hyperplane sections. In FGA 236, proof of Théorème 2.1(ii), after the projective reduction and over an algebraically closed field, the criterion for numerical triviality yields a finite family of nonsingular curves obtained by suitable linear sections. The restriction morphism from Pic\^{}\ensuremath{\tau} is a monomorphism, with the scheme-theoretic assertion as in the published proof. A finite-type monomorphism of group schemes over the field is a closed immersion (the proof on the same page uses this fact). This proves the stated closed detection, including infinitesimal group directions.
 \end{proof}
 
-\noindent\textit{Source.} Stated in Alexander Grothendieck, \emph{Fondements de la géométrie algébrique} (1957–1962), Exposé 236, proof of Théorème 2.1(ii), p. 232, finite family of nonsingular curves cut out by linear sections. Check in the integration pass: targeted proof check.
+\noindent\textit{Source.} Stated in Alexander Grothendieck, \emph{Fondements de la géométrie algébrique} (1957–1962), Exposé 236, proof of Théorème 2.1(ii), p. 232, finite family of nonsingular curves cut out by linear sections. Check in the integration: targeted proof check.
 
 \begin{theorem}[Generic affineness of Picard pullback for normal families over curves]
 \label{theorem-h11-n}
@@ -140,11 +157,11 @@ One must not claim that the full Picard functor is unchanged by a blowup:
 exceptional divisor classes enlarge the Néron--Severi group. The familiar
 birational invariance concerns the neutral Picard variety, and pullback on
 the full Picard functor is injective when \(f_*\mathcal O_{X'}=\mathcal O_X\).
-The argument above does not address nonnormal fibres. The following theorem
+The argument above does not address nonnormal fibres. Theorem {[}pic-additions-theorem-h11-g{]}
 settles that branch by a different quotient, using the kernel itself.
 \end{proof}
 
-\noindent\textit{Source.} From ``Grothendieck’s Picard and Jacobian dossiers'', Section E, Theorem H11.N and its proof; entry K.162. Check in the integration pass: targeted proof check.
+\noindent\textit{Source.} From ``Grothendieck’s Picard and Jacobian dossiers'', Section E, Theorem H11.N and its proof; entry K.162. Check in the integration: targeted proof check.
 
 \begin{theorem}[Generic affineness of Picard pullback over a one-dimensional base]
 \label{theorem-h11-g}
@@ -203,7 +220,7 @@ The statement does not assert the corresponding affineness over an
 arbitrary higher-dimensional base.
 \end{proof}
 
-\noindent\textit{Source.} From ``Grothendieck’s Picard and Jacobian dossiers'', Section E, Theorem H11.G and its proof; entry K.79. Check in the integration pass: targeted proof check.
+\noindent\textit{Source.} From ``Grothendieck’s Picard and Jacobian dossiers'', Section E, Theorem H11.G and its proof; entry K.79. Check in the integration: targeted proof check.
 
 \begin{lemma}[The full Picard scheme of a schematic abelian torsor]
 \label{lemma-cor-picard-schematic-abelian-torsor}
@@ -215,17 +232,17 @@ The same approximation as in the theorem reduces to a noetherian
 base, since relative Picard sheaves commute with arbitrary base
 change. Write \(P_A=\operatorname{Pic}_{A/S}\) and \(B=A^\vee\).
 The Picard functor is a separated algebraic space locally of finite
-presentation [Stacks, Section~108.9, Lemmas~3--4]:
+presentation {[}lit:Stacks, Section 108.9, Lemmas 3--4{]}:
 the proper smooth morphism has geometrically integral fibres and
 its degree-zero direct image is universally the structure sheaf.
 Its open neutral subfunctor \(B\) is an abelian scheme; see,
 with the definition of abelian scheme used here,
-[LaurentSchroer, Corollary~4.6, author version pp.~14--15].
+{[}lit:LaurentSchroerPara, Corollary 4.6, author version pp. 14--15{]}.
 Since \(B\) is proper over \(S\) and \(P_A\) is separated, \(B\) is also
 closed in \(P_A\).
 
 Form the quotient algebraic space \(N=P_A/B\) for the free action
-of the smooth group \(B\) Lemma \ref{bootstrap-lemma-quotient-free-action}. The map \(P_A\to N\) is a \(B_N\)-torsor.
+of the smooth group \(B\) {[}lit:Stacks, Tag 06PH{]}. The map \(P_A\to N\) is a \(B_N\)-torsor.
 Local finite presentation of \(N\to S\) descends through this smooth
 surjection. The pullback of \(\Delta_{N/S}\) to \(P_A\times_S P_A\)
 is the inverse image of \(B\) under the difference map, so is closed.
@@ -233,13 +250,13 @@ Thus \(N\) is separated over \(S\). Its geometric fibres are discrete,
 being the quotients of the geometric Picard groups by their open
 identity components. Hence \(N\to S\) is locally quasi-finite, and
 the separated locally quasi-finite algebraic-space theorem
-Proposition \ref{spaces-morphisms-proposition-locally-quasi-finite-separated-over-scheme} makes \(N\) a scheme. We do not assert
+{[}lit:Stacks, Tag 03XX{]} makes \(N\) a scheme. We do not assert
 that \(N\) is flat or that its ranks are locally constant.
 
 Regard \(Q_A=P_A\to N\) as the \(B_N\)-torsor of the universal class
 \(\delta\in N(N)\). Inversion \(\iota=[-1]^*\) acts by \(-1\) on \(B\)
 and by \(+1\) on \(N\)
-[PR, \S\S3.1--3.2, pp.~1311--1312].
+{[}lit:PoonenRainsTheta, \S{}\S{}3.1--3.2, pp. 1311--1312{]}.
 Its fixed subsheaf \(R\subset Q_A\) is a \(B[2]_N\)-torsor:
 if \(x\) is a local point of \(Q_A\) and \(d=\iota(x)-x\in B\), then
 \[\iota(x+b)-(x+b)=d-2b.\]
@@ -251,7 +268,7 @@ so \((Q_A)_R\simeq B_R\).
 
 For each affine open \(V\subset N\), the scheme \(R_V\) is affine and
 noetherian. An abelian scheme over an affine base is AF
-[RaynaudDescent, application after Corollary~3.8, p.~5-15].
+{[}lit:RaynaudDescent1968, application after Corollary 3.8, p. 5-15{]}.
 Raynaud's criterion, using \(R_V\to V\) for both covers, makes
 \((Q_A)_V\) a scheme. Hence \(Q_A\) is a scheme over \(N\).
 This proves schematicity of the component torsor; it does not
@@ -289,7 +306,7 @@ scheme. Its separatedness and local finite presentation were
 already properties of the Picard algebraic space.
 \end{proof}
 
-\noindent\textit{Source.} From ``Picard schemes, very ample surfaces and metabelian local groups [0.3em]After Grothendieck, Raynaud and Suzuki'', Paper 02, main.tex, Corollary picard-schematic-abelian-torsor; abelian\_torsors.tex, proof after the schematic pushout theorem. Check in the integration pass: targeted proof check.
+\noindent\textit{Source.} From ``Picard schemes, very ample surfaces and metabelian local groups [0.3em]After Grothendieck, Raynaud and Suzuki''. Check in the integration: targeted proof check.
 
 \begin{lemma}[Projectivity of a relative Picard-class torsor]
 \label{lemma-lem-projective-picard-class-torsor}
@@ -306,14 +323,14 @@ The sheaf \(P_\delta\) is a \(B\)-torsor. In particular it is an
 algebraic space, smooth and proper of finite presentation over \(T\).
 No representability or local constancy assertion about the whole
 quotient \(P/B\) is needed. The Picard identities
-[PR, \S\S3.1--3.2] say that
+{[}lit:PoonenRainsTheta, \S{}\S{}3.1--3.2{]} say that
 \(\iota=[-1]^*\) acts as \(-1\) on \(B\) and as \(+1\) on \(P/B\).
 Thus it preserves \(P_\delta\). If \(x\) is a local section of this
 torsor and \(b\) is a section of \(B\), then
 \[\iota(x+b)-(x+b)=\iota(x)-x-2b.\]
 Multiplication by \(2\) on \(B\) is finite locally free and surjective,
 including in characteristic \(2\)
-[LaurentSchroer, Corollary~4.6].
+{[}lit:LaurentSchroerPara, Corollary 4.6{]}.
 The fixed subsheaf \(R_\delta\) is consequently a torsor under
 \(B[2]\). By descent of finite locally free affine morphisms,
 \(R_\delta\to T\) is a finite locally free surjective scheme. On
@@ -326,7 +343,7 @@ Only a relative Picard class is used here; a universal line bundle
 on \(C\times_TP_\delta\) is not required.
 The right side is projective over the affine scheme \(R_\delta\),
 and therefore every finite set in it has an affine neighborhood.
-Apply [RaynaudDescent, Theorem~4.2] with both the fpqc cover
+Apply {[}lit:RaynaudDescent1968, Theorem 4.2{]} with both the fpqc cover
 and the separate finite surjective cover equal to
 \(R_\delta\to T\). The pullback is a locally noetherian scheme
 with the required affine neighborhoods. It follows that
@@ -345,16 +362,73 @@ EGA II, 6.6.1, makes this sheaf ample over \(T\)
 (EGA II, Proposition 6.6.1). Since \(P_\delta\) is proper over \(T\), it is projective.
 \end{proof}
 
-\noindent\textit{Source.} From ``Picard schemes, very ample surfaces and metabelian local groups [0.3em]After Grothendieck, Raynaud and Suzuki'', Paper 02, projective\_bundles.tex, Lemma projective-picard-class-torsor, including the finite flat norm. Check in the integration pass: targeted proof check.
+\noindent\textit{Source.} From ``Picard schemes, very ample surfaces and metabelian local groups [0.3em]After Grothendieck, Raynaud and Suzuki''. Check in the integration: targeted proof check.
+
+\section{Moduli of complexes on a proper morphism}
+\label{section-beside-0dlb}
+
+\noindent
+This section stands beside Section~\ref{quot-section-moduli-complexes} of the Stacks project.
+
+\begin{example}[The relative base in the universal negative Ext vanishing lemma]
+\label{example-stacks-place-ag-20261127-0dld-dual-number-counterexample}
+The assumptions of Stacks Tag 0DLD stated over the ambient \(S\) fail to imply universal vanishing of negative self-Ext on base change over \(Y\). Replacing \(S\) by \(Y\) in both assumptions yields the valid statement.
+\end{example}
+
+\noindent
+\textit{Argument.} Let \(A=k[\epsilon]/(\epsilon^2)\), \(S=\operatorname{Spec}k\), \(X=Y=\operatorname{Spec}A\), \(f=1\), and let \(E=k\) in degree zero. It is \(S\)-perfect since it is a coherent module over a finite-type \(k\)-algebra and has Tor amplitude zero over \(k\). Its negative self-Ext on \(X_s=X\) vanishes. For \(V=\operatorname{Spec}k\to Y\), resolve \(k\) over \(A\) by the free resolution with all differentials multiplication by \(\epsilon\). After tensoring with \(k\) this has a copy of \(k\) in each degree \(\le0\) with differential zero. Projection from its degree-zero term to the degree-zero term of its shift by \(-1\) is a nonzero chain map and cannot be null-homotopic. Thus conclusion (b) of Tag 0DLD fails. With \(Y\) as the relative base, Tag 0DLC applies to \(E\) against itself and gives the claimed result over all \(V\to Y\).
+
+On base change to k the periodic free resolution becomes a zero-differential complex, giving an explicit nonzero Ext in degree \ensuremath{-}1. The open vanishing lemma applies with the corrected relative base.
+
+\noindent\textit{Source.} From ``Counterexample to the ambient-base hypotheses in Stacks Tag 0DLD''. Check in the integration: targeted proof check.
+
+\section{The stack of algebraic spaces}
+\label{section-beside-0d1d}
+
+\noindent
+This section stands beside Section~\ref{quot-section-stack-of-spaces} of the Stacks project.
+
+\begin{proposition}[Rigid marked families satisfy the descent axioms]
+\label{proposition-waiting-review-rigid}
+A rigid marked family is a proper flat finitely presented algebraic space together with a fixed finite ordered list of flat finitely presented closed subspaces, such that on each geometric fibre no nonzero global vector field preserves all their ideals. Morphisms are isomorphisms respecting the markings. The fppf stack of these families for fixed number of markings satisfies the five hypotheses of the proper-descent theorem for stacks: preservation of filtered limits, unramified separated scheme Isom, square-zero pullbacks of groupoids, finite tangent spaces, and proper-cover effectivity of formal objects as specified in E:WAITING\_REVIEW:general.
+\end{proposition}
+
+\begin{proof}
+For proper flat finitely presented spaces the stack, limit, square-zero pushout and finite tangent-space claims are Stacks 0D1G, 0D1I, 0D1J and 0D1K. Lift each mark by the relative Hilbert algebraic space (0D01); its tangent is a finite-dimensional Hom of coherent sheaves on the proper fibre. Algebraic spaces satisfy the square-zero pushout condition (0CXP). The vector-field condition is open, since unramifiedness of the automorphism space at the identity is open and can be checked on geometric fibres. Isom of marked families is closed inside the unmarked Isom: requiring an ideal to map to zero on a flat proper mark is the zero condition in the affine relative Hom space (08K6), applied to the isomorphism and its inverse. The same argument for coincidence of two maps makes Isom separated. Its fibre tangents vanish by rigidity, hence it is unramified, and a separated locally quasi-finite algebraic space over a scheme is a scheme (03XX). For the fifth property, algebraize the underlying spaces by proper-cover algebraization. Formal existence for coherent sheaves recovers their marked ideals; local flatness and openness of the vector-field condition verify the requirements on the algebraization.
+\end{proof}
+
+\noindent\textit{Source.} From ``Descent of proper families, abelian schemes and p-divisible groups along proper morphisms (on a remark in ...''. Check in the integration: targeted proof check.
+
+\begin{theorem}[Proper descent through the function equalizer]
+\label{theorem-waiting-review-main}
+For a proper surjection f:Y\ensuremath{\to}S write Y\ensuremath{_{2}}=Y\ensuremath{\times}\_S Y, let B be the equalizer of f\_*O\_Y\ensuremath{\mathchar\numexpr"3000+\symAMSa*"100+"13\relax }(f pr\ensuremath{_{1}})\_*O\_{Y\ensuremath{_{2}}}, and put S\ensuremath{^{b}}=Spec\_S B. A descent datum is an isomorphism between the two pullbacks to Y\ensuremath{_{2}} satisfying the cocycle identity on Y\ensuremath{\times}\_S Y\ensuremath{\times}\_S Y. A rigid marked family is a proper flat finitely presented algebraic space together with a fixed finite ordered list of flat finitely presented closed subspaces, such that on each geometric fibre no nonzero global vector field preserves all their ideals. Morphisms are isomorphisms respecting the markings. For f of finite presentation, S\ensuremath{^{b}}\ensuremath{\to}S is integral, radicial and surjective, and pullback along Y\ensuremath{\to}S\ensuremath{^{b}} is an equivalence from rigid marked families over S\ensuremath{^{b}} to those on Y with descent data.
+\end{theorem}
+
+\begin{proof}
+The equalizer algebra is quasi-coherent by quasi-compactness and separatedness. The integral equalizer lemma applied on affine opens makes its spectrum a universal homeomorphism. Both maps Y\ensuremath{_{2}}\ensuremath{\to}S\ensuremath{^{b}} are equal, so the double and triple products computed over S\ensuremath{^{b}} coincide with those over S. The stack of rigid marked families satisfies the five deformation and effectivity conditions of the proper-descent theorem. Apply that theorem to obtain the equivalence, including descent of every marked isomorphism.
+\end{proof}
+
+\noindent\textit{Source.} From ``Descent of proper families, abelian schemes and p-divisible groups along proper morphisms (on a remark in ...''. Check in the integration: targeted proof check.
+
+\begin{lemma}[Descent of fiberwise constant rigid families]
+\label{lemma-waiting-review-constant}
+A rigid marked family is a proper flat finitely presented algebraic space together with a fixed finite ordered list of flat finitely presented closed subspaces, such that on each geometric fibre no nonzero global vector field preserves all their ideals. Morphisms are isomorphisms respecting the markings. If S is locally noetherian, f:Y\ensuremath{\to}S is proper and f\_*O\_Y=O\_S, pullback is an equivalence onto the full category of rigid families which over every entire scheme-theoretic fibre Y\_s come from \ensuremath{\kappa}(s). The same assertion holds for abelian schemes with homomorphisms.
+\end{lemma}
+
+\begin{proof}
+Stein factorization gives geometrically connected fibres. Over Y\ensuremath{_{2}} the two pullbacks have an unramified separated Isom scheme. A section restricting to the identity on the diagonal is unique: the coincidence locus of two sections is open and closed and contains the diagonal, and each geometric fibre of Y\ensuremath{_{2}} is connected. The fibrewise constant model gives such a section over each Y\ensuremath{_{2}},s. To construct it locally, complete the local ring at s. The framed deformation lemma gives compatible parameters for the given object on the thickenings of Y\_s; formal functions gives \ensuremath{\Gamma}(\ensuremath{\hat{Y}},O)=\ensuremath{\hat{R}} from f\_*O=O. The parameters consequently define a formal object over \ensuremath{\hat{R}} itself. Effectivity for the marked stack algebraizes it, and formal full faithfulness on proper Y gives an isomorphism with the original object there. The section of Isom so obtained over the completion has as image exactly the union of the fibrewise identity-normalized sections after that base change, by uniqueness. This image is open since Isom is unramified. Faithfully flat descent of the open and its section to the local scheme, then finite presentation and properness, spread the section to a neighbourhood. Uniqueness glues and gives the cocycle on the triple product by the same connected-fibre argument. The proper descent theorem now applies. The equalizer condition holds because f\_*O=O. The same coincidence argument and unramified Hom give the assertion on homomorphisms of abelian schemes.
+\end{proof}
+
+\noindent\textit{Source.} From ``Descent of proper families, abelian schemes and p-divisible groups along proper morphisms (on a remark in ...''. Check in the integration: targeted proof check.
 
 \section{What was learned}
 \label{section-learned}
 
 \noindent
-The tangent torsor for Quot records differences of kernels. The tangent of Picard uses the cohomology of units and requires control of global invertible functions, including after change of residue field. In the curve-detection argument a proper monomorphism supplies the closed immersion. At a double fibre the group of fibre components and the functions in the family enter quite differently, so fieldwise normality or a calculation of tangent dimensions cannot substitute for the relative representability argument.
+The tangent-space calculation uses a split extension with a reference lift. For a general thickening the local-existence condition and the degree-one gluing obstruction both matter.
 
 \noindent
-The chapter follows the Stacks project, Grothendieck (1957–1962), ``Picard. Notes and correspondence, cote 57'', ``Grothendieck’s Picard and Jacobian dossiers'', ``Grothendieck's conformal surgery, thesis questions, and algebra Verification of cotes 66, 67, and 68''.
+The chapter follows the Stacks project, Grothendieck (1957–1962), Grothendieck (1962–circa 1968).
 
 \bibliography{quot-additions}
 \bibliographystyle{amsalpha}

@@ -1,8 +1,8 @@
 % AI-written extension chapter of the AI-integrated Stacks edition, assembled by script
-% (stacks_format_library/extensions_cut/integrate_cut.py, main 84594201, Claude Opus 5.5 at effort max, 5 December 2026)
-% from the integration pass INTEGRATE_STACKS_ALGEBRAIC_GEOMETRY of GPT-6 Astra (OpenAI), ChatGPT Pro mode, over all the
-% additions of this edition (4-5 December 2026). Original text and proofs: CC0-1.0. The Stacks project's own text is
-% neither modified nor copied here. Provenance, literature and checks: RECORDS.jsonl beside this file.
+% (stacks_format_library/extensions_cut/integrate_cut_all.py, Claude Opus 5.5 at effort max, 7 December 2026)
+% from the integration INTEGRATE_STACKS_ALGEBRAIC_GEOMETRY_ALL of GPT-6 Astra (OpenAI), ChatGPT Pro mode
+% (5-7 December 2026). Original text and proofs: CC0-1.0. The Stacks project's own text is neither modified nor
+% copied here. Provenance, literature and checks: RECORDS.jsonl beside this file.
 
 \input{preamble}
 
@@ -21,10 +21,26 @@
 \label{section-introduction}
 
 \noindent
-This chapter is a suggested addition beside Chapter~\ref{limits-section-phantom}. It holds 2 results of this project's AI research runs. An integration pass by GPT-6 Astra (OpenAI), ChatGPT Pro mode, read all the additions of this edition on 4--5 December 2026: it merged repeats, placed each result beside the section of the Stacks project it extends, wrote its statement in the Stacks project's conventions, credited each result that the literature states to the earliest work it found, at the place, and completed proofs that had gaps. After each result: where it is from, its relation to the Stacks project, and the check the pass made. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
+This chapter is a suggested addition beside Chapter~\ref{limits-section-phantom}. It holds 7 results of this project's AI research runs. An integration by GPT-6 Astra (OpenAI), ChatGPT Pro mode, read all of this project's algebraic geometry on 5--7 December 2026: the results library, the index of results, the Grothendieck-series and tome runs and this edition's additions. It merged repeats, placed each result beside the section of the Stacks project it extends, wrote its statement in the Stacks project's conventions, credited each result that the literature states to the earliest work it found, at the place, and completed proofs that had gaps; the gaps it could not close are marked as open points. After each result: where it is from, its relation to the Stacks project, and the check the integration made. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
 
 \noindent
-For a finite-presentation morphism over a quasi-compact quasi-separated inverse limit with affine transition maps, universal openness is equivalent to universal openness at some finite stage (Proposition~\ref{proposition-h037-98}, Rydh (2010), Theorem 6.6). In an arithmetic tower, Lemma~\ref{lemma-a-a2-class-persistence} identifies the limit Picard group modulo p with the direct limit of the finite-stage groups modulo p. It strengthens the survival criterion of ``Grothendieck's questions on cohomological dimension, Picard schemes, pointed torsors, and fundamental...'', Lemma 1.31, by detecting all relations on any chosen finite tuple at one stage.
+Finite presentation lets an object and the equations describing an isomorphism be recovered at one stage of a filtered inverse system of affine schemes. An invertible module can be described by a finite idempotent presentation together with its dual and the inverse isomorphisms for their tensor product. All these data descend to a common stage. The same argument applied to an isomorphism identifies the Picard group of the limit with the filtered colimit of the Picard groups.
+
+\section{Directed limits of schemes with affine transition maps}
+\label{section-beside-01yv}
+
+\noindent
+This section stands beside Section~\ref{limits-section-limits} of the Stacks project.
+
+\begin{remark}[Failure of fullness for pro-affine schemes of finite type]
+\label{remark-hexagon-series-ii-motives-2-f60}
+Over A=k{[}x\ensuremath{_{1}},x\ensuremath{_{2}},\ensuremath{\ldots}{]}, taking the affine inverse limit is not full on pro-objects of finite-type affine A-schemes. For finitely presented targets the corresponding Hom comparison is a bijection.
+\end{remark}
+
+\noindent
+\textit{Argument.} Put B\ensuremath{_{n}}=A/(x\ensuremath{_{1}},\ensuremath{\ldots},x\ensuremath{_{n}}) and B=A/(x\ensuremath{_{1}},x\ensuremath{_{2}},\ensuremath{\ldots}). Their spectra are finite type and Spec B is the inverse limit. There is no A-algebra map B\ensuremath{\to}B\ensuremath{_{n}} since x\ensuremath{_{n+1}} would have to be both zero and nonzero. Thus no map from the tower to the constant pro-object Spec B exists, although its realized limit has the identity map to Spec B. The defining ideal is not finitely generated, since a finite set of relations uses only finitely many variables. For a finitely presented target algebra T, a homomorphism T\ensuremath{\to}colim B\ensuremath{_{n}} is determined by finitely many generator images satisfying finitely many relations. Images and relations occur at some finite stage; eventual equality of two maps is tested on the same finite generators. This gives the Hom comparison.
+
+\noindent\textit{Source.} Stated in the Stacks project, 00QO, filtered-colimit criterion for finitely presented algebras; applied to the quotient by the ideal generated by all the variables. From ``The Climb to the Motives, expanded Book II working return''. Check in the integration: independent re-proof.
 
 \section{Descending properties of morphisms}
 \label{section-beside-081c}
@@ -41,7 +57,7 @@ Let \(Y=\varprojlim Y_i\) for a directed inverse system of quasi-compact and qua
 In the typescript in Montpellier cote 100, printed folio 41, PDF image 42, autocritique 1\ensuremath{^\circ}, Grothendieck records, following an idea of Raynaud, that universal openness for morphisms of finite presentation behaves well under projective limits. The displayed quantifiers are the modern formulation. The proof here applies David Rydh, Theorem 6.6. Pass to the cofinal subsystem above \(i\), with base \(S_0=Y_i\) and \(S_j=Y_j\) affine over it. The base is quasi-compact, so Notation 6.1 and Theorem 6.6 apply with \(Y_\alpha=S_\alpha\). For the substantive direction Rydh descends the refinement of Theorem 3.10: after a proper surjective cover of the target there is a nil-immersion from a faithfully flat finitely presented source into the pulled-back source. This finite-stage diagram gives universal openness after the cover, which is universally submersive and hence detects openness after every base change. Universal openness in the converse direction is stable under base change by definition.
 \end{proof}
 
-\noindent\textit{Source.} Stated in David Rydh, \emph{Submersions and effective descent of étale morphisms} (2010), Notation 6.1, p. 210; Theorem 6.6, p. 212; refinement Theorem 3.10, pp. 197–198. Check in the integration pass: targeted proof check.
+\noindent\textit{Source.} Stated in David Rydh, \emph{Submersions and effective descent of étale morphisms} (2010), Notation 6.1, p. 210; Theorem 6.6, p. 212; refinement Theorem 3.10, pp. 197–198. Check in the integration: targeted proof check.
 
 \section{Descending relative objects}
 \label{section-beside-01zl}
@@ -64,23 +80,150 @@ quotient if and only if its extension to
 \(p\operatorname{Pic}(A_m)\), for every \(m\ge n\).
 More generally, a finite list is linearly independent in the
 limit if and only if no nonzero \(\mathbf F_p\)-linear combination
-of it becomes \(p\)-divisible at any later stage. For any fixed finite tuple of classes at level \(n\) there is one level \(m_0\ge n\) such that, for every \(m\ge m_0\), all \(\mathbf F_p\)-linear relations among its images in \(\operatorname{Pic}(A_m)/p\) are precisely its relations in the limit. No effective choice of \(m_0\) is required.
+of it becomes \(p\)-divisible at any later stage. For any fixed finite tuple of classes at level \(n\) there is one level \(m_0\ge n\) such that, for every \(m\ge m_0\), all \(\mathbf F_p\)-linear relations among its images in \(\operatorname{Pic}(A_m)/p\) are precisely its relations in the limit. No effective choice of \(m_0\) is required. More generally the Picard-group colimit and finite relation-stabilization statements hold for any filtered direct system of commutative rings with unit, with invertible modules in place of fractional ideals.
 \end{lemma}
 
 \begin{proof}
-An invertible module over \(A_\infty\) descends to a stage by Stacks, Tag 0B8W. A trivialization or isomorphism between descents appears at a later stage by finite presentation (Tag 01ZR); thus the Picard group itself commutes with this filtered colimit. Passing to the cokernel of multiplication by \(p\) gives the formula. Extension of scalars on invertible modules is extension of fractional ideals under these identifications. An element represents zero in the limit exactly if some later stage kills it, which proves the displayed survival and independence assertions. For a tuple of length \(t\), let \(K_m\subset\mathbf F_p^t\) be the kernel of its linear combination map at stage \(m\). These are nested subspaces and their union is the corresponding limit kernel. This limit kernel is finite dimensional; choose a basis and a single index at least as large as the finitely many indices at which its basis vectors first become relations. From this index onward all the kernels equal the limit kernel. The argument includes an empty tuple and kernels of dimension zero.
+An invertible module over \(A_\infty\) descends to a stage by Stacks, Tag 0B8W. A trivialization or isomorphism between descents appears at a later stage by finite presentation (Tag 01ZR); thus the Picard group itself commutes with this filtered colimit. Passing to the cokernel of multiplication by \(p\) gives the formula. Extension of scalars on invertible modules is extension of fractional ideals under these identifications. An element represents zero in the limit exactly if some later stage kills it, which proves the displayed survival and independence assertions. For a tuple of length \(t\), let \(K_m\subset\mathbf F_p^t\) be the kernel of its linear combination map at stage \(m\). These are nested subspaces and their union is the corresponding limit kernel. This limit kernel is finite dimensional; choose a basis and a single index at least as large as the finitely many indices at which its basis vectors first become relations. From this index onward all the kernels equal the limit kernel. The argument includes an empty tuple and kernels of dimension zero. A finite projective module is given by a finite idempotent matrix. The equation on the matrix, and mutually inverse maps to a descended dual witnessing invertibility, are all finite data. Isomorphisms descend by the same argument. Cokernel of multiplication by p commutes with filtered colimits. For a fixed finite tuple, its relation vectors at the later stages form a directed family of subspaces whose union is the limiting relation subspace; choose a finite basis and take a common upper bound for its witnesses.
 \end{proof}
 
-\noindent\textit{Source.} Sharpens a result of ``Grothendieck's questions on cohomological dimension, Picard schemes, pointed torsors, and fundamental...'', Lemma 1.31, p. 23, A2-class-persistence; survival and independence of classes in the tower. Check in the integration pass: independent re-proof.
+\noindent\textit{Source.} From ``Grothendieck's questions on cohomological dimension, Picard schemes, pointed torsors, and fundamental ...'', Lemma 1.31, p. 23, A2-class-persistence; survival and independence of classes in the tower. Check in the integration: independent re-proof.
+
+\section{Descending properties}
+\label{section-beside-081a}
+
+\noindent
+This section stands beside Section~\ref{limits-section-descent} of the Stacks project.
+
+\begin{lemma}[A finite coefficient stage for actions of the formal-coordinate group]
+\label{lemma-vol-iii-d-schemes-lemma-finite-coordinate-action-stage}
+For a scheme \(S\) and integers \(d,n\geq0\), let \(R_{d,n}=\mathcal O_S[t_1,\ldots,t_d]/(t_1,\ldots,t_d)^{n+1}\), augmented by \(t_i\mapsto0\), and let \(G_n\) be its group scheme of augmented \(\mathcal O_S\)-algebra automorphisms; \(G_0\) is the trivial group scheme. Write \(G_\infty=\varprojlim_nG_n\) for the affine group scheme of augmented formal coordinate changes. Let \(S\) be any scheme, and let \(\xi\) be an affine \(S\)-scheme of finite
+type with an algebraic \(G_\infty\)-action. Zariski locally on \(S\) the
+action factors through some \(G_n\). If \(S\) is quasi-compact, one \(n\)
+works globally. The same holds for linear actions on finite locally
+free modules.
+\end{lemma}
+
+\begin{proof}
+The case \(d=0\) is immediate. Suppose \(d>0\) and work over
+\(V=\operatorname{Spec} A\subset S\), with \(\xi_V=\operatorname{Spec} B\) and
+\(G_{n,V}=\operatorname{Spec} H_n\). For \(n\geq1\), the truncated-coordinate torsor lemma
+identifies the transitions with polynomial extensions in the higher
+coefficients. In particular,
+\[H_\infty=\varinjlim_nH_n,
+ \qquad H_n\longrightarrow H_\infty\]
+is faithfully flat, as is the corresponding inclusion with two
+copies of the coefficient rings. The left action is a left coaction
+\[\delta:B\longrightarrow H_\infty\otimes_AB.\]
+Choose finitely many \(A\)-algebra generators of \(B\). Their images lie
+in \(H_n\otimes_AB\) for some \(n\geq1\). Because
+\(H_n\otimes_AB\to H_\infty\otimes_AB\) is injective, every
+relation between those generators already vanishes at level \(n\).
+Thus the chosen images define an \(A\)-algebra map
+\(\delta_n:B\to H_n\otimes_AB\). This argument applies to all
+relations individually; finite presentation of \(B\) is unnecessary.
+
+The counit identity follows by applying the counit at the finite
+stage. The two sides of coassociativity become equal in
+\(H_\infty\otimes_AH_\infty\otimes_AB\); injectivity of
+\[H_n\otimes_AH_n\otimes_AB
+ \longrightarrow H_\infty\otimes_AH_\infty\otimes_AB\]
+makes them equal already at level \(n\). Since each \(H_n\) is a Hopf
+subalgebra of \(H_\infty\), these are exactly the action identities
+for \(G_n\).
+
+For quasi-compact \(S\), choose finitely many affine opens and take
+the maximum of their bounds. On any intersection the resulting
+\(G_n\)-actions become the given action after pullback along the
+faithfully flat affine morphism \(G_\infty\to G_n\). Equality of
+morphisms is detected by this cover, so the local actions agree
+and glue. This argument does not require the intersections to be
+quasi-compact. For a finite locally free module, trivialize it on
+the affine cover and apply the same argument to the finitely many
+entries of its coaction matrix; the linear action identities descend
+by the same injections.
+\end{proof}
+
+\noindent\textit{Source.} From ``Algebraic natural bundles and the finite-jet question in Grothendieck’s archive''. Check in the integration: targeted proof check.
+
+\begin{theorem}[A formally local natural bundle of affine finite type has finite order]
+\label{theorem-vol-iii-d-schemes-theorem-formal-locality-finite-order}
+For a scheme \(S\) and integers \(d,n\geq0\), let \(R_{d,n}=\mathcal O_S[t_1,\ldots,t_d]/(t_1,\ldots,t_d)^{n+1}\), augmented by \(t_i\mapsto0\), and let \(G_n\) be its group scheme of augmented \(\mathcal O_S\)-algebra automorphisms; \(G_0\) is the trivial group scheme. For a smooth \(X/T\) of pure relative dimension \(d\), with \(T\to S\), let \(P^n_{X/T}\) be the augmented algebra of principal parts of order \(n\) along the diagonal, and let \(\mathcal F_n(X/T)\) be the sheaf of augmented algebra isomorphisms from \(\mathcal O_X[t_1,\ldots,t_d]/(t_1,\ldots,t_d)^{n+1}\) to \(P^n_{X/T}\); its right \(G_n\)-action is source composition. A formally local natural bundle here is an assignment on smooth schemes of a fixed pure relative dimension \(d\), compatible with base change and étale maps, together with a compatible extension to pointed formal disks whose formal coordinate changes act algebraically and whose value on the completed diagonal recovers the given assignment. Let \(\mathcal B\) be formally local, with affine values of finite type over
+their parameter bases. There is an open cover of \(S\) on each member
+of which \(\mathcal B\) is associated to a finite coordinate-frame bundle.
+If \(S\) is quasi-compact, one integer \(n\) works over all of \(S\) and
+after every base change. The assertion also holds for finite locally
+free module values with linear actions.
+\end{theorem}
+
+\begin{proof}
+Evaluate the formal-disk assignment on the standard disk over S to obtain \ensuremath{\xi}. Its pullback is the value on the standard disk over every parameter scheme. Comparing the universal formal coordinate change gives an algebraic action of G\ensuremath{\infty} on \ensuremath{\xi}, and comparison for a composable pair gives the group law. A formal disk with a Zariski cover by standard disks has coordinate changes valued in G\ensuremath{\infty}. By cartesian functoriality their action gives its descent isomorphisms. The assignment on X/T is obtained this way on the completed diagonal by the compatibility in formal locality. The finite-coefficient-stage lemma makes the action factor locally through G\_n, and globally for one n on a quasi-compact base. Truncating the transitions of the formal-frame torsor gives the same descent isomorphisms, hence the associated object of its n-frame torsor. All identities commute with arbitrary pullback. Apply the linear case of the coefficient lemma and descent for modules for the last assertion.
+\end{proof}
+
+\noindent\textit{Source.} From ``Algebraic natural bundles and the finite-jet question in Grothendieck’s archive''. Check in the integration: targeted proof check.
+
+\begin{example}[The full formal-frame bundle of a relative curve has infinite order]
+\label{example-vol-iii-d-schemes-example-infinite-formal-frame-bundle}
+For a scheme \(S\) and integers \(d,n\geq0\), let \(R_{d,n}=\mathcal O_S[t_1,\ldots,t_d]/(t_1,\ldots,t_d)^{n+1}\), augmented by \(t_i\mapsto0\), and let \(G_n\) be its group scheme of augmented \(\mathcal O_S\)-algebra automorphisms; \(G_0\) is the trivial group scheme. For a smooth \(X/T\) of pure relative dimension \(d\), with \(T\to S\), let \(P^n_{X/T}\) be the augmented algebra of principal parts of order \(n\) along the diagonal, and let \(\mathcal F_n(X/T)\) be the sheaf of augmented algebra isomorphisms from \(\mathcal O_X[t_1,\ldots,t_d]/(t_1,\ldots,t_d)^{n+1}\) to \(P^n_{X/T}\); its right \(G_n\)-action is source composition. A formally local natural bundle here is an assignment on smooth schemes of a fixed pure relative dimension \(d\), compatible with base change and étale maps, together with a compatible extension to pointed formal disks whose formal coordinate changes act algebraically. For relative dimension one over \(\mathbf Q\), the full formal-frame
+bundle \(\mathcal F_\infty(X/T)=\varprojlim_n\mathcal F_n(X/T)\) is affine and
+formally local, but has no finite order. Its fibre is not of finite type.
+\end{example}
+
+\noindent
+\textit{Argument.} On an étale coordinate chart, compatible frames at all orders
+are represented by
+\[\operatorname{Spec}\mathcal O_U[a_1,a_1^{-1},a_2,a_3,\ldots].\]
+The coordinate changes glue these affine schemes, and the finite
+principal-parts compatibilities give arbitrary base change and
+étale naturality. A pointed formal disk has the same frame
+construction, so it defines the required formal extension. The
+polynomial algebra with all these independent coefficients is not
+finitely generated over the ground field.
+
+For each \(n\geq1\), the map \(t\mapsto t+t^{n+1}\) is étale
+on an open neighborhood of zero and has the identity \(n\)-jet.
+It changes the \((n+1)\)st coefficient of the standard formal frame,
+so it acts nontrivially on the fibre of \(\mathcal F_\infty\). Consequently
+the natural bundle is not \(n\)-local. For \(n=0\), the map \(t\mapsto2t\)
+already changes the first coefficient while fixing the zeroth jet.
+This proves failure at every finite order without a rational-point
+enumeration or a claim about arbitrary unmarked formal automorphisms.
+
+\noindent\textit{Source.} From ``Algebraic natural bundles and the finite-jet question in Grothendieck’s archive''. Check in the integration: targeted proof check.
+
+\begin{example}[Finite orders of frame bundles are unbounded on a disjoint union]
+\label{example-vol-iii-d-schemes-example-unbounded-jet-orders}
+For a scheme \(S\) and integers \(d,n\geq0\), let \(R_{d,n}=\mathcal O_S[t_1,\ldots,t_d]/(t_1,\ldots,t_d)^{n+1}\), augmented by \(t_i\mapsto0\), and let \(G_n\) be its group scheme of augmented \(\mathcal O_S\)-algebra automorphisms; \(G_0\) is the trivial group scheme. For a smooth \(X/T\) of pure relative dimension \(d\), with \(T\to S\), let \(P^n_{X/T}\) be the augmented algebra of principal parts of order \(n\) along the diagonal, and let \(\mathcal F_n(X/T)\) be the sheaf of augmented algebra isomorphisms from \(\mathcal O_X[t_1,\ldots,t_d]/(t_1,\ldots,t_d)^{n+1}\) to \(P^n_{X/T}\); its right \(G_n\)-action is source composition. A formally local natural bundle here is an assignment on smooth schemes of a fixed pure relative dimension \(d\), compatible with base change and étale maps, together with a compatible extension to pointed formal disks whose formal coordinate changes act algebraically. Fix relative dimension one and let \(S=\coprod_{m\geq1}\operatorname{Spec}\mathbf Q\). On component \(m\), assign
+the order-\(m\) frame bundle. These assignments form a formally local
+natural bundle with affine finitely presented values, but no single
+order works on all of \(S\).
+\end{example}
+
+\noindent
+\textit{Argument.} Every \(T/S\) and every \(X/T\) split into their open-and-closed component
+pieces. Assign \(\mathcal F_m\) on the piece above component \(m\) and take
+their disjoint union. This is an affine morphism locally of finite
+presentation, since both properties hold on the open cover by those
+pieces. An affine morphism is quasi-compact and quasi-separated,
+so it is finitely presented. Truncating the formal-coordinate
+torsor to order \(m\) gives the compatible formal-disk extension.
+
+Given \(n\geq1\), choose a component \(m>n\). The same map
+\(t\mapsto t+t^{n+1}\) has identity \(n\)-jet but acts nontrivially
+on its order-\(m\) frames. For \(n=0\), use \(t\mapsto2t\) on any
+component. Thus no common bound exists, despite finite presentation
+of every assigned morphism.
+
+\noindent\textit{Source.} From ``Algebraic natural bundles and the finite-jet question in Grothendieck’s archive''. Check in the integration: targeted proof check.
 
 \section{What was learned}
 \label{section-learned}
 
 \noindent
-Checking openness on the limit alone would miss the universal quantifier over base changes. The refinement argument for morphisms of finite presentation is what allows this property to descend. In the arithmetic application, invertible modules and their isomorphisms descend by finite presentation (the Stacks project, Tags 0B8W and 01ZR). The spaces of relations on a fixed tuple form an increasing sequence in one finite-dimensional vector space. Their union is reached at a finite stage, without an effective bound on which stage works.
+For a fixed finite tuple of classes modulo a prime, the relations at later stages form a directed family of subspaces of one finite-dimensional vector space. Pick a basis for the limiting space of relations and a single stage witnessing those finitely many relations. The relation space is constant thereafter. Finite-order formal coordinates show the other possibility: the full torsor of formal frames records infinitely many coefficients. Even if the action factors through a finite jet order on each component of an infinite disjoint union, the orders can be unbounded.
 
 \noindent
-The chapter follows the Stacks project, Rydh (2010), ``Grothendieck's questions on cohomological dimension, Picard schemes, pointed torsors, and fundamental...''.
+The chapter follows the Stacks project, Rydh (2010).
 
 \bibliography{limits-additions}
 \bibliographystyle{amsalpha}

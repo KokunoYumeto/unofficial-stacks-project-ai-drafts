@@ -1,8 +1,8 @@
 % AI-written extension chapter of the AI-integrated Stacks edition, assembled by script
-% (stacks_format_library/extensions_cut/integrate_cut.py, main 84594201, Claude Opus 5.5 at effort max, 5 December 2026)
-% from the integration pass INTEGRATE_STACKS_ALGEBRAIC_GEOMETRY of GPT-6 Astra (OpenAI), ChatGPT Pro mode, over all the
-% additions of this edition (4-5 December 2026). Original text and proofs: CC0-1.0. The Stacks project's own text is
-% neither modified nor copied here. Provenance, literature and checks: RECORDS.jsonl beside this file.
+% (stacks_format_library/extensions_cut/integrate_cut_all.py, Claude Opus 5.5 at effort max, 7 December 2026)
+% from the integration INTEGRATE_STACKS_ALGEBRAIC_GEOMETRY_ALL of GPT-6 Astra (OpenAI), ChatGPT Pro mode
+% (5-7 December 2026). Original text and proofs: CC0-1.0. The Stacks project's own text is neither modified nor
+% copied here. Provenance, literature and checks: RECORDS.jsonl beside this file.
 
 \input{preamble}
 
@@ -21,42 +21,16 @@
 \label{section-introduction}
 
 \noindent
-This chapter is a suggested addition beside Chapter~\ref{criteria-section-phantom}. It holds 24 results of this project's AI research runs. An integration pass by GPT-6 Astra (OpenAI), ChatGPT Pro mode, read all the additions of this edition on 4--5 December 2026: it merged repeats, placed each result beside the section of the Stacks project it extends, wrote its statement in the Stacks project's conventions, credited each result that the literature states to the earliest work it found, at the place, and completed proofs that had gaps. After each result: where it is from, its relation to the Stacks project, and the check the pass made. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
+This chapter is a suggested addition beside Chapter~\ref{criteria-section-phantom}. It holds 31 results of this project's AI research runs. An integration by GPT-6 Astra (OpenAI), ChatGPT Pro mode, read all of this project's algebraic geometry on 5--7 December 2026: the results library, the index of results, the Grothendieck-series and tome runs and this edition's additions. It merged repeats, placed each result beside the section of the Stacks project it extends, wrote its statement in the Stacks project's conventions, credited each result that the literature states to the earliest work it found, at the place, and completed proofs that had gaps; the gaps it could not close are marked as open points. After each result: where it is from, its relation to the Stacks project, and the check the integration made. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
 
 \noindent
-Local universal objects over Artinian rings give candidate pieces of a representing scheme. Passing from these pieces to a scheme requires control on whole open neighbourhoods. In Theorem~\ref{theorem-thm-openness} the infinitesimal universality locus becomes constructible on strata and is stable under generization. The resulting openness enters Theorem~\ref{theorem-thm-criterion}, a locally quasi-finite representability theorem using finite local pro-models, étale comparison and gluing over an actual open overlap. The assertions are ``Grothendieck’s locally quasi-finite representability criterion and Murre’s announced analogue'', Theorems 1.4–1.5, and build on the descent criteria of ``Critère de représentabilité (Descentes, cote 131)'' and the unramified functors of Murre (1965 (published 1966)), Exposé 294.
+A criterion for representability must cover local Artinian deformations, gluing and passage to complete local rings. In Lemma~\ref{lemma-a-artinian-base} the stated descent, limit and local prorepresentability conditions give a disjoint union of spectra of finite local algebras over an Artinian base. The additional infinitesimal injectivity test gives unramifiedness. The historical conditions and their comparison appear in Grothendieck (undated manuscript), cote 131, image 14, and Murre (1965 (published 1966)), Exposé 294.
 
 \noindent
-Three counterexamples account for the hypotheses. An embedded prime can hide an obstruction at the generic point. A square-zero ideal can be generically zero while meeting every closed neighbourhood if local finite presentation is dropped. The henselized additive-group functor in Proposition~\ref{proposition-a-hensel-remaining-gate} passes the finite tests but acquires additional sections on a non-Artinian local algebra (``Research on Grothendieck’s Descentes, cotes 126–133'', Part A, 1.23). For comparison, Weil restriction along a finite locally free map admits concrete lifting and finite-presentation tests in Proposition~\ref{criteria-proposition-restriction-of-scalars-properties} (Grothendieck (1957–1962), Exposé 221, Proposition 5.7).
+Checking local Artinian behaviour does not settle compatibility with every ideal-adic limit. In Proposition~\ref{proposition-a-hensel-adic-failure} one first henselizes along t and then takes sections killed by the pth power. For the square-zero extension of F\ensuremath{_{p}}[t][[s]] in the proof, compatible sections modulo successive powers of s need not lift to the original henselian pair. The distinction between these completeness tests is explicit in GrothDescentes131.
 
 \section{Local modularity and representability of functors}
 \label{section-new-local-modularity}
-
-\begin{lemma}[Finite local representations over an Artinian base]
-\label{lemma-a-artinian-base}
-Let \(F\) be the functor on \(S\)-schemes under Grothendieck's ambient descent conditions 1--5, and write \(F_A\) for its base change to \(A\). The proof uses sheaf descent, filtered-colimit and complete-local comparison, and universal local Artinian prorepresentability, including minimal fields of definition and finiteness of the local representing algebras. Let \(A\) be a local Artinian \(S\)-algebra. Then \(F_A\) is represented by a disjoint union of spectra of finite local \(A\)-algebras. If the Artinian version of NR(a), the stated infinitesimal injectivity requirement on eligible local Artinian test sections, holds, these algebras are unramified over \(A\).
-\end{lemma}
-
-\begin{proof}
-Use the universal prorepresentability in condition 5, with the
-minimal fields of definition included in its universal formulation.
-It gives one local representing algebra \(B_i\) for each point of the
-Artinian-base functor; condition 5 says that \(B_i\) is finite over \(A\).
-Thus \(B_i\) is Artinian, and its prorepresenting element is an actual
-element \(\xi_i\in F(B_i)\). The morphism
-\[h_{\coprod_i\operatorname{Spec}B_i}\longrightarrow F_A\]
-is bijective on local Artinian \(A\)-algebras, including extensions of
-the residue field, by that universal property. Both sides satisfy
-conditions 1--4, so Lemma~SA17, Lemma 1.10 makes it an isomorphism
-on all \(A\)-schemes. The Artinian infinitesimal injectivity assertion
-in NR(a) applies to the represented functor and hence to each \(B_i\).
-For a finite algebra, formal unramifiedness is equivalent to
-unramifiedness. No algebraization or excellence hypothesis enters
-this argument. This is also Murre's \S{}2, Step 1, with finiteness
-supplied by condition 5 rather than by unramifiedness.
-\end{proof}
-
-\noindent\textit{Source.} From ``Research on Grothendieck’s Descentes, cotes 126–133'', 1.14, A\_finish.tex, lines 9–35, A:artinian-base. Check in the integration pass: targeted proof check.
 
 \begin{proposition}[Pair henselization can fail adic continuity]
 \label{proposition-a-hensel-adic-failure}
@@ -90,7 +64,7 @@ irreducibles \(q_n\). A rational function \(b^p-b\) has at each pole
 an order divisible by \(p\), since the pole order of \(b^p\) is
 strictly greater than that of \(b\).
 It follows that
-\[[K(f_0,\ldots,f_{N-1}):K]=p^N.                 \qquad(\text{A.2.1})\]
+\[[K(f_0,\ldots,f_{N-1}):K]=p^N.                 \qquad(\text{1})\]
 For completeness, this compositum is a Galois extension whose
 Galois group embeds in \(\mathbf F_p^N\) by its translations of the roots.
 If the image were proper, a nonzero linear functional vanishing
@@ -100,7 +74,7 @@ on it would give \(\sum a_nf_n\in K\), and hence
 
 Henselization of pairs commutes with integral base change, in
 particular with finite extensions and quotients
-(StacksHenselPairs, Lemma 15.12.7). Consequently
+(The Stacks Project, Lemma 15.12.7). Consequently
 \[(A/s^N A)^h_{(t)}=D[s,\epsilon]/(s^N,\epsilon^2),
  \qquad
  A^h_{(t)}=R^h_{(t)}[\epsilon]/(\epsilon^2).\]
@@ -112,7 +86,7 @@ Suppose that they were induced by \(z\in P(A)\).
 The ring \(R^h_{(t)}\) is reduced: it is a filtered colimit of
 étale algebras over the reduced ring \(R\), and these algebras
 are reduced. This is the reducedness argument in
-(StacksHenselReduced, Lemma 15.46.4), which applies verbatim
+(The Stacks Project, Lemma 15.46.4), which applies verbatim
 to a pair. Thus \(z=\epsilon a\) for some \(a\in R^h_{(t)}\).
 
 There is a canonical homomorphism
@@ -122,7 +96,7 @@ The image of \(a\) must be \(\sum_{n\geq0}f_ns^n\).
 By the construction of henselization, \(a\) comes from one
 finitely presented étale \(R\)-algebra \(C\) equipped with
 \(C\to R^h_{(t)}\); see
-(StacksHenselPairs, Lemma 15.12.1).
+(The Stacks Project, Lemma 15.12.1).
 The induced map \(C/sC\to D\to K^h\) has, after extension from
 \(A_0\) to \(K\), image a finite separable field \(L/K\): a finitely
 presented étale algebra over a field is a finite product of
@@ -137,11 +111,11 @@ After extension to \(K^h[[s]]\), this map and the original map
 Formal étale uniqueness, applied successively modulo \(s^N\),
 shows that they agree. Every coefficient of the image of \(a\)
 therefore lies in the one finite extension \(L/K\). This contradicts
-(A.2.1), since all the \(f_n\) would lie in \(L\).
+(1), since all the \(f_n\) would lie in \(L\).
 The displayed compatible system has no preimage, as asserted.
 \end{proof}
 
-\noindent\textit{Source.} From ``Research on Grothendieck’s Descentes, cotes 126–133'', 1.21, A\_finish\_adic.tex, lines 10–102, A:hensel-adic-failure. Check in the integration pass: targeted proof check.
+\noindent\textit{Source.} From ``Research on Grothendieck’s Descentes, cotes 126–133''. Check in the integration: targeted proof check.
 
 \begin{proposition}[Finite-type tests are necessary for generic modularity to spread]
 \label{proposition-a-8-literal}
@@ -176,7 +150,7 @@ of \(X_{S'}\). It is consequently locally modular on a nonempty open
 of \(Z\), as required. At such a point \(f\) is flat and unramified, hence étale nearby. The inverse map on the local schemes spreads to a section over a neighbourhood of the image by finite presentation. A section of an étale map is an open immersion. Conversely an isomorphism on neighbourhoods induces the stated local-ring isomorphism. This proof uses neither separation nor noetherianity.
 \end{proof}
 
-\noindent\textit{Source.} Sharpens a result of ``Research on Grothendieck’s Descentes, cotes 126–133'', 1.1, A.tex, lines 19–56, A:8-literal. Check in the integration pass: targeted proof check.
+\noindent\textit{Source.} From ``Research on Grothendieck’s Descentes, cotes 126–133''. Check in the integration: targeted proof check.
 
 \begin{proposition}[A henselized additive-group representability counterexample]
 \label{proposition-a-hensel-remaining-gate}
@@ -199,8 +173,8 @@ For an étale faithfully flat map \(A\to B\), replace \(A\) by
 powers gives the same rings as henselizing \(B\) and its tensor
 powers over \(A\): this follows twice from the universal property
 of henselization. The equalizer assertion is therefore exactly
-de Jong--Olander, Theorem 2, applied to \(X=\alpha_p\) over the
-henselian base (deJongOlanderHenselian). This includes finite
+de Jong--Olander, On weakly étale morphisms, Theorem 2, applied to \(X=\alpha_p\) over the
+henselian base (DeJongOlander2024). This includes finite
 Zariski covers. For a finite locally free faithfully flat map,
 integral base change gives
 \[B^h_{(t)}=B\otimes_A A^h_{(t)},\qquad
@@ -208,7 +182,7 @@ integral base change gives
    =(B\otimes_A B)\otimes_A A^h_{(t)}.\]
 Ordinary faithfully flat descent for \(\alpha_p\) gives the
 equalizer. Every fppf cover is refined by successive Zariski and
-finite locally free covers (StacksFppfRefinement, Lemma 37.48.2).
+finite locally free covers (The Stacks Project, Lemma 37.48.2).
 The equalizers just proved, stable under base change, imply the
 fppf sheaf condition. Zariski gluing supplies the asserted extension
 from affines to schemes.
@@ -250,7 +224,7 @@ On all Artinian local \(A\)-algebras whose closed point lies over
 \(\mathfrak m\), the functor is exactly \(\alpha_p\). Actual
 modularity, restricted to these tests, identifies the complete
 local representing pairs:
-\[(B,\xi)\simeq (A[x]/(x^p),x).                 \qquad(\text{A.2.2})\]
+\[(B,\xi)\simeq (A[x]/(x^p),x).                 \qquad(\text{1})\]
 Here both algebras are complete because they are finite over \(A\).
 The identification follows by applying the two universal
 properties to their Artinian quotients and passing to the limit;
@@ -276,7 +250,7 @@ field-valued reduction. It is not the image of an element of
 put \(f\) in \(R_0\). The map \(R_0\to R_0^h{}_{(t)}\) is faithfully
 flat, since \(R_0\) is local and \(t\in\mathfrak mR_0\), so this
 coefficient comparison is valid. This contradicts the universal
-property of (A.2.2) on the local test \(R\). Our claim follows.
+property of (1) on the local test \(R\). Our claim follows.
 Thus in this third case the premise of 7 never holds, and 7 is
 again satisfied. This argument uses actual modularity throughout.
 
@@ -288,7 +262,7 @@ and \(P\) is terminal there. In either case, near the given generic
 point the functor has a separated finite-type representation.
 For the locally finite-type test \(Z\), an isomorphism of local
 rings at its modular point spreads to an isomorphism on suitable
-open neighborhoods, as proved in Proposition AS 03ZN.
+open neighborhoods, as proved in Proposition criteria-additions-proposition-a-8-literal.
 This gives the nonempty open required by 8.
 
 Finally suppose \(P\) had a separated locally quasi-finite
@@ -300,10 +274,10 @@ factor of its finite envelope through that point. An open subset
 of a finite local \(A\)-scheme containing its closed point is the
 whole factor. Its coordinate ring with its universal element is
 an actual locally modular finite pair, contrary to the third
-case of 7 just proved. Hence no such representation exists. Theorem 3.2 of the later locally quasi-finite representability paper proves arbitrary fpqc descent by descent of the finite module containing an integral henselian representative. Its Theorem 1.2, \S{}4, then excludes even an arbitrary separated representing scheme: finitarity makes it locally of finite presentation, and all geometric fibres have a single geometric point by the explicit geometric fibre description (either the origin of \(\alpha_p\) or the terminal fibre). Thus it is locally quasi-finite, already excluded.
+case of 7 just proved. Hence no such representation exists. Descent of the finite module containing an integral henselian representative gives the equalizer for every faithfully flat affine cover {[}descent-additions-theorem-thm-fpqc{]}. Suppose a separated representing scheme exists. Finitarity makes it locally of finite presentation, and all geometric fibres have a single geometric point by the explicit geometric fibre description (either the origin of \(\alpha_p\) or the terminal fibre). Thus it is locally quasi-finite, already excluded.
 \end{proof}
 
-\noindent\textit{Source.} From ``Research on Grothendieck’s Descentes, cotes 126–133'', 1.23, A\_finish\_candidate.tex, lines 3–142, A:hensel-remaining-gate. Check in the integration pass: targeted proof check.
+\noindent\textit{Source.} From ``Research on Grothendieck’s Descentes, cotes 126–133''. Check in the integration: targeted proof check.
 
 \begin{proposition}[The modularity locus of the henselized additive-group functor]
 \label{proposition-a-hensel-l1-open}
@@ -368,7 +342,7 @@ the latter is a finite disjoint union of spectra of finite local
 the chosen open: an open subset of a local scheme containing its
 closed point is the whole scheme. We have therefore produced
 a finite local \(A\)-algebra with an actual locally modular
-element. Proposition AS 03ZJ proves that no
+element. Proposition criteria-additions-proposition-a-hensel-remaining-gate proves that no
 such pair exists when \(t\) is nonunit and nonnilpotent in a complete
 noetherian local base. This is the desired contradiction.
 
@@ -383,119 +357,12 @@ map on local schemes spreads by finite presentation to a section
 over a neighborhood in the target, and that section has open
 image after restricting to the \emph{étale} locus.
 This is the same local argument as in
-Proposition AS 03ZN.
+Proposition criteria-additions-proposition-a-8-literal.
 The two resulting open subsets of \(T\) are all of \(M(T,\eta)\)
 by the preceding exclusion. This proves the proposition.
 \end{proof}
 
-\noindent\textit{Source.} From ``Research on Grothendieck’s Descentes, cotes 126–133'', 1.34, A\_finish\_L1.tex, lines 7–90, A:hensel-L1-open. Check in the integration pass: targeted proof check.
-
-\begin{proposition}[Generic nonextension spreads beyond Murre’s annihilator restriction]
-\label{proposition-a-murre-f8}
-For the conclusion, take a noetherian ring \(A\) with irreducible spectrum and unique minimal prime \(\mathfrak p\), a nilpotent ideal \(I\subset A\), and \(\eta_0\in F(A/I)\). Generic nonextension means that \(\eta_0|_{A_{\mathfrak p}/I_{\mathfrak p}}\) extends to no strictly larger closed subscheme of \(\operatorname{Spec}A_{\mathfrak p}\). The conclusion is that some nonempty open \(W\subset\operatorname{Spec}A\) has this same nonextension property on every open subset of \(W\). In the cited condition (F8), \(N\) is the nilradical; the source proof does not use \(NI=0\).
-
-Assume conditions 1--5 and 8 and the Artinian unramifiedness condition
-NR(a). Then \(F\) satisfies condition (F8) of Murre's Exposé 294,
-\S{}1. In fact, the same generic nonextension conclusion holds without
-the additional restriction \(NI=0\) in (F8).
-\end{proposition}
-
-\begin{proof}
-We state all the data of the test. Let \(A\) be noetherian with
-irreducible spectrum, let \(\mathfrak p\) be its unique minimal prime,
-let \(I\subset A\) be a nilpotent ideal, and fix
-\(\eta_0\in F(A/I)\). Suppose its restriction to
-\(\operatorname{Spec}(A_{\mathfrak p}/I_{\mathfrak p})\) does not extend to any
-strictly larger closed subscheme of \(\operatorname{Spec}A_{\mathfrak p}\).
-We must find a nonempty open \(W\subset\operatorname{Spec}A\) such that the
-analogous nonextension statement holds on every open \(W_1\subset W\).
-
-The ring \(A_{\mathfrak p}\) is Artinian. By
-Lemma AS 03ZL, \(F_{A_{\mathfrak p}}\) is represented by
-a disjoint union of finite local unramified schemes. The point
-selected by \(\eta_0\) has residue field \(\kappa(\mathfrak p)\): a
-point defined over this field in a finite unramified scheme must be
-rational. Its local component therefore has the form
-\[X_0=\operatorname{Spec}(A_{\mathfrak p}/J)
- \quad\text{with}\quad J\subseteq I_{\mathfrak p}.\]
-Indeed, a finite local unramified algebra over an Artinian local
-ring with identical residue field is a quotient: its maximal ideal
-is generated by the base maximal ideal, and successive applications
-of Nakayama to this nilpotent filtration show that the image of \(1\)
-generates it as a module over the base. The structural ring map is
-therefore surjective. The inclusion \(J\subseteq I_{\mathfrak p}\)
-follows from the given section.
-
-The universal element on \(X_0\) is an extension of \(\eta_0\) to
-that intermediate closed subscheme. The assumed generic
-nonextension forces \(J=I_{\mathfrak p}\). Consequently the generic
-local scheme of \(Z=\operatorname{Spec}(A/I)\) is an actual local representing
-scheme at this point. This is local modularity for \(F_A\), not just
-pro-modularity: every local \(A\)-test whose closed point lies over
-\(\mathfrak p\) factors through \(A_{\mathfrak p}\), and the displayed
-component represents the relevant subfunctor on all such tests.
-Its rational residue point also supplies the field-of-definition
-condition in cote 131, scan 35.
-
-Apply condition 8 to the irreducible noetherian base \(\operatorname{Spec}A\) and
-its finite closed subscheme \(Z\). It gives a nonempty open of \(Z\)
-on which \(\eta_0\) is locally modular. Since \(I\) is nilpotent,
-\(|Z|=|\operatorname{Spec}A|\), so this is an open \(W\subset\operatorname{Spec}A\).
-Let \(W_1\subset W\) be open. Suppose that an element on an
-intermediate closed subscheme \(Z_1\) of \(W_1\), containing
-\(Z\cap W_1\), restricts to \(\eta_0\). At any point \(w\in W_1\)
-write the ideal of \(Z_1\) locally as \(J_w\subseteq I_w\).
-Local modularity gives a local \(A\)-morphism
-\[\operatorname{Spec}(A_w/J_w)\longrightarrow\operatorname{Spec}(A_w/I_w)\]
-inducing the given element, since their closed-point values agree.
-Such a morphism over \(A\) forces \(I_w\subseteq J_w\).
-Thus \(J_w=I_w\) at every point, and the two closed subschemes are
-equal. This proves the required nonextension on every \(W_1\).
-The proof did not use \(NI=0\).
-\end{proof}
-
-\noindent\textit{Source.} From ``Research on Grothendieck’s Descentes, cotes 126–133'', 1.15, A\_finish.tex, lines 37–100, A:Murre-F8. Check in the integration pass: targeted proof check.
-
-\begin{proposition}[Formal gluing with a specified open overlap]
-\label{proposition-a-formal-gluing}
-Here \(F\) is a functor on \(S\)-schemes, \(F_U\) its restriction to \(U\), and \(h_Y(T)=\operatorname{Hom}_S(T,Y)\). The compatibility of the elements \(\xi_i\) means agreement with the universal section on the indicated open overlap.
-
-Let \(A\) be complete noetherian local, let \(S=\operatorname{Spec}A\), let \(s\) be
-its closed point, and put \(U=S-\{s\}\). Let \(F\) satisfy conditions
-1--4. Suppose we are given a locally finite-type scheme \(X_U\)
-representing \(F_U\), finite local \(A\)-algebras \(B_i\), and compatible
-elements \(\xi_i\in F(B_i)\), with the following properties:
-
-\begin{enumerate}
-\item
-  the morphism
-  \(\coprod_i(\operatorname{Spec}B_i)_U\to X_U\) induced by \(\xi_i\) is an open
-  immersion;
-\item
-  the maps \(\operatorname{Spec}B_i\to F\) together represent \(F\) on all
-  Artinian local \(A\)-algebras whose structural closed point maps to \(s\).
-\end{enumerate}
-
-Then \(F\) is represented by the scheme obtained by gluing
-\(\coprod_i\operatorname{Spec}B_i\) to \(X_U\) along that open immersion.
-\end{proposition}
-
-\begin{proof}
-We glue the two schemes along their specified open subschemes, using
-ordinary scheme gluing (Stacks, Lemma 26.14.2, Tag 01JC)
-(Stacks01JC). The result \(X\) is locally of finite type over \(S\).
-Condition 1 glues the given sections to \(\xi\in F(X)\) and hence
-defines \(h_X\to F\). For an Artinian local \(A\)-algebra \(C\), either
-its point maps to \(s\), in which case (2) applies, or its structural
-map factors through \(U\), in which case the representing \(X_U\)
-applies. Thus \(h_X(C)\to F(C)\) is bijective for every such \(C\).
-Lemma~SA17, Lemma 1.10 proves \(h_X\simeq F\) on all schemes.
-The hypothesis (1) is exactly the condition singled out in
-Proposition 2 on scans 31--33; this proof does not assert that
-Artinian pro-modularity alone establishes (1).
-\end{proof}
-
-\noindent\textit{Source.} From ``Research on Grothendieck’s Descentes, cotes 126–133'', 1.11, A\_gluing.tex, lines 46–76, A:formal-gluing. Check in the integration pass: targeted proof check.
+\noindent\textit{Source.} From ``Research on Grothendieck’s Descentes, cotes 126–133''. Check in the integration: targeted proof check.
 
 \begin{proposition}[Generic lifting with a unique associated prime]
 \label{proposition-a-nr-density}
@@ -531,7 +398,7 @@ provided by the section and the henselian property of \(A\) provide the
 required local etale branch. Locally at a point of \(S_0\), factor \(X\to S\) near the image into a closed immersion into an étale \(S\)-scheme. Shrink \(S\) so the specified section of \(S_0\) lies there; since \(S_0\) has the same points as \(S\), the specified section over \(U\) also lies there after shrinking, by their agreement on \(U\cap S_0\). Formal étaleness lifts the \(S_0\)-section to the ambient étale neighbourhood. Its restriction agrees with the prescribed \(U\)-section by uniqueness over the nilpotent thickening \(U\cap S_0\subset U\). The pullback of the closed defining ideal therefore vanishes on \(U\), hence on \(S\) by schematic density. Formal unramifiedness makes the resulting local lifts agree on overlaps. For the original local-ring version use the same ideal argument with the injective localization at the unique associated prime.
 \end{proof}
 
-\noindent\textit{Source.} Sharpens a result of ``Research on Grothendieck’s Descentes, cotes 126–133'', 1.3, A.tex, lines 103–134, A:NR-density. Check in the integration pass: targeted proof check.
+\noindent\textit{Source.} From ``Research on Grothendieck’s Descentes, cotes 126–133''. Check in the integration: targeted proof check.
 
 \begin{proposition}[An embedded-prime counterexample to generic lifting]
 \label{proposition-a-nr-counterexample}
@@ -565,7 +432,7 @@ The annihilator of \(\epsilon\) is \((t,\epsilon)\), displaying the embedded
 associated prime which causes the failure.
 \end{proof}
 
-\noindent\textit{Source.} From ``Research on Grothendieck’s Descentes, cotes 126–133'', 1.2, A.tex, lines 65–94, A:NR-counterexample. Check in the integration pass: targeted proof check.
+\noindent\textit{Source.} From ``Research on Grothendieck’s Descentes, cotes 126–133''. Check in the integration: targeted proof check.
 
 \begin{theorem}[Gluing representable local functors from constructible modular loci]
 \label{theorem-a-local-to-global}
@@ -658,7 +525,7 @@ the representing \(X_b\): the fibre is a fibre of the local
 isomorphism \(V_{S_b}\to X_b\). Its source is noetherian, so that
 morphism is quasi-compact, locally of finite type, and has
 zero-dimensional fibres. Hence those fibres are finite.
-Lemma~SA17, Lemma 1.12 makes \(R\) quasi-compact. It is consequently
+The finite-fibre local-isomorphism result morphisms-additions-lemma-a-localiso-qc makes \(R\) quasi-compact. It is consequently
 of finite type over the noetherian affine neighbourhood of \(s\).
 
 The diagonal section \(V\to R\) is both open and closed, since
@@ -685,7 +552,7 @@ subsequent gluing sentence, rather than a synonym for an
 unproved constructibility assertion.
 \end{proof}
 
-\noindent\textit{Source.} From ``Research on Grothendieck’s Descentes, cotes 126–133'', 1.13, A\_gluing.tex, lines 108–217, A:local-to-global. Check in the integration pass: targeted proof check.
+\noindent\textit{Source.} From ``Research on Grothendieck’s Descentes, cotes 126–133''. Check in the integration: targeted proof check.
 
 \begin{lemma}[From Artinian lifting tests to all nilpotent thickenings]
 \label{lemma-a-artinian-tests}
@@ -742,46 +609,7 @@ a noetherian stage. Lifting there and pulling back proves existence
 over arbitrary \(A\); uniqueness is the first half of the proof.
 \end{proof}
 
-\noindent\textit{Source.} From ``Research on Grothendieck’s Descentes, cotes 126–133'', 1.4, A.tex, lines 144–194, A:artinian-tests. Check in the integration pass: targeted proof check.
-
-\begin{lemma}[Murre’s unramified representability criterion with corrected density]
-\label{lemma-a-unramified-corollary}
-Let \(F\) be the set-valued contravariant functor on \(S\)-schemes in the representability problem. Here NR(a) is uniqueness of lifting across nilpotent thickenings; corrected NR(b) is the extension test for a complete one-dimensional noetherian local ring \(A\) with a unique associated prime \(\mathfrak p\), an ideal \(I\subseteq\mathfrak p\) with \(I\mathfrak p=0\), and a section over \(A/I\) having a compatible lift over \(A_{\mathfrak p}\): the section must extend over \(A\).
-
-For \(S\) locally noetherian, conditions 1--6 and 8 together with
-NR(a) and corrected NR(b) are necessary and sufficient for \(F\) to
-be represented by a separated unramified \(S\)-scheme locally of
-finite type. The Artinian version of NR(a) suffices.
-\end{lemma}
-
-\begin{proof}
-We apply Murre, Exposé 294, \S{}1, Theorem 1
-(Murre1965), whose hypotheses we now match explicitly.
-Conditions 1 and 2 give (F1), condition 3 gives (F2), and
-condition 4 gives (F3). Universal Artinian prorepresentability
-in condition 5 implies the special left-exactness test (F4).
-Lemma AS 03ZU promotes NR(a) to formal
-unramifiedness on all nilpotent thickenings, giving (F5).
-Valuative uniqueness is (F6). Corrected NR(b) is precisely (F7):
-the complete local one-dimensional test has only one associated
-prime and \(NI=0\). Proposition AS 03ZO gives (F8).
-Thus every hypothesis of Murre's theorem holds, and its conclusion
-is exactly the asserted separated unramified scheme, including
-local finite type.
-
-Conversely, a representing separated unramified scheme has
-conditions 1--6; its finite infinitesimal local algebras give the
-finite form of condition 5. Proposition AS 03ZN gives
-condition 8 in the finite-type formulation. Formal
-unramifiedness gives NR(a), and
-Proposition AS 03ZS gives corrected NR(b).
-The correction is essential when the manuscript's word is read
-as ``irreducible''. If it were read as ``integral'', the displayed
-nilpotent ideal test would be vacuous and would not replace (F7);
-we make no claim that this weaker reading suffices.
-\end{proof}
-
-\noindent\textit{Source.} From ``Research on Grothendieck’s Descentes, cotes 126–133'', 1.16, A\_finish.tex, lines 102–135, A:unramified-corollary. Check in the integration pass: targeted proof check.
+\noindent\textit{Source.} From ``Research on Grothendieck’s Descentes, cotes 126–133''. Check in the integration: targeted proof check.
 
 \begin{theorem}[Finite local models without a global finite-type representation]
 \label{theorem-a-ind-thickening}
@@ -868,7 +696,7 @@ nonrepresentability without assuming the openness conclusion that
 condition 8 is intended to supply.
 \end{proof}
 
-\noindent\textit{Source.} From ``Research on Grothendieck’s Descentes, cotes 126–133'', 1.6, A.tex, lines 221–309, A:ind-thickening. Check in the integration pass: targeted proof check.
+\noindent\textit{Source.} From ``Research on Grothendieck’s Descentes, cotes 126–133''. Check in the integration: targeted proof check.
 
 \begin{lemma}[Comparison from local Artinian tests]
 \label{lemma-lem-comparison}
@@ -881,7 +709,179 @@ First prove injectivity. Over a noetherian ring, two sections with equal image a
 For surjectivity over a noetherian local \(A\), an element of \(F(A)\) has unique compatible preimages over \(A/\mathfrak m^n\). They give an element of \(G(\widehat A)\). Its two images over \(\widehat A\otimes_A\widehat A\) agree by the injectivity just proved. Fpqc descent gives an element of \(G(A)\) with the prescribed image. Localizing and spreading extends the conclusion to noetherian rings, and finite-type approximation then extends it to all rings. Zariski gluing finishes the proof.
 \end{proof}
 
-\noindent\textit{Source.} From ``Grothendieck’s locally quasi-finite representability criterion and Murre’s announced analogue'', 6.1, representability.tex, lines 5–12, lem:comparison. Check in the integration pass: targeted proof check.
+\noindent\textit{Source.} From ``Grothendieck’s locally quasi-finite representability criterion and Murre’s announced analogue''. Check in the integration: targeted proof check.
+
+\begin{lemma}[Finite local representations over an Artinian base]
+\label{lemma-a-artinian-base}
+Let \(F\) be the functor on \(S\)-schemes under Grothendieck's ambient descent conditions 1--5, and write \(F_A\) for its base change to \(A\). The proof uses sheaf descent, filtered-colimit and complete-local comparison, and universal local Artinian prorepresentability, including minimal fields of definition and finiteness of the local representing algebras. Let \(A\) be a local Artinian \(S\)-algebra. Then \(F_A\) is represented by a disjoint union of spectra of finite local \(A\)-algebras. If the Artinian version of NR(a), the stated infinitesimal injectivity requirement on eligible local Artinian test sections, holds, these algebras are unramified over \(A\).
+\end{lemma}
+
+\begin{proof}
+Use the universal prorepresentability in condition 5, with the
+minimal fields of definition included in its universal formulation.
+It gives one local representing algebra \(B_i\) for each point of the
+Artinian-base functor; condition 5 says that \(B_i\) is finite over \(A\).
+Thus \(B_i\) is Artinian, and its prorepresenting element is an actual
+element \(\xi_i\in F(B_i)\). The morphism
+\[h_{\coprod_i\operatorname{Spec}B_i}\longrightarrow F_A\]
+is bijective on local Artinian \(A\)-algebras, including extensions of
+the residue field, by that universal property. Both sides satisfy
+conditions 1--4, so the Artinian-comparison result criteria-additions-lemma-lem-comparison makes it an isomorphism
+on all \(A\)-schemes. The Artinian infinitesimal injectivity assertion
+in NR(a) applies to the represented functor and hence to each \(B_i\).
+For a finite algebra, formal unramifiedness is equivalent to
+unramifiedness. No algebraization or excellence hypothesis enters
+this argument. This is also Murre's \S{}2, Step 1, with finiteness
+supplied by condition 5 rather than by unramifiedness.
+\end{proof}
+
+\noindent\textit{Source.} From ``Research on Grothendieck’s Descentes, cotes 126–133''. Check in the integration: targeted proof check.
+
+\begin{proposition}[Generic nonextension spreads beyond Murre’s annihilator restriction]
+\label{proposition-a-murre-f8}
+For the conclusion, take a noetherian ring \(A\) with irreducible spectrum and unique minimal prime \(\mathfrak p\), a nilpotent ideal \(I\subset A\), and \(\eta_0\in F(A/I)\). Generic nonextension means that \(\eta_0|_{A_{\mathfrak p}/I_{\mathfrak p}}\) extends to no strictly larger closed subscheme of \(\operatorname{Spec}A_{\mathfrak p}\). The conclusion is that some nonempty open \(W\subset\operatorname{Spec}A\) has this same nonextension property on every open subset of \(W\). In the cited condition (F8), \(N\) is the nilradical; the source proof does not use \(NI=0\).
+
+Assume conditions 1--5 and 8 and the Artinian unramifiedness condition
+NR(a). Then \(F\) satisfies condition (F8) of Murre's Exposé 294,
+\S{}1. In fact, the same generic nonextension conclusion holds without
+the additional restriction \(NI=0\) in (F8).
+\end{proposition}
+
+\begin{proof}
+We state all the data of the test. Let \(A\) be noetherian with
+irreducible spectrum, let \(\mathfrak p\) be its unique minimal prime,
+let \(I\subset A\) be a nilpotent ideal, and fix
+\(\eta_0\in F(A/I)\). Suppose its restriction to
+\(\operatorname{Spec}(A_{\mathfrak p}/I_{\mathfrak p})\) does not extend to any
+strictly larger closed subscheme of \(\operatorname{Spec}A_{\mathfrak p}\).
+We must find a nonempty open \(W\subset\operatorname{Spec}A\) such that the
+analogous nonextension statement holds on every open \(W_1\subset W\).
+
+The ring \(A_{\mathfrak p}\) is Artinian. By
+Lemma criteria-additions-lemma-a-artinian-base, \(F_{A_{\mathfrak p}}\) is represented by
+a disjoint union of finite local unramified schemes. The point
+selected by \(\eta_0\) has residue field \(\kappa(\mathfrak p)\): a
+point defined over this field in a finite unramified scheme must be
+rational. Its local component therefore has the form
+\[X_0=\operatorname{Spec}(A_{\mathfrak p}/J)
+ \quad\text{with}\quad J\subseteq I_{\mathfrak p}.\]
+Indeed, a finite local unramified algebra over an Artinian local
+ring with identical residue field is a quotient: its maximal ideal
+is generated by the base maximal ideal, and successive applications
+of Nakayama to this nilpotent filtration show that the image of \(1\)
+generates it as a module over the base. The structural ring map is
+therefore surjective. The inclusion \(J\subseteq I_{\mathfrak p}\)
+follows from the given section.
+
+The universal element on \(X_0\) is an extension of \(\eta_0\) to
+that intermediate closed subscheme. The assumed generic
+nonextension forces \(J=I_{\mathfrak p}\). Consequently the generic
+local scheme of \(Z=\operatorname{Spec}(A/I)\) is an actual local representing
+scheme at this point. This is local modularity for \(F_A\), not just
+pro-modularity: every local \(A\)-test whose closed point lies over
+\(\mathfrak p\) factors through \(A_{\mathfrak p}\), and the displayed
+component represents the relevant subfunctor on all such tests.
+Its rational residue point also supplies the field-of-definition
+condition in cote 131, scan 35.
+
+Apply condition 8 to the irreducible noetherian base \(\operatorname{Spec}A\) and
+its finite closed subscheme \(Z\). It gives a nonempty open of \(Z\)
+on which \(\eta_0\) is locally modular. Since \(I\) is nilpotent,
+\(|Z|=|\operatorname{Spec}A|\), so this is an open \(W\subset\operatorname{Spec}A\).
+Let \(W_1\subset W\) be open. Suppose that an element on an
+intermediate closed subscheme \(Z_1\) of \(W_1\), containing
+\(Z\cap W_1\), restricts to \(\eta_0\). At any point \(w\in W_1\)
+write the ideal of \(Z_1\) locally as \(J_w\subseteq I_w\).
+Local modularity gives a local \(A\)-morphism
+\[\operatorname{Spec}(A_w/J_w)\longrightarrow\operatorname{Spec}(A_w/I_w)\]
+inducing the given element, since their closed-point values agree.
+Such a morphism over \(A\) forces \(I_w\subseteq J_w\).
+Thus \(J_w=I_w\) at every point, and the two closed subschemes are
+equal. This proves the required nonextension on every \(W_1\).
+The proof did not use \(NI=0\).
+\end{proof}
+
+\noindent\textit{Source.} From ``Research on Grothendieck’s Descentes, cotes 126–133''. Check in the integration: targeted proof check.
+
+\begin{proposition}[Formal gluing with a specified open overlap]
+\label{proposition-a-formal-gluing}
+Here \(F\) is a functor on \(S\)-schemes, \(F_U\) its restriction to \(U\), and \(h_Y(T)=\operatorname{Hom}_S(T,Y)\). The compatibility of the elements \(\xi_i\) means agreement with the universal section on the indicated open overlap.
+
+Let \(A\) be complete noetherian local, let \(S=\operatorname{Spec}A\), let \(s\) be
+its closed point, and put \(U=S-\{s\}\). Let \(F\) satisfy conditions
+1--4. Suppose we are given a locally finite-type scheme \(X_U\)
+representing \(F_U\), finite local \(A\)-algebras \(B_i\), and compatible
+elements \(\xi_i\in F(B_i)\), with the following properties:
+
+\begin{enumerate}
+\item
+  the morphism
+  \(\coprod_i(\operatorname{Spec}B_i)_U\to X_U\) induced by \(\xi_i\) is an open
+  immersion;
+\item
+  the maps \(\operatorname{Spec}B_i\to F\) together represent \(F\) on all
+  Artinian local \(A\)-algebras whose structural closed point maps to \(s\).
+\end{enumerate}
+
+Then \(F\) is represented by the scheme obtained by gluing
+\(\coprod_i\operatorname{Spec}B_i\) to \(X_U\) along that open immersion.
+\end{proposition}
+
+\begin{proof}
+We glue the two schemes along their specified open subschemes, using
+ordinary scheme gluing (Stacks, Lemma 26.14.2, Tag 01JC)
+(Stacks01JC). The result \(X\) is locally of finite type over \(S\).
+Condition 1 glues the given sections to \(\xi\in F(X)\) and hence
+defines \(h_X\to F\). For an Artinian local \(A\)-algebra \(C\), either
+its point maps to \(s\), in which case (2) applies, or its structural
+map factors through \(U\), in which case the representing \(X_U\)
+applies. Thus \(h_X(C)\to F(C)\) is bijective for every such \(C\).
+the Artinian-comparison result criteria-additions-lemma-lem-comparison proves \(h_X\simeq F\) on all schemes.
+The hypothesis (1) is exactly the condition singled out in
+Proposition 2 on scans 31--33; this proof does not assert that
+Artinian pro-modularity alone establishes (1).
+\end{proof}
+
+\noindent\textit{Source.} From ``Research on Grothendieck’s Descentes, cotes 126–133''. Check in the integration: targeted proof check.
+
+\begin{lemma}[Murre’s unramified representability criterion with corrected density]
+\label{lemma-a-unramified-corollary}
+Let \(F\) be the set-valued contravariant functor on \(S\)-schemes in the representability problem. Here NR(a) is uniqueness of lifting across nilpotent thickenings; corrected NR(b) is the extension test for a complete one-dimensional noetherian local ring \(A\) with a unique associated prime \(\mathfrak p\), an ideal \(I\subseteq\mathfrak p\) with \(I\mathfrak p=0\), and a section over \(A/I\) having a compatible lift over \(A_{\mathfrak p}\): the section must extend over \(A\).
+
+For \(S\) locally noetherian, conditions 1--6 and 8 together with
+NR(a) and corrected NR(b) are necessary and sufficient for \(F\) to
+be represented by a separated unramified \(S\)-scheme locally of
+finite type. The Artinian version of NR(a) suffices.
+\end{lemma}
+
+\begin{proof}
+We apply Murre, Exposé 294, \S{}1, Theorem 1
+(Murre1965), whose hypotheses we now match explicitly.
+Conditions 1 and 2 give (F1), condition 3 gives (F2), and
+condition 4 gives (F3). Universal Artinian prorepresentability
+in condition 5 implies the special left-exactness test (F4).
+Lemma criteria-additions-lemma-a-artinian-tests promotes NR(a) to formal
+unramifiedness on all nilpotent thickenings, giving (F5).
+Valuative uniqueness is (F6). Corrected NR(b) is precisely (F7):
+the complete local one-dimensional test has only one associated
+prime and \(NI=0\). Proposition criteria-additions-proposition-a-murre-f8 gives (F8).
+Thus every hypothesis of Murre's theorem holds, and its conclusion
+is exactly the asserted separated unramified scheme, including
+local finite type.
+
+Conversely, a representing separated unramified scheme has
+conditions 1--6; its finite infinitesimal local algebras give the
+finite form of condition 5. Proposition criteria-additions-proposition-a-8-literal gives
+condition 8 in the finite-type formulation. Formal
+unramifiedness gives NR(a), and
+Proposition criteria-additions-proposition-a-nr-density gives corrected NR(b).
+The correction is essential when the manuscript's word is read
+as ``irreducible''. If it were read as ``integral'', the displayed
+nilpotent ideal test would be vacuous and would not replace (F7);
+we make no claim that this weaker reading suffices.
+\end{proof}
+
+\noindent\textit{Source.} From ``Research on Grothendieck’s Descentes, cotes 126–133''. Check in the integration: targeted proof check.
 
 \begin{lemma}[Artinian lifting criterion for étale representability]
 \label{lemma-lem-etale}
@@ -898,7 +898,7 @@ An equality of two sections over \(A/I\) already holds over one \(A/J\) by finit
 For existence over a noetherian local \(A\), restrict a section over \(A/I\) to \(A/(I+\mathfrak m^n)\) and lift it uniquely to \(A/\mathfrak m^n\). The lifts are compatible and give a section over \(\widehat A\). Its reduction agrees with the original section over \(\widehat A/I\widehat A\), by effectivity for that complete noetherian quotient. Its two pullbacks to \(\widehat A\otimes_A\widehat A\) have equal reductions modulo \(I\); the uniqueness already proved makes them equal. Fpqc descent gives the lift over \(A\). Localization, spreading and Zariski gluing handle noetherian rings. Finally, a section over an arbitrary \(A/I\) comes from one \(A/J\) in the displayed limit. Descend that section, generators of \(J\) and their nilpotence equations to a finite-type stage and apply the noetherian existence assertion. Pullback gives the required lift over \(A\). Murre's corollary now applies; its remaining hypotheses are exactly the stated sheaf, finitary, complete-local and valuative conditions.
 \end{proof}
 
-\noindent\textit{Source.} From ``Grothendieck’s locally quasi-finite representability criterion and Murre’s announced analogue'', 6.2, representability.tex, lines 18–31, lem:etale. Check in the integration pass: targeted proof check.
+\noindent\textit{Source.} From ``Grothendieck’s locally quasi-finite representability criterion and Murre’s announced analogue''. Check in the integration: targeted proof check.
 
 \begin{lemma}[Generization of a locally modular point]
 \label{lemma-lem-generization}
@@ -908,14 +908,14 @@ Let \(F\) be the source functor on \(S\)-schemes. A pair \((T,\eta)\) consists o
 \begin{proof}
 Let \(x\in M(T,\eta)\) map to \(s\in S\). Over \(\kappa(s)\) the functor is represented by finite local schemes, by the Artinian comparison. After base change, the induced pair is locally modular for the restricted functor: use the original local universal property and pair its unique map with the new base map; the minimal-field condition identifies the required point of the fibre product. Therefore \(T_s\) has a local-ring isomorphism to a finite representing branch at \(x\), and \(T/S\) is quasi-finite there.
 
-Put \(A=\mathcal O_{S,s}\) and pass to \(\widehat A\). The branch of \(T_{\widehat A}\) at a point over \(x\) has a finite local open neighborhood \(C=\operatorname{Spec}B\), by the henselian finite-branch theorem (Stacks, Tag 04GH). Its closed point is locally modular for \(F_{\widehat A}\) on \(\widehat A\)-schemes. Condition \((7_{\mathrm{rel}})\), applied with complete base \(\widehat A\), makes it so everywhere for that same restricted functor. For any noetherian \(\widehat A\)-test \((Y,\zeta)\) the fibre product \(h_C\times_{F_{\widehat A}}h_Y\) satisfies the sheaf, finitary and effectivity conditions. Its Artinian lifting is unique by modularity, and valuative uniqueness follows from separation of the finite scheme \(C\) over the base. Lemma AS 03ZZ represents it by a separated étale \(Y\)-scheme. Finitary approximation handles arbitrary affine tests, and gluing handles all tests. Hence \(h_C\to F_{\widehat A}\) is representable and étale.
+Put \(A=\mathcal O_{S,s}\) and pass to \(\widehat A\). The branch of \(T_{\widehat A}\) at a point over \(x\) has a finite local open neighborhood \(C=\operatorname{Spec}B\), by the henselian finite-branch theorem (Stacks, Tag 04GH). Its closed point is locally modular for \(F_{\widehat A}\) on \(\widehat A\)-schemes. Condition \((7_{\mathrm{rel}})\), applied with complete base \(\widehat A\), makes it so everywhere for that same restricted functor. For any noetherian \(\widehat A\)-test \((Y,\zeta)\) the fibre product \(h_C\times_{F_{\widehat A}}h_Y\) satisfies the sheaf, finitary and effectivity conditions. Its Artinian lifting is unique by modularity, and valuative uniqueness follows from separation of the finite scheme \(C\) over the base. Lemma criteria-additions-lemma-lem-etale represents it by a separated étale \(Y\)-scheme. Finitary approximation handles arbitrary affine tests, and gluing handles all tests. Hence \(h_C\to F_{\widehat A}\) is representable and étale.
 
 Let \(X=\operatorname{Spec}\mathcal O_{T,x}\). Every function invertible at \(x\) is a unit on the local scheme \(C\), so \(C\) is an open subscheme of \(X\times_A\widehat A\). The map \(C\to X\) is flat local on rings and therefore fpqc. Unique formal lifting for \(C\) descends to \(X\) as follows. For a nilpotent immersion \(Z_0\subset Z\) and a map \(Z_0\to X\), the inverse image of \(C\) is an open \(V_0\) of \((Z_0)_{\widehat A}\). It extends uniquely to an open \(V\) of \(Z_{\widehat A}\), and \(V\to Z\) is fpqc: flatness holds because \(V\) is open in the flat base change \(Z\times_A\widehat A\), while surjectivity and quasi-compactness follow from the corresponding properties after nilpotent reduction. Lift over \(V\) to \(C\). On the overlap, pair both resulting maps to \(X\) with the base structure from the first factor. Their reductions land in the same open \(C\), so the maps do as well. Formal uniqueness for \(C\) makes them equal. Fpqc descent then gives the unique map over \(Z\).
 
 Thus \(h_X\to F_A\) is formally étale. A local Artinian test centered at a generization of \(x\), and any nilpotent lifting of it into \(T\), factor through \(X\). This gives exactly the required Artinian lifting property at that generization.
 \end{proof}
 
-\noindent\textit{Source.} From ``Grothendieck’s locally quasi-finite representability criterion and Murre’s announced analogue'', 7.2, representability.tex, lines 50–61, lem:generization. Check in the integration pass: targeted proof check.
+\noindent\textit{Source.} From ``Grothendieck’s locally quasi-finite representability criterion and Murre’s announced analogue''. Check in the integration: targeted proof check.
 
 \begin{lemma}[A relative open stratum of infinitesimal universality]
 \label{lemma-lem-stratum}
@@ -925,18 +925,20 @@ Let \(F\) be the source functor on \(S\)-schemes. A pair \((T,\eta)\) consists o
 \begin{proof}
 Over the residue field of the image \(s\) of \(z\), the functor is represented by finite local schemes. The infinitesimal criterion makes the fibre map étale at \(z\), so \(T/S\) is quasi-finite there. After an étale neighborhood of \(s\) and restriction around a point over \(z\), we may take \(T=\operatorname{Spec}C\) finite over an affine base \(\operatorname{Spec}R\). To justify the replacement, isolate the finite local branch over the strict henselization using Tag 04GH; its finite presentation and its open inclusion descend to an étale neighborhood of finite presentation. At the same time the finite separable residue extension of the étale fibre map can be split. Over a separably closed base residue field all finite local branches have purely inseparable residue fields (Stacks, Tag 06DD), so an étale map between them has equal residue fields. The required finite residue splitting descends to an étale neighborhood. These changes have open images and preserve and reflect the lifting condition.
 
-Let \(I\subset R\) define the closure of the image of \(z\), and choose \(N\) from Lemma~Paper 3, Lemma 7.1 (uniform finite-module test) for the finite module \(C\). Over the Artinian local ring \((R/I^N)_I\), the functor is represented. The branch at \(z\) maps étale to its finite local representing branch with identical residue field; hence that local map is an isomorphism. Remove the other irreducible components from \(T\times_R\operatorname{Spec}(R/I^N)\). On the resulting irreducible open the generic point is locally modular over the irreducible noetherian base \(R/I^N\). Condition~(8), finite-type generic propagation supplies a nonempty open \(W\) on which it is locally modular.
+Let \(I\subset R\) define the closure of the image of \(z\), and choose \(N\) from the uniform finite-module argument below for the finite module \(C\). Over the Artinian local ring \((R/I^N)_I\), the functor is represented. The branch at \(z\) maps étale to its finite local representing branch with identical residue field; hence that local map is an isomorphism. Remove the other irreducible components from \(T\times_R\operatorname{Spec}(R/I^N)\). On the resulting irreducible open the generic point is locally modular over the irreducible noetherian base \(R/I^N\). Condition~(8), finite-type generic propagation supplies a nonempty open \(W\) on which it is locally modular.
 
 Fix \(w\in W\) with base image \(q\), and put \(R'=\widehat{R_q}\). The finite algebra \(C\otimes_RR'\) splits into finite local factors; let \(C_w\) be the factor through \(w\). Conditions (4), effectivity over complete noetherian local rings and (5), universal finite local Artinian models give a finite complete local \(R'\)-algebra \(D_w\) representing the local Artinian deformation functor at the selected field point. Here finiteness of the inverse limit follows by lifting a finite set of module generators at level one and correcting their coefficients successively in powers of the maximal ideal. Completeness gives a surjection from a finite free \(R'\)-module, and identifies its reductions with the finite-level representing algebras. The element on \(C_w\) induces a homomorphism \(D_w\to C_w\).
 
-Local modularity over \(R/I^N\) identifies these two complete local deformation algebras modulo \(I^N\). Lemma~Paper 3, Lemma 7.1 (uniform finite-module test), including its direct-summand assertion for the target \(C_w\), makes the homomorphism itself an isomorphism. Hence the original pair is Artinian formally étale at \(w\). Indeed centered Artinian tests factor uniquely through the corresponding completions, so this conclusion is precisely the definition of \(E\).
+Local modularity over \(R/I^N\) identifies these two complete local deformation algebras modulo \(I^N\). the uniform finite-module argument below, including its direct-summand assertion for the target \(C_w\), makes the homomorphism itself an isomorphism. Hence the original pair is Artinian formally étale at \(w\). Indeed centered Artinian tests factor uniquely through the corresponding completions, so this conclusion is precisely the definition of \(E\).
 
-If the étale alternative to the conclusion of condition~(8), finite-type generic propagation is used, the residue extension of \(D_w/I^ND_w\to C_w/I^NC_w\) is finite separable. Take the finite étale local extension \(D'_w\) of the henselian ring \(D_w\) having that residue field. Its map to \(C_w\) lifts by henselian uniqueness. Modulo \(I^N\) it is an isomorphism, by the unique Artinian lifting properties and completeness. Lemma~Paper 3, Lemma 7.1 (uniform finite-module test) makes \(D'_w\to C_w\) an isomorphism. Thus \(D_w\to C_w\) is étale, which gives the same conclusion.
+If the étale alternative to the conclusion of condition~(8), finite-type generic propagation is used, the residue extension of \(D_w/I^ND_w\to C_w/I^NC_w\) is finite separable. Take the finite étale local extension \(D'_w\) of the henselian ring \(D_w\) having that residue field. Its map to \(C_w\) lifts by henselian uniqueness. Modulo \(I^N\) it is an isomorphism, by the unique Artinian lifting properties and completeness. the uniform finite-module argument below makes \(D'_w\to C_w\) an isomorphism. Thus \(D_w\to C_w\) is étale, which gives the same conclusion.
 
 For a finite morphism, primes over \(I\) are incomparable. Thus near \(z\) the chosen irreducible component of the inverse image of \(V(I)\) is exactly the transformed stratum \(Z\). The open \(W\) supplies the required relative open after the modifications, and its étale image gives a nonempty relative open in the original \(Z\).
+
+Here is the uniform test and its direct-summand form. Fix the finite R-module C and an ideal I in the Noetherian ring R. Choose a finite free presentation P\ensuremath{\to}C with kernel K. Artin--Rees yields an integer N with K\ensuremath{\cap}I\^{}N P\ensuremath{\subset}IK. The inclusion survives flat localization and completion, since intersections are kernels between finite modules. Over any such local base A with IA in its maximal ideal, suppose a map D\ensuremath{\to}C\_A of finite modules is an isomorphism modulo I\^{}N. It is surjective by Nakayama; lift the chosen generators of C\_A from D to obtain P\_A\ensuremath{\to}D. This is surjective by Nakayama using the isomorphism modulo I\^{}N. For its kernel K\ensuremath{_{1}}\ensuremath{\subset}K\_A, the latter isomorphism implies K\_A\ensuremath{\subset}K\ensuremath{_{1}}+I\^{}N P\_A. Hence K\_A\ensuremath{\subset}K\ensuremath{_{1}}+(K\_A\ensuremath{\cap}I\^{}N P\_A)\ensuremath{\subset}K\ensuremath{_{1}}+IK\_A. Nakayama gives K\ensuremath{_{1}}=K\_A, proving the isomorphism. If the target is a direct summand C\_w of C\_A, append the identity map of its complementary factor to reduce to this same fixed C. This proof supplies the uniform exponent used on the entire stratum.
 \end{proof}
 
-\noindent\textit{Source.} From ``Grothendieck’s locally quasi-finite representability criterion and Murre’s announced analogue'', 7.3, representability.tex, lines 63–78, lem:stratum. Check in the integration pass: targeted proof check.
+\noindent\textit{Source.} From ``Grothendieck’s locally quasi-finite representability criterion and Murre’s announced analogue''. Check in the integration: targeted proof check.
 
 \begin{proposition}[Finite-type restriction in generic modularity]
 \label{proposition-prop-finite-type}
@@ -949,7 +951,7 @@ Let \(k\) be algebraically closed, \(A=k[t]\), and \(M=\bigoplus_{a\in k}A/(t-a)
 For a locally finite-type test over a noetherian base, an isomorphism of local rings of a morphism locally of finite presentation spreads to an isomorphism on neighborhoods: it first makes the morphism étale there, then finite presentation spreads the inverse map, whose image is open. This proves the corrected necessity used above.
 \end{proof}
 
-\noindent\textit{Source.} From ``Grothendieck’s locally quasi-finite representability criterion and Murre’s announced analogue'', 1.7, main.tex, lines 126–133, prop:finite-type. Check in the integration pass: targeted proof check.
+\noindent\textit{Source.} From ``Grothendieck’s locally quasi-finite representability criterion and Murre’s announced analogue''. Check in the integration: targeted proof check.
 
 \begin{theorem}[Openness of the local modularity locus]
 \label{theorem-thm-openness}
@@ -957,16 +959,16 @@ Let \(F\) be the source functor on \(S\)-schemes. A pair \((T,\eta)\) consists o
 \end{theorem}
 
 \begin{proof}
-Work on a noetherian affine piece of \(T\) over an affine piece of \(S\), and let \(U\) be the interior of \(E=E(T,\eta)\). We first prove \(M(T,\eta)\subset U\). If a modular point \(x\) lay outside \(U\), choose an irreducible component \(Z\) of the closed complement containing it, with generic point \(z\). Lemma AS 0400 puts \(z\) in \(E\). Lemma AS 0401 gives a nonempty relative open \(W\subset Z\) lying in \(E\). Delete the other components of the complement and shrink around \(z\) until its intersection with the complement lies in \(W\). This open neighborhood lies entirely in \(E\): its points lie either in \(U\) or in \(W\). By definition of the interior it lies in \(U\), a contradiction.
+Work on a noetherian affine piece of \(T\) over an affine piece of \(S\), and let \(U\) be the interior of \(E=E(T,\eta)\). We first prove \(M(T,\eta)\subset U\). If a modular point \(x\) lay outside \(U\), choose an irreducible component \(Z\) of the closed complement containing it, with generic point \(z\). Lemma criteria-additions-lemma-lem-generization puts \(z\) in \(E\). Lemma criteria-additions-lemma-lem-stratum gives a nonempty relative open \(W\subset Z\) lying in \(E\). Delete the other components of the complement and shrink around \(z\) until its intersection with the complement lies in \(W\). This open neighborhood lies entirely in \(E\): its points lie either in \(U\) or in \(W\). By definition of the interior it lies in \(U\), a contradiction.
 
-On \(U\), each fibre product \(h_U\times_Fh_Y\) is represented and étale by Lemma AS 03ZZ, first for noetherian \(Y\), then for arbitrary tests by finitarity. Its image \(Q\) is an open subfunctor of \(F\), and the étale equivalence relation \(U\times_FU\mathchar\numexpr"3000+\symAMSa*"100+"13\relax  U\) presents an algebraic space \(Q\). Every point of \(U\) is quasi-finite over \(S\), as is seen on the represented Artinian residue fibre. Thus \(Q/S\) is locally quasi-finite.
+On \(U\), each fibre product \(h_U\times_Fh_Y\) is represented and étale by Lemma criteria-additions-lemma-lem-etale, first for noetherian \(Y\), then for arbitrary tests by finitarity. Its image \(Q\) is an open subfunctor of \(F\), and the étale equivalence relation \(U\times_FU\mathchar\numexpr"3000+\symAMSa*"100+"13\relax  U\) presents an algebraic space \(Q\). Every point of \(U\) is quasi-finite over \(S\), as is seen on the represented Artinian residue fibre. Thus \(Q/S\) is locally quasi-finite.
 
 We verify separation before using the scheme criterion. For affine chart pieces \(U_i,U_j\), the relation \(U_i\times_QU_j\to U_i\) is separated and étale, and its fibres are finite because their points inject into a fibre of the finite-type quasi-finite scheme \(U_j/S\). A separated étale map with finite fibres over a noetherian scheme is quasi-compact. In fact the loci where its fibre degree is at least \(d\) are open (Stacks, Tag 086R); the finite degrees at the finitely many generic points bound all degrees. Tag 07RY then gives a finite locally closed stratification on which the map is finite locally free. Each inverse image is quasi-compact, proving the claim. Hence the relation is quasi-compact and \(Q/S\) is quasi-separated. Valuative uniqueness makes it separated (Stacks, Tag 03KV). A separated locally quasi-finite algebraic space over a scheme is a scheme (Stacks, Tag 0417, Proposition 67.50.2).
 
-On \(U\), modularity is now the local-ring-isomorphism locus of \(U\to Q\). This is open by finite presentation and spreading of the inverse, as in Proposition AS 0403. Since every modular point lies in \(U\), this proves the assertion on the affine piece, hence globally. In the étale alternative to \((7_{\mathrm{rel}})\), Lemma AS 0400 already has exactly the étale chart it needs; the preceding proof is unchanged.
+On \(U\), modularity is now the local-ring-isomorphism locus of \(U\to Q\). This is open by finite presentation and spreading of the inverse, as in Proposition criteria-additions-proposition-prop-finite-type. Since every modular point lies in \(U\), this proves the assertion on the affine piece, hence globally. In the étale alternative to \((7_{\mathrm{rel}})\), Lemma criteria-additions-lemma-lem-generization already has exactly the étale chart it needs; the preceding proof is unchanged.
 \end{proof}
 
-\noindent\textit{Source.} From ``Grothendieck’s locally quasi-finite representability criterion and Murre’s announced analogue'', 1.4, main.tex, lines 90–133, thm:openness. Check in the integration pass: targeted proof check.
+\noindent\textit{Source.} From ``Grothendieck’s locally quasi-finite representability criterion and Murre’s announced analogue''. Check in the integration: targeted proof check.
 
 \begin{lemma}[Global representability from local-ring models]
 \label{lemma-lem-local-global}
@@ -974,12 +976,12 @@ Let \(F\) be the source functor on \(S\)-schemes. A pair \((T,\eta)\) consists o
 \end{lemma}
 
 \begin{proof}
-Take an affine finite-type open of a local representing scheme. Its finite presentation and universal element descend, by finitarity, to an affine finite-type pair \((V,\xi)\) over a neighborhood of \(s\). Over the local base it is modular at every point. These points are also modular over \(S\): a local \(S\)-test centered at a generization of \(s\) factors uniquely through \(\operatorname{Spec}\mathcal O_{S,s}\). Theorem AS 03ZW makes its modularity locus open in \(V\). Its closed complement has empty localization at \(s\); finite presentation and quasi-compactness allow one denominator outside \(s\) to remove it. After shrinking the base, \(h_V\to F\) is modular everywhere and in particular representable étale, by Lemma AS 03ZZ applied to its fibre products.
+Take an affine finite-type open of a local representing scheme. Its finite presentation and universal element descend, by finitarity, to an affine finite-type pair \((V,\xi)\) over a neighborhood of \(s\). Over the local base it is modular at every point. These points are also modular over \(S\): a local \(S\)-test centered at a generization of \(s\) factors uniquely through \(\operatorname{Spec}\mathcal O_{S,s}\). Theorem criteria-additions-theorem-thm-openness makes its modularity locus open in \(V\). Its closed complement has empty localization at \(s\); finite presentation and quasi-compactness allow one denominator outside \(s\) to remove it. After shrinking the base, \(h_V\to F\) is modular everywhere and in particular representable étale, by Lemma criteria-additions-lemma-lem-etale applied to its fibre products.
 
-Taking these charts for all local points gives a surjective étale presentation of \(F\) and hence an algebraic space. It is locally quasi-finite. The relation between two affine chart pieces has finite fibres over either piece, checked on the local representing schemes. The finite-fibre argument in Theorem AS 03ZW makes the relation quasi-compact. Valuative uniqueness gives separation, and Tag 0417 gives a scheme. This proves the lemma.
+Taking these charts for all local points gives a surjective étale presentation of \(F\) and hence an algebraic space. It is locally quasi-finite. The relation between two affine chart pieces has finite fibres over either piece, checked on the local representing schemes. The finite-fibre argument in Theorem criteria-additions-theorem-thm-openness makes the relation quasi-compact. Valuative uniqueness gives separation, and Tag 0417 gives a scheme. This proves the lemma.
 \end{proof}
 
-\noindent\textit{Source.} From ``Grothendieck’s locally quasi-finite representability criterion and Murre’s announced analogue'', 8.1, representability.tex, lines 97–104, lem:local-global. Check in the integration pass: targeted proof check.
+\noindent\textit{Source.} From ``Grothendieck’s locally quasi-finite representability criterion and Murre’s announced analogue''. Check in the integration: targeted proof check.
 
 \begin{theorem}[A pro-model criterion for locally quasi-finite representability]
 \label{theorem-thm-criterion}
@@ -987,20 +989,20 @@ Let \(F\) be the source functor on \(S\)-schemes. A pair \((T,\eta)\) consists o
 \end{theorem}
 
 \begin{proof}
-We prove sufficiency by induction on the dimension of noetherian bases, simultaneously after their noetherian base changes. Over an Artinian base, condition~(5), universal finite local Artinian models and Lemma AS 03ZY give the representation. Suppose the assertion is known in dimensions less than \(n\), and first take a complete noetherian local base \((A,\mathfrak m)\) of dimension \(n\). Its punctured spectrum \(U\) has dimension at most \(n-1\), so \(F_U\) is represented by a separated locally quasi-finite \(X_U\).
+We prove sufficiency by induction on the dimension of noetherian bases, simultaneously after their noetherian base changes. Over an Artinian base, condition~(5), universal finite local Artinian models and Lemma criteria-additions-lemma-lem-comparison give the representation. Suppose the assertion is known in dimensions less than \(n\), and first take a complete noetherian local base \((A,\mathfrak m)\) of dimension \(n\). Its punctured spectrum \(U\) has dimension at most \(n-1\), so \(F_U\) is represented by a separated locally quasi-finite \(X_U\).
 
-For each component of the represented closed fibre, condition~(5), universal finite local Artinian models gives compatible finite local algebras \(B_{i,r}\) over \(A/\mathfrak m^r\). Their limit \(B_i\) is finite local over \(A\): lift generators from the first level and correct coefficients successively in powers of \(\mathfrak m\) as in Lemma AS 0401. This also proves \(B_i/\mathfrak m^rB_i=B_{i,r}\). Condition~(4), effectivity over complete noetherian local rings, applied to the finite complete local ring \(B_i\), supplies the universal element \(\xi_i\). The two adic filtrations on this ring are cofinal. Condition \((7_{\mathrm{pro}})\) makes the maps \(Z_i=\operatorname{Spec}B_i\to F\) étale, in particular over \(U\).
+For each component of the represented closed fibre, condition~(5), universal finite local Artinian models gives compatible finite local algebras \(B_{i,r}\) over \(A/\mathfrak m^r\). Their limit \(B_i\) is finite local over \(A\): lift generators from the first level and correct coefficients successively in powers of \(\mathfrak m\) as in Lemma criteria-additions-lemma-lem-stratum. This also proves \(B_i/\mathfrak m^rB_i=B_{i,r}\). Condition~(4), effectivity over complete noetherian local rings, applied to the finite complete local ring \(B_i\), supplies the universal element \(\xi_i\). The two adic filtrations on this ring are cofinal. Condition \((7_{\mathrm{pro}})\) makes the maps \(Z_i=\operatorname{Spec}B_i\to F\) étale, in particular over \(U\).
 
 The maps \((Z_i)_U\to X_U\) are open immersions with pairwise disjoint images. Indeed, an off-diagonal point of their equality relation has closure in the finite \(A\)-scheme \(Z_i\times_AZ_j\) meeting the closed fibre. A noetherian valuative specialization gives a trait from a point of that relation to a point in the closed fibre, after allowing a residue extension. The two sections of \(F\) agree at its generic point and hence everywhere by condition~(6), valuative uniqueness. At the closed point their Artinian universal properties force the same closed-fibre component, and for \(i=j\) force the two maps \(B_i\to V/\mathfrak m_V^r\) to agree for every \(r\). Krull intersection in the discrete valuation ring \(V\) makes their maps to \(V\) equal, contradicting the chosen off-diagonal generic point. Each map \((Z_i)_U\to X_U\) is separated: its source is separated over \(U\), since \(Z_i\) is finite over \(A\), and \(X_U\) is an \(U\)-scheme. Thus its diagonal, already open by étaleness, is also closed. Hence the equality relations have no complement to the diagonal as schemes. The maps are étale monomorphisms, thus open immersions, and different images are disjoint.
 
-Glue \(\coprod_iZ_i\) to \(X_U\) along these open immersions. The resulting scheme \(X\) is locally of finite type and carries a section of \(F\). Its natural map \(h_X\to F\) is bijective on local Artinian tests: tests centered at the closed point use the \(B_{i,r}\), and the others factor through \(U\). Lemma AS 03ZY makes it an isomorphism on all tests. It is locally quasi-finite. The gluing has quasi-compact intersections on noetherian affine pieces, since distinct finite branches are disjoint over \(U\); thus it is quasi-separated. Valuative uniqueness gives separation.
+Glue \(\coprod_iZ_i\) to \(X_U\) along these open immersions. The resulting scheme \(X\) is locally of finite type and carries a section of \(F\). Its natural map \(h_X\to F\) is bijective on local Artinian tests: tests centered at the closed point use the \(B_{i,r}\), and the others factor through \(U\). Lemma criteria-additions-lemma-lem-comparison makes it an isomorphism on all tests. It is locally quasi-finite. The gluing has quasi-compact intersections on noetherian affine pieces, since distinct finite branches are disjoint over \(U\); thus it is quasi-separated. Valuative uniqueness gives separation.
 
-For a noetherian local base that is not complete, its faithfully flat completion gives this representation and a descent datum. Murre's Appendix, Theorem, case (d) (Murre, \S{}4, pp. 259--260), makes that datum effective: the cover is fpqc, its source is noetherian, and the represented scheme is separated, locally quasi-finite and locally of finite presentation. Equivalently, a separated locally quasi-finite morphism is ind-quasi-affine, and such morphisms have effective fpqc descent (Stacks, Tags 0AP9 and 0APK). These properties descend. Thus all local representations in dimension \(n\) exist. Condition \((7_{\mathrm{pro}})\) implies \((7_{\mathrm{rel}})\), so Lemma AS 0402 gives the global assertion and completes the induction. Every noetherian local ring has finite dimension. Applying the same local-to-global lemma therefore also treats locally noetherian bases whose dimensions are not globally bounded.
+For a noetherian local base that is not complete, its faithfully flat completion gives this representation and a descent datum. Murre's Appendix, Theorem, case (d) (Murre, \S{}4, pp. 259--260), makes that datum effective: the cover is fpqc, its source is noetherian, and the represented scheme is separated, locally quasi-finite and locally of finite presentation. Equivalently, a separated locally quasi-finite morphism is ind-quasi-affine, and such morphisms have effective fpqc descent (Stacks, Tags 0AP9 and 0APK). These properties descend. Thus all local representations in dimension \(n\) exist. Condition \((7_{\mathrm{pro}})\) implies \((7_{\mathrm{rel}})\), so Lemma criteria-additions-lemma-lem-local-global gives the global assertion and completes the induction. Every noetherian local ring has finite dimension. Applying the same local-to-global lemma therefore also treats locally noetherian bases whose dimensions are not globally bounded.
 
 Conversely let \(F=h_X\) with \(X/S\) separated and locally quasi-finite. The sheaf, finitary, complete-local, Artinian and valuative conditions are the corresponding standard properties of this morphism. For \((7_{\mathrm{pro}})\), over a complete local base the branch of \(X\) at a closed-fibre point is finite local and complete by the henselian finite-branch theorem. A finite algebra with the same Artinian universal property has the same quotients at every level, so completeness identifies it with that branch. Its map to \(X\) is an open immersion, hence locally modular everywhere. Condition~(8), finite-type generic propagation follows from finite presentation and spreading a local-ring isomorphism. This proves necessity.
 \end{proof}
 
-\noindent\textit{Source.} From ``Grothendieck’s locally quasi-finite representability criterion and Murre’s announced analogue'', 1.5, main.tex, lines 96–133, thm:criterion. Check in the integration pass: targeted proof check.
+\noindent\textit{Source.} From ``Grothendieck’s locally quasi-finite representability criterion and Murre’s announced analogue''. Check in the integration: targeted proof check.
 
 \begin{lemma}[Failure of a finite local universal henselian model]
 \label{lemma-lem-no-model}
@@ -1019,7 +1021,47 @@ It is not in \(R_0\). Otherwise reduce modulo a minimal prime of \(A\) avoiding 
 Henselization commutes with integral base change, so \(R^h=R_0^h[\epsilon]/(\epsilon^2)\). The element \(\epsilon f\) belongs to \(P(R)\) and reduces to the unique field-valued point. It does not come from \(\alpha_p(R)\): comparing its \(\epsilon\) coefficient would place \(f\) in \(R_0\). The comparison is valid because \(R_0\to R_0^h\) is faithfully flat, hence injective. This contradicts local modularity of the identified pair \(A[x]/(x^p)\) on the local test \(R\).
 \end{proof}
 
-\noindent\textit{Source.} From ``Grothendieck’s locally quasi-finite representability criterion and Murre’s announced analogue'', 4.1, main.tex, lines 225–242, lem:no-model. Check in the integration pass: targeted proof check.
+\noindent\textit{Source.} From ``Grothendieck’s locally quasi-finite representability criterion and Murre’s announced analogue''. Check in the integration: targeted proof check.
+
+\begin{theorem}[A positive-characteristic counterexample to modular generization]
+\label{theorem-research-sa17-l2-counterexample}
+Let \(A_0=\mathbf F_p[[t]]\) and \(S=\operatorname{Spec}A_0\). On affine \(S\)-schemes define
+\[H(R)=\{x\in R:x^p=0\text{ and }x\in tRx\}
+     =\{x\in R:x^p=0,\ \exists a\in R\ (x=tax)\}.       \qquad(\text{1})\]
+Here \(p\) is any prime, \(R\) ranges over commutative \(A_0\)-algebras, and \(\alpha_{p,S}\) is the kernel of Frobenius on the additive group over \(S\). The functor \(H\) is an fpqc sheaf and commutes with filtered ring colimits. For every Artinian local \(S\)-algebra \(C\), its base change on all \(C\)-algebras is represented by the finite local scheme \(\alpha_{p,C}\) if \(t\) is a unit and by \(\operatorname{Spec}C\) if \(t\) is nilpotent; it also satisfies valuative uniqueness. For every noetherian ring \(R\) complete and separated for any ideal of definition \(I\), the natural map \(H(R)\to\varprojlim_n H(R/I^n)\) is bijective. Over each irreducible noetherian \(S\)-scheme it is represented on an open containing the generic point by a separated finite scheme, and for locally finite-type test schemes actual local modularity at the generic point spreads to a nonempty open. Nevertheless actual local modularity is not preserved by generization: the pair \(A=B=A_0\), \(\xi=0\), has the local universal property at the closed point, whereas over \(K=\mathbb F_p((t))\) the zero section has the nonzero deformation \(\epsilon\) on \(K[\epsilon]/(\epsilon^2)\) and cannot be represented by \(\operatorname{Spec}K\). Here the local universal property means that local morphisms into the proposed representing local scheme correspond bijectively to the sections specializing to its given closed-fibre section, with the minimal field of definition of that section. Thus the implication called L2 in Grothendieck's descent criteria fails: the fpqc, colimit, complete-adic, finite universal Artinian, valuative-uniqueness and finite-type generic-spreading conditions do not imply generization of an actual modular pair, even for this subgroup functor of \(\alpha_{p,S}\).
+\end{theorem}
+
+\begin{proof}
+The subgroup condition follows by multiplying (1\ensuremath{-}ta)(1\ensuremath{-}tb); membership descends faithfully flatly in Rx/tRx and the two finite equations ensure filtered continuity. For a compatible complete-adic system, x lies in (tx)+I\ensuremath{^{n}} for every n, hence in (tx) by Krull intersection on R/(tx); compatible witnesses a\ensuremath{_{n}} are unnecessary. Artinian locally the functor is \ensuremath{\alpha}\ensuremath{_{p}} if t is a unit and terminal if t is nilpotent; valuations have only zero. Over irreducible Noetherian bases it becomes one of those represented functors on a dense open, validating the stated finite-type condition. On tests centered at (t), 1\ensuremath{-}ta is invertible, making (A\ensuremath{_{0}},0) locally modular with residue F\ensuremath{_{p}}. At the generic field its dual numbers admit \ensuremath{\varepsilon}\ensuremath{\neq}0, contradicting generization. The recorded theorem is the proved counterexample to the archived condition.
+\end{proof}
+
+\noindent\textit{Source.} From ``Research on Grothendieck’s Descentes, cotes 126–133''. Check in the integration: independent re-proof.
+
+\begin{proposition}[Infinitesimal modularity at generizations under relative propagation]
+\label{proposition-research-sa17-actual-pro-generization}
+Let S be locally Noetherian and let F satisfy the representability hypotheses (1)--(6) in the source. For every complete Noetherian local S-algebra A, require actual local modularity at the closed point of any finite local pair for the restricted functor F\_A on A-schemes to propagate to all its points (the étale conclusion also suffices). For every locally finite-type T/S and section \ensuremath{\eta}, each generization of an actually locally universal point has the unique lifting property on local Artinian nilpotent thickenings.
+\end{proposition}
+
+\begin{proof}
+Actual local modularity makes the closed fibre chart quasi-finite at x. Over the completed local base isolate the finite local component C through the closed point; the stated generization axiom makes its sections locally modular across C, giving a representable étale chart on nilpotent tests. The morphism from C to Spec O\_T,x is flat local at its closed point, hence faithfully flat, and C is open after the completion base change. Descent of the formal étaleness of this chart gives the Artinian lifting property at each generization of x. Only membership in the infinitesimal locus is asserted.
+\end{proof}
+
+\noindent\textit{Corrected} (integration, December 2026). As first written, the statement was false. Over S=Spec F\ensuremath{_{p}}[t] take H(R)={x\ensuremath{\in}R : x\ensuremath{^{p}}=0, x\ensuremath{\in}tRx}. Its fpqc, finite-colimit and all-ideal adic tests follow from faithful flatness on Rx/tRx, finite equations and Krull intersection. On Artinian local bases H is \ensuremath{\alpha}\ensuremath{_{p}} or terminal, and generic spreading and valuative uniqueness hold. For ordinary axiom 7 a finite complete local model universal on original S-tests, applied to the zero section over O\_{S,s}, would give a retraction B\ensuremath{\to}O\_{S,s}. At closed s this would make the countable, noncomplete local polynomial DVR complete, impossible; at generic s the model is finite local \ensuremath{\alpha}\ensuremath{_{p}}, with only one point. Thus absolute (7) holds. Yet (S,0) is actually modular at (t), since 1\ensuremath{-}ta is always a unit on such local tests. On the generic field, t is invertible and the eligible section \ensuremath{\varepsilon} over K[\ensuremath{\varepsilon}]/\ensuremath{\varepsilon}\ensuremath{^{2}} is nonzero. Even infinitesimal modularity fails there. The actual modularity locus is exactly {(t)}. The source proof uses the relative, stronger-in-this-example hypothesis at the finite branch over the completed local base. Corrected relative assertion: the statement above.
+
+\noindent\textit{Source.} From ``Research on Grothendieck’s Descentes, cotes 126–133''. Check in the integration: independent re-proof.
+
+\begin{theorem}[Relative propagation gives an open modularity locus; absolute propagation can have a nonopen singleton]
+\label{theorem-research-sa17-l1-general}
+Let F over a locally Noetherian S satisfy the fpqc, filtered-colimit, complete-effectivity, Artinian and valuative conditions (1)--(6), finite-type generic spreading (8), and the condition (7) that tests actual local modularity both in its premise and its conclusion for F\_A on A-schemes over each complete Noetherian local A. Then for every locally finite-type pair the actual modularity locus is open. The indicated étale alternatives in (7) and (8) suffice. Replacing this relative clause with actual local modularity on the original S-tests permits the example over F\ensuremath{_{p}}{[}t{]} with singleton locus {(t)}, for every p.
+\end{theorem}
+
+\begin{proof}
+Axiom 7 relative to each completed local base makes the generizations of an actual modular point lie in the infinitesimal locus. If U is the interior of that locus, any component of its closed complement meeting the actual locus has its generic point infinitesimally modular; thickened generic spreading gives a relatively open neighbourhood therein and, after removing the other components, contradicts maximality of U. On U the chart is representable étale by the Artinian and valuative tests. Its image is a locally quasi-finite algebraic space; its relation has finite fibres and is quasi-compact over the Noetherian pieces, and valuative uniqueness gives separation, so this image is a scheme. Local-ring isomorphism for the locally presented chart spreads openly, proving the assertion. The polished base theorem consistently uses the relative tests.
+\end{proof}
+
+\noindent\textit{Corrected} (integration, December 2026). As first written, the statement was false. Over S=Spec F\ensuremath{_{p}}[t] take H(R)={x\ensuremath{\in}R : x\ensuremath{^{p}}=0, x\ensuremath{\in}tRx}. Its fpqc, finite-colimit and all-ideal adic tests follow from faithful flatness on Rx/tRx, finite equations and Krull intersection. On Artinian local bases H is \ensuremath{\alpha}\ensuremath{_{p}} or terminal, and generic spreading and valuative uniqueness hold. For ordinary axiom 7 a finite complete local model universal on original S-tests, applied to the zero section over O\_{S,s}, would give a retraction B\ensuremath{\to}O\_{S,s}. At closed s this would make the countable, noncomplete local polynomial DVR complete, impossible; at generic s the model is finite local \ensuremath{\alpha}\ensuremath{_{p}}, with only one point. Thus absolute (7) holds. Yet (S,0) is actually modular at (t), since 1\ensuremath{-}ta is always a unit on such local tests. On the generic field, t is invertible and the eligible section \ensuremath{\varepsilon} over K[\ensuremath{\varepsilon}]/\ensuremath{\varepsilon}\ensuremath{^{2}} is nonzero. Even infinitesimal modularity fails there. The actual modularity locus is exactly {(t)}. The source proof uses the relative, stronger-in-this-example hypothesis at the finite branch over the completed local base. Corrected relative assertion: the statement above.
+
+\noindent\textit{Source.} From ``Research on Grothendieck’s Descentes, cotes 126–133''. Check in the integration: independent re-proof.
 
 \section{Restriction of scalars}
 \label{section-beside-05y8}
@@ -1096,7 +1138,7 @@ theorem gives
  =\varinjlim_P\operatorname{Hom}_k(X_P,Y).\]
 Here all hypotheses are present: the stages are quasi-compact and
 quasi-separated, and the transition maps are affine. One may apply
-Stacks, Lemma 32.10.1, parts (2) and (3), tag 01ZM(Stacks Project, tag 01ZM), to the section of
+Stacks, Lemma 32.10.1, parts (2) and (3), Tag 01ZM, to the section of
 \(Y\times_k T(X)\to T(X)\) corresponding to a morphism; both this
 product and the identity source descend to each stage. This proves
 both existence of a finite stage and equality after a common
@@ -1121,7 +1163,7 @@ The terminal object is \(\operatorname{Spec}k\), so this fully faithful
 realization preserves the finite products used to define group objects. The affine absolutely flat coordinate ring of \(T(\mathbb A^1)\) has a residue quotient \(k(t)\) at the generic point, since its construction preserves the residue fields. Its tensor square therefore surjects onto \(k(s)\otimes_k k(t)\), a localization of the domain \(k[s,t]\). The nonzero element \(s-t\) is not a unit, as restriction to the diagonal maps it to zero. A domain which is absolutely flat is a field, and quotients of absolutely flat rings are absolutely flat. This proves the failure for the ordinary product.
 \end{proof}
 
-\noindent\textit{Source.} Sharpens a result of ``Grothendieck's conformal surgery, thesis questions, and algebra Verification of cotes 66, 67, and 68'', Theorem 8.50, pp. 99–100; C\_absolute\_flat\_piecewise\_comparison.tex, lines 27–119, C:absolute-flat-piecewise. Check in the integration pass: targeted proof check.
+\noindent\textit{Source.} From ``Grothendieck's conformal surgery, thesis questions, and algebra Verification of cotes 66, 67, and 68''. Check in the integration: targeted proof check.
 
 \begin{proposition}[Finite Greenberg realization and finite piecewise partitions]
 \label{proposition-b-finite-greenberg-piecewise}
@@ -1188,12 +1230,12 @@ Its adjunction is
 This proves preservation of products and transports group operations
 and their identities.
 
-We have already proved \(T(Y)=\varprojlim_PY_P\). The target
+The finite-partition realization gives \(T(Y)=\varprojlim_PY_P\). The target
 \(\operatorname{Gr}_m(X)\) is of finite presentation over \(k\), so
 finite-presentation descent and equality after refinement give
 \[\operatorname{Hom}_k(T(Y),\operatorname{Gr}_m(X))
  =\varinjlim_P\operatorname{Hom}_k(Y_P,\operatorname{Gr}_m(X))\]
-by (Stacks Project, Lemma 32.10.1(2)--(3), tag 01ZM).
+by the limit lemma for finite presentation (Stacks, Tag 01ZM).
 The adjunction and the finite disjoint union defining \(Y_P\) identify
 this with \(N_m(X)(Y)\). The second bijection is the defining right
 adjunction for \(T\). Although \(\operatorname{Gr}_m(X)\) can be
@@ -1202,16 +1244,73 @@ reduction. No reducedness of the Greenberg realization has been
 silently assumed.
 \end{proof}
 
-\noindent\textit{Source.} From ``Grothendieck's conformal surgery, thesis questions, and algebra Verification of cotes 66, 67, and 68'', Proposition 8.52, pp. 101–102; C\_Greenberg\_finite\_uniform\_fragment.tex, lines 14–94, B:finite-Greenberg-piecewise. Check in the integration pass: targeted proof check.
+\noindent\textit{Source.} From ``Grothendieck's conformal surgery, thesis questions, and algebra Verification of cotes 66, 67, and 68''. Check in the integration: targeted proof check.
+
+\section{When is a quotient stack algebraic?}
+\label{section-beside-06pi}
+
+\noindent
+This section stands beside Section~\ref{criteria-section-quotient-algebraic} of the Stacks project.
+
+\begin{example}[A finite nonflat upper unitriangular subgroup]
+\label{example-vol-iii-d-schemes-example-nonflat-finite-subgroup}
+Over A = F\ensuremath{_{2}}{[}\ensuremath{\varepsilon}{]}/(\ensuremath{\varepsilon}\ensuremath{^{2}}), the algebra B = A{[}x{]}/(\ensuremath{\varepsilon}x,x\ensuremath{^{2}}) with primitive x is a commutative Hopf algebra. Its spectrum embeds as a finite, finitely presented nonflat closed subgroup of GL(2) via upper unitriangular matrices.
+\end{example}
+
+\noindent
+\textit{Argument.} The additive coproduct respects \ensuremath{\varepsilon}x and x\ensuremath{^{2}} since the characteristic is two. Evaluation at zero and x \ensuremath{\mapsto} \ensuremath{-}x preserve both relations. The upper unitriangular group is a closed copy of the additive group in GL(2); imposing these two polynomial relations gives the claimed embedding. As an A-module B = A \ensuremath{\oplus} (A/(\ensuremath{\varepsilon}))x, of F\ensuremath{_{2}}-dimension three. A finite flat module over A is free and has even F\ensuremath{_{2}}-dimension.
+
+\noindent\textit{Source.} From ``Flatness and torsor descent in Grothendieck’s quotient questions''. Check in the integration: targeted proof check.
+
+\begin{theorem}[Flatness criterion for a general linear homogeneous quotient]
+\label{theorem-vol-iii-d-schemes-theorem-homogeneous-flatness}
+For a finitely presented closed subgroup G of H = GL(n) over a scheme S, the fppf sheaf quotient H/G is an algebraic space precisely when G is flat. In that case H \ensuremath{\to} H/G is a surjective flat locally finitely presented G-torsor. Over F\ensuremath{_{2}}{[}\ensuremath{\varepsilon}{]}/(\ensuremath{\varepsilon}\ensuremath{^{2}}) the upper unitriangular subgroup with parameter x satisfying \ensuremath{\varepsilon}x = x\ensuremath{^{2}} = 0 has nonalgebraic fppf quotient in GL(2).
+\end{theorem}
+
+\begin{proof}
+If G is flat, its translation action is free, and Stacks 06PH gives the quotient and the fppf torsor. Conversely put Q = H/G. Extension and reduction of structure group identify BG with the quotient stack {[}Q/H{]}, as stacks of sheaf torsors. When Q is an algebraic space, its action groupoid has smooth source and target since H is smooth over S, so {[}Q/H{]} is algebraic by Stacks 06FI. By the converse in 06PL this forces G to be flat. The coordinate algebra of the displayed subgroup has F\ensuremath{_{2}}-dimension three, whereas a finite flat algebra over the local ring of length two has even length. The equivalence therefore rules out an algebraic-space quotient in this example.
+
+The fppf free action quotient exists for flat finitely presented G. Conversely algebraicity of Q=GL(n)/G gives the algebraic quotient stack {[}Q/GL(n){]}. A torsor with an equivariant Q-section recovers the G-torsor by taking the fiber over the identity coset, fppf-locally, hence {[}Q/GL(n){]}=BG. Algebraicity of BG forces G flat and locally finitely presented. Over A=\ensuremath{\mathbf{F}}\ensuremath{_{2}}{[}\ensuremath{\varepsilon}{]}/\ensuremath{\varepsilon}\ensuremath{^{2}} the primitive x in A{[}x{]}/(\ensuremath{\varepsilon}x,x\ensuremath{^{2}}) embeds into the unipotent upper triangular group. The three-element basis 1,\ensuremath{\varepsilon},x over \ensuremath{\mathbf{F}}\ensuremath{_{2}} precludes flatness over the length-two local ring. Thus the orbit quotient in GL\ensuremath{_{2}} fails to be an algebraic space.
+\end{proof}
+
+\noindent\textit{Source.} Sharpens a result of the Stacks project, Tag 06PH, flat free quotient theorem; the necessity of flatness here uses the smooth ambient group. From ``Flatness and torsor descent in Grothendieck’s quotient questions''. Check in the integration: targeted proof check.
+
+\section{Applications}
+\label{section-beside-06fg}
+
+\noindent
+This section stands beside Section~\ref{criteria-section-applications} of the Stacks project.
+
+\begin{theorem}[A henselian counterexample to separated representability]
+\label{theorem-polish-algebraic-geometry-counterexample}
+Let p be prime, S=Spec F\_p{[}t{]}, and P(R)={x\ensuremath{\in}R\^{}h\_{(t)}:x\^{}p=0}, where the henselization of (R,tR) is zero when t is invertible. This defines a Zariski and fpqc sheaf on S-schemes that commutes with filtered ring colimits, is effective on all complete noetherian local rings, has universal finite local models on local Artinian tests, has valuative uniqueness and satisfies both ordinary and relative propagation as well as generic propagation. Yet no separated S-scheme represents P; its fibre over t=0 is \ensuremath{\alpha}\_p. For a finite local algebra B over a complete noetherian local base A, propagation means that actual local universality of (Spec B,\ensuremath{\xi}) at its closed point implies the same at all points. In ordinary propagation the local tests are over S; relative propagation uses tests over A. Local universality means a unique local map classifying every object with a specified residue-field embedding and specialization, and minimality of the residue field of definition. Generic propagation means that local universality over an irreducible noetherian base at a point above its generic point persists on a nonempty open of the component of a locally finite-type test.
+\end{theorem}
+
+\begin{proof}
+The fpqc equalizer is the henselian p-nilpotent descent theorem of this reference: compatibility after henselization of the overlap, not equality already in the tensor square, is the required input. Zariski locality then extends the affine formula; henselization and the equation x\^{}p=0 commute with filtered colimits. On a complete local ring P is terminal if t is invertible and is \ensuremath{\alpha}\_p otherwise; the alternatives persist on all Artinian quotients. After base change to a local Artinian ring the two alternatives are represented by the point or \ensuremath{\alpha}\_p, since t is then invertible or nilpotent. A valuation ring stays reduced on henselization. For ordinary propagation, a locally universal finite complete local B admits a retraction to O\_{S,s} from the zero test and its minimal field of definition. The retract is a complete quotient, impossible at closed s because F\_p{[}t{]}\_(g) is countable and its completion uncountable. At the generic point the functor is terminal, so B is the field. For relative propagation, t a unit or nilpotent gives the represented alternatives. If t is in the maximal ideal but not nilpotent, Artinian comparison would force the finite complete local model to be A{[}z{]}/z\^{}p. Put R\ensuremath{_{0}}=A{[}u{]}\_(m,u), R=R\ensuremath{_{0}}{[}\ensuremath{\varepsilon}{]}/\ensuremath{\varepsilon}\ensuremath{^{2}}. The henselian root f of f\^{}p\ensuremath{-}f=tu with f=0 modulo t is not in R\ensuremath{_{0}}: reduction modulo a minimal prime avoiding t would give a rational function with an Artin--Schreier coboundary having a simple pole at infinity. Henselization commutes with this finite square-zero extension, so \ensuremath{\varepsilon}f\ensuremath{\in}P(R) cannot come from a p-nilpotent of R. The premise of relative propagation fails in this case. On a dense open of an irreducible test base the functor has one of the two finite representations, where generic propagation for finite-type tests is the local-isomorphism spreading lemma. Finally in F\_p{[}t,\ensuremath{\varepsilon}{]}/\ensuremath{\varepsilon}\^{}p, zero and \ensuremath{\varepsilon} are distinct modulo t but agree over D(t); t acts injectively, so that open is schematically dense. The equalizer of maps to a separated scheme is closed, a contradiction.
+\end{proof}
+
+\noindent\textit{Source.} From ``Grothendieck’s locally quasi-finite representability criterion and Murre’s announced analogue''. Check in the integration: targeted proof check.
+
+\begin{theorem}[Adic effectivity without open modularity]
+\label{theorem-polish-algebraic-geometry-adic-main}
+For a prime p and an F\_p{[}t{]}-algebra R put H(R)={x\ensuremath{\in}R:x\^{}p=0 and x=tax for some a\ensuremath{\in}R}. This defines an fpqc sheaf commuting with filtered colimits, effective for every noetherian complete separated pair (R,I). It has universal finite Artinian models, valuative uniqueness and generic propagation. Over S=Spec F\_p{[}t{]} it satisfies ordinary propagation but the local-universal locus of its zero section is the singleton {(t)}. Over A=F\_p{[}{[}t{]}{]} the zero section is locally universal at the closed point and fails at the generic point; thus the original functor fails relative propagation. For a finite local algebra B over a complete noetherian local base A, propagation means that actual local universality of (Spec B,\ensuremath{\xi}) at its closed point implies the same at all points. In ordinary propagation the local tests are over S; relative propagation uses tests over A. Local universality means a unique local map classifying every object with a specified residue-field embedding and specialization, and minimality of the residue field of definition. Generic propagation means that local universality over an irreducible noetherian base at a point above its generic point persists on a nonempty open of the component of a locally finite-type test.
+\end{theorem}
+
+\begin{proof}
+Faithful flatness descends the section x of \ensuremath{\alpha}\_p and detects vanishing of its class in Rx/tRx, exactly the witness condition. The finitely many equations, including a witness a, commute with filtered colimits. For an I-adically complete separated noetherian R a compatible x\_n lifts uniquely to x with x\^{}p=0, and x\ensuremath{\in}(tx)+I\^{}n for all n. Since I is in the radical, Krull intersection on R/(tx) gives x\ensuremath{\in}(tx), without choosing compatible witnesses. On a local Artinian base H is \ensuremath{\alpha}\_p for invertible t and terminal for nilpotent t; on valuation rings H is zero. On a dense open of any irreducible noetherian base the appropriate finite representation again proves generic propagation for finite-type tests. If a finite complete local model were universal over S, the zero test retracts it onto O\_{S,s}, ruling out closed s by completeness and countability as in 177.1. Over the generic field H is \ensuremath{\alpha}\_p, whose finite local representing scheme has only one point; this proves ordinary propagation. At (t), every eligible local test has 1\ensuremath{-}ta invertible so admits only zero, with unique structural map and minimal residue field. At any point of D(t) the eligible nonzero object \ensuremath{\varepsilon} on \ensuremath{\kappa}(s){[}\ensuremath{\varepsilon}{]}/\ensuremath{\varepsilon}\^{}p cannot come from zero. This proves the singleton claim. The same tests over the closed and generic points of F\_p{[}{[}t{]}{]} show failure of relative propagation.
+\end{proof}
+
+\noindent\textit{Source.} From ``Grothendieck’s locally quasi-finite representability criterion and Murre’s announced analogue''. Check in the integration: targeted proof check.
 
 \section{What was learned}
 \label{section-learned}
 
 \noindent
-A completed local algebra can force a unique finite candidate and still fail to represent the functor on arbitrary local tests. The henselian counterexample makes the issue visible through an Artin–Schreier root. Conversely, when uniqueness, finite presentation, and the specified effectivity and overlap hypotheses hold, étale comparison and faithfully flat descent extend lifting beyond Artinian rings. The Greenberg and absolutely flat constructions in this chapter use explicit finite partitions, which explains the finiteness condition in those realization results.
+Infinitesimal uniqueness, finite local models, and effectiveness of compatible sections along a general ideal enter at different steps. The henselian-pair example identifies the last requirement that remains after the smaller tests.
 
 \noindent
-The chapter follows the Stacks project, ``Critère de représentabilité (Descentes, cote 131)'', Murre (1965 (published 1966)), ``Research on Grothendieck’s Descentes, cotes 126–133'', ``Grothendieck’s locally quasi-finite representability criterion and Murre’s announced analogue'', Grothendieck (1957–1962).
+The chapter follows the Stacks project, Grothendieck (undated manuscript), Murre (1965 (published 1966)), Grothendieck (1957–1962).
 
 \bibliography{criteria-additions}
 \bibliographystyle{amsalpha}

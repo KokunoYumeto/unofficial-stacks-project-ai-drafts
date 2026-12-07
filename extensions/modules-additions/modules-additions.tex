@@ -1,8 +1,8 @@
 % AI-written extension chapter of the AI-integrated Stacks edition, assembled by script
-% (stacks_format_library/extensions_cut/integrate_cut.py, main 84594201, Claude Opus 5.5 at effort max, 5 December 2026)
-% from the integration pass INTEGRATE_STACKS_ALGEBRAIC_GEOMETRY of GPT-6 Astra (OpenAI), ChatGPT Pro mode, over all the
-% additions of this edition (4-5 December 2026). Original text and proofs: CC0-1.0. The Stacks project's own text is
-% neither modified nor copied here. Provenance, literature and checks: RECORDS.jsonl beside this file.
+% (stacks_format_library/extensions_cut/integrate_cut_all.py, Claude Opus 5.5 at effort max, 7 December 2026)
+% from the integration INTEGRATE_STACKS_ALGEBRAIC_GEOMETRY_ALL of GPT-6 Astra (OpenAI), ChatGPT Pro mode
+% (5-7 December 2026). Original text and proofs: CC0-1.0. The Stacks project's own text is neither modified nor
+% copied here. Provenance, literature and checks: RECORDS.jsonl beside this file.
 
 \input{preamble}
 
@@ -21,13 +21,58 @@
 \label{section-introduction}
 
 \noindent
-This chapter is a suggested addition beside Chapter~\ref{modules-section-phantom}. It holds 4 results of this project's AI research runs. An integration pass by GPT-6 Astra (OpenAI), ChatGPT Pro mode, read all the additions of this edition on 4--5 December 2026: it merged repeats, placed each result beside the section of the Stacks project it extends, wrote its statement in the Stacks project's conventions, credited each result that the literature states to the earliest work it found, at the place, and completed proofs that had gaps. After each result: where it is from, its relation to the Stacks project, and the check the pass made. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
+This chapter is a suggested addition beside Chapter~\ref{modules-section-phantom}. It holds 20 results of this project's AI research runs. An integration by GPT-6 Astra (OpenAI), ChatGPT Pro mode, read all of this project's algebraic geometry on 5--7 December 2026: the results library, the index of results, the Grothendieck-series and tome runs and this edition's additions. It merged repeats, placed each result beside the section of the Stacks project it extends, wrote its statement in the Stacks project's conventions, credited each result that the literature states to the earliest work it found, at the place, and completed proofs that had gaps; the gaps it could not close are marked as open points. After each result: where it is from, its relation to the Stacks project, and the check the integration made. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
 
 \noindent
 Coherent sheaves over a quotient sheaf of rings admit local finite presentations whose relation modules can be compared on both sides. Lemma~\ref{modules-lemma-coherent-change-rings} gives the precise comparison. The analytic counterpart uses the coherent local analytic rings of GAGA. For an endomorphism with a specified monomial framing, the ordinary characteristic coefficients and their support have parallel geometric descriptions. Proposition~\ref{proposition-prop-matrix-higgs-support} reads the support from principal cycle covers and glues their local contributions as sections of the appropriate tensor power of the twisting line.
 
 \noindent
-In the exterior algebra calculations, complementary decomposable subspaces determine the secant and joint-annihilator questions. Lemma~\ref{lemma-lem-complementary-secants} keeps the obstruction to descending a decomposition over the ground field. The endpoint terms in Lemma~\ref{lemma-lem-mixed-quadratic-joint-annihilator} require separate treatment in exterior degree zero, when the two putative summands coincide.
+In the exterior algebra calculations, complementary decomposable subspaces determine the secant and joint-annihilator questions. Lemma~\ref{lemma-lem-complementary-secants} keeps the obstruction to descending a decomposition over the ground field. The endpoint terms in Lemma~\ref{algebra-additions-lemma-lem-mixed-quadratic-joint-annihilator} require separate treatment in exterior degree zero, when the two putative summands coincide.
+
+\noindent
+Coherence is tested sharply at the closed point of Proposition~\ref{proposition-research-sa17-noncoherent-positive-boundary}. The example is a characteristic-zero normal local domain, constructed as a filtered union in a two-variable function field over a mixed-characteristic discrete valuation ring. Its maximal ideal is principal and its K-group of finite projectives is \ensuremath{\mathbf{Z}}. Its relation modules can nevertheless fail to be finitely generated. Finite presentation of the relation modules is the coherence test in the Stacks project, Section 01BU.
+
+\section{Coherent modules}
+\label{section-beside-01bu}
+
+\noindent
+This section stands beside Section~\ref{modules-section-coherent} of the Stacks project.
+
+\begin{proposition}[A noncoherent normal local ring with polynomial induction ring]
+\label{proposition-research-sa17-noncoherent-positive-boundary}
+For a commutative ring \(k\) and a finite group \(G\), \(R_k(G)\) denotes the Grothendieck group of finite projective \(k\)-modules with \(G\)-action, with relations from equivariant short exact sequences that split as \(k\)-module sequences. The induction ring is \(R_k(\mathfrak S_*)=\bigoplus_{n\geq0}R_k(\mathfrak S_n)\), with multiplication induced from \(\mathfrak S_m\times\mathfrak S_n\) to \(\mathfrak S_{m+n}\); the polynomial comparison \(\vartheta_k:\mathbb Z[h_1,h_2,\ldots]\to R_k(\mathfrak S_*)\) sends \(h_n\) to the trivial rank-one representation in degree \(n\).
+
+Let \(A\) be any mixed-characteristic discrete valuation ring,
+with uniformizer \(\pi\), residue field \(\kappa\) of characteristic
+\(p>0\), and fraction field \(K\).
+Let \(x,y\) be algebraically independent over \(K\). In \(K(x,y)\) put
+\[P_n=\pi/x^n,\qquad Y_n=y/x^n,\qquad
+ R_n=A[x,P_n,Y_n]_{(x,P_n,Y_n)}\quad(n\geq0),
+ \qquad S=\bigcup_{n\geq0}R_n.                     \qquad(\text{1})\]
+Here \(P_0=\pi\), so
+\(R_0=A[x,y]_{(\pi,x,y)}\).
+Then \(S\) is a characteristic-zero normal local domain with
+maximal ideal \(xS\), residue field \(\kappa\), and
+\(K_0(S)=\mathbb Z\). The map \(\vartheta_S\) is an isomorphism
+in every degree, although \(S\) is not coherent and is not
+a valuation domain. In particular its localization at its
+positive-residue-characteristic closed point is not
+regular coherent.
+
+Thus regular coherence at all positive-residue-characteristic
+points cannot be a necessary condition for the intrinsic
+all-ring C.1 criterion. This statement does not decide
+necessity of modular regularity within the class of coherent
+rings. Its positive comparison assertion is an application
+of the already proved filtered-colimit theorem, not a new
+family beyond that theorem.
+\end{proposition}
+
+\begin{proof}
+At each stage X\ensuremath{^{n}}P=\ensuremath{\pi} cuts the regular four-dimensional local ring by an element with nonzero linear part \ensuremath{-}\ensuremath{\pi}; the result is a regular normal local domain. In the local union the transition replaces P,Y by their multiples of x, so the maximal ideal is xS. Integrality descends to one normal finite stage. On each R\ensuremath{_{n}}, P\ensuremath{_{n}} is prime and does not divide Y\ensuremath{_{n}}, giving \ensuremath{\pi}S\ensuremath{\cap}yS=\ensuremath{\bigcup}(\ensuremath{\pi}y/x\ensuremath{^{n}})R\ensuremath{_{n}}. This nonzero ideal equals its x-multiple, so is not finitely generated by Nakayama. Neither \ensuremath{\pi}/y nor its inverse is in any stage. Finite projectives over S are free; all symmetric-group actions, maps and split underlying exact relations descend along the filtered system, even with nonflat transitions. Thus the positive stage comparison passes to S.
+\end{proof}
+
+\noindent\textit{Source.} From ``Research on Grothendieck’s Descentes, cotes 126–133''. Check in the integration: independent re-proof.
 
 \section{Locally free sheaves}
 \label{section-beside-01c5}
@@ -44,7 +89,192 @@ Let X be a scheme, L an invertible sheaf, and E a rank-n vector bundle with mono
 For each k-element vertex set, expand by permutations of those vertices. A term is present precisely when every selected edge is present. In a diagonal change of frame the factor from each edge equals the unit at its target divided by the unit at its source, so all these factors cancel in a cycle. A permutation of the frame permutes the vertex sets and conjugates their permutations, preserving signs. A change in the frame of L contributes its kth power. Thus the expressions glue. Sending \ensuremath{\tau} to zero commutes with signed sums and products, so gives the ordinary coefficient. Taking presence instead sends addition to logical disjunction and multiplication to conjunction, proving the fibre criteria even for present zero terms. All steps commute with pullback.
 \end{proof}
 
-\noindent\textit{Source.} Sharpens a result of ``Effective and ineffective lifts of Mulmuley's rank-three algebra, after Forsberg'', Paper 5, Support geometry, Proposition “Matrix Higgs data”, prop:matrix-higgs-support, and preceding definition of Spl. Check in the integration pass: independent re-proof.
+\noindent\textit{Source.} From ``Effective and ineffective lifts of Mulmuley's rank-three algebra, after Forsberg'', Paper 5, Support geometry, Proposition “Matrix Higgs data”, prop:matrix-higgs-support, and preceding definition of Spl. Check in the integration: targeted proof check.
+
+\begin{proposition}[A hyperbolic double when two is invertible]
+\label{proposition-hexagon-series-ii-motives-2-199}
+Let (M,q) be a nonsingular quadratic vector bundle on a scheme with 2 invertible and put b(x,y)=(q(x+y)\ensuremath{-}q(x)\ensuremath{-}q(y))/2. The quadratic double (M,q)\ensuremath{\perp}(M,\ensuremath{-}q) is isometric to the evaluation form on M\ensuremath{\oplus}M\ensuremath{\vee}, compatibly with any group action preserving q.
+\end{proposition}
+
+\begin{proof}
+Use the map (x,y)\ensuremath{\mapsto}((x+y)/2,2b(x\ensuremath{-}y,\ensuremath{-})). It is invertible because half-sum and difference are invertible changes of variables and b identifies M with M\ensuremath{\vee}. Evaluation gives b(x\ensuremath{-}y,x+y)=q(x)\ensuremath{-}q(y). The formula is functorial in isometries and agrees on restrictions to opens.
+\end{proof}
+
+\noindent\textit{Source.} Stated in Hyman Bass, \emph{Lectures on Topics in Algebraic K-Theory} (1967), Chapter V, \S{}2, Lemma 2.2, hyperbolicity of the double. From ``The Climb to the Motives, expanded Book II working return''. Check in the integration: independent re-proof.
+
+\begin{proposition}[A quadratic Lagrangian gives a hyperbolic form on an affine scheme]
+\label{proposition-hexagon-series-ii-motives-2-233}
+For any commutative ring R let (M,q) be a nonsingular quadratic module on a finite projective module, with a Lagrangian summand L. Then (M,q) is isometric to the hyperbolic quadratic module on L\ensuremath{\oplus}L\ensuremath{\vee}, including in residue characteristic two.
+\end{proposition}
+
+\begin{proof}
+Split the exact sequence L\ensuremath{\to}M\ensuremath{\to}L\ensuremath{\vee} by projectivity. In the resulting coordinates q(l,\ensuremath{\varphi})=\ensuremath{\varphi}(l)+q\ensuremath{_{0}}(\ensuremath{\varphi}). The remaining quadratic polynomial q\ensuremath{_{0}} on L\ensuremath{\vee} lies in Sym\ensuremath{^{2}}L and lifts to L\ensuremath{\otimes}L. The lift corresponds to a map t:L\ensuremath{\vee}\ensuremath{\to}L satisfying \ensuremath{\varphi}(t\ensuremath{\varphi})=q\ensuremath{_{0}}(\ensuremath{\varphi}). The graph \ensuremath{\varphi}\ensuremath{\mapsto}(\ensuremath{-}t\ensuremath{\varphi},\ensuremath{\varphi}) is an isotropic complement. Its pairing with L is evaluation, giving the asserted hyperbolic form.
+\end{proof}
+
+\noindent\textit{Source.} Stated in Hyman Bass, \emph{Lectures on Topics in Algebraic K-Theory} (1967), Chapter V, \S{}2, Lemma 2.1, a Lagrangian direct summand characterizes H(L). From ``The Climb to the Motives, expanded Book II working return''. Check in the integration: independent re-proof.
+
+\begin{example}[A quadratic double that is not equivariantly hyperbolic over F\ensuremath{_{2}}]
+\label{example-hexagon-series-ii-motives-2-264}
+Let C\ensuremath{_{2}} swap coordinates on J=F\ensuremath{_{2}}\ensuremath{^{2}} with invariant form q(x,y)=xy. The double (J,q)\ensuremath{\perp}(J,\ensuremath{-}q) is hyperbolic on forgetting the action, but is not isometric as a C\ensuremath{_{2}}-quadratic module to H(E) for any representation E.
+\end{example}
+
+\noindent
+\textit{Argument.} Each original copy is an ordinary hyperbolic plane. An equivariant isometry would yield E\ensuremath{\oplus}E\ensuremath{\vee}\ensuremath{\cong}J\ensuremath{\oplus}J with dim E=2. Since (g\ensuremath{-}1)\ensuremath{^{2}}=0, E is the indecomposable block J or is trivial. Its double can only have the two required blocks in the first case. The fixed vectors in H(J) have evaluation 2ab=0. The fixed vectors in the given double instead have values a\ensuremath{^{2}}+b\ensuremath{^{2}} and include a vector of value one. An equivariant isometry would preserve these restrictions.
+
+\noindent\textit{Source.} From ``The Climb to the Motives, expanded Book II working return''. Check in the integration: independent re-proof.
+
+\begin{proposition}[Exterior powers preserve the metabolic relation in Grothendieck–Witt groups]
+\label{proposition-hexagon-series-ii-motives-2-468}
+For a nonsingular symmetric bundle (M,b) with Lagrangian subbundle L on a scheme with 2 invertible, {[}\ensuremath{\wedge}\ensuremath{^{n}}(M,b){]}={[}\ensuremath{\wedge}\ensuremath{^{n}}H(L){]} in the usual Grothendieck--Witt group. Determinant exterior powers consequently define pre-\ensuremath{\lambda} operations on that group.
+\end{proposition}
+
+\begin{proof}
+Filter \ensuremath{\wedge}\ensuremath{^{n}}M by F\ensuremath{^{i}}, the images of wedges with at least i factors from L. The quotients are \ensuremath{\wedge}\ensuremath{^{i}}L\ensuremath{\otimes}\ensuremath{\wedge}\ensuremath{^{n-i}}L\ensuremath{\vee}. Local hyperbolic splitting and the determinant pairing give (F\ensuremath{^{i}})\ensuremath{\perp}=F\ensuremath{^{n+1-i}}. For n=2k\ensuremath{-}1 the subbundle F\ensuremath{^{k}} is Lagrangian. For n=2k apply sub-Lagrangian reduction at F\ensuremath{^{k+1}}. It leaves the hyperbolic term on F\ensuremath{^{k+1}} and the middle form on F\ensuremath{^{k}}/F\ensuremath{^{k+1}}. The first term in either case depends only on the K\ensuremath{_{0}}-class of the filtered subbundle. The middle pairing uses the two evaluation pairings with factor (\ensuremath{-}1)\^{}k from interchanging two blocks of size k. All terms thus agree with H(L). The orthogonal-sum exterior decomposition supplies the pre-\ensuremath{\lambda} addition law.
+\end{proof}
+
+\noindent\textit{Source.} Stated in Marcus Zibrowius, \emph{The \ensuremath{\gamma}-filtration on the Witt ring of a scheme} (2014 preprint, 2018 journal), \S{}2.2 including the exterior-power filtration on a metabolic symmetric bundle; 2014 preprint. From ``The Climb to the Motives, expanded Book II working return''. Check in the integration: independent re-proof.
+
+\begin{example}[The determinant exterior power fails on a Witt quotient]
+\label{example-hexagon-series-ii-motives-2-979}
+The ordinary exterior-square operation on symmetric bundles over C has no descent to the Witt quotient W(C).
+\end{example}
+
+\noindent
+\textit{Argument.} The complex hyperbolic plane is isometric to \ensuremath{\langle}1,\ensuremath{-}1\ensuremath{\rangle}. Its top exterior form has coefficient \ensuremath{-}1, which is a square over C, giving the rank-one form. Complex symmetric forms are classified by rank, so GW(C)=Z and W(C)=Z/2. The zero bundle and the hyperbolic plane have identical Witt classes, but their exterior squares have parity zero and one.
+
+\noindent\textit{Source.} From ``The Climb to the Motives, expanded Book II working return''. Check in the integration: independent re-proof.
+
+\begin{proposition}[Tensor powers expressed by integral symmetric functions in equivariant K\ensuremath{_{0}}]
+\label{proposition-hexagon-series-ii-motives-2-621}
+Let X be a commutatively locally ringed topos with quasi-compact terminal object, and use bounded-rank finite locally free modules. Write K\_n for their exact Grothendieck group with S\_n-action, \ensuremath{\rho}\_n for its trivial line and * for induction product. For \ensuremath{\xi}\ensuremath{\in}K\ensuremath{_{0}}(X), its total tensor power in degree n equals \ensuremath{\Sigma}\_{\ensuremath{\lambda}\ensuremath{\vdash}n} M\_\ensuremath{\lambda}(\ensuremath{\lambda}\ensuremath{^{1}}\ensuremath{\xi},\ensuremath{\lambda}\ensuremath{^{2}}\ensuremath{\xi},\ensuremath{\ldots}) (\ensuremath{\rho}\_{\ensuremath{\lambda}\ensuremath{_{1}}}*\ensuremath{\cdots}*\ensuremath{\rho}\_{\ensuremath{\lambda}\ensuremath{_{m}}}), where M\_\ensuremath{\lambda} expresses the monomial symmetric function m\_\ensuremath{\lambda} in the elementary ones. In degree two, without quasi-compactness, it is \ensuremath{\lambda}\ensuremath{^{2}}\ensuremath{\xi} \ensuremath{\rho}\ensuremath{_{1}}\ensuremath{^{2}}+(\ensuremath{\xi}\ensuremath{^{2}}\ensuremath{-}2\ensuremath{\lambda}\ensuremath{^{2}}\ensuremath{\xi})\ensuremath{\rho}\ensuremath{_{2}}.
+\end{proposition}
+
+\begin{proof}
+Using successive projective bundles, pull a bundle to a flag bundle where it has a filtration by lines. SGA 6's projective bundle formula makes pullback injective also in the equivariant Grothendieck group, by applying it in the topos of S\_n-objects with trivial action on the base. Tensor filtrations reduce to a sum of lines, and the words in its tensor power are S\_n-orbits. A fixed word with multiplicities \ensuremath{\lambda}\_j has stabilizer the Young subgroup \ensuremath{\prod}S\_{\ensuremath{\lambda}\_j}. Summing monomials of its multidegree yields m\_\ensuremath{\lambda}. The integral elementary-symmetric expression gives the asserted polynomial. Both total series multiply under addition, so the formula extends to virtual differences by inversion. In degree two, \ensuremath{\wedge}\ensuremath{^{2}}E\ensuremath{\otimes}sign\ensuremath{\to}E\ensuremath{\otimes}E\ensuremath{\to}Sym\ensuremath{^{2}}E is exact, and the sign class equals \ensuremath{\rho}\ensuremath{_{1}}\ensuremath{^{2}}\ensuremath{-}\ensuremath{\rho}\ensuremath{_{2}} by the integral augmentation sequence. Substituting {[}Sym\ensuremath{^{2}}E{]}={[}E{]}\ensuremath{^{2}}\ensuremath{-}{[}\ensuremath{\wedge}\ensuremath{^{2}}E{]} gives the formula without flags.
+\end{proof}
+
+\noindent\textit{Source.} From ``The Climb to the Motives, expanded Book II working return''. Check in the integration: independent re-proof.
+
+\begin{proposition}[Characteristic-zero schemes]
+\label{proposition-vol-iii-b-crystals-prop-sl-charzero-schemes}
+If \(S\) is a scheme over a characteristic-zero field \(K\), exterior powers make \(WG_{\mathrm{sp}}(S)\) a special \(\lambda\)-ring.
+
+For a scheme \(S\), \(WG_{\rm sp}(S)\) is the group completion of isometry classes of finite locally free bundles with nondegenerate symmetric bilinear forms, with orthogonal-sum relations only. Multiplication is tensor product and \(\lambda^i\) is the actual exterior power with its determinant pairing, extended to virtual classes by \(\lambda_t(x-y)=\lambda_t(x)/\lambda_t(y)\). Special means that the universal product and iterated-exterior-power identities for a special \(\lambda\)-ring hold. For a group scheme \(G/k\), \(WG_{\rm sp}(BG)\) is the same split group of finite projective \(G\)-representations with invariant forms. Here \(O_{m,k}\) denotes the split orthogonal group of rank \(m\); \(GW(k)\) denotes the exact Grothendieck--Witt group of nondegenerate symmetric forms on finite projective \(k\)-modules, not the quotient Witt group.
+\end{proposition}
+
+\begin{proof}
+Let finitely many symmetric bundles on \(S\) be fixed. First suppose their ranks are constant, and take the product \(T\) of their orthogonal frame torsors. It is a torsor under a finite product \(\Gamma\) of split orthogonal groups over \(K\), and association gives a tensor functor from finite-dimensional algebraic \(\Gamma\)-representations over \(K\) to bundles on \(S\). On symmetric objects it preserves isometries, orthogonal sums, tensor products and exterior powers. It therefore gives a homomorphism
+\[WG_{\mathrm{sp}}(B\Gamma)\ensuremath{\mathrm{longrightarrowWG}}_{\mathrm{sp}}(S)\]
+of split pre-\(\lambda\)-rings, with every specified symmetric bundle in its image.
+
+The finite-dimensional representation category of \(\Gamma\) is semisimple by the characteristic-zero complete reducibility theorem used in Rational coefficients. When the two groups coincide identifies its split symmetric group with its exact Grothendieck--Witt group. The latter is special by Zibrowius, Theorem~3.6 Zibrowius. Choose the finite list of bundles to contain actual representatives of all positive and negative terms of the virtual classes under consideration. The product and iterated-exterior identities then transfer from their preimages in this special ring. The use of orthogonal frame torsors is Grothendieck's proposed mechanism; the exact-group construction is Zibrowius's Corollary~2.13 and Proposition~2.15 ZibrowiusGamma, and its integral application is Fasel--Haution's Corollary~4.2.3 FaselHaution. Semisimplicity is the additional step allowing transfer of stable isometries in the split group here.
+
+For variable ranks, decompose \(S\) into the open-and-closed strata of the finite tuple of rank functions. There may be infinitely many strata if \(S\) is not quasi-compact. On each stratum the preceding argument proves the required group-completion equality. Such an equality means that two actual orthogonal sums become isometric after adding one symmetric bundle. Choose such a stabilizing bundle on each stratum. Their disjoint union is a finite locally free bundle on \(S\), with finite rank in a neighbourhood of every point, and the isometries glue over the disjoint strata. This proves the equality in \(WG_{\mathrm{sp}}(S)\) itself. No global bound on rank, or splitting of bundle extensions on \(S\), is required.
+
+Over characteristic zero the representation categories of the product orthogonal groups and each individual orthogonal group are semisimple, so metabolic relations already follow from split isometry decomposition. Zibrowius supplies the special identities for the universal orthogonal representations. Pulling these polynomial identities back on the orthogonal frame torsors of the given bundles, and handling nonconstant ranks on their open-and-closed rank loci, proves the identities on every scheme over the field.
+\end{proof}
+
+\noindent\textit{Source.} From ``Grothendieck’s lambda-ring question for symmetric bundles and orthogonal representations''. Check in the integration: targeted proof check.
+
+\begin{lemma}[Split classes under a proper torsor]
+\label{lemma-vol-iii-b-crystals-lem-sl-proper-torsor}
+Let \(k\) be algebraically closed, let \(G\) be a finite constant group, and let \(f:Y\to X\) be a \(G\)-torsor with \(Y\) and \(X\) smooth projective connected curves over \(k\). Association induces an injective homomorphism
+\[K_0^{\oplus}(\operatorname{Rep}_kG)
+   \longrightarrow K_0^{\oplus}(\operatorname{Vect}(X)),\]
+where both groups impose direct-sum relations only. The associated-bundle functor also preserves tensor products, symmetric forms, and exterior powers. The associated bundle of \(V\) is \(Y\times^G V\), obtained by descending the trivial bundle on \(Y\) with its diagonal \(G\)-action.
+\end{lemma}
+
+\begin{proof}
+Because \(Y\) is proper, geometrically reduced and geometrically connected,
+\(H^0(Y,\mathcal O_Y)=k\) Stacks (Tag~0BUG). Descent for morphisms of the trivialized associated bundles gives
+\begin{align*}
+ \mathop{\mathrm{Hom}}_X(Y\times^GV,Y\times^GW)
+ &=\bigl(H^0(Y,\mathcal O_Y)\otimes_k\mathop{\mathrm{Hom}}_k(V,W)\bigr)^G\\
+ &=\mathop{\mathrm{Hom}}_G(V,W).
+\end{align*}
+Thus the associated-bundle functor is fully faithful.
+
+We need more than full faithfulness to pass to split groups. Atiyah's Krull--Schmidt theorem for vector bundles on a connected complete algebraic variety applies to \(X\) Atiyah (Theorem~3, p.~315). The pertinent finiteness is that Hom spaces are global sections of coherent Hom bundles on a proper scheme and are finite-dimensional Stacks (Tag~02O6); idempotents split because their images and kernels are locally free.
+
+Full faithfulness preserves endomorphism algebras, so an indecomposable representation has indecomposable associated bundle: its local endomorphism algebra remains local. Distinct indecomposable representations have nonisomorphic associated bundles, again by full faithfulness. The split groups in the lemma are free abelian on their respective indecomposable isomorphism classes, by Krull--Schmidt uniqueness. The induced map sends distinct basis elements to distinct basis elements, and is therefore injective. This also rules out cancellation against additional bundles outside the image of association.
+
+The tensor, duality and exterior identifications can all be checked on the torsor, where the bundles are trivialized and the operations are those on the underlying representations. Faithfully flat descent gives the claimed identifications on \(X\).
+\end{proof}
+
+\noindent\textit{Source.} From ``Grothendieck’s lambda-ring question for symmetric bundles and orthogonal representations''. Check in the integration: targeted proof check.
+
+\begin{proposition}[A projective curve in every odd characteristic]
+\label{proposition-vol-iii-b-crystals-prop-sl-curve}
+For every algebraically closed field \(k\) of characteristic \(p>2\), there is a smooth projective connected curve \(X/k\) and two nondegenerate symmetric bundles whose \(p\)-th Adams multiplicativity defect is nonzero in \(WG_{\mathrm{sp}}(X)\).
+
+For a scheme \(S\), \(WG_{\rm sp}(S)\) is the group completion of isometry classes of finite locally free bundles with nondegenerate symmetric bilinear forms, with orthogonal-sum relations only. Multiplication is tensor product and \(\lambda^i\) is the actual exterior power with its determinant pairing, extended to virtual classes by \(\lambda_t(x-y)=\lambda_t(x)/\lambda_t(y)\). Special means that the universal product and iterated-exterior-power identities for a special \(\lambda\)-ring hold. For a group scheme \(G/k\), \(WG_{\rm sp}(BG)\) is the same split group of finite projective \(G\)-representations with invariant forms. Here \(O_{m,k}\) denotes the split orthogonal group of rank \(m\); \(GW(k)\) denotes the exact Grothendieck--Witt group of nondegenerate symmetric forms on finite projective \(k\)-modules, not the quotient Witt group. The Adams operation \(\psi^a\) is defined by the Newton identities for the exterior operations, and \(D(A,B)=\psi^p(A)\psi^p(B)-\psi^p(A\otimes B)\) is its multiplicativity defect. The notation \(H(V)\) means \(V\oplus V^\vee\) with pairing \(((v,f),(w,g))\mapsto f(w)+g(v)\).
+\end{proposition}
+
+\begin{proof}
+Waterhouse's Theorem~4.1(1), applied with \(q=p\) and Frobenius trace \(1\), gives an elliptic curve \(Y_0/\mathbf F_p\) with
+\[\#Y_0(\mathbf F_p)=p+1-1=p\]
+Waterhouse (p.~536). The hypotheses include every odd prime, including \(p=3\): the trace is prime to \(p\) and lies in the Hasse interval. Its rational points form a cyclic subgroup of order \(p\), acting freely by translations. They define a constant finite étale subgroup scheme \(C_p\).
+
+After extension to \(k\), let \(Y=(Y_0)_k\) and form \(X=Y/C_p\). A free action of a finite locally free group on a projective scheme has a scheme quotient and makes the quotient map an fppf torsor Stacks (Tag~07S7). Here the group is constant and étale, so the torsor is finite étale, even though its order is the characteristic. The quotient is a smooth proper connected curve by descent and surjectivity. It is projective because a proper smooth curve over a field is projective Stacks (Tag~0A26).
+
+Apply Split classes under a proper torsor to \(Y\to X\). The symmetric cyclic representations \(A=H(V_2)\) and \(B=V_p\) of A symmetric cyclic witness give symmetric associated bundles. Their Adams defect, after forgetting forms, is the image of
+\[4p(V_p-V_{p-1}-V_1).\]
+This is nonzero in the split representation group and remains nonzero in the split vector-bundle group by the injectivity in Split classes under a proper torsor. Hence the defect of symmetric bundles is nonzero in \(WG_{\mathrm{sp}}(X)\). The proposition follows, and together with Characteristic-zero schemes proves The geometric question.
+\end{proof}
+
+\noindent\textit{Source.} From ``Grothendieck’s lambda-ring question for symmetric bundles and orthogonal representations''. Check in the integration: targeted proof check.
+
+\begin{proposition}[An explicit Legendre-family construction]
+\label{proposition-vol-iii-b-crystals-prop-sl-legendre}
+Let \(k\) be algebraically closed of characteristic \(p>2\) and set \(n=(p-1)/2\). Choose \(a\notin\{0,1\}\) with
+\[A_p(a)=(-1)^n\sum_{i=0}^n\binom ni^2a^i\ne0,\]
+which is possible because this is a nonzero polynomial. Put \(E_a:y^2=x(x-1)(x-a)\). Its Verschiebung \(V:E_a^{(p)}\to E_a\) is a connected finite étale \(C_p\)-torsor. Associate the two symmetric representations \(H(V_2)\) and \(H(V_p)\), where \(V_j=k[t]/(t^j)\) and a generator of \(C_p\) acts by \(1+t\). Their \(p\)-th Adams multiplicativity defect is nonzero in \(WG_{\rm sp}(E_a)\); hence this split symmetric-bundle ring is not special. This gives an example in every odd characteristic without the finite-field isogeny classification.
+
+For a scheme \(S\), \(WG_{\rm sp}(S)\) is the group completion of isometry classes of finite locally free bundles with nondegenerate symmetric bilinear forms, with orthogonal-sum relations only. Multiplication is tensor product and \(\lambda^i\) is the actual exterior power with its determinant pairing, extended to virtual classes by \(\lambda_t(x-y)=\lambda_t(x)/\lambda_t(y)\). Special means that the universal product and iterated-exterior-power identities for a special \(\lambda\)-ring hold. For a group scheme \(G/k\), \(WG_{\rm sp}(BG)\) is the same split group of finite projective \(G\)-representations with invariant forms. Here \(O_{m,k}\) denotes the split orthogonal group of rank \(m\); \(GW(k)\) denotes the exact Grothendieck--Witt group of nondegenerate symmetric forms on finite projective \(k\)-modules, not the quotient Witt group. The Adams operation \(\psi^a\) is defined by the Newton identities for the exterior operations, and \(D(A,B)=\psi^p(A)\psi^p(B)-\psi^p(A\otimes B)\) is its multiplicativity defect. The notation \(H(V)\) means \(V\oplus V^\vee\) with pairing \(((v,f),(w,g))\mapsto f(w)+g(v)\).
+\end{proposition}
+
+\begin{proof}
+Let \(k\) be algebraically closed of characteristic \(p>2\), and put \(n=(p-1)/2\). For \(a\ne0,1\) the Legendre equation
+\[E_a:\quad y^2=f(x)=x(x-1)(x-a)\]
+defines a smooth projective elliptic curve. The coefficient of \(x^{p-1}\) in \(f(x)^n\) is
+\begin{equation}
+ A_p(a)=(-1)^n\sum_{i=0}^n\binom ni^2a^i.
+\end{equation}
+Indeed, after removing \(x^n\), it is the coefficient of \(x^n\) in \((x-1)^n(x-a)^n\), and the binomial expansion gives the sl hasse construction. Its constant coefficient is \((-1)^n\), so this is a nonzero polynomial. The algebraically closed field \(k\) is infinite; choose \(a\) outside its finite zero set and outside \(\{0,1\}\).
+
+For clarity, the differential calculation giving the Hasse invariant is as follows. For \(\omega=dx/y\), the identity \(y^{p-1}=f^n\) gives
+\[\omega=(1/y)^p f^n dx.\]
+The Cartier operator on \(k(x)\) selects exponents congruent to \(p-1\) modulo \(p\). Since \(\deg f^n=3(p-1)/2<2p-1\), only the coefficient of \(x^{p-1}\) contributes. Its semilinearity therefore gives
+\[C(\omega)=A_p(a)^{1/p}\omega\ne0.\]
+The Cartier criterion and the separability of Verschiebung for an ordinary elliptic curve are the classical inputs in Voloch's discussion of the Hasse invariant Voloch (p.~248 and Lemma~1.1). The nonzero Hasse invariant \(A_p(a)\) has a \((p-1)\)-st root in the algebraically closed field, so the normalization hypothesis in that reference imposes no restriction here.
+
+It follows that \(E_a\) is ordinary and that its Verschiebung
+\[V:E_a^{(p)}\longrightarrow E_a\]
+is a separable isogeny of degree \(p\). Here \(E_a^{(p)}\) is the Frobenius twist, obtained by base change along the field automorphism \(c\mapsto c^p\); Verschiebung is dual to the relative Frobenius \(E_a\to E_a^{(p)}\). A separable isogeny is étale, since translations transport its nonzero differential to every point. Its kernel over \(k\) is the constant group \(C_p\), so this is a connected finite étale \(C_p\)-torsor of smooth projective curves. In characteristic three, the polynomial in the sl hasse construction is \(-(1+a)\), so the same construction applies.
+
+Apply Split classes under a proper torsor to this torsor. Associate the symmetric representations \(H(V_2)\) and \(H(V_p)\). By Two Adams values suffice, their defect has forgetful image
+\[8p\bigl([\mathcal E(V_p)]-[\mathcal E(V_{p-1})]-[\mathcal O_{E_a}]\bigr),\]
+where \(\mathcal E\) denotes association to the torsor. The split-group injection of Split classes under a proper torsor makes the image nonzero. Thus \(WG_{\mathrm{sp}}(E_a)\) is not special, completing this second geometric proof.
+\end{proof}
+
+\noindent\textit{Source.} From ``Grothendieck’s lambda-ring question for symmetric bundles and orthogonal representations''. Check in the integration: targeted proof check.
+
+\begin{proposition}[Strictly nondegenerate quadratic forms]
+\label{proposition-vol-iii-b-crystals-prop-sl-char-two}
+In characteristic two, exterior powers on the underlying modules of strictly nondegenerate quadratic forms cannot define a pre-\(\lambda\) structure on the group completion of isometry classes under orthogonal sum. The rule prescribing the product of quadratic values on pure tensors also fails to define a functorial quadratic tensor product, already over \(\mathbf F_2\). Strictly nondegenerate means that the polar bilinear form of the quadratic form is nondegenerate; functoriality includes invariance under isometries of each tensor factor.
+\end{proposition}
+
+\begin{proof}
+The polar form of a quadratic form in characteristic two is alternating. Strict nondegeneracy therefore forces even dimension. A hyperbolic quadratic plane is strictly nondegenerate, whereas its second exterior power has dimension one. Every virtual class of strictly nondegenerate quadratic forms has even rank, so it cannot supply this required exterior-square class. Restriction to a characteristic-two fibre gives the same obstruction over any base with such a fibre.
+
+For the tensor assertion take the hyperbolic plane \(H=\mathbf F_2^2\) with \(q(x,y)=xy\). Write the coordinates of \(H\otimes H\) as a two-by-two matrix with entries \(a,b,c,d\). A quadratic form on this tensor square has ten coefficients. The desired values on pure tensors force all four square coefficients and the coefficients of \(ab,ac,bd,cd\) to be zero: set one of the two factors equal to a coordinate vector and vary the other factor. Thus only the coefficients of \(ad\) and \(bc\) can remain. Evaluating at the pure tensor whose four entries are all one shows that these two coefficients have sum one.
+
+Interchanging the two coordinates of the first factor preserves \(q\) on \(H\) and interchanges the monomials \(ad\) and \(bc\). Functoriality under this isometry would require their coefficients to be equal. Their sum would then be zero in \(\mathbf F_2\), a contradiction. This proves the second assertion.
+
+The polar form in characteristic two is alternating, but the exterior square of a nonsingular plane is a line, precluding a strictly nonsingular quadratic form there. On H\ensuremath{\otimes}H for H=(F\ensuremath{_{2}}\ensuremath{^{2}},xy), required pure tensor values leave only coefficients of ad and bc, with their sum one. The isometry interchanging the coordinates of the first H forces those coefficients equal. These tests specialize from any characteristic-two fibre and match the printed distinction between quadratic and symmetric bilinear forms.
+\end{proof}
+
+\noindent\textit{Source.} From ``Grothendieck’s lambda-ring question for symmetric bundles and orthogonal representations''. Check in the integration: targeted proof check.
 
 \section{Symmetric and exterior powers}
 \label{section-beside-01cf}
@@ -107,37 +337,7 @@ This is impossible. A one-term expression is already excluded by
 the injectivity of multiplication by \(z\) on \(V\).In the terminology of Galgano, Lemma 4.2.2 and Theorem 4.2.3, the projective point is in the distance-\(m\) secant orbit of \(\mathrm{Gr}(m,2m)\). The rational conclusion is descent for its unique unordered decomposition. Galgano and Staffolani, \S{}4, Lemma 4.0.2 and Theorem 4.0.3, give the earlier joint proof in the same notation.
 \end{proof}
 
-\noindent\textit{Source.} Stated in Vincenzo Galgano and Reynaldo Staffolani, \emph{Identifiability and singular locus of secant varieties to Grassmannians} (2022 preprint), \S{}4, Lemma 4.0.2 and Theorem 4.0.3, dense secant orbit and all distances at least three. Check in the integration pass: used and rechecked in this run.
-
-\begin{lemma}[Joint annihilator of the mixed exterior products]
-\label{lemma-lem-mixed-quadratic-joint-annihilator}
-For positive \(g\), let \(H=H_1\oplus H_2\) with \(\dim H_1=\dim H_2=g\). Then
-\[\{\eta\in\textstyle\bigwedge^g H:
-       (u\wedge v)\wedge\eta=0
-       \text{ for all }u\in H_1,\ v\in H_2\}
- =\bigwedge^gH_1\oplus\bigwedge^gH_2.\] At \(g=0\) the identity holds with the sum of the two coincident endpoint subspaces in place of the internal direct sum.
-\end{lemma}
-
-\begin{proof}
-Decompose \(\eta\) into bidegrees \((p,g-p)\) for \(H_1,H_2\).
-Multiplication by a mixed quadratic increases each bidegree by
-one, so the conditions hold separately on every component.
-For a vector space \(V\) of dimension \(g\) and \(p<g\), the map
-\[\bigwedge^p V\longrightarrow
- \operatorname{Hom}(V,\bigwedge^{p+1}V),
- \quad z\longmapsto(v\longmapsto v\wedge z)\]
-is injective. For example, a nonzero basis coefficient of \(z\)
-can be detected by wedging with a basis vector missing from
-that coefficient. For \(0<p<g\), the tensor product of the two
-injective maps, in degrees \(p\) and \(g-p\), is injective.
-Therefore the corresponding component of \(\eta\) vanishes.
-The two endpoint components are killed by every mixed quadratic,
-which proves the assertion.When \(g=0\) both endpoint labels refer to \(\bigwedge^0(0)=k\), and their sum is this one subspace.
-\end{proof}
-
-\noindent\textit{Corrected} (integration pass, 5 December 2026). As first written, the statement was false. At g=0 the left side has dimension one and the external direct sum has dimension two. For positive-dimensional geometric applications the proof goes through. Corrected unrestricted statement: the statement above
-
-\noindent\textit{Source.} Check in the integration pass: independent re-proof.
+\noindent\textit{Source.} Stated in Vincenzo Galgano and Reynaldo Staffolani, \emph{Identifiability and singular locus of secant varieties to Grassmannians} (2022 preprint), \S{}4, Lemma 4.0.2 and Theorem 4.0.3, dense secant orbit and all distances at least three. From ``Obstructions to cycle constructions and criteria for Mumford’s exceptional classes''. Check in the integration: used and rechecked in this run.
 
 \begin{lemma}[The characteristic-two Coble cubic of a four-parameter Cartan family]
 \label{lemma-lem-de-a3-theta-pfaffian}
@@ -217,7 +417,7 @@ Its six-term determinant is
 Dividing the principal Pfaffian by \(x_0\) proves the coefficient of
 \(P_\infty\). Linear changes of the index coordinates permute the four
 directions, proving every coefficient in
-[eq:DE-A3-pfaffian-cubic]. The adjugate formula is the usual
+the cubic formula q\ensuremath{\alpha}=(\ensuremath{\prod}\ensuremath{_{i}}\ensuremath{\alpha}\ensuremath{_{i}})P*+\ensuremath{\sum}\ensuremath{_{i}}\ensuremath{\alpha}\ensuremath{_{i}}(\ensuremath{\sum}\ensuremath{_{j}}\ensuremath{\neq}\ensuremath{_{i}}\ensuremath{\alpha}\ensuremath{_{j}}\ensuremath{^{3}})P\ensuremath{_{i}}. The adjugate formula is the usual
 odd alternating identity \(\operatorname{adj}M=vv^t\), also a polynomial
 identity, so it holds at every specialization.
 
@@ -260,14 +460,96 @@ directions. Thus the normalized three-direction form is equivalent
 to the one-direction form. Its three orthogonal projectors transport
 back to those asserted in the lemma. The displayed self-adjointness
 identity is immediate from orthogonality of the three summands.The characteristic exclusion in Gruson--Sam, \S{}3.2, prevents a direct appeal to their Cartan-family result. In characteristic two their integral coordinate expressions (3.9)--(3.10) specialize to the cubic above. The Fourier argument supplies the projector even at the forty exceptional parameters.
+
+Same four-parameter tensor, Pfaffian formula, forty exceptional projective points, and orthogonal three-plane decomposition. In the universal polynomial ring the principal Pfaffians form a kernel vector q(s)s, by the generic one-dimensional radical and coprimality of the coordinates. Evaluate at a basis vector and restrict to a vertical line, where the Pfaffian factors as a two-by-two block and a three-by-three determinant. The two determinant orbit sums give the coefficients printed for q. The vanishing equations force exactly one or three nonzero parameters with equal cubes, giving 4+4\ensuremath{\cdot}9 cases. In the three-parameter case a diagonal quadratic phase and the Fourier transform in one coordinate identify the three separate volume forms.
+
+The generic alternating nine-matrix has kernel vector s, its principal Pfaffians are q(s)s and the adjugate q\ensuremath{^{2}}ss\ensuremath{^{t}}. Testing the affine-line section gives all coefficients of q, and the equations for q=0 leave precisely four coordinate points and 36 projective triples with equal cubes. The one-direction case splits into three parallel affine lines, and the three-direction case is conjugate by the finite Fourier transform. Projecting onto a summand gives the stated self-adjoint projector. IIIb's Pfaffian lemma records the polynomial and decomposition separately; this carrier explicitly includes the projector.
 \end{proof}
 
-\noindent\textit{Source.} Check in the integration pass: targeted proof check.
+\noindent\textit{Source.} From ``RESEARCH\_SA15 Grothendieck's Cristaux dossier: verified results and active proof obligations''. Check in the integration: targeted proof check.
 
-\begin{remark}[Pfaffian identity and forty exceptional tensors]
+\begin{remark}
 \label{lemma-lem-pfaffian}
 This result is the same as Lemma~\ref{lemma-lem-de-a3-theta-pfaffian} and is stated and proved there. The two statements over an algebraically closed field of characteristic two concern the same four-parameter F\ensuremath{_{3}}\ensuremath{^{2}} alternating tensor, identical cubic q, principal Pfaffians, adjugate, forty exceptional parameter lines and orthogonal three-volume decompositions. Both proofs calculate the same cubic coefficients, count the same parameters and apply a partial Fourier transform for the three-direction case. AS 00OM supplies the explicit Fourier inverse and the additional self-adjoint orthogonal projectors.
 \end{remark}
+
+\section{Modules of differentials}
+\label{section-beside-08rl}
+
+\noindent
+This section stands beside Section~\ref{modules-section-differentials} of the Stacks project.
+
+\begin{lemma}[Finite-type differential bases are p-bases]
+\label{lemma-hexagon-series-ii-motives-2-c-trace-differential-basis}
+Let \(A\to B\) have characteristic \(p\) and \(\Lambda=A[B^p]\). If \(B\) is of finite type over \(\Lambda\) and \(dx_1,\ldots,dx_n\) form a basis of \(\Omega^1_{B/A}\), then the monomials in the \(x_i\) with exponents below \(p\) form a \(\Lambda\)-basis of \(B\). In particular finite locally free differentials give p-bases locally under the same finite-type hypothesis.
+\end{lemma}
+
+\begin{proof}
+Set \(R=\Lambda[x_1,\ldots,x_n]\). The differential sequence gives \(\Omega_{B/R}=0\), and \(B\) is finite over \(R\) because its generators have \(p\)th powers in \(R\). The diagonal ideal in \(B\otimes_R B\) is generated by finitely many nilpotent differences, hence nilpotent. Its conormal module is zero, so the ideal is zero. The finite map \(R\to B\) is then surjective: each residue algebra has dimension \(d=d^2\) and is generated by its unit as a vector space, so Nakayama applies to the cokernel. Hence \(R=B\). To prove independence, apply the differential operators dual to the \(dx_i\) to a relation on the monomials. Choosing a maximal multi-index and differentiating to that order leaves its coefficient times an invertible factorial. Finally the locally free module of differentials admits a local basis selected from its exact generators.
+\end{proof}
+
+\noindent\textit{Source.} Stated in Alexander Grothendieck and Jean Dieudonné, \emph{Éléments de géométrie algébrique IV, première partie, chapitre 0} (1964), 0 IV, Propositions 21.1.5–21.1.7, pp. 155–156, attached edition tex/ega0/ega0-21.tex. From ``The Climb to the Motives, expanded Book II working return''. Check in the integration: used and rechecked in this run.
+
+\section{Tensor product}
+\label{section-beside-01ca}
+
+\noindent
+This section stands beside Section~\ref{modules-section-tensor-product} of the Stacks project.
+
+\begin{remark}[The coefficient in the Kummer direct limit of the quotients of a group]
+\label{remark-hexagon-series-i-elements-f127}
+For an abelian group \(H\) the system \(H/nH\) indexed by divisibility, with transition from \(n\) to \(mn\) given by multiplication by \(m\), has direct limit \(H\otimes_{\mathbf Z}(\mathbf Q/\mathbf Z)\). In the two limit diagrams on cote 36/039 this is the coefficient for the indicated Kummer transitions.
+\end{remark}
+
+\noindent
+\textit{Argument.} Send \(a\bmod n\) to \(a/n\bmod\mathbf Z\). This identifies \(\mathbf Z/n\) with the subgroup of \(\mathbf Q/\mathbf Z\) killed by \(n\) and intertwines multiplication by \(m\) with the inclusion in the subgroup killed by \(mn\). Their union is \(\mathbf Q/\mathbf Z\). Tensoring the system with \(H\) makes its terms \(H/nH\) and gives exactly the stated transition maps. Tensor product commutes with direct limits by its adjunction. Taking \(H=\mathbf Z\) distinguishes the resulting torsion quotient from the torsion-free coefficient \(\mathbf Q\) written in the diagrams.
+
+\noindent\textit{Source.} From ``Through the Trenches of the Elements''. Check in the integration: independent re-proof.
+
+\section{Quasi-coherent modules}
+\label{section-beside-01bd}
+
+\noindent
+This section stands beside Section~\ref{modules-section-quasi-coherent} of the Stacks project.
+
+\begin{theorem}[Binary quadratic forms and traceable modules]
+\label{theorem-hexagon-series-w-camp-quadratic-clifford-pairs}
+On any scheme S, similarity classes of quadratic maps q:E\ensuremath{\to}L with E locally free of rank two and L invertible correspond under formation of the even Clifford algebra to isomorphism classes of pairs (C,E). Here C is a quadratic algebra and E has rank two over the base, with the trace of each element acting on E equal to its trace on C. The reverse construction takes L=det(E)\ensuremath{\otimes}(C/\ensuremath{\mathcal{O}})\ensuremath{\vee} and uses q(e)(\ensuremath{\gamma} mod \ensuremath{\mathcal{O}})=\ensuremath{\gamma}e\ensuremath{\wedge}e. The correspondence commutes with every base change.
+\end{theorem}
+
+\begin{proof}
+The displayed formula is independent of the lift \ensuremath{\gamma}, since e\ensuremath{\wedge}e=0. Work in a local frame and denote the form coefficients by a,b,c in that order. The even Clifford algebra has generator \ensuremath{\tau} with \ensuremath{\tau}\ensuremath{^{2}}=b\ensuremath{\tau}\ensuremath{-}ac, acting on columns of E through the matrix with rows (b,c) and (\ensuremath{-}a,0). The matrix has trace b and determinant ac; the two traces therefore agree. Conversely, complete 1 locally to a basis 1,\ensuremath{\tau} of C and subtract the lower right entry of its action from \ensuremath{\tau}. The resulting matrix has exactly the displayed shape. The coefficient of \ensuremath{\tau} in its algebra relation equals the trace b by traceability, and Cayley--Hamilton on the free rank-two module forces the remaining scalar to equal \ensuremath{-}ac. For e=(x,y), the determinant of (\ensuremath{\tau}e,e) is ax\ensuremath{^{2}}+bxy+cy\ensuremath{^{2}}. These constructions recover both multiplication and action. The quotient line of the even Clifford algebra has local generator corresponding to (e\ensuremath{_{1}}\ensuremath{\wedge}e\ensuremath{_{2}})\ensuremath{\otimes}\ensuremath{\ell}\ensuremath{^{-1}}, where \ensuremath{\ell} trivializes L. Thus it identifies canonically with det(E)\ensuremath{\otimes}L\ensuremath{^{-1}}. The intrinsic exterior-product expression and functoriality of the Clifford construction glue the local inverses and give arbitrary base change.
+\end{proof}
+
+\noindent\textit{Source.} Stated in Soham Mondal and Venkata Balaji Thiruvalloor Eesanaipaadi, \emph{Classifying binary quadratic forms using Clifford invariants} (2026), Theorem 3.1 and its local inverse, \S{}\S{}2–3. From ``Notes from the Camp''. Check in the integration: targeted proof check.
+
+\section{Bilinear maps}
+\label{section-beside-0gig}
+
+\noindent
+This section stands beside Section~\ref{modules-section-bilinear} of the Stacks project.
+
+\begin{lemma}[Translation of the Arf invariant]
+\label{lemma-closing-up-pvsnp-arf}
+Let V be a symplectic vector space over \ensuremath{\mathbf{F}}\ensuremath{_{2}} with pairing B. For a quadratic refinement q of B write q\ensuremath{_{u}}(x)=q(x)+B(u,x). Then Arf(q\ensuremath{_{u}})=Arf(q)+q(u). All forms in q+W for a subspace W\ensuremath{\subset}V have odd Arf invariant precisely if Arf(q)=1 and q vanishes on W. In that case B vanishes on W\ensuremath{\times}W.
+\end{lemma}
+
+\begin{proof}
+In a symplectic basis e\ensuremath{_{i}},f\ensuremath{_{i}} put a\ensuremath{_{i}}=q(e\ensuremath{_{i}}), b\ensuremath{_{i}}=q(f\ensuremath{_{i}}), and write u=\ensuremath{\sum}s\ensuremath{_{i}}e\ensuremath{_{i}}+t\ensuremath{_{i}}f\ensuremath{_{i}}. The values of q\ensuremath{_{u}} on the basis are a\ensuremath{_{i}}+t\ensuremath{_{i}} and b\ensuremath{_{i}}+s\ensuremath{_{i}}. The Arf formula is \ensuremath{\sum}a\ensuremath{_{i}}b\ensuremath{_{i}}. Subtracting its old value from the new one yields \ensuremath{\sum}(a\ensuremath{_{i}}s\ensuremath{_{i}}+b\ensuremath{_{i}}t\ensuremath{_{i}}+s\ensuremath{_{i}}t\ensuremath{_{i}}), precisely q(u). A subspace contains zero, so the constant odd-parity condition gives the asserted criterion. Polarizing q(x+y)=q(x)+q(y)+B(x,y) on W gives the last assertion.
+\end{proof}
+
+\noindent\textit{Source.} Stated in Cahit Arf, \emph{Untersuchungen über quadratische Formen in Körpern der Charakteristik 2. I} (1941), Satz 2 and the formula \ensuremath{\Delta}(F)=\ensuremath{\Sigma} a\ensuremath{_{i}}c\ensuremath{_{i}}/b\ensuremath{_{i}}\ensuremath{^{2}} modulo Artin–Schreier elements, \S{}I; specialize to b\ensuremath{_{i}}=1 over \ensuremath{\mathbf{F}}\ensuremath{_{2}}. From ``Permanent level spaces, graph circuits, and arithmetic obstructions''. Check in the integration: used and rechecked in this run.
+
+\begin{lemma}[Maximal singular subspaces for an odd quadratic refinement]
+\label{lemma-closing-up-pvsnp-witt}
+For a nondegenerate symplectic space of dimension 2g over \ensuremath{\mathbf{F}}\ensuremath{_{2}} with odd quadratic refinement q, every inclusion-maximal subspace W on which q is identically zero has dimension g\ensuremath{-}1.
+\end{lemma}
+
+\begin{proof}
+Choose 0\ensuremath{\neq}u\ensuremath{\in}W, and v with B(u,v)=1. When q(v)=1 replace v by v+u to make it singular. The plane they span is hyperbolic, and the projection of W into its orthogonal complement identifies W/\ensuremath{\langle}u\ensuremath{\rangle} with a totally singular subspace. Its complement has the same Arf invariant as the original form. Repeating along W leaves a nondegenerate odd space of dimension 2h, where h=g\ensuremath{-}dim W, and h cannot be zero. In a symplectic basis the signed sum \ensuremath{\sum}\ensuremath{_{x}}(\ensuremath{-}1)\^{}{q(x)} factors into g sums of size 2 with sign (\ensuremath{-}1)\^{}{q(e\ensuremath{_{i}})q(f\ensuremath{_{i}})}. Thus in dimension 2h an odd refinement has 2\ensuremath{^{2h-1}}\ensuremath{-}2\ensuremath{^{h-1}} zeros. If h\ensuremath{\geq}2 it admits another nonzero singular vector, contradicting maximality. If h=1 only zero is singular, so W is maximal.
+\end{proof}
+
+\noindent\textit{Source.} Stated in Chris Peters and Hans Sterk, \emph{Symmetric and quadratic forms} (undated), Theorem 8.3.3, finite fields of characteristic two, Witt decomposition into hyperbolic planes and a quadratic norm plane. From ``Permanent level spaces, graph circuits, and arithmetic obstructions''. Check in the integration: used and rechecked in this run.
 
 \section{What was learned}
 \label{section-learned}
@@ -276,7 +558,10 @@ This result is the same as Lemma~\ref{lemma-lem-de-a3-theta-pfaffian} and is sta
 Existence of a cycle cover and nonvanishing of its scalar coefficient are different tests. A change of local frames has to respect both tests before the polynomial coefficients define global sections. Exterior-power decompositions similarly depend on the ground field and on whether the two extreme degrees actually give distinct subspaces.
 
 \noindent
-The chapter follows the Stacks project, Serre (1955), Serre (1956), ``Effective and ineffective lifts of Mulmuley's rank-three algebra, after Forsberg'', Galgano and Staffolani (2022 preprint).
+The example is neither coherent nor a valuation domain, but its induction ring of symmetric groups still has the claimed polynomial description in every degree. That comparison gives no converse to the coherence conditions on finite presentations used in Lemma~\ref{modules-lemma-coherent-change-rings}.
+
+\noindent
+The chapter follows the Stacks project, Serre (1955), Serre (1956), Galgano and Staffolani (2022 preprint).
 
 \bibliography{modules-additions}
 \bibliographystyle{amsalpha}

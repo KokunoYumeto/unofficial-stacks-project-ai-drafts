@@ -1,8 +1,8 @@
 % AI-written extension chapter of the AI-integrated Stacks edition, assembled by script
-% (stacks_format_library/extensions_cut/integrate_cut.py, main 84594201, Claude Opus 5.5 at effort max, 5 December 2026)
-% from the integration pass INTEGRATE_STACKS_ALGEBRAIC_GEOMETRY of GPT-6 Astra (OpenAI), ChatGPT Pro mode, over all the
-% additions of this edition (4-5 December 2026). Original text and proofs: CC0-1.0. The Stacks project's own text is
-% neither modified nor copied here. Provenance, literature and checks: RECORDS.jsonl beside this file.
+% (stacks_format_library/extensions_cut/integrate_cut_all.py, Claude Opus 5.5 at effort max, 7 December 2026)
+% from the integration INTEGRATE_STACKS_ALGEBRAIC_GEOMETRY_ALL of GPT-6 Astra (OpenAI), ChatGPT Pro mode
+% (5-7 December 2026). Original text and proofs: CC0-1.0. The Stacks project's own text is neither modified nor
+% copied here. Provenance, literature and checks: RECORDS.jsonl beside this file.
 
 \input{preamble}
 
@@ -21,13 +21,19 @@
 \label{section-introduction}
 
 \noindent
-This chapter is a suggested addition beside Chapter~\ref{divisors-section-phantom}. It holds 19 results of this project's AI research runs. An integration pass by GPT-6 Astra (OpenAI), ChatGPT Pro mode, read all the additions of this edition on 4--5 December 2026: it merged repeats, placed each result beside the section of the Stacks project it extends, wrote its statement in the Stacks project's conventions, credited each result that the literature states to the earliest work it found, at the place, and completed proofs that had gaps. After each result: where it is from, its relation to the Stacks project, and the check the pass made. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
+This chapter is a suggested addition beside Chapter~\ref{divisors-section-phantom}. It holds 56 results of this project's AI research runs. An integration by GPT-6 Astra (OpenAI), ChatGPT Pro mode, read all of this project's algebraic geometry on 5--7 December 2026: the results library, the index of results, the Grothendieck-series and tome runs and this edition's additions. It merged repeats, placed each result beside the section of the Stacks project it extends, wrote its statement in the Stacks project's conventions, credited each result that the literature states to the earliest work it found, at the place, and completed proofs that had gaps; the gaps it could not close are marked as open points. After each result: where it is from, its relation to the Stacks project, and the check the integration made. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
 
 \noindent
 Divisor classes connect local extension problems with explicit Picard groups. Pullback along products with affine lines and split tori preserves the Picard group of a locally Noetherian normal scheme (Proposition~\ref{proposition-h0a2-1-38}, Grothendieck (1957–1962), Exposé 236, Theorem 2.1(ii) and erratum). For a punctured line bundle the answer is the Picard group of the base modulo the defining line class (Proposition~\ref{proposition-h0a2-1-81}). For a local complete intersection of dimension at least four every line bundle on its punctured spectrum is trivial (Theorem~\ref{divisors-theorem-ci-parafactorial}, Grothendieck (1962 seminar; published 1968), Exposé XI, Theorem 3.13(ii)). This yields a codimension-three criterion for Cartier divisors.
 
 \noindent
-In dimension two the failure of local principality can be measured. The mixed-characteristic hypersurface in Lemma~\ref{lemma-lem-prime-to-p-surface} has a distinguished rank-one reflexive ideal whose class has exact order n both in the divisor class group and in the Grothendieck group of the singularity category, including its idempotent completion (``Grothendieck’s question on symmetric-group lattices over local rings'', prime-to-p truncations). On a positive-characteristic resolution with a tree of rational curves, Proposition~\ref{proposition-d-rational-tree-qfactorial} bounds the local class group using the largest Smith invariant factor of the exceptional intersection matrix and a resolution-dependent power of p (``Grothendieck's questions on cohomological dimension, Picard schemes, pointed torsors, and fundamental...'', Part D, rational-tree-Qfactorial).
+In dimension two the failure of local principality can be measured. The mixed-characteristic hypersurface in Lemma~\ref{lemma-lem-prime-to-p-surface} has a distinguished rank-one reflexive ideal whose class has exact order n both in the divisor class group and in the Grothendieck group of the singularity category, including its idempotent completion. On a positive-characteristic resolution with a tree of rational curves, Proposition~\ref{proposition-d-rational-tree-qfactorial} bounds the local class group using the largest Smith invariant factor of the exceptional intersection matrix and a resolution-dependent power of p.
+
+\noindent
+A regular meromorphic denominator must multiply injectively on all stalks. Equivalently it restricts to a nonzerodivisor on every open subset [Stacks, Tag 01WZ]. On Kleiman’s square-zero thickening of the zero fiber of the projective line over k[t] by O(\ensuremath{-}1), t is regular on the ring of global sections. On an affine chart t kills the nonzero square-zero summand. On the open where a Cartier divisor has equation g the fractional ideal O(D) has basis g inverse. Its multiplication map to meromorphic functions sends coefficient a to a/g, so the preimage of 1 has coefficient g. Lê’s correction to EGA IV 21.2.9 gives precisely that sign of the divisor.
+
+\noindent
+For the frame torsor of an invertible sheaf over an integral normal locally Noetherian scheme X, a Laurent unit on a trivializing chart has an integer degree. The local degree-one units glue with the transition functions of the line bundle. Their boundary in Pic(X) generates precisely its cyclic subgroup, and the Picard group of the torsor is Pic(X) modulo that subgroup. For the punctured full section-ring cone, the relevant charts and contraction are Grothendieck and Dieudonné (1961), II (8.7.5) and (8.8.5)–(8.8.6).
 
 \section{Associated points}
 \label{section-beside-02oi}
@@ -44,7 +50,7 @@ Let \(f:X\to Y\) be quasi-compact and quasi-separated and let \(\mathcal F\) be 
 Grothendieck's annotated typescript, Montpellier 100, image 046 (footer 45), has the two inclusions and the integral equality. The precise qcqs inclusions are EGA IV errata, list 3, Remarque (3.1.10.2), formulas (3.1.10.3)--(3.1.10.4): after flat localization at y, a section detecting the associated point is tested on a finite affine cover; the Noetherian source gives an associated point upstairs. EGA IV (3.1.10) gives the integral case. Stacks 05EY proves the full equality of the four sets for affine f and locally Noetherian X, by contraction of associated primes of modules over the affine source. Applying that lemma proves the last clause with its strictly weaker morphism hypothesis.
 \end{proof}
 
-\noindent\textit{Source.} Sharpens a result of ``Notes on reduction and EGA corrections, cote 100'', PDF image 046, footer 45, correction marked IV 3.1.10, lines 11–17. Check in the integration pass: independent re-proof.
+\noindent\textit{Source.} Sharpens a result of Alexander Grothendieck and correspondents, \emph{Notes on reduction and EGA corrections, cote 100} (c. 1967–1968), PDF image 046, footer 45, correction marked IV 3.1.10, lines 11–17. From ``Mathematical readings of the Montpellier manuscripts, H037''. Check in the integration: targeted proof check.
 
 \section{Reflexive modules}
 \label{section-beside-0avt}
@@ -77,7 +83,7 @@ on \(Y\) with the fixed slope windows
 \[\alpha_i=g(E_i)-1\leq\mu_{\min}(F|_{E_i})
  \leq\mu_{\max}(F|_{E_i})
  \leq\beta_i=g(E_i)-1-E_i^2.
- \qquad(\text{J1})\]
+ \qquad(\text{1})\]
 We use {[}lit:LangerNormalII2026, Definition 1.2 and Lemma 1.3, including the elementary-transformation proof{]}.
 That proof applies over this complete local base: the relative
 Euler characteristics used to terminate the modifications are
@@ -89,7 +95,7 @@ For the bundles \(F_Y^*F|_{E_i}\), the bounds of
 enlarged windows
 \[p\alpha_i-(p-1)\max(g(E_i)-1,0),\qquad
  p\beta_i+(p-1)\max(g(E_i)-1,0).
- \qquad(\text{J2})\]
+ \qquad(\text{2})\]
 For genus zero the same assertion follows from splitting on
 \(\mathbf P^1\). The semistable inequalities extend to arbitrary
 bundles by their Harder--Narasimhan filtrations. All windows are
@@ -119,7 +125,7 @@ groups vanish for \(n\geq N\):
 \[H^1\bigl(Z,\operatorname{Hom}(F,G)(BZ)\otimes I^n|_Z\bigr),
  \qquad
  H^1\bigl(Z,\operatorname{End}(F)\otimes I^n|_Z\bigr).
- \qquad(\text{J3})\]
+ \qquad(\text{3})\]
 The fixed layer filtration reduces this to smooth curves.
 Serre duality identifies
 \[H^1(E_i,\operatorname{Hom}(F_i,G_i)\otimes L)^\vee
@@ -128,13 +134,13 @@ It vanishes if
 \[\mu_{\min}(G_i)+\deg L>
           \mu_{\max}(F_i)+2g(E_i)-2.\]
 For \(L=((B-n)Z-D_j)|_{E_i}\), its degree tends to positive
-infinity with \(n\). This proves (J3), also for the Frobenius
-windows (J2), without a tensor-semistability assertion.
+infinity with \(n\). This proves (3), also for the Frobenius
+windows (2), without a tensor-semistability assertion.
 
-Every vector bundle \(F_N\) on \(Y_N\) with windows (J1) lifts
+Every vector bundle \(F_N\) on \(Y_N\) with windows (1) lifts
 successively to all \(Y_n\). The obstruction is in an \(H^2\)
 group on a one-dimensional proper scheme, hence is zero.
-After \(N\), the second vanishing in (J3) makes the lift unique
+After \(N\), the second vanishing in (3) makes the lift unique
 up to an isomorphism extending any prescribed one.
 Projective Grothendieck existence algebraizes the compatible
 system to a bundle \(F\) on \(Y\).
@@ -149,7 +155,7 @@ The obstruction and algebraization inputs are the
 vector-bundle deformation statements and projective existence
 theorem in
 {[}lit:Stacks, Tags 08MF, 08MD, 0885{]}.
-The first vanishing in (J3) lifts every bounded-pole map at depth
+The first vanishing in (3) lifts every bounded-pole map at depth
 \(N\) to a map between the chosen actual lifts.
 
 \smallskip\noindent\textbf{Exact isomorphism tests.}\quad
@@ -157,7 +163,7 @@ At depth \(N\), ask for maps
 \[h_N:F_N\to G_N(BZ),\qquad k_N:G_N\to F_N(BZ)\]
 whose two products equal the canonical inclusions into the
 \(2BZ\) twists.
-Lift \(h_N,k_N\) by (J3).
+Lift \(h_N,k_N\) by (3).
 As rational endomorphisms their products are
 \(\operatorname{Id}+\varepsilon\), with
 \(\varepsilon\in I^{N-2B}\operatorname{End}\).
@@ -195,7 +201,7 @@ polynomials at fixed \(r\).
 Take the finite union of Quot schemes of quotients of
 \(\mathcal O_{Y_N}(-t)^a\), \(a\leq cr\), with those polynomials.
 The locally free rank-\(r\) locus is open.
-The conditions (J1) are open as well, using the finitely many
+The conditions (1) are open as well, using the finitely many
 bad quotient Hilbert polynomials in this bounded family.
 One uses all coherent quotients for their proper Quot images;
 torsion only increases the degree and does not invalidate
@@ -214,10 +220,10 @@ in the source gives the other required constructible relation.
 No universal algebraization of the entire parameter family
 has been assumed: effectivity and equivalence were proved
 on its geometric points, which is what these constructible
-relations require. {[}lit:ResearchSa12Archive, Lemma 4.133, printed p. 206 ff.; parts/B/post09\_reconstruction/D\_local\_reflexive\_atlas\_B.tex, label D:local-reflexive-constructible-atlas.{]}
+relations require.
 \end{proof}
 
-\noindent\textit{Source.} From ``Grothendieck's questions on cohomological dimension, Picard schemes, pointed torsors, and fundamental...'', Lemma 4.133, printed p. 206 ff.; parts/B/post09\_reconstruction/D\_local\_reflexive\_atlas\_B.tex, label D:local-reflexive-constructible-atlas. Check in the integration pass: targeted proof check.
+\noindent\textit{Source.} From ``Grothendieck's questions on cohomological dimension, Picard schemes, pointed torsors, and fundamental ...''. Check in the integration: targeted proof check.
 
 \begin{lemma}[Bounded-degree witnesses for Frobenius cycles]
 \label{lemma-d-quadratic-cyclic-frobenius-witnesses}
@@ -229,7 +235,7 @@ Every \(k\)-point gives a cyclic sequence of rank-\(r\) reflexive modules
 and isomorphisms on \(U\)
 \[F_U^*(M_j|_U)\ \cong\ M_{j+1}|_U
  \qquad(j\in\mathbf Z/f\mathbf Z).
- \qquad(\text{L2})\]
+ \qquad(\text{1})\]
 Every such sequence occurs. More strongly, over every local Artinian
 \(k\)-algebra \(A\), every point of \(V_{r,f}(A)\) gives actual
 relative maximal Cohen--Macaulay modules and such a unit Frobenius
@@ -240,7 +246,7 @@ cycle on \(U_A\). The canonical action data modulo \(I_L\), with \(L=3p\), are e
 Fix once and for all
 \[B=3,\qquad L=pB=3p,\qquad n=p(B-1)=2p,\qquad
  \mathfrak a=(x^p,y^p).
- \qquad(\text{L3})\]
+ \qquad(\text{2})\]
 Then \(I_n\subset\mathfrak m\mathfrak a\).
 For every reflexive \(M\), the natural map
 \(F_R^*M\to F_R^{[*]}M\) has cokernel annihilated by \(\mathfrak a\).
@@ -264,7 +270,7 @@ is required to be \(p\)-semilinear. Its matrix \(A_j\) has entries
 in \(S/J_L\), and the equations for the fixed \(S\)-basis \(z_i\)
 of \(R\) are
 \[A_j\,\rho_j(z_i)^{[p]}=\rho_{j+1}(z_i)^p A_j.
- \qquad(\text{L4})\]
+ \qquad(\text{3})\]
 The notation on the left means entrywise Frobenius; the power on
 the right is matrix multiplication and represents multiplication
 by \(z_i^p\). The \(S\)-semilinearity is built into the matrix
@@ -276,12 +282,12 @@ For each \(j\) and \(b\in\{x^p,y^p\}\), introduce matrices
 \[\rho_{j+1}(b)=
    \sum_{i=1}^d \rho_{j+1}(z_i)\,A_jX_{i,j,b}
        \pmod {I_n}.
- \qquad(\text{L5})\]
+ \qquad(\text{4})\]
 This says that the image of multiplication by \(\mathfrak a\)
 is contained, at depth \(n\), in the \(R\)-span of the semilinear
 arrow. The \(z_i\) span \(R\) over \(S\), so these matrices are
 precisely inclusion witnesses, with no omitted coefficients.
-Equations (L4) have degree at most \(p+1\), and (L5) degree at
+Equations (3) have degree at most \(p+1\), and (4) degree at
 most three. All coefficient rings and the number \(d\) are fixed.
 Together with the quadratic action equations, there are
 \(O(fr^2)\) variables and equations of degree bounded independently
@@ -289,7 +295,7 @@ of \(r,f\).
 
 We must prove that every witness, including a nonreduced one, is
 effective. Let \(A\) be local Artinian.
-Realize its module actions by the preceding lemma, obtaining
+Realize its module actions by Lemma {[}algebraization-additions-lemma-d-relative-artin-module-realization{]}, obtaining
 \(M_{j,A}\). View the arrow as an \(R_A\)-linear map into
 \(F_*M_{j+1,A}/I_BF_*M_{j+1,A}\).
 The latter quotient has underlying module \(M_{j+1,A}/I_LM_{j+1,A}\).
@@ -301,23 +307,23 @@ underlying target modulo \(I_n\).
 
 Let \(C\) be the cokernel of its linearization
 \(F^*M_{j,A}\to M_{j+1,A}\).
-The lifted equations (L5) imply
+The lifted equations (4) imply
 \[\mathfrak a C\subset I_nC\subset\mathfrak m\mathfrak a C.\]
 Nakayama gives \(\mathfrak a C=0\). On \(U_A\),
 \(\mathfrak a\) is the unit ideal, so the map is surjective there.
 Both modules are vector bundles of rank \(r\) on \(U_A\), hence
-the map is an isomorphism. This proves (L2) over \(A\).
+the map is an isomorphism. This proves (1) over \(A\).
 In particular no flatness of the Frobenius-restriction target
 was used.
 
 Conversely, a unit cycle gives reflexive modules at all stages.
-The uniform defect calculation above supplies (L5), and reduction
-of its actual maps supplies (L4). Since each \(M_j\) is \(S\)-free,
+The uniform defect calculation above supplies (4), and reduction
+of its actual maps supplies (3). Since each \(M_j\) is \(S\)-free,
 it supplies the required action at depth \(I_L^2\).
-Thus every desired cycle has a witness. {[}lit:ResearchSa12Archive, Lemma 4.129, printed p. 202 ff.; parts/B/post09\_reconstruction/D\_uniform\_local\_representation\_growth\_B.tex, label D:quadratic-cyclic-Frobenius-witnesses.{]}
+Thus every desired cycle has a witness.
 \end{proof}
 
-\noindent\textit{Source.} From ``Grothendieck's questions on cohomological dimension, Picard schemes, pointed torsors, and fundamental...'', Lemma 4.129, printed p. 202 ff.; parts/B/post09\_reconstruction/D\_uniform\_local\_representation\_growth\_B.tex, label D:quadratic-cyclic-Frobenius-witnesses. Check in the integration pass: targeted proof check.
+\noindent\textit{Source.} From ``Grothendieck's questions on cohomological dimension, Picard schemes, pointed torsors, and fundamental ...''. Check in the integration: targeted proof check.
 
 \begin{lemma}[Two-sided slopes of saturated boundary grades]
 \label{lemma-d-saturated-boundary-two-sided-slopes}
@@ -365,7 +371,7 @@ varying data, such that both maps extend as
  F_Y^*F_a&\longrightarrow F_{a+1}(BZ),\\
  F_{a+1}&\longrightarrow
        F_Y^*F_a\bigl((p-1)\textstyle\sum_i C_i+BZ\bigr).
- \end{split}                                            \qquad(\text{D.SF.1})\]
+ \end{split}                                            \qquad(\text{1})\]
 For the second application, twisting by the fixed
 \((p-1)\sum_iC_i\) only shifts the exceptional windows
 by fixed intersection numbers. The bounded-pole
@@ -385,12 +391,12 @@ Only the strict original boundary is rooted;
 the exceptional divisor is not added to the logarithmic
 boundary.
 
-We claim that (D.SF.1) normalizes to maps
+We claim that (1) normalizes to maps
 \[F_{\mathcal X}^*\mathcal F_a
         \longrightarrow\mathcal F_{a+1}(BZ),\qquad
  \mathcal F_{a+1}
         \longrightarrow F_{\mathcal X}^*\mathcal F_a(BZ).
-                                                        \qquad(\text{D.SF.2})\]
+                                                        \qquad(\text{2})\]
 Away from \(Z\) these are the genuine Frobenius
 isomorphism of the tame local system and its inverse.
 It remains to check that normalization does not
@@ -402,7 +408,7 @@ At a point of \(C_i\cap Z\), take regular parameters
 On the Kummer chart \(t=s^n\), the local ring is regular,
 with parameters \(s,z\). A normalized root-matrix entry
 is an ordinary matrix entry multiplied by an integral
-power of \(s\). From (D.SF.1), after multiplication by
+power of \(s\). From (1), after multiplication by
 \(z^b\), it can have poles only in \(s\). Its regularity
 after inverting \(z\) follows from the root-stack
 Frobenius isomorphism away from the exceptional set.
@@ -412,9 +418,9 @@ at \(s\) and \(z\), now says that it is regular.
 Exactly the same argument applies to the inverse:
 the allowed ordinary pole \(t^{-(p-1)}\) contributes
 only an \(s\)-power and no \(z\)-pole. This proves
-(D.SF.2), with the same \(B\), independently of \(n\).
+(2), with the same \(B\), independently of \(n\).
 At points of \(Z\) away from the strict boundary the
-claim is simply (D.SF.1).
+claim is simply (1).
 
 Let \(N_i=\mathcal O_Y(C_i)|_{C_i}\) and let
 \(P_i=Z|_{C_i}\), an effective fixed divisor on \(C_i\).
@@ -425,7 +431,7 @@ summand of \(\mathcal F_a\) is
 \(G_{a,i,j}\otimes\mathcal L^j\).
 If \(pj=b+nc_j\), with \(0\le b<n\), then
 \(0\le c_j\le p-1\). Since multiplication by \(p\) permutes
-the characters, (D.SF.2) restricts, character by
+the characters, (2) restricts, character by
 character, to generically invertible maps
 \[\begin{split}
  F_{C_i}^*G_{a,i,j}\otimes N_i^{c_j}
@@ -433,7 +439,7 @@ character, to generically invertible maps
  G_{a+1,i,b}
         &\longrightarrow
         F_{C_i}^*G_{a,i,j}\otimes N_i^{c_j}(BP_i).
- \end{split}                                            \qquad(\text{D.SF.3})\]
+ \end{split}                                            \qquad(\text{3})\]
 Both are injective, because they are generically
 isomorphisms between vector bundles on a smooth
 integral curve. This step uses the saturated flags
@@ -454,10 +460,10 @@ maximum in each of the two inequalities around
 such a cycle bounds both maxima by \(K_i^0/(p-1)\).
 Since \(\mu_{\min}(G)=-\mu_{\max}(G^\vee)\), taking
 the maximum over the finitely many \(C_i\) proves
-the assertion. {[}lit:ResearchSa12Archive, Lemma 4.147, printed p. 225 ff.; parts/D/D\_saturated\_boundary\_slopes\_candidate.tex, label D:saturated-boundary-two-sided-slopes.{]}
+the assertion.
 \end{proof}
 
-\noindent\textit{Source.} From ``Grothendieck's questions on cohomological dimension, Picard schemes, pointed torsors, and fundamental...'', Lemma 4.147, printed p. 225 ff.; parts/D/D\_saturated\_boundary\_slopes\_candidate.tex, label D:saturated-boundary-two-sided-slopes. Check in the integration pass: targeted proof check.
+\noindent\textit{Source.} From ``Grothendieck's questions on cohomological dimension, Picard schemes, pointed torsors, and fundamental ...''. Check in the integration: targeted proof check.
 
 \begin{proposition}[An effective quadratic local atlas for fixed tensor cycles]
 \label{proposition-d-local-fixed-tensor-cyclic-atlas}
@@ -467,7 +473,7 @@ consider cycles of rank-\(r\) reflexive modules with
 isomorphisms on the puncture
 \[F_U^*(M_j|_U)\otimes P_j|_U
                              \simeq M_{j+1}|_U,
-                \qquad j\in\mathbf Z/f\mathbf Z.          \qquad(\text{D.LBZ.6})\]
+                \qquad j\in\mathbf Z/f\mathbf Z.          \qquad(\text{1})\]
 These cycles have polynomial witnesses in \(O(fr^2)\)
 coordinates and equations of bounded degree, effective
 over every local Artinian coefficient ring.
@@ -521,7 +527,7 @@ free module. The same holds for \(v\).
 Hence choose once and for all
 \[x=u^{p+1},\quad y=v^{p+1},\quad
        S_0=k[[x,y]],\quad d=\operatorname{rank}_{S_0}R.
-                                                        \qquad(\text{D.LBZ.7})\]
+                                                        \qquad(\text{2})\]
 These parameters also have the required factorizations
 on all relative MCM modules themselves. The realization
 lemma ``Exact relative Artin module realization'' therefore
@@ -542,7 +548,7 @@ this equality holds on the puncture and extends
 because \(N_A\) has the Hartogs property.
 Thus
 \[(x,y)N_A\subset\operatorname{im}(\phi).
-                                                        \qquad(\text{D.LBZ.8})\]
+                                                        \qquad(\text{3})\]
 This proves the needed uniform image condition
 directly. It makes no assertion that a relative
 reflexive hull commutes with base change.
@@ -567,7 +573,7 @@ For a fixed \(S_0\)-basis \(z_i\) of \(R\), impose
 \[\begin{split}
  A_\nu\rho_M(z_i)^{[p]}&=\rho_N(z_i)^p A_\nu,\\
  \sum_\nu\rho_N(c_{\lambda\nu})A_\nu&=0.
- \end{split}                                            \qquad(\text{D.LBZ.9})\]
+ \end{split}                                            \qquad(\text{4})\]
 The semilinearity over \(S_0\) is part of the matrix
 description; the left power is entrywise Frobenius,
 whereas the right power is ordinary matrix
@@ -576,7 +582,7 @@ multiplication. The second equation imposes
 Depth \(I_3\) of \(M\) suffices: an error in \(I_3M\)
 has Frobenius image in \(I_3^{[p]}\), which is
 contained in \(I_3\) in the target.
-Thus (D.LBZ.9) is precisely one map
+Thus (4) is precisely one map
 \(K/I_3K\to N/I_3N\), not independently chosen
 maps which only approximately respect \(P\).
 
@@ -584,13 +590,13 @@ For \(b=x,y\), add inclusion-witness matrices over
 \(S_0/(x^2,y^2)\) and require
 \[\rho_N(b)=
           \sum_{i,\nu}\rho_N(z_i)A_\nu X_{i,\nu,b}
-                                      \pmod {I_2}.       \qquad(\text{D.LBZ.10})\]
+                                      \pmod {I_2}.       \qquad(\text{5})\]
 The \(R\)-span of the semilinear generator images
 is exactly the image of the linearized tensor
 map, so these are the required image witnesses.
 The multiplication table of \(R\), all truncated
 coefficient rings, and the presentations of
-\(P\) are fixed. Equations (D.LBZ.9)--(D.LBZ.10)
+\(P\) are fixed. Equations (4)--(5)
 therefore require \(O(r^2)\) variables and equations
 per stage, with degrees bounded in terms of
 \(p\) and the fixed presentations. No determinant
@@ -599,7 +605,7 @@ of growing degree is used.
 \emph{Effectiveness over every Artinian base.}
 First realize the module actions by relative
 MCM modules \(M_{j,A}\), using the exact realization
-lemma. Then (D.LBZ.9) gives a genuine map of the
+lemma. Then (4) gives a genuine map of the
 whole tensor source modulo \(I_3\).
 The source-factorization lifting argument above
 gives an actual map
@@ -608,10 +614,10 @@ gives an actual map
 agreeing modulo \(I_2\). Its fixed \(P\)-relations
 are exact because we lifted the single map
 from \(K\), not its matrix columns separately.
-If \(C\) is its cokernel, (D.LBZ.10) yields
+If \(C\) is its cokernel, (5) yields
 \[(x,y)C\subset I_2C
                           \subset\mathfrak m(x,y)C.
-                                                        \qquad(\text{D.LBZ.11})\]
+                                                        \qquad(\text{6})\]
 Nakayama gives \((x,y)C=0\).
 On \(U_A\) the ideal \((x,y)\) is the unit ideal,
 and the map is a surjection between vector
@@ -621,8 +627,8 @@ without requiring \(F^*M_{j,A}\) to be \(A\)-flat.
 
 Conversely, a genuine cycle extends to the
 canonical reflexive modules. The image bound
-(D.LBZ.8) gives the inclusion witnesses.
-Its actual tensor maps give (D.LBZ.9), and
+(3) gives the inclusion witnesses.
+Its actual tensor maps give (4), and
 its modules, free over \(S_0\), give the
 depth-\(I_3^2\) action data. Thus every cycle
 has a point in the witness scheme.
@@ -632,14 +638,14 @@ For a fixed word put \(q=p^f\). Its composite is
 a twisted unit structure
 \[F^{f*}(M_0|_U)\otimes L\simeq M_0|_U,
  \qquad
- L=\bigotimes_{j=0}^{f-1}(P_j|_U)^{p^{f-1-j}}.            \qquad(\text{D.LBZ.12})\]
+ L=\bigotimes_{j=0}^{f-1}(P_j|_U)^{p^{f-1-j}}.            \qquad(\text{7})\]
 A sufficiently high iterate, with exponent a
 multiple of \(f\), kills the maximal ideal of
 an Artinian coefficient ring \(A\) under
 Frobenius. Every intervening tensor line
 is the pullback of a fixed line on \(U\),
 not a varying line over \(A\). Iterating
-(D.LBZ.12), and using its special-fibre
+(7), and using its special-fibre
 isomorphism, identifies the entire cycle
 over \(U_A\) with its closed-fibre cycle
 tensored by \(A\) at the level of the
@@ -701,10 +707,10 @@ of irreducible components of the
 witness scheme by \(\exp(O(fr^2))\).
 There are only \(|\mathcal{P}|^f\)
 tensor words. Absorbing this factor
-proves the assertion. {[}lit:ResearchSa12Archive, Proposition 4.211, printed p. 306 ff.; parts/D/post16\_research/D\_local\_Brauer\_zero\_projective\_growth.tex, label D:local-fixed-tensor-cyclic-atlas.{]}
+proves the assertion.
 \end{proof}
 
-\noindent\textit{Source.} From ``Grothendieck's questions on cohomological dimension, Picard schemes, pointed torsors, and fundamental...'', Proposition 4.211, printed p. 306 ff.; parts/D/post16\_research/D\_local\_Brauer\_zero\_projective\_growth.tex, label D:local-fixed-tensor-cyclic-atlas. Check in the integration pass: targeted proof check.
+\noindent\textit{Source.} From ``Grothendieck's questions on cohomological dimension, Picard schemes, pointed torsors, and fundamental ...''. Check in the integration: targeted proof check.
 
 \section{Effective Cartier divisors}
 \label{section-beside-01wq}
@@ -721,7 +727,7 @@ Let Y be a proper scheme over a field k of characteristic p\textgreater0, let A 
 Choose the trivialization and let c\ensuremath{\in}H\ensuremath{^{1}}(Y,O\_Y) be the obstruction to lifting 1 on A to a section of O\_Y(A). If c=0 a lift and the canonical section generate. Otherwise c,Fc,\ensuremath{\ldots},F\^{}g c are linearly dependent; choose a monic relation P(F)c=0, where P(T) is the additive polynomial \ensuremath{\Sigma}a\_iT\^{}{p\^{}i} of highest degree p\^{}e, e\ensuremath{\leq}g. Write the cocycle for c on a finite affine covering, and choose b\_j with P(c\_ij)=b\_j\ensuremath{-}b\_i. The monic algebras defined by P(T\_i)=b\_i glue by T\_j=T\_i+c\_ij, yielding a finite locally free cover of degree p\^{}e on which c becomes a coboundary. There is a section s of the pulled-back line restricting to 1 on the pulled-back Cartier divisor. The determinant norm of s is a section of O\_Y(p\^{}eA); norms commute with restriction, and its value on A is exactly 1 in the induced frame. The canonical section of p\^{}eA is invertible on Y minus A. These two sections generate at every point, even over finite fields and on nonreduced schemes. Properness gives finite-dimensional H\ensuremath{^{1}}; the construction needs no normality.
 \end{proof}
 
-\noindent\textit{Source.} Sharpens a result of ``Picard schemes, very ample surfaces and metabelian local groups [0.3em]After Grothendieck, Raynaud and Suzuki'', Paper 2, “Trivial normal bundle in positive characteristic”, finite-flat additive-polynomial cover and norm. Check in the integration pass: independent re-proof.
+\noindent\textit{Source.} From ``Picard schemes, very ample surfaces and metabelian local groups [0.3em]After Grothendieck, Raynaud and Suzuki'', Paper 2, “Trivial normal bundle in positive characteristic”, finite-flat additive-polynomial cover and norm. Check in the integration: targeted proof check.
 
 \begin{lemma}[Relative Cartier boundary of a fibrewise dense affine immersion]
 \label{lemma-lem-normal-affine-relative-boundary}
@@ -737,7 +743,42 @@ an effective Cartier divisor, and \(D\) is flat over \(S\). More generally, let 
 EGA IV (21.12.7) gives pure codimension one for the boundary of a dense affine open immersion. Its reduced cycle is locally finite since X is locally Noetherian. Its support contains no component of any fibre, so EGA IV (21.14.3)(i) makes the cycle locally principal, even if S is singular. Smoothness over normal S makes X normal. Locally on each normal component, nonnegative divisor coefficients imply the defining rational function is regular, by 031T. It is a non-zero-divisor and stays so on each fibre: a smooth fibre is regular, and the support contains none of its components. The exact sequence of a Cartier divisor remains exact on every fibre. Flatness of X and the fibrewise criterion give D flat over S. For the original local base, U\ensuremath{\to}S is open and contains the closed point, hence meets every integral fibre densely. Since X is separated over an affine base, intersections of affine opens are affine and U\ensuremath{\to}X is affine. This verifies the new hypotheses in the original situation.
 \end{proof}
 
-\noindent\textit{Source.} Sharpens a result of ``Picard schemes, very ample surfaces and metabelian local groups [0.3em]After Grothendieck, Raynaud and Suzuki'', Paper 2, projective\_bundles, “The relative Cartier boundary of an affine open”. Check in the integration pass: independent re-proof.
+\noindent\textit{Source.} From ``Picard schemes, very ample surfaces and metabelian local groups [0.3em]After Grothendieck, Raynaud and Suzuki'', Paper 2, projective\_bundles, “The relative Cartier boundary of an affine open”. Check in the integration: targeted proof check.
+
+\begin{remark}[Extending an altered line bundle on the regular model in the variational Tate argument]
+\label{remark-hexagon-series-ii-motives-2-f117}
+In the setting of Morrow's author manuscript, proof of Theorem 1.4, the line bundle on an open part of a normal altered model may instead be pulled to the already available regular alteration and extended there; this bypasses an unwarranted Cartier extension by normality alone.
+\end{remark}
+
+\noindent
+\textit{Argument.} Let S\ensuremath{''}\ensuremath{\to}S\ensuremath{'} be the generically étale alteration with S\ensuremath{''} smooth furnished in the argument. Pull the line bundle from its given open subset to the corresponding open in X\ensuremath{''}=X\ensuremath{\times}\_S S\ensuremath{''}. Smooth base change over the regular base makes X\ensuremath{''} regular. A rational trivialization gives a Cartier divisor on the open; closure as a Weil divisor is Cartier on the regular total space, yielding an extension agreeing at the designated fibre. Over a dense open where the alteration to S is finite étale take the norm, and extend its divisor on regular X. This is the norm-and-specialization argument of the proof; it never asks a Weil divisor on merely normal X\ensuremath{'} to be Cartier.
+
+\noindent\textit{Source.} From ``The Climb to the Motives, expanded Book II working return''. Check in the integration: independent re-proof.
+
+\begin{lemma}[Vanishing for large negative twists by an effective divisor]
+\label{lemma-vol-i-b-sections-papers-stage2-lemma-s6aut-divisor-vanishing}
+For an irreducible reduced compact complex surface S, nonzero effective Cartier divisor D and vector bundle V, one has H\ensuremath{^{0}}(S,V(\ensuremath{-}nD))=0 for all sufficiently large integers n. This also holds on a smooth connected compact complex threefold. In particular it holds for complex projective surfaces and threefolds of these types.
+\end{lemma}
+
+\begin{proof}
+The spaces inject into the finite-dimensional H\ensuremath{^{0}}(S,V) and form a descending chain, hence stabilize. At a point of D any member of their intersection belongs to every power of the nonunit local ideal times the finite stalk of V. Krull intersection makes its germ zero, so the section vanishes on a nonempty open set. Irreducibility and reducedness make the section identically zero. Smooth connected implies irreducible in the indicated manifold case.
+\end{proof}
+
+\noindent\textit{Source.} From ``The algebraic reduction and the automorphisms of a complex six-sphere, version 2''. Check in the integration: independent re-proof.
+
+\begin{lemma}[Cartier divisor and effective-equation germs for a prescribed meromorphic localization]
+\label{lemma-vol-iii-d-schemes-papers-cor-meromorphic-cartier}
+For a scheme \(X\), let \(\mathcal K_X\) be the sheaf obtained by locally inverting sections of \(\mathcal O_X\) that are nonzerodivisors at every point of their domains, and let \(Q(A)\) be the total quotient ring of a ring \(A\), obtained by inverting all its nonzerodivisors. Let \((A,\mathfrak m)\) be a nonzero local ring, let \(S\) be a multiplicative subset of its nonzerodivisors, and let \((X,x)\) be a realization with \(\mathcal O_{X,x}=A\) and \(\mathcal K_{X,x}=S^{-1}A\). At this point the Cartier group and effective Cartier monoid at \(x\) are
+\[(S^{-1}A)^\times/A^\times,
+  \qquad \{a\in A: a/1\in (S^{-1}A)^\times\}/A^\times,\]
+respectively. In particular the locally principal ideal \((a)\subset A\) for a nonzerodivisor \(a\) extends to an effective Cartier divisor on a neighborhood of \(x\) precisely when \(a/1\) is a unit in \(S^{-1}A\).
+\end{lemma}
+
+\begin{proof}
+Taking stalks of the quotient sheaf of abelian groups K\_X\^{}\ensuremath{\times}/O\_X\^{}\ensuremath{\times} gives (S\ensuremath{^{-1}}A)\^{}\ensuremath{\times}/A\^{}\ensuremath{\times}: a section and its inverse may be represented on a common neighbourhood, so the stalk of the unit sheaf consists of the units of the stalk. An effective Cartier equation is a locally regular section, hence its germ lies in T\_x, and every element of T\_x extends to one on a neighbourhood. Two regular germs generate the same ideal exactly when they differ by a unit, by cancellation. Finally T\_x is the preimage of (S\ensuremath{^{-1}}A)\^{}\ensuremath{\times} in A, by saturation of extended denominators. This gives both the displayed effective monoid and the test for extension of a prescribed principal ideal.
+\end{proof}
+
+\noindent\textit{Source.} From ``Which localizations are stalks of meromorphic functions? After Lê Dũng Tráng and Kleiman''. Check in the integration: targeted proof check.
 
 \section{Regular immersions}
 \label{section-beside-0638}
@@ -754,7 +795,199 @@ If \(f_1,\ldots,f_r\) is a regular sequence in a ring \(A\) and \(J=(f_1,\ldots,
 Given \(\sum a_i f_i\in J^2\), subtract from the coefficients suitable elements of \(J\) to make the sum zero. Exactness in degree one of the Koszul complex expresses this relation as a sum of elementary Koszul relations, whose coordinates belong to \(J\). Thus each \(a_i\in J\), proving independence. The classes generate by definition. Locally concatenate a regular sequence for \(Y\) with lifts of the regular sequence for \(Z\) in \(Y\). The two groups of resulting conormal basis vectors realize respectively the injected left summand and a lift of the right summand. The sequence is the canonical one; the splitting depends on the lifts.
 \end{proof}
 
-\noindent\textit{Source.} Stated in Alexander Grothendieck and Jean Dieudonné, \emph{Éléments de géométrie algébrique IV. Étude locale des schémas et des morphismes de schémas, quatrième partie} (1967), IV 19.1.5(iii) and conormal sequence (19.1.5.1), pp. 186–187. It is a special case of \ref{divisors-lemma-transitivity-conormal-quasi-regular} of the Stacks project. Check in the integration pass: independent re-proof.
+\noindent\textit{Source.} Stated in Alexander Grothendieck and Jean Dieudonné, \emph{Éléments de géométrie algébrique IV. Étude locale des schémas et des morphismes de schémas, quatrième partie} (1967), IV 19.1.5(iii) and conormal sequence (19.1.5.1), pp. 186–187. It is a special case of \ref{divisors-lemma-transitivity-conormal-quasi-regular} of the Stacks project. Check in the integration: independent re-proof.
+
+\begin{remark}[Adjacent conormal powers of a pointed projective bundle]
+\label{remark-hexagon-series-iii-long-march-f266}
+Let E be an extension of the structure sheaf by a vector bundle W and take the section of the bundle of line quotients of E given by this quotient. If a local lift of 1 is changed from e to e+a for a\ensuremath{\in}W, the difference on a homogeneous coordinate f\ensuremath{\in}Sym\ensuremath{^{n}}W at order n+1 is \ensuremath{-}naf. Thus the corresponding adjacent-power extension is obtained from the splitting cocycle by a\ensuremath{\mapsto}(f\ensuremath{\mapsto}\ensuremath{-}naf), in that frame convention.
+\end{remark}
+
+\noindent
+\textit{Argument.} Represent an infinitesimal quotient by a functional \ensuremath{\varphi} on W, normalized to send e to 1. The new normalization replaces it by \ensuremath{\varphi}/(1+\ensuremath{\varphi}(a)). A homogeneous polynomial of degree n is multiplied by (1+\ensuremath{\varphi}(a))\ensuremath{^{-n}}, which is 1\ensuremath{-}n\ensuremath{\varphi}(a) modulo terms quadratic in \ensuremath{\varphi}(a). Taking the coefficient in degree n+1 gives the indicated homomorphism on overlaps. For n=3 in a line frame the formula reads (t/(1+bt))\ensuremath{^{3}}=t\ensuremath{^{3}}\ensuremath{-}3bt\ensuremath{^{4}} mod t\ensuremath{^{5}}.
+
+\noindent\textit{Source.} From ``The Long March through Galois Theory''. Check in the integration: used and rechecked in this run.
+
+\begin{theorem}[A split conormal sequence with a nonregular intermediate ideal]
+\label{theorem-vol-iii-d-schemes-koszul-local-transitivity-counterexample}
+Write \(K_R(f)\) for the Koszul complex on the displayed sequence. Koszul regularity on a module means that the complex tensored with it has zero homology in positive degrees. For any field \(k\), let \(D=k[x,y]_{(x,y)}\) and let \(V=k(x)\) be a
+\(D\)-module through \(y\mapsto0\). Put \(R=D\mathchar\numexpr"2000+\symAMSb*"100+"6E\relax  V\), with
+\((a,v)(b,w)=(ab,aw+bv)\), and write \(x,y\) for \((x,0),(y,0)\).
+Then \(R\) is local, \((x,y)\) is ordinary regular, and \((y,x)\)
+is Koszul-regular but not ordinary regular. For \(I=(y)\) and
+\(J=(x,y)\), both \(J\subset R\) and \(J/I\subset R/I\) are
+Koszul-regular, and \(0\to I/IJ\to J/J^2\to (J/I)/(J/I)^2\to0\) is split exact,
+but \(I\subset R\) is not Koszul-regular.
+\end{theorem}
+
+\begin{proof}
+A pair in the trivial extension is a unit exactly when its D-coordinate is a unit. On V multiplication by x is bijective and y acts as zero. Thus x is injective on R and R/xR is k{[}y{]} localized at (y), with y regular and final quotient k. Permuting the Koszul basis preserves the complex, while y kills the nonzero V-summand in R. Modulo y the image of x is regular on both summands. Write m=(x,y)D. Then I=yD\ensuremath{\oplus}0, J=m\ensuremath{\oplus}V, IJ=ym\ensuremath{\oplus}0 and J\ensuremath{^{2}}=m\ensuremath{^{2}}\ensuremath{\oplus}V. Hence the three conormal terms have bases {[}y{]}, ({[}x{]},{[}y{]}) and {[}x{]} over k, with inclusion and projection. Moreover I/I\ensuremath{^{2}} is k{[}x{]} localized at (x) as a module over its idealization by V. It is nonzero and V annihilates it, so it cannot be a nonzero free module. Any Koszul-regular generators would give that freeness.
+\end{proof}
+
+\noindent\textit{Source.} From ``Regular immersions and filtered regularity, after Deligne and the EGA postscript''. Check in the integration: targeted proof check.
+
+\begin{proposition}[Change of generators, flat descent and composition for Koszul-regular immersions]
+\label{proposition-vol-iii-d-schemes-proposition-known-koszul-permanence}
+Write \(K_R(f)\) for the Koszul complex on the displayed sequence. Koszul regularity on a module means that the complex tensored with it has zero homology in positive degrees. Let \(R\) be a ring and \(I\) an ideal generated by a Koszul-regular
+sequence of length \(r\).
+
+\begin{enumerate}
+\item
+  Every other length-\(r\) generating sequence of \(I\) is
+  Koszul-regular. In particular, permutations preserve the property.
+\item
+  Under a flat map \(R\to R'\), \(M\)-Koszul-regularity of a
+  fixed sequence ascends to \(M\otimes_RR'\). If the map is faithfully
+  flat, it also descends. This holds for arbitrary \(M\).
+\item
+  Koszul-regularity of ideals and immersions descends under
+  faithfully flat and quasi-compact (fpqc) coverings.
+\item
+  If \(f\) generates \(I\) and is Koszul-regular in \(R\), and
+  the images of \(g=(g_1,\ldots,g_s)\) are Koszul-regular in \(R/I\),
+  then \((f,g)\) is Koszul-regular in \(R\). Consequently compositions
+  of Koszul-regular immersions are Koszul-regular. For \(J=(f,g)\),
+  the conormal sequence \(0\to I/IJ\to J/J^2\to (J/I)/(J/I)^2\to0\) is locally
+  split exact.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+At a local ring on V(I), the classes of the given length-r generators freely generate I/I\ensuremath{^{2}}. The new r generators also form a basis there, so a change-of-generators matrix has unit determinant in the local ring and induces an isomorphism of Koszul complexes. Off V(I) the entries generate 1 and a linear combination giving 1 gives a contraction. Flat pullback commutes with positive homology, and faithful flatness detects its vanishing. For ideals, descent of locally finite presentation and the criterion of Tag 068N give the fpqc assertion. For the composite, tensor K(f) with the finite free complex K(g). The first filtration computes K(g) over R/I because K(f) resolves R/I. Its positive homology vanishes by assumption. The tagged conormal sequence is exact with locally free quotient and therefore splits locally.
+\end{proof}
+
+\noindent\textit{Source.} Stated in Pierre Berthelot, \emph{Immersions régulières et calcul du K• d’un éclatement} (1971), VII, 1.4.2–1.5 and Proposition 1.7(i). From ``Regular immersions and filtered regularity, after Deligne and the EGA postscript''. Check in the integration: targeted proof check.
+
+\begin{proposition}[The split-conormal converse for nested Koszul-regular ideals]
+\label{proposition-vol-iii-d-schemes-proposition-known-converse-transitivity}
+Write \(K_R(f)\) for the Koszul complex on the displayed sequence. Koszul regularity on a module means that the complex tensored with it has zero homology in positive degrees. Let \(R\) be local and let \(I\subset J\) be finitely generated proper
+ideals. If \(I\) and \(J\) are Koszul-regular and
+\(0\to I/IJ\to J/J^2\to (J/I)/(J/I)^2\to0\) is split exact over \(R/J\), then
+\(J/I\) is Koszul-regular in \(R/I\). This implication holds locally
+for immersions without a Noetherian hypothesis.
+\end{proposition}
+
+\begin{proof}
+In Spec R form the two closed immersions Spec(R/J)\ensuremath{\to}Spec(R/I)\ensuremath{\to}Spec R. Finite generation gives finite presentation of both closed immersions. The second immersion and the composite are Koszul-regular by the two ideal hypotheses. The displayed splitting supplies the conormal hypothesis. Apply SGA 6 VII, Proposition 1.7(ii), equivalently the Koszul case of Stacks 068Z(3), at every point. This makes the first immersion Koszul-regular, as asserted.
+\end{proof}
+
+\noindent\textit{Source.} Stated in Pierre Berthelot, \emph{Immersions régulières et calcul du K• d’un éclatement} (1971), VII, Proposition 1.7(ii), p. 422. From ``Regular immersions and filtered regularity, after Deligne and the EGA postscript''. Check in the integration: targeted proof check.
+
+\section{Meromorphic functions and sections}
+\label{section-beside-01x1}
+
+\noindent
+This section stands beside Section~\ref{divisors-section-meromorphic-functions} of the Stacks project.
+
+\begin{theorem}[Realizing all meromorphic stalks with a prescribed local ring]
+\label{theorem-vol-iii-d-schemes-papers-thm-meromorphic-realization}
+For a scheme \(X\), let \(\mathcal K_X\) be the sheaf obtained by locally inverting sections of \(\mathcal O_X\) that are nonzerodivisors at every point of their domains, and let \(Q(A)\) be the total quotient ring of a ring \(A\), obtained by inverting all its nonzerodivisors. Fix a nonzero local ring \((A,\mathfrak m)\). As \((X,x)\) ranges over pointed schemes equipped with \(\mathcal O_{X,x}\simeq A\), the possible subrings \(\mathcal K_{X,x}\) of \(Q(A)\) are exactly \(S^{-1}A\) for multiplicative subsets \(S\) of the nonzerodivisors of \(A\). Each occurs on an affine scheme \(X\), with \(x\) a closed point. The scheme contains a closed copy of \(\operatorname{Spec} A\) on which all local rings agree with those of \(\operatorname{Spec} A\). Every point outside it is open and closed and has a field as local ring. If \(A\) is reduced, \(X\) is reduced. One realization used by the proof is \(B=\delta(A)+J\subseteq A\times\prod_{i\in\Sigma\times\mathbf N}\kappa(\mathfrak p_i)\), where \(\Sigma=\{\mathfrak p\in\operatorname{Spec} A:\mathfrak p\cap S=\emptyset\}\), each prime is repeated infinitely often, \(J=\bigoplus_i\kappa(\mathfrak p_i)\) in the second factor, and \(\delta\) is the diagonal residue map. The point \(x\) is the inverse image of \(\mathfrak m\) under \(B\to B/J=A\).
+\end{theorem}
+
+\begin{proof}
+For any scheme let T\_x be the multiplicative subset of O\_{X,x} represented by sections acting injectively on every local ring of some neighbourhood. Stalks commute with sheaf localization, hence K\_{X,x}=T\_x\ensuremath{^{-1}}O\_{X,x}, embedded in the total quotient ring. To realize S\ensuremath{^{-1}}A, let \ensuremath{\Sigma} be all primes disjoint from S, or just the contractions of maximal ideals of S\ensuremath{^{-1}}A. For each prime in \ensuremath{\Sigma} take infinitely many copies of its residue field. Form B from all pairs (a,(b\_i)) whose second coordinates agree, with finitely many exceptions, with the residues of a. Projection to A has kernel J, the direct sum of the fields. Its single-coordinate idempotents e\_i cut out isolated clopen field points. A prime omitting J omits one e\_i, hence is that point. At a prime containing J every finite-support element is killed by 1\ensuremath{-}\ensuremath{\Sigma}e\_i from outside the prime (sum over its support), so all the local rings on Spec A agree. B is reduced if A is reduced by its inclusion into the product. At the inverse image x of the maximal ideal a basic neighbourhood contains all of Spec A and all but finitely many isolated points, since its first coordinate is a unit and has nonzero residue everywhere. Conversely deleting any finite collection gives a basic neighbourhood. If a becomes a unit of S\ensuremath{^{-1}}A, then ab=s for some b\ensuremath{\in}A, s\ensuremath{\in}S, by injectivity of the denominators. Thus a is a nonzerodivisor and has nonzero residue at every testing prime. Its diagonal section acts injectively on B. Otherwise some prime of \ensuremath{\Sigma} contains a, since its image belongs to a maximal ideal of S\ensuremath{^{-1}}A. The infinitely many points carrying that residue field meet every neighbourhood of x, so a vanishes at at least one of them on any neighbourhood and cannot give a locally regular denominator there. Hence T\_x is exactly the unit preimage of S\ensuremath{^{-1}}A, which gives the specified embedded localization.
+\end{proof}
+
+\noindent\textit{Source.} Sharpens a result of Steven Lawrence Kleiman, \emph{Misconceptions about K\_X} (1979), p. 204, construction (**) and stalk formula, followed by the example of a square-zero extension of a domain. From ``Which localizations are stalks of meromorphic functions? After Lê Dũng Tráng and Kleiman''. Check in the integration: targeted proof check.
+
+\begin{theorem}[Closed support of principal annihilators characterizes full meromorphic stalks]
+\label{theorem-vol-iii-d-schemes-papers-thm-meromorphic-support}
+For a scheme \(X\), let \(\mathcal K_X\) be the sheaf obtained by locally inverting sections of \(\mathcal O_X\) that are nonzerodivisors at every point of their domains, and let \(Q(A)\) be the total quotient ring of a ring \(A\), obtained by inverting all its nonzerodivisors. Let \(X=\operatorname{Spec} R\). The equality \(\mathcal K_{X,x}=Q(\mathcal O_{X,x})\) for every \(x\) is equivalent to the following condition: for each \(a\in R\), the support of the principal annihilator \((0:_R a)\) is closed in \(\operatorname{Spec} R\). In particular, the equality holds if every principal annihilator is finitely generated, as on an affine coherent scheme. Here \(\mathop{\mathrm{Supp}}_R E=\{\mathfrak p\in\operatorname{Spec} R:E_{\mathfrak p}\ne0\}\) and \((0:_R a)=\{r\in R:ra=0\}\).
+\end{theorem}
+
+\begin{proof}
+Again let T\_x consist of germs represented by locally regular sections near x. If ab\ensuremath{\in}T\_x, shrink to representatives whose product is regular at every point. Both factors then act injectively there, so a,b\ensuremath{\in}T\_x. This shows T\_x is the inverse image of the units in its localization: if (a/1)(b/t)=1, then ab=t since every element of T\_x acts injectively. For a\ensuremath{\in}R put E=(0:a), so exactness of localization gives U\_a={p\ensuremath{\mid}a is regular in R\_p}=Spec R\ensuremath{\setminus}Supp E. Membership of a\_x in T\_x is exactly membership of x in the interior of U\_a: equality with some locally regular representative holds on a smaller neighbourhood. If all fraction stalks equal Q(R\_x), every regular germ is a unit of T\_x\ensuremath{^{-1}}R\_x and hence belongs to T\_x, so each U\_a is open. Conversely if these sets are open and a/b is regular in R\_x with b\ensuremath{\notin}x, then on D(b)\ensuremath{\cap}U\_a this fraction represents a locally regular section. This proves the converse. Finite modules have closed support V(Ann E), and principal annihilators are finite in a coherent ring.
+\end{proof}
+
+\noindent\textit{Source.} Sharpens a result of the Stacks project, Tag 02OV(1), the Noetherian case, whose proof uses finite generation of the annihilator. From ``Which localizations are stalks of meromorphic functions? After Lê Dũng Tráng and Kleiman''. It generalizes \ref{divisors-lemma-locally-Noetherian-K} of the Stacks project. Check in the integration: targeted proof check.
+
+\begin{example}[The meromorphic stalk on a square-zero thickening of the plane]
+\label{example-research-sa23-sa23-d-13}
+For an infinite field k, put R=k{[}x,y{]}, N=\ensuremath{\oplus}\_{a\ensuremath{\in}k}R/(x,y\ensuremath{-}a), A=R\ensuremath{\mathchar\numexpr"2000+\symAMSb*"100+"6E\relax }N, X=Spec A and p=(x)\ensuremath{\mathchar\numexpr"2000+\symAMSb*"100+"6E\relax }N. The local ring at p is R\_(x); the stalk of the sheaf of locally regular denominators there is R\_(x)\ensuremath{\times}. Consequently the meromorphic stalk is R\_(x), strictly inside the fraction field k(x,y).
+\end{example}
+
+\noindent
+\textit{Argument.} Each element of N has finite support, and at p the product of the finitely many corresponding y\ensuremath{-}a is invertible, so N\_p=0. Every local unit becomes an invertible section after shrinking. Represent a proposed nonunit denominator germ by b/s\^{}n on D(s), so its polynomial numerator modulo (x) vanishes identically, and s(0,y) is nonzero. Choose a\ensuremath{\in}k where s(0,a)\ensuremath{\neq}0. The index-a summand survives on this open, and is killed by the numerator. The represented section fails local regularity on every such open. Only units are denominators, and 1/x witnesses strict inclusion.
+
+Kleiman, p. 204, gives the general square-zero construction. Restricting the sum to rational closed points of the line still meets every principal neighborhood of its generic point over an infinite field.
+
+\noindent\textit{Source.} Sharpens a result of Steven Lawrence Kleiman, \emph{Misconceptions about K\_X} (1979), p. 204, square-zero sum along closed points over a nonmaximal prime. From ``Grothendieck's EGA Drafts and Letters [0.6em] Discrete formal smoothness, Cohen factorizations, regular ...''. Check in the integration: independent re-proof.
+
+\begin{proposition}[The sheaf of locally regular sections]
+\label{proposition-vol-iii-d-schemes-proposition-locally-regular-sheaf}
+For a ringed space \(X\), the assignment
+\[\mathcal{S}(\mathcal O_X)(U)=
+ \{s\in\mathcal O_X(U):s_x\text{ is a nonzerodivisor for every }x\in U\}\]
+is a multiplicative subsheaf. Equivalently, \(s\) belongs to it if
+and only if \(s|_V\) is a nonzerodivisor in \(\mathcal O_X(V)\) for every
+open \(V\subset U\). The assignment that tests only \(V=U\) need
+not be a presheaf, even for a Noetherian scheme of finite type
+over a field.
+\end{proposition}
+
+\begin{proof}
+Injectivity of multiplication on all stalks is local. If multiplication kills a section, take germs to see it vanishes. Conversely represent a stalkwise annihilator by a section and shrink to an open on which its product with the denominator vanishes. This proves the criterion on all subopens and shows closure under multiplication and gluing. Kleiman's thickening of P\ensuremath{^{1}}\ensuremath{\times}A\ensuremath{^{1}} by O\_(P\ensuremath{^{1}})(\ensuremath{-}1) on the zero fiber has global ring k{[}t{]} because the square-zero module has no global sections. On an affine chart the module is k{[}z{]} annihilated by t, giving a global nonzerodivisor whose restriction kills a nonzero section. The finite coherent ideal keeps the scheme Noetherian of finite type.
+\end{proof}
+
+\noindent\textit{Source.} Stated in Lê Dũng Tráng, \emph{Letter to Alexander Grothendieck on EGA IV, 20.1 and 21.2} (11 January 1968), Cote 23, scan 045, corrected denominator presheaf. From ``Regular sequences, differentials and meromorphic denominators: corrections to EGA''. Check in the integration: targeted proof check.
+
+\begin{proposition}[Admissible meromorphic denominators and the order on Cartier divisors]
+\label{proposition-vol-iii-d-schemes-proposition-meromorphic-units-pullbacks}
+\(\mathcal{S}(\mathcal O_X)\) is the subsheaf of sections nonzero-divisorial at every stalk, and \(\mathcal{M}_X=\mathcal O_X[\mathcal{S}(\mathcal O_X)^{-1}]\). For a ringed space \(X\) with the denominator convention above,
+\[\mathcal O_X\hookrightarrow\mathcal{M}_X,\qquad
+ \mathcal{S}(\mathcal{M}_X)=\mathcal{M}_X^\times,\qquad
+ \mathcal O_X\cap\mathcal{M}_X^\times=\mathcal{S}(\mathcal O_X).\]
+For a morphism of ringed spaces \(f:X'\to X\), let \(\mathcal{S}_f\) consist
+of the locally regular sections of \(\mathcal O_X\) whose pullbacks are locally
+regular on \(X'\). This is a multiplicative subsheaf, and there is a
+unique map
+\[f^{-1}(\mathcal O_X[\mathcal{S}_f^{-1}])\longrightarrow\mathcal{M}_{X'}\]
+extending the structure map.
+
+The positive Cartier-divisor sheaf is the image of
+\(\mathcal{S}(\mathcal O_X)\) in \(\mathcal{M}_X^\times/\mathcal O_X^\times\).
+If \(D|_U=\operatorname{div}(g)\) and \(f\) is a meromorphic unit, then
+\(\operatorname{div}(f)|_U\geq D|_U\) if and only if
+\(f|_U=tg\) for \(t\in\mathcal{S}(\mathcal O_X)(U)\).
+\end{proposition}
+
+\begin{proof}
+Localizing only at locally regular sections preserves the injections of rings and stalks. Write a regular meromorphic section locally as a/t. If a germ of a kills a local element then a/t kills its image in the meromorphic stalk, forcing it to vanish. Thus a is a local denominator and t/a is the inverse. This gives the description of meromorphic units and their intersection with the structure sheaf. Denominators pulling back regularly form a subsheaf by the same local test, so the map from its localization exists uniquely. Finally f/g represents div(f)\ensuremath{-}D. The class is positive exactly when that quotient lies locally in the regular denominator sheaf; the sections agree on overlaps and glue.
+\end{proof}
+
+\noindent\textit{Source.} Stated in Lê Dũng Tráng, \emph{Letter to Alexander Grothendieck on EGA IV, 20.1 and 21.2} (11 January 1968), Cote 23, scans 045–046, corrections to IV 20.1.4, 20.1.8, 20.1.11 and 21.1.5–6. From ``Regular sequences, differentials and meromorphic denominators: corrections to EGA''. Check in the integration: targeted proof check.
+
+\begin{proposition}[The coefficient of the canonical Cartier section]
+\label{proposition-vol-iii-d-schemes-proposition-canonical-cartier-coefficient}
+\(\mathcal{M}_X\) is the localization of \(\mathcal O_X\) by stalkwise nonzerodivisor sections. Let \(\mathcal J\subset\mathcal{M}_X\) be an invertible fractional ideal.
+The canonical map
+\[\mu:\mathcal J\otimes_{\mathcal O_X}\mathcal{M}_X\longrightarrow\mathcal{M}_X\]
+is multiplication. On an open where \(\mathcal J=\mathcal O_X f\), its
+coefficient expression is \(a\mapsto fa\), not \(a\mapsto f^{-1}a\).
+For a Cartier divisor \(D\), the meromorphic section
+\(s_D=\mu^{-1}(1)\) of \(\mathcal O_X(D)\) satisfies \(\operatorname{div}(s_D)=D\).
+\end{proposition}
+
+\begin{proof}
+An invertible fractional ideal is locally generated by f, and its inclusion remains injective after localization. Multiplication by f is injective in the meromorphic sheaf and f is thus a unit there. In the chosen basis the multiplication map sends the coefficient a to fa. For D locally given by g, the basis of O(D) is g inverse, hence the preimage of 1 has coefficient g and its divisor is D. The local computations agree under change by a regular unit.
+\end{proof}
+
+\noindent\textit{Source.} Stated in Lê Dũng Tráng, \emph{Letter to Alexander Grothendieck on EGA IV, 20.1 and 21.2} (11 January 1968), Scan 046, correction to EGA IV 21.2.9. From ``Regular sequences, differentials and meromorphic denominators: corrections to EGA''. Check in the integration: targeted proof check.
+
+\section{Weil divisors}
+\label{section-beside-0be0}
+
+\noindent
+This section stands beside Section~\ref{divisors-section-Weil-divisors} of the Stacks project.
+
+\begin{example}[The point increment of a curve linear system]
+\label{example-hexagon-series-w-camp-27}
+For a Weil divisor D on a normal proper integral variety over k, put L(D)={f\ensuremath{\in}k(X)\ensuremath{^{x}} : div(f)+D\ensuremath{\geq}0}\ensuremath{\cup}{0}. On a curve, adding a closed point P increases dim L(D) by at most {[}\ensuremath{\kappa}(P):k{]}. On \ensuremath{\mathbf{P}}\ensuremath{^{1}}, L(d\ensuremath{\infty})=k{[}t{]}\ensuremath{\leq}d. On \ensuremath{\mathbf{P}}\ensuremath{^{1}} over \ensuremath{\mathbf{R}} the closed point Q defined by t\ensuremath{^{2}}+1 gives equality of increment two at D=0.
+\end{example}
+
+\noindent
+\textit{Argument.} The coefficient at the newly permitted pole gives an injection L(D+P)/L(D) into the one-dimensional \ensuremath{\kappa}(P)-space of its leading terms. At infinity the sections with a pole of order at most d are precisely polynomials of degree \ensuremath{\leq}d. At the indicated quadratic point the three sections 1, 1/(t\ensuremath{^{2}}+1), t/(t\ensuremath{^{2}}+1) span all allowed functions by division of a numerator of degree at most two.
+
+\noindent\textit{Source.} From ``Notes from the Camp''. Check in the integration: targeted proof check.
 
 \section{More on invertible modules}
 \label{section-beside-0bd6}
@@ -771,7 +1004,7 @@ Let \(X\) be a locally Noetherian normal scheme. Pullback induces an isomorphism
 The retained wording on Montpellier 57, image 101 (folio 100), asks for surjectivity of Laurent pullback; evaluation at 1 makes it injective. FGA 236, Théorème 2.1(ii) and its erratum at collected p. 303 identify the punctured affine line and its Laurent coordinate. For a normal Noetherian domain A the class group of A{[}t{]} or A{[}t,t\ensuremath{^{-1}}{]} is Cl(A): over Frac(A) the target is factorial, so one eliminates the horizontal part by a rational function. The remaining vertical relations come from units of the generic polynomial or Laurent ring, namely constants times an allowed power of t, which introduces no vertical divisor. Flatly extending a rank-one reflexive ideal preserves reflexivity here (localize in codimension one, or use finite presentation and flat base change for the double dual). If its extension is invertible, it was invertible by faithfully flat descent. This proves local affine Picard invariance. On the normal integral components glue the local pullbacks: the extra Laurent exponents form a locally constant integer cocycle, trivial since the constant sheaf on an irreducible space is flasque. Polynomial variables introduce no units. Pullback has a section so is injective. Iterate this argument; all successive bases remain locally Noetherian and normal. In the proper normal connected Picard setting rigidification at a k-point identifies a family of line bundles parametrized by \ensuremath{\mathbb{G}}\_m with a morphism to Pic, and Pic(\ensuremath{\mathbb{G}}\_m)=0. Such a family is pulled back from X, hence the morphism is constant.
 \end{proof}
 
-\noindent\textit{Source.} Sharpens a result of ``Picard. Notes and correspondence, cote 57'', PDF 101 (folio 100), lines 7–20, Laurent surjectivity and constancy. Check in the integration pass: independent re-proof.
+\noindent\textit{Source.} Sharpens a result of Alexander Grothendieck, \emph{Picard. Notes and correspondence, cote 57} (1962–circa 1968), PDF 101 (folio 100), lines 7–20, Laurent surjectivity and constancy. From ``Consequences of the sealed opening: the H0A2 object''. Check in the integration: targeted proof check.
 
 \begin{proposition}[Parafactoriality of a local ring and its punctured spectrum]
 \label{proposition-h0a2-1-64}
@@ -782,7 +1015,7 @@ For a Noetherian local ring \((A,\mathfrak m)\) with punctured spectrum \(U=\ope
 Grothendieck's notes at Montpellier 58, images 032, 039 and 066, concern extension of line bundles and the terminology for local factoriality. For the precise statement, SGA 2 XI.3.1 defines the equivalence on invertible sheaves, and Proposition XI.3.5 specializes it to a punctured local spectrum: depth at least two gives extension of functions and Hom modules, and Pic(U)=0 gives essential surjectivity since invertible modules over A are free. Théorème XI.3.13(i),(ii) proves the regular and complete-intersection cases with the indicated dimensions. In a DVR a uniformizer is invertible at the unique point of U but fails to be a unit of A; depth is one. The programme on the leaf and the numbered modernized theorem have distinct roles.
 \end{proof}
 
-\noindent\textit{Source.} Stated in Alexander Grothendieck, \emph{Application au groupe de Picard} (1962 seminar; published 1968), XI.3.1, 3.5, Théorème 3.13(i),(ii), punctured local criterion, regular and complete-intersection cases. Check in the integration pass: used and rechecked in this run.
+\noindent\textit{Source.} Stated in Alexander Grothendieck, \emph{Application au groupe de Picard} (1962 seminar; published 1968), XI.3.1, 3.5, Théorème 3.13(i),(ii), punctured local criterion, regular and complete-intersection cases. From ``Consequences of the sealed opening: the H0A2 object''. Check in the integration: targeted proof check.
 
 \begin{proposition}[The Picard group of a seminormal nonnegatively graded algebra]
 \label{proposition-h0a2-1-78}
@@ -793,7 +1026,7 @@ Let S=\ensuremath{\oplus}\_{d\ensuremath{\geq}0}S\_d be a reduced seminormal com
 Grothendieck asks about Pic of the affine cone in the box on Montpellier 58, image 065 (footer 64). For the precise generalization write j:S\ensuremath{_{0}}\ensuremath{\to}S and \ensuremath{\varepsilon}:S\ensuremath{\to}S\ensuremath{_{0}} for inclusion and projection. The degree character H:S\ensuremath{\to}S{[}t{]}, x\_d\ensuremath{\mapsto}x\_dt\^{}d, gives upon evaluation at 0 the composite j\ensuremath{\varepsilon}, and at 1 the identity of S. By the Traverso--Swan theorem for reduced seminormal rings, Pic(S)\ensuremath{\to}Pic(S{[}t{]}) is an isomorphism. Both evaluations induce its inverse, so j\ensuremath{\varepsilon} induces the identity on Pic(S). The equality \ensuremath{\varepsilon}j=id gives the other inverse. This works with arbitrary reduced seminormal S and arbitrary coefficient ring S\ensuremath{_{0}}. Normal rings are seminormal; a field has zero Picard group.
 \end{proof}
 
-\noindent\textit{Source.} Sharpens a result of ``Divisors additions: dated earlier formulations and proof records'', Divisors additions, AS 0210, Normal graded affine cones have trivial Picard group. Check in the integration pass: independent re-proof.
+\noindent\textit{Source.} From ``Divisors additions: dated earlier formulations and proof records'', Divisors additions, AS 0210, Normal graded affine cones have trivial Picard group. Check in the integration: targeted proof check.
 
 \begin{proposition}[Picard group of a punctured line bundle and the punctured full cone]
 \label{proposition-h0a2-1-81}
@@ -804,7 +1037,7 @@ Let \(X\) be a normal connected projective variety over a field, let \(L\) be ve
 The cone diagram of Montpellier 58, images 065 and 067, suggests the quotient. EGA II (8.7.5) and (8.8.5)--(8.8.6) identify the complement of the vertex of the full section-ring cone with the indicated torsor: on the basic charts of a degree-one trivializing section the scaling coordinate is invertible; these cover the punctured cone. For any L on the indicated normal integral base let q be its frame torsor (with inverse-line convention). Locally this is a Laurent chart and any line bundle is locally pulled back from X by Laurent Picard invariance, so R\ensuremath{^{1}}q\_*G\_m=0 in the Zariski topology. The degree of a Laurent unit gives an exact sequence O\_X\ensuremath{\times}\ensuremath{\to}q\_*O\ensuremath{\times}\ensuremath{\to}\ensuremath{\mathbf{Z}}\_X with the first map injective and the last surjective as a sheaf. The boundary from H\ensuremath{^{0}}(\ensuremath{\mathbf{Z}}\_X)=\ensuremath{\mathbf{Z}} sends 1 to L or its inverse according to the fibre-coordinate convention, generating the same subgroup. H\ensuremath{^{1}}(X,\ensuremath{\mathbf{Z}}\_X)=0 because X is irreducible. The low-degree exact sequences now give Pic(T\ensuremath{\times})=Pic(X)/\ensuremath{\mathbf{Z}}{[}L{]}.
 \end{proof}
 
-\noindent\textit{Source.} Sharpens a result of ``Divisors additions: dated earlier formulations and proof records'', Divisors additions, AS 0213, Picard group of a punctured full cone. Check in the integration pass: independent re-proof.
+\noindent\textit{Source.} From ``Divisors additions: dated earlier formulations and proof records'', Divisors additions, AS 0213, Picard group of a punctured full cone. Check in the integration: targeted proof check.
 
 \begin{proposition}[Factorial local domains of dimension at least two are parafactorial]
 \label{proposition-h0a2-1-125}
@@ -815,7 +1048,17 @@ Let \((A,\mathfrak m)\) be a Noetherian factorial local domain of dimension at l
 On Montpellier 58, image 066, folio 65, Grothendieck diagrams the relation between local factoriality and parafactoriality. In the precise version the dimension condition is essential. If A is a Noetherian local UFD of dimension \ensuremath{\geq}2 it is normal, hence is the intersection of its height-one valuation rings (Stacks 031T). Removing its closed point removes none of these primes, so \ensuremath{\Gamma}(U,O)=A and the same holds on units. Every line bundle on U admits a rational section, giving a Cartier divisor whose closure is a Weil divisor on Spec A. By factoriality that divisor is principal and so is its restriction. Thus Pic(U)=0. All objects are isomorphic to the trivial line; the global-function identity gives full faithfulness on all morphisms, hence the equivalence. This is the local criterion in SGA 2 XI.3.5 and the factorial comparison in XI.3. For a DVR a uniformizer is a unit only after restriction to U.
 \end{proof}
 
-\noindent\textit{Source.} Stated in Alexander Grothendieck, \emph{Application au groupe de Picard} (1962 seminar; published 1968), Exposé XI, Corollaire 3.10(i)\ensuremath{\Rightarrow}(ii)(b) and Proposition 3.5, factorial local domains of dimension at least two. Check in the integration pass: used and rechecked in this run.
+\noindent\textit{Source.} Stated in Alexander Grothendieck, \emph{Application au groupe de Picard} (1962 seminar; published 1968), Exposé XI, Corollaire 3.10(i)\ensuremath{\Rightarrow}(ii)(b) and Proposition 3.5, factorial local domains of dimension at least two. From ``Consequences of the sealed opening: the H0A2 object''. Check in the integration: targeted proof check.
+
+\begin{remark}[The determinant twist in duality for line-valued binary quadratic forms]
+\label{remark-hexagon-series-w-camp-f39}
+For a rank-two vector bundle E, line bundle L and quadratic form q:E\ensuremath{\to}L, the canonical adjoint is a form E\ensuremath{\vee}\ensuremath{\to}L\ensuremath{\otimes}det(E)\ensuremath{^{-2}}, involutive after also dualizing E and transforming the target line. There need not be any bijection with same-L forms on E\ensuremath{\vee}.
+\end{remark}
+
+\noindent
+\textit{Argument.} The wedge pairing identifies E\ensuremath{\vee} canonically with E\ensuremath{\otimes}det(E)\ensuremath{^{-1}}. A quadratic law scales the target by the square of that line; in a basis the coefficients (a,b,c) become (c,\ensuremath{-}b,a). Dualizing again cancels both determinant twists. On \ensuremath{\mathbf{P}}\ensuremath{^{1}} take E=O(\ensuremath{-}1)\ensuremath{^{2}} and L=O. Its form space has dimension nine, the sum of three copies of H\ensuremath{^{0}}(O(2)), whereas E\ensuremath{\vee} has only the zero form with this target.
+
+\noindent\textit{Source.} From ``Notes from the Camp''. Check in the integration: independent re-proof.
 
 \section{Weil divisors on normal schemes}
 \label{section-beside-0ebk}
@@ -893,7 +1136,7 @@ at all other height-one primes, giving
 Nonprincipality for every \(1\le a<n\) proves exact order \(n\).
 For the normality and reflexivity criteria and the identification of
 rank-one reflexive modules with divisor classes, see
-Lemma \ref{algebra-lemma-criterion-normal}, Lemma \ref{more-algebra-lemma-reflexive-over-normal}, Lemma \ref{divisors-lemma-normal-class-group}.
+{[}lit:Stacks, Tags 031S, 0AVB, and 0EBM{]}.
 
 For the last assertion, the first divisor class gives a homomorphism
 \[c_1:G_0(S)\longrightarrow\operatorname{Cl}(S).\]
@@ -907,14 +1150,14 @@ This map takes a rank-one reflexive ideal to its class and takes a
 free module to zero. Since \(S\) is local, it kills every perfect
 complex and descends to \(K_0D_{\mathrm{sg}}(S)\).
 The inclusion into the idempotent completion induces an injection
-on \(K_0\), by [Thomason1997, Corollary 2.3, p.~6].
+on \(K_0\), by {[}lit:Thomason97Dense, Corollary 2.3, p. 6{]}.
 Thus a relation \(r[I_1]=0\) after idempotent completion already
 holds before it, and applying \(c_1\) proves \(n\mid r\).
 No map from the new idempotent objects to \(\operatorname{Cl}(S)\)
 is required. For the upper bound, S/(X)\ensuremath{\cong}O{[}t{]}/(t\^{}n) has a filtration by powers of t with n quotients all isomorphic to S/\ensuremath{\mathfrak{p}}\ensuremath{\cong}O as S-modules. The class of S/(X) vanishes in G\ensuremath{_{0}}(S) by the length-one free resolution using multiplication by the non-zero-divisor X. Hence n{[}S/\ensuremath{\mathfrak{p}}{]}=0 in G\ensuremath{_{0}}(S). The exact sequence 0\ensuremath{\to}I\ensuremath{_{1}}\ensuremath{\to}S\ensuremath{\to}S/\ensuremath{\mathfrak{p}}\ensuremath{\to}0 gives n{[}I\ensuremath{_{1}}{]}=0 after passing to the singularity category, and then in its idempotent completion. The first Chern class obstruction and Thomason, Corollary 2.3, supply the reverse divisibility; thus the order is exactly n.
 \end{proof}
 
-\noindent\textit{Source.} Sharpens a result of ``Grothendieck’s question on symmetric-group lattices over local rings'', A133 paper, prime\_to\_p\_truncations\_all\_dvr, lemma “Exact divisor-class order on the prime-to-p surface”. Check in the integration pass: independent re-proof.
+\noindent\textit{Source.} From ``Grothendieck’s question on symmetric-group lattices over local rings'', A133 paper, prime\_to\_p\_truncations\_all\_dvr, lemma “Exact divisor-class order on the prime-to-p surface”. Check in the integration: targeted proof check.
 
 \begin{proposition}[Pure-power surface classes under a first-order unit perturbation]
 \label{proposition-prop-pure-power-unit-surface}
@@ -941,12 +1184,13 @@ equation is \(Y^p\). Thus the unique height-one prime over
 \(\pi\) is the image of \((\pi,Y)\). In the regular ambient
 ring localized at this prime, \(t\) is a unit, and
 \begin{equation}
+\qquad(\text{1})
  g(X)+(1+\pi v)t^n\equiv\pi v t^n\pmod{(\pi,Y)^2}.
 \end{equation}
 All intermediate binomial coefficients lie in \((p)\subseteq
 (\pi^2)\). The pure \(t^n\) terms cancel for odd \(p\); at
 \(p=2\), their sum is \(2t^n\in(\pi^2)\).
-The right side of [eq:pure-power-unit-vertical] is outside
+The right side of (1) is outside
 the square of the ambient maximal ideal, so this height-one
 localization is regular.
 
@@ -954,14 +1198,14 @@ At a height-one prime not containing \(\pi\), the derivative
 \(g'(X)=p(1+X)^{p-1}\) is a unit. Here \(1+X\) is already a
 unit in the formal ambient ring. These localizations are therefore
 regular as well. Serre's \(R_1+S_2\) criterion proves normality
-Lemma \ref{algebra-lemma-criterion-normal}.
+{[}lit:Stacks, Tag 031S{]}.
 
 For \(1\le b\le n\), put \(I_b=(X,t^b)\).
 Its quotient \(S_c/I_b\simeq O[t]/t^b\) has depth one, so the
 depth lemma gives depth two for \(I_b\). At height-one primes
 the ideal is torsion-free over a DVR. Hence it is a rank-one
 reflexive module, and represents a divisor class
-Lemma \ref{more-algebra-lemma-reflexive-over-normal}, Lemma \ref{divisors-lemma-normal-class-group}.
+{[}lit:Stacks, Tags 0AVB and 0EBM{]}.
 
 The prime \(J_c\) has quotient \(O\). At its localization,
 \(p\), \(h(X)\), and \(c\) are units, so \(Xh=-ct^n\) gives
@@ -984,7 +1228,7 @@ contrary to the two preceding observations. Thus every \(I_b\),
 \(\operatorname{div}(X)=nJ_c\), this proves exact order \(n\). For general v the vertical initial class is \ensuremath{\pi}v t\^{}n and remains nonzero in the cotangent space because v and t are units there. The t-filtration, determinant class and density argument in the preceding prime-to-p result apply unchanged to S\_c, with S\_c/(X)=O{[}t{]}/(t\^{}n) and S\_c/J\_c=O.
 \end{proof}
 
-\noindent\textit{Source.} Sharpens a result of ``Grothendieck’s question on symmetric-group lattices over local rings'', A133 paper, pure\_power\_vanishing\_families, Proposition “A unit-perturbed pure-power surface class”. Check in the integration pass: independent re-proof.
+\noindent\textit{Source.} From ``Grothendieck’s question on symmetric-group lattices over local rings'', A133 paper, pure\_power\_vanishing\_families, Proposition “A unit-perturbed pure-power surface class”. Check in the integration: targeted proof check.
 
 \begin{lemma}[Cartier indices tested by discrete valuation specializations]
 \label{lemma-lem-cartier-index-contact}
@@ -1009,7 +1253,7 @@ specialization requires \(5^{j-1}\mid i\). The calculation works in any dimensio
 The Cartier multiples of D form a subgroup i\ensuremath{\mathbf{Z}} of \ensuremath{\mathbf{Z}} containing N. In a local ring a Cartier divisor is principal. Choose f with div(f)=iD; by the height-one intersection description (031T), f\ensuremath{\in}R and h/f\^{}(N/i) is a unit. Every indicated local map therefore gives e\_j=(N/i)v\_j(f), so N/i divides gcd(N,e\ensuremath{_{1}},\ensuremath{\ldots},e\_r), equivalently N/gcd(N,e\ensuremath{_{1}},\ensuremath{\ldots},e\_r) divides i. No completeness, dimension or residue assumption enters this valuation equality. For N=1300 and e=260 it gives 5, while for N=52\ensuremath{\cdot}5\^{}j it gives 5\^{}(j\ensuremath{-}1).
 \end{proof}
 
-\noindent\textit{Source.} Sharpens a result of ``Ramification thresholds for Grothendieck’s inertia-character question, after Bondarko and Drinfeld'', Cartier indices and specialization through a singular quotient, Lemma “The local Cartier-index constraint”. Check in the integration pass: independent re-proof.
+\noindent\textit{Source.} From ``Ramification thresholds for Grothendieck’s inertia-character question, after Bondarko and Drinfeld'', Cartier indices and specialization through a singular quotient, Lemma “The local Cartier-index constraint”. Check in the integration: targeted proof check.
 
 \begin{proposition}[A discriminant-exponent bound for rational exceptional trees]
 \label{proposition-d-rational-tree-qfactorial}
@@ -1031,7 +1275,7 @@ Here \(\operatorname{Cl}(A)\) is the Weil divisor class group; locally \(\mathbf
 We assume that the exceptional divisor is nonempty, and write
 \(M=(E_i\cdot E_j)\). The exceptional intersection matrix is negative
 definite, with nonnegative off-diagonal entries
-[Kollar2013D, Section 10.1].
+{[}lit:KollarSurfaceNeg, Section 10.1{]}.
 There is a positive integral exceptional cycle \(Z\) such that
 \(Z\cdot E_i<0\) for every \(i\). Here is a direct linear-algebra argument.
 Put \(B=-M\) and solve \(Bv=\mathbf1\) over \(\mathbf Q\).
@@ -1046,10 +1290,10 @@ of the required \(Z\).
 
 The invertible sheaf \(\mathcal O_Z(-Z)\) has positive degree on every
 reduced component of \(Z\), and is therefore ample
-Lemma \ref{varieties-lemma-ampleness-in-terms-of-degrees-components}.
+{[}lit:Stacks, Lemma 33.44.15, tag 0B5Y{]}.
 Serre vanishing supplies an integer \(N\geq1\) such that
 \[H^1(Z,\mathcal O_Z(-nZ))=0\qquad(n\geq N)\]
-Lemma \ref{coherent-lemma-vanshing-gives-ample}.
+{[}lit:Stacks, Lemma 30.17.1, tag 0B5U{]}.
 The thickening \(nZ\subset(n+1)Z\) has square-zero ideal
 \(\mathcal O_Z(-nZ)\). Its units--Picard exact sequence shows that
 \[\operatorname{Pic}((n+1)Z)\longrightarrow\operatorname{Pic}(nZ)
@@ -1059,7 +1303,7 @@ and that
    \longrightarrow H^0(nZ,\mathcal O_{nZ}^{\times})
  \quad\hbox{is surjective}\]
 for every \(n\geq N\)
-Lemma \ref{more-morphisms-lemma-picard-group-first-order-thickening}.
+{[}lit:Stacks, Lemma 37.4.1, tag 0C6R{]}.
 In particular, the first finite thickening \(NZ\) detects a line bundle
 which is trivial on every higher thickening; the surjectivity on units
 also permits compatible choices of its trivializations.
@@ -1091,7 +1335,7 @@ topology, because their radicals agree on the Noetherian scheme \(Y\).
 The theorem on formal functions in degree zero thus algebraizes the
 compatible trivializing sections to a section of
 \(\mathcal L^{\otimes p^a}\) on \(Y\)
-Theorem \ref{coherent-theorem-formal-functions}.
+{[}lit:Stacks, Theorem 30.20.5, tag 02OC{]}.
 Its vanishing locus is closed and disjoint from \(E\).
 Its proper image in the local scheme \(\operatorname{Spec}A\) is
 therefore empty. Hence the section is everywhere nonvanishing.
@@ -1104,7 +1348,7 @@ Properness and flat base change give
 \[H^0(Y,\mathcal M)\otimes_A\widehat A
    =H^0(Y_{\widehat A},\mathcal M_{\widehat A})\simeq\widehat A,\]
 where we also use \(f_*\mathcal O_Y=\mathcal O_{\operatorname{Spec}A}\)
-Lemma \ref{coherent-lemma-flat-base-change-cohomology}.
+{[}lit:Stacks, Lemma 30.5.2, tag 02KH{]}.
 Consequently the finite \(A\)-module \(H^0(Y,\mathcal M)\) is free of
 rank one. Its evaluation map on \(Y\) is an isomorphism after the same
 faithfully flat base change, and hence is an isomorphism before base
@@ -1124,7 +1368,7 @@ principal divisor on \(Y\). Pushing that principal divisor down to
 the asserted bounded exponent and the \(\mathbf Q\)-factorial conclusion. For the sharper coefficient let d be the exponent of \ensuremath{\mathbf{Z}}\^{}r/M\ensuremath{\mathbf{Z}}\^{}r. For any integral intersection vector v of the strict transform, dv=Mw for an integral w. Subtract the exceptional divisor with coefficients w from d times the strict transform. Its intersection with every E\_j is zero. The uniform p\^{}a argument just proved makes its p\^{}a-th power trivial, so pushdown gives d p\^{}a{[}D{]}=0. Negative definiteness makes the cokernel finite and the Smith form identifies d with the largest invariant factor.
 \end{proof}
 
-\noindent\textit{Source.} Sharpens a result of ``Grothendieck's questions on cohomological dimension, Picard schemes, pointed torsors, and fundamental...'', Part D, “A class-group exponent for rational exceptional trees”, D:rational-tree-Qfactorial, formal Picard stabilization and discriminant bound. Check in the integration pass: independent re-proof.
+\noindent\textit{Source.} From ``Grothendieck's questions on cohomological dimension, Picard schemes, pointed torsors, and fundamental ...'', Part D, “A class-group exponent for rational exceptional trees”, D:rational-tree-Qfactorial, formal Picard stabilization and discriminant bound. Check in the integration: targeted proof check.
 
 \begin{lemma}[The exact prime-to-characteristic local Picard quotients on a resolution]
 \label{lemma-d-local-picard-prime-to-p-generators}
@@ -1132,7 +1376,7 @@ There are fixed rank-one reflexive \(R\)-modules \(P_1,\ldots,P_b\)
 such that, for every \(n\) prime to \(p\), every element of
 \(\operatorname{Pic}(U)/n\) is represented by
 \[\bigotimes_{i=1}^b(P_i|_U)^{a_i},
-                         \qquad 0\le a_i<n.             \qquad(\text{D.LBZ.1})\]
+                         \qquad 0\le a_i<n.             \qquad(\text{1})\]
 The modules are independent of \(n\).
 Here \((R,\mathfrak m,k)\) is the complete excellent normal local domain of dimension two in the referenced local cohomology theorem, with algebraically closed residue field of characteristic \(p>0\), and \(U=\operatorname{Spec}R\setminus\{\mathfrak m\}\). The quotient \(\operatorname{Pic}(U)/n\) is by \(n\)th tensor powers; \(b\) may be the number of components of one fixed strict-normal-crossings resolution fibre. For the chosen resolution with components E\_i, write M=(E\_i\ensuremath{\cdot}E\_j). For each n prime to p, the isomorphism on multidegrees identifies Pic(U)/n with coker(M:(\ensuremath{\mathbf{Z}}/n)\^{}b\ensuremath{\to}(\ensuremath{\mathbf{Z}}/n)\^{}b). The fixed generators P\_i give the standard coordinate vectors in this presentation.
 \end{lemma}
@@ -1144,7 +1388,7 @@ whose reduced exceptional fibre \(E\) is a nonempty strict
 normal-crossings curve. A preliminary blowup deals with the
 regular case. This is the same excellent-surface resolution
 and embedded-resolution scope as
-Theorem~[D:local-surface-constant-H2].
+Theorem {[}etale-cohomology-additions-theorem-d-local-surface-constant-h2{]}.
 Write \(E_1,\ldots,E_b\) for its smooth proper components.
 
 First, restriction \(\operatorname{Pic}(Y)\to\operatorname{Pic}(E)\)
@@ -1152,7 +1396,7 @@ is surjective. For a square-zero thickening \(W\subset W'\)
 with ideal \(\mathcal I\), the exact sequence of units gives
 \[\operatorname{Pic}(W')\longrightarrow\operatorname{Pic}(W)
                          \longrightarrow H^2(W,\mathcal I).
-                                                        \qquad(\text{D.LBZ.2})\]
+                                                        \qquad(\text{2})\]
 The last group vanishes when the support has dimension one.
 Apply this first through the finite nilpotent thickening
 from \(E\) to the scheme-theoretic closed fibre, and then
@@ -1164,20 +1408,20 @@ It is an invertible sheaf: algebraize the compatible inverse
 system too, and use full faithfulness to algebraize their
 evaluation isomorphisms. The two tensor products are then
 \(\mathcal O_Y\)
-Section \ref{more-morphisms-section-picard-group-thickening}, Theorem \ref{coherent-theorem-grothendieck-existence}.
+{[}lit:Stacks, Lemma 37.4.1, Tag 0C6Q; Theorem 30.27.1 and proof, Tag 088E{]}.
 
 For \(n\) prime to \(p\), proper base change over the strictly
 henselian ring \(R\) gives
 \[H^2(Y,\mu_n)\simeq H^2(E,\mu_n).
-                                                        \qquad(\text{D.LBZ.3})\]
+                                                        \qquad(\text{3})\]
 Indeed taking sections over \(\operatorname{Spec}R\)
 is the closed geometric-stalk functor and is exact;
 proper base change applies to every proper morphism of
 schemes and an abelian torsion sheaf. Nilpotents in
 the closed fibre have no effect
-Theorem \ref{etale-cohomology-theorem-proper-base-change}.
+{[}lit:Stacks, Theorem 59.91.11 and complete proof, Tag 095T{]}.
 The Kummer injections of \(\operatorname{Pic}/n\) into
-\(H^2(\mu_n)\), together with (D.LBZ.3), show that
+\(H^2(\mu_n)\), together with (3), show that
 \(\operatorname{Pic}(Y)/n\to\operatorname{Pic}(E)/n\)
 is injective. The surjectivity just proved makes it
 an isomorphism. This argument proves divisibility
@@ -1190,7 +1434,7 @@ sequence
 \[1\to\mathcal O_E^\times\to
    \nu_*\mathcal O_{\coprod E_i}^{\times}
        \to\bigoplus_{\text{nodes }x}k_x^\times\to1.
-                                                        \qquad(\text{D.LBZ.4})\]
+                                                        \qquad(\text{4})\]
 The last map takes the ratio of the two values at a
 node. Its cohomology says that the kernel of the
 multidegree map on \(\operatorname{Pic}(E)\) is an
@@ -1208,7 +1452,7 @@ its Cartier divisor on \(E\) has the corresponding
 unit multidegree. Consequently
 \[\operatorname{Pic}(E)/n
                                   \simeq(\mathbf Z/n)^b.
-                                                        \qquad(\text{D.LBZ.5})\]
+                                                        \qquad(\text{5})\]
 Lift those \(b\) line bundles once to \(Y\).
 Restriction \(\operatorname{Pic}(Y)\to\operatorname{Pic}(U)\)
 is onto: a rational Cartier divisor of a line bundle
@@ -1219,10 +1463,190 @@ The chosen line bundles therefore generate
 Their restrictions have unique rank-one reflexive
 extensions \(P_i\) on the normal local surface.
 Reducing their integer exponents modulo \(n\) gives
-(D.LBZ.1). To identify all relations, the restriction Pic(Y)\ensuremath{\to}Pic(U) has kernel generated by the classes O\_Y(E\_i): trivialize on U, extend the rational section across regular Y, and its divisor has support in the exceptional fibre. Thus Pic(U) is the cokernel of \ensuremath{\mathbf{Z}}\^{}b\ensuremath{\to}Pic(Y), with standard vectors going to these exceptional divisors. Reducing modulo n is right exact. The proved isomorphism Pic(Y)/n\ensuremath{\cong}Pic(E)/n\ensuremath{\cong}(\ensuremath{\mathbf{Z}}/n)\^{}b takes each O(E\_i) to its intersection vector with the E\_j, so the matrix in the presentation is exactly M. The choices of the lifted degree-one line bundles and reflexive extensions are made once before varying n.
+(1). To identify all relations, the restriction Pic(Y)\ensuremath{\to}Pic(U) has kernel generated by the classes O\_Y(E\_i): trivialize on U, extend the rational section across regular Y, and its divisor has support in the exceptional fibre. Thus Pic(U) is the cokernel of \ensuremath{\mathbf{Z}}\^{}b\ensuremath{\to}Pic(Y), with standard vectors going to these exceptional divisors. Reducing modulo n is right exact. The proved isomorphism Pic(Y)/n\ensuremath{\cong}Pic(E)/n\ensuremath{\cong}(\ensuremath{\mathbf{Z}}/n)\^{}b takes each O(E\_i) to its intersection vector with the E\_j, so the matrix in the presentation is exactly M. The choices of the lifted degree-one line bundles and reflexive extensions are made once before varying n.
 \end{proof}
 
-\noindent\textit{Source.} Sharpens a result of ``Grothendieck's questions on cohomological dimension, Picard schemes, pointed torsors, and fundamental...'', Part D, post16\_research, D:local-Picard-prime-to-p-generators, equations (D.LBZ.1)–(D.LBZ.5). Check in the integration pass: independent re-proof.
+\noindent\textit{Source.} From ``Grothendieck's questions on cohomological dimension, Picard schemes, pointed torsors, and fundamental ...'', Part D, post16\_research, D:local-Picard-prime-to-p-generators, equations (D.LBZ.1)–(D.LBZ.5). Check in the integration: targeted proof check.
+
+\begin{proposition}[Extension and restriction of scalars for divisorial module classes]
+\label{proposition-hexagon-series-w-camp-divisor-finite-extension}
+Let A be a Noetherian normal domain. For a finite torsion module T put \ensuremath{\chi}\_A(T)=\ensuremath{\Sigma} length(T\_p){[}p{]}, over height-one primes; pseudo-null means zero at primes of height at most one. For a finite module M put c\_A(M)={[}div((\ensuremath{\Lambda}\ensuremath{^{r}}(M/tors M))**){]}\ensuremath{-}{[}\ensuremath{\chi}\_A(tors M){]}, with r its generic rank, bidual over A, and any generic determinant basis. Let B be a finite normal domain over A with fraction-field degree n. Denote divisor pullback with ramification indices by i, and pushforward with residue degrees by N. For finite \(A\)-modules \(M\) and finite \(B\)-modules \(R\),
+\begin{align*}
+ r_B(M\otimes_A B)&=r_A(M),&
+ c_B(M\otimes_A B)&=i(c_A(M)),\\
+ r_A(R)&=n r_B(R),&
+ c_A(R)&=N(c_B(R))+r_B(R)c_A(B).
+\end{align*}
+For torsion modules, respectively,
+\(\chi_B(M\otimes_A B)=i\chi_A(M)\) and
+\(\chi_A(R)=N\chi_B(R)\).
+Pseudo-nullity is preserved and detected by both operations.
+A finite \(B\)-module is reflexive over \(B\) if and only if it is reflexive
+as an \(A\)-module.
+\end{proposition}
+
+\begin{proof}
+Over \(A_{\mathfrak p}\), \(B_{\mathfrak p}\) is finite free, so tensoring
+is exact. A cyclic factor \(A_{\mathfrak p}/(\pi)\) has length \(e\) at
+\(B_{\mathfrak P}\); a simple \(B_{\mathfrak P}\)-factor has length \(f\)
+over \(A_{\mathfrak p}\). Prime filtrations prove the two torsion
+formulas. A generic basis of \(M\), respectively \(R\), gives a free
+submodule with torsion quotient. Additivity of \(c\) proves the class
+identities; the free \(B\)-submodule of rank \(r_B(R)\) contributes
+\(r_B(R)c_A(B)\) on restriction. The rank identities are generic
+vector-space dimensions. Faithful flatness of each local DVR map
+detects vanishing at these primes and at the generic point.
+
+For a \(B\)-lattice in a generic vector space,
+\[R\otimes_A A_{\mathfrak p}
+       =\bigcap_{\mathfrak P\mid\mathfrak p}R_{\mathfrak P}.\]
+Indeed \(B_{\mathfrak p}\) is a semilocal Dedekind domain, and a finite
+torsion-free module there is the intersection of its localizations
+at the maximal ideals. Intersecting again over \(\mathfrak p\) gives
+exactly the same reflexive hull over \(A\) and over \(B\).
+\end{proof}
+
+\noindent\textit{Source.} Stated in Alexander Grothendieck, \emph{Montpellier mathematical papers, cote 60} (undated archival notes), Cote 60, scans 052–060, change of scalar ring for ranks, indices, reflexivity and divisor classes. From ``Notes from the Camp''. Check in the integration: targeted proof check.
+
+\begin{theorem}[Purely inseparable descent of the class group by logarithmic derivatives]
+\label{theorem-hexagon-series-w-camp-divisor-logarithmic}
+Let B be a factorial Noetherian domain of characteristic p\textgreater0 with nonzero derivation \ensuremath{\delta}, L=Frac(B), K=ker(\ensuremath{\delta}:L\ensuremath{\to}L), A=B\ensuremath{\cap}K Noetherian, {[}L:K{]}=p and B finite over A. Let \ensuremath{\mathcal{L}} be the additive group of \ensuremath{\delta}z/z\ensuremath{\in}B for z\ensuremath{\in}L\ensuremath{^{x}} and \ensuremath{\mathcal{L}}\ensuremath{'} that of \ensuremath{\delta}u/u for units u\ensuremath{\in}B\ensuremath{^{x}}. There is a natural injection
+\(\operatorname{Cl}(A)\hookrightarrow\mathcal L/\mathcal L'\).
+It is an isomorphism if the ideal \(B\delta(B)\) is contained in no
+height-one prime of \(B\).
+\end{theorem}
+
+\begin{proof}
+A divisor \(d\) of \(A\) pulls back to \(\operatorname{div}_B(z)\) because
+\(B\) is factorial. At a prime divisor \(P\) of \(B\), the valuation of
+\(z\) is a multiple of the ramification index. Thus \(z\) is a product
+of an element of \(K^\times\) and a unit in \(B_P\), so \(\delta z/z\in B_P\).
+Normality puts it in \(B\). Changing the generator changes it by
+\(\mathcal L'\). If it is a unit logarithmic derivative, \(z/u\in K^\times\);
+injectivity of divisor pullback makes \(d\) principal. This proves the
+injection.
+
+Conversely suppose \(\delta z/z\in B\) and write \(z=u\pi^m\) at \(P\).
+If \(p\nmid m\), then
+\(\delta\pi/\pi=m^{-1}(\delta z/z-\delta u/u)\in B_P\).
+Hence \(\delta\) induces a derivation on the residue field. It is
+nonzero because \(\delta(B)\not\subset P\), and annihilates the
+residue field of \(A_{P\cap A}\). That residue extension has degree
+at least \(p\). Since \(ef\le[L:K]=p\), its ramification index is one.
+If \(p\mid m\), either possible index, one or \(p\), divides \(m\).
+Thus every coefficient of \(\operatorname{div}_B(z)\) is divisible by
+its ramification index, and this divisor descends. Pure inseparability
+gives a unique prime above each prime, completing surjectivity.
+\end{proof}
+
+\noindent\textit{Source.} Stated in Pierre Samuel, notes by M. Pavman Murthy, \emph{Lectures on unique factorization domains} (1964), III, Theorem 2.1, pp. 50–52, logarithmic derivative map and surjectivity criterion. From ``Notes from the Camp''. Check in the integration: targeted proof check.
+
+\begin{lemma}[A unit logarithmic derivative in the two-generator case]
+\label{lemma-hexagon-series-w-camp-divisor-log-unit}
+Let B be a factorial Noetherian domain of characteristic p\textgreater0 with nonzero derivation \ensuremath{\delta}, L=Frac(B), K=ker(\ensuremath{\delta}:L\ensuremath{\to}L), A=B\ensuremath{\cap}K Noetherian, {[}L:K{]}=p and B finite over A. Let \ensuremath{\mathcal{L}} be the additive group of \ensuremath{\delta}z/z\ensuremath{\in}B for z\ensuremath{\in}L\ensuremath{^{x}} and \ensuremath{\mathcal{L}}\ensuremath{'} that of \ensuremath{\delta}u/u for units u\ensuremath{\in}B\ensuremath{^{x}}. Assume p=2, B local and B\ensuremath{\delta}(B)=(\ensuremath{\delta}x,\ensuremath{\delta}y) for x,y in its maximal ideal. Then \ensuremath{\mathcal{L}}\ensuremath{'}=\ensuremath{\mathcal{L}}\ensuremath{\cap}B\ensuremath{\delta}(B).
+\end{lemma}
+
+\begin{proof}
+The inclusion for a unit is immediate. Divide the derivation and logarithmic derivative by the common divisor of \ensuremath{\delta}x,\ensuremath{\delta}y, so their images are coprime. Write t=c\ensuremath{\delta}x+d\ensuremath{\delta}y. Since \ensuremath{\delta}\ensuremath{^{2}}=a\ensuremath{\delta} with \ensuremath{\delta}a=0, differentiation of \ensuremath{\delta}z/z=t gives \ensuremath{\delta}t=at+t\ensuremath{^{2}}. Substitution and coprimality give \ensuremath{\alpha} with \ensuremath{\delta}c+c\ensuremath{^{2}}\ensuremath{\delta}x=\ensuremath{\alpha}\ensuremath{\delta}y and \ensuremath{\delta}d+d\ensuremath{^{2}}\ensuremath{\delta}y=\ensuremath{\alpha}\ensuremath{\delta}x. Applying \ensuremath{\delta} once more gives \ensuremath{\delta}\ensuremath{\alpha}=0. Direct multiplication gives \ensuremath{\delta}u=tu for u=1+cx+dy+(cd+\ensuremath{\alpha})xy. Its residue is 1, so it is a unit. The case of a zero generator follows from the same equations with the other generator a unit after normalization.
+\end{proof}
+
+\noindent\textit{Source.} Stated in Pierre Samuel, notes by M. Pavman Murthy, \emph{Lectures on unique factorization domains} (1964), III, Lemma 5.1, pp. 56–57. From ``Notes from the Camp''. Check in the integration: targeted proof check.
+
+\begin{theorem}[An additive subgroup in the class group of an inseparable surface]
+\label{theorem-hexagon-series-w-camp-divisor-weighted}
+For a field k of characteristic two and i,j\ensuremath{\geq}1 put B=k{[}{[}X,Y{]}{]}, \ensuremath{\delta}X=Y\ensuremath{^{2j}}, \ensuremath{\delta}Y=X\ensuremath{^{2i}}, A=ker \ensuremath{\delta}=k{[}{[}x,y,z{]}{]}/(z\ensuremath{^{2}}\ensuremath{-}x\^{}(2i+1)\ensuremath{-}y\^{}(2j+1)), with x=X\ensuremath{^{2}} and y=Y\ensuremath{^{2}}. The group \(\operatorname{Cl}(A)\) contains a subgroup isomorphic to
+\((k,+)^{N(i,j)}\), where
+\[N(i,j)=\#\{(a,b):0\le a<i,\ 0\le b<j,\
+                  (2j+1)a+(2i+1)b\ge2ij\}.\]
+The isomorphism is one of additive groups; it equips that subgroup
+with a possibly noncanonical \(k\)-vector-space structure.
+\end{theorem}
+
+\begin{proof}
+Give \(X,Y\) weights \(2j+1,2i+1\), respectively, and put \(d=4ij-1\).
+The derivation raises weight by \(d\). If a nonzero solution of
+\(\delta F=F^2\) starts in weight \(q\), comparison of lowest weights
+forces \(q\ge d\). For \(q>d\) its initial form is invariant.
+
+Every invariant initial form of weight \(q\ge4ij\) extends to a
+solution. The required integration is explicit: for a monomial
+\(G=cX^\alpha Y^\beta\) of weight at least \(4ij\), either
+\(\alpha\ge i\) or \(\beta\ge j\), and a primitive of \(G^2\) is, respectively,
+\[c^2X^{2(\alpha-i)}Y^{2\beta+1}
+ \quad\hbox{or}\quad
+ c^2X^{2\alpha+1}Y^{2(\beta-j)}.\]
+Starting with an invariant \(F_0\), recursively choose
+\(\delta F_{n+1}=F_n^2\) by this monomial rule. The weights obey
+\(q_{n+1}=2q_n-d\), so they tend to infinity. The convergent formal
+sum \(\sum_{n\ge0}F_n\) solves the equation. If the starting form
+belongs to \(\mathfrak q\), choose the first primitive when
+\(\alpha\ge2i\) and the second when \(\beta\ge2j\); each primitive
+then stays in \(\mathfrak q\). Thus the recursion also lifts invariant
+initial forms inside that ideal.
+
+Filter the quotient in the identification Cl(A)={F:\ensuremath{\delta}F=F\ensuremath{^{2}}}/{F\ensuremath{\in}(X\^{}{2i},Y\^{}{2j}):\ensuremath{\delta}F=F\ensuremath{^{2}}} obtained from logarithmic derivatives by weight.
+For \(q\ge4ij\) its associated quotient in weight \(q\) is precisely
+\[(A\cap B_q)/(A\cap\mathfrak q\cap B_q),\]
+where \(B_q\) is the space of weight-\(q\) polynomials. Surjectivity
+follows from the recursion; its version preserving \(\mathfrak q\)
+proves the asserted kernel. All sufficiently high quotients vanish,
+since every sufficiently high monomial belongs to \(\mathfrak q\).
+Modulo \(\mathfrak q\), the surviving invariant monomials are
+\(X^{2a}Y^{2b}\) with \(a<i\), \(b<j\); the other generator in
+the displayed invariant-ring presentation already belongs to \(\mathfrak q\).
+The condition that their weight be at least \(4ij\) is exactly the
+inequality in the theorem. Finally all groups involved are vector
+spaces over \(\mathbb F_2\), so the finite filtration splits as additive
+groups. The sum of the dimensions of its \(k\)-vector-space quotients
+is \(N(i,j)\).
+\end{proof}
+
+\noindent\textit{Source.} Stated in Pierre Samuel, notes by M. Pavman Murthy, \emph{Lectures on unique factorization domains} (1964), III, Theorem 5.2, pp. 57–59. From ``Notes from the Camp''. Check in the integration: targeted proof check.
+
+\begin{example}[A complete characteristic-two surface and a Dedekind localization with infinite class group]
+\label{example-hexagon-series-w-camp-614}
+For a field k of characteristic two and i,j\ensuremath{\geq}1 put B=k{[}{[}X,Y{]}{]}, \ensuremath{\delta}X=Y\ensuremath{^{2j}}, \ensuremath{\delta}Y=X\ensuremath{^{2i}}, A=ker \ensuremath{\delta}=k{[}{[}x,y,z{]}{]}/(z\ensuremath{^{2}}\ensuremath{-}x\^{}(2i+1)\ensuremath{-}y\^{}(2j+1)), with x=X\ensuremath{^{2}} and y=Y\ensuremath{^{2}}. For i=j=2, Cl(A)\ensuremath{\cong}{a\ensuremath{\in}k:a\ensuremath{^{16}}=a}\ensuremath{\oplus}(k,+) as additive groups. A{[}1/x{]} is a Dedekind domain with the same class group; it is infinite for an infinite k.
+\end{example}
+
+\noindent
+\textit{Argument.} Give X,Y weight five. The degree-three part of a solution \ensuremath{\delta}F=F\ensuremath{^{2}} is aX\ensuremath{^{3}}+a\ensuremath{^{2}}X\ensuremath{^{2}}Y+a\ensuremath{^{8}}XY\ensuremath{^{2}}+a\ensuremath{^{4}}Y\ensuremath{^{3}}, with a\ensuremath{^{16}}=a, obtained by equating the four coefficients. Above weight fifteen the count has exactly (1,1), giving one copy of (k,+). Its representatives start cX\ensuremath{^{2}}Y\ensuremath{^{2}} and the successive primitives have weights 15+5\ensuremath{\cdot}2\ensuremath{^{n}}. The first term survives modulo (X\ensuremath{^{4}},Y\ensuremath{^{4}}), while the higher corrections belong to that ideal. The additive filtration splits over \ensuremath{\mathbf{F}}\ensuremath{_{2}}. The ideal (x) is prime because z\ensuremath{^{2}}\ensuremath{-}y\ensuremath{^{5}} defines a domain. Inverting x removes only this principal prime divisor from the class group, and removes the closed point from the two-dimensional local normal scheme. The surviving height-one prime (y) gives dimension one.
+
+\noindent\textit{Source.} From ``Notes from the Camp''. Check in the integration: targeted proof check.
+
+\begin{lemma}[Uniform pole bounds on restriction to a prime divisor]
+\label{lemma-hexagon-series-w-camp-linear-restriction}
+For a Weil divisor D on a normal proper integral variety over k, put L(D)={f\ensuremath{\in}k(X)\ensuremath{^{x}} : div(f)+D\ensuremath{\geq}0}\ensuremath{\cup}{0}. Let \(W\) be a prime divisor of a normal proper variety \(X\). Fix a divisor \(B\) whose coefficient at \(W\) is zero. Restriction of \(z\in L(B)\) to the generic point of \(W\) gives a rational function on \(W\). On the normalization \(W^\nu\) all these restrictions lie in one space \(L_{W^\nu}(B^*)\), for a divisor \(B^*\) independent of \(z\).
+\end{lemma}
+
+\begin{proof}
+Choose a finite affine covering \(U_i=\operatorname{Spec}A_i\) meeting \(W\). For every prime divisor \(P\ne W\) in the positive part of \(B|_{U_i}\), choose an element of its height-one prime ideal outside the prime of \(W\). A sufficiently large power has order at least the allowed pole along \(P\). The product \(q_i\) of these powers has \(v_W(q_i)=0\) and makes \(q_i z\) regular in codimension one on \(U_i\) for every \(z\in L(B)\). A normal noetherian domain is the intersection of its height-one valuation rings, so \(q_i z\in A_i\).
+
+The restriction \(\bar q_i\) to \(W\cap U_i\) is nonzero. After normalization, \(\bar q_i\bar z\) is regular. Thus the poles of \(\bar z\) on this open subset of \(W^\nu\) are bounded by the zeros of \(\bar q_i\). There are finitely many opens and each such divisor has finite support. Taking a coefficientwise upper bound of their closures supplies \(B^*\). The normalization is finite over \(W\), hence proper, and has smaller dimension than \(X\).
+\end{proof}
+
+\noindent\textit{Source.} Stated in Alexander Grothendieck, \emph{Picard. Notes and correspondence, cote 57} (1962–circa 1968), Cote 57, scan 267, restriction lemma in the proof of Theorem 1. From ``Notes from the Camp''. Check in the integration: targeted proof check.
+
+\begin{proposition}[Finite-dimensional spaces of meromorphic functions with bounded divisor]
+\label{proposition-hexagon-series-w-camp-linear-finiteness}
+For a Weil divisor D on a normal proper integral variety over k, put L(D)={f\ensuremath{\in}k(X)\ensuremath{^{x}} : div(f)+D\ensuremath{\geq}0}\ensuremath{\cup}{0}. If \(X\) is a normal proper variety, then \(L(D)\) is finite-dimensional for every Weil divisor \(D\).
+\end{proposition}
+
+\begin{proof}
+On a zero-dimensional proper integral variety the function field is finite over the base, and properness makes the same true of global regular functions in any dimension. Enlarge D to its positive part. Induct on dimension and on the total coefficient sum for effective divisors. To add W, either no section attains its newly allowed pole, or choose f with that exact order. Multiplication by 1/f transfers the enlarged space to L(B) with B effective and coefficient zero at W. Its restriction to k(W) has kernel f\ensuremath{^{-1}}L(D). Its image is bounded on the normalization by the uniform restriction lemma and is finite-dimensional by induction on dimension. This proves the induction step.
+\end{proof}
+
+\noindent\textit{Source.} Stated in Alexander Grothendieck, \emph{Picard. Notes and correspondence, cote 57} (1962–circa 1968), Cote 57, scans 269, 267, 265, Theorem 1 and proof. From ``Notes from the Camp''. Check in the integration: targeted proof check.
+
+\begin{proposition}[Regularity of the map of a moving linear system at a normal point]
+\label{proposition-hexagon-series-w-camp-linear-basepoint}
+Let a finite-dimensional system with basis f\ensuremath{_{0}},\ensuremath{\ldots},f\ensuremath{_{r}} give effective Weil divisors D\ensuremath{_{i}}=div(f\ensuremath{_{i}})+D on an integral variety. Suppose no prime divisor is common to all members. At a normal point x, the associated rational map to \ensuremath{\mathbf{P}}\ensuremath{^{r}} is regular precisely when x is outside the support of some member.
+\end{proposition}
+
+\begin{proof}
+A nonvanishing member may be taken as a basis coordinate. Its divisor has zero coefficient at every prime through x. The coordinate ratios therefore have nonnegative valuations at all height-one primes of the normal local ring and are regular there. Conversely choose a target chart where the map is regular at x. All ratios to its denominator are regular, so its divisor realizes the minimum of all basis coefficients on every prime through x. The minimum is zero by the moving hypothesis.
+\end{proof}
+
+\noindent\textit{Source.} Stated in Alexander Grothendieck, \emph{Picard. Notes and correspondence, cote 57} (1962–circa 1968), Cote 57, scans 242 and 244, rational map and its base points. From ``Notes from the Camp''. Check in the integration: targeted proof check.
 
 \section{Blowing up}
 \label{section-beside-01of}
@@ -1232,81 +1656,297 @@ This section stands beside Section~\ref{divisors-section-blowing-up} of the Stac
 
 \begin{example}[Ample sections of a blowup can create boundary divisors]
 \label{example-d-chow-surface-boundary-obstruction}
-Let \(k\) be any algebraically closed field, let
-\(S=\mathbf P^3_k\), and let \(T=L=V(x_0,x_1)\) be a line.
-There is a smooth projective modification \(\pi:Y\to S\) and a
-very ample invertible sheaf \(\mathcal H\) on \(Y\) such that the
-normal image of a geometric generic hyperplane section has a
-divisorial intersection with \(L\). Indeed, this happens for
-every integral effective ample divisor on \(Y\) other than the
-exceptional divisor. Thus an arbitrary ample-section argument
-on a projective Chow modification does not preserve the
-codimension-two boundary condition required in D.2(ii).
-The construction takes \(Y=\operatorname{Bl}_L\mathbf P^3\) and \(\mathcal H=\mathcal O_{\mathbf P^3\times\mathbf P^1}(1,1)|_Y\) in the incidence realization \(Y=V(x_0v-x_1u)\). The codimension-two condition mentioned at the end means that the inverse image of the omitted boundary should have no divisorial component on the detecting surface. More generally blow up a smooth integral projective \(n\)-fold, \(n\ge2\), along any smooth integral center \(Z\) of codimension two. For every integral effective ample divisor on the blowup other than the exceptional divisor, the inverse image of \(Z\) on the normalization of its image has a component of codimension one.
+Let \(X\) be a smooth integral projective \(n\)-fold over an algebraically closed field, \(Z\subset X\) a smooth integral closed centre of codimension \(c\ge2\), and \(Y=\operatorname{Bl}_Z X\). On \(Y\) take \(1\le r<c\) effective ample divisors whose intersection \(W\) is integral of the expected codimension and meets the complement of the exceptional divisor. Write \(D\) for its reduced image. Then \(Z\subset D\). In the finite normalization of \(D\), the inverse image of \(Z\) has maximum dimension \(n-c\), hence codimension \(c-r\). In particular the boundary becomes divisorial exactly when \(r=c-1\).
+
+For general sections of \(r=c-1\) very ample line bundles, let \(m_i\) be their respective degrees on an exceptional line. The normalization over the generic point of \(Z\) has \(\prod_i m_i\) geometric branches, all separable, and the pullback of the ideal of \(Z\) vanishes to order one on each branch. For a line \(L\subset\mathbf P^3\), a smooth explicit example with a single boundary branch is the quadric \(x_0x_2+x_1x_3=0\), obtained from a very ample section on the blowup. Thus the codimension-two boundary condition for a detecting surface can fail for every ample integral section of this modification.
 \end{example}
 
 \noindent
-\textit{Argument.} Take \(Y=\operatorname{Bl}_L\mathbf P^3\). The affine blowup
-charts identify it with the incidence hypersurface
-\[Y=V(x_0v-x_1u)\subset\mathbf P^3\times\mathbf P^1,
- \qquad [u:v]\in\mathbf P^1.\]
-For example, on \(u\ne0\) the equation is \(x_1=x_0(v/u)\),
-which is the chart of the blowup in the generator \(x_0\);
-the other chart uses \(x_1\). These charts also show smoothness
-Lemma \ref{divisors-lemma-blowing-up-affine}.
-The exceptional divisor is
-\(E=\pi^{-1}(L)=L\times\mathbf P^1\).
-The restriction
-\(\mathcal H=\mathcal O_{\mathbf P^3\times\mathbf P^1}(1,1)|_Y\)
-is very ample by the explicit Segre embedding
-Lemma \ref{constructions-lemma-segre-embedding}.
-Writing \(H=\pi^*\mathcal O_{\mathbf P^3}(1)\), one also has
-\(\mathcal H=2H-E\).
+\textit{Argument.} The exceptional fibre over a geometric point of \(Z\) is \(\mathbf P^{c-1}\), since the normal cone of a smooth centre in a smooth variety is its normal bundle. On this fibre the \(i\)-th section either vanishes identically or defines a hypersurface of positive degree. At most \(c-1\) such hypersurfaces have a common point: in the homogeneous polynomial ring on \(c\) variables their ideal has height at most \(c-1\) and cannot contain a power of the irrelevant ideal. Every exceptional fibre therefore meets \(W\). The proper image \(D\) contains \(Z\) and has dimension \(n-r\) since \(W\) meets the isomorphism locus densely. Normalization is finite and surjective. It preserves dimensions on closed integral images and has at least one component over the generic point of \(Z\). Thus the largest dimension of the boundary remains \(\dim Z=n-c\), proving the codimension calculation, including the case of every integral ample divisor different from the exceptional divisor in codimension two.
 
-Every section of \(\mathcal H\) has the form
-\(u\,a(x)+v\,b(x)\) for linear forms \(a,b\), modulo the incidence
-equation. To check completeness, use
-\[0\longrightarrow\mathcal O
- \longrightarrow\mathcal O(1,1)
- \longrightarrow\mathcal H\longrightarrow0\]
-on \(\mathbf P^3\times\mathbf P^1\) and the vanishing of
-\(H^1(\mathcal O)\), obtained from the standard projective-space
-cohomology calculation
-Lemma \ref{coherent-lemma-cohomology-projective-space-over-ring}.
-Off \(L\), its image is the quadric
-\[x_0a(x)+x_1b(x)=0,\]
-which contains \(L\).
-The family contains the smooth quadric
-\[Q=V(x_0x_2+x_1x_3),\qquad
- \widetilde Q=Y\cap V(ux_2+vx_3).\]
-Smoothness holds in every characteristic, since the four
-partial derivatives are \(x_2,x_3,x_0,x_1\). The projection
-\(\widetilde Q\to Q\) is an isomorphism: away from \(L\) its
-inverse has \([u:v]=[x_0:x_1]\), and near \(L\) it has
-\([u:v]=[-x_3:x_2]\). These formulas agree on the overlap by
-the equation of \(Q\). In particular,
-\(\widetilde Q\cap E\to L\) is an isomorphism.
-The smooth locus of the projective family of quadrics is
-open; the displayed smooth member shows that its geometric
-generic member is smooth. Its line \(L\) is Cartier, and its
-strict transform is likewise isomorphic to it. Therefore
-normalizing the image does not remove the boundary curve.
+For very ample systems general successive sections of \(Y\) are smooth and integral, down to the positive dimension \(n-c+1\). Use Bertini for immersions {[}stacks:0FD6{]} and irreducibility {[}stacks:0G4F{]}; the subsystems remain embeddings at each step and two general hyperplanes cut a codimension-two component avoided by a third before the last cut. On the geometric generic exceptional fibre the restrictions again define embeddings. Successively applying smooth Bertini to this projective \((c-1)\)-space gives a transverse zero-dimensional complete intersection of the \(c-1\) sections. The open condition on parameters can be achieved by constants in the algebraically closed ground field: its rational points are dense even after extending to an algebraic closure of \(k(Z)\). Indeed a nonzero polynomial over that extension, expressed in a finite ground-field basis for the span of its coefficients, can be kept nonzero by avoiding the zero set of one nonzero coefficient polynomial. Bézout on projective space gives the geometric fibre size \(\prod_i m_i\). Properness and upper semicontinuity let us shrink \(D\) about the generic point of \(Z\) so that \(W\to D\) is finite there. Being finite birational from a normal variety makes this the normalization on that neighbourhood. The schematic inverse image of \(Z\) is cut out by the exceptional ideal \(\mathcal I_Z\mathcal O_Y=\mathcal O_Y(-E)\) restricted to \(W\). Its geometric generic fibre is reduced by transversality. Consequently its residue extensions over \(k(Z)\) are separable; in each corresponding discrete valuation ring the exceptional equation has order one. This counts geometric branches, allowing residue extensions with several conjugate geometric points.
 
-There is a numerical explanation independent of this chosen
-linear system. Let \(B\subset Y\) be an integral effective
-ample divisor different from \(E\). On every exceptional
-fibre \(F\simeq\mathbf P^1\), the restriction of
-\(\mathcal O_Y(B)\) has positive degree. Its defining section
-either vanishes identically on \(F\) or has a zero there.
-Consequently \(B\) meets every such fibre, and
-\(L\subset\pi(B)\). Since \(B\ne E\), its image is a surface.
-The finite normalization of that image still has a
-one-dimensional inverse image of \(L\). This proves the
-assertion for every such ample divisor and, in particular,
-for geometric generic hyperplanes of any projective
-embedding of \(Y\). Locally the center is cut out by a regular sequence of length two; the exceptional fibres are projective lines. The restriction of the ample divisor line to every such fibre has positive degree. A defining section therefore has a zero on each fibre, including those on which it vanishes identically. The image of the divisor contains all of \(Z\) and has dimension \(n-1\) because the divisor meets the isomorphism locus densely. The normalization is finite and surjective. A component above the generic point of \(Z\) has dimension \(n-2\) by preservation of dimension under finite integral extensions. This gives the desired divisor in every dimension.
+In the line example choose \(L=(x_0=x_1=0)\). The two affine charts of its blowup give the incidence equation \(x_0v=x_1u\) in \(\mathbf P^3\times\mathbf P^1\) {[}stacks:0804{]}. On the exceptional divisor the second projection supplies the fibre coordinate. Restrict the Segre polarization \(\mathcal O(1,1)\) {[}stacks:01WD{]}, which has degree one along an exceptional fibre. The incidence equation has bidegree \((1,1)\), so the restriction of bilinear forms gives all its sections by \(H^1(\mathcal O_{\mathbf P^3\times\mathbf P^1})=0\) {[}stacks:01XT{]}. The form \(ua(x)+vb(x)\) descends away from \(L\) to \(x_0a(x)+x_1b(x)=0\). The choice \(a=x_2,b=x_3\) gives a quadric whose partial derivatives have no common projective zero in any characteristic. On it the maps \([u:v]=[x_0:x_1]\) and \([u:v]=[-x_3:x_2]\) agree where both are defined and supply an inverse to the blowup section. This quadric and the geometric generic smooth quadric therefore contain \(L\) as a Cartier divisor after normalization. By contrast the pullback of a general plane on \(\mathbf P^3\) has degree zero along the exceptional fibres and its image meets \(L\) in a single point.
 
-\noindent\textit{Source.} Sharpens a result of ``Grothendieck's questions on cohomological dimension, Picard schemes, pointed torsors, and fundamental...'', parts/D/D\_Chow\_surface\_boundary\_obstruction.tex, D:Chow-surface-boundary-obstruction, lines 2–84. Check in the integration pass: independent re-proof.
+\noindent\textit{Source.} From ``Grothendieck's questions on cohomological dimension, Picard schemes, pointed torsors, and fundamental ...''. Check in the integration: independent re-proof.
+
+\begin{remark}[The closure of a generic degree-one point can have a projective-line fibre]
+\label{remark-hexagon-series-ii-motives-2-f35}
+In the smooth proper family Y=P\ensuremath{^{1}}\ensuremath{\times}A\ensuremath{^{2}} over a finite field, the closure of the degree-one generic point {[}x:y{]} of the fibre is the integral Cartier divisor D:uy\ensuremath{-}vx=0. It is generically of degree one and has a fibre P\ensuremath{^{1}} over the origin, although O\_Y(D) has degree one on every fibre.
+\end{remark}
+
+\noindent
+\textit{Argument.} On u\ensuremath{\neq}0 its affine chart is k{[}x,y,v/u{]}/(y\ensuremath{-}(v/u)x)=k{[}x,v/u{]}, and on v\ensuremath{\neq}0 it is k{[}y,u/v{]}. The nonempty overlap is dense, so D is integral and is the stated closure. Every point of P\ensuremath{^{1}} lies in its fibre over (0,0), precluding quasi-finiteness. The equation is a section of the relative O(1) and is a nonzerodivisor on Y, proving the Cartier and relative line degree statements.
+
+\noindent\textit{Source.} From ``The Climb to the Motives, expanded Book II working return''. Check in the integration: independent re-proof.
+
+\begin{remark}[A wild blow-up whose tangent module gains no trivial direct summand]
+\label{remark-hexagon-series-ii-motives-2-f82}
+In characteristic two the involution \ensuremath{\sigma}(x,y,z)=(x+y,y,z+x\ensuremath{^{2}}+xy) on A\ensuremath{^{3}} fixes the origin. Its tangent module is J\ensuremath{_{2}}\ensuremath{\oplus}1, where J\ensuremath{_{2}} is the nontrivial two-dimensional unipotent block. Blowing up the origin at the point of the exceptional divisor corresponding to the invariant x-axis leaves the tangent module isomorphic to J\ensuremath{_{2}}\ensuremath{\oplus}1.
+\end{remark}
+
+\noindent
+\textit{Argument.} The quadratic term x\ensuremath{^{2}}+xy is invariant under x\ensuremath{\mapsto}x+y, so \ensuremath{\sigma}\ensuremath{^{2}}=1. The original tangent map is (x,y,z)\ensuremath{\mapsto}(x+y,y,z). At the point over the x-axis, set x=u, y=uv, z=uw. Substitution sends u to u(1+v), v to v/(1+v), and w to w/(1+v)+u. Its linear part is (u,v,w)\ensuremath{\mapsto}(u,v,w+u). In either representation \ensuremath{\sigma}\ensuremath{-}1 has rank one and square zero; thus there is one size-two block and exactly one trivial direct summand.
+
+\noindent\textit{Source.} From ``The Climb to the Motives, expanded Book II working return''. Check in the integration: independent re-proof.
+
+\begin{remark}[The dual arrangement and real blowup for six fixed projective lines]
+\label{remark-hexagon-series-iv-combinatorial-2-f20}
+Take the six real projective lines with normals (1,0,1),(2,0,1),(0,1,1),(0,3,1),(1,1,1),(4,4,1). In the dual projective plane the fifteen old-vertex walls have 42 double, one triple and six quintuple points. Omitting the six parameters for repeated old lines, the ordinary straight-line positions by contact number are (69,117,42,1), hence 229 in total. Blowing up those six real points gives a real surface with seven crosscaps. The flexible pseudoline reflection surface for the same labelled configuration has 47.
+\end{remark}
+
+\noindent
+\textit{Argument.} For each pair i\textless j take the primitive cross product a\ensuremath{_{i}}\ensuremath{\times}a\ensuremath{_{j}} of the given normals, identifying opposite signs; these are the fifteen dual wall equations. For each of the 105 wall pairs form their primitive cross product p, identify scalar multiples and count walls w with w\ensuremath{\cdot}p=0. This finite computation yields 49 distinct points with multiplicity distribution (2:42,3:1,5:6). The six quintuple points are exactly the six old normals. The projective lines split into E=42\ensuremath{\cdot}2+3+6\ensuremath{\cdot}5=117 edges, and Euler characteristic one gives 1\ensuremath{-}49+117=69 complementary disks. The open faces, open edges and ordinary double or triple vertices parametrize the asserted contact strata. The real blowup replaces a disk by the disk bundle of the tautological real line over RP\ensuremath{^{1}}, a Möbius band, at each of the six real points. Starting from RP\ensuremath{^{2}} this gives seven crosscaps. For the flexible calculation the signed compatibility test on the fifteen perfect matchings accepts ten. The six-line reflection-surface formula h=7+4c\ensuremath{_{3}} then gives 47.
+
+\noindent\textit{Source.} From ``The Detour through Combinatorial Geometry, expanded edition''. Check in the integration: targeted proof check.
+
+\begin{remark}[The fixed component of the pullback of a hyperplane through a blowup centre]
+\label{remark-hexagon-series-i-elements-f03}
+Let \(X\) be the blowup of \(\mathbf P^3_k\) at \(o\) and \(E\) its exceptional divisor. Every hyperplane through \(o\) pulls back to \(E\) plus its strict transform, although projection away from \(o\) has two-dimensional image on \(X\setminus E\). More generally, on an integral equidimensional variety, if the inverse image of a fixed centre has codimension at least two, the part of a proper effective Cartier hyperplane cut off that inverse image is dense in the cut.
+\end{remark}
+
+\noindent
+\textit{Argument.} Choose coordinates with \(o\) the origin of an affine chart. On the blowup chart \(x=t, y=tu, z=tv\), the equation of a hyperplane pulls back to \(t(a+bu+cv)\). On the other charts the corresponding formula has the same exceptional factor. Its multiplicity along \(E\) is one, because the original nonzero linear form has order one. The other factor is the strict transform, meeting \(E\) in the line of its directions. Off \(E\), projection realizes every direction in \(\mathbf P^2\). For the general assertion, at a generic point of a component of the cut its nonzero nonunit local equation generates an ideal with a height-one minimal prime, by the principal ideal theorem. No such component lies in the inverse image of the fixed centre, so their common open complement there is dense.
+
+\noindent\textit{Source.} From ``Through the Trenches of the Elements''. Check in the integration: independent re-proof.
+
+\begin{remark}[A fixed exceptional divisor in the pullback of general quadrics through a point]
+\label{remark-hexagon-series-i-elements-f08}
+Let \(f:X\to\mathbf P^2_k\) blow up a rational point \(p\) over an algebraically closed field. For a general conic \(Q\) through \(p\), its inverse image is reducible. The rational map given by the conic system away from \(p\) still has two-dimensional image.
+\end{remark}
+
+\noindent
+\textit{Argument.} Choose coordinates \(p=[1:0:0]\). The system contains \(XY,XZ,Y^2,YZ,Z^2\); on \(Z\ne0\) ratios with \(Z^2\) include \(X/Z,Y/Z\), so the image has dimension two. The general conic through \(p\) is smooth and irreducible: these are open conditions and \(XZ-Y^2=0\) is a smooth example in every characteristic. Write its local equation as \(L(y,z)+Q_2(y,z)\) in the chart \(X=1\), with \(L\ne0\). On the blowup chart \((y,z)=(v,vw)\) the pullback is \(v(L(1,w)+vQ_2(1,w))\). Hence the exceptional divisor has multiplicity one and the strict transform is another component. Choosing any prescribed base point on the exceptional curve imposes exactly the same condition \(p\in Q\) on pullbacks.
+
+\noindent\textit{Source.} From ``Through the Trenches of the Elements''. Check in the integration: independent re-proof.
+
+\begin{proposition}[Two cellulations of the real blowup for six fixed lines]
+\label{proposition-hexagon-series-v-tame-v2deployment-straight-parameter}
+Take the six lines in RP\ensuremath{^{2}} with normals (1,0,1),(2,0,1),(0,1,1),(0,3,1),(1,1,1),(4,4,1). Blowing up the six old-line points in the dual plane compactifies the ordinary straight-line parameter space by a surface homeomorphic to \#\ensuremath{^{7}}RP\ensuremath{^{2}}. Its strict-transform cellulation has (73,147,69) cells. A second cellulation has (234,468,229) cells with four-valent vertices and faces indexed by the ordinary straight positions. The positions are not closed under single-contact pseudoline resolutions.
+\end{proposition}
+
+\begin{proof}
+Intersecting the fifteen dual walls gives 42 double, one triple and six quintuple points; 42+3+6\ensuremath{\cdot}10=105 counts all wall pairs. The embedded arrangement has (49,117,69) cells as in the earlier six-line computation. Replacing the six vertex disks by Möbius bands adds six crosscaps. The strict transforms replace each old-line point by five vertices and five exceptional edges, giving (73,147,69). Subdivide each original face into one quadrilateral per corner using midpoints and face centers. This gives (235,468,234). At each old center remove its ten-square disk star with its central vertex and ten radial edges; join opposite vertices on its 20-gon boundary by ten edges and ten squares forming a Möbius band. This preserves edges and faces and removes six vertices in all. Dualize the resulting quadrangulation to get (234,468,229), all vertices four-valent. Its 229 faces correspond to the surviving old contact parameters (old vertices, edge midpoints, face centers). The three contacts v\ensuremath{_{12}},v\ensuremath{_{34}},v\ensuremath{_{56}} lie on z=0. A straight line through two contains the third, while a disk-supported pseudoline deformation can resolve only the third.
+\end{proof}
+
+\noindent\textit{Source.} From ``Tame topology and the geometry of forms''. Check in the integration: independent re-proof.
+
+\begin{example}[Sections after blowing up one plane point]
+\label{example-hexagon-series-w-camp-surface-plane-blowup}
+Let H be the pullback of a line and E the exceptional curve of the blowup of the complex projective plane at a point. For d\ensuremath{\geq}m\ensuremath{\geq}0, h\ensuremath{^{0}}(dH\ensuremath{-}mE)=binom(d+2,2)\ensuremath{-}binom(m+1,2)=1+((dH\ensuremath{-}mE)\ensuremath{^{2}}\ensuremath{-}K\ensuremath{\cdot}(dH\ensuremath{-}mE))/2.
+\end{example}
+
+\noindent
+\textit{Argument.} At {[}0:0:1{]} the sections are precisely the degree-d forms whose monomials have total X,Y-degree at least m. The excluded monomials number 1+\ensuremath{\cdots}+m. Two general lines meet once and miss the blown-up point, while the exceptional curve has normal bundle O(\ensuremath{-}1). The canonical formula K=\ensuremath{-}3H+E now gives both intersections.
+
+\noindent\textit{Source.} From ``Notes from the Camp''. Check in the integration: targeted proof check.
+
+\begin{example}[The small and divisorial resolutions of a threefold node]
+\label{example-hexagon-series-w-camp-boundary-small-resolution}
+On X={xy=zw} over \ensuremath{\mathbf{C}}, the incidence variety xt=zs, wt=ys in X\ensuremath{\times}\ensuremath{\mathbf{P}}\ensuremath{^{1}} is smooth and resolves X with exceptional fibre \ensuremath{\mathbf{P}}\ensuremath{^{1}}. Blowing up the origin instead gives exceptional fibre \ensuremath{\mathbf{P}}\ensuremath{^{1}}\ensuremath{\times}\ensuremath{\mathbf{P}}\ensuremath{^{1}}.
+\end{example}
+
+\noindent
+\textit{Argument.} The two standard charts eliminate z,y or x,w, leaving three free coordinates in either case. Away from the origin a nonzero row of the rank-one matrix fixes its direction uniquely. At the origin every direction is allowed. The exceptional fibre of the origin blowup is the projectivization of the homogeneous tangent cone, the smooth Segre quadric in \ensuremath{\mathbf{P}}\ensuremath{^{3}}. Their respective dimensions distinguish the modifications.
+
+\noindent\textit{Source.} Stated in David Eisenbud and Joe Harris, \emph{The Geometry of Schemes} (2000), IV.2, Example IV-29 and the following exercise on ordinary double points. From ``Notes from the Camp''. Check in the integration: targeted proof check.
+
+\begin{example}[The blowup resolves projection from a plane point]
+\label{example-hexagon-series-w-camp-102}
+The pencil X,Y of lines in \ensuremath{\mathbf{P}}\ensuremath{^{2}} has no fixed component, base point {[}0:0:1{]}, and defines the projection to \ensuremath{\mathbf{P}}\ensuremath{^{1}} away from that point. Blowing up the base point resolves the projection and identifies the exceptional curve with the space of pencil directions.
+\end{example}
+
+\noindent
+\textit{Argument.} In local coordinates x,y the blowup has the two charts y=xv and x=uy. They give projective coordinate {[}1:v{]} or {[}u:1{]} for the map, including on the exceptional curve. Each strict-transform line is the fibre of exactly one direction.
+
+\noindent\textit{Source.} Stated in David Eisenbud and Joe Harris, \emph{The Geometry of Schemes} (2000), IV.2.1, An Example: Blowing up the Plane, pp. 163–167. From ``Notes from the Camp''. Check in the integration: targeted proof check.
+
+\begin{lemma}[A transverse regular curve on the strict local cone]
+\label{lemma-archive-sa-remainders-additive-branch}
+Let k be an algebraically closed field of characteristic p\textgreater0, let V be a smooth connected projective k-variety of dimension r\ensuremath{\geq}1, and let L be ample. Take the full section ring S, the strict henselization R of its vertex local ring with residue k, and Z=Tot(L\ensuremath{^{-1}})\ensuremath{\times}\_(Spec S) Spec R, with exceptional zero section V. Choose \(x\in V(k)\), an affine neighbourhood on which \(L\) is
+trivial, and etale coordinates \(s_1,\ldots,s_{r-1},z\) vanishing
+at \(x\). Let \(t\) be the fibre coordinate of \(T\) in this
+trivialization. For every \(b\in k\) there is an integral regular
+closed curve \(D_b\subset Z\) with \(D_b\cap V=\{x\}\), whose
+germ at \(x\) is cut out by
+\[s_1,\ldots,s_{r-1},z-bt.\]
+The intersection and these equations have multiplicity one.
+\end{lemma}
+
+\begin{proof}
+On the stated chart of \(T\), the equations define a scheme
+etale over the affine line with coordinate \(t\) near \(x\).
+Choose its unique irreducible component through that smooth
+point, and take its reduced closure \(\overline D_b\) in \(T\).
+This is an integral curve, smooth at \(x\), and not contained
+in the zero section. Its intersection with \(V\) is zero
+dimensional and proper, hence finite.
+
+The morphism from \(\overline D_b\) to its reduced closed image
+in \(\operatorname{Spec} S\) is proper. Every fibre outside the vertex has
+at most one point because \(T-V\to\operatorname{Spec} S-\{S_+\}\) is an
+isomorphism; its vertex fibre is finite by the preceding
+paragraph. It is therefore proper and quasi-finite, hence
+finite. After base change to \(\operatorname{Spec} R\), it is a finite scheme
+over a henselian local ring. Such a scheme is a disjoint union
+of local factors, one for each point of its closed fibre.
+Take the factor containing \(x\).
+
+This factor is a closed subscheme of \(Z\). Its local ring at
+its unique closed point is ind-etale over the regular
+one-dimensional local ring of \(\overline D_b\) at \(x\), and
+is noetherian. It is therefore a regular local ring of
+dimension one. Since the factor is local, this is its whole
+coordinate ring; the factor is integral and regular. It has
+exactly the one specified exceptional intersection. The chosen
+germ and its regular sequence are unchanged by the ind-etale
+base change. This factor is the required \(D_b\).
+\end{proof}
+
+\noindent\textit{Source.} From ``Grothendieck’s local Lefschetz conjectures for algebraic cycles''. Check in the integration: targeted proof check.
+
+\section{The Weil divisor class associated to an invertible module}
+\label{section-beside-02se}
+
+\noindent
+This section stands beside Section~\ref{divisors-section-c1} of the Stacks project.
+
+\begin{remark}[The base divisor in a rational-function description of a pencil]
+\label{remark-hexagon-series-i-elements-f05}
+On a nonsingular projective variety over an algebraically closed field, write an invertible sheaf as \(\mathcal O(D_0)\) by choosing a rational trivialization. A nonzero section represented by \(f\) has zero divisor \(D_0+\operatorname{div}(f)\). In particular the pencil of points of \(\mathbf P^1\) with rational representatives \(1,t\) requires the divisor \(D_0=\infty\).
+\end{remark}
+
+\noindent
+\textit{Argument.} The local equation of \(D_0\) times \(f\) is the local representative of the section in the chosen generator. Taking orders along prime divisors therefore adds their orders. A change of rational frame multiplies the representatives by a common rational function and subtracts its principal divisor from the chosen \(D_0\), preserving the sum. For \(a+bt\) with \(b\ne0\) there is one simple zero at \(-a/b\) and a simple pole at infinity. For \(b=0\) and \(a\ne0\) the rational function is a unit. Adding infinity recovers the intended point in both cases. A principal divisor by itself always has degree zero on this projective line.
+
+\noindent\textit{Source.} Stated in Robin Hartshorne, \emph{Algebraic Geometry} (1977), II, Proposition 7.7, especially (a) and its proof with the rational section of O(D\ensuremath{_{0}}). From ``Through the Trenches of the Elements''. Check in the integration: independent re-proof.
+
+\begin{proposition}[A normalized Nisnevich neighbourhood need not principalize its divisor]
+\label{proposition-research-sa05-b-kahn-principalization}
+Write \(\operatorname{Pic}\) for the Picard group. The fixed surface below is \(U=(E\setminus\{O\})\times\mathbf G_m\), where \(E/\mathbf F_2\) is the smooth projective cubic \(y^2+y=x^3+x+1\) and \(O\) is its origin. There is a fixed smooth affine surface \(U/\mathbb F_2\), with
+\(\operatorname{Pic}(U)=0\), and smooth irreducible principal divisors
+\(Z_r\subset U\), \(r\geq1\), with Nisnevich neighbourhoods
+\(U_{1,r}\to U\) isomorphic over \(Z_r\), such that the
+normalization \(\bar U_{1,r}\) of \(U\) in their function fields
+has both of the following properties:
+
+\begin{enumerate}
+\item
+  Restriction
+  \(H^1(\bar U_{1,r},\mathbb Q_5/\mathbb Z_5)\to
+  H^1(Z_r,\mathbb Q_5/\mathbb Z_5)\) is split surjective.
+\item
+  The selected divisor \(Z_r\) in \(\bar U_{1,r}\)
+  has exact Picard order \(5^r\), so is not principal.
+\end{enumerate}
+
+Moreover the geometric degree-one residue invariants of \(Z_r\)
+have order \(5^r\). Thus condition (1) of
+Kahn's proposed argument in \S{}3.2.3 does not force condition (2),
+even for this one fixed surface and prime. The case \(r=1\)
+has normalization of degree four, prime to five.
+\end{proposition}
+
+\begin{proof}
+Take
+\[E/\mathbb F_2:\quad y^2+y=x^3+x+1,
+ \qquad C=E\setminus\{O\},\qquad U=C\times{\mathbb G_m}.\]
+The projective cubic is smooth: its homogeneous gradient ideal is
+\((x^2,y^2,z^2)\). Counting over \(\mathbb F_2\) gives
+\(E(\mathbb F_2)=\{O\}\). The divisor sequence therefore gives
+\(\operatorname{Pic}(C)=\operatorname{Pic}(E)/\mathbb Z[O]=0\). Its coordinate ring is
+a Dedekind PID, and adjoining an invertible variable gives a UFD;
+hence \(\operatorname{Pic}(U)=0\). The smooth projective compactification
+\(E\times\mathbf P^1\) has its Neron--Severi group generated
+by the two factor classes, both defined over \(\mathbb F_2\).
+
+Write \(\mathbb F_{16}=\mathbb F_2[v]/(v^4+v+1)\). The point
+\[P=(v^2+v,v)\]
+has order five and Frobenius orbit
+\(P,\pi P,-P,-\pi P\). The degree-four point \(z_1\)
+that it defines on \(C\) is explicitly cut out by
+\(x^2+x+1=0\): the curve equation then becomes
+\(x=y^2+y\), and elimination gives \(y^4+y+1=0\).
+The exact computation enumerates all 25 points of \(E(\mathbb F_{16})\)
+and verifies that its 24 nonzero points have order five.
+
+The Frobenius relation is \(\pi^2-2\pi+2=0\), hence
+\(\pi^4=-4\). Choose \(P_r\in E[5^r](\overline{\mathbb F}_2)\)
+with \([5^{r-1}]P_r=P\). It has exact order \(5^r\).
+An exponent fixing it must be a multiple of four, and
+\(\pi^{4k}P_r=(-4)^kP_r\). The elementary valuation identity
+\[v_5\bigl((1-5)^k-1\bigr)=1+v_5(k)\]
+therefore makes its orbit length
+\(d_r=4\cdot5^{r-1}\). Let \(z_r\) be this closed point of
+\(C\), and set \(Z_r=z_r\times{\mathbb G_m}\).
+It is smooth and irreducible; it is principal because
+\(\operatorname{Pic}(C)=0\).
+
+Set \(k_r=\mathbb F_{2^{d_r}}\) and take
+\[\bar U_{1,r}=C_{k_r}\times{\mathbb G_m},\qquad
+ U_{1,r}=
+ \left(E_{k_r}\setminus
+ \bigl(\{O\}\cup\{\pi^aP_r:1\leq a<d_r\}\bigr)\right)
+ \times{\mathbb G_m}.\]
+The constant extension \(\bar U_{1,r}\to U\) is finite etale.
+The indicated affine open \(U_{1,r}\) is a Nisnevich neighbourhood:
+the inverse image of \(Z_r\) is precisely
+\(\{P_r\}\times{\mathbb G_m}\), and maps isomorphically to \(Z_r\).
+The normal finite scheme \(\bar U_{1,r}\) has its function field,
+so is the required normalization.
+Projection to \({\mathbb G_m}_{k_r}\) splits restriction along
+\(\{P_r\}\times{\mathbb G_m}\), proving (1).
+
+The selected Cartier divisor has class pulled back from
+\([P_r-O]\in\operatorname{Pic}(C_{k_r})=E(k_r)\).
+This pullback is injective, by the section \(t=1\), and the class
+has exact order \(5^r\). This proves (2). Finally
+\[H^1({\mathbb G_m}_{\bar k_r},\mathbb Q_5/\mathbb Z_5)
+       =\mathbb Q_5/\mathbb Z_5(-1),\qquad
+ v_5(2^{d_r}-1)=v_5(16^{5^{r-1}}-1)=r,\]
+which computes the geometric invariant group claimed.
+The finite case and modular valuation checks are reproduced in
+\texttt{part\_b/code/kahn\_principalization\_counterexample.py} and
+\texttt{part\_b/output/kahn\_principalization\_counterexample.txt}.
+\end{proof}
+
+\noindent\textit{Source.} From ``Grothendieck's finite-field motivic gerbe and the scope of his absolute cohomology RESEARCH\_SA05: a proof ...''. Check in the integration: targeted proof check.
+
+\section{Effective Cartier divisors and invertible sheaves}
+\label{section-beside-0c4s}
+
+\noindent
+This section stands beside Section~\ref{divisors-section-effective-Cartier-invertible} of the Stacks project.
+
+\begin{remark}[Linear equivalence under a self-map need not give a stable finite-dimensional linear system]
+\label{remark-hexagon-series-i-elements-f26}
+Let \(k\) be algebraically closed and set \(Y=\mathbf A^1_k\), \(m:Y\to Y\), \(m^*t=t^2\), and \(D=[0]\). The divisors \((m^j)^*D\) are effective and linearly equivalent to \(D\) for all \(j\ge0\). No finite-dimensional linear system of divisors containing \(D\) is stable under pullback by \(m\).
+\end{remark}
+
+\noindent
+\textit{Argument.} Pulling back the equation of the origin gives \(t^{2^j}\), hence \((m^j)^*D=2^j[0]\). Each difference from \(D\) is the principal divisor of \(t^{2^j-1}\). A finite-dimensional linear system is represented by a finite-dimensional space \(V\) of rational sections of one invertible sheaf. Trivialize that sheaf at the origin and filter \(V\) by order of vanishing there. The intersection of the filtration is zero, since a nonzero rational function has finite order. A descending chain of subspaces of a finite-dimensional space stabilizes, so the orders of zero divisors at the origin are bounded. Containing all \(2^j[0]\) contradicts that bound. The example uses \(X=\operatorname{Spec} k\) for the parameter of the operation on \(Y\).
+
+\noindent\textit{Source.} From ``Through the Trenches of the Elements''. Check in the integration: independent re-proof.
+
+\section{Norms}
+\label{section-beside-0bcx}
+
+\noindent
+This section stands beside Section~\ref{divisors-section-norms} of the Stacks project.
+
+\begin{lemma}[Local triviality along a finite morphism (special case of Stacks 0BUT)]
+\label{lemma-vol-iii-c-picard-finite-algebra-generators}
+Let \(T'\to T\) be finite locally free, and let \(\mathcal M\)
+be an invertible sheaf on \(T'\). There is a smooth surjective
+cover \(S\to T\) such that \(\mathcal M|_{T'\times_T S}\) is
+trivial.
+\end{lemma}
+
+\begin{proof}
+By Tag 0BUT the invertible sheaf is already trivial above each member of a Zariski cover of T. The disjoint union of the members is a smooth surjective cover as required.
+\end{proof}
+
+\noindent\textit{Source.} From ``Birational invariance and stabilization of Picard schemes, after Grothendieck''. It is a special case of \ref{divisors-lemma-finite-trivialize-invertible-upstairs} of the Stacks project. Check in the integration: independent re-proof.
 
 \section{What was learned}
 \label{section-learned}
@@ -1318,7 +1958,13 @@ The zero section of a vector bundle splits Picard pullback before its complement
 Intersection degrees of exceptional curves detect the discrete obstruction to principality. The connected and infinitesimal Picard kernels require separate treatment by formal stabilization in characteristic p. This separation replaces the determinant of the intersection matrix by the exponent of its cokernel while retaining the p-power. For a mixed-characteristic surface the prime-divisor valuation detects a lower bound on the order of a class; exact sequences of reflexive ideals give the matching relation in singularity K-theory.
 
 \noindent
-The chapter follows the Stacks project, Grothendieck (1957–1962), Grothendieck (1962 seminar; published 1968), ``Grothendieck's questions on cohomological dimension, Picard schemes, pointed torsors, and fundamental...'', ``Grothendieck’s question on symmetric-group lattices over local rings''.
+The distinction between a regular germ and a germ of a locally regular section is visible at the generic point of the line x=0 in a square-zero thickening of the affine plane. Take one square-zero copy of k at each rational point of the line over an infinite field. All copies disappear from the local ring at the generic point. But every neighborhood meets a surviving rational point, so x cannot be a denominator on any such neighborhood. The meromorphic stalk there is the local ring and misses 1/x. The checked proofs identify Kleiman’s original examples and Lê’s 1968 letter.
+
+\noindent
+The local complete-intersection theorem gives a separate dimension bound. In dimension at least four, every line bundle on the punctured spectrum is trivial by Grothendieck (1962 seminar; published 1968), XI, Theorem 3.13(ii) and Proposition 3.5. For a projective resolution of a normal surface over an algebraically closed field of characteristic p whose reduced exceptional divisor is a simple normal crossings tree of projective lines, the intersection lattice supplies a different invariant: its largest Smith factor annihilates the finite discriminant group. Controlling formal thickenings in characteristic p supplies an additional resolution-dependent power of p.
+
+\noindent
+The chapter follows the Stacks project, Grothendieck (1957–1962), Grothendieck (1962 seminar; published 1968), Kleiman (1979), Tráng (11 January 1968), Grothendieck and Dieudonné (1967), Grothendieck and Dieudonné (1961).
 
 \bibliography{divisors-additions}
 \bibliographystyle{amsalpha}

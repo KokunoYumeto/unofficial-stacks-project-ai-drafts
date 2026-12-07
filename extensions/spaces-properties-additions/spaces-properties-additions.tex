@@ -1,8 +1,8 @@
 % AI-written extension chapter of the AI-integrated Stacks edition, assembled by script
-% (stacks_format_library/extensions_cut/integrate_cut.py, main 84594201, Claude Opus 5.5 at effort max, 5 December 2026)
-% from the integration pass INTEGRATE_STACKS_ALGEBRAIC_GEOMETRY of GPT-6 Astra (OpenAI), ChatGPT Pro mode, over all the
-% additions of this edition (4-5 December 2026). Original text and proofs: CC0-1.0. The Stacks project's own text is
-% neither modified nor copied here. Provenance, literature and checks: RECORDS.jsonl beside this file.
+% (stacks_format_library/extensions_cut/integrate_cut_all.py, Claude Opus 5.5 at effort max, 7 December 2026)
+% from the integration INTEGRATE_STACKS_ALGEBRAIC_GEOMETRY_ALL of GPT-6 Astra (OpenAI), ChatGPT Pro mode
+% (5-7 December 2026). Original text and proofs: CC0-1.0. The Stacks project's own text is neither modified nor
+% copied here. Provenance, literature and checks: RECORDS.jsonl beside this file.
 
 \input{preamble}
 
@@ -21,13 +21,16 @@
 \label{section-introduction}
 
 \noindent
-This chapter is a suggested addition beside Chapter~\ref{spaces-properties-section-phantom}. It holds 4 results of this project's AI research runs. An integration pass by GPT-6 Astra (OpenAI), ChatGPT Pro mode, read all the additions of this edition on 4--5 December 2026: it merged repeats, placed each result beside the section of the Stacks project it extends, wrote its statement in the Stacks project's conventions, credited each result that the literature states to the earliest work it found, at the place, and completed proofs that had gaps. After each result: where it is from, its relation to the Stacks project, and the check the pass made. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
+This chapter is a suggested addition beside Chapter~\ref{spaces-properties-section-phantom}. It holds 5 results of this project's AI research runs. An integration by GPT-6 Astra (OpenAI), ChatGPT Pro mode, read all of this project's algebraic geometry on 5--7 December 2026: the results library, the index of results, the Grothendieck-series and tome runs and this edition's additions. It merged repeats, placed each result beside the section of the Stacks project it extends, wrote its statement in the Stacks project's conventions, credited each result that the literature states to the earliest work it found, at the place, and completed proofs that had gaps; the gaps it could not close are marked as open points. After each result: where it is from, its relation to the Stacks project, and the check the integration made. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
 
 \noindent
-When does an algebraic space admit a scheme structure? For an fppf torsor Q under an abelian scheme, a projective bundle of everywhere positive rank on Q detects this property. In Theorem~\ref{theorem-thm-torsor-projective-bundle} the hard implication starts from a schematic total space. Boundaries of affine opens yield line bundles whose common translation kernel is finite. Their polarization maps give a finite morphism from the torsor to a scheme. The normal local argument, finite normalization, and descent over an excellent model appear in ``Picard schemes, very ample surfaces and metabelian local groups [0.3em]After Grothendieck, Raynaud and Suzuki'', Lemma 5.3, Propositions 5.4 and 5.7 and Theorem 5.1, pp. 20–29, using the effectivity criterion of Raynaud (1967–1968), Theorem 4.2.
+When does an algebraic space admit a scheme structure? For an fppf torsor Q under an abelian scheme, a projective bundle of everywhere positive rank on Q detects this property. In Theorem~\ref{theorem-thm-torsor-projective-bundle} the hard implication starts from a schematic total space. Boundaries of affine opens yield line bundles whose common translation kernel is finite. Their polarization maps give a finite morphism from the torsor to a scheme. The normal local argument, finite normalization, and descent over an excellent model are proved in the corresponding item, using the effectivity criterion of Raynaud (1967–1968), Theorem 4.2.
 
 \noindent
 Two older results describe simpler situations. The rank of a finite locally free equivalence relation descends through its effective quotient in Lemma~\ref{spaces-properties-lemma-finite-flat-equivalence-rank-flatness} (Grothendieck (1961), Corollaries 5.4–5.5). For a separated group algebraic space locally of finite type over a locally noetherian normal curve, Theorem~\ref{spaces-more-groupoids-theorem-raynaud-group-space-scheme-dimension-one} gives a scheme directly (Raynaud (1970), Theorem 3.3.1).
+
+\noindent
+Once the effective quotient of the Stacks project, Tag 07S6, is constructed, the finite-flat comparison Lemma~\ref{spaces-properties-lemma-finite-flat-equivalence-rank-flatness} is local on the target. With object scheme U and quotient M, the source of the arrow scheme is obtained by pulling back U\ensuremath{\to}M along itself. Its rank is the quotient degree. The local map of M to a point of U above it is faithfully flat and hence detects flatness over a further base, giving the second assertion of FGA212.
 
 \section{Obtaining a scheme}
 \label{section-beside-07s5}
@@ -73,10 +76,10 @@ is closed in \(Q\). Its image in \(S\) is closed by properness, and does
 not contain \(s\). A nonempty closed subset of a local scheme contains
 its closed point, so this locus is empty. Hence \(f\) is proper and
 quasi-finite, and is finite {[}lit:Stacks, Tag 0A4X{]}.
-A finite algebraic space over a scheme is a scheme, proving the lemma. {[}lit:PolishAlgebraicGeometryPaper02Archive, Lemma 5.3, pp. 21--22, projective\_bundles.tex:110.{]}
+A finite algebraic space over a scheme is a scheme, proving the lemma.
 \end{proof}
 
-\noindent\textit{Source.} From ``Picard schemes, very ample surfaces and metabelian local groups [0.3em]After Grothendieck, Raynaud and Suzuki'', Lemma 5.3, pp. 21–22, projective\_bundles.tex:110. Check in the integration pass: targeted proof check.
+\noindent\textit{Source.} From ``Picard schemes, very ample surfaces and metabelian local groups [0.3em]After Grothendieck, Raynaud and Suzuki''. Check in the integration: targeted proof check.
 
 \begin{proposition}[The projective-bundle criterion over a normal local base]
 \label{proposition-prop-normal-local-torsor-projective-bundle}
@@ -110,13 +113,13 @@ The Hilbert-polynomial and base-change assertions used here are
 EGA III\(_2\), 7.9.11 and 7.9.8--7.9.9, together with 7.7.5
 {[}lit:EGAIV4, IV\ensuremath{_{4}}, (21.12.7), (21.14.3)(i), divisors on a normal scheme{]}. These statements and the resulting line bundle
 descend along the
-étale charts, giving the source formula eq:torsor-bundle-picard-decomposition.
+étale charts, giving the projective-bundle decomposition \(H=\mathcal O(m)\otimes\pi^*M\).
 The same calculation proves uniqueness.
 
 Let \(U\subset X\) be an affine open meeting the closed fibre, and let
 \(D\) be its effective Cartier boundary from
 Lemma~``The relative Cartier boundary of an affine open''. In
-the source formula eq:torsor-bundle-picard-decomposition for \(H=\mathcal O_X(D)\),
+the projective-bundle decomposition \(H=\mathcal O(m)\otimes\pi^*M\) for \(H=\mathcal O_X(D)\),
 one has \(m\geq0\). Indeed, choose a geometric point of \(U\) and
 restrict the canonical section of \(\mathcal O_X(D)\) to its
 \(\pi\)-fibre \(\mathbf P^{r-1}\). This is a nonzero section of \(\mathcal O(m)\),
@@ -192,7 +195,7 @@ the projection formula gives
        \pi_{C*}(\xi^{d-1}\cap[Z])\bigr)=0.\]
 Indeed, the pushforward on the right is a one-cycle on the integral
 curve \(C\), hence an integer multiple of \([C]\), and
-the source formula eq:torsor-curve-degrees-zero applies. This also verifies the
+the vanishing of the restrictions' degrees on \(C\) applies. This also verifies the
 required numerical equality when \(C\) is singular or \(Z\) lies in
 a fibre of \(Y\to C\).
 
@@ -207,7 +210,7 @@ If \(d=1\), its degree is strictly positive, and the preceding
 projection calculation yields
 \[m\deg\bigl(\xi\cap[Z]\bigr)=\deg[D_Z]>0.\]
 Because \(m\geq0\), this proves \(m>0\) and
-the source formula eq:torsor-bundle-positive-intersections in dimension one.
+the positivity inequality \(\deg(\xi^{\dim Z}\cap[Z])>0\) in dimension one.
 
 For \(d>1\), assume the assertion in all smaller positive dimensions.
 Intersecting \([D_Z]\) with \(\xi^{d-1}\) gives
@@ -218,11 +221,11 @@ Intersecting \([D_Z]\) with \(\xi^{d-1}\) gives
  \end{split}\]
 Again \(m\geq0\) proves the desired strict positivity. The induction
 is complete. Taking \(Z=Y\) contradicts
-the source formula eq:torsor-bundle-top-intersection-zero.
-Therefore \(Q\) is a scheme. {[}lit:PolishAlgebraicGeometryPaper02Archive, Proposition 5.4, pp. 22--24, projective\_bundles.tex:162.{]}
+the identity \(\deg(\xi^r\cap[Y])=\deg((\det E)|_C)=0\).
+Therefore \(Q\) is a scheme.
 \end{proof}
 
-\noindent\textit{Source.} From ``Picard schemes, very ample surfaces and metabelian local groups [0.3em]After Grothendieck, Raynaud and Suzuki'', Proposition 5.4, pp. 22–24, projective\_bundles.tex:162. Check in the integration pass: targeted proof check.
+\noindent\textit{Source.} From ``Picard schemes, very ample surfaces and metabelian local groups [0.3em]After Grothendieck, Raynaud and Suzuki''. Check in the integration: targeted proof check.
 
 \begin{proposition}[Projectivity of a torsor after normalization of the base]
 \label{proposition-prop-torsor-projective-after-normalization}
@@ -248,8 +251,7 @@ projective over \(W\).
 The rank \(r\) of \(E\) is constant. Its locally constant rank
 function is constant on each connected geometric fibre of
 \(Q\to S\), hence descends to the connected local base.
-If \(r=1\), then \(X=Q\) is a scheme. An affine open in \(Q\) meeting
-the closed fibre is saturated by the \(A\)-action, so
+If \(r=1\), then \(X=Q\) is a scheme. An affine open in \(Q\) meeting the closed fibre maps onto the local base because its image is open. Each geometric fibre is homogeneous, hence its translates jointly cover \(Q\). Thus
 {[}lit:BoschLutkebohmertRaynaud1990, 6.6, Theorem 2(c){]} makes \(Q\) AF. This property passes
 through the finite map \(Q_W\to Q\). One affine open in \(Q_W\)
 therefore meets all closed \(W\)-fibres, and part (d) of the same
@@ -283,7 +285,7 @@ because the section is nonzero on the nonempty open
 \((U_W)_{\bar w}\) of the integral fibre.
 
 On each open-and-closed component of \(W\), the chartwise
-argument proving the source formula eq:torsor-bundle-picard-decomposition gives
+argument proving the projective-bundle decomposition \(H=\mathcal O(m)\otimes\pi^*M\) gives
 \[\mathcal O_{X_W}(D_U)\simeq
  \mathcal O_{X_W}(m_U)\otimes\pi_W^*M_U.\]
 Here \(M_U\) is a global line bundle on \(Q_W\), and \(m_U\) is a
@@ -339,12 +341,12 @@ the pushforward is a one-cycle on the integral curve \(C\),
 and \(M_U|_C\) has degree zero.
 
 For \(d=1\), the right side of
-the source formula eq:uniform-boundary-intersection is strictly positive.
+the boundary-intersection identity \(m\deg(\xi^d\cap[Z])=\deg(\xi^{d-1}\cap[D_Z])\) is strictly positive.
 For \(d>1\), write
 \([D_Z]=\sum_j a_j[Z_j]\) with \(a_j>0\) and \(\dim Z_j=d-1\).
 Induction makes every degree
 \(\deg(\xi^{d-1}\cap[Z_j])\) positive. In either case
-the source formula eq:uniform-boundary-intersection, together with \(m\geq0\),
+the boundary-intersection identity \(m\deg(\xi^d\cap[Z])=\deg(\xi^{d-1}\cap[D_Z])\), together with \(m\geq0\),
 gives \(\deg(\xi^d\cap[Z])>0\).
 Taking \(Z=Y\) contradicts its zero top intersection.
 This proves that every \(K_w\) is finite.
@@ -386,10 +388,10 @@ target is \(W\)-ample on \(Q_W\). Thus \(Q_W\) is projective.
 
 If \(A\) has relative dimension zero, the common kernel is
 already finite without choosing line bundles; take \(n=0\)
-and the target to be \(W\). The same finiteness argument applies. {[}lit:PolishAlgebraicGeometryPaper02Archive, Proposition 5.7, pp. 25--26, projective\_bundles.tex:440.{]}
+and the target to be \(W\). The same finiteness argument applies.
 \end{proof}
 
-\noindent\textit{Source.} From ``Picard schemes, very ample surfaces and metabelian local groups [0.3em]After Grothendieck, Raynaud and Suzuki'', Proposition 5.7, pp. 25–26, projective\_bundles.tex:440. Check in the integration pass: targeted proof check.
+\noindent\textit{Source.} From ``Picard schemes, very ample surfaces and metabelian local groups [0.3em]After Grothendieck, Raynaud and Suzuki''. Check in the integration: targeted proof check.
 
 \begin{theorem}[Schematicity detected by a projective bundle over a torsor]
 \label{theorem-thm-torsor-projective-bundle}
@@ -485,10 +487,27 @@ a vector bundle of positive rank, and a scheme projective
 bundle over the excellent noetherian model.
 The case already proved makes \(Q_i\) a scheme, and base
 change makes \(Q\) a scheme. Covering an arbitrary \(S\) by
-affines proves the theorem. {[}lit:PolishAlgebraicGeometryPaper02Archive, Theorem 5.1, p. 20 and proof pp. 26--29, projective\_bundles.tex:7.{]}
+affines proves the theorem.
 \end{proof}
 
-\noindent\textit{Source.} From ``Picard schemes, very ample surfaces and metabelian local groups [0.3em]After Grothendieck, Raynaud and Suzuki'', Theorem 5.1, p. 20 and proof pp. 26–29, projective\_bundles.tex:7. Check in the integration pass: targeted proof check.
+\noindent\textit{Source.} From ``Picard schemes, very ample surfaces and metabelian local groups [0.3em]After Grothendieck, Raynaud and Suzuki''. Check in the integration: targeted proof check.
+
+\section{Quotients by free actions}
+\label{section-beside-071r}
+
+\noindent
+This section stands beside Section~\ref{spaces-properties-section-quotient-by-free} of the Stacks project.
+
+\begin{lemma}[Free actions of a general linear group]
+\label{lemma-vol-iii-d-schemes-corollary-free-general-linear}
+For any free action of GL(n) on an algebraic space over S, its fppf sheaf quotient is an algebraic space and the quotient map is a surjective flat locally finitely presented torsor. Its self-intersection is the action relation.
+\end{lemma}
+
+\begin{proof}
+The general linear group is smooth and finitely presented over S. Its free action therefore satisfies Stacks 06PH. That lemma identifies the sheaf quotient, gives the torsor and identifies the torsor relation. Flatness and local finite presentation descend from the trivialization.
+\end{proof}
+
+\noindent\textit{Source.} Stated in the Stacks project, Tag 06PH, applied to the smooth group scheme GL(n). From ``Flatness and torsor descent in Grothendieck’s quotient questions''. It is a special case of \ref{bootstrap-lemma-quotient-free-action} of the Stacks project. Check in the integration: targeted proof check.
 
 \section{What was learned}
 \label{section-learned}
@@ -497,7 +516,10 @@ affines proves the theorem. {[}lit:PolishAlgebraicGeometryPaper02Archive, Theore
 An abelian scheme over a general base need not come with a relative projective embedding. Controlling several line bundles at once avoids assuming a polarization at the outset. Properness carries finiteness of their joint kernel outward from the closed fibre. For a projective modification of an abelian-surface torsor, its exceptional fibres require a different argument. The flat direct image and determinant needed there are developed in the next chapters and applied in Theorem~\ref{spaces-more-morphisms-additions-theorem-thm-surface-torsor-modification}.
 
 \noindent
-The chapter follows the Stacks project, Raynaud (1967–1968), ``Picard schemes, very ample surfaces and metabelian local groups [0.3em]After Grothendieck, Raynaud and Suzuki'', Raynaud (1970).
+An affine open meeting a closed torsor fibre need not be invariant. On a local base its image is open and contains the closed point, so it meets every fibre, and its translates cover the homogeneous space. This is the saturation property used in the projectivity argument before finite-cover descent.
+
+\noindent
+The chapter follows the Stacks project, Raynaud (1967–1968), Raynaud (1970), Grothendieck (1961).
 
 \bibliography{spaces-properties-additions}
 \bibliographystyle{amsalpha}

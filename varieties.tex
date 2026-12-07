@@ -6265,39 +6265,11 @@ This immediately implies the lemma.
 \cite[Chapter III, \S 6, no. 79, Lemma 1 and Proposition 1,
 pp. 274--275]{FAC}
 \end{reference}
-\begin{history}
-The cited lemma proves that the alternating sum of the dimensions in a finite
-exact sequence of finite dimensional vector spaces is zero. The cited
-proposition then applies this to coherent algebraic sheaves, but explicitly
-requires the arrows to be only linear over the ground field, not morphisms of
-modules. The statement below retains this distinction; it is strictly more
-general in its arrows than Lemma
-\ref{lemma-euler-characteristic-additive}.
-\end{history}
-Let $k$ be a field. Let $X$ be a proper scheme over $k$.
-Let
-$$
-0 \to \mathcal{F}_1 \to \mathcal{F}_2 \to \mathcal{F}_3 \to 0
-$$
-be a short exact sequence of sheaves of $k$-vector spaces on $X$.
-Assume that each $\mathcal{F}_i$ is a coherent $\mathcal{O}_X$-module and
-that its $k$-vector space structure is the one induced by this module
-structure; the arrows need not be $\mathcal{O}_X$-linear. Then
-$$
-\chi(X, \mathcal{F}_2) =
-\chi(X, \mathcal{F}_1) + \chi(X, \mathcal{F}_3).
-$$
+Let $X$ be proper over a field $k$. In a short exact sequence $0\to\mathcal F_1\to\mathcal F_2\to\mathcal F_3\to0$ of sheaves of $k$-vector spaces, suppose each sheaf underlies a coherent $\mathcal O_X$-module with its induced $k$-action. Then $\chi(X,\mathcal F_2)=\chi(X,\mathcal F_1)+\chi(X,\mathcal F_3)$, also for arrows that are only $k$-linear.
 \end{lemma}
 
 \begin{proof}
-By Cohomology on Sites, Lemma
-\ref{sites-cohomology-lemma-cohomology-modules-abelian-agree}, the cohomology
-of each $\mathcal{F}_i$ as a module agrees with the cohomology of its
-underlying sheaf of abelian groups. Thus the displayed sequence gives a long
-exact sequence of $k$-vector spaces. All of these vector spaces are finite
-dimensional and only finitely many are nonzero by the discussion following
-Definition \ref{definition-euler-characteristic}. The alternating sum of
-their dimensions is zero, which gives the formula.
+The forgetful functor gives the same underlying cohomology groups, and the sheaf cohomology long exact sequence for the constant ring $k$ is $k$-linear. Thus all its terms have the usual finite dimensions of proper coherent cohomology and vanish above $\dim X$. Taking the alternating sum of dimensions gives the identity, since each image dimension occurs with both signs. Serre gives this proof explicitly for projective varieties, allowing $k$-linear arrows. [lit:FAC, III \S{}6 no. 79, Lemma 1 and Proposition 1, pp. 274–275.]
 \end{proof}
 
 \begin{lemma}
@@ -7021,50 +6993,11 @@ Lemma \ref{coherent-lemma-coherent-projective}.
 \cite[Chapter III, \S 6, no. 81, Proposition 6 and proof,
 pp. 276--277]{FAC}
 \end{reference}
-\begin{history}
-The cited source describes the support by an irredundant homogeneous primary
-decomposition and proves the degree equality by choosing a hyperplane outside
-the relevant primes. The resulting regular multiplication sequence identifies
-the first difference with the Hilbert polynomial of the hyperplane
-restriction, whose support has dimension one less. The source works over its
-infinite ground field and leaves the zero polynomial convention implicit. The
-statement below separates the zero sheaf and uses the modern leading-term and
-ample-positivity results, so it applies over an arbitrary field.
-\end{history}
-Let $k$ be a field. Let $n \geq 0$. Let $\mathcal{F}$ be a coherent sheaf
-on $\mathbf{P}^n_k$ with Hilbert polynomial $P$. If $\mathcal{F} = 0$, then
-$P = 0$. If $\mathcal{F} \not = 0$, then
-$$
-\deg(P) = \dim(\operatorname{Supp}(\mathcal{F})).
-$$
+For a coherent sheaf $\mathcal F$ on $\mathbf P^n_k$ over any field, its Hilbert polynomial is zero when $\mathcal F=0$. For nonzero $\mathcal F$ its degree is exactly $\dim\operatorname{Supp}\mathcal F$.
 \end{lemma}
 
 \begin{proof}
-The assertion for the zero sheaf is immediate. Assume $\mathcal{F} \not = 0$
-and set $e = \dim(\operatorname{Supp}(\mathcal{F}))$. If $e = 0$, then
-Lemma \ref{lemma-chi-tensor-finite}, applied to the rank one modules
-$\mathcal{O}(d)$, shows that $P$ is constant with positive value
-$\dim_k H^0(\mathbf{P}^n_k, \mathcal{F})$. Thus $P$ has degree $0$.
-
-Assume $e > 0$. Let $Z_i$ be the irreducible components of
-$\operatorname{Supp}(\mathcal{F})$ of dimension $e$, let $\xi_i$ be their
-generic points, and set
-$$
-m_i = \operatorname{length}_{\mathcal{O}_{\mathbf{P}^n_k, \xi_i}}
-(\mathcal{F}_{\xi_i}).
-$$
-These integers are positive. By
-Lemma \ref{lemma-numerical-polynomial-leading-term}, the difference
-$$
-P(d) - \sum m_i\chi(Z_i, \mathcal{O}_{Z_i}(d))
-$$
-has degree less than $e$. The restriction of $\mathcal{O}(1)$ to every
-$Z_i$ is ample by Properties, Lemma
-\ref{properties-lemma-ample-on-closed}. The discussion following Definition
-\ref{definition-degree} and Lemma \ref{lemma-ample-positive} show that the
-coefficient of $d^e$ in each polynomial
-$\chi(Z_i, \mathcal{O}_{Z_i}(d))$ is positive. Therefore the coefficient of
-$d^e$ in $P$ is positive, and $P$ has degree exactly $e$.
+EGA IV 5.3.1 applies to any projective scheme over an Artin local ring, with a very ample polarization. Take that ring to be $k$. For a direct numerical calculation let $e=\dim\operatorname{Supp}\mathcal F$. For $e=0$ the polynomial is the positive length over $k$ of its global sections, unaffected by twisting. For $e>0$, the coefficient in degree $e$ is the sum over the $e$-dimensional components $Z$ of the positive generic length times $\deg_{\mathcal O(1)}(Z)/e!$, by Stacks 0BEN and 0BEV. Lower-dimensional components cannot cancel that positive sum. The zero sheaf gives the zero polynomial for all twists. Serre’s hyperplane-difference argument is in FAC III no. 81. Hartshorne states the field version for arbitrary projective schemes, equivalently for their pushforwards to projective space. [lit:HartshorneHilbert1966, \S{}1, Hilbert polynomials, p. 263, including the arbitrary field and zero sheaf.]
 \end{proof}
 
 \begin{remark}
@@ -7073,28 +7006,7 @@ $d^e$ in $P$ is positive, and $P$ has degree exactly $e$.
 \cite[Chapter III, \S 6, no. 80, Proposition 5 and Remarks 1--3,
 p. 276]{FAC}
 \end{reference}
-\begin{history}
-The cited source applies the preceding polynomial identity to the homogeneous
-coordinate ring of a classical closed projective subvariety, which may be
-reducible, and calls the constant value at zero the arithmetic genus. The
-scheme-theoretic statement below also allows nonreduced closed subschemes.
-Only the value at zero is independent of the embedding; the remaining
-Hilbert polynomial depends on the chosen polarization. The source explicitly
-distinguishes its convention from the classical $p_a$ convention.
-\end{history}
-Let $i : V \to \mathbf{P}^n_k$ be a closed immersion and let $P$ be the
-Hilbert polynomial of $i_*\mathcal{O}_V$. Then
-$$
-P(0) = \chi(\mathbf{P}^n_k, i_*\mathcal{O}_V)
-= \chi(V, \mathcal{O}_V).
-$$
-The last equality follows from Cohomology of Schemes, Lemma
-\ref{coherent-lemma-relative-affine-cohomology}. Thus, over the fixed ground
-field, this value is intrinsic to $V$. The cited source calls it the
-arithmetic genus. If all irreducible components have dimension $p$, its
-comparison with the classical convention is
-$\chi(V, \mathcal{O}_V) = 1 + (-1)^p p_a(V)$; compare Curves, Remark
-\ref{curves-remark-genus-higher-dimension}.
+Let $i:X\hookrightarrow\mathbf P^n_k$ be a closed immersion and $P$ the Hilbert polynomial of $i_*\mathcal O_X$. Then $P(0)=\chi(X,\mathcal O_X)$, independently of the embedding. This includes nonreduced closed subschemes. Serre’s arithmetic-genus convention in FAC denotes this integer itself. For a pure $p$-dimensional $X$, the classical convention is related by $\chi(X,\mathcal O_X)=1+(-1)^p p_a(X)$.
 \end{remark}
 
 

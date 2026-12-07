@@ -4363,17 +4363,6 @@ functor as well.
 \cite[Chapter III, \S 5, no. 77, Propositions 2 and 3,
 pp. 271--272]{FAC}
 \end{reference}
-\begin{history}
-The source calls projective dimension the dimension of a module. It combines
-Lemma 3 with graded duality to characterize this dimension by the canonical
-maps from a graded module to all twisted global sections and by vanishing of
-all intermediate twisted cohomology groups.
-
-For the homogeneous coordinate ring of a closed subvariety, the source calls
-the bound in part (2) the property of being $k$-fold of the first kind. The
-statement below retains the exact reusable criterion without adopting that
-historical terminology as a general Stacks definition.
-\end{history}
 Let $K$ be a field, let $r\geq1$, put
 $S=K[t_0,\ldots,t_r]$, and set $X=\mathbf P^r_K$. Let $M$ be a finite
 graded $S$-module and let $\mathcal F=\widetilde M$. Denote the canonical
@@ -4391,22 +4380,22 @@ $$
 H^q(X,\mathcal F(n))=0
 $$
 for every $n\in\mathbf Z$ and every $0<q<k$.
-\end{enumerate}
+\end{enumerate} Here projective dimension is over $S$, and the comparison in degree $n$ sends a homogeneous element to the corresponding section.
 \end{lemma}
 
 \begin{proof}
 Put $\Omega=S(-r-1)$. On the standard affine covering,
-Constructions, Lemma \ref{constructions-lemma-proj-sheaves} and Lemma
-\ref{lemma-cech-cohomology-quasi-coherent} identify the module $B^q(M)$ of
+Constructions, Lemma [Stacks, Tag 01M7] and Lemma
+[Stacks, Tag 01XD] identify the module $B^q(M)$ of
 More on Algebra, Lemma
-\ref{more-algebra-lemma-graded-local-duality-polynomial-ring} with
+more-algebra-lemma-graded-local-duality-polynomial-ring with
 $\bigoplus_n H^q(X,\mathcal F(n))$. For $q=0$, its canonical map
 $M\to B^0(M)$ is the sum of the maps $\alpha_n$. Every homogeneous piece
 in sight is finite dimensional over $K$ by Lemma
-\ref{lemma-coherent-projective}.
+[Stacks, Tag 01YS].
 
-Algebra, Lemmas \ref{algebra-lemma-graded-ext-properties} and
-\ref{algebra-lemma-projective-dimension-ext-finite-module} show
+Algebra, Lemmas algebra-lemma-graded-ext-properties and
+algebra-lemma-projective-dimension-ext-finite-module show
 that a projective-dimension bound is equivalent to the corresponding
 vanishing of $\text{GrExt}^i_S(M,\Omega)$. Graded local duality identifies
 these Ext modules with $B^{r-i}(M)^\vee$ for $0\leq i<r$ and gives the
@@ -4420,7 +4409,7 @@ Because all homogeneous pieces are finite dimensional, the last Ext module
 vanishes exactly when every $\alpha_n$ is injective. This proves (1).
 Vanishing of both exceptional Ext modules says that every $\alpha_n$ is an
 isomorphism, while vanishing in degrees
-$r-k<i<r$ says precisely that $B^q(M)=0$ for $0<q<k$. This proves (2).
+$r-k<i<r$ says precisely that $B^q(M)=0$ for $0<q<k$. This proves (2). [lit:FAC, III \S{}5, no. 77, Proposition 2(a),(b), pp. 271–272; Proposition 3 specializes to coordinate rings.]
 \end{proof}
 
 \begin{lemma}
@@ -4429,22 +4418,6 @@ $r-k<i<r$ says precisely that $B^q(M)=0$ for $0<q<k$. This proves (2).
 \cite[Chapter III, \S 5, no. 74, Theorem 1 and proof,
 p. 268]{FAC}
 \end{reference}
-\begin{history}
-For a coherent algebraic sheaf on classical projective $r$-space, the
-cited theorem characterizes eventual vanishing after increasingly negative
-twists by vanishing of one local Ext module at every point. Its proof
-passes from standard-cover cohomology to the finite high-degree tail of the
-graded dual, applies the graded duality theorem of no. 72, and then uses
-the local graded Ext comparison of no. 73.
-
-The proof below retains each of those transitions. In particular, the
-exceptional degree $q=0$ uses the high-degree part of the five-term
-sequence rather than an unavailable direct graded-duality isomorphism.
-The statement is made for all scheme points of projective space. The
-source writes $q\geq0$; we display the substantive range
-$0\leq q\leq r$, since cohomology above $r$ vanishes and negative-indexed
-Ext is not part of the convention used here.
-\end{history}
 Let $k$ be a field, let $r\geq1$, and set
 $X=\mathbf{P}^r_k$. Let $\mathcal{F}$ be a coherent
 $\mathcal{O}_X$-module and let $0\leq q\leq r$. The following are
@@ -4463,16 +4436,16 @@ for every $x\in X$.
 \begin{proof}
 Put $S=k[T_0,\ldots,T_r]$ with its standard grading and
 $\Omega=S(-r-1)$. By Proposition
-\ref{proposition-coherent-modules-on-proj}, choose a finite graded
+[Stacks, Tag 0BXD], choose a finite graded
 $S$-module $M$ and an isomorphism $\widetilde M\cong\mathcal{F}$.
 Use the notation $B^q(M)$ and $T^q(M)=B^q(M)^\vee$ of More on Algebra,
-Lemma \ref{more-algebra-lemma-graded-local-duality-polynomial-ring}.
+Lemma more-algebra-lemma-graded-local-duality-polynomial-ring.
 
 On the standard affine covering, Constructions, Lemma
-\ref{constructions-lemma-proj-sheaves} identifies the degree $-n$ part
+[Stacks, Tag 01M7] identifies the degree $-n$ part
 of the positive localization complex of $M$ with the alternating
 {\v C}ech complex of $\mathcal{F}(-n)$. Lemma
-\ref{lemma-cech-cohomology-quasi-coherent} therefore gives
+[Stacks, Tag 01XD] therefore gives
 $$
 H^q(X,\mathcal{F}(-n))=B^q(M)_{-n}.
 $$
@@ -4484,23 +4457,23 @@ $$
 E=\text{GrExt}^{r-q}_S(M,\Omega).
 $$
 If $q>0$, More on Algebra, Lemma
-\ref{more-algebra-lemma-graded-local-duality-polynomial-ring}
+more-algebra-lemma-graded-local-duality-polynomial-ring
 identifies $E$ with $T^q(M)$. If $q=0$, the five-term sequence in that
 lemma and the equality $M^\vee_n=0$ for $n\gg0$ identify
 $E_n$ with $T^0(M)_n$ for all sufficiently large $n$. Thus condition
 (1) is equivalent to $E_n=0$ for $n\gg0$.
 
 The graded module $E$ is finite by Algebra, Lemma
-\ref{algebra-lemma-graded-ext-properties}. For a finite graded module,
+algebra-lemma-graded-ext-properties. For a finite graded module,
 $E_n=0$ for $n\gg0$ is equivalent to $\widetilde E=0$. Indeed, one
-direction follows from Lemma \ref{lemma-recover-tail-graded-module};
+direction follows from Lemma [Stacks, Tag 0AG7];
 for the other, high-degree vanishing and finite generation give
 $S_+^aE=0$ for some $a$, so every homogeneous localization defining
 $\widetilde E$ is zero.
 
 It remains to test $\widetilde E$ on stalks. If $x$ corresponds to the
 homogeneous prime $\mathfrak p$, Constructions, Lemma
-\ref{constructions-lemma-proj-internal-hom-ext} gives
+constructions-lemma-proj-internal-hom-ext gives
 $$
 (\widetilde E)_x
 =
@@ -4512,7 +4485,7 @@ $M_{(\mathfrak p)}=\mathcal{F}_x$, and
 $\widetilde\Omega=\mathcal{O}_X(-r-1)$ is invertible. After choosing a
 local basis of this invertible module, the last display is the Ext module
 in condition (2). Hence $\widetilde E=0$ if and only if condition (2)
-holds at every point.
+holds at every point. The version over a general field also follows from the classical calculation after extension to an algebraic closure: cohomology commutes with field extension, and the coherent sheaf of local Ext commutes with flat base change by a finite locally free resolution. Its vanishing may be tested at the closed points over that closure and descends faithfully. [lit:FAC, III \S{}5 no. 74, Theorem 1 and proof, p. 268; no. 73, Proposition 1, pp. 267–268.]
 \end{proof}
 
 \begin{lemma}
@@ -4523,20 +4496,6 @@ p. 269]{FAC}
 \cite[Chapter III, \S 5, no. 77, local corollary and
 proof of Proposition 4(c), pp. 272--273]{FAC}
 \end{reference}
-\begin{history}
-The cited theorem combines its preceding local Ext criterion with
-Lemma 1 of no. 74. It calls the length of a finite free resolution the
-dimension of the module; in current terminology this is projective
-dimension. The statement below makes the local ring explicit and uses
-Algebra, Lemma \ref{algebra-lemma-projective-dimension-ext-local-ring}
-to test projective dimension against the ring itself. We state the
-nonvacuous range $0\leq p\leq r$ and retain all scheme points.
-
-No. 77 first specializes the criterion at twist zero, and then uses its
-converse direction uniformly for all sufficiently negative multiples of a
-fixed Veronese degree. The statement below supplies both steps without any
-closed-point restriction.
-\end{history}
 Let $k$ be a field, let $r\geq1$, and set
 $X=\mathbf{P}^r_k$. Let $\mathcal{F}$ be a coherent
 $\mathcal{O}_X$-module and let $0\leq p\leq r$. The following are
@@ -4553,13 +4512,13 @@ at most $r-p$.
 \begin{proof}
 Every point $x$ lies in a standard affine chart of $X$, whose coordinate
 ring is a polynomial ring in $r$ variables over $k$. Algebra, Proposition
-\ref{algebra-proposition-finite-gl-dim-polynomial-ring} and Lemma
-\ref{algebra-lemma-localize-finite-gl-dim} show that
+[Stacks, Tag 00OQ] and Lemma
+[Stacks, Tag 00O8] show that
 $\mathcal{O}_{X,x}$ has global dimension at most $r$. Thus the finite
 module $\mathcal{F}_x$ has finite projective dimension at most $r$.
 
 By Algebra, Lemma
-\ref{algebra-lemma-projective-dimension-ext-local-ring}, condition (2)
+algebra-lemma-projective-dimension-ext-local-ring, condition (2)
 is equivalent to
 $$
 \Ext^i_{\mathcal{O}_{X,x}}
@@ -4568,7 +4527,7 @@ $$
 $$
 at every point $x$. Writing $i=r-q$, this is exactly the collection of
 local conditions for $0\leq q<p$ in Lemma
-\ref{lemma-negative-twists-local-ext}, and the result follows.
+coherent-lemma-negative-twists-local-ext, and the result follows. At $p=0$ both conditions hold: there are no cohomology groups to test and each local module has projective dimension at most $r$. For $p>0$ take the maximum of the finitely many negative-twist bounds. [lit:FAC, III \S{}5 no. 74, Theorem 2, p. 269, and no. 77, local corollary, pp. 272–273.]
 \end{proof}
 
 \begin{lemma}
@@ -4577,21 +4536,6 @@ local conditions for $0\leq q<p$ in Lemma
 \cite[Chapter III, \S 5, no. 75, Theorem 3, Corollary, and Remark,
 pp. 269--270]{FAC}
 \end{reference}
-\begin{history}
-The cited theorem starts with a nonsingular pure $p$-dimensional closed
-subvariety of projective $r$-space and a coherent sheaf whose stalks are
-free over the local rings of the subvariety. Its proof constructs a
-length $r-p$ Koszul resolution and applies the negative-twist criterion of
-no. 74. The corollary takes the structure sheaf, while the remark observes
-that the proof only needs the subvariety to be locally a complete
-intersection.
-
-The statement below uses exactly that local input, expressed as a regular
-sequence of fixed length $c$. This both retains the source's remark and
-avoids identifying its historical nonsingularity terminology with a
-stronger modern smoothness condition. In the source's theorem one has
-$c=r-p$.
-\end{history}
 Let $k$ be a field, let $r\geq1$, and set $X=\mathbf{P}^r_k$.
 Let $0\leq c\leq r$ and let $i:Z\to X$ be a closed immersion such that,
 for every $z\in Z$, the kernel of
@@ -4609,9 +4553,9 @@ for all sufficiently large $n$ and every $0\leq q<r-c$.
 
 \begin{proof}
 Set $\mathcal{G}=i_*\mathcal{E}$. A closed immersion is finite by
-Morphisms, Lemma \ref{morphisms-lemma-closed-immersion-finite}, and $X$ is
+Morphisms, Lemma [Stacks, Tag 035C], and $X$ is
 Noetherian. Hence $\mathcal{G}$ is coherent by Lemma
-\ref{lemma-finite-pushforward-coherent}.
+[Stacks, Tag 01Y6].
 
 We claim that every stalk of $\mathcal{G}$ has projective dimension at
 most $c$ over the corresponding local ring of $X$. This is immediate away
@@ -4621,29 +4565,29 @@ R=\mathcal{O}_{X,x},\qquad A=\mathcal{O}_{Z,z},\qquad
 I=\Ker(R\longrightarrow A).
 $$
 Choose a regular sequence $f_1,\ldots,f_c$ generating $I$. By More on
-Algebra, Definition \ref{more-algebra-definition-koszul-complex} and
-Lemma \ref{more-algebra-lemma-regular-koszul-regular}, the augmented
+Algebra, Definition [Stacks, Tag 0623] and
+Lemma [Stacks, Tag 062F], the augmented
 Koszul complex on this sequence is a finite free $R$-resolution of $A$ of
 length $c$. Since $\mathcal{E}_z$ is a finite free $A$-module, a finite
 direct sum of this complex resolves
 $\mathcal{G}_x=\mathcal{E}_z$. This proves the claim.
 
-Apply Lemma \ref{lemma-negative-twists-projective-dimension} with
+Apply Lemma coherent-lemma-negative-twists-projective-dimension with
 $p=r-c$. We obtain
 $$
 H^q(X,\mathcal{G}(-n))=0
 $$
 for all sufficiently large $n$ and every $0\leq q<r-c$.
 The projection formula of Cohomology, Lemma
-\ref{cohomology-lemma-projection-formula} identifies
+[Stacks, Tag 01E8] identifies
 $$
 \mathcal{G}(-n)=
 i_*\left(\mathcal{E}\otimes_{\mathcal{O}_Z}i^*\mathcal{O}_X(-n)\right).
 $$
-Finally, Lemma \ref{lemma-finite-pushforward-coherent} and Cohomology,
-Lemma \ref{cohomology-lemma-apply-Leray} identify the cohomology of the
+Finally, Lemma [Stacks, Tag 01Y6] and Cohomology,
+Lemma [Stacks, Tag 01F4] identify the cohomology of the
 right hand side on $X$ with the cohomology of its argument on $Z$.
-This gives the asserted vanishing.
+This gives the asserted vanishing. This proof applies also if the complete intersection is nonreduced, because local freeness over the quotient ring and the regularity of its defining sequence are the properties used.
 \end{proof}
 
 \begin{lemma}
@@ -4652,18 +4596,6 @@ This gives the asserted vanishing.
 \cite[Chapter III, \S 5, no. 77, Proposition 4 and proof,
 pp. 272--273]{FAC}
 \end{reference}
-\begin{history}
-The cited proposition starts with a connected closed subvariety of classical
-projective space whose structure-sheaf stalks have a fixed ambient
-projective-dimension bound. It proves that every sufficiently high Veronese
-embedding has a homogeneous coordinate ring satisfying the corresponding
-global bound. Its proof treats positive, zero, and negative twists separately.
-
-The statement below makes both polynomial rings and the new ambient dimension
-explicit. It also records the source's implicit conventions that the base
-field is algebraically closed and a subvariety is reduced. No tag is assigned
-to this new statement here.
-\end{history}
 Let $K$ be an algebraically closed field, let $r\geq1$, and let
 $1\leq k\leq r$. Put $S=K[t_0,\ldots,t_r]$. Let
 $X\subset\mathbf P^r_K$ be a connected reduced closed subscheme, let $I$
@@ -4688,7 +4620,7 @@ $$
 \begin{proof}
 The scheme $X$ is proper over $K$. Since it is connected and reduced,
 Varieties, Lemma
-\ref{varieties-lemma-proper-geometrically-reduced-global-sections} shows
+[Stacks, Tag 0BUG] shows
 that $H^0(X,\mathcal O_X)$ is a finite field extension of $K$, hence is
 $K$.
 
@@ -4698,30 +4630,30 @@ regular of dimension $r-p$, while $\mathcal O_{X,\eta}$ is a field. The
 Auslander--Buchsbaum formula and hypothesis (2) therefore give
 $r-p\leq r-k$, so every component has dimension at least $k$. In particular,
 $\operatorname{Ass}(\mathcal O_X)$ contains no closed point. Varieties,
-Lemma \ref{varieties-lemma-vanishin-h0-negative}, applied to the ample
+Lemma [Stacks, Tag 0FD7], applied to the ample
 invertible sheaf $\mathcal O_X(1)$, gives an integer $d_0$ such that
 $$
 H^0(X,\mathcal O_X(-m))=0\quad(m\geq d_0).
 $$
 
 Let $i:X\to\mathbf P^r_K$ be the closed immersion. Lemma
-\ref{lemma-recover-tail-graded-module} gives an integer $d_1$ such that
+[Stacks, Tag 0AG7] gives an integer $d_1$ such that
 $$
 A_m\longrightarrow H^0(X,\mathcal O_X(m))
 $$
 is an isomorphism for $m\geq d_1$. Lemma
-\ref{lemma-coherent-projective}, applied to $i_*\mathcal O_X$, gives an
+[Stacks, Tag 01YS], applied to $i_*\mathcal O_X$, gives an
 integer $d_2$ such that
 $$
 H^q(X,\mathcal O_X(m))=0
 $$
 for $m\geq d_2$ and $0<q<k$. Finally, Lemma
-\ref{lemma-negative-twists-projective-dimension} and hypothesis (2) give
+coherent-lemma-negative-twists-projective-dimension and hypothesis (2) give
 an integer $d_3$ such that the same vanishing holds for $m\leq-d_3$ and
 $0<q<k$.
 
 Choose $d\geq\max(d_0,d_1,d_2,d_3)$ large enough that $N_d\geq k$.
-Constructions, Lemma \ref{constructions-lemma-d-uple} identifies
+Constructions, Lemma [Stacks, Tag 0B5J] identifies
 $\operatorname{Proj}(A^{(d)})$ with $X$ and its twist $n$ with
 $\mathcal O_X(nd)$. The canonical map for the finite graded
 $P_d$-module $A^{(d)}$ is an isomorphism in every degree: this follows from
@@ -4729,8 +4661,10 @@ the choice of $d_1$ for $n>0$, from $H^0(X,\mathcal O_X)=K$ for $n=0$,
 and from the choice of $d_0$ for $n<0$. Its cohomology in degrees
 $0<q<k$ vanishes for every twist by the choices of $d_2,d_3$ and hypothesis
 (1) at $n=0$. Lemma
-\ref{lemma-graded-projective-dimension-cohomology}, applied in
-$\mathbf P^{N_d}_K$, proves the assertion.
+coherent-lemma-graded-projective-dimension-cohomology, applied in
+$\mathbf P^{N_d}_K$, proves the assertion. The map from $P_d$ is surjective in every degree because each degree-$dn$ monomial in the polynomial ring is a product of $n$ degree-$d$ monomials; pass to the quotient and take its Veronese subring. [lit:FAC, III \S{}5 no. 77, Proposition 4(a)–(c), pp. 272–273.]
+
+If the empty scheme is admitted under the connected convention, its coordinate module is zero and the projective dimension bound is automatic. The preceding H\ensuremath{^{0}} argument concerns the nonempty case.
 \end{proof}
 
 \begin{lemma}
@@ -4738,14 +4672,8 @@ $\mathbf P^{N_d}_K$, proves the assertion.
 \begin{reference}
 \cite[Chapter III, \S 5, no. 77, final Corollary, p. 273]{FAC}
 \end{reference}
-\begin{history}
-The source expresses the conclusion by saying that a nonsingular projective
-variety admits an embedding $k$-fold of the first kind. The equivalent modern
-form below states the projective-dimension bound on the homogeneous coordinate
-ring and uses smoothness over the algebraically closed base field.
-\end{history}
 Let $K$ be an algebraically closed field, let $k\geq1$, and let $X$ be a
-smooth projective $K$-scheme of pure dimension $p\geq k$. The following are
+smooth projective $K$-scheme of dimension $p\geq k$, with every irreducible component of dimension $p$. The following are
 equivalent:
 \begin{enumerate}
 \item $X$ is connected and $H^q(X,\mathcal O_X)=0$ for every $0<q<k$,
@@ -4756,7 +4684,7 @@ $\operatorname{pd}_{K[x_0,\ldots,x_N]}(B)\leq N-k$.
 \end{lemma}
 
 \begin{proof}
-If (2) holds, Lemma \ref{lemma-graded-projective-dimension-cohomology}
+If (2) holds, Lemma coherent-lemma-graded-projective-dimension-cohomology
 gives the asserted cohomology vanishing at twist zero and identifies
 $K=B_0$ with $H^0(X,\mathcal O_X)$. The latter equality implies that $X$
 is connected, since a decomposition would give a nontrivial idempotent in
@@ -4764,11 +4692,11 @@ its ring of global functions.
 
 Conversely, choose a projective embedding $X\to\mathbf P^r_K$. Both schemes
 are smooth over $K$, so Divisors, Lemma
-\ref{divisors-lemma-immersion-smooth-into-smooth-regular-immersion} makes
+[Stacks, Tag 067U] makes
 this a regular immersion of codimension $r-p$. The Koszul resolution gives
 projective dimension $r-p\leq r-k$ at every stalk. Lemma
-\ref{lemma-veronese-projective-dimension} now gives (2) after any
-sufficiently high Veronese embedding.
+coherent-lemma-veronese-projective-dimension now gives (2) after any
+sufficiently high Veronese embedding. In this statement the actual dimension equals $p\ge1$, so $X$ is nonempty as in the cited corollary. A version that admitted the empty scheme merely because it had no components of different dimension would fail under the Stacks convention for connectedness: its saturated homogeneous coordinate ring is zero. [lit:FAC, III \S{}5 no. 77, final corollary, p. 273.]
 \end{proof}
 
 \begin{lemma}
@@ -4777,23 +4705,6 @@ sufficiently high Veronese embedding.
 \cite[Chapter III, \S 5, no. 78, Proposition 5 and remark,
 pp. 273--274]{FAC}
 \end{reference}
-\begin{history}
-The cited proposition starts with a pure $p$-dimensional projective
-subvariety whose homogeneous ideal has $r-p$ generators. The dimension
-condition makes those equations a regular sequence in the polynomial ring:
-after localization at the homogeneous maximal ideal this follows from
-Algebra, Proposition \ref{algebra-proposition-CM-module}, and regularity of
-a homogeneous sequence is detected by that localization. The statement
-below exposes the resulting exact algebraic hypothesis and does not require
-the base field to be algebraically closed.
-
-The source states the canonical section isomorphism for every integer twist
-without excluding $p=0$. That exclusion is essential: if
-$S=K[t_0,t_1]$ and $A=S/(t_1)$, then $\text{Proj}(A)$ is a point,
-$A_{-1}=0$, and $H^0(\text{Proj}(A),\mathcal O(-1))=K$. We therefore state
-the three conclusions in their valid positive-dimensional range. The exact
-zero-dimensional replacement is recorded in the remark following the proof.
-\end{history}
 Let $K$ be a field, let $r\geq1$, and let $0\leq c\leq r-1$. Set
 $$
 S=K[t_0,\ldots,t_r],\qquad p=r-c.
@@ -4825,9 +4736,9 @@ Moreover, if $H^p(X,\mathcal O_X)=0$, then $N<0$.
 
 \begin{proof}
 The Koszul resolution in More on Algebra, Lemma
-\ref{more-algebra-lemma-graded-ext-complete-intersection} shows that
+more-algebra-lemma-graded-ext-complete-intersection shows that
 $A$ has projective dimension $c=r-p$ over $S$. Since $p\geq1$, Lemma
-\ref{lemma-graded-projective-dimension-cohomology}, applied with $k=p$,
+coherent-lemma-graded-projective-dimension-cohomology, applied with $k=p$,
 proves (1) and (2).
 
 Put $\Omega=S(-r-1)$. The same Koszul--Ext lemma gives
@@ -4835,61 +4746,37 @@ $$
 \text{GrExt}^c_S(A,\Omega)\cong A(N).
 $$
 Use the notation $B^q(A)$ and $T^q(A)=B^q(A)^\vee$ of More on Algebra,
-Lemma \ref{more-algebra-lemma-graded-local-duality-polynomial-ring}.
+Lemma more-algebra-lemma-graded-local-duality-polynomial-ring.
 Because $c<r$, that lemma identifies
 $$
 T^p(A)\cong\text{GrExt}^{r-p}_S(A,\Omega)\cong A(N).
 $$
 The degree $n$ part of $B^p(A)$ is
 $H^p(X,\mathcal O_X(n))$: this follows from the standard affine covering
-and Lemma \ref{lemma-cech-cohomology-quasi-coherent}. Hence the degree
+and Lemma [Stacks, Tag 01XD]. Hence the degree
 $-n$ part of the last display is
 $$
 \Hom_K(H^p(X,\mathcal O_X(n)),K)\cong A_{N-n}.
 $$
 Both vector spaces are finite dimensional by Lemma
-\ref{lemma-coherent-projective}. Dualizing and using (1) with twist $N-n$
+[Stacks, Tag 01YS]. Dualizing and using (1) with twist $N-n$
 proves (3).
 
 Finally, if $H^p(X,\mathcal O_X)=0$, then (3) gives $A_N=0$. This is
 impossible for $N=0$ because $A_0=K$. If $N>0$, generation of $A$ by
 $A_1$ would make $A_+$ nilpotent. On the other hand, applying Algebra,
-Lemma \ref{algebra-lemma-one-equation} successively to the $c$ equations
+Lemma [Stacks, Tag 00KW] successively to the $c$ equations
 gives $\dim(A)\geq r+1-c=p+1>0$, whereas a nilpotent $A_+$ would give
-$\dim(A)=\dim(A/A_+)=0$. Thus $N<0$.
+$\dim(A)=\dim(A/A_+)=0$. Thus $N<0$. The point in $\mathbf P^1$ cut out by a linear form shows why the all-twists section assertion needs positive dimension: its degree \ensuremath{-}1 coordinate piece vanishes, while its twisted line bundle has a one-dimensional space of sections.
 \end{proof}
 
 \begin{remark}
 \label{remark-projective-complete-intersection-dimension-zero}
-Keep the notation above but take $c=r$, so that $X$ has dimension zero.
-The canonical section map need not be an isomorphism in negative degree.
-More on Algebra, Lemmas
-\ref{more-algebra-lemma-graded-ext-complete-intersection} and
-\ref{more-algebra-lemma-graded-local-duality-polynomial-ring} instead give,
-for every $n\in\mathbf Z$, an exact sequence
-$$
-0\longrightarrow A_n\longrightarrow H^0(X,\mathcal O_X(n))
-\longrightarrow\Hom_K(A_{N-n},K)\longrightarrow0.
-$$
-Thus this sequence, rather than an all-degree identification of its first
-two terms, is the graded-local-duality statement in dimension zero.
-
-The top-duality assertion itself remains valid in this case. Indeed,
-$X\to\mathbf P^r_K$ is a regular immersion with normal determinant
-$\mathcal O_X(m_1+\ldots+m_r)$. Duality, Lemmas
-\ref{duality-lemma-regular-immersion},
-\ref{duality-lemma-upper-shriek-P1},
-\ref{duality-lemma-upper-shriek-composition}, and
-\ref{duality-lemma-perfect-comparison-shriek} identify the dualizing module
-of $X$ with $\mathcal O_X(N)$. Duality, Lemma
-\ref{duality-lemma-duality-proper-over-field-CM}, applied to
-$\mathcal O_X(n)$, therefore gives
-$$
-H^0(X,\mathcal O_X(n))\cong
-\Hom_K(H^0(X,\mathcal O_X(N-n)),K).
-$$
-Thus part (c) of the source survives in dimension zero even though part (a)
-does not.
+Let $S=K[t_0,\ldots,t_r]$ with $r\ge1$, let $f_1,\ldots,f_r$ be a homogeneous regular sequence of degrees $m_i>0$, and put $A=S/(f_i)$, $X=\operatorname{Proj}A$, $N=\sum_i m_i-r-1$. For all $n\in\mathbb Z$ there is a natural graded-local-duality exact sequence
+\[
+0\longrightarrow A_n\longrightarrow H^0(X,\mathcal O_X(n))\longrightarrow\operatorname{Hom}_K(A_{N-n},K)\longrightarrow0.
+\]
+After the equations are ordered, finite-scheme duality also gives $H^0(X,\mathcal O_X(n))\cong H^0(X,\mathcal O_X(N-n))^\vee$. The first section map need not be an isomorphism.
 \end{remark}
 
 
@@ -9055,7 +8942,7 @@ isomorphisms $X_n \cong X \times_S S_n$.
 Choose an ample invertible sheaf $\mathcal{L}_1$ on $X_1$. Suppose
 $\mathcal{L}_n$ has been constructed on $X_n$. Let $\mathcal{I}_n$ be the
 ideal sheaf of $X_n$ in $X_{n + 1}$. By More on Morphisms, Lemma
-\ref{more-morphisms-lemma-deform}, flatness gives
+[Stacks, Tag 063Y], flatness gives
 $$
 \mathcal{I}_n =
 \mathcal{O}_{X_n} \otimes_{A/\mathfrak m^n}
@@ -9070,26 +8957,26 @@ H^2(X_1, \mathcal{O}_{X_1}) \otimes_k
 \mathfrak m^n/\mathfrak m^{n + 1} = 0.
 $$
 The exact sequence of More on Morphisms, Lemma
-\ref{more-morphisms-lemma-picard-group-first-order-thickening} shows that
+[Stacks, Tag 0C6R] shows that
 $\mathcal{L}_n$ lifts to an invertible sheaf $\mathcal{L}_{n + 1}$ on
 $X_{n + 1}$. This constructs a compatible system $(\mathcal{L}_n)$.
 
-Theorem \ref{theorem-algebraization} gives a proper morphism $X \to S$,
+Theorem [Stacks, Tag 089A] gives a proper morphism $X \to S$,
 an ample invertible sheaf on $X$, and compatible isomorphisms of its
 reductions with the $X_n$. Thus $X \to S$ is projective by Morphisms,
-Lemma \ref{morphisms-lemma-finite-type-over-affine-ample-very-ample}.
+Lemma [Stacks, Tag 01VT].
 
 It remains to prove flatness. Let $x$ be a point of the closed fibre and
 choose an affine open neighbourhood $\Spec(B) \subset X$ of $x$. The ring
 $B$ is Noetherian and $B/\mathfrak m^nB$ is flat over
 $A/\mathfrak m^n$ for every $n$. Algebra, Lemma
-\ref{algebra-lemma-flat-module-powers} shows that $X \to S$ is flat at
+[Stacks, Tag 0523] shows that $X \to S$ is flat at
 $x$. Thus the flat locus is an open neighbourhood of the closed fibre by
 More on Morphisms, Theorem
-\ref{more-morphisms-theorem-openness-flatness}. Its closed complement has
+[Stacks, Tag 0399]. Its closed complement has
 closed image in $S$ because $X$ is proper. A nonempty closed subset of the
 spectrum of a local ring contains the closed point. The complement must
-therefore be empty, and $X$ is flat over $A$.
+therefore be empty, and $X$ is flat over $A$. The theorem of algebraization needs only properness of the first fiber and its compatible ample line bundle. Here these follow from projectivity and the successive Picard lifts. [lit:FGA, Exposé 182, Theorem 4, pp. 198–199, and the stated lifting of an ample invertible sheaf.]
 \end{proof}
 
 

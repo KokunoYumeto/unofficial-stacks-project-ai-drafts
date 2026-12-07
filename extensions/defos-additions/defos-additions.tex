@@ -1,8 +1,8 @@
 % AI-written extension chapter of the AI-integrated Stacks edition, assembled by script
-% (stacks_format_library/extensions_cut/integrate_cut.py, main 84594201, Claude Opus 5.5 at effort max, 5 December 2026)
-% from the integration pass INTEGRATE_STACKS_ALGEBRAIC_GEOMETRY of GPT-6 Astra (OpenAI), ChatGPT Pro mode, over all the
-% additions of this edition (4-5 December 2026). Original text and proofs: CC0-1.0. The Stacks project's own text is
-% neither modified nor copied here. Provenance, literature and checks: RECORDS.jsonl beside this file.
+% (stacks_format_library/extensions_cut/integrate_cut_all.py, Claude Opus 5.5 at effort max, 7 December 2026)
+% from the integration INTEGRATE_STACKS_ALGEBRAIC_GEOMETRY_ALL of GPT-6 Astra (OpenAI), ChatGPT Pro mode
+% (5-7 December 2026). Original text and proofs: CC0-1.0. The Stacks project's own text is neither modified nor
+% copied here. Provenance, literature and checks: RECORDS.jsonl beside this file.
 
 \input{preamble}
 
@@ -21,13 +21,16 @@
 \label{section-introduction}
 
 \noindent
-This chapter is a suggested addition beside Chapter~\ref{defos-section-phantom}. It holds 13 results of this project's AI research runs. An integration pass by GPT-6 Astra (OpenAI), ChatGPT Pro mode, read all the additions of this edition on 4--5 December 2026: it merged repeats, placed each result beside the section of the Stacks project it extends, wrote its statement in the Stacks project's conventions, credited each result that the literature states to the earliest work it found, at the place, and completed proofs that had gaps. After each result: where it is from, its relation to the Stacks project, and the check the pass made. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
+This chapter is a suggested addition beside Chapter~\ref{defos-section-phantom}. It holds 54 results of this project's AI research runs. An integration by GPT-6 Astra (OpenAI), ChatGPT Pro mode, read all of this project's algebraic geometry on 5--7 December 2026: the results library, the index of results, the Grothendieck-series and tome runs and this edition's additions. It merged repeats, placed each result beside the section of the Stacks project it extends, wrote its statement in the Stacks project's conventions, credited each result that the literature states to the earliest work it found, at the place, and completed proofs that had gaps; the gaps it could not close are marked as open points. After each result: where it is from, its relation to the Stacks project, and the check the integration made. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
 
 \noindent
 For a smooth projective scheme, one must lift the scheme and its polarization together. The two obstruction groups are the second cohomology of the tangent sheaf and of the structure sheaf. When both obstructions vanish at each Artinian step, the lifted ample line algebraizes the formal system. This gives Lemma~\ref{defos-lemma-projective-lift-complete-local} and, by cohomological dimension, Lemma~\ref{defos-lemma-smooth-proper-curve-lift-complete-local} (Grothendieck (1957–1962), Exposé 182, Theorem 9 and Corollaries 3–4, p. 206).
 
 \noindent
-Obstructions for a subvariety or a complex can survive when the variation of a cohomology class looks favourable. A complete intersection in an abelian fourfold has a nonzero kernel for Bloch’s semiregularity map in Proposition~\ref{proposition-prop-semireg-ci-counterexample} (``Degrees, theta norms, and semiregularity in the 032 construction'', S-11). In Theorem~\ref{theorem-thm-localized-support}, a perfect complex with nonzero generic virtual multiplicity on a component cannot lift in a direction with nonzero normal restriction there, even after an infinitesimal gerbe twist (``Obstructions to cycle constructions and criteria for Mumford’s exceptional classes'', \S{}15, Theorem 15.1). Flat Poisson deformations meet a separate obstruction in the local complete-intersection algebra of Theorem~\ref{theorem-sf-e842} (``A socle-pair obstruction and arbitrary parameter-power point defects'', SF-E842).
+Obstructions for a subvariety or a complex can survive when the variation of a cohomology class looks favourable. A complete intersection in an abelian fourfold has a nonzero kernel for Bloch’s semiregularity map in Proposition~\ref{proposition-prop-semireg-ci-counterexample}. In Theorem~\ref{theorem-thm-localized-support}, a perfect complex with nonzero generic virtual multiplicity on a component cannot lift in a direction with nonzero normal restriction there, even after an infinitesimal gerbe twist. Flat Poisson deformations meet a separate obstruction in the local complete-intersection algebra of Theorem~\ref{theorem-sf-e842}.
+
+\noindent
+In Theorem~\ref{theorem-sf-e843} the two Poisson directions obstruct one another for all positive powers of four regular parameters, even after a nonlinear change of parameters. In the Artinian quotient the socle is generated by the product with all four exponents lowered by one. A complementary pair in a nondegenerate bivector identifies two principal ideals meeting exactly in this socle line. The simultaneous deformation identities then demand an invertible matrix incompatible with the nonzero Jacobian Pfaffian in Theorem~\ref{theorem-sf-e842}.
 
 \section{Deformations of schemes}
 \label{section-beside-0d13}
@@ -35,10 +38,34 @@ Obstructions for a subvariety or a complex can survive when the variation of a c
 \noindent
 This section stands beside Section~\ref{defos-section-deformations-schemes} of the Stacks project.
 
-\begin{remark}
+\begin{proposition}[The obstruction kernel of a rigid generating surface]
 \label{proposition-prop-semireg-rigid-source}
-This result did not typeset in this edition; its text is in RECORDS.jsonl beside this chapter.
-\end{remark}
+Work over the complex numbers. Let \(Y\) be a smooth projective surface with \(H^1(Y,T_Y)=0\) and
+\(i:Y\hookrightarrow A\) a smooth closed immersion. Let \(G\subset A\)
+be the abelian subvariety generated by a translate of \(i(Y)\).
+Then the ambient obstruction map satisfies
+\[\ker(\operatorname{ob}_i)=
+\operatorname{Lie}(A)\otimes
+\ker\bigl(H^1(A,\mathcal O_A)\to H^1(Y,\mathcal O_Y)\bigr).\]
+In particular it is injective when \(G=A\). If in addition \(i\) is
+Bloch semiregular, this is also the infinitesimal Hodge-locus kernel
+of the entire class \(i_*[Y]\). Here \(\operatorname{ob}_i:H^1(A,T_A)\to H^1(Y,N_{Y/A})\) is restriction followed by the normal-bundle map, \(\operatorname{Lie}(A)=T_{A,0}\), and the infinitesimal Hodge-locus kernel is the kernel of contraction by the full cohomology class \(i_*[Y]\). Bloch semiregularity means injectivity of its normal-bundle semiregularity map.
+\end{proposition}
+
+\begin{proof}
+Restriction on \(H^1(T_A)\) is \(\operatorname{id}_{\operatorname{Lie}(A)}
+\otimes i^*\), since \(T_A\) is trivial. The normal sequence and
+\(H^1(T_Y)=0\) make \(H^1(i^*T_A)\to H^1(N)\) injective.
+This proves the kernel formula. The map \(\operatorname{Alb}(Y)\to A\)
+has image \(G\), so \(i^*\) on \(H^1(\mathcal O)\) is injective precisely
+when \(G=A\). Buchweitz--Flenner, Corollary~4.12 and Proposition~8.2,
+identify
+\[\sigma_i(\operatorname{ob}_i(\kappa))
+ =\kappa\mathbin{⌟}i_*[Y].\]
+If \(\sigma_i\) is injective, the kernels of the two sides agree.
+\end{proof}
+
+\noindent\textit{Source.} From ``Degrees, theta norms, and semiregularity in the 032 construction''. Check in the integration: targeted proof check.
 
 \begin{proposition}[A quantitative kernel bound for ball-surface maps]
 \label{proposition-prop-semireg-map-dimension}
@@ -66,7 +93,7 @@ Its dimension is
 by Vandermonde. Rank--nullity proves the assertion.
 \end{proof}
 
-\noindent\textit{Source.} From ``Degrees, theta norms, and semiregularity in the 032 construction'', S-05, DEG\_L.tex, prop:semireg-map-dimension, lines 4524–4550. Check in the integration pass: independent re-proof.
+\noindent\textit{Source.} From ``Degrees, theta norms, and semiregularity in the 032 construction''. Check in the integration: targeted proof check.
 
 \begin{lemma}[Semiregularity fails at sufficiently deep source levels]
 \label{lemma-cor-semireg-level-failure}
@@ -88,7 +115,7 @@ of the compact dual. Here the compact dual is \(\mathbf P^2\),
 whose first cohomology is zero. Pullback under finite covers is
 injective over \(\mathbf Q\) by transfer, so the direct limit is
 nonzero and therefore infinite-dimensional. Hence \(q(Y_j)\) is
-unbounded, and the preceding proposition applies with fixed \(A\).
+unbounded, and Proposition {[}defos-additions-proposition-prop-semireg-map-dimension{]} applies with fixed \(A\).
 The congruence version is explicitly identified in the final Remark
 on p.~3 of that paper. Its proof uses the same rational-conjugation
 action, since rational conjugation and finite intersection preserve
@@ -96,7 +123,7 @@ congruence subgroups; principal subgroups are cofinal.
 Persistence of the period follows from the first proposition.
 \end{proof}
 
-\noindent\textit{Source.} From ``Degrees, theta norms, and semiregularity in the 032 construction'', S-06, DEG\_L.tex, cor:semireg-level-failure, lines 4553–4575. Check in the integration pass: independent re-proof.
+\noindent\textit{Source.} From ``Degrees, theta norms, and semiregularity in the 032 construction''. Check in the integration: targeted proof check.
 
 \begin{proposition}[A complete-intersection surface with a Bloch kernel]
 \label{proposition-prop-semireg-ci-counterexample}
@@ -121,7 +148,7 @@ The Bloch target has dimension
 \(\binom43\binom41=16\), so rank--nullity finishes the proof. The Koszul and normal sequences only require a regular sequence of divisors. For an ample line on an abelian variety the higher cohomology vanishes, while Serre duality gives the requisite lower vanishing for its inverse. No very ample embedding is used.
 \end{proof}
 
-\noindent\textit{Source.} From ``Degrees, theta norms, and semiregularity in the 032 construction'', S-11, DEG\_L.tex, prop:semireg-ci-counterexample, lines 4693–4712. Check in the integration pass: independent re-proof.
+\noindent\textit{Source.} From ``Degrees, theta norms, and semiregularity in the 032 construction''. Check in the integration: targeted proof check.
 
 \begin{lemma}[A proper abelian subvariety has a nonzero Weil normal direction]
 \label{lemma-lem-proper-abelian-weil-normal}
@@ -142,7 +169,7 @@ The polarization gives a Hermitian form of signature \((n,n)\).
 The space \(\mathcal D\) is locally the domain of positive complex
 structures commuting with \(K\), namely
 \[U(n,n)/(U(n)\times U(n));\]
-see [vGWeilSpinor, \S4.5, p.~7]. Choose a basis for this
+The conjugation description of this period domain is given in {[}lit:VanGeemenWeilSpinor2023, \S{}4.5, p. 7{]}. To see the identification, the \(+i\)-eigenspace of a compatible complex structure is a positive \(n\)-plane for the fixed Hermitian form. Its orthogonal complement is the negative \(-i\)-eigenspace, which recovers the complex structure. An orthonormal frame of either summand extends to an orthonormal frame of the full Hermitian space. Thus the unitary group is transitive on the positive planes, with stabilizer the displayed product. The manuscript attributes this description to van Geemen, \S{}4.5, p. 7. Choose a basis for this
 fixed \(K\otimes_{\mathbf Q}\mathbf R\)-complex structure in which
 the Hermitian form and \(J\) have matrices
 \[H=\begin{pmatrix}I_n&0\\0&-I_n\end{pmatrix},
@@ -219,7 +246,7 @@ polarization is used. Replacing an isogeny parametrization of \(B\)
 by its image does not change the real subspace or the argument.
 \end{proof}
 
-\noindent\textit{Source.} From ``Obstructions to cycle constructions and criteria for Mumford’s exceptional classes'', \S{}15, Lemma 15.2, pp. 88–89, main.tex, lem:proper-abelian-weil-normal, lines 6281–6390. Check in the integration pass: independent re-proof.
+\noindent\textit{Source.} From ``Obstructions to cycle constructions and criteria for Mumford’s exceptional classes''. Check in the integration: targeted proof check.
 
 \begin{proposition}[A support-lifting shortcut is false]
 \label{proposition-c44-a31b}
@@ -236,7 +263,7 @@ and a smooth surface \(S\subset A=\mathcal A_k\) such that:
 \item
   the ordinary Bloch semiregularity map
   \[H^1(S,N_{S/A})\longrightarrow H^3(A,\Omega_A^1)
-  \qquad(\text{A31b.1})\]
+  \qquad(\text{1})\]
   is injective;
 \item
   \(S\) has no flat closed lift inside \(\mathcal A\), even
@@ -278,7 +305,7 @@ generic subgroup identities.
 Form the quotient elliptic scheme
 \[q:\mathcal E_0\longrightarrow
              \mathcal E'=\mathcal E_0/\mathcal H.
-\qquad(\text{A31b.2})\]
+\qquad(\text{2})\]
 The quotient exists as a scheme and \(q\) is a finite locally
 free torsor of degree \(p\), by Stacks, Tag~07S7. The quotient
 is proper and flat. Its generic fibre is an elliptic curve,
@@ -295,14 +322,14 @@ Let \(\widehat q\) be the dual isogeny, and define the actual
 endomorphism
 \[f=q\circ(-\iota)\circ\widehat q\in
                     \operatorname{End}_R(\mathcal E').
-\qquad(\text{A31b.3})\]
+\qquad(\text{3})\]
 The relative Frobenius satisfies \(F\iota=-\iota F\), since
 \(\eta^p=-\eta\). As \(F\widehat F=[p]\), we obtain
 \[f_k=p\iota.
-\qquad(\text{A31b.4})\]
+\qquad(\text{4})\]
 On the generic fibre the rational endomorphism
 \[v=f/p=q\circ(-\iota)\circ q^{-1}
-\qquad(\text{A31b.5})\]
+\qquad(\text{5})\]
 is not an integral endomorphism even over the algebraic
 closure of the fraction field. Indeed, if it were, the
 identity \(vq=q(-\iota)\) would imply
@@ -328,13 +355,13 @@ We now construct the surface and the rational cycle lift.
 Set
 \[\mathcal A=(\mathcal E')^4,\qquad
  S=\{(x,\iota x,z,0):x,z\in E\}\subset E^4=A.
-\qquad(\text{A31b.6})\]
+\qquad(\text{6})\]
 Thus \(S\simeq E^2\) is a smooth abelian surface. On the first
 two factors write \(D_1=\{0\}\times E\) and
 \(D_2=E\times\{0\}\). For an elliptic endomorphism \(u\) define
 its cross class by
 \[R(u)=[\Gamma_u]-\deg(u)D_1-D_2.
-\qquad(\text{A31b.7})\]
+\qquad(\text{7})\]
 It lies in \(H^1(E)\otimes H^1(E)\) and is additive in \(u\).
 For example, pull back the point class by
 \((x,y)\mapsto y-u(x)\); the two pure Kunneth terms are
@@ -342,16 +369,16 @@ For example, pull back the point class by
 the induced map on \(H^1\). This proof gives the same identity
 in etale and crystalline cohomology. Hence
 \[[\Gamma_\iota]=D_1+D_2+\frac1pR(p\iota).
-\qquad(\text{A31b.8})\]
-Use the actual relative endomorphism \(f\) of (A31b.3) to
+\qquad(\text{8})\]
+Use the actual relative endomorphism \(f\) of (3) to
 define the rational relative divisor cycle
 \[\mathcal Z=D_1+D_2+\frac1p
        \bigl([\Gamma_f]-p^2D_1-D_2\bigr)
    =\frac1p[\Gamma_f]-(p-1)D_1+
                        \frac{p-1}{p}D_2.
-\qquad(\text{A31b.9})\]
+\qquad(\text{9})\]
 The notation \(D_1,D_2\) on the right denotes their relative
-versions on \((\mathcal E')^2\). By (A31b.4)--(A31b.8), the
+versions on \((\mathcal E')^2\). By (4)--(8), the
 specialization of its cohomology class is \([\Gamma_\iota]\).
 Taking its exterior product with the whole third elliptic
 factor and the zero section of the fourth gives an explicit
@@ -363,11 +390,11 @@ in \(\operatorname{Fil}^2\) for this model.
 For semiregularity, both \(N_{S/A}\) and \(K_S\) are trivial.
 The conormal sequence is the constant split sequence of
 vector spaces attached to the inclusion of the abelian
-subvariety \(S\). The dual of (A31b.1), with the local
+subvariety \(S\). The dual of (1), with the local
 generalized-fraction normalization used in A22/A27, is
 \[H^1(A,\Omega_A^3)\longrightarrow
                   H^1(S,N_{S/A}^{\vee}\otimes K_S).
-\qquad(\text{A31b.10})\]
+\qquad(\text{10})\]
 It is the tensor product of restriction
 \(H^1(A,\mathcal O_A)\mathchar\numexpr"3000+\symAMSa*"100+"10\relax 
 H^1(S,\mathcal O_S)\) and the surjection of constant
@@ -375,13 +402,13 @@ coefficient spaces
 \[\bigwedge^3 H^0(A,\Omega_A^1)
        \mathchar\numexpr"3000+\symAMSa*"100+"10\relax 
  H^0(S,N_{S/A}^{\vee})\otimes H^0(S,K_S).
-\qquad(\text{A31b.11})\]
+\qquad(\text{11})\]
 Restriction is split by projection to factors one and three.
-For (A31b.11), split the cotangent space into the two tangent
+For (11), split the cotangent space into the two tangent
 and two conormal directions and project its third exterior
 power onto the summand with two tangent directions and one
-conormal direction. Thus (A31b.10) is surjective. Serre
-duality proves the required injectivity of (A31b.1).
+conormal direction. Thus (10) is surjective. Serre
+duality proves the required injectivity of (1).
 
 Suppose now that a flat closed lift \(\mathcal S\subset
 \mathcal A\) exists, after any finite extension of complete
@@ -390,7 +417,7 @@ smooth and properness excludes a nonsmooth locus supported
 only on the generic fibre. Project it to factors one and
 three:
 \[t:\mathcal S\longrightarrow(\mathcal E')^2.
-\qquad(\text{A31b.12})\]
+\qquad(\text{12})\]
 The special map is an isomorphism. The non-quasi-finite
 locus of the proper map \(t\) is closed and misses the special
 fibre, so properness over the DVR makes it empty. Hence \(t\)
@@ -429,13 +456,13 @@ the formal group. The height-one \(\mathcal O\)-module has
 trivial deformation space, as used in the proof of Gross,
 Proposition~2.1. It would therefore be the canonical lift
 modulo \(\varpi^2\), a contradiction. The projection and
-Nakayama argument (A31b.12) works equally over the Artin
+Nakayama argument (12) works equally over the Artin
 ring \(R/(\varpi^2)\): its flatness supplies the required
 vanishing of the Tor term. Thus a flat surface lift to that
 ring is already impossible.
 \end{proof}
 
-\noindent\textit{Source.} From ``C44\_POS: primitive signs, special axes, and the 1964 programme'', C44\_POS.tex, C44-A31b, lines 9059–9291. Check in the integration pass: independent re-proof.
+\noindent\textit{Source.} From ``C44\_POS: primitive signs, special axes, and the 1964 programme''. Check in the integration: targeted proof check.
 
 \begin{proposition}[A nonzero period with a semiregularity kernel]
 \label{proposition-prop-semireg-period-counterexample}
@@ -462,7 +489,7 @@ is nonzero, by the product formula and positivity of the two
 one-dimensional integrals.
 \end{proof}
 
-\noindent\textit{Source.} From ``Degrees, theta norms, and semiregularity in the 032 construction'', S-03, DEG\_L.tex, prop:semireg-period-counterexample, lines 4461–4482. Check in the integration pass: independent re-proof.
+\noindent\textit{Source.} From ``Degrees, theta norms, and semiregularity in the 032 construction''. Check in the integration: targeted proof check.
 
 \begin{proposition}[Artinian rigidity and finite-jet framing of full bundles]
 \label{proposition-d-rdp-artinian-full-bundle-framing}
@@ -486,7 +513,7 @@ with the specified full closed fibres, the image
 \[H^0(Y_\Lambda,\mathcal Hom(\mathcal F_\Lambda,\mathcal G_\Lambda))
  \longrightarrow
  H^0(B_\Lambda,\mathcal Hom(\mathcal F_\Lambda,\mathcal G_\Lambda)|_{B_\Lambda})
-                                                        \qquad(\text{D.AF.1})\]
+                                                        \qquad(\text{1})\]
 contains all sections vanishing on \(T_\Lambda\).
 Its cokernel is a finite free \(\Lambda\)-module of rank at most
 \(rs\operatorname{length}_k(T)\); its identification with the
@@ -500,7 +527,7 @@ class vanishes in
 \[\operatorname{coker}\!\left[
  H^0(Y,\mathcal Hom(\mathcal F,\mathcal G))
  \to H^0(B,\mathcal Hom(\mathcal F,\mathcal G)|_B)
- \right]\otimes_k J.                                   \qquad(\text{D.AF.2})\]
+ \right]\otimes_k J.                                   \qquad(\text{2})\]
 This class is determined by the fixed finite jets on \(T\).
 If the specified map over \(\Lambda\) is an isomorphism, any
 simultaneous lift is an isomorphism.
@@ -512,9 +539,9 @@ and they do not allow the singularity or its resolution to vary. The full sheaf 
 \end{proposition}
 
 \begin{proof}
-Lemma~\ref{resolve-additions-lemma-d-rdp-full-hom-vanishing} gives
+The full-bundle vanishing in resolve-additions-lemma-d-rdp-full-hom-vanishing gives
 \[H^1(Y,\mathcal End(\mathcal F))=0,\qquad
- H^1(Y,\mathcal Hom(\mathcal F,\mathcal G))=0.             \qquad(\text{D.AF.3})\]
+ H^1(Y,\mathcal Hom(\mathcal F,\mathcal G))=0.             \qquad(\text{3})\]
 We recall the elementary deformation calculation explicitly.
 Take a finite affine cover of the quasi-compact separated
 scheme \(Y\) on which the closed-fibre bundles are free.
@@ -534,7 +561,7 @@ closed-fibre identifications, form an additive Cech
 \(1\)-cocycle in
 \(\mathcal Hom(\mathcal F,\mathcal F)\otimes_kJ\)
 (or in the corresponding Hom between the two identified
-full closed fibres). Equation (D.AF.3) makes this a
+full closed fibres). Equation (3) makes this a
 coboundary. Subtracting a \(0\)-cochain corrects the local
 lifts so that they glue to a global isomorphism.
 Applying this successively along a composition series
@@ -556,8 +583,8 @@ from the same finite affine Cech complex; on the branches
 it is the equality
 \(k[[w]]\otimes_k\Lambda=\Lambda[[w]]\).
 Tensoring the image inclusion in
-Proposition~\ref{resolve-additions-proposition-d-a-chain-finite-jet-framing}
-therefore proves (D.AF.1).
+resolve-additions-proposition-d-a-chain-finite-jet-framing
+therefore proves (1).
 Tensoring its finite-dimensional cokernel identifies
 the relative cokernel with a finite free \(\Lambda\)-module
 of the asserted rank. These conclusions are invariant
@@ -565,13 +592,13 @@ under the chosen trivializations.
 
 Finally, lift the given global map from \(\Lambda\) to
 \(\Lambda'\) without its boundary constraint, using the
-second vanishing in (D.AF.3). Its boundary restriction
+second vanishing in (3). Its boundary restriction
 differs from the prescribed boundary lift by a section
 of \(\mathcal Hom(\mathcal F,\mathcal G)|_B\otimes_kJ\).
 A different global lift changes this section by the
 image of a global Hom section tensored with \(J\).
 This proves that the well-defined obstruction is exactly
-(D.AF.2), and that its vanishing is necessary and sufficient.
+(2), and that its vanishing is necessary and sufficient.
 The image inclusion from the finite-jet proposition
 makes its class depend only on restriction to \(T\).
 A global map reducing to an isomorphism modulo a
@@ -579,7 +606,25 @@ nilpotent ideal is an isomorphism on every affine chart,
 which proves the last assertion.
 \end{proof}
 
-\noindent\textit{Source.} From ``Grothendieck's questions on cohomological dimension, Picard schemes, pointed torsors, and fundamental...'', RDP Artinian framing result, D\_RDP\_Artinian\_framing.tex, D:RDP-Artinian-full-bundle-framing, lines 4–123. Check in the integration pass: independent re-proof.
+\noindent\textit{Source.} From ``Grothendieck's questions on cohomological dimension, Picard schemes, pointed torsors, and fundamental ...''. Check in the integration: targeted proof check.
+
+\begin{lemma}[Algebraization of a smooth nilpotent formal lifting]
+\label{lemma-waiting-review-smooth-nilpotent-algebraization}
+Let \(B\) be a noetherian ring complete for an ideal \(I\), let
+\(J\subset B\) be nilpotent, and let \(X_0\) be a proper smooth
+\(B/J\)-scheme. A proper smooth adic formal scheme \(\mathfrak X\)
+over \(\operatorname{Spf}B\), together with an identification
+\(\mathfrak X\bmod J\simeq\widehat X_0\), is the completion of a
+proper smooth \(B\)-scheme \(X\) with the specified reduction \(X_0\).
+The algebraization, together with its formal identification, is
+unique up to unique isomorphism.
+\end{lemma}
+
+\begin{proof}
+Induct on the nilpotence exponent, reducing to a square-zero ideal J. Smooth affine liftings and their identifications give a gluing obstruction in H\ensuremath{^{2}}(X\ensuremath{_{0}},T\_{X\ensuremath{_{0}}/(B/J)}\ensuremath{\otimes}J), a torsor of lifts under H\ensuremath{^{1}}, and automorphisms reducing to the identity in H\ensuremath{^{0}}. The completed affine cover yields the same obstruction theory for formal liftings. The proper formal-functions theorem identifies these cohomology groups in degrees zero through two with the cohomology of the completed coefficient sheaf: the algebraic groups are finite over the complete ring B/J and the systems of cohomology satisfy Mittag--Leffler. Artin--Rees compares J\ensuremath{\cap}I\ensuremath{^{n}} with I\ensuremath{^{n}}J, giving the required formal coefficient module even if the I-adic quotients are not Artinian. The supplied formal lift annihilates the formal obstruction, hence the algebraic obstruction. Adjust any algebraic lift by the unique H\ensuremath{^{1}} difference class to realize the specified formal isomorphism class; the H\ensuremath{^{0}} comparison respects its framing. Properness persists under nilpotent thickening. Formal full faithfulness identifies any two algebraizations with their specified formal identifications.
+\end{proof}
+
+\noindent\textit{Source.} Sharpens a result of Alexander Grothendieck and correspondents, \emph{Notes on reduction and EGA corrections, cote 100} (c. 1967–1968), PDF pp. 35–37, smooth nilpotent thickening over a complete local base. From ``Descent of proper families, abelian schemes and p-divisible groups along proper morphisms (on a remark in ...''. Check in the integration: targeted proof check.
 
 \section{Deformations of complexes}
 \label{section-beside-0dyq}
@@ -593,10 +638,18 @@ Let \(R=\mathbf C[[x_1,x_2,x_3,x_4]]\), and \(I=(f_1,f_2,f_3,f_4)\) a proper com
 \end{theorem}
 
 \begin{proof}
-Two simultaneous deformations would force \(m=n>0\) and yield matrices \(C_\pm,B_{ij}\) with \(C_\pm B_{ij}=B_{ij}C_\pm=P_{\pm,ij}1_m\) by the hull and Koszul calculation of SF-E842, equations (1)--(4). Apply the two-sided socle-pair lemma E842a to the two entries of \(C=aC_++bC_-\): it forces \(C\) to be invertible. Lemma E842b shows that an invertible \(C\) would give proportionality factors for the two decomposable Poisson matrices, whose product contradicts the nonzero socle Pfaffian of their symplectic combination. The same source proves both companion lemmas for arbitrary matrix size.
+Let \(K\) be the free Koszul resolution of \(A=R/I\) for the ordered regular sequence \(f_1,\ldots,f_4\). We explain why a first-order lift for each of the two bivectors supplies equations for the same matrix of extension classes. The given exact sequence defines the two-term complex \(T=[M\longrightarrow R^r]\) in degrees \(-1,0\), with cohomology \(A^n,A^m\). Its connecting class \(\eta\in\operatorname{Ext}^2_R(A^m,A^n)\) is the given two-extension. In the Koszul basis write its six matrix coefficients as \(B_{ij}:A^m\to A^n\). Applying \(\operatorname{Hom}_R(K,A)\) gives zero differential, so these coefficients describe the class itself.
+
+For a first-order deformation of \(M\) over the square-zero deformation of \(R\) corresponding to a bivector, the arrow \(M\to R^r\) also lifts. Indeed let \(J=\ker(R^r\to A^m)\), so \(0\to A^n\to M\to J\to0\). The dual Koszul complex gives \(\operatorname{Ext}_R^d(A,R)=0\) for \(d<4\). The two long exact sequences now give \(\operatorname{Ext}^1_R(J,R)=0\) and \(\operatorname{Ext}^1_R(M,R)=0\). To see this is the required obstruction group, resolve the lifted module by free modules over the deformed ring. Flatness over the dual numbers makes reduction of this resolution a free resolution of \(M\). Applying Hom into the square-zero kernel of the free target therefore computes precisely \(\operatorname{Ext}^1_R(M,R^r)\). Lifting the arrow and taking its cone gives a deformation of \(T\).
+
+Represent \(T\) by the upper-triangular Koszul complex with diagonal differentials \(-d_{K^n},d_{K^m}\) and upper-right block the degree-two cocycle \(\eta\). One may compute the obstruction to lifting this differential on that particular free model. Indeed the lifted cone has a bounded finite free model: lift generators of the successive special-fibre syzygies, using flatness over the dual numbers to retain exact reduction; the last free syzygy lifts to a free module by reduction modulo a square-zero ideal. Over the local ring \(R\), homotopy-equivalent bounded finite free models split into isomorphic minimal complexes and contractible two-term summands. Every cancellation at a unit matrix entry lifts over the square-zero ideal; adding back a contractible summand is also possible. Basis changes lift as invertible matrices. Thus a lifted differential can be chosen on the stated model.
+
+For the first-order product, choose its conventional normalization so that the commutator of lifted functions is \(\epsilon\pi(df_i,df_j)\); a common nonzero normalization rescales the matrices below. The square of the lifted Koszul differential is the sum of these commutators times the corresponding pair of exterior contractions. In degree-two Ext its matrix is \(P_{ij}=\pi(df_i,df_j)\bmod I\) times the identity. The reduction of the lower-left differential block is zero; its coefficient of \(\epsilon\) is, by the lower-left equation for the square, a degree-zero chain map \(K^n\to K^m\). Denote the negative of its induced map on cohomology by \(C:A^n\to A^m\), absorbing the common sign of the Koszul convention. In the two diagonal blocks of the square, the first-order correction of the diagonal differential contributes a coboundary. The other contributions are the Koszul square and the composites of the lower-left map with the fixed upper-right cocycle, in the two possible orders. Taking their six coefficients gives \(CB_{ij}=P_{ij}I_m\) and \(B_{ij}C=P_{ij}I_n\). Do this for the two bivectors to obtain \(C_+,C_-\); the \(B_{ij}\) remain the coefficients of the original \(\eta\).
+
+Put \(C=aC_++bC_-\), \(P=aP_++bP_-\). For the two specified entries \(p,q\) of \(P\), write \(B_p,B_q\) for their companion matrices. The rectangular identity \(B_pCB_q=pB_q=qB_p\) has all entries in \(pA\cap qA=\mathbf Cpq\). Write it \(pqW\). Multiplying on the left and right by \(C\), and using the fact that \(pq\) is a nonzero socle element, gives \(\bar C W=I_m\) and \(W\bar C=I_n\). Thus \(m=n>0\) and \(C\) is invertible over \(A\). It follows that \(B_{ij}=P_{ij}C^{-1}\). Fix a diagonal entry of \(C_\pm C^{-1}\), denoting it by \(\lambda_\pm\); then \(P_\pm=\lambda_\pm P\) and \(a\lambda_++b\lambda_-=1\). Both rank-two bivectors have vanishing Pfaffian. In contrast, \(\operatorname{Pf}(P)=\operatorname{Pf}(a\pi_++b\pi_-)\det(\partial f_i/\partial x_j)\) is nonzero in \(A\). The first factor is nonzero since the two planes are complementary; the second is the complete-intersection Jacobian in characteristic zero. For a direct check of nonvanishing, truncate the \(f_i\) to polynomials beyond an order \(N+1\) with \(\mathfrak m^N\subset I\); the differences lie in \(\mathfrak m I\) and their derivatives in \(I\), so the ideal and the Jacobian class are unchanged. At the isolated zero of the polynomial map, the local residue of its Jacobian is the positive local degree: integrating \(\prod_i df_i/f_i\) on the inverse image of a small coordinate torus multiplies its integral by the mapping degree. Local residue kills the ideal of the \(f_i\) by the Cauchy formula. Membership in the formal ideal implies membership in the analytic local ideal by faithful flatness of completion. Hence the Jacobian class is nonzero. Now \(\lambda_\pm^2\operatorname{Pf}(P)=0\) implies neither \(\lambda_\pm\) is a unit. Their linear combination cannot be one, a contradiction.
 \end{proof}
 
-\noindent\textit{Source.} From ``A socle-pair obstruction and arbitrary parameter-power point defects'', SF-E842 including Lemmas E842a–b, equations E842.1–.5, lines 15–191. Check in the integration pass: independent re-proof.
+\noindent\textit{Source.} From ``A socle-pair obstruction and arbitrary parameter-power point defects'', SF-E842 including Lemmas E842a–b, equations E842.1–.5, lines 15–191. Check in the integration: targeted proof check.
 
 \begin{theorem}[The mixed-parameter power obstruction]
 \label{theorem-sf-e843}
@@ -617,7 +670,7 @@ Its nonzero Pfaffian implies that at least one complementary pair of entries
 \(\{i,j,k,l\}=\{1,2,3,4\}\). The actual entries of \(P\) are
 \[P_{ij}=a_i a_j E_{ij}h_{ij},\qquad
                    h_{ij}=\pi(du_i,du_j)\pmod I.
- \qquad(\text{E843.2})\]
+ \qquad(\text{1})\]
 
 For that complementary pair, both \(h_{ij}\) and \(h_{kl}\) are units.
 Hence the two principal ideals are \(E_{ij}A\) and \(E_{kl}A\).
@@ -625,7 +678,7 @@ In the monomial basis, the first requires maximal exponent on \(i,j\)
 and the second on \(k,l\). Their intersection requires maximal exponents
 on every variable and is exactly \(\mathbb C\tau\).
 Their product is a nonzero constant multiple of \(\tau\).
-Thus these two actual entries satisfy (E842.5), and E842 proves the assertion.
+Thus these two actual entries satisfy \(0\ne pq\in\operatorname{Soc}(A)\) and \(pA\cap qA=\mathbf Cpq\); the socle-product obstruction {[}algebra-additions-lemma-sf-e842a{]} proves the assertion.
 
 This proof handles every exponent and every nonlinear parameter change
 directly in \(A\). In particular, \(A\) is never replaced by its square
@@ -634,7 +687,7 @@ If some \(a_i=1\), the assertion includes cases already excluded by E836.
 The new scope includes all \(a_i\ge2\) in arbitrary mixed parameter coordinates.
 \end{proof}
 
-\noindent\textit{Source.} From ``A socle-pair obstruction and arbitrary parameter-power point defects'', SF-E843, equations E843.1–.4 and following calculation, lines 193–240. Check in the integration pass: independent re-proof.
+\noindent\textit{Source.} From ``A socle-pair obstruction and arbitrary parameter-power point defects'', SF-E843, equations E843.1–.4 and following calculation, lines 193–240. Check in the integration: computation or formal certificate.
 
 \begin{theorem}[A localized support obstruction for perfect deformations]
 \label{theorem-thm-localized-support}
@@ -705,13 +758,13 @@ contradict the hypothesis.
 The usual first-order obstruction theorem identifies this
 nonexistence with the nonvanishing of
 \(\kappa\mathbin{\mathord{\rfloor}}\operatorname{At}(E)+\beta\operatorname{id}_E\)
-for every \(\beta\); see [HT, Corollary~3.4]. The scalar term is also
+for every \(\beta\); see lit:HodgeRefHTa8d9a, Corollary 3.4. The scalar term is also
 seen directly in the twisted \v{C}ech lifting equations. No simplicity
 or vanishing of negative self-extensions is needed for this square-zero
 obstruction.
 \end{proof}
 
-\noindent\textit{Source.} From ``Obstructions to cycle constructions and criteria for Mumford’s exceptional classes'', \S{}15, Theorem 15.1, pp. 86–87, main.tex, thm:localized-support, lines 6180–6262. Check in the integration pass: independent re-proof.
+\noindent\textit{Source.} From ``Obstructions to cycle constructions and criteria for Mumford’s exceptional classes''. Check in the integration: targeted proof check.
 
 \begin{theorem}[The support obstruction in a full Weil family]
 \label{theorem-thm-proper-abelian-support}
@@ -733,9 +786,9 @@ even with an infinitesimal gerbe twist.
 \end{theorem}
 
 \begin{proof}
-Choose \(i\) with \(m_i(E)\ne0\). The preceding lemma gives a Weil
+Choose \(i\) with \(m_i(E)\ne0\). The normal-direction computation in defos-additions-lemma-lem-proper-abelian-weil-normal gives a Weil
 tangent direction \(\kappa\) with \(\nu_i(\kappa)\ne0\).
-Theorem~\ref{theorem-thm-localized-support} applies to this component and
+The localized-trace theorem defos-additions-theorem-thm-localized-support applies to this component and
 this direction. Its localized trace is
 \(m_i(E)\nu_i(\kappa)\), which remains nonzero after removing the
 other components because their intersections have codimension at
@@ -743,7 +796,7 @@ least two. Its proof also shows that a scalar gerbe term cannot
 cancel this normal component. This gives the stated nonvanishing.
 \end{proof}
 
-\noindent\textit{Source.} From ``Obstructions to cycle constructions and criteria for Mumford’s exceptional classes'', \S{}15, Theorem 15.3, pp. 89–90, main.tex, thm:proper-abelian-support, lines 6393–6422. Check in the integration pass: independent re-proof.
+\noindent\textit{Source.} From ``Obstructions to cycle constructions and criteria for Mumford’s exceptional classes''. Check in the integration: targeted proof check.
 
 \begin{proposition}[Semiregularity defect of elliptic chains]
 \label{proposition-sf-cm05}
@@ -819,7 +872,2316 @@ categorical trace and its kernel. Thus the defect persists under
 the stated operations.
 \end{proof}
 
-\noindent\textit{Source.} From ``CM transport and the elliptic-chain boundary'', SF-CM05, the literal elliptic-chain boundary, cm\_transport\_section.tex, SF-CM05, lines 136–214. Check in the integration pass: independent re-proof.
+\noindent\textit{Source.} From ``CM transport and the elliptic-chain boundary''. Check in the integration: targeted proof check.
+
+\begin{theorem}[Signed identification of the lifting gerbe with the finite-flat module obstruction]
+\label{theorem-oq1022-q08-thm-3-1}
+Let T be a topos with a square-zero surjection of rings B\ensuremath{\to}R with kernel I. A flat B-deformation of a flat R-module M is marked by its identification on reduction. Put N=I\ensuremath{\otimes}\_R M and H=Hom\_R(M,N) as an internal sheaf. Use the cohomological cone convention d(b,a)=(db+fa,\ensuremath{-}da) and the band action sending h to 1+h. The obstruction \ensuremath{\omega} is the derived extension-class convention specified below.
+
+Suppose that \(M\) is finite locally free over \(R\). There is a comparison, constructed below,
+
+\[\iota:H^2(T,H)\xrightarrow{\sim}\operatorname{Ext}_R^2(M,N).
+\qquad(\text{3.1})\]
+
+The deformation stack in the question is an \(H\)-banded gerbe. With (1.2)--(1.8),
+
+\[\boxed{\iota([\mathcal G])=-\omega(B,M).}
+\qquad(\text{3.2})\]
+
+Here \(H\) is identified with \(\underline{\operatorname{End}}_R(M)\otimes_R I\) by the map
+
+\[A\otimes x\longmapsto
+\bigl(m\longmapsto x\otimes A(m)\bigr).
+\qquad(\text{3.3})\]
+
+These statements commute with restriction to slices of \(T\).
+\end{theorem}
+
+\begin{proof}
+3.1. Construction of the Ext--cohomology comparison
+
+Choose an injective resolution in \(\operatorname{Mod}_R(T)\),
+
+\[0\longrightarrow N\xrightarrow j J^0\xrightarrow{d_0}J^1
+\xrightarrow{d_1}J^2\longrightarrow\cdots.
+\qquad(\text{3.4})\]
+
+Set \(K^q=\underline{\operatorname{Hom}}_R(M,J^q)\). The functor \(\underline{\operatorname{Hom}}_R(M,-)\) is exact: locally, after choosing a finite basis, it is a finite power. It sends injectives to injectives because it is right adjoint to the exact functor \(-\otimes_R M\). Consequently \(H\to K^\bullet\) is an injective resolution in \(\operatorname{Mod}_R(T)\). The identity
+
+\[\Gamma(T,K^q)=\operatorname{Hom}_R(M,J^q)
+\qquad(\text{3.5})\]
+
+identifies, term by term and with the same differential, the two complexes computing the sides of (3.1). Cohomology in \(R\)-modules agrees with cohomology of the underlying abelian sheaf by Stacks, Lemma 21.12.4, {[}stacks:03FD{]}. This is exactly the \(H^2\) in the question.
+
+Restriction to \(T/U\) preserves injectives: it has an exact left adjoint \(j_{U!}\), extension by zero for modules on the localized site; see Stacks, Lemma 21.7.1, {[}stacks:01FU{]}. The construction therefore restricts to the same construction on every slice. A map between two injective resolutions extending \(1_N\) induces the identity on their degree-zero cohomology; the usual inductive lifting using injectivity constructs such a map, and the same lifting constructs a homotopy between any two. Thus (3.1) is independent of (3.4). Formula (3.3) is a morphism of sheaves and is an isomorphism after any finite local basis is chosen: on both sides it identifies matrices with entries in \(I\). It is therefore an isomorphism without a chosen basis.
+
+3.2. The deformation stack and its band
+
+Descent for sheaves of modules glues the middle modules, their inclusion and projection, and the action of \(B\). Exactness and \(u=1_N\) are local properties, so the fibered category is a stack. On a slice where \(M=R^r\), the extension associated to \(B^r\) is an object.
+
+If \(a\) is an automorphism of an extension inducing the identity at both ends, then \(a-1\) uniquely factors as \(ihp\): its image lies in the kernel of \(p\), and it kills the image of \(i\). Conversely \((ihp)^2=0\), so \(1+ihp\) is invertible with inverse \(1-ihp\). Composition corresponds to addition of \(h\). Conjugation by an isomorphism of extensions preserves \(h\), proving the stated band.
+
+The action map \(u\) is additive under Baer sum: the fiber-product and pushout defining the sum send \((x\ell_1,x\ell_2)\) to their sum in the kernel. Its zero fiber consists exactly of \(R\)-extensions, since \(u=0\) is equivalent to \(IL=0\). Thus two deformations have Baer difference an \(R\)-extension of \(M\) by \(N\). Such an extension splits locally by lifting a finite basis through its epimorphism on a common refinement. Hence any two objects are locally isomorphic, proving that the stack is a gerbe.
+
+These objects are also precisely the flat deformations in this finite locally free case. Locally lift a basis of \(M\) to an extension with \(u=1\). The resulting map \(B^r\to L\) induces the identity on both \(I^r=N\) and \(R^r=M\), so is an isomorphism of extensions. Conversely, for a flat \(B\)-module \(L\) with \(L/IL\simeq M\), tensoring \(0\to I\to B\to R\to0\) by \(L\) identifies its kernel with \(I\otimes_B L=I\otimes_R M\), and its action map is the identity.
+
+3.3. A four-term sequence representing the specified obstruction
+
+Choose a \(B\)-flat epimorphism \(F\twoheadrightarrow M\) and put \(Z=\ker(F\to M)\). Such epimorphisms exist on a ringed topos: take a sum of modules \(j_{U!}B_U\) with generators mapping to local sections of the target. Extension by zero is exact, and its tensor projection formula proves that these modules are flat. Define
+
+\[P=F/IF,\qquad Q=Z/IZ.\]
+
+There is an exact sequence in \(\operatorname{Mod}_R(T)\)
+
+\[0\longrightarrow N\xrightarrow n Q\xrightarrow v P
+\xrightarrow p M\longrightarrow0,
+\qquad
+n(x\otimes m)=x\widetilde m\bmod IZ,
+\qquad(\text{3.6})\]
+
+where \(\widetilde m\) is a local lift of \(m\) to \(F\). Changing the lift adds an element of \(Z\), so the formula is well-defined. For left-hand exactness, flatness identifies \(I\otimes_B F\) with \(IF\subset F\). Right exactness of tensor applied to \(Z\to F\to M\to0\) then identifies
+
+\[IF/IZ=I\otimes_B M=I\otimes_R M=N.
+\qquad(\text{3.7})\]
+
+The rest is the quotient sequence. This construction does not use finite rank.
+
+Take a \(B\)-flat resolution \(A^\bullet\to M\), concentrated in nonpositive degrees, with \(A^0=F\). The differential \(A^{-1}\to F\) has image \(Z\). Its good truncation after tensoring with \(R\) is
+
+\[C=[Q\xrightarrow v P]\quad\text{in degrees }-1,0:
+\qquad(\text{3.8})\]
+
+the degree \(-1\) term is
+\(A^{-1}/(dA^{-2}+IA^{-1})=Z/IZ\).
+Thus \(C\) represents \(\tau_{\ge-1}(M\otimes_B^{\mathbf L}R)\), compatibly with its map to \(M\).
+
+Under this identification, \(n:N\to H^{-1}(C)\) is the \(\gamma\) of (1.9), with no negative sign. Indeed a cycle class in \(H^{-1}(A\otimes_B R)\) has a local representative \(a\in A^{-1}\) with
+
+\[da=\sum_\nu x_\nu f_\nu\in IF.\]
+
+In \(0\to A\otimes_B I\to A\to A\otimes_B R\to0\), the positive connecting map sends it to the class of \(\sum_\nu f_\nu\otimes x_\nu\), whose image in \(M\otimes_B I\) is \(\sum_\nu m_\nu\otimes x_\nu\). Formula (3.6) sends \(\sum_\nu x_\nu\otimes m_\nu\) back to \(da\bmod IZ\). This is exactly factor exchange followed by the inverse connecting map.
+
+Form the complex
+
+\[W=[N\xrightarrow n Q\xrightarrow v P]
+\quad\text{in degrees }-2,-1,0.
+\qquad(\text{3.9})\]
+
+It is \(\operatorname{Cone}(N[1]\to C)\). Let \(q:W\to M\) be \(p\) in degree zero, and let \(r:W\to N[2]\) be the identity in degree \(-2\). Then \(q\) is a quasi-isomorphism, and the truncation triangle, with (1.4), gives
+
+\[\omega(B,M)=-r q^{-1}:M\longrightarrow N[2]
+\quad\text{in }D(R).
+\qquad(\text{3.10})\]
+
+3.4. One injective cocycle for both computations
+
+Extend \(j\) along \(n\) to an \(R\)-linear map \(f:Q\to J^0\) using injectivity, so \(fn=j\). Push out the exact sequence of \(B\)-modules
+
+\[0\longrightarrow Q\longrightarrow F/IZ\longrightarrow M\longrightarrow0
+\qquad(\text{3.11})\]
+
+along \(f\), regarded as a \(B\)-linear map, to obtain
+
+\[0\longrightarrow J^0\xrightarrow{i_0}X\longrightarrow M\longrightarrow0
+\quad\text{in }\operatorname{Mod}_B(T).
+\qquad(\text{3.12})\]
+
+Its action map is \(u(X)=j:N\to J^0\) by (3.6); hence \(IX=i_0jN\). In quotient notation we suppress the inclusion \(i_0\) and put
+
+\[A_0=J^0/jN,\qquad E=X/jN.\]
+
+These are \(R\)-modules, with an exact sequence
+
+\[0\longrightarrow A_0\xrightarrow k E\xrightarrow\pi M\longrightarrow0.
+\qquad(\text{3.13})\]
+
+The map \(F\to X\to E\) kills \(IF\) and induces \(t:P\to E\). Together \(f,t\) define a morphism from (3.6) to \(0\to N\xrightarrow j J^0\to E\to M\to0\), identical at the ends. If \(\bar f:Q\to A_0\) is the quotient of \(f\), this says \(tv=k\bar f\) and \(\pi t=p\).
+
+The differential \(d_0\) induces an injection \(\bar d_0:A_0\hookrightarrow J^1\). Extend it to \(g:E\to J^1\) by injectivity of \(J^1\). Since \(d_1gk=0\), there is a unique map \(e:M\to J^2\) with
+
+\[e\pi=d_1g.
+\qquad(\text{3.14})\]
+
+Moreover \(d_2e=0\), because \(\pi\) is an epimorphism. Thus \(e\) is a degree-two cocycle of \(\operatorname{Hom}_R(M,J^\bullet)\).
+
+3.5. The derived obstruction is represented by \(-e\)
+
+Regard \(j[2]r\) and \(eq\) as chain maps \(W\to J^\bullet[2]\). Define a degree \(-1\) homotopy by
+
+\[h^{-1}=f:Q\to J^0,\qquad
+h^0=-gt:P\to J^1,\qquad
+h^n=0\ \text{otherwise}.
+\qquad(\text{3.15})\]
+
+In degrees \(-2,-1,0\), direct calculation gives
+
+\[(dh+hd)^{-2}=fn=j,\]
+
+\[(dh+hd)^{-1}=d_0f-gtv=0,
+\qquad
+(dh+hd)^0=-d_1gt=-ep.
+\qquad(\text{3.16})\]
+
+The middle equality uses \(gk=\bar d_0\), and the last uses \(\pi t=p\). Consequently
+
+\[j[2]r-eq=dh+hd.\]
+
+Inverting \(q\) and the resolution quasi-isomorphism \(j[2]\) in (3.10) proves
+
+\[\omega(B,M)=[-e]
+\quad\text{in }H^2\operatorname{Hom}_R(M,J^\bullet).
+\qquad(\text{3.17})\]
+
+3.6. A presentation of the actual gerbe
+
+For an \(R\)-linear splitting \(s:M\to E\) of \(\pi\), let \(X_s\subset X\) be the inverse image of \(s(M)\) under \(X\to E\). Identifying its kernel \(jN\) with \(N\), this is a \(B\)-extension of \(M\) by \(N\) with action map \(1_N\).
+
+An arrow \(X_s\to X_t\) is uniquely described by an \(R\)-linear map \(a:M\to J^0\) satisfying
+
+\[k\bar a=t-s:M\longrightarrow E,
+\qquad(\text{3.18})\]
+
+where \(\bar a\) is the quotient of \(a\) to \(A_0\). The arrow is
+
+\[x\longmapsto x+i_0a(p(x)).
+\qquad(\text{3.19})\]
+
+To see uniqueness, subtract the two maps from \(X_s\) to \(X\): their difference kills \(N\) and has image in \(J^0\), so factors uniquely through \(M\). Conversely (3.18) puts (3.19) in \(X_t\) and gives the identities on both ends, hence an isomorphism. Composition adds the maps \(a\). In particular \(a=jh\) gives the positive automorphism (1.7).
+
+This presentation accounts for every deformation on every slice. Given a deformation \(L\), push it out along \(j:N\to J^0\). The resulting extension and \(X\) have the same action map \(j\). Their Baer difference has action zero, so its middle module is an \(R\)-module and it is an \(R\)-extension of \(M\) by \(J^0\). It splits by injectivity. Hence \(j_*L\simeq X\) as \(B\)-extensions. The induced embedding \(L\to j_*L\simeq X\) gives a splitting \(M\to E\) and identifies \(L\) with its inverse image. This also works after restriction because \(J^0|_U\) is injective. Thus we have an equivalence of stacks preserving their specified bands, not merely an equality of obstruction zero loci.
+
+3.7. The \v{C}ech computation
+
+Choose local splittings \(s_i:M\to E\) and local liftings \(a_{ij}:M\to J^0\) of \(s_i-s_j\) through \(J^0\to A_0\). Such liftings exist after refinement because internal Hom from \(M\) is exact. Use (3.19) as arrows \(X_{s_j}\to X_{s_i}\). The defining gerbe equation gives
+
+\[jc_{ijk}=a_{ij}+a_{jk}-a_{ik}=(\delta a)_{ijk}.
+\qquad(\text{3.20})\]
+
+Put \(u_i=gs_i:M\to J^1\). Equations (3.14) and (3.18) give
+
+\[\delta a=jc,\qquad d_0a=-\delta u,\qquad d_1u=e.
+\qquad(\text{3.21})\]
+
+Here \(a\) has bidegree \((1,0)\), \(u\) has bidegree \((0,1)\), and \(e\) is the restriction of the global degree-two cocycle. Therefore
+
+\[D(a-u)
+=\delta a-d_0a-\delta u-d_1u
+=jc-e.
+\qquad(\text{3.22})\]
+
+Under the comparison (1.6), the gerbe cocycle is consequently represented by \(+[e]\), whereas (3.17) represents the derived obstruction by \(-[e]\). This proves (3.2).
+
+All choices have been compared to the prescribed derived morphism (3.10), and (3.20) is the cocycle of the actual band-preservingly presented gerbe. The equality is therefore independent of flat cover, injective resolution, and local splittings. The construction and the equations commute with restriction to slices. This completes the proof of Theorem 3.1.
+
+Finite dualizability identifies internal Hom with M\ensuremath{^{v}}\ensuremath{\otimes}N and therefore identifies its cohomology with global Ext on all slices. Following the same injective cocycle through the four-term sequence yields opposite signs for the gerbe and derived obstruction. The group-theoretic example in \S{}4 distinguishes these signs.
+\end{proof}
+
+\noindent\textit{Source.} From ``Comparing deformation gerbes and module obstructions''. Check in the integration: targeted proof check.
+
+\begin{proposition}[A non-$2$-torsion diagnostic]
+\label{proposition-oq1022-q08-prop-4-1}
+Let T be a topos with a square-zero surjection of rings B\ensuremath{\to}R with kernel I. A flat B-deformation of a flat R-module M is marked by its identification on reduction. Put N=I\ensuremath{\otimes}\_R M and H=Hom\_R(M,N) as an internal sheaf. Use the cohomological cone convention d(b,a)=(db+fa,\ensuremath{-}da) and the band action sending h to 1+h. The obstruction \ensuremath{\omega} is the derived extension-class convention specified below.
+
+There are data satisfying every finite-rank hypothesis of Theorem 3.1 for which \([\mathcal G]\ne\omega(B,M)\).
+\end{proposition}
+
+\begin{proof}
+Let \(p\) be an odd prime, \(k=\mathbf F_p\), and \(T=B(C_p)\), the topos of sets with an action of the cyclic group \(C_p\). Give
+
+\[B=k[t]/(t^{p+1}),\qquad
+R=k[t]/(t^p),\qquad I=(t^p)
+\qquad(\text{4.1})\]
+
+trivial group action. The kernel squares to zero because \(2p\ge p+1\). Let \(M=R\) as an ordinary \(R\)-module, with a generator of \(C_p\) acting as multiplication by \(1+t\). This is a valid action since \((1+t)^p=1\) in \(R\). The regular \(C_p\)-object is an epimorphic cover of the terminal object and trivializes this module, so \(M\) is locally free of rank one in \(T\).
+
+The band is \(I\) with trivial action: on a rank-one endomorphism module conjugation is trivial. In the nerve of the regular cover choose frames so that a transition with group label \(a\) is the character value \((1+t)^a\) in \(R^\times\), and lift it to
+
+\[\lambda_a=(1+t)^a\in B^\times,\qquad 0\le a<p.\]
+
+The positive multiplicative defect is
+
+\[\lambda_a\lambda_b\lambda_{a+b\bmod p}^{-1}
+=
+1+t^p\left\lfloor\frac{a+b}{p}\right\rfloor.\]
+
+Thus (1.8) gives the group two-cocycle
+
+\[c(a,b)=t^p\left\lfloor\frac{a+b}{p}\right\rfloor.
+\qquad(\text{4.2})\]
+
+The cocycle identity follows by counting the carries in a sum of three integers. Identify \(I\) with \(k\) by \(t^p\mapsto1\). For every group one-cochain \(b:C_p\to k\),
+
+\[\sum_{h=0}^{p-1}(\delta b)(1,h)
+=
+\sum_h\bigl(b(h)-b(1+h)+b(1)\bigr)=0.\]
+
+In contrast \(\sum_h c(1,h)=1\). Hence \(c\) is not a coboundary. Applying the same computation to \(2c\) gives \(2\ne0\), so \([c]\ne-[c]\). These cochains compute sheaf cohomology on \(B(C_p)\): the nerve of the regular cover is the group cochain resolution, and each iterated intersection is a disjoint union of regular group objects whose slices are copies of the point topos and have no positive cohomology for these coefficients.
+
+Theorem 3.1 gives \([\mathcal G]=[c]\) and \(\omega(B,M)=-[c]\), proving that they are distinct.
+
+The included program code/check\_examples.py checks (4.2) for \(p=3\) by enumerating all triples in the cocycle identity and all one-cochains in the coboundary test. Its output is a finite certificate for this example; the preceding argument proves the statement for every odd prime.
+
+For k=F\_p and t\^{}{p+1}=0, no lift of the rank-one character 1+t has pth power one: (1+t+at\ensuremath{^{p}})\^{}p=1+t\ensuremath{^{p}}. The central extension cocycle records a nonzero generator of H\ensuremath{^{2}}(C\_p,k), which differs from its negative for p odd.
+\end{proof}
+
+\noindent\textit{Source.} From ``Comparing deformation gerbes and module obstructions''. Check in the integration: targeted proof check.
+
+\begin{theorem}[A sufficient extension beyond finite rank]
+\label{theorem-oq1022-q08-thm-5-1}
+Let T be a topos with a square-zero surjection of rings B\ensuremath{\to}R with kernel I. A flat B-deformation of a flat R-module M is marked by its identification on reduction. Put N=I\ensuremath{\otimes}\_R M and H=Hom\_R(M,N) as an internal sheaf. Use the cohomological cone convention d(b,a)=(db+fa,\ensuremath{-}da) and the band action sending h to 1+h. The obstruction \ensuremath{\omega} is the derived extension-class convention specified below.
+
+Suppose that
+\[\mathcal E xt^1_{B_0}(M_0,J)=
+\mathcal E xt^2_{B_0}(M_0,J)=0.                 \qquad(\text{5.1})\]
+Then the stack of flat deformations of \(M_0\), with the markings and morphisms specified in the question, is an \(H\)-banded gerbe. There are comparison isomorphisms
+\[H^n(T,H)\xrightarrow{\sim}
+\operatorname{Ext}^n_{B_0}(M_0,J),\qquad 0\leq n\leq2,       \qquad(\text{5.2})\]
+compatible with restriction to slices. Under the degree-two isomorphism, and with the conventions of Theorem 3.1,
+\[[\mathcal G]=-\omega(B,M_0).                              \qquad(\text{5.3})\]
+\end{theorem}
+
+\begin{proof}
+We construct the comparison before using it. Choose an injective resolution \(J\to Q^\bullet\) in the abelian category of \(B_0\)-module sheaves, with \(Q^q=0\) for \(q<0\), and put
+\[K^\bullet=\underline{\operatorname{Hom}}_{B_0}(M_0,Q^\bullet).\]
+Its degree-zero cycles are \(H\), so there is an actual map of complexes of \(B_0\)-module sheaves
+\[a:H[0]\longrightarrow K^\bullet.                         \qquad(\text{5.4})\]
+Since \(M_0\) is flat, the functor \(-\otimes_{B_0}M_0\) is exact. Its right adjoint \(\underline{\operatorname{Hom}}_{B_0}(M_0,-)\) therefore carries injectives to injectives: its adjunction identifies a lifting problem against a monomorphism with a lifting problem into an injective after applying the exact tensor functor. Thus every \(K^q\) is injective as a \(B_0\)-module sheaf. In particular, \(R\Gamma(T,K^\bullet)\) is computed by \(\Gamma(T,K^\bullet)\), and
+\[\Gamma(T,K^\bullet)
+=\operatorname{Hom}_{B_0}(M_0,Q^\bullet)\]
+computes \(R\operatorname{Hom}_{B_0}(M_0,J)\). Here sheaf cohomology may be computed by injective resolutions in module sheaves, as in the usual definition of cohomology on a ringed topos.
+
+The cohomology sheaves of \(K^\bullet\) are the internal Ext sheaves. By (5.1), the cone of (5.4) belongs to \(D^{\geq3}(B_0)\). The derived global-section functor carries \(D^{\geq3}\) into \(D^{\geq3}\), since it is the right derived functor of a left exact functor. The long exact cohomology sequence of the cone triangle therefore proves that \(R\Gamma(a)\) induces isomorphisms in degrees \(0,1,2\). These are (5.2). Comparison maps between injective resolutions commute with (5.4), and homotopic comparison maps induce the same maps in the derived category; this proves independence of the resolution.
+
+The construction works on every slice. Restriction to a slice is exact and preserves injectives: its left adjoint on module sheaves is the sum over the fibres of the localization morphism, which is exact. It consequently restricts the displayed resolutions and comparison maps. In particular, (5.1) and (5.2) hold after restriction.
+
+Every positive-degree cohomology class of a sheaf vanishes locally. Explicitly, represent a class by a closed section \(z\in\Gamma(U,A^n)\) in an injective resolution \(F\to A^\bullet\), where \(n>0\). Exactness as a complex of sheaves says that, after a cover of \(U\), the section \(z\) is the image of a section of \(A^{n-1}\). Its class on that cover is zero. Apply this observation to (5.2) in degree two and to the restriction of \(\omega(B,M_0)\). The existence theorem for extensions stated in the question provides local deformations. Apply it in degree one to the difference class between two deformations: locally that difference vanishes, so the objects become isomorphic. Effective descent of module sheaves, their homomorphisms, and exact sequences proves the stack property; the condition \(u=1_J\) is local. Thus the deformation stack is locally nonempty and locally connected.
+
+For every deformation \(0\to J\xrightarrow{i}M\xrightarrow{p}M_0\to0\), its automorphisms inducing the identity on the ends are precisely
+\[H\longrightarrow\underline{\operatorname{Aut}}(M),
+\qquad h\longmapsto1_M+i h p.                            \qquad(\text{5.5})\]
+Indeed, the difference between such an automorphism and the identity factors uniquely through \(p\), and then through \(i\). Conversely, \((ihp)^2=0\), so the displayed endomorphism is invertible with inverse \(1_M-ihp\). Composition corresponds to addition because \(pi=0\). Conjugation by an isomorphism of marked extensions preserves this formula. This gives the specified \(H\)-banding without a finite-generation assumption.
+
+For the sign, we verify explicitly that the choices used in Sections 3.4--3.7 remain available. Use \(Q^\bullet\) above as the injective resolution denoted \(J^\bullet\) there, put \(N=J\) and \(M=M_0\), and retain that proof's notation
+\[A_0=Q^0/jN,\qquad 0\longrightarrow A_0\longrightarrow E
+\longrightarrow M\longrightarrow0.\]
+The long exact sequence of internal Ext for
+\(0\to N\xrightarrow jQ^0\to A_0\to0\) gives
+\[\mathcal E xt^1_R(M,A_0)\cong\mathcal E xt^2_R(M,N)=0,\]
+because internal Ext in positive degree with injective target \(Q^0\) vanishes. Thus the extension \(E\to M\) has local \(R\)-linear splittings \(s_i\). The same long exact sequence shows that
+\[\underline{\operatorname{Hom}}_R(M,Q^0)
+\longrightarrow\underline{\operatorname{Hom}}_R(M,A_0)\]
+is an epimorphism, since \(\mathcal E xt^1_R(M,N)=0\). Hence the differences \(s_i-s_j\) admit the local liftings \(a_{ij}\) used in Section 3.7. These two assertions replace exactly the applications of finite local freeness in that calculation. All its other extensions of maps use only injectivity of \(Q^0,Q^1\), which is still available.
+
+The same construction therefore gives a global cocycle \(e:M\to Q^2\), cochains \(u_i:M\to Q^1\) and \(a_{ij}:M\to Q^0\), and the actual gerbe cocycle \(c\), with
+\[\delta a=jc,\qquad d_0a=-\delta u,\qquad d_1u=e.\]
+With \(D=\delta+(-1)^p d\), these identities give
+\[D(a-u)=jc-e,\]
+exactly as in (3.22). The chain homotopy (3.15)--(3.17), which did not use finite rank, represents the prescribed obstruction by \(-e\). The edge isomorphism (5.4) identifies the gerbe cocycle with \(+e\). Thus \([\mathcal G]=-\omega(B,M_0)\) under (5.2), proving (5.3) by the actual cocycle comparison. \ensuremath{\square}
+
+The stalk-free local-to-global Ext spectral sequence with vanishing internal Ext\ensuremath{^{1}} and Ext\ensuremath{^{2}} makes the edge map an isomorphism in degrees zero through two. Those same local vanishing conditions give local existence and local connectedness of marked lift groupoids. No finite-presentation hypothesis is silently introduced.
+\end{proof}
+
+\noindent\textit{Source.} From ``Comparing deformation gerbes and module obstructions''. Check in the integration: targeted proof check.
+
+\begin{lemma}[Internal projectivity and exact products]
+\label{lemma-oq1022-q08-cor-5-2}
+Let T be a topos with a square-zero surjection of rings B\ensuremath{\to}R with kernel I. A flat B-deformation of a flat R-module M is marked by its identification on reduction. Put N=I\ensuremath{\otimes}\_R M and H=Hom\_R(M,N) as an internal sheaf. Use the cohomological cone convention d(b,a)=(db+fa,\ensuremath{-}da) and the band action sending h to 1+h. The obstruction \ensuremath{\omega} is the derived extension-class convention specified below.
+
+Theorem 5.1 applies if the internal Hom functor
+\[\underline{\operatorname{Hom}}_{B_0}(M_0,-)\]
+is exact. In particular, it applies if, on a covering, \(M_0\) is a direct summand of \(B_0^{(S)}\) and the product indexed by \(S\) is exact in the corresponding category of module sheaves. Here \(S\) may be infinite.
+\end{lemma}
+
+\begin{proof}
+Exactness of the internal Hom functor makes all its higher right derived functors vanish. For the second assertion, the coproduct universal property gives the explicit isomorphism of sheaves
+\[\underline{\operatorname{Hom}}_{B_0}(B_0^{(S)},N)
+\longrightarrow\prod_{s\in S}N,
+\qquad f\longmapsto(f(e_s))_{s\in S}.                    \qquad(\text{5.6})\]
+A family of sections on the right gives the inverse by the universal property. If \(M_0\) is a direct summand, its internal Hom functor is a direct summand of this product functor. It is exact under the stated hypothesis. Direct summands of free modules are flat, and exactness and flatness can be checked on a cover. \ensuremath{\square}
+
+This applies to ordinary projective modules of arbitrary rank in the topos of sets. It also explains the ambiguity of the phrase ``locally projective'' on a general topos. Being locally a direct summand of an arbitrary free sheaf does **not** imply exactness of internal Hom unless the relevant products are exact. Proposition 6.1 below fails already for a globally free sheaf.
+
+Internal Hom from a coproduct of copies of the ring is a sheaf product. An exact product functor and a summand projection imply exactness of internal Hom, and hence the lower internal Ext vanish. Arbitrary products of sheaf epimorphisms cannot be assumed exact on every topos.
+\end{proof}
+
+\noindent\textit{Source.} From ``Comparing deformation gerbes and module obstructions''. Check in the integration: targeted proof check.
+
+\begin{lemma}[Locally projective quasi-coherent modules on schemes]
+\label{lemma-oq1022-q08-cor-5-3}
+Let T be a topos with a square-zero surjection of rings B\ensuremath{\to}R with kernel I. A flat B-deformation of a flat R-module M is marked by its identification on reduction. Put N=I\ensuremath{\otimes}\_R M and H=Hom\_R(M,N) as an internal sheaf. Use the cohomological cone convention d(b,a)=(db+fa,\ensuremath{-}da) and the band action sending h to 1+h. The obstruction \ensuremath{\omega} is the derived extension-class convention specified below.
+
+Let \(X\hookrightarrow X'\) be a square-zero closed immersion of schemes. Work on their common Zariski topos, with \(B=\mathcal O_{X'}\), \(B_0=\mathcal O_X\), and ideal sheaf \(I\). If \(M_0\) is quasi-coherent and locally projective, with no finite-generation requirement, then the conclusions of Theorem 5.1 hold.
+
+``Locally projective'' here means that \(M_0(U)\) is a projective \(\mathcal O_X(U)\)-module for every affine open \(U\); equivalently, it suffices to require this on an affine covering. These are the definition and equivalence in the Stacks Project, Definition 28.22.1 and Lemma 28.22.2, {[}stacks:05JN{]}.
+\end{lemma}
+
+\begin{proof}
+On an affine open \(U\), projectivity expresses \(M_0|_U\) as a direct summand of \(\mathcal O_U^{(S)}\) for some set \(S\). In particular \(M_0\) is flat. The ideal \(I\) and the module \(J=I\otimes M_0\) are quasi-coherent. For \(q>0\), an injective resolution \(Q^\bullet\) of \(J|_U\), the coproduct universal property, and exactness of products of ordinary abelian groups give
+\[\begin{aligned}
+\operatorname{Ext}^q_{\mathcal O_U}(\mathcal O_U^{(S)},J|_U)
+&=H^q\!\left(\prod_{s\in S}\Gamma(U,Q^\bullet)\right)\\
+&=\prod_{s\in S}H^q(U,J|_U)=0.
+\end{aligned}                                           \qquad(\text{5.7})\]
+The last equality is affine vanishing for quasi-coherent sheaves: Stacks Project, Lemma 30.2.2, {[}stacks:01XB{]}. This lemma requires only that \(U\) be affine and \(J|_U\) quasi-coherent, both of which have been verified. Ext from the summand \(M_0|_U\) is a direct summand of (5.7), so it also vanishes in every positive degree. These vanishings on an affine basis imply the vanishing of the internal Ext sheaves: those sheaves are obtained by sheafifying the corresponding local Ext presheaves, as follows by restricting an injective resolution to slices. Thus (5.1) holds. \ensuremath{\square}
+
+The group in (5.7) is Ext in the category of **all** module sheaves on \(U\); no replacement of that category by quasi-coherent modules has been made. Also, the products in the middle line are products of ordinary abelian groups, whose exactness does not assert exactness of products of sheaves.
+
+On each affine open the projective module is a summand of a free module; Ext against the quasi-coherent target is computed by the affine quasi-coherent acyclicity argument. Restriction to a basis kills the internal higher Ext. The argument uses quasi-coherence of J, without requiring exact products on arbitrary sheaves.
+\end{proof}
+
+\noindent\textit{Source.} From ``Comparing deformation gerbes and module obstructions''. Check in the integration: targeted proof check.
+
+\begin{proposition}[The full deformation stack need not be a gerbe]
+\label{proposition-oq1022-q08-prop-6-1}
+Let T be a topos with a square-zero surjection of rings B\ensuremath{\to}R with kernel I. A flat B-deformation of a flat R-module M is marked by its identification on reduction. Put N=I\ensuremath{\otimes}\_R M and H=Hom\_R(M,N) as an internal sheaf. Use the cohomological cone convention d(b,a)=(db+fa,\ensuremath{-}da) and the band action sending h to 1+h. The obstruction \ensuremath{\omega} is the derived extension-class convention specified below.
+
+There exist a ringed topological topos, a split square-zero thickening \(B\twoheadrightarrow B_0\), and a globally free countable-rank \(B_0\)-module \(M_0\), with two flat deformations that are not locally isomorphic. Thus neither arbitrary infinite local freeness nor being locally a direct summand of an infinite free sheaf suffices for the finite-rank gerbe statement.
+\end{proposition}
+
+\begin{proof}
+Fix the field \(k=\mathbb Q\). Let \(C\) be the four-point poset with minimal points \(a,b\), maximal points \(c,d\), and exactly the strict relations
+\[a<c,\quad a<d,\quad b<c,\quad b<d.\]
+Give \(C\) the upper-set Alexandrov topology. Its smallest open neighborhood at \(x\) is \(U_x=\{y:x\leq y\}\). A sheaf of \(k\)-vector spaces on \(C\) is a covariant diagram \(F_x\to F_y\) for \(x\leq y\), with \(F_x=F(U_x)\); this is also its stalk at \(x\). Conversely, sections over an upper set are compatible families in the diagram, which verifies the sheaf condition and the equivalence. The constant diagram with value \(k\) is the constant sheaf \(k_C\).
+
+Put \(L_x=k^2\) at every point, with identity maps on \(a<c,b<c,b<d\), and with the map
+\[U=\begin{pmatrix}1&1\\0&1\end{pmatrix}\]
+on \(a<d\). There are no strict chains of length two, so there is no further compatibility to check. The invariant first coordinate line and the second-coordinate projection give an exact sequence of sheaves
+\[0\longrightarrow k_C\xrightarrow{t\mapsto(t,0)}L
+\xrightarrow{(s,t)\mapsto t}k_C\longrightarrow0.          \qquad(\text{6.1})\]
+This sequence is nonsplit. A splitting would choose a vector \(v_x\in k^2\) with second coordinate \(1\) at each point, compatibly with all four arrows. The three identity arrows force all four vectors to equal one vector \(v\); the last arrow forces \(Uv=v\). But \(Uv-v=(1,0)\) for a vector whose second coordinate is \(1\), which is impossible.
+
+Take copies \(C_n\) of \(C\), for positive integers \(n\), and put
+\[X=\{\infty\}\amalg\coprod_{n\geq1}C_n.\]
+An open set not containing \(\infty\) is any union of opens in the \(C_n\). An open set containing \(\infty\) must have open intersection with every \(C_n\) and contain every entire \(C_n\) except finitely many. These prescriptions define a topology: they are closed under arbitrary unions and finite intersections. Each \(C_n\) is open and closed, and every open neighborhood of \(\infty\) contains \(C_n\) for all sufficiently large \(n\). Let \(T=\operatorname{Sh}(X)\).
+
+Because \(C_n\) is clopen, glue (6.1) on \(C_n\) to the split extension \(0\to k\to k^2\to k\to0\) on \(X\setminus C_n\). This gives a sheaf \(L_n\) and an extension of \(k_X\)-module sheaves
+\[0\longrightarrow k_X\xrightarrow{i_n}L_n
+\xrightarrow{p_n}k_X\longrightarrow0.                  \qquad(\text{6.2})\]
+Set \(M_0=\bigoplus_{n\geq1}k_X\), with basis inclusions \(e_n:k_X\to M_0\). Direct sums are exact, as is checked on stalks, so (6.2) gives
+\[0\longrightarrow M_0\xrightarrow{i_*}\bigoplus_nL_n
+\xrightarrow{p_*}M_0\longrightarrow0.\]
+Define the \(k_X\)-linear map \(s:M_0\to M_0\) by \(s e_n=e_1\) for every \(n\). This is a well-defined morphism by the coproduct universal property. Push out the last extension along \(s\). Explicitly, put
+\[E=\left((\bigoplus_nL_n)\oplus M_0\right)
+\big/\operatorname{im}\left(v\mapsto(i_*(v),-s(v))\right).\]
+The maps
+\[i:M_0\longrightarrow E,\quad w\longmapsto[(0,w)],
+\qquad
+p:E\longrightarrow M_0,\quad[(z,w)]\longmapsto p_*(z)\]
+form an exact sequence
+\[0\longrightarrow M_0\xrightarrow{i}E\xrightarrow{p}M_0
+\longrightarrow0.                                      \qquad(\text{6.3})\]
+To check this directly, \((0,w)=(i_*(v),-s(v))\) forces \(v=0\) and \(w=0\), proving injectivity. Surjectivity of \(p\) follows from that of \(p_*\). If \(p_*(z)=0\), then locally \(z=i_*(v)\) and
+\([(z,w)]=[(0,w+s(v))]\), proving exactness at \(E\).
+
+The pullback of (6.3) along \(e_n:k_X\to M_0\) is the pushout of (6.2) along \(e_1:k_X\to M_0\). This can also be read from the defining quotient: all summands other than the \(n\)th have zero quotient and their kernel terms are absorbed into the second factor. Let \(q:M_0\to k_X\) be first-coordinate projection, so \(q e_1=1\). If (6.3) splits on an open set \(V\), its pullback along \(e_n\), and then its pushout along \(q\), split there. The final extension is precisely (6.2). If \(V\) contains an entire \(C_n\), restriction would split (6.1), a contradiction. Therefore (6.3) splits on no neighborhood of \(\infty\).
+
+Now define the sheaves of commutative rings and ideal
+\[B_0=k_X,\qquad B=k_X[\epsilon]/(\epsilon^2),
+\qquad I=k_X\epsilon.\]
+The reduction \(B\to B_0\) is split and surjective, and \(I^2=0\). Identify \(I\otimes_{B_0}M_0\) with \(M_0\) by \((a\epsilon)\otimes m\mapsto am\). Make \(E\) a \(B\)-module by declaring
+\[\epsilon z=i(p(z)).                                    \qquad(\text{6.4})\]
+Since \(pi=0\), this action has square zero and defines a \(B\)-module structure. The maps in (6.3) are \(B\)-linear, with the quotient \(B_0\)-actions on their ends. If \(p(z)=m\), (6.4) gives \(\epsilon z=i(m)\), so \(u(E)=1_{M_0}\).
+
+This \(B\)-module is flat. At every point \(x\in X\), choose a \(k\)-linear section \(t_x:M_{0,x}\to E_x\) of \(p_x\), possible because these are vector spaces. The map
+\[B_x\otimes_kM_{0,x}\longrightarrow E_x,
+\qquad 1\otimes m\longmapsto t_x(m),\quad
+\epsilon\otimes m\longmapsto i_x(m)\]
+is a \(B_x\)-linear isomorphism: it respects (6.4), and is bijective by the split vector-space sequence. Thus each stalk \(E_x\) is a free \(B_x\)-module. Tensor products and exactness of module sheaves on a topological space are detected on stalks, so \(E\) is flat. Its reduction is \(M_0\), since \(\epsilon E=i(M_0)\) as sheaves. Consequently \(E\), with (6.3), is a deformation of the prescribed globally free module.
+
+The standard deformation \(F=B^{(\mathbb N)}\) is another object. Its underlying \(k_X\)-extension is split by the inclusion of the constant term. An isomorphism of deformations \(E|_V\to F|_V\) would transport this section to a splitting of (6.3) over \(V\). No neighborhood of \(\infty\) permits such an isomorphism. Equivalently, the isomorphism sheaf has empty stalk at \(\infty\); hence it is not locally inhabited in \(T\). The full deformation stack is therefore not a gerbe.
+
+All rings in the example are commutative, \(I^2=0\), \(M_0\) is globally free and flat, and both displayed objects are flat \(B\)-deformations. The standard free lift also proves \(\omega(B,M_0)=0\). Thus this is a counterexample to the gerbe assertion, not to the usual Ext obstruction theorem. \ensuremath{\square}
+
+The poset crown has an indecomposable rank-two local system with a nontrivial additive extension class. The infinite family of such local obstructions in the described space persists on every neighborhood of the limit point. Thus the split lift and the second marked flat lift are not locally isomorphic.
+\end{proof}
+
+\noindent\textit{Source.} From ``Comparing deformation gerbes and module obstructions''. Check in the integration: targeted proof check.
+
+\begin{proposition}[The tensor expression for the band can fail]
+\label{proposition-oq1022-q08-prop-6-2}
+Let T be a topos with a square-zero surjection of rings B\ensuremath{\to}R with kernel I. A flat B-deformation of a flat R-module M is marked by its identification on reduction. Put N=I\ensuremath{\otimes}\_R M and H=Hom\_R(M,N) as an internal sheaf. Use the cohomological cone convention d(b,a)=(db+fa,\ensuremath{-}da) and the band action sending h to 1+h. The obstruction \ensuremath{\omega} is the derived extension-class convention specified below.
+
+In infinite rank, the natural map
+\[\operatorname{End}_{B_0}(M_0)\otimes_{B_0}I
+\longrightarrow\operatorname{Hom}_{B_0}(M_0,I\otimes_{B_0}M_0)
+                                                               \qquad(\text{6.5})\]
+need not be surjective, even on the point topos.
+\end{proposition}
+
+\begin{proof}
+Let \(k=\mathbb Q\), let \(M_0=\bigoplus_{n\geq1}ke_n\), and let \(I=\bigoplus_{n\geq1}kt_n\). Give \(B=k\oplus I\) the multiplication
+\[(a,x)(b,y)=(ab,ay+bx).\]
+Then \(B\) is a commutative ring, its projection to \(B_0=k\) is a split surjection with square-zero kernel \(I\), and \(M_0\) is a free \(B_0\)-module. The \(k\)-linear map
+\[h:M_0\longrightarrow I\otimes_kM_0,
+\qquad h(e_n)=t_n\otimes e_1\]
+is well-defined because every vector in \(M_0\) has finite support. The map (6.5) sends \(A\otimes v\) to \(m\mapsto v\otimes A(m)\). An element in its source is a finite sum \(\sum_{j=1}^r A_j\otimes v_j\). Applying first-coordinate projection to the \(M_0\)-factor of its image shows that every resulting coefficient in \(I\) lies in the finite-dimensional span of \(v_1,\ldots,v_r\). For \(h\), these coefficients include all independent vectors \(t_n\). Thus \(h\) is not in the image. The correct band in arbitrary rank is the internal Hom sheaf \(H\), regardless of whether the extra tensor description is available. \ensuremath{\square}
+
+Every element of End(M)\ensuremath{\otimes}I uses finitely many I-directions. The endomorphism sending e\_n to t\_n\ensuremath{\otimes}e\_n has infinitely many independent directions and lies outside the image, even in the point topos. The intrinsic band is the Hom sheaf.
+\end{proof}
+
+\noindent\textit{Source.} From ``Comparing deformation gerbes and module obstructions''. Check in the integration: targeted proof check.
+
+\begin{proposition}[The comparison from sheaf cohomology need not be an isomorphism]
+\label{proposition-oq1022-q08-prop-6-3}
+Let T be a topos with a square-zero surjection of rings B\ensuremath{\to}R with kernel I. A flat B-deformation of a flat R-module M is marked by its identification on reduction. Put N=I\ensuremath{\otimes}\_R M and H=Hom\_R(M,N) as an internal sheaf. Use the cohomological cone convention d(b,a)=(db+fa,\ensuremath{-}da) and the band action sending h to 1+h. The obstruction \ensuremath{\omega} is the derived extension-class convention specified below.
+
+There is a globally free countable-rank module \(M_0\), with \(J=I\otimes M_0\) for a split square-zero thickening, such that the natural map
+\[H^2\!\left(T,\underline{\operatorname{Hom}}_{B_0}(M_0,J)\right)
+\longrightarrow\operatorname{Ext}^2_{B_0}(M_0,J)           \qquad(\text{6.6})\]
+is not surjective.
+\end{proposition}
+
+\begin{proof}
+We first give a finite computation of a nonzero second cohomology group, including the sheaf-theoretic justification for the computation. Let \(P\) be the poset of nonempty proper subsets of \(\{0,1,2,3\}\), ordered by inclusion, with its upper Alexandrov topology. Again sheaves of \(k=\mathbb Q\)-vector spaces are covariant diagrams on \(P\).
+
+For \(p\in P\) and a vector space \(V\), define a diagram \(Q_p(V)\) by
+\[Q_p(V)_x=
+\begin{cases}V,&x\leq p,\\0,&x\not\leq p,\end{cases}\]
+with identity maps where both entries are \(V\), and zero maps otherwise. This is the right adjoint to evaluation at \(p\): the map
+\[\operatorname{Hom}(F,Q_p(V))\longrightarrow
+\operatorname{Hom}_k(F_p,V)\]
+is evaluation at \(p\), and its inverse sends \(F_x\) to \(F_p\to V\) when \(x\leq p\), and to zero otherwise. Evaluation is exact and every \(k\)-vector space is injective. Therefore \(Q_p(V)\) is an injective sheaf diagram.
+
+For a sheaf diagram \(F\), set
+\[C^q(F)=\prod_{p_0<\cdots<p_q}Q_{p_0}(F_{p_q}),\qquad q\geq0.
+                                                               \qquad(\text{6.7})\]
+There are finitely many factors, so these are injective diagrams. At a stalk \(x\), a component is indexed by a chain \(x\leq p_0<\cdots<p_q\). The augmentation sends \(v\in F_x\) to the family of its images in \(F_p\), for \(p\geq x\). Write \(F_{p,q}:F_p\to F_q\) for a structure map. The differential at such stalks is
+\[(\delta a)_{p_0<\cdots<p_{q+1}}
+=\sum_{j=0}^{q}(-1)^j
+ a_{p_0<\cdots<\widehat p_j<\cdots<p_{q+1}}
+ +(-1)^{q+1}F_{p_q,p_{q+1}}
+ a_{p_0<\cdots<p_q}.                                  \qquad(\text{6.8})\]
+The first face uses the restriction \(Q_{p_1}\to Q_{p_0}\); hence the formula defines a morphism of sheaf diagrams. Alternating cancellation of two deleted indices proves \(\delta^2=0\).
+
+The augmented complex is exact at every stalk. A contraction in degree zero takes the \(p=x\) component. In positive degree, define
+\[(h a)_{p_0<\cdots<p_{q-1}}=
+\begin{cases}
+a_{x<p_0<\cdots<p_{q-1}},&x<p_0,\\
+0,&x=p_0.
+\end{cases}                                             \qquad(\text{6.9})\]
+Substitution into (6.8) gives \(\delta h+h\delta=1\): when \(x<p_0\), all terms deleting an index other than the inserted \(x\) occur twice with opposite signs, and deleting \(x\) gives \(a_{p_0<\cdots<p_q}\); when \(x=p_0\), the first face in \(\delta h\) gives that same term and all the remaining terms cancel. In degree zero the identity reads \(F_{x,p}a_x+(a_p-F_{x,p}a_x)=a_p\). Thus (6.7) is an injective resolution of \(F\).
+
+A global section of \(Q_p(V)\) is determined freely by its value at \(p\), so \(\Gamma(P,Q_p(V))=V\). For the constant sheaf \(F=k_P\), applying global sections to (6.7) therefore gives exactly the ordinary simplicial cochain complex of the strict chains of \(P\). Its dimensions in degrees \(0,1,2\) are \(14,36,24\), and there are no longer strict chains. The alternating coboundary matrices have ranks \(13,23\) over \(\mathbb Q\). Hence
+\[H^2(P,k_P)\cong k.                                      \qquad(\text{6.10})\]
+For a reproducible finite certificate, the file **code/check\_finite\_poset.py** enumerates **every** such chain, constructs both coboundary matrices with (6.8), verifies their product is zero entry by entry, and performs Gaussian elimination using the standard-library rational type Fraction. Row swaps, multiplication of a row by a nonzero rational, and addition of a multiple of another row preserve rank; counting the resulting pivots therefore proves the stated exact ranks. The complete output is in **output/check\_finite\_poset.out**:
+
+~~~text
+Poset: all nonempty proper subsets of a four-element set
+Every strict chain enumerated; coboundaries constructed with alternating signs
+Cochain dimensions: {[}14, 36, 24{]}
+Coboundary ranks over Q: {[}13, 23{]}
+d1 * d0 = 0: verified entry by entry
+Cohomology dimensions: {[}1, 0, 1{]}
+~~~
+
+Now form
+\[X=\{\infty\}\amalg\coprod_{n\geq1}P_n\]
+from copies \(P_n\) of \(P\), with exactly the topology used in Proposition 6.1: neighborhoods of \(\infty\) contain all but finitely many entire \(P_n\), and each \(P_n\) is clopen. Put \(T=\operatorname{Sh}(X)\), \(B_0=k_X\), \(B=k_X[\epsilon]/\epsilon^2\), and \(I=k_X\epsilon\). Set
+\[M_0=\bigoplus_{n\geq1}k_X,\qquad J=I\otimes_{B_0}M_0=M_0.\]
+These have the stated square-zero and freeness properties.
+
+The finite clopen decomposition \(X=P_n\amalg(X\setminus P_n)\) decomposes sheaf cohomology into the two corresponding factors. Choose \(\alpha_n\in H^2(X,k_X)\) whose component on \(P_n\) is nonzero under (6.10) and whose other component is zero. Let \(\beta_n\in H^2(X,J)\) be its image under the first-summand inclusion \(k_X\to J\). First-coordinate projection \(J\to k_X\) is a retraction, so \(\beta_n|_{P_n}\ne0\).
+
+Using an injective resolution of \(J\) and exactness of products of ordinary vector spaces gives a restriction-compatible isomorphism
+\[\begin{aligned}
+\operatorname{Ext}^2_{k_X}(M_0,J)
+&\cong\prod_{n\geq1}\operatorname{Ext}^2_{k_X}(k_X,J)\\
+&=\prod_{n\geq1}H^2(X,J).
+\end{aligned}                                           \qquad(\text{6.11})\]
+Explicitly, Hom from a coproduct is the product of the Hom groups in every degree of the injective resolution, and exact products commute with the kernels and quotients that compute cohomology. Under (6.11), the tuple \((\beta_n)_n\) determines a class \(\beta\). Its restriction to every neighborhood \(V\) of \(\infty\) is nonzero: such a \(V\) contains some \(P_n\), and the \(n\)th component restricts nontrivially to \(P_n\).
+
+On the other hand, every class in \(H^2(X,H')\), for **any** abelian sheaf \(H'\), vanishes on some neighborhood of \(\infty\). Indeed, a closed section in degree two of an injective resolution is locally a boundary by exactness of that resolution as a complex of sheaves. Apply this to \(H'=\underline{\operatorname{Hom}}_{k_X}(M_0,J)\). The map (6.6) is obtained, without a vanishing hypothesis, from the map \(H'[0]\to\underline{\operatorname{Hom}}(M_0,Q^\bullet)\) constructed in (5.4). It commutes with restriction. Every class in its image consequently vanishes on some neighborhood of \(\infty\), whereas \(\beta\) does not. Thus \(\beta\) is not in the image, proving nonsurjectivity. \ensuremath{\square}
+
+Together these examples distinguish the three issues in Q3(a): existence of an Ext obstruction remains valid; the full deformation stack may cease to be a gerbe; and even its proposed cohomological target and tensor description of the band require additional hypotheses. Theorem 5.1 and Corollaries 5.2--5.3 give explicit hypotheses under which the finite-rank comparison survives.
+
+The order complex of proper nonempty subsets of a four-set has the homology of the boundary two-sphere. Distinct copies accumulating at the added point allow an infinite family of Ext\ensuremath{^{2}} classes; a sectionwise product cocycle yields the obstruction to surjectivity of the edge map. Every neighborhood of the accumulation point contains an entire clopen copy \(P_n\) on which the \(n\)th coordinate is nonzero. A degree-two cocycle of an injective resolution representing a sheaf-cohomology class is locally a boundary, so it restricts to zero on some neighborhood. Restriction commutes with the edge map, separating the two classes.
+\end{proof}
+
+\noindent\textit{Source.} From ``Comparing deformation gerbes and module obstructions''. Check in the integration: targeted proof check.
+
+\begin{proposition}[Independence of an obstruction construction]
+\label{proposition-oq1022-q08-prop-7-2}
+Construction (7.4) is independent of the flat covers and of the K-flat representative. It is natural in $E$.
+\end{proposition}
+
+\begin{proof}
+$$
+This is a termwise epimorphism of $B$-complexes. The maps $(x,y)\mapsto(y,0)$ contract $G$. Thus $G$ is a contractible complex with flat terms; no boundedness assertion is needed.
+Put
+$$
+S=\ker(\ensuremath{\varepsilon}),\quad A=S/IS,\quad Y=G/IG,
+\quad C=\ker(Y\ensuremath{\to} P),\quad F=P\ensuremath{\otimes}_{B_0}I.
+$$
+The four objects $A,Y,C,F$ are complexes of $B_0$-modules. Multiplication defines a map
+$$
+j:F\ensuremath{\longrightarrow} A,\qquad
+j(p\ensuremath{\otimes} x)=xg\bmod IS,
+\qquad(\text{7.2})
+$$
+where $g$ is any local lift of $p$ to $G$. Changing $g$ by a section of $S$ changes $xg$ by a section of $IS$, so the map is well-defined. It is a chain map. In every degree, flatness of $G^n$ identifies $I\otimes_B G^n$ with $IG^n$. Right exactness of tensoring $S^n\to G^n\to P^n\to0$ by $I$ then identifies
+$$
+P^n\ensuremath{\otimes}_{B_0}I=IG^n/IS^n.
+$$
+Because $IG\subset S$, this proves the exactness of
+$$
+0\ensuremath{\longrightarrow} F\xrightarrow{j} A\xrightarrow{\ensuremath{\pi}}C\ensuremath{\longrightarrow}0,
+\qquad
+0\ensuremath{\longrightarrow} C\xrightarrow{\ensuremath{\iota}}Y\xrightarrow{p}P\ensuremath{\longrightarrow}0.
+\qquad(\text{7.3})
+$$
+Let
+$$
+\ensuremath{\theta}:C\ensuremath{\longrightarrow} F[1],\qquad
+\ensuremath{\kappa}:P\ensuremath{\longrightarrow} C[1]
+$$
+be their connecting maps in $D(B_0)$, using the stipulated short-exact-sequence triangles. Since $P$ is K-flat, $F$ represents $E\otimes^L_{B_0}I$.
+Definition 7.1. The module-normalized obstruction is
+$$
+\boxed{\ensuremath{\Omega}_E=\ensuremath{\theta}[1]\ensuremath{\circ}\ensuremath{\kappa}:
+E\ensuremath{\longrightarrow}(E\ensuremath{\otimes}^L_{B_0}I)[2].}
+\qquad(\text{7.4})
+$$
+Proposition 7.2. Construction (7.4) is independent of the flat covers and of the K-flat representative. It is natural in $E$.
+ The same construction works for any termwise epimorphism $G\to P$ of complexes with $B$-flat terms, even if $G$ is not contractible. Given two such covers $G_1,G_2$, apply (7.1) to their fiber product over $P$, obtaining a contractible flat cover $H\mathchar\numexpr"3000+\symAMSa*"100+"10\relax  G_1\times_PG_2$. The two projections give morphisms of both exact sequences (7.3), inducing the identity on $P$ and $F$. They respect (7.2) because all its maps are multiplication. Functoriality of short-exact-sequence triangles therefore identifies the two composites (7.4).
+For a chain map $a:P\to P'$ between flat K-flat representatives, choose covers $G\to P$ and $G'\to P'$, and a contractible flat cover of $G\times_{P'}G'$. Its projection to $G$ is a cover over $P$. Comparison first with $G$, and then with $G'$, gives a diagram of (7.3) whose endpoint maps are $a:P\to P'$ and $a\otimes1:P\otimes I\to P'\otimes I$. Consequently
+$$
+(a\ensuremath{\otimes}1)[2]\ensuremath{\circ}\ensuremath{\Omega}_P=\ensuremath{\Omega}_{P'}\ensuremath{\circ} a
+\quad\text{in }D(B_0).
+\qquad(\text{7.5})
+$$
+If $a$ is a quasi-isomorphism, $a\ensuremath{\otimes}1$ is also a quasi-isomorphism because both representatives are K-flat. Every derived morphism can be represented by a roof and the terms of the roof can in turn be replaced by flat K-flat complexes. Formula (7.5) therefore descends to the derived category and proves both assertions. Restriction to a slice is exact and preserves the displayed multiplication maps, flatness, and K-flatness. The same diagrams therefore prove compatibility with restriction. For K-flatness, one may use the exact extension-by-zero functor $j_{U!}$ and its tensor identity; for K-injectives used later, see Stacks, Tag 08FI. This constructs the comparison before asserting its independence.
+\end{proof}
+
+\noindent\textit{Source.} From ``The deformation gerbe and the signed obstruction class''. Check in the integration: targeted proof check.
+
+\begin{proposition}[Agreement of flat-module obstruction classes]
+\label{proposition-oq1022-q08-prop-7-3}
+If \(E=M_0[0]\) with \(M_0\) flat over \(B_0\), then
+\[\Omega_{M_0}=\omega(B,M_0)\]
+with precisely the map \(\gamma\) prescribed in the question.
+\end{proposition}
+
+\begin{proof}
+7.2. Agreement with the obstruction in the question
+
+Proposition 7.3. If \(E=M_0[0]\) with \(M_0\) flat over \(B_0\), then
+\[\Omega_{M_0}=\omega(B,M_0)\]
+with precisely the map \(\gamma\) prescribed in the question.
+
+Take \(P=M_0[0]\) and, in place of the contractible cover, a termwise-surjective flat \(B\)-resolution \(M\to M_0\), concentrated in nonpositive degrees. Proposition 7.2 permits this replacement. Then \(Y=M\otimes_BB_0\) represents \(Lf^*M_0\), and \(C=\ker(Y\to M_0)\) represents its homotopy fiber.
+
+We compute the map induced by \(\theta\) on \(H^{-1}\). A local class in \(H^{-1}(C)=\operatorname{Tor}^B_1(M_0,B_0)\) is represented by \(\bar m\in M^{-1}/IM^{-1}\) whose differential vanishes. Lift it to \(m\in M^{-1}\). Its differential lies in \(IM^0\). In the first sequence of (7.3), the connecting map sends \(\bar m\) to the class of \(d_Mm\), with a positive sign, because the third arrow induces the connecting homomorphism on cohomology. Under (7.2), that class is exactly
+\[\delta_I(\bar m)\in M_0\otimes_BI.\]
+After exchanging the degree-zero tensor factors, this is \(\gamma^{-1}\) as defined in the question.
+
+Moreover, \(C\in D^{\le-1}(B_0)\) and \(F[1]\) is concentrated in degree \(-1\). Thus \(\theta\) factors uniquely through
+\[C\longrightarrow H^{-1}(C)[1]
+\xrightarrow{\gamma^{-1}[1]}(I\otimes_{B_0}M_0)[1].\]
+The truncation of the second triangle in (7.3) gives exactly the truncation triangle used to define the question's \(\kappa\). Composing its last arrow with this factorization gives the prescribed \(\gamma^{-1}[2]\kappa\).
+\end{proof}
+
+\noindent\textit{Source.} From ``The deformation gerbe and the signed obstruction class''. Check in the integration: targeted proof check.
+
+\begin{lemma}[Local lifting of finite projective modules and maps]
+\label{lemma-oq1022-q08-lem-7-4}
+A finite projective \(B_0\)-module presented on a slice as a summand of \(B_0^r\) lifts, after restriction if necessary, to a finite projective \(B\)-module. Maps between such modules also lift locally.
+\end{lemma}
+
+\begin{proof}
+7.3. Finite projective lifts and the curvature calculation
+
+We record why finite projective terms, rather than free terms, cause no difficulty.
+
+Lemma 7.4. A finite projective \(B_0\)-module presented on a slice as a summand of \(B_0^r\) lifts, after restriction if necessary, to a finite projective \(B\)-module. Maps between such modules also lift locally.
+
+Present the summand by an idempotent matrix \(e\in M_r(B_0)\). Locally lift its finitely many entries to a matrix \(\widetilde e\in M_r(B)\). Set
+\[E=\widetilde e^2-\widetilde e\in M_r(I),\qquad
+e'=\widetilde e+(1-2\widetilde e)E.
+\qquad(\text{7.6})\]
+The matrices \(\widetilde e\) and \(E\) commute, \(E^2=0\), and
+\[(e')^2-e'
+=E-(2\widetilde e-1)^2E
+=E-(1+4E)E=0.\]
+Thus \(e'B^r\) is the required lift. This formula works in every characteristic. If \(P_0=eB_0^r\) and \(Q_0=fB_0^s\), a map \(P_0\to Q_0\) can be written \(fu e\) for a matrix \(u\) over \(B_0\). Lift its entries locally and use \(f'\widetilde u e'\). A finite collection of terms and differentials can be lifted on a common refinement. None of this asserts that the summands themselves become free.
+
+Suppose now that \(P\) has a graded lift \(V\) with flat \(B\)-terms and a degree-one \(B\)-linear operator \(D\) reducing to \(d_P\). We do not yet require \(D^2=0\). Since \(D^2\) has image in \(IV\) and vanishes on \(IV\), flatness identifies it with a degree-two map
+\[q:P\longrightarrow P\otimes_{B_0}I=F.\]
+The equality \(D(D^2)=(D^2)D\) says \(\partial q=0\). It therefore represents a morphism \(P\to F[2]\) in \(D(B_0)\). Replacing \(D\) by \(D+a\), with \(a\) of degree one and coefficients in \(I\), changes \(q\) by \(\partial a\), because \(a^2=0\).
+\end{proof}
+
+\noindent\textit{Source.} From ``The deformation gerbe and the signed obstruction class''. Check in the integration: targeted proof check.
+
+\begin{theorem}[Curvature formula for the perfect-complex obstruction]
+\label{theorem-oq1022-q08-thm-7-5}
+Whenever such a curved flat lift exists,
+\[\boxed{\Omega_E=-[q]=-[D^2].}
+\qquad(\text{7.7})\]
+After a suitable covering refinement it applies to every bounded finite projective model, by Lemma 7.4.
+\end{theorem}
+
+\begin{proof}
+7.3. Finite projective lifts and the curvature calculation
+
+We record why finite projective terms, rather than free terms, cause no difficulty.
+
+Theorem 7.5. Whenever such a curved flat lift exists,
+\[\boxed{\Omega_E=-[q]=-[D^2].}
+\qquad(\text{7.7})\]
+After a suitable covering refinement it applies to every bounded finite projective model, by Lemma 7.4.
+
+Define a genuine contractible \(B\)-complex
+\[L^n=V^n\oplus V^{n-1},\qquad
+d_L=\begin{pmatrix}D&D^2\\-1&-D\end{pmatrix}.
+\qquad(\text{7.8})\]
+Its square is zero. The maps \(h(v,w)=(-w,0)\) satisfy \(d_Lh+hd_L=1\). Reduction of the first coordinate is a termwise epimorphism of complexes \(L\to P\), so Proposition 7.2 allows this particular cover.
+
+For this cover,
+\[S^n=IV^n\oplus V^{n-1},\qquad
+IS^n=0\oplus IV^{n-1}.\]
+Thus \(A=F\oplus P[-1]\), \(C=P[-1]\), and the relevant differentials are
+\[d_A=\begin{pmatrix}d_F&q\\0&-d_P\end{pmatrix},
+\qquad
+d_Y=\begin{pmatrix}d_P&0\\-1&-d_P\end{pmatrix}.
+\qquad(\text{7.9})\]
+For a termwise split short exact sequence with differential matrix
+\(\left(\begin{smallmatrix}d_A&t\\0&d_C\end{smallmatrix}\right)\), the stipulated connecting map is represented by \(t:C\to A[1]\). Hence the first connecting map in (7.3) is \(+q:C\to F[1]\), and the second is
+\[\kappa=-1:P\longrightarrow C[1]=P.\]
+Their composite is \(-q\). This is a calculation with a global cover and global maps whenever \(V,D\) are global; it is not an inference from equality of classes after local restriction.
+
+A qualification about global equations is essential. Here \([q]\) denotes the image of the closed degree-two map in the derived Ext group. Its vanishing yields a perfect deformation by Theorem 9.1. To correct this same global graded lift by a global degree-one map requires \(q\) to be a boundary in the ordinary global Hom complex; that stronger conclusion follows, for example, when this Hom complex computes the relevant Ext group. Over an ordinary ring a bounded projective model has that property. On a general topos a finite projective sheaf need not be a projective object of the global module category.
+
+Lieblich, *Moduli of complexes on a proper morphism* (2006), Construction 3.3.1, defines the obstruction obtained from lifted differentials to be the positive class \([D^2]\); Lemma 3.3.2 computes that class using \(\sigma d-d\sigma\). Consequently, whenever both constructions are represented by this same global curved model, his explicitly defined curvature obstruction satisfies
+\[\omega_{\mathrm{Lieblich}}=-\Omega_E.
+\qquad(\text{7.10})\]
+\end{proof}
+
+\noindent\textit{Source.} From ``The deformation gerbe and the signed obstruction class''. Check in the integration: targeted proof check.
+
+\begin{proposition}[Comparison of two perfect-complex obstruction representatives]
+\label{proposition-oq1022-q08-prop-8-1}
+In \(D(B_0)\),
+\[\eta[1]\theta=-[g],\qquad [g][1]\kappa=[e],
+\qquad\boxed{\eta[2]\Omega_E=-[e].}
+\qquad(\text{8.2})\]
+Thus \(\Omega_E=-[e]\) after identifying \(F\) with \(J\) through the chosen quasi-isomorphism \(\eta\).
+\end{proposition}
+
+\begin{proof}
+8. A global signed model by primitives and retractions
+
+The following construction determines a global cocycle before any local lift is chosen. It will prevent the invalid inference that equality after restriction implies equality of global Ext classes.
+
+8.1. The global cocycle
+
+Keep the complexes and maps of (7.3). Choose a quasi-isomorphism \(\eta:F\to J\) with \(J\) K-injective and every \(J^n\) injective. This exists by Stacks, Theorem 19.12.6, Tag 079P, applied to the Grothendieck abelian category of \(B_0\)-modules on \(T\).
+
+Extend \(\eta\) to a graded degree-zero \(B_0\)-linear map \(f:A\to J\), using injectivity in each degree. Its differential vanishes on \(F\), so there is a unique degree-one map \(g:C\to J\) such that
+\[\partial f=g\pi.\]
+This map is closed. Extend \(g\) to a degree-one graded map \(v:Y\to J\). Its differential vanishes on \(C\), so it has a unique factorization
+\[\partial v=ep\]
+for a closed degree-two map \(e:P\to J\). In particular \(e\) is a global cocycle in
+\[\mathcal K^\bullet=\underline{\operatorname{Hom}}^\bullet_{B_0}(P,J).
+\qquad(\text{8.1})\]
+This complex represents \(R\underline{\operatorname{Hom}}_{B_0}(E,E\otimes^L I)\). It is K-injective: tensor--Hom adjunction reduces its K-injectivity to K-flatness of \(P\) and K-injectivity of \(J\). Its terms are injective as well, because \(P^n\) is flat, \(J^m\) is injective, and products of injectives are injective. Thus its global sections compute the global derived Hom. Restriction to a slice preserves these properties; the exact functor \(j_{U!}\) is a left adjoint to restriction.
+
+Proposition 8.1. In \(D(B_0)\),
+\[\eta[1]\theta=-[g],\qquad [g][1]\kappa=[e],
+\qquad\boxed{\eta[2]\Omega_E=-[e].}
+\qquad(\text{8.2})\]
+Thus \(\Omega_E=-[e]\) after identifying \(F\) with \(J\) through the chosen quasi-isomorphism \(\eta\).
+
+We give the cone homotopies explicitly. For an inclusion \(u:X\to Z\) our cone has components \(X^{n+1}\oplus Z^n\) and differential
+\[d(x,z)=(-d_Xx,ux+d_Zz).\]
+The roof for the connecting map of \(0\to X\to Z\to W\to0\) is its quasi-isomorphism to \(W\), followed inversely by \(-\operatorname{pr}_X\).
+
+For \(F\to A\), the map to \(J[1]\) is initially \(-\eta(x)\). The degree-minus-one homotopy \((x,a)\mapsto f(a)\) changes it to \(-g\pi(a)\), since
+\[d_{J[1]}f(a)+f\bigl(jx+d_Aa\bigr)
+=\eta(x)-g\pi(a).\]
+Consequently \(\eta[1]\theta=-[g]\). For \(C\to Y\), the composite \([g][1]\kappa\) is initially represented on the cone by \(-g(x)\). The degree-minus-one homotopy \((x,y)\mapsto v(y)\) changes that map to \(+ep(y)\), because
+\[d_{J[2]}v(y)+v\bigl(\iota x+d_Yy\bigr)
+=g(x)+ep(y).\]
+This proves the second equality, including its positive sign, and therefore the third.
+\end{proof}
+
+\noindent\textit{Source.} From ``The deformation gerbe and the signed obstruction class''. Check in the integration: targeted proof check.
+
+\begin{proposition}[An equivalence of cocycle deformation groupoids]
+\label{proposition-oq1022-q08-prop-8-2}
+There is an equivalence \(\mathcal{R}\simeq\mathcal{P}_e\). In particular, it concerns the globally defined cocycle \(e\), not merely its restrictions as a cohomology class.
+\end{proposition}
+
+\begin{proof}
+Let \(\mathcal{R}\) be the infinity-groupoid of retractions of \(j:F\to A\) in the enhanced derived category. More precisely, it is the homotopy fiber over \(1_F\) of
+\[\operatorname{Map}_{D(B_0)}(A,F)
+\longrightarrow\operatorname{Map}_{D(B_0)}(F,F).
+\qquad(\text{8.3})\]
+Using \(F\to J\), this homotopy fiber can be computed by chain maps \(r:A\to J\) with \(rj=\eta\), together with all chain homotopies relative to \(F\). Indeed, the restriction map of Hom complexes is degreewise surjective because the terms of \(J\) are injective. Its strict fiber computes the homotopy fiber. This description applies on every slice and gives an infinity-stack.
+
+Define the primitive infinity-groupoid \(\mathcal{P}_e\) by the following equations. Objects are degree-one sections \(a\) of \(\mathcal K\) with \(\partial a=e\). An arrow \(h:a_j\to a_i\) is a degree-zero section satisfying
+\[\partial h=a_i-a_j.
+\qquad(\text{8.4})\]
+Higher homotopies are those of the same Hom complex. To fix the full Dold--Kan convention, after choosing one primitive \(a_*\) identify an object \(a\) with \(a_*-a\) in degree zero of \(\mathcal K[1]\), and an arrow \(h\) with \(+h\) in degree minus one. Since \(d_{\mathcal K[1]}=-\partial\), equation (8.4) is exactly the arrow equation for this Dold--Kan model. Take its associated infinity-stack, or equivalently compute these homotopy fibers with K-injective complexes on the slices.
+
+Proposition 8.2. There is an equivalence \(\mathcal{R}\simeq\mathcal{P}_e\). In particular, it concerns the globally defined cocycle \(e\), not merely its restrictions as a cohomology class.
+
+Given a strict retraction \(r\), factor \(f-r=u\pi\) with \(u:C\to J\) of degree zero. Extend \(u\) to a graded map \(w:Y\to J\) of degree zero. Then \(v-\partial w\) vanishes on \(C\), so it defines \(a:P\to J\) of degree one by
+\[ap=v-\partial w.
+\qquad(\text{8.5})\]
+Taking differentials gives \(\partial a=e\).
+
+Conversely, if \(\partial a=e\), the degree-one map \(v-ap\) is closed. The complex \(Y\) is contractible, so \(\operatorname{Hom}^\bullet(Y,J)\) is contractible. Therefore \(v-ap=\partial w\) for a graded degree-zero map \(w:Y\to J\). Set
+\[r=f-(w\iota)\pi.
+\qquad(\text{8.6})\]
+Then \(\partial r=0\) and \(rj=\eta\).
+
+These formulas include all homotopies. For clarity, their homotopical justification is the degreewise exact sequence of Hom complexes
+\[0\to\operatorname{Hom}^\bullet(P,J)
+\xrightarrow{p^*}\operatorname{Hom}^\bullet(Y,J)
+\xrightarrow{\iota^*}\operatorname{Hom}^\bullet(C,J)\to0.\]
+Its middle complex is contractible. Its connecting equivalence therefore identifies the homotopy fiber describing the primitives of \(g\) with the homotopy fiber describing the primitives of \(e\). Equations (8.5)--(8.6) realize that equivalence. The other exact Hom sequence, obtained from \(0\to F\to A\to C\to0\), identifies its first fiber with (8.3). Changes of extensions are the homotopies in these complexes. All operations commute with restriction, proving the asserted equivalence of infinity-stacks.
+\end{proof}
+
+\noindent\textit{Source.} From ``The deformation gerbe and the signed obstruction class''. Check in the integration: targeted proof check.
+
+\begin{theorem}[Perfect-complex deformation stacks and their homotopy groups]
+\label{theorem-oq1022-q08-thm-9-1}
+The pushout construction (8.7) gives an equivalence of infinity-stacks
+\[\mathcal{P}_e\simeq\mathcal{R}\simeq\mathcal{D}_E.
+\qquad(\text{9.2})\]
+It respects the positive coefficient automorphism \(h\mapsto1+h\). Consequently a perfect deformation exists if and only if \(\Omega_E=0\). When one exists, its isomorphism classes form an \(\operatorname{Ext}^1_{B_0}(E,E\otimes^L I)\)-torsor, and at a chosen enhanced deformation
+\[\pi_i\mathcal{D}_E(T)
+=\operatorname{Ext}^{1-i}_{B_0}(E,E\otimes^L I),\qquad i\ge1.
+\qquad(\text{9.3})\]
+Here \(B\mathchar\numexpr"3000+\symAMSa*"100+"10\relax  B_0\) is the square-zero extension with ideal \(I\), \(E\) is the perfect \(B_0\)-complex being deformed, and \(\mathcal{D}_E\) is the stack of its marked perfect deformations.
+\end{theorem}
+
+\begin{proof}
+9.1. The published enhancement and its hypotheses
+
+We use the following published input from Lieblich--Olsson, *Deformation theory of perfect complexes and traces* (2022), freely accessible version. Their Section 5.1 defines perfection locally, without uniform amplitude; Lemma 5.4 proves descent. Choose an injection \(I\hookrightarrow Q\) into an injective \(B_0\)-module, put
+\[A_\bullet=\operatorname{DK}[Q\xrightarrow{1}Q],\qquad
+\bar A_\bullet=A_\bullet/I,\]
+with the complex in degrees \(-1,0\), and push the thickening out in simplicial sheaves of rings along \(I\to A_\bullet\) to \(\widetilde B\). Here \(B_0[\bar A_\bullet]\) denotes the simplicial square-zero ring \(B_0\oplus\bar A_\bullet\), with multiplication \((r,a)(s,b)=(rs,rb+sa)\). Lemmas 9.8 and 9.16 assert that \(\operatorname{Perf}(\widetilde B)\simeq\operatorname{Perf}(B_0)\) and the square
+\[\begin{array}{ccc}
+\operatorname{Perf}(B)&\longrightarrow&\operatorname{Perf}(B_0)\\
+\downarrow&&\downarrow\\
+\operatorname{Perf}(\widetilde B)&\longrightarrow&\operatorname{Perf}(B_0[\bar A_\bullet])
+\end{array}\]
+is homotopy cartesian. Their Sections 2.13--2.15 give the mapping-space calculation, and 9.11--9.14 give Gabber's splitting/pushout construction. These results concern an arbitrary ringed site and square-zero thickening, exactly our hypotheses. We use this enhancement without assigning a sign to their named obstruction; our sign is fixed independently by (8.2).
+
+9.2. Identification with the globally constructed primitive stack
+
+Define \(\mathcal{D}_E\) on a slice \(T/U\) to be the homotopy fiber over \(E|_U\) of
+\[\operatorname{Perf}(B|_U)^{\simeq}
+\longrightarrow\operatorname{Perf}(B_0|_U)^{\simeq},
+\qquad E'\longmapsto E'\otimes^L_BB_0.
+\qquad(\text{9.1})\]
+Here the superscript means that only equivalences are retained. An object includes an equivalence with the prescribed reduction; a morphism includes the compatible homotopy of that equivalence. This last qualification is essential.
+
+Theorem 9.1. The pushout construction (8.7) gives an equivalence of infinity-stacks
+\[\mathcal{P}_e\simeq\mathcal{R}\simeq\mathcal{D}_E.
+\qquad(\text{9.2})\]
+It respects the positive coefficient automorphism \(h\mapsto1+h\). Consequently a perfect deformation exists if and only if \(\Omega_E=0\). When one exists, its isomorphism classes form an \(\operatorname{Ext}^1_{B_0}(E,E\otimes^L I)\)-torsor, and at a chosen enhanced deformation
+\[\pi_i\mathcal{D}_E(T)
+=\operatorname{Ext}^{1-i}_{B_0}(E,E\otimes^L I),\qquad i\ge1.
+\qquad(\text{9.3})\]
+
+We first verify that (8.7) is a global comparison functor. A common contractible flat cover in Proposition 7.2 gives a map of the pushout diagrams. The induced map between their kernels \(S\) is a quasi-isomorphism, since both flat covers are acyclic and the map on their common quotient is the identity. Hence it induces an equivalence on the derived pushouts. If the K-flat model of \(E\) is changed by a quasi-isomorphism, the analogous diagram has quasi-isomorphisms on \(P\) and \(F\). Since the cover complexes are contractible, it also has quasi-isomorphisms on \(C\) and \(A\). Thus the retraction mapping fibers and the derived pushouts are carried to equivalent objects. This proves compatibility of the functor with the comparisons used to define it. It also commutes with restriction to slices.
+
+We can therefore check its essential image and mapping sheaves on a cover with a bounded finite projective model \(P\). Lift its graded terms and differential by Lemma 7.4, giving \(V,D\). In this model the retraction problem is the problem \(\partial b=q\) in Section 8.3, including its higher homotopies. This assertion uses \(C=P[-1]\): the relative retraction fiber is controlled by \(R\underline{\operatorname{Hom}}(C,F)\), and the bounded finite projective complex \(C\) computes this internal derived Hom by its ordinary Hom complex. In particular, after further restriction, a derived retraction has a representative \(r=(1,b)\) and the required homotopies have chain representatives. This reasoning imposes no flatness hypothesis on \(I\) or on \(F\). Formula (8.8) now identifies its image with \((V,D-b)\). It is a perfect \(B\)-complex and its derived reduction, computed termwise, is \(P\).
+
+For local essential surjectivity, let \(E'\) be a perfect lift and choose a bounded finite projective model for it. Its reduction is homotopy equivalent, locally, to \(P\). We recall the stabilization argument rather than assume that two chosen graded models already agree. For a homotopy equivalence of bounded projective complexes, its mapping cone is contractible. Its mapping cylinder is both the target plus a contractible complex and, after splitting the contractible quotient, the source plus a contractible complex. A bounded contractible projective complex is a sum of disks on projective modules. After restriction, the necessary finite collection of splittings exists. Thus the reduced models become isomorphic after adding contractible projective complexes. The disks lift, and an isomorphism of their graded reductions lifts by Lemma 7.4; a lift of an inverse shows that it is invertible, since an endomorphism congruent to the identity modulo a square-zero ideal has inverse \(1-u\). The differential of \(E'\) in this stabilized graded model is \(D-b\) with \(\partial b=q\). Hence \(E'\) is locally in the image of (8.7).
+
+The mapping calculation has the same explicit form. An enhanced arrow includes a homotopy of its reduction with the identity. Lifting that homotopy and changing the representative makes the reduction strictly the identity. Such an arrow is then \(1+h\) with coefficients in \(I\). The chain-map condition is
+\[(D-b_i)(1+h)=(1+h)(D-b_j)
+\quad\Longleftrightarrow\quad
+\partial h=b_i-b_j.\]
+Compositions add the parameters because \(I^2=0\). Homotopies and higher homotopies are the negative-degree elements of the same coefficient Hom complex. These are precisely the mapping spaces of the primitive model. This also follows from the enhanced mapping-space calculation cited in Section 9.1. The calculation (8.9)--(8.10) proves that the comparison sends its parameter to \(+h\), rather than to \(-h\).
+
+We have constructed a functor before checking it locally, and have proved local essential surjectivity and equivalence on all mapping sheaves. Descent for perfect complexes therefore makes it an equivalence of infinity-stacks. Taking global sections preserves this equivalence. No global upper or lower amplitude bound is used: each of these verifications takes place on a member of a covering where a finite model exists. In particular, this argument descends a comparison functor; it does not try to deduce a global equality of Ext classes from their local equalities.
+
+Finally, a global primitive exists exactly when \([e]=0\) in \(H^2\Gamma(T,\mathcal K)\), which is the relevant Ext group. By (8.2) this is exactly \(\Omega_E=0\). After choosing a primitive, Section 8.2 identifies the space with
+\[\operatorname{DK}\bigl(\tau_{\le0}R\operatorname{Hom}_{B_0}(E,E\otimes^L I)[1]\bigr).\]
+This gives the torsor and all the homotopy groups in (9.3). Alternatively, since \(Y\) is contractible, \(\kappa:P\to C[1]\) is an isomorphism: \(\Omega_E=0\) is equivalent to \(\theta=0\), hence to a derived retraction of the first sequence in (7.3). This is the exact splitting condition used in the pushout.
+\end{proof}
+
+\noindent\textit{Source.} From ``The deformation gerbe and the signed obstruction class''. Check in the integration: targeted proof check.
+
+\begin{theorem}[The gerbe class of perfect-complex deformations]
+\label{theorem-oq1022-q08-thm-9-2}
+Suppose \(\mathcal K\simeq H[0]\) for a sheaf of abelian groups \(H\). Then \(\mathcal{D}_E\) is an ordinary \(H\)-gerbe. Under the induced identification
+\[\operatorname{Ext}^2_{B_0}(E,E\otimes^L I)=H^2(T,H),\]
+and with the positive band and \v{C}ech convention of the question,
+\[\boxed{[\mathcal{D}_E]=-\Omega_E.}
+\qquad(\text{9.4})\]
+Here \(\mathcal{D}_E\) is the stack of marked perfect lifts of \(E\) across the square-zero extension \(B\mathchar\numexpr"3000+\symAMSa*"100+"10\relax  B_0\) with ideal \(I\), as in 170.68.
+\end{theorem}
+
+\begin{proof}
+9.3. When the enhancement is an ordinary gerbe
+
+Set
+\[\mathcal K=R\underline{\operatorname{Hom}}_{B_0}(E,E\otimes^L I).\]
+The distinction between this sheaf complex and the global complex \(R\operatorname{Hom}\) is important. At a local deformation the homotopy sheaves are
+\[\pi_i(\mathcal{D}_E)=\mathcal H^{1-i}(\mathcal K),\qquad i\ge1,\]
+and its local components, when nonempty, form a torsor under \(\mathcal H^1(\mathcal K)\).
+
+Theorem 9.2. Suppose \(\mathcal K\simeq H[0]\) for a sheaf of abelian groups \(H\). Then \(\mathcal{D}_E\) is an ordinary \(H\)-gerbe. Under the induced identification
+\[\operatorname{Ext}^2_{B_0}(E,E\otimes^L I)=H^2(T,H),\]
+and with the positive band and \v{C}ech convention of the question,
+\[\boxed{[\mathcal{D}_E]=-\Omega_E.}
+\qquad(\text{9.4})\]
+
+The primitive model makes local nonemptiness and connectedness explicit. Because \(\mathcal H^2(\mathcal K)=0\), the closed section \(e\) has local primitives. Because \(\mathcal H^1(\mathcal K)=0\), two primitives are locally connected by arrows (8.4). Their automorphism sheaf is \(\mathcal H^0(\mathcal K)=H\), and the negative cohomology sheaves vanish, so there are no higher homotopy sheaves. Thus the infinity-stack is a stack in groupoids and is an \(H\)-gerbe.
+
+We construct the indicated cohomology comparison, so that its sign is unambiguous even if the chosen complex \(\mathcal K^\bullet\) has negative terms. Identify \(H\) with \(\mathcal H^0(\mathcal K)\), with its induced \(B_0\)-module structure. The canonical maps
+\[\mathcal K\longleftarrow\tau_{\le0}\mathcal K
+\longrightarrow H[0]\]
+are quasi-isomorphisms. Choose a nonnegative injective resolution \(H\xrightarrow{j_H}L^\bullet\) in \(B_0\)-modules. Since \(L^\bullet\) is K-injective, the resulting derived isomorphism \(\mathcal K\to L^\bullet\) is represented by a chain map \(\rho\). It induces the identity on \(H\). Taking derived global sections, and using (8.1) and the module-versus-abelian cohomology comparison of Section 1, constructs the displayed Ext--cohomology identification.
+
+Choose primitives \(a_i\) and arrows \(h_{ij}:a_j\to a_i\) on a hypercover, refining further when necessary. Their composition defect is initially
+\[\widetilde c_{ijk}=h_{ij}+h_{jk}-h_{ik}
+=(\delta h)_{ijk}\in Z^0\mathcal K.\]
+Let \(c_{ijk}\) be its image in \(H=\mathcal H^0(\mathcal K)\). Equation (8.10) identifies this with the coefficient of the actual band automorphism \(1+c_{ijk}\) in the deformation stack. Also \(\delta c=0\), because \(\delta^2h=0\). The defining equations are
+\[\partial a=e,\qquad \partial h=-\delta a.\]
+Write \(e'=\rho(e)\), \(a'=\rho(a)\), and \(h'=\rho(h)\). Since \(L^{-1}=0\) and \(\rho\) induces the identity on \(H\), we have \(\rho(\widetilde c)=j_Hc\). For the total differential \(D_{\mathrm{tot}}=\delta+(-1)^p d_L\), where \(p\) is the hypercover degree, the equations become
+\[e'-D_{\mathrm{tot}}a'+D_{\mathrm{tot}}h'=j_Hc.
+\qquad(\text{9.5})\]
+This calculation now lies in the ordinary first-quadrant double complex for the injective resolution \(L^\bullet\). By exactly the hypercover-to-derived map of Section 1, the gerbe cocycle maps to \(+[e']\), hence to \(+[e]\) under the constructed identification. By the global identity (8.2), that class is \(-\Omega_E\). This computes the sign, rather than merely comparing the zero loci.
+
+The same conclusion holds under the slightly weaker assumption
+\[\mathcal H^q(\mathcal K)=0\ (q<0),\qquad
+\mathcal H^1(\mathcal K)=\mathcal H^2(\mathcal K)=0.\]
+Indeed \(\tau_{\le2}\mathcal K\simeq\mathcal H^0(\mathcal K)[0]\); the cone of its map to \(\mathcal K\) lies in \(D^{\ge3}\) and contributes nothing to derived global cohomology in degrees at most two. The closed degree-two cocycle \(e\), its degree-one primitives, the degree-zero arrows, and their homotopies all lie in \(\tau_{\le2}\mathcal K\). Apply the same bounded-resolution transport to this truncation. Thus the primitive problem and its automorphisms only use this truncation. The condition \(\mathcal K\simeq H[0]\) is a convenient sufficient hypothesis, not a necessary restriction on higher positive degrees.
+\end{proof}
+
+\noindent\textit{Source.} From ``The deformation gerbe and the signed obstruction class''. Check in the integration: targeted proof check.
+
+\begin{proposition}[A perfect complex without a lift across a cubic thickening]
+\label{proposition-oq1022-q08-prop-10-1}
+Let \(k\) be a field and set
+\[B=k[t]/(t^3),\qquad B_0=k[t]/(t^2),\qquad I=(t^2).\]
+The perfect \(B_0\)-complex
+\[P_0=[B_0\xrightarrow{t}B_0\xrightarrow{t}B_0]
+\qquad(\text{10.1})\]
+in degrees \(0,1,2\) has no perfect deformation to \(B\). Thus a general perfect-complex deformation stack need not be locally nonempty.
+\end{proposition}
+
+\begin{proof}
+Proposition 10.1. Let \(k\) be a field and set
+\[B=k[t]/(t^3),\qquad B_0=k[t]/(t^2),\qquad I=(t^2).\]
+The perfect \(B_0\)-complex
+\[P_0=[B_0\xrightarrow{t}B_0\xrightarrow{t}B_0]
+\qquad(\text{10.1})\]
+in degrees \(0,1,2\) has no perfect deformation to \(B\). Thus a general perfect-complex deformation stack need not be locally nonempty.
+
+The map \(B\to B_0\) is surjective, its kernel is \(I\), and \(I^2=0\). Moreover \(I\simeq k\) as a \(B_0\)-module and \(tI=0\). The displayed sequence is a complex because \(t^2=0\) in \(B_0\), and is perfect because its terms are finite free and its length is finite.
+
+Lift both differentials by multiplication by \(t\). The curvature in degree zero is multiplication by \(t^2\), which is nonzero. Every differential in
+\[\operatorname{Hom}^\bullet_{B_0}(P_0,P_0\otimes I)\]
+is zero: the target differential vanishes, and precomposing a \(B_0\)-linear map with multiplication by \(t\) also vanishes because \(tI=0\). Its degree-two term is \(I\simeq k\). Consequently \([q]\ne0\), and Theorem 7.5 gives \(\Omega_{P_0}=-[q]\ne0\).
+
+Here is an independent argument excluding every alternative perfect lift, not just a lift with the initially chosen graded terms. Suppose \(Q\) were such a lift. Because \(B\) is local, it can be represented by a bounded finite free complex. If a differential matrix has a unit entry, elementary row and column operations make that entry an identity summand. The adjacent differentials have zero components into and out of this summand, by the equation \(d^2=0\), so the resulting two-term identity complex splits off. Repeating this process terminates because the total rank decreases. The remaining complex is minimal: all its differential entries lie in the maximal ideal \((t)\).
+
+Its reduction \(\bar Q\) is minimal over \(B_0\). A quasi-isomorphism between bounded minimal finite free complexes over a local ring is a termwise isomorphism. Indeed, bounded complexes of projectives compute their derived morphisms by chain maps, and an acyclic bounded projective cone is contractible. The quasi-isomorphism is therefore a homotopy equivalence. After tensoring with the residue field, the differentials of both minimal complexes are zero, so the two inverse maps are inverse degree by degree. Nakayama's lemma then shows that the original degreewise maps are isomorphisms.
+
+Apply this observation to \(\bar Q\) and (10.1). The minimal lift must have rank one in exactly degrees \(0,1,2\). Lift the reduced change of bases to \(B\); lifts of the relevant units are units. Its two differential entries then have the form
+\[t+\alpha t^2,\qquad t+\beta t^2\]
+for \(\alpha,\beta\in k\). Their product is \(t^2\ne0\) in \(B\), contradicting \(d^2=0\). This rules out every perfect lift. The observation about covers of the point topos proves the asserted failure of local nonemptiness.
+\end{proof}
+
+\noindent\textit{Source.} From ``The deformation gerbe and the signed obstruction class''. Check in the integration: targeted proof check.
+
+\begin{proposition}[Two nonisomorphic perfect lifts of a zero-differential complex]
+\label{proposition-oq1022-q08-prop-10-2}
+Let
+\[B=k[\epsilon]/(\epsilon^2),\qquad B_0=k,\qquad I=(\epsilon),
+\qquad E=[k\xrightarrow0k]\]
+in degrees \(0,1\). The two complexes
+\[E^{(0)}=[B\xrightarrow0B],\qquad
+E^{(1)}=[B\xrightarrow{\epsilon}B]
+\qquad(\text{10.2})\]
+are perfect deformations with the prescribed reduction, and they are not locally isomorphic.
+\end{proposition}
+
+\begin{proof}
+Proposition 10.2. Let
+\[B=k[\epsilon]/(\epsilon^2),\qquad B_0=k,\qquad I=(\epsilon),
+\qquad E=[k\xrightarrow0k]\]
+in degrees \(0,1\). The two complexes
+\[E^{(0)}=[B\xrightarrow0B],\qquad
+E^{(1)}=[B\xrightarrow{\epsilon}B]
+\qquad(\text{10.2})\]
+are perfect deformations with the prescribed reduction, and they are not locally isomorphic.
+
+The kernel \(I\) is square-zero. Both complexes in (10.2) are bounded finite free, so their derived reductions are their termwise reductions, equal to \(E\). Their cohomology in degree zero differs:
+\[H^0(E^{(0)})=B,\qquad H^0(E^{(1)})=(\epsilon)\simeq k.\]
+These have \(k\)-dimensions two and one respectively, so the complexes are not isomorphic in \(D(B)\). No covering of the point topos can make them isomorphic. Thus local connectedness fails even when deformations exist.
+\end{proof}
+
+\noindent\textit{Source.} From ``The deformation gerbe and the signed obstruction class''. Check in the integration: targeted proof check.
+
+\section{Modules on first order thickenings of ringed topoi}
+\label{section-beside-08ma}
+
+\noindent
+This section stands beside Section~\ref{defos-section-modules-thickenings-ringed-topoi} of the Stacks project.
+
+\begin{theorem}[Relative extensions and the cone of a module map]
+\label{theorem-oq1022-q20-thm-3-2}
+On a ringed Grothendieck topos let \(A\to B\twoheadrightarrow R\) have square-zero kernel \(I\) for the second arrow. Fix \(0\to J\to E\to E_0\to0\) in \(B\)-modules, with \(I\) annihilating the ends, and \(R\)-maps \(f_0:E_0\to F_0\), \(f_1:J\to K\), \(u_0:I\otimes_R F_0\to K\) compatible by \(f_1u(E)=u_0(1\otimes f_0)\), where \(u\) is multiplication by \(I\) on lifts. A solution is a target \(B\)-extension of \(F_0\) by \(K\) with multiplication \(u_0\) and an arrow from \(E\) inducing both prescribed maps. Write \(C=[E_0\to F_0]\) in degrees \(-1,0\) and \(p_C:C\to E_0[1]\) for projection; the distinguished triangle has last arrow \(-p_C\). All Ext groups are global.
+For an \(R\)-module \(V\), let \(\mathcal R(f_0,V)\) be the groupoid of pairs
+\((D,s)\) consisting of an exact sequence in \(R\text{-}\mathrm{Mod}\)
+
+\[0\longrightarrow V\xrightarrow{\iota_D}D
+\xrightarrow{q_D}F_0\longrightarrow0
+\qquad(\text{3.1})\]
+
+and an \(R\)-map \(s:E_0\to D\) with \(q_Ds=f_0\).
+Morphisms are isomorphisms fixing \(V,F_0\) and carrying \(s\) to \(s'\).
+
+There is a specified, additive, natural bijection
+
+\[\Phi_V:\pi_0\mathcal R(f_0,V)
+\xrightarrow{\ \sim\ }\operatorname{Ext}^1_R(C,V).
+\qquad(\text{3.2})\]
+
+It sends \((D,s)\) to the connecting morphism of the exact sequence of
+complexes
+
+\[0\longrightarrow V[0]\longrightarrow
+[E_0\xrightarrow{s}D]\longrightarrow C\longrightarrow0.
+\qquad(\text{3.3})\]
+
+The automorphism group of \((D,s)\) is
+\(\operatorname{Hom}_R(\operatorname{coker}f_0,V)
+=\operatorname{Ext}^0_R(C,V)\).
+\end{theorem}
+
+\begin{proof}
+**Proof.**
+We prove that the indicated comparison is a bijection; merely comparing
+long exact sequences would not prove this.
+
+Choose an injective resolution \(0\to V\xrightarrow j Q^0\to Q^1\to\cdots\)
+in \(R\text{-}\mathrm{Mod}\). The complex computing
+\(\operatorname{RHom}_R(C,V)\) is
+
+\[T^n=\operatorname{Hom}_R(F_0,Q^n)
+\oplus\operatorname{Hom}_R(E_0,Q^{n-1}),
+\qquad
+d_T(a,b)=(d_Qa,d_Qb-(-1)^n af_0).
+\qquad(\text{3.4})\]
+
+A degree-one cocycle is a pair \((a,b)\) with
+\(d_Qa=0\) and \(d_Qb=-af_0\). Define the sheaf kernel
+
+\[D_a=\{(q,x)\in Q^0\oplus F_0:d_Qq=-a(x)\},
+\qquad s_b(e)=(b(e),f_0(e)).
+\qquad(\text{3.5})\]
+
+The map \(D_a\to F_0\) is epimorphic because
+\(Q^0\to\ker(Q^1\to Q^2)\) is epimorphic. Its kernel is \(V\).
+Thus (3.5) is an object of \(\mathcal R(f_0,V)\).
+If
+\((a',b')=(a+d_Qv,b-vf_0)\), the formula
+\((q,x)\mapsto(q-v(x),x)\) is an isomorphism of the corresponding pairs.
+
+Conversely, for \((D,s)\), injectivity extends \(j:V\to Q^0\) to an
+\(R\)-map \(t:D\to Q^0\). There is a unique \(a:F_0\to Q^1\) with
+\(a q_D=-d_Qt\), and put \(b=ts\). These satisfy (3.4).
+Changing \(t\) by \(v q_D\) changes \((a,b)\) by \(d_T(-v)\).
+The map \(D\to D_a\), \(z\mapsto(t(z),q_D(z))\), is an isomorphism:
+it is a map of short exact sequences inducing identities on both ends.
+The same calculation handles every isomorphism of pairs.
+
+It remains to check that this bijection is the boundary in (3.3).
+The cone of \(V\to[E_0\to D]\) has degrees \(-1,0\) equal to
+\(E_0\oplus V,D\) and differential
+\((e,v)\mapsto s(e)+\iota_D(v)\).
+Its connecting map to \(Q^\bullet[1]\) is initially \((e,v)\mapsto-j(v)\).
+Adding the nullhomotopy with degree-zero component \(t:D\to Q^0\)
+produces the map factoring through \(C\) with components
+\(b=ts\) and \(a=-d_Qt\). This is exactly (3.4)--(3.5).
+Baer addition adds these components, proving additivity.
+The construction (3.3) proves naturality.
+
+An extension automorphism is \(1+\iota_D hq_D\) for an \(R\)-map
+\(h:F_0\to V\). It fixes \(s\) precisely when \(hf_0=0\).
+Finally, (3.4) in degree zero identifies this same kernel with
+\(\operatorname{Ext}^0_R(C,V)\).
+
+The fibre product and pushout realize addition of extensions. A morphism fixing the ends is given by a map F\ensuremath{_{0}}\ensuremath{\to}V, and commuting with the lift means that it kills the image of f\ensuremath{_{0}}. The injective-resolution calculation realizes every Ext class.
+\end{proof}
+
+\noindent\textit{Source.} From ``Deformations of modules and of their morphisms: the relative cone, obstruction signs, and the graded ...''. Check in the integration: targeted proof check.
+
+\begin{lemma}[The edge maps and their signs]
+\label{lemma-oq1022-q20-cor-3-3}
+On a ringed Grothendieck topos let \(A\to B\twoheadrightarrow R\) have square-zero kernel \(I\) for the second arrow. Fix \(0\to J\to E\to E_0\to0\) in \(B\)-modules, with \(I\) annihilating the ends, and \(R\)-maps \(f_0:E_0\to F_0\), \(f_1:J\to K\), \(u_0:I\otimes_R F_0\to K\) compatible by \(f_1u(E)=u_0(1\otimes f_0)\), where \(u\) is multiplication by \(I\) on lifts. A solution is a target \(B\)-extension of \(F_0\) by \(K\) with multiplication \(u_0\) and an arrow from \(E\) inducing both prescribed maps. Write \(C=[E_0\to F_0]\) in degrees \(-1,0\) and \(p_C:C\to E_0[1]\) for projection; the distinguished triangle has last arrow \(-p_C\). All Ext groups are global.
+For an \(R\)-module \(V\), let \(\mathcal R(f_0,V)\) be the groupoid of pairs
+\((D,s)\) consisting of an exact sequence in \(R\text{-}\mathrm{Mod}\)
+
+\[0\longrightarrow V\xrightarrow{\iota_D}D
+\xrightarrow{q_D}F_0\longrightarrow0
+\qquad(\text{3.1})\]
+
+and an \(R\)-map \(s:E_0\to D\) with \(q_Ds=f_0\).
+Morphisms are isomorphisms fixing \(V,F_0\) and carrying \(s\) to \(s'\).
+
+Forgetting \(s\) is the restriction
+\(i_C^*:\operatorname{Ext}^1_R(C,V)\to\operatorname{Ext}^1_R(F_0,V)\),
+with no inserted sign. A split extension with
+\(s(e)=(h(e),f_0(e))\) has class
+
+\[h[1]p_C=-\partial_0(h).
+\qquad(\text{3.6})\]
+
+This follows either from (3.4), where the cocycle is \((0,jh)\), or directly
+from (3.3).
+\end{lemma}
+
+\begin{proof}
+**Proof.**
+We prove that the indicated comparison is a bijection; merely comparing
+long exact sequences would not prove this.
+
+Choose an injective resolution \(0\to V\xrightarrow j Q^0\to Q^1\to\cdots\)
+in \(R\text{-}\mathrm{Mod}\). The complex computing
+\(\operatorname{RHom}_R(C,V)\) is
+
+\[T^n=\operatorname{Hom}_R(F_0,Q^n)
+\oplus\operatorname{Hom}_R(E_0,Q^{n-1}),
+\qquad
+d_T(a,b)=(d_Qa,d_Qb-(-1)^n af_0).
+\qquad(\text{3.4})\]
+
+A degree-one cocycle is a pair \((a,b)\) with
+\(d_Qa=0\) and \(d_Qb=-af_0\). Define the sheaf kernel
+
+\[D_a=\{(q,x)\in Q^0\oplus F_0:d_Qq=-a(x)\},
+\qquad s_b(e)=(b(e),f_0(e)).
+\qquad(\text{3.5})\]
+
+The map \(D_a\to F_0\) is epimorphic because
+\(Q^0\to\ker(Q^1\to Q^2)\) is epimorphic. Its kernel is \(V\).
+Thus (3.5) is an object of \(\mathcal R(f_0,V)\).
+If
+\((a',b')=(a+d_Qv,b-vf_0)\), the formula
+\((q,x)\mapsto(q-v(x),x)\) is an isomorphism of the corresponding pairs.
+
+Conversely, for \((D,s)\), injectivity extends \(j:V\to Q^0\) to an
+\(R\)-map \(t:D\to Q^0\). There is a unique \(a:F_0\to Q^1\) with
+\(a q_D=-d_Qt\), and put \(b=ts\). These satisfy (3.4).
+Changing \(t\) by \(v q_D\) changes \((a,b)\) by \(d_T(-v)\).
+The map \(D\to D_a\), \(z\mapsto(t(z),q_D(z))\), is an isomorphism:
+it is a map of short exact sequences inducing identities on both ends.
+The same calculation handles every isomorphism of pairs.
+
+It remains to check that this bijection is the boundary in (3.3).
+The cone of \(V\to[E_0\to D]\) has degrees \(-1,0\) equal to
+\(E_0\oplus V,D\) and differential
+\((e,v)\mapsto s(e)+\iota_D(v)\).
+Its connecting map to \(Q^\bullet[1]\) is initially \((e,v)\mapsto-j(v)\).
+Adding the nullhomotopy with degree-zero component \(t:D\to Q^0\)
+produces the map factoring through \(C\) with components
+\(b=ts\) and \(a=-d_Qt\). This is exactly (3.4)--(3.5).
+Baer addition adds these components, proving additivity.
+The construction (3.3) proves naturality.
+
+An extension automorphism is \(1+\iota_D hq_D\) for an \(R\)-map
+\(h:F_0\to V\). It fixes \(s\) precisely when \(hf_0=0\).
+Finally, (3.4) in degree zero identifies this same kernel with
+\(\operatorname{Ext}^0_R(C,V)\).
+
+In the split extension the lift (h,f\ensuremath{_{0}}) gives h{[}1{]}p\_C, whereas restriction along F\ensuremath{_{0}}\ensuremath{\to}C is the unsigned extension of F\ensuremath{_{0}}. This follows by composing the explicit two-term maps, keeping the distinguished cone boundary \ensuremath{-}p\_C.
+\end{proof}
+
+\noindent\textit{Source.} From ``Deformations of modules and of their morphisms: the relative cone, obstruction signs, and the graded ...''. Check in the integration: targeted proof check.
+
+\begin{theorem}[Baer action on compatible lifts of a module map]
+\label{theorem-oq1022-q20-thm-4-1}
+On a ringed Grothendieck topos let \(A\to B\twoheadrightarrow R\) have square-zero kernel \(I\) for the second arrow. Fix \(0\to J\to E\to E_0\to0\) in \(B\)-modules, with \(I\) annihilating the ends, and \(R\)-maps \(f_0:E_0\to F_0\), \(f_1:J\to K\), \(u_0:I\otimes_R F_0\to K\) compatible by \(f_1u(E)=u_0(1\otimes f_0)\), where \(u\) is multiplication by \(I\) on lifts. A solution is a target \(B\)-extension of \(F_0\) by \(K\) with multiplication \(u_0\) and an arrow from \(E\) inducing both prescribed maps. Write \(C=[E_0\to F_0]\) in degrees \(-1,0\) and \(p_C:C\to E_0[1]\) for projection; the distinguished triangle has last arrow \(-p_C\). All Ext groups are global.
+
+The group \(\operatorname{Ext}^1_R(C,K)\) acts canonically on the
+isomorphism classes of solutions. If this set is nonempty, the action
+is free and transitive.
+\end{theorem}
+
+\begin{proof}
+**Proof.**
+Represent an acting element by \((D,s)\in\mathcal R(f_0,K)\).
+For a solution \((F,f)\), take the Baer sum in \(B\text{-}\mathrm{Mod}\):
+
+\[(D,s)+(F,f)=
+\left(F+_K D,\ 
+e\longmapsto[f(e),s(p_E(e))]\right).
+\qquad(\text{4.1})\]
+
+Concretely,
+\(F+_K D=(F\times_{F_0}D)/
+\{(\iota_F(k),-\iota_D(k)):k\in K\}\);
+the kernel is identified with \(K\) by addition.
+Since \(ID=0\), this extension has \(I\)-action \(u_0\).
+On \(J\) the new source map is \(f_1\) because \(p_E\iota_E=0\).
+The displayed map is \(B\)-linear.
+Baer associativity, the split identity, and Baer inverses show that (4.1)
+defines an action on isomorphism classes through (3.2).
+
+To prove freeness and transitivity explicitly, take solutions
+\((F_a,g_a)\), \(a=1,2\). Form
+
+\[D_{21}=
+(F_2\times_{F_0}F_1)/
+\{(\iota_2(k),\iota_1(k)):k\in K\}.
+\qquad(\text{4.2})\]
+
+Its kernel is \(K\), with
+\([(\iota_2(k_2),\iota_1(k_1))]\mapsto k_2-k_1\).
+Multiplication by \(I\) is zero because both extensions have the same
+\(u_0\). Moreover
+\(e\mapsto[g_2(e),g_1(e)]\) kills \(J\), since the restrictions of \(g_1,g_2\)
+there both equal \(f_1\). It therefore factors into an \(R\)-map
+\(s_{21}:E_0\to D_{21}\) lifting \(f_0\).
+This is an object of \(\mathcal R(f_0,K)\).
+
+Baer cancellation supplies an isomorphism
+\(D_{21}+F_1\to F_2\) respecting the source maps. In local representatives
+it is particularly explicit: a representative \([(x_2,x_1),y_1]\) has
+\(y_1-x_1=\iota_1(k)\), and maps to \(x_2+\iota_2(k)\).
+The formula is unchanged by either quotient relation.
+Subtracting a solution from itself gives the split relative extension
+with zero kernel component in its lift. Subtracting \(F\) from the result
+of (4.1) recovers \((D,s)\) by the same cancellation formula.
+Thus there is exactly one acting class carrying either specified
+solution to the other.
+
+For two lifts the diagonal difference kills I and descends to an R-extension of F\ensuremath{_{0}} with a lifted f\ensuremath{_{0}}. Adding that difference back gives the second lift and gives the unique acting class.
+\end{proof}
+
+\noindent\textit{Source.} From ``Deformations of modules and of their morphisms: the relative cone, obstruction signs, and the graded ...''. Check in the integration: targeted proof check.
+
+\begin{proposition}[Automorphisms of a compatible lift]
+\label{proposition-oq1022-q20-prop-4-2}
+On a ringed Grothendieck topos let \(A\to B\twoheadrightarrow R\) have square-zero kernel \(I\) for the second arrow. Fix \(0\to J\to E\to E_0\to0\) in \(B\)-modules, with \(I\) annihilating the ends, and \(R\)-maps \(f_0:E_0\to F_0\), \(f_1:J\to K\), \(u_0:I\otimes_R F_0\to K\) compatible by \(f_1u(E)=u_0(1\otimes f_0)\), where \(u\) is multiplication by \(I\) on lifts. A solution is a target \(B\)-extension of \(F_0\) by \(K\) with multiplication \(u_0\) and an arrow from \(E\) inducing both prescribed maps. Write \(C=[E_0\to F_0]\) in degrees \(-1,0\) and \(p_C:C\to E_0[1]\) for projection; the distinguished triangle has last arrow \(-p_C\). All Ext groups are global.
+
+For every solution,
+
+\[\operatorname{Aut}(F,f)=
+\{h\in\operatorname{Hom}_R(F_0,K):hf_0=0\}
+=\operatorname{Hom}_R(\operatorname{coker}f_0,K)
+=\operatorname{Ext}^0_R(C,K).
+\qquad(\text{4.3})\]
+\end{proposition}
+
+\begin{proof}
+**Proof.**
+An automorphism of the extension is
+\(1+\iota_Fhp_F\). It commutes with \(f\) exactly when
+\(hf_0p_E=0\), equivalently \(hf_0=0\) because \(p_E\) is epimorphic.
+Composition adds the maps \(h\) because \(p_F\iota_F=0\).
+
+An automorphism differs from identity by the composite F\ensuremath{\to}F\ensuremath{_{0}}\ensuremath{\to}K\ensuremath{\to}F. Its commutation with f is exactly hf\ensuremath{_{0}}=0, and composition adds h.
+\end{proof}
+
+\noindent\textit{Source.} From ``Deformations of modules and of their morphisms: the relative cone, obstruction signs, and the graded ...''. Check in the integration: targeted proof check.
+
+\begin{lemma}[Lifting after passing to injective coefficients]
+\label{lemma-oq1022-q20-lem-5-1}
+On a ringed Grothendieck topos let \(A\to B\twoheadrightarrow R\) have square-zero kernel \(I\) for the second arrow. Fix \(0\to J\to E\to E_0\to0\) in \(B\)-modules, with \(I\) annihilating the ends, and \(R\)-maps \(f_0:E_0\to F_0\), \(f_1:J\to K\), \(u_0:I\otimes_R F_0\to K\) compatible by \(f_1u(E)=u_0(1\otimes f_0)\), where \(u\) is multiplication by \(I\) on lifts. A solution is a target \(B\)-extension of \(F_0\) by \(K\) with multiplication \(u_0\) and an arrow from \(E\) inducing both prescribed maps. Write \(C=[E_0\to F_0]\) in degrees \(-1,0\) and \(p_C:C\to E_0[1]\) for projection; the distinguished triangle has last arrow \(-p_C\). All Ext groups are global.
+
+Let \(L\) be an injective \(R\)-module and \(j:K\to L\) an \(R\)-map.
+There is a solution with coefficient \(L\) and prescribed maps
+\(jf_1,ju_0\).
+\end{lemma}
+
+\begin{proof}
+**Proof.**
+Choose a flat epimorphism \(P\to F_0\) in \(B\text{-}\mathrm{Mod}\) and
+let \(Z\) be its kernel. Flatness identifies \(I\otimes_B P\) with \(IP\).
+Right exactness gives
+
+\[IP/IZ=I\otimes_R F_0,\]
+
+which is a submodule of \(Z/IZ\).
+The map \(ju_0:IP/IZ\to L\) extends to an \(R\)-map
+\(Z/IZ\to L\) by injectivity. Push out \(0\to Z\to P\to F_0\to0\)
+along the resulting \(B\)-map \(Z\to L\).
+The resulting \(B\)-extension \(F_L\) has \(u(F_L)=ju_0\),
+as is seen by multiplying a local lift in \(P\) by \(i\in I\).
+
+The pushout of (2.1) by \(jf_1\) and the pullback of \(F_L\) by \(f_0\)
+have the same \(I\)-action, by (2.3).
+Their Baer difference is consequently an \(R\)-extension of \(E_0\) by \(L\):
+in the difference quotient, the two equal \(I\)-actions cancel.
+It splits since \(\operatorname{Ext}^1_R(E_0,L)=0\).
+Baer cancellation converts a splitting into an isomorphism of these
+two extensions, hence into the required map \(g:E\to F_L\).
+All these constructions are in the indicated module categories.
+
+Push out the original extension along J\ensuremath{\to}L. Injectivity extends the relevant map over the kernel of a presentation and permits adjustment of the difference of the two pulled-back extensions. Injectivity is in R-module sheaves.
+\end{proof}
+
+\noindent\textit{Source.} From ``Deformations of modules and of their morphisms: the relative cone, obstruction signs, and the graded ...''. Check in the integration: targeted proof check.
+
+\begin{theorem}[Choice independence and the obstruction to compatible lifting]
+\label{theorem-oq1022-q20-thm-5-3}
+On a ringed Grothendieck topos let \(A\to B\twoheadrightarrow R\) have square-zero kernel \(I\) for the second arrow. Fix \(0\to J\to E\to E_0\to0\) in \(B\)-modules, with \(I\) annihilating the ends, and \(R\)-maps \(f_0:E_0\to F_0\), \(f_1:J\to K\), \(u_0:I\otimes_R F_0\to K\) compatible by \(f_1u(E)=u_0(1\otimes f_0)\), where \(u\) is multiplication by \(I\) on lifts. A solution is a target \(B\)-extension of \(F_0\) by \(K\) with multiplication \(u_0\) and an arrow from \(E\) inducing both prescribed maps. Write \(C=[E_0\to F_0]\) in degrees \(-1,0\) and \(p_C:C\to E_0[1]\) for projection; the distinguished triangle has last arrow \(-p_C\). All Ext groups are global. Choose a monomorphism \(j:K\hookrightarrow L\) with \(L\) injective in
+\(R\text{-}\mathrm{Mod}\), and write
+
+\[0\to K\xrightarrow j L\xrightarrow q Q\to0,\qquad
+\delta_j:Q\to K[1]
+\qquad(\text{5.1})\]
+
+for its exact sequence and Stacks boundary in \(D(R)\).
+Choose an \(L\)-solution \((F_L,g)\) as in Lemma 5.1.
+The quotient \(D=F_L/jK\) has kernel \(Q\) and quotient \(F_0\).
+Its \(I\)-action is \(qju_0=0\), so \(D\) is an \(R\)-module.
+The quotient of \(g\) kills \(J\) and induces an \(R\)-map \(s:E_0\to D\).
+Thus \((D,s)\) determines
+\(\beta_L=\Phi_Q(D,s):C\to Q[1]\).
+Define
+
+\[\boxed{
+\operatorname{ob}(B,E,f_0,f_1,u_0)
+ =\delta_j[1]\circ\beta_L
+ \in\operatorname{Ext}^2_R(C,K).
+}
+\qquad(\text{5.2})\]
+
+The class (5.2) is independent of all choices, is natural under
+coefficient maps, and vanishes if and only if a solution exists.
+Together with Theorem 4.1 and Proposition 4.2, this proves P1.
+\end{theorem}
+
+\begin{proof}
+**Proof.**
+First keep \(j\) fixed. By Theorem 4.1, two \(L\)-solutions differ by an
+element \(\alpha\in\operatorname{Ext}^1_R(C,L)\).
+Their quotient relative extensions differ by \(q_*\alpha\).
+The resulting difference in (5.2) is zero since \(\delta_jq=0\).
+
+For another injective embedding \(j':K\to L'\), injectivity of \(L'\)
+extends \(j'\) along \(j\) to \(a:L\to L'\) with \(aj=j'\).
+Push the chosen \(L\)-solution out along \(a\).
+The resulting \(L'\)-solution and the induced map
+\(\bar a:Q\to Q'=L'/j'K\) give a morphism of the exact sequences (5.1).
+Naturality of their Stacks boundaries gives
+\(\delta_{j'}\bar a=\delta_j\).
+Naturality of (3.3) and the preceding independence of the solution
+prove equality of the two classes. No monomorphism condition on \(a\)
+is required for pushing out an extension.
+
+More generally, given an \(R\)-map \(v:K\to K'\) and the data
+\((vf_1,vu_0)\), choose injective embeddings \(K\to L\), \(K'\to L'\).
+Extend the map \(K\to K'\to L'\) to \(a:L\to L'\).
+The same diagram proves
+
+\[v[2]\operatorname{ob}(B,E,f_0,f_1,u_0)
+=\operatorname{ob}(B,E,f_0,vf_1,vu_0).
+\qquad(\text{5.3})\]
+
+This also proves invariance under isomorphisms of all input data.
+
+If a \(K\)-solution exists, take its pushout as the \(L\)-solution.
+Its quotient relative extension is canonically
+\((Q\oplus F_0,e\mapsto(0,f_0(e)))\). Thus \(\beta_L=0\).
+
+Conversely, if (5.2) vanishes, exactness of the coefficient triangle
+implies \(\beta_L=q_*\alpha\) for some
+\(\alpha\in\operatorname{Ext}^1_R(C,L)\).
+Realize \(\alpha\) by Theorem 3.2 and act on \((F_L,g)\) by \(-\alpha\).
+Its quotient pair is now isomorphic to the neutral pair.
+Choose such an isomorphism
+\(D\to Q\oplus F_0\) and let
+\(\lambda:F_L\to D\to Q\) be the projection.
+It is \(B\)-linear and \(\lambda g=0\).
+Set \(F=\ker\lambda\).
+Its kernel over \(F_0\) is \(K\); the map \(F\to F_0\) is epimorphic,
+because any local lift in \(F_L\) can have its \(\lambda\)-value corrected
+by an element of \(L\), using the epimorphism \(q:L\to Q\).
+The map \(g\) factors through a \(B\)-map \(f:E\to F\).
+Its prescribed maps on the ends are \(f_0,f_1\).
+Finally \(ju(F)=u(F_L)=ju_0\), so \(u(F)=u_0\) since \(j\) is monic.
+This constructs the desired solution.
+
+Embedding K into an injective L gives the quotient Q and relative class \ensuremath{\beta}. A change of L-solution changes \ensuremath{\beta} by an image from L, killed by the connecting map. Dimension shifting identifies its vanishing with a lift of \ensuremath{\beta} from L; subtract that lift and take the inverse image of the zero section.
+\end{proof}
+
+\noindent\textit{Source.} From ``Deformations of modules and of their morphisms: the relative cone, obstruction signs, and the graded ...''. Check in the integration: targeted proof check.
+
+\begin{proposition}[Restriction of the relative obstruction to the target module]
+\label{proposition-oq1022-q20-prop-6-2}
+On a ringed Grothendieck topos let \(A\to B\twoheadrightarrow R\) have square-zero kernel \(I\) for the second arrow. Fix \(0\to J\to E\to E_0\to0\) in \(B\)-modules, with \(I\) annihilating the ends, and \(R\)-maps \(f_0:E_0\to F_0\), \(f_1:J\to K\), \(u_0:I\otimes_R F_0\to K\) compatible by \(f_1u(E)=u_0(1\otimes f_0)\), where \(u\) is multiplication by \(I\) on lifts. A solution is a target \(B\)-extension of \(F_0\) by \(K\) with multiplication \(u_0\) and an arrow from \(E\) inducing both prescribed maps. Write \(C=[E_0\to F_0]\) in degrees \(-1,0\) and \(p_C:C\to E_0[1]\) for projection; the distinguished triangle has last arrow \(-p_C\). All Ext groups are global. Choose a monomorphism \(j:K\hookrightarrow L\) with \(L\) injective in
+\(R\text{-}\mathrm{Mod}\), and write
+
+\[0\to K\xrightarrow j L\xrightarrow q Q\to0,\qquad
+\delta_j:Q\to K[1]
+\qquad(\text{5.1})\]
+
+for its exact sequence and Stacks boundary in \(D(R)\).
+Choose an \(L\)-solution \((F_L,g)\) as in Lemma 5.1.
+The quotient \(D=F_L/jK\) has kernel \(Q\) and quotient \(F_0\).
+Its \(I\)-action is \(qju_0=0\), so \(D\) is an \(R\)-module.
+The quotient of \(g\) kills \(J\) and induces an \(R\)-map \(s:E_0\to D\).
+Thus \((D,s)\) determines
+\(\beta_L=\Phi_Q(D,s):C\to Q[1]\).
+Define
+
+\[\boxed{
+\operatorname{ob}(B,E,f_0,f_1,u_0)
+ =\delta_j[1]\circ\beta_L
+ \in\operatorname{Ext}^2_R(C,K).
+}
+\qquad(\text{5.2})\]
+
+For the obstruction (5.2),
+
+\[\boxed{
+i_C^*\operatorname{ob}
+=u_0[2]\omega(B,F_0)
+=\omega(B,u_0).
+}
+\qquad(\text{6.3})\]
+\end{proposition}
+
+\begin{proof}
+**Proof.**
+Use (5.1) and an \(L\)-solution.
+Put \(Y=Y_{F_0}\) and \(T=T_{F_0}\).
+Its adjoint extension class \(\epsilon:Y\to L[1]\) has
+\(\epsilon a_{F_0}=-(ju_0)[1]\) by (6.2).
+Let \(\beta_F:F_0\to Q[1]\) be the class of the quotient extension \(D\).
+The equality
+\(q[1]\epsilon=\beta_Fv_{F_0}\) follows from adjunction and pushout.
+Compare (6.1) with the shifted coefficient triangle
+
+\[K[1]\xrightarrow{j[1]}L[1]\xrightarrow{q[1]}Q[1]
+\xrightarrow{-\delta_j[1]}K[2].\]
+
+The first two vertical maps are \(-u_0[1]\) and \(\epsilon\).
+The third is \(\beta_F\): a completing map exists by the triangle axiom,
+and it is unique, since
+\(\operatorname{Hom}_{D(R)}(T[2],Q[1])=0\) makes
+\(\operatorname{Hom}(F_0,Q[1])\to\operatorname{Hom}(Y,Q[1])\) injective.
+The last square therefore gives
+
+\[-u_0[2]\omega(B,F_0)=-\delta_j[1]\beta_F.\]
+
+By Corollary 3.3, \(\beta_F=i_C^*\beta_L\), proving (6.3).
+
+On a presentation an I-multiple lifts to dz in degree \ensuremath{-}1; the Stacks boundary evaluates \ensuremath{-}dz on its lift. Hence the adjoint extension class on the Tor summand is \ensuremath{-}u{[}1{]}; the rotated triangle contributes the compensating sign.
+\end{proof}
+
+\noindent\textit{Source.} From ``Deformations of modules and of their morphisms: the relative cone, obstruction signs, and the graded ...''. Check in the integration: targeted proof check.
+
+\begin{proposition}[The signed second obstruction to lifting a map]
+\label{proposition-oq1022-q20-prop-6-3}
+On a ringed Grothendieck topos let \(A\to B\twoheadrightarrow R\) have square-zero kernel \(I\) for the second arrow. Fix \(0\to J\to E\to E_0\to0\) in \(B\)-modules, with \(I\) annihilating the ends, and \(R\)-maps \(f_0:E_0\to F_0\), \(f_1:J\to K\), \(u_0:I\otimes_R F_0\to K\) compatible by \(f_1u(E)=u_0(1\otimes f_0)\), where \(u\) is multiplication by \(I\) on lifts. A solution is a target \(B\)-extension of \(F_0\) by \(K\) with multiplication \(u_0\) and an arrow from \(E\) inducing both prescribed maps. Write \(C=[E_0\to F_0]\) in degrees \(-1,0\) and \(p_C:C\to E_0[1]\) for projection; the distinguished triangle has last arrow \(-p_C\). All Ext groups are global. Choose a monomorphism \(j:K\hookrightarrow L\) with \(L\) injective in
+\(R\text{-}\mathrm{Mod}\), and write
+
+\[0\to K\xrightarrow j L\xrightarrow q Q\to0,\qquad
+\delta_j:Q\to K[1]
+\qquad(\text{5.1})\]
+
+for its exact sequence and Stacks boundary in \(D(R)\).
+Choose an \(L\)-solution \((F_L,g)\) as in Lemma 5.1.
+The quotient \(D=F_L/jK\) has kernel \(Q\) and quotient \(F_0\).
+Its \(I\)-action is \(qju_0=0\), so \(D\) is an \(R\)-module.
+The quotient of \(g\) kills \(J\) and induces an \(R\)-map \(s:E_0\to D\).
+Thus \((D,s)\) determines
+\(\beta_L=\Phi_Q(D,s):C\to Q[1]\).
+Define
+
+\[\boxed{
+\operatorname{ob}(B,E,f_0,f_1,u_0)
+ =\delta_j[1]\circ\beta_L
+ \in\operatorname{Ext}^2_R(C,K).
+}
+\qquad(\text{5.2})\]
+
+Suppose a \(B\)-extension \(F'\) with \(u(F')=u_0\) exists. The Baer difference
+
+\[d=f_{1*}[E]-f_0^*[F']
+\qquad(\text{6.4})\]
+
+is initially formed in \(\operatorname{Ext}^1_B(E_0,K)\).
+It is the image of a unique class of \(\operatorname{Ext}^1_R(E_0,K)\).
+With \(\partial_1\) defined in (2.7),
+
+\[\boxed{\operatorname{ob}=-\partial_1(d)=d[1]p_C.}
+\qquad(\text{6.5})\]
+\end{proposition}
+
+\begin{proof}
+**Proof.**
+The two extensions in (6.4) have equal \(I\)-actions by (2.3), so their
+difference is annihilated by \(I\).
+Restriction
+\(\operatorname{Ext}^1_R(E_0,K)\to\operatorname{Ext}^1_B(E_0,K)\) is
+injective: a \(B\)-linear isomorphism or splitting between \(R\)-modules is
+already \(R\)-linear. This proves the first assertion.
+
+In Definition 5.2 choose \(F_L=j_*F'\).
+Its quotient by \(jK\) is canonically \(Q\oplus F_0\).
+Write the induced map from \(E_0\) as
+\(s(e)=(h(e),f_0(e))\) for an \(R\)-map \(h:E_0\to Q\).
+Corollary 3.3 gives \(\beta_L=h[1]p_C\).
+
+We claim \(d=\delta_jh\). To construct the comparison, let
+\(P=f_{1*}E\) and \(T'=f_0^*F'\), both \(B\)-extensions of \(E_0\) by \(K\).
+The chosen source map induces \(P\to j_*T'\).
+An element of their difference extension is locally represented by
+\((x,y)\in P\times_{E_0}T'\) modulo the diagonal copy of \(K\).
+Write the image of \(x\) in \(j_*T'\) as \([\ell,y]\), with \(\ell\in L\).
+The formula
+\([(x,y)]\mapsto(\ell,\bar x)\) gives an isomorphism to
+\(L\times_Q E_0\), the pullback of (5.1) along \(h\).
+Changing \((x,y)\) by \((x+\iota_P(k_1),y+\iota_{T'}(k_2))\)
+changes \(\ell\) by \(j(k_1-k_2)\), exactly as required by the kernel
+identification in a Baer difference.
+The formula fixes kernel and quotient, hence is an extension
+isomorphism. Naturality of the Stacks boundary gives \(d=\delta_jh\).
+Consequently
+\(\operatorname{ob}=\delta_j[1]h[1]p_C=d[1]p_C\), proving (6.5).
+
+The difference of pushforward and pullback descends to an R-extension because its two I-actions agree. The split relative extension represents h{[}1{]}p\_C. Composition with the coefficient boundary gives d{[}1{]}p\_C, which is \ensuremath{-}\ensuremath{\partial}\ensuremath{_{1}}(d).
+\end{proof}
+
+\noindent\textit{Source.} From ``Deformations of modules and of their morphisms: the relative cone, obstruction signs, and the graded ...''. Check in the integration: targeted proof check.
+
+\begin{lemma}[The two successive obstruction tests]
+\label{lemma-oq1022-q20-cor-6-4}
+On a ringed Grothendieck topos let \(A\to B\twoheadrightarrow R\) have square-zero kernel \(I\) for the second arrow. Fix \(0\to J\to E\to E_0\to0\) in \(B\)-modules, with \(I\) annihilating the ends, and \(R\)-maps \(f_0:E_0\to F_0\), \(f_1:J\to K\), \(u_0:I\otimes_R F_0\to K\) compatible by \(f_1u(E)=u_0(1\otimes f_0)\), where \(u\) is multiplication by \(I\) on lifts. A solution is a target \(B\)-extension of \(F_0\) by \(K\) with multiplication \(u_0\) and an arrow from \(E\) inducing both prescribed maps. Write \(C=[E_0\to F_0]\) in degrees \(-1,0\) and \(p_C:C\to E_0[1]\) for projection; the distinguished triangle has last arrow \(-p_C\). All Ext groups are global. Choose a monomorphism \(j:K\hookrightarrow L\) with \(L\) injective in
+\(R\text{-}\mathrm{Mod}\), and write
+
+\[0\to K\xrightarrow j L\xrightarrow q Q\to0,\qquad
+\delta_j:Q\to K[1]
+\qquad(\text{5.1})\]
+
+for its exact sequence and Stacks boundary in \(D(R)\).
+Choose an \(L\)-solution \((F_L,g)\) as in Lemma 5.1.
+The quotient \(D=F_L/jK\) has kernel \(Q\) and quotient \(F_0\).
+Its \(I\)-action is \(qju_0=0\), so \(D\) is an \(R\)-module.
+The quotient of \(g\) kills \(J\) and induces an \(R\)-map \(s:E_0\to D\).
+Thus \((D,s)\) determines
+\(\beta_L=\Phi_Q(D,s):C\to Q[1]\).
+Define
+
+\[\boxed{
+\operatorname{ob}(B,E,f_0,f_1,u_0)
+ =\delta_j[1]\circ\beta_L
+ \in\operatorname{Ext}^2_R(C,K).
+}
+\qquad(\text{5.2})\]
+
+The exact sequence of (2.6) supplies an injection
+
+\[\overline\partial_1:
+\operatorname{coker}\!\left(
+\operatorname{Ext}^1_R(F_0,K)\xrightarrow{f_0^*}
+\operatorname{Ext}^1_R(E_0,K)\right)
+\hookrightarrow\operatorname{Ext}^2_R(C,K).
+\qquad(\text{6.6})\]
+
+If \(F'\) exists, (6.5) places \(\operatorname{ob}\) in its image, proving
+P5. More precisely its preimage is \(-\bar d\).
+Replacing \(F'\) by \(F'+\eta\) replaces \(d\) by \(d-f_0^*\eta\),
+so this cokernel class is independent of \(F'\).
+
+For completeness, the existence of an extension \(F'\) is equivalent
+to \(\omega(B,u_0)=0\): apply Theorem 5.3 and Proposition 6.2 to the
+special case \(E_0=J=E=0\), when \(C=F_0\) and \(i_C\) is the identity.
+Thus (6.3), (6.5), and (6.6) give exactly the two-step criterion:
+first \(\omega(B,u_0)=0\); then \(\bar d=0\).
+Both directions follow from the constructed obstruction and effective
+descent, not merely from necessity.
+\end{lemma}
+
+\begin{proof}
+**Proof.**
+The two extensions in (6.4) have equal \(I\)-actions by (2.3), so their
+difference is annihilated by \(I\).
+Restriction
+\(\operatorname{Ext}^1_R(E_0,K)\to\operatorname{Ext}^1_B(E_0,K)\) is
+injective: a \(B\)-linear isomorphism or splitting between \(R\)-modules is
+already \(R\)-linear. This proves the first assertion.
+
+In Definition 5.2 choose \(F_L=j_*F'\).
+Its quotient by \(jK\) is canonically \(Q\oplus F_0\).
+Write the induced map from \(E_0\) as
+\(s(e)=(h(e),f_0(e))\) for an \(R\)-map \(h:E_0\to Q\).
+Corollary 3.3 gives \(\beta_L=h[1]p_C\).
+
+We claim \(d=\delta_jh\). To construct the comparison, let
+\(P=f_{1*}E\) and \(T'=f_0^*F'\), both \(B\)-extensions of \(E_0\) by \(K\).
+The chosen source map induces \(P\to j_*T'\).
+An element of their difference extension is locally represented by
+\((x,y)\in P\times_{E_0}T'\) modulo the diagonal copy of \(K\).
+Write the image of \(x\) in \(j_*T'\) as \([\ell,y]\), with \(\ell\in L\).
+The formula
+\([(x,y)]\mapsto(\ell,\bar x)\) gives an isomorphism to
+\(L\times_Q E_0\), the pullback of (5.1) along \(h\).
+Changing \((x,y)\) by \((x+\iota_P(k_1),y+\iota_{T'}(k_2))\)
+changes \(\ell\) by \(j(k_1-k_2)\), exactly as required by the kernel
+identification in a Baer difference.
+The formula fixes kernel and quotient, hence is an extension
+isomorphism. Naturality of the Stacks boundary gives \(d=\delta_jh\).
+Consequently
+\(\operatorname{ob}=\delta_j[1]h[1]p_C=d[1]p_C\), proving (6.5).
+
+Exactness after Hom(\ensuremath{-},K{[}2{]}) identifies the kernel of restriction with the cokernel of pullback in Ext\ensuremath{^{1}}. The second condition is read in this cokernel, so changing the provisional lift cannot change it.
+\end{proof}
+
+\noindent\textit{Source.} From ``Deformations of modules and of their morphisms: the relative cone, obstruction signs, and the graded ...''. Check in the integration: targeted proof check.
+
+\begin{lemma}[The two levels of the torsor of compatible lifts]
+\label{lemma-oq1022-q20-cor-6-5}
+On a ringed Grothendieck topos let \(A\to B\twoheadrightarrow R\) have square-zero kernel \(I\) for the second arrow. Fix \(0\to J\to E\to E_0\to0\) in \(B\)-modules, with \(I\) annihilating the ends, and \(R\)-maps \(f_0:E_0\to F_0\), \(f_1:J\to K\), \(u_0:I\otimes_R F_0\to K\) compatible by \(f_1u(E)=u_0(1\otimes f_0)\), where \(u\) is multiplication by \(I\) on lifts. A solution is a target \(B\)-extension of \(F_0\) by \(K\) with multiplication \(u_0\) and an arrow from \(E\) inducing both prescribed maps. Write \(C=[E_0\to F_0]\) in degrees \(-1,0\) and \(p_C:C\to E_0[1]\) for projection; the distinguished triangle has last arrow \(-p_C\). All Ext groups are global. Choose a monomorphism \(j:K\hookrightarrow L\) with \(L\) injective in
+\(R\text{-}\mathrm{Mod}\), and write
+
+\[0\to K\xrightarrow j L\xrightarrow q Q\to0,\qquad
+\delta_j:Q\to K[1]
+\qquad(\text{5.1})\]
+
+for its exact sequence and Stacks boundary in \(D(R)\).
+Choose an \(L\)-solution \((F_L,g)\) as in Lemma 5.1.
+The quotient \(D=F_L/jK\) has kernel \(Q\) and quotient \(F_0\).
+Its \(I\)-action is \(qju_0=0\), so \(D\) is an \(R\)-module.
+The quotient of \(g\) kills \(J\) and induces an \(R\)-map \(s:E_0\to D\).
+Thus \((D,s)\) determines
+\(\beta_L=\Phi_Q(D,s):C\to Q[1]\).
+Define
+
+\[\boxed{
+\operatorname{ob}(B,E,f_0,f_1,u_0)
+ =\delta_j[1]\circ\beta_L
+ \in\operatorname{Ext}^2_R(C,K).
+}
+\qquad(\text{5.2})\]
+
+The same triangle gives the exact sequence
+
+\[0\longrightarrow
+\operatorname{coker}\!\left(
+\operatorname{Hom}_R(F_0,K)\to\operatorname{Hom}_R(E_0,K)\right)
+\xrightarrow{\overline\partial_0}
+\operatorname{Ext}^1_R(C,K)
+\longrightarrow
+\ker\!\left(
+\operatorname{Ext}^1_R(F_0,K)\to\operatorname{Ext}^1_R(E_0,K)\right)
+\longrightarrow0.
+\qquad(\text{6.7})\]
+
+Under the action (4.1), \(\overline\partial_0(\bar h)\) changes a fixed
+map \(f\) to \(f-\iota_Fhp_E\), by (3.6).
+The positive change \(f\mapsto f+\iota_Fhp_E\) corresponds to
+\(-\overline\partial_0(\bar h)\).
+Forgetting the source map gives the coset of the kernel in (6.7)
+described in the lesson. The fibre over a target extension class is
+the indicated cokernel torsor.
+
+These statements refer to isomorphism classes of pairs whose target
+is isomorphic to \(F\). If the actual target \(F\) is held fixed and maps
+are not divided by automorphisms of \(F\), the maps form a
+\(\operatorname{Hom}_R(E_0,K)\)-torsor. This distinction is already
+present in the properly qualified version of the lesson.
+Neither (6.7) nor the full solution torsor has acquired a canonical
+splitting or a chosen origin.
+\end{lemma}
+
+\begin{proof}
+**Proof.**
+Represent an acting element by \((D,s)\in\mathcal R(f_0,K)\).
+For a solution \((F,f)\), take the Baer sum in \(B\text{-}\mathrm{Mod}\):
+
+\[(D,s)+(F,f)=
+\left(F+_K D,\ 
+e\longmapsto[f(e),s(p_E(e))]\right).
+\qquad(\text{4.1})\]
+
+Concretely,
+\(F+_K D=(F\times_{F_0}D)/
+\{(\iota_F(k),-\iota_D(k)):k\in K\}\);
+the kernel is identified with \(K\) by addition.
+Since \(ID=0\), this extension has \(I\)-action \(u_0\).
+On \(J\) the new source map is \(f_1\) because \(p_E\iota_E=0\).
+The displayed map is \(B\)-linear.
+Baer associativity, the split identity, and Baer inverses show that (4.1)
+defines an action on isomorphism classes through (3.2).
+
+To prove freeness and transitivity explicitly, take solutions
+\((F_a,g_a)\), \(a=1,2\). Form
+
+\[D_{21}=
+(F_2\times_{F_0}F_1)/
+\{(\iota_2(k),\iota_1(k)):k\in K\}.
+\qquad(\text{4.2})\]
+
+Its kernel is \(K\), with
+\([(\iota_2(k_2),\iota_1(k_1))]\mapsto k_2-k_1\).
+Multiplication by \(I\) is zero because both extensions have the same
+\(u_0\). Moreover
+\(e\mapsto[g_2(e),g_1(e)]\) kills \(J\), since the restrictions of \(g_1,g_2\)
+there both equal \(f_1\). It therefore factors into an \(R\)-map
+\(s_{21}:E_0\to D_{21}\) lifting \(f_0\).
+This is an object of \(\mathcal R(f_0,K)\).
+
+Baer cancellation supplies an isomorphism
+\(D_{21}+F_1\to F_2\) respecting the source maps. In local representatives
+it is particularly explicit: a representative \([(x_2,x_1),y_1]\) has
+\(y_1-x_1=\iota_1(k)\), and maps to \(x_2+\iota_2(k)\).
+The formula is unchanged by either quotient relation.
+Subtracting a solution from itself gives the split relative extension
+with zero kernel component in its lift. Subtracting \(F\) from the result
+of (4.1) recovers \((D,s)\) by the same cancellation formula.
+Thus there is exactly one acting class carrying either specified
+solution to the other.
+
+Apply Hom(\ensuremath{-},K{[}1{]}) to the cone triangle. The first quotient controls changes of the lifted map for fixed target; the right kernel controls changes of the target. These are group actions on classes and no section is chosen.
+\end{proof}
+
+\noindent\textit{Source.} From ``Deformations of modules and of their morphisms: the relative cone, obstruction signs, and the graded ...''. Check in the integration: targeted proof check.
+
+\begin{theorem}[The quotient case in a ringed topos]
+\label{theorem-oq1022-q20-thm-7-1}
+On a ringed Grothendieck topos let \(A\to B\twoheadrightarrow R\) have square-zero kernel \(I\) for the second arrow. Fix \(0\to J\to E\to E_0\to0\) in \(B\)-modules, with \(I\) annihilating the ends, and \(R\)-maps \(f_0:E_0\to F_0\), \(f_1:J\to K\), \(u_0:I\otimes_R F_0\to K\) compatible by \(f_1u(E)=u_0(1\otimes f_0)\), where \(u\) is multiplication by \(I\) on lifts. A solution is a target \(B\)-extension of \(F_0\) by \(K\) with multiplication \(u_0\) and an arrow from \(E\) inducing both prescribed maps. Write \(C=[E_0\to F_0]\) in degrees \(-1,0\) and \(p_C:C\to E_0[1]\) for projection; the distinguished triangle has last arrow \(-p_C\). All Ext groups are global. Choose a monomorphism \(j:K\hookrightarrow L\) with \(L\) injective in
+\(R\text{-}\mathrm{Mod}\), and write
+
+\[0\to K\xrightarrow j L\xrightarrow q Q\to0,\qquad
+\delta_j:Q\to K[1]
+\qquad(\text{5.1})\]
+
+for its exact sequence and Stacks boundary in \(D(R)\).
+Choose an \(L\)-solution \((F_L,g)\) as in Lemma 5.1.
+The quotient \(D=F_L/jK\) has kernel \(Q\) and quotient \(F_0\).
+Its \(I\)-action is \(qju_0=0\), so \(D\) is an \(R\)-module.
+The quotient of \(g\) kills \(J\) and induces an \(R\)-map \(s:E_0\to D\).
+Thus \((D,s)\) determines
+\(\beta_L=\Phi_Q(D,s):C\to Q[1]\).
+Define
+
+\[\boxed{
+\operatorname{ob}(B,E,f_0,f_1,u_0)
+ =\delta_j[1]\circ\beta_L
+ \in\operatorname{Ext}^2_R(C,K).
+}
+\qquad(\text{5.2})\]
+
+Assume \(f_0\) is epimorphic and put
+\(N_0=\ker(f_0)\), with inclusion \(n:N_0\to E_0\).
+The chain map
+
+\[\nu:N_0[1]\longrightarrow C,\qquad \nu^{-1}=n
+\qquad(\text{7.1})\]
+
+is a quasi-isomorphism in \(D(R)\). Let \(P=f_{1*}E\), the pushout of
+(2.1) by \(f_1\), and \(P_{N_0}=P\times_{E_0}N_0\).
+Then \(IP_{N_0}=0\), and under (7.1) the obstruction is the positive
+class of the \(R\)-extension
+
+\[\boxed{
+0\longrightarrow K\longrightarrow P_{N_0}
+\longrightarrow N_0\longrightarrow0.
+}
+\qquad(\text{7.2})\]
+
+Consequently the obstruction belongs to \(\operatorname{Ext}^1_R(N_0,K)\).
+If it vanishes, splittings \(\sigma:N_0\to P_{N_0}\) classify solutions
+through
+
+\[F=P/\sigma(N_0),\qquad E\longrightarrow P\longrightarrow F.
+\qquad(\text{7.3})\]
+
+The intrinsic acting group is
+\(\operatorname{Ext}^1_R(C,K)=\operatorname{Hom}_R(N_0,K)\).
+Under this identification, the action (4.1) sends
+
+\[\boxed{\sigma\longmapsto\sigma-h,\qquad h:N_0\to K.}
+\qquad(\text{7.4})\]
+
+Automorphisms are trivial.
+\end{theorem}
+
+\begin{proof}
+**Proof.**
+The map (7.1) induces the identity on \(H^{-1}\), and both complexes
+have zero \(H^0\), proving the first assertion.
+For a local lift \(x\in P_{N_0}\) of \(a\in N_0\),
+
+\[ix=f_1u(E)(i\otimes n(a))
+   =u_0(i\otimes f_0n(a))=0.\]
+
+This proves that (7.2) is in \(R\text{-}\mathrm{Mod}\).
+
+To identify its class rather than just its vanishing, use (5.1).
+The source map of an \(L\)-solution induces \(P\to F_L\).
+Restricted to \(P_{N_0}\), it takes values in \(L\) and defines
+\(t:P_{N_0}\to L\) with \(t|_K=j\).
+Its reduction induces \(h_{N_0}:N_0\to Q\).
+The map
+\((t,\operatorname{projection}):P_{N_0}\to L\times_Q N_0\)
+is an isomorphism of extensions, so
+\([P_{N_0}]=\delta_jh_{N_0}\).
+By (3.3), or its injective model (3.4),
+\(\beta_L\nu=h_{N_0}[1]\).
+It follows that
+
+\[\operatorname{ob}\,\nu
+=\delta_j[1]h_{N_0}[1]
+=[P_{N_0}][1].\]
+
+The usual shift identification with \(\operatorname{Ext}^1_R(N_0,K)\)
+therefore gives precisely the positive class (7.2).
+
+A splitting \(\sigma\) is \(B\)-linear because both modules in its source
+and target are annihilated by \(I\). The quotient (7.3) has kernel \(K\)
+and quotient \(F_0\). The induced source map has the prescribed end maps.
+Its \(I\)-action agrees with \(u_0\) after composition with
+\(1_I\otimes f_0\). This map is epimorphic by right exactness of tensor,
+so \(u(F)=u_0\).
+
+Conversely a solution induces a \(B\)-map \(P\to F\), which is the
+identity on \(K\) and induces the epimorphism \(f_0\) on quotients.
+It is epimorphic: a local element of \(F\) can first be lifted on its
+quotient and then corrected in \(K\).
+Its kernel projects isomorphically onto \(N_0\), because its intersection
+with \(K\) is zero and any lift of a member of \(N_0\) can again be
+corrected in \(K\). The inverse to this projection gives a unique
+splitting of (7.2). The two constructions are inverse on isomorphism
+classes, and an isomorphism of solutions fixes this splitting.
+
+For a relative pair \((D,s)\), restriction along \(\nu\) in (3.3)
+identifies its class in \(\operatorname{Hom}_R(N_0,K)\) with \(s|_{N_0}\),
+positively. If this map is \(h\), the image of
+\(\sigma(a)+\iota_P(k)\) in the new target of (4.1) has kernel component
+\(h(a)+k\). Its new kernel is therefore the graph of \(\sigma-h\).
+This proves (7.4).
+Finally (4.3) gives trivial automorphisms because
+\(\operatorname{coker}f_0=0\).
+
+**Qualification concerning quotients.**
+In this generality (7.3) is a quotient of \(P=f_{1*}E\).
+It is a quotient of \(E\) whenever \(f_1\) is epimorphic.
+Surjectivity of \(f_0\) alone does not imply surjectivity of \(E\to F\);
+\S{}12 gives an example. In the usual flat-deformation specialization,
+\(J=I\otimes_R E_0\), \(K=I\otimes_R F_0\), and \(f_1=1_I\otimes f_0\)
+is epimorphic, so one recovers literal quotients of the fixed source.
+
+The injection N\ensuremath{_{0}}{[}1{]}\ensuremath{\to}C is a quasi-isomorphism when f\ensuremath{_{0}} is onto. Pullback of the pushed out source is an R-extension on N\ensuremath{_{0}}. Its splitting gives the desired quotient of the pushed out module; changing a splitting by h translates it by the stated signed action.
+\end{proof}
+
+\noindent\textit{Source.} From ``Deformations of modules and of their morphisms: the relative cone, obstruction signs, and the graded ...''. Check in the integration: targeted proof check.
+
+\begin{lemma}[Exact sequence of a free sheaf presentation]
+\label{lemma-oq1022-q20-lem-8-2}
+On a ringed Grothendieck topos let \(A\to B\twoheadrightarrow R\) have square-zero kernel \(I\) for the second arrow. Fix \(0\to J\to E\to E_0\to0\) in \(B\)-modules, with \(I\) annihilating the ends, and \(R\)-maps \(f_0:E_0\to F_0\), \(f_1:J\to K\), \(u_0:I\otimes_R F_0\to K\) compatible by \(f_1u(E)=u_0(1\otimes f_0)\), where \(u\) is multiplication by \(I\) on lifts. A solution is a target \(B\)-extension of \(F_0\) by \(K\) with multiplication \(u_0\) and an arrow from \(E\) inducing both prescribed maps. Write \(C=[E_0\to F_0]\) in degrees \(-1,0\) and \(p_C:C\to E_0[1]\) for projection; the distinguished triangle has last arrow \(-p_C\). All Ext groups are global. Define the \(R\)-module
+
+\[M_0=
+\frac{J\oplus(I\otimes_R F_0)}
+{\operatorname{im}\bigl(
+I\otimes_R E_0\xrightarrow{(u(E),-1_I\otimes f_0)}
+J\oplus(I\otimes_R F_0)\bigr)}.
+\qquad(\text{8.1})\]
+
+Let \(a_J:J\to M_0\) and \(a_F:I\otimes_R F_0\to M_0\) be the
+two quotient maps. They satisfy
+\(a_Ju(E)=a_F(1_I\otimes f_0)\).
+
+Choose a sheaf of sets \(X\) and an epimorphism
+\(\epsilon_B:W_B=B^{(X)}\to F_0\) in \(B\text{-}\mathrm{Mod}\).
+One canonical choice is the underlying sheaf of sets of \(F_0\)
+with its evaluation map. Set
+
+\[\begin{aligned}
+V&=W_B/IW_B=R^{(X)},&
+\epsilon&:V\longrightarrow F_0,\\
+H&=\ker\bigl((f_0p_E,\epsilon_B):
+E\oplus W_B\longrightarrow F_0\bigr),\\
+N&=\ker\bigl((f_0,\epsilon):
+E_0\oplus V\longrightarrow F_0\bigr).
+\end{aligned}
+\qquad(\text{8.5})\]
+
+Here \(W_B,H\) are \(B\)-modules; \(V,N\) are \(R\)-modules.
+Reduction gives an epimorphism \(H\to N\) with kernel \(J\oplus IW_B\).
+There is a specified exact sequence in \(R\text{-}\mathrm{Mod}\)
+
+\[0\longrightarrow M_0\xrightarrow{m}H/IH
+\xrightarrow{\rho}N\longrightarrow0.
+\qquad(\text{8.6})\]
+
+The map \(m\) sends \(a_J(j)\) to \([(\iota_E(j),0)]\).
+For \(a_F(i\otimes x)\), choose a local lift \(w\in W_B\) of \(x\in F_0\);
+its image is \([(0,iw)]\).
+\end{lemma}
+
+\begin{proof}
+**Proof.**
+Any local element of \(N\) has lifts in \(E\oplus W_B\) and these
+automatically lie in \(H\), because the map to \(F_0\) depends only on
+the reduced elements. This proves the assertion about \(H\to N\).
+Since \(I^2=IJ=0\), multiplication puts \(IH\) inside \(J\oplus IW_B\).
+
+The proposed map on \(I\otimes_R F_0\) is well defined.
+If \(z\in\ker\epsilon_B\), then \((0,z)\in H\), so \((0,iz)\) is zero
+modulo \(IH\).
+If \(e\) lifts \(e_0\) and \(\epsilon_B(w)=f_0(e_0)\), then \((e,-w)\in H\),
+and
+
+\[i(e,-w)=
+\bigl(\iota_Eu(E)(i\otimes e_0),-iw\bigr).\]
+
+This proves the balancing relation required by (8.1).
+
+To prove injectivity and identify the entire kernel, use flatness of
+\(W_B\) to identify \(IW_B=I\otimes_R V\).
+The image of \(IH\) in \(J\oplus(I\otimes_R V)\) is the image of
+
+\[I\otimes_R N\longrightarrow J\oplus(I\otimes_R V),\qquad
+i\otimes(e_0,w)\longmapsto
+\bigl(u(E)(i\otimes e_0),i\otimes w\bigr).
+\qquad(\text{8.7})\]
+
+Indeed \(H\to N\) is epimorphic, and multiplication by \(I\) kills its
+kernel. The cokernel of (8.7) is (8.1). To verify this without a
+flatness assumption on \(I\), a map from that cokernel to an \(R\)-module
+\(Z\) is a pair \(a:J\to Z\), \(b:I\otimes_R V\to Z\) for which
+\((a u(E),b)\) kills \(I\otimes_R N\).
+By right exactness applied to
+\(N\to E_0\oplus V\to F_0\to0\), it is equivalent to a unique map
+\(c:I\otimes_R F_0\to Z\) with
+\(a u(E)=c(1_I\otimes f_0)\) and \(b=c(1_I\otimes\epsilon)\).
+This is the universal property of \(M_0\), and its map to the cokernel
+is exactly \(m\). Therefore
+\((J\oplus IW_B)/IH=M_0\), proving (8.6).
+
+The image of IH on the free presentation is the image of I\ensuremath{\otimes}N. Its cokernel is determined by right exactness on N\ensuremath{\to}E\ensuremath{_{0}}\ensuremath{\oplus}V\ensuremath{\to}F\ensuremath{_{0}}, with no flatness assumption on I. Flatness is needed only for the free sheaf W\_B.
+\end{proof}
+
+\noindent\textit{Source.} From ``Deformations of modules and of their morphisms: the relative cone, obstruction signs, and the graded ...''. Check in the integration: targeted proof check.
+
+\begin{theorem}[The presentation represents the elementary obstruction]
+\label{theorem-oq1022-q20-thm-8-4}
+On a ringed Grothendieck topos let \(A\to B\twoheadrightarrow R\) have square-zero kernel \(I\) for the second arrow. Fix \(0\to J\to E\to E_0\to0\) in \(B\)-modules, with \(I\) annihilating the ends, and \(R\)-maps \(f_0:E_0\to F_0\), \(f_1:J\to K\), \(u_0:I\otimes_R F_0\to K\) compatible by \(f_1u(E)=u_0(1\otimes f_0)\), where \(u\) is multiplication by \(I\) on lifts. A solution is a target \(B\)-extension of \(F_0\) by \(K\) with multiplication \(u_0\) and an arrow from \(E\) inducing both prescribed maps. Write \(C=[E_0\to F_0]\) in degrees \(-1,0\) and \(p_C:C\to E_0[1]\) for projection; the distinguished triangle has last arrow \(-p_C\). All Ext groups are global. Define the \(R\)-module
+
+\[M_0=
+\frac{J\oplus(I\otimes_R F_0)}
+{\operatorname{im}\bigl(
+I\otimes_R E_0\xrightarrow{(u(E),-1_I\otimes f_0)}
+J\oplus(I\otimes_R F_0)\bigr)}.
+\qquad(\text{8.1})\]
+
+Let \(a_J:J\to M_0\) and \(a_F:I\otimes_R F_0\to M_0\) be the
+two quotient maps. They satisfy
+\(a_Ju(E)=a_F(1_I\otimes f_0)\).
+
+For (8.3),
+
+\[v[2]\Omega_X=\operatorname{ob}(B,E,f_0,f_1,u_0).
+\qquad(\text{8.12})\]
+
+In particular \(\Omega_X=\omega(B,E,f_0)\).
+\end{theorem}
+
+\begin{proof}
+**Proof.**
+Use \(j:K\hookrightarrow L\), \(Q=L/K\), \(\delta_j:Q\to K[1]\) and an
+\(L\)-solution \((F_L,g_L)\) as in \S{}5.
+For this comparison choose \(X=U(F_L)\) and let
+\(\lambda:W_B\to F_L\) be evaluation. Its composition with
+\(F_L\to F_0\) is \(\epsilon_B\).
+This ensures that the lift \(\lambda\) exists globally; it is not
+inferred from the freeness or flatness of an arbitrarily chosen cover.
+Presentation independence permits this choice.
+
+For \((e,w)\in H\), the sum \(g_L(e)+\lambda(w)\) belongs to the kernel \(L\)
+of \(F_L\to F_0\). It vanishes on \(IH\), since \(IL=0\).
+It defines an \(R\)-map
+
+\[t_L:H/IH\to L,\qquad t_L([(e,w)])=g_L(e)+\lambda(w).
+\qquad(\text{8.13})\]
+
+The map (8.6) satisfies \(t_Lm=jv\):
+on \(J\) this is the prescribed map \(jf_1\),
+and on \(i\otimes x\) it is
+\(i\lambda(w)=ju_0(i\otimes x)\).
+Reduction consequently gives \(t_Q:N\to Q\).
+If \(\delta_N:N\to M_0[1]\) denotes the boundary of (8.6), naturality
+gives
+
+\[v[1]\delta_N=\delta_jt_Q.
+\qquad(\text{8.14})\]
+
+Let \(G=F_L/jK\) and \(s:E_0\to G\) be the quotient relative pair of \S{}5.
+Its class is \(\beta_L:C\to Q[1]\).
+On the model (8.10) this class is represented by
+
+\[\beta_L\theta=-t_Q[1]\operatorname{pr}_N:
+\mathcal C_X\longrightarrow Q[1],
+\qquad(\text{8.15})\]
+
+where \(\operatorname{pr}_N:\mathcal C_X\to N[1]\) is positive
+projection. Here is a direct boundary calculation proving the sign.
+Pull (3.3) back along \(\theta\). Lift \(\theta\) as graded objects to
+\([E_0\xrightarrow{s}G]\) by \((e_0,w)\mapsto-e_0\) in degree \(-1\)
+and by \(w\mapsto\bar\lambda(w)\) in degree zero.
+The latter map exists on \(V\): \(I W_B\) maps to zero in \(G\).
+These are termwise splittings of the pulled-back complex extension.
+Their differential defect is
+\(-s(e_0)-\bar\lambda(w)=-t_Q(e_0,w)\).
+For a termwise split sequence the Stacks boundary is the defect
+\(d\,(\text{splitting})-(\text{splitting})\,d\), as follows directly
+from \(-p q^{-1}\). This proves (8.15).
+
+Sequence (8.9) is the pullback, along
+\(\operatorname{pr}_N:\mathcal C_X\to N[1]\), of (8.6) shifted by \([1]\).
+The latter shifted sequence has boundary \(-\delta_N[1]\).
+Therefore
+
+\[b_X=-\delta_N[1]\operatorname{pr}_N.
+\qquad(\text{8.16})\]
+
+Combining (8.14)--(8.16) gives
+
+\[v[2]\Omega_X\theta
+=-\delta_j[1]t_Q[1]\operatorname{pr}_N
+=\delta_j[1]\beta_L\theta.\]
+
+Cancel the quasi-isomorphism \(\theta\) and use (5.2).
+Taking \(K=M_0\) and \(v=1_{M_0}\) proves the last assertion.
+
+Pushing the presentation to injective coefficients gives a null-homotopy of its boundary. The residual relative extension is \ensuremath{\beta}, with comparison \ensuremath{\theta} sending the degree \ensuremath{-}1 element (e,w) to \ensuremath{-}e. This gives the same element after applying the coefficient boundary.
+\end{proof}
+
+\noindent\textit{Source.} From ``Deformations of modules and of their morphisms: the relative cone, obstruction signs, and the graded ...''. Check in the integration: targeted proof check.
+
+\begin{proposition}[An order-three test of the obstruction sign]
+\label{proposition-oq1022-q20-prop-12-1}
+On a ringed Grothendieck topos let \(A\to B\twoheadrightarrow R\) have square-zero kernel \(I\) for the second arrow. Fix \(0\to J\to E\to E_0\to0\) in \(B\)-modules, with \(I\) annihilating the ends, and \(R\)-maps \(f_0:E_0\to F_0\), \(f_1:J\to K\), \(u_0:I\otimes_R F_0\to K\) compatible by \(f_1u(E)=u_0(1\otimes f_0)\), where \(u\) is multiplication by \(I\) on lifts. A solution is a target \(B\)-extension of \(F_0\) by \(K\) with multiplication \(u_0\) and an arrow from \(E\) inducing both prescribed maps. Write \(C=[E_0\to F_0]\) in degrees \(-1,0\) and \(p_C:C\to E_0[1]\) for projection; the distinguished triangle has last arrow \(-p_C\). All Ext groups are global.
+
+With the conventions (2.4)--(2.7), the formula
+\(\operatorname{ob}=+\partial_1(f_{1*}[E]-f_0^*[F'])\)
+is false in general.
+\end{proposition}
+
+\begin{proof}
+**Proof by a fully specified example.**
+Take the topos of sets,
+\(A=B=R=\mathbb Z\), \(I=0\),
+\(E_0=J=K=\mathbb Z/3\), and
+
+\[0\longrightarrow\mathbb Z/3
+\xrightarrow{\bar a\mapsto3a}
+\mathbb Z/9
+\xrightarrow{\bmod\,3}\mathbb Z/3
+\longrightarrow0
+\qquad(\text{12.1})\]
+
+as the source extension. Put \(F_0=0\), \(f_0=0\), \(f_1=1_K\), and
+\(u_0:0\to K\) equal to zero.
+All rings are commutative, \(I^2=0\), (12.1) is exact, and compatibility
+(2.3) is the equality of two zero maps.
+An extension of \(F_0=0\) by \(K\) is \(F'=K\) with its identity kernel
+identification, and it has the required zero \(I\)-action.
+Thus (6.4) is \(d=[\mathbb Z/9]\).
+
+The resolution
+\([\mathbb Z\xrightarrow{3}\mathbb Z]\to\mathbb Z/3\)
+in degrees \(-1,0\) computes
+\(\operatorname{Ext}^1_{\mathbb Z}(\mathbb Z/3,\mathbb Z/3)
+=\mathbb Z/3\), since its Hom differential is zero.
+The map from the degree-zero free module to \(\mathbb Z/9\) lifting
+the quotient sends \(1\) to \(1\).
+Its relation sends \(3\) to the injected generator of \(K\).
+The Stacks extension boundary is the negative relation map, so
+\(d\) corresponds to \(-1\) in this computed group.
+It has order three and \(d\ne-d\).
+
+Here \(C=E_0[1]\), \(p_C=1_{E_0[1]}\), and
+\(\partial_1(d)=-d[1]\).
+Theorem 7.1, or Definition 5.2, gives
+\(\operatorname{ob}=d[1]\), hence the proposed positive formula fails.
+There is indeed no solution: any additive map
+\(f:\mathbb Z/9\to\mathbb Z/3\) has \(f(3)=3f(1)=0\), whereas its
+restriction to the injected \(J\) would have to send \(3\) to \(1\).
+This checks the obstruction against the actual deformation problem.
+\(\square\)
+
+The two-term integral resolution has zero Hom differential modulo 3. The extension Z/9 determines a generator of order three and no compatible homomorphism Z/9\ensuremath{\to}Z/3 carries 3 to 1. It distinguishes the two signs.
+\end{proof}
+
+\noindent\textit{Source.} From ``Deformations of modules and of their morphisms: the relative cone, obstruction signs, and the graded ...''. Check in the integration: targeted proof check.
+
+\begin{proposition}[A reduced epimorphism whose lift is not onto]
+\label{proposition-oq1022-q20-prop-12-2}
+On a ringed Grothendieck topos let \(A\to B\twoheadrightarrow R\) have square-zero kernel \(I\) for the second arrow. Fix \(0\to J\to E\to E_0\to0\) in \(B\)-modules, with \(I\) annihilating the ends, and \(R\)-maps \(f_0:E_0\to F_0\), \(f_1:J\to K\), \(u_0:I\otimes_R F_0\to K\) compatible by \(f_1u(E)=u_0(1\otimes f_0)\), where \(u\) is multiplication by \(I\) on lifts. A solution is a target \(B\)-extension of \(F_0\) by \(K\) with multiplication \(u_0\) and an arrow from \(E\) inducing both prescribed maps. Write \(C=[E_0\to F_0]\) in degrees \(-1,0\) and \(p_C:C\to E_0[1]\) for projection; the distinguished triangle has last arrow \(-p_C\). All Ext groups are global.
+
+In the general setting of P2, \(f_0\) epimorphic does not imply that
+\(f:E\to F\) is epimorphic.
+\end{proposition}
+
+\begin{proof}
+**Proof.**
+Let \(k\) be a nonzero field and work in sets.
+Take \(A=B=R=k\), \(I=0\), \(E=E_0=k\), \(J=0\),
+\(F_0=K=k\), \(f_0=1_k\), \(f_1=0\), \(u_0=0\).
+The source sequence is \(0\to0\to k\xrightarrow1 k\to0\) and is exact.
+Compatibility holds because its domain is zero.
+Take \(F=k\oplus k\), with kernel the first summand and quotient the
+second, and \(f(e)=(0,e)\).
+This is a solution and \(f_0\) is surjective, but \((1,0)\) is not in the
+image of \(f\). Thus \(f\) is not surjective.
+The quotient description (7.3) remains valid for \(P=f_{1*}E\).
+\(\square\)
+
+Over a field, the reduced map is the identity and the lifted map e\ensuremath{\mapsto}(0,e) misses the first summand of the target.
+\end{proof}
+
+\noindent\textit{Source.} From ``Deformations of modules and of their morphisms: the relative cone, obstruction signs, and the graded ...''. Check in the integration: targeted proof check.
+
+\begin{proposition}[A solvable module deformation torsor without natural origin]
+\label{proposition-oq1022-q20-prop-12-3}
+On a ringed Grothendieck topos let \(A\to B\twoheadrightarrow R\) have square-zero kernel \(I\) for the second arrow. Fix \(0\to J\to E\to E_0\to0\) in \(B\)-modules, with \(I\) annihilating the ends, and \(R\)-maps \(f_0:E_0\to F_0\), \(f_1:J\to K\), \(u_0:I\otimes_R F_0\to K\) compatible by \(f_1u(E)=u_0(1\otimes f_0)\), where \(u\) is multiplication by \(I\) on lifts. A solution is a target \(B\)-extension of \(F_0\) by \(K\) with multiplication \(u_0\) and an arrow from \(E\) inducing both prescribed maps. Write \(C=[E_0\to F_0]\) in degrees \(-1,0\) and \(p_C:C\to E_0[1]\) for projection; the distinguished triangle has last arrow \(-p_C\). All Ext groups are global.
+
+There is no rule assigning to every solvable instance a distinguished
+solution class and invariant under isomorphisms of the input data.
+In particular a torsor in P1 is not automatically a canonically
+identified copy of its acting group.
+\end{proposition}
+
+\begin{proof}
+**Proof.**
+Work in sets with \(A=B=R=\mathbb Z\), \(I=0\),
+\(J=E_0=K=\mathbb Z\), \(E=\mathbb Z\oplus\mathbb Z\),
+injection \(j\mapsto(j,0)\) and quotient \((j,e)\mapsto e\).
+Let \(F_0=0\), \(f_0=0\), \(f_1=1\), \(u_0=0\).
+All exactness and compatibility conditions hold.
+Every target is \(F=K\) with its fixed kernel identification, and the
+solutions are precisely
+
+\[f_n(j,e)=j+ne,\qquad n\in\mathbb Z.\]
+
+There are no target automorphisms fixing the kernel except the
+identity. Thus these are distinct solution classes.
+For each \(m\in\mathbb Z\), the source automorphism
+\(\alpha_m(j,e)=(j+me,e)\) fixes both ends of the source extension and
+all prescribed data. Its precomposition action sends \(f_n\) to
+\(f_{n+m}\). There is no solution class fixed by every such input
+automorphism. The displayed product coordinates were used to
+enumerate the maps; no splitting was part of the deformation data.
+This proves the assertion.
+
+The shears (j,e)\ensuremath{\mapsto}(j+me,e) fix the prescribed ends over Z and transitively translate the solutions f\_n. There is no invariant choice.
+\end{proof}
+
+\noindent\textit{Source.} From ``Deformations of modules and of their morphisms: the relative cone, obstruction signs, and the graded ...''. Check in the integration: targeted proof check.
+
+\begin{proposition}[Ordinary tensoring with quasi-isomorphic representatives can change the result]
+\label{proposition-oq1022-q20-prop-12-4}
+On a ringed Grothendieck topos let \(A\to B\twoheadrightarrow R\) have square-zero kernel \(I\) for the second arrow. Fix \(0\to J\to E\to E_0\to0\) in \(B\)-modules, with \(I\) annihilating the ends, and \(R\)-maps \(f_0:E_0\to F_0\), \(f_1:J\to K\), \(u_0:I\otimes_R F_0\to K\) compatible by \(f_1u(E)=u_0(1\otimes f_0)\), where \(u\) is multiplication by \(I\) on lifts. A solution is a target \(B\)-extension of \(F_0\) by \(K\) with multiplication \(u_0\) and an arrow from \(E\) inducing both prescribed maps. Write \(C=[E_0\to F_0]\) in degrees \(-1,0\) and \(p_C:C\to E_0[1]\) for projection; the distinguished triangle has last arrow \(-p_C\). All Ext groups are global.
+
+If the tensor in P4 is interpreted as ordinary tensor of an arbitrary
+representative in the derived category, the asserted triangle is
+not well defined and can fail.
+\end{proposition}
+
+\begin{proof}
+**Proof.**
+Take sets, \(A=B=R=\mathbb Z\), \(I=0\),
+\(E=E_0=J=0\), \(F_0=\mathbb Z/2\), \(K=0\), and all prescribed maps zero.
+These data satisfy every hypothesis. Here \(L_{R/A}=0\),
+\(\mathcal A_f=0\), and \(E_0=0\).
+The correct derived triangle (11.1) is the zero triangle.
+
+An acyclic representative of the zero object \(L_{\mathbb Z/\mathbb Z}\)
+is
+
+\[Q^\bullet=
+[\mathbb Z\xrightarrow{2}\mathbb Z
+\xrightarrow{\bmod\,2}\mathbb Z/2]
+\quad\text{in degrees }-2,-1,0.\]
+
+It is acyclic because the first map is injective, its image is the
+kernel of the second, and the second is surjective.
+Ordinary tensor with \(\mathbb Z/2\) gives
+
+\[[\mathbb Z/2\xrightarrow0\mathbb Z/2
+\xrightarrow1\mathbb Z/2].\]
+
+Its \(H^{-2}\) is \(\mathbb Z/2\) and its other cohomology is zero.
+Using it as the first term of P4 would require a distinguished
+triangle from a nonzero object to \(0\) to \(0\), which is impossible
+by the cohomology exact sequence.
+Thus ordinary tensor does not descend to the derived category
+without a suitable flat replacement.
+This is not a counterexample to the convention in the supplied lesson
+when its unsuperscripted tensor denotes its standard flat model.
+The unambiguous corrected notation is (11.1).
+
+Tensor the displayed acyclic integral complex by Z/2. The degree differential given by 2 becomes zero, leaving nonzero cohomology. This verifies dependence on the representative.
+\end{proof}
+
+\noindent\textit{Source.} From ``Deformations of modules and of their morphisms: the relative cone, obstruction signs, and the graded ...''. Check in the integration: targeted proof check.
+
+\begin{proposition}[Nine explicit marked lifts of a rank-two module]
+\label{proposition-oq1022-q25-prop-3-1}
+For a quasi-coherent module \(N\) put \(V(N)=\operatorname{Spec}\operatorname{Sym}(N)\) and give \(A=\mathcal O_T\ltimes V(N)\) square-zero multiplication on the second factor. In the rank-two example \(k=\mathbf F_3\), \(R=k[x,y]\), \(C=R/(y)\), \(C\prime=R/(y^2)\), \(N=(x,y)\), and \(P\) is the two-by-two matrix with entry 1 in position (1,2) and zero elsewhere. The reduced action on columns is \(\rho(a,u,v)=aI_2+uP\), with \(yu=xv\) on the radical.
+
+For \((\alpha,\beta)\in k^2\), set
+\[E_{\alpha,\beta}
+=\begin{pmatrix}\alpha&\beta\\0&-\alpha\end{pmatrix}.\]
+On \(G'_{\alpha,\beta}=\mathbf G_{a,S'}^2\), the formula
+\[\rho_{\alpha,\beta}(a,u,v)
+=aI_2+uP+yvE_{\alpha,\beta}                           \qquad(\text{3.2})\]
+defines an \(A_{S'}\)-module scheme and a marked deformation of \(G\).
+\end{proposition}
+
+\begin{proof}
+Formula (3.2) is a morphism from \(A_{S'}=\operatorname{Spec}C'[a,u,v]/(yu-xv)\) to the matrix affine space \(\mathbf A_{S'}^4\). It is additive, restricts to \(aI_2\) on scalars, and sends the unit to \(I_2\).
+
+For independent radical arguments \((u,v),(u',v')\),
+\[\begin{aligned}
+(uP+yvE_{\alpha,\beta})(u'P+yv'E_{\alpha,\beta})
+&=y\bigl(uv'PE_{\alpha,\beta}+vu'E_{\alpha,\beta}P\bigr)\\
+&=-\alpha y(uv'-u'v)P\\
+&=0. 
+\end{aligned}                                                   \qquad(\text{3.3})\]
+The signs follow from
+\[P^2=0,\qquad PE_{\alpha,\beta}=-\alpha P,\qquad
+E_{\alpha,\beta}P=\alpha P,\qquad y^2=0.\]
+The last equality in (3.3) is (2.1), pulled back to \(A_{S'}^2\).
+
+This proves multiplicativity for the square-zero ring object. Evaluation therefore satisfies all module axioms. Modulo \(y\) it is (3.1), giving the marking. The underlying polynomial affine plane over \(C'\) is smooth, flat, and finitely presented.
+
+For the anticommutator PE+EP=0, the opposite mixed terms cancel only after using y(uv\ensuremath{'}\ensuremath{-}vu\ensuremath{'})=0 on the lifted square. The nine explicit matrices pass the independent F\ensuremath{_{3}} check. Q32 Proposition 4.2 goes further and proves exhaustiveness.
+\end{proof}
+
+\noindent\textit{Source.} From ``Tor independence, fibre powers, and deformations of module schemes: a counterexample to the single-copy ...''. Check in the integration: targeted proof check.
+
+\begin{lemma}[Linear maps of vector schemes are matrices]
+\label{lemma-oq1022-q25-lem-3-2}
+For any ring \(D\), a morphism of \(\mathcal O_D\)-module schemes \(\mathbf G_{a,D}^r\to\mathbf G_{a,D}^s\) is given by an \(s\times r\) matrix over \(D\).
+\end{lemma}
+
+\begin{proof}
+Write its coordinate polynomials as \(F_j(z_1,\ldots,z_r)\). Compatibility with the universal scalar \(t\) says
+\[F_j(tz_1,\ldots,tz_r)=tF_j(z_1,\ldots,z_r)\]
+in \(D[t,z_1,\ldots,z_r]\). Coefficient comparison in \(t\) eliminates every term except total degree one. This works in every characteristic and over rings with nilpotents.
+
+Use the universal scalar indeterminate \ensuremath{\lambda}: every polynomial component of a scalar-linear morphism satisfies f(\ensuremath{\lambda}x)=\ensuremath{\lambda}f(x). Coefficients of other degrees vanish over arbitrary D, even in positive characteristic.
+\end{proof}
+
+\noindent\textit{Source.} From ``Tor independence, fibre powers, and deformations of module schemes: a counterexample to the single-copy ...''. Check in the integration: targeted proof check.
+
+\begin{proposition}[Pairwise inequivalence of the nine marked lifts]
+\label{proposition-oq1022-q25-prop-3-3}
+For a quasi-coherent module \(N\) put \(V(N)=\operatorname{Spec}\operatorname{Sym}(N)\) and give \(A=\mathcal O_T\ltimes V(N)\) square-zero multiplication on the second factor. In the rank-two example \(k=\mathbf F_3\), \(R=k[x,y]\), \(C=R/(y)\), \(C\prime=R/(y^2)\), \(N=(x,y)\), and \(P\) is the two-by-two matrix with entry 1 in position (1,2) and zero elsewhere. The reduced action on columns is \(\rho(a,u,v)=aI_2+uP\), with \(yu=xv\) on the radical.
+
+The nine marked deformations in Proposition 3.1 are pairwise nonisomorphic.
+\end{proposition}
+
+\begin{proof}
+An \(A_{S'}\)-linear isomorphism is linear for the scalar subring \(\mathcal O_{S'}\hookrightarrow A_{S'}\), \(a\mapsto(a,0,0)\). By Lemma 3.2 and the marking it is uniquely
+\[F=I_2+yH,\qquad H\in\operatorname{Mat}_2(C),\]
+with inverse \(I_2-yH\).
+
+If the source has parameter \(E\) and the target parameter \(E'\), the equation \(F\rho_E=\rho_{E'}F\) gives
+\[y\bigl(u(HP-PH)+v(E-E')\bigr)=0\]
+in \(\operatorname{Mat}_2(C'[a,u,v]/(yu-xv))\). Isomorphism (2.2) identifies this with
+\[u(HP-PH)+v(E-E')=0\]
+in \(\operatorname{Mat}_2(C[a,u,v]/(xv))\). With \(u,v\) of degree one, that ring's degree-one part is
+\[C[a]u\oplus k[a]v.\]
+Hence \(HP-PH=0\) and \(E-E'=0\). Since the parameters of \(E\) are constants in \(k\), the latter equality gives \(\alpha=\alpha'\) and \(\beta=\beta'\).
+
+Reducing the marked conjugating matrix gives 1+yH. The first ideal is cartesian, so the equality separates into the C{[}a{]}u and k{[}a{]}v summands; the v coefficient forces E=E\ensuremath{'}.
+\end{proof}
+
+\noindent\textit{Source.} From ``Tor independence, fibre powers, and deformations of module schemes: a counterexample to the single-copy ...''. Check in the integration: targeted proof check.
+
+\begin{proposition}[The Lie coefficient of the rank-two example]
+\label{proposition-oq1022-q25-prop-4-1}
+For a quasi-coherent module \(N\) put \(V(N)=\operatorname{Spec}\operatorname{Sym}(N)\) and give \(A=\mathcal O_T\ltimes V(N)\) square-zero multiplication on the second factor. In the rank-two example \(k=\mathbf F_3\), \(R=k[x,y]\), \(C=R/(y)\), \(C\prime=R/(y^2)\), \(N=(x,y)\), and \(P\) is the two-by-two matrix with entry 1 in position (1,2) and zero elsewhere. The reduced action on columns is \(\rho(a,u,v)=aI_2+uP\), with \(yu=xv\) on the radical.
+
+For \(G\) of (3.1), \(M_G=W[0]\), where \(W=\mathcal O^2\) has the \(A_S\)-action \(\rho\).
+\end{proposition}
+
+\begin{proof}
+The cotangent complex of the smooth affine plane \(G/S\) is \(\Omega^1_{G/S}[0]\). Its pullback to the identity is \(\mathcal O_S^2[0]\), and the dual is the rank-two tangent module. Differentiating (3.1) at \(g=0\) gives exactly \(\rho\). The equivariant Lie complex, after restriction to \(A_S\), is thus \(W[0]\) with that action.
+
+Equivalently, the standard truncation isomorphism identifies a complex whose only cohomology is in degree zero with that cohomology module and its induced action. There is no additional cohomological term from the derived coefficient ring in this example. Finally \(I\cong\mathcal O_S\), \(c\mapsto yc\), so derived tensoring with \(\varepsilon^*I\) preserves this object. These constructions give the stated isomorphism in \(D(A_S)\).
+
+The smooth vector group has its ordinary tangent representation as equivariant Lie complex; the marked ideal yC\ensuremath{'} is free of rank one over C. The scalar coefficient can thus be left underived for this example.
+\end{proof}
+
+\noindent\textit{Source.} From ``Tor independence, fibre powers, and deformations of module schemes: a counterexample to the single-copy ...''. Check in the integration: targeted proof check.
+
+\begin{theorem}[The self-extension group of the rank-two example]
+\label{theorem-oq1022-q25-thm-4-2}
+For a quasi-coherent module \(N\) put \(V(N)=\operatorname{Spec}\operatorname{Sym}(N)\) and give \(A=\mathcal O_T\ltimes V(N)\) square-zero multiplication on the second factor. In the rank-two example \(k=\mathbf F_3\), \(R=k[x,y]\), \(C=R/(y)\), \(C\prime=R/(y^2)\), \(N=(x,y)\), and \(P\) is the two-by-two matrix with entry 1 in position (1,2) and zero elsewhere. The reduced action on columns is \(\rho(a,u,v)=aI_2+uP\), with \(yu=xv\) on the radical.
+
+In \(\operatorname{Mod}_{A_S}(\mathscr E_S)\),
+\[\operatorname{Ext}^1_{A_S}(W,W)\cong(k,+).                       \qquad(\text{4.1})\]
+\end{theorem}
+
+\begin{proof}
+Consider any exact sequence of sheaves of \(A_S\)-modules
+\[0\longrightarrow W\xrightarrow{j}E\xrightarrow{p}W
+\longrightarrow0.                                             \qquad(\text{4.2})\]
+After restriction to \(\mathcal O\) it splits, because
+\[\operatorname{Ext}^1_{\mathcal O}(W,W)
+=H^1(\mathscr E_S,\mathcal O^4)=0.\]
+Here {[}SP, Proposition 35.9.3, Tag 03DW{]} compares big-fppf and Zariski quasi-coherent cohomology, and {[}SP, Lemma 30.2.2, Tag 01XB{]} gives the vanishing on the affine scheme \(\operatorname{Spec}k[x]\). No quasi-coherence assumption on the middle sheaf \(E\) is needed: vanishing of Ext splits every such extension.
+
+Choose an \(\mathcal O\)-linear splitting, with \(j(m)=(m,0)\) and \(p(m,n)=n\). The action becomes
+\[R_\delta(a,u,v)=
+\begin{pmatrix}
+\rho(a,u,v)&\delta(a,u,v)\\
+0&\rho(a,u,v)
+\end{pmatrix}.                                                 \qquad(\text{4.3})\]
+Its off-diagonal entry is a sheaf map \(A_S\to\operatorname{Mat}_2(\mathcal O)\). The splitting gives \(\delta(a,0,0)=0\). Additivity gives \(\delta(a,u,v)=\delta(0,u,v)\). Multiplicativity with one scalar argument gives
+\[\delta(0,au,av)=a\,\delta(0,u,v).\]
+Thus \(\delta\) is an \(\mathcal O\)-linear map from the radical to the matrix vector sheaf.
+
+By Yoneda this is a scheme morphism
+\[\operatorname{Spec}C[u,v]/(xv)\longrightarrow\mathbf A_S^4.\]
+Comparison with the universal scalar, as in Lemma 3.2, places its entries in
+\[\bigl(C[u,v]/(xv)\bigr)_1=Cu\oplus kv.\]
+Consequently there are unique matrices \(D\in\operatorname{Mat}_2(C)\) and \(E_0\in\operatorname{Mat}_2(k)\) with
+\[\delta(a,u,v)=uD+vE_0.                                         \qquad(\text{4.4})\]
+This proves exhaustiveness, rather than assuming that sheaf extensions have algebraic middle objects.
+
+Multiplicativity for two radical arguments requires
+\[uu'(PD+DP)+uv'PE_0+vu'E_0P=0\]
+in the matrix ring over \(C[u,v,u',v']/(xv,xv')\). Its bidegree \((1,1)\) part is
+\[C\,uu'\oplus k\,uv'\oplus k\,vu'\oplus k\,vv'.\]
+Hence the necessary and sufficient equations are
+\[PD+DP=0,\qquad PE_0=0,\qquad E_0P=0.                           \qquad(\text{4.5})\]
+They also suffice for every ring identity in (4.3): additivity, the scalar action, and the unit are already imposed, and the only remaining product is that of two radical elements.
+
+Writing out (4.5) gives
+\[D=\begin{pmatrix}a&b\\0&-a\end{pmatrix},\quad a,b\in C,
+\qquad E_0=\beta P,\quad\beta\in k.                            \qquad(\text{4.6})\]
+Indeed, if \(D=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)\), then
+\[PD+DP=\begin{pmatrix}c&d+a\\0&c\end{pmatrix};\]
+the two analogous products with \(E_0\) give the second assertion.
+
+An equivalence of extensions inducing the identity on subobject and quotient is
+\[T_H=\begin{pmatrix}I_2&H\\0&I_2\end{pmatrix},
+\qquad H\in\operatorname{Mat}_2(C).\]
+The equation \(T_HR_\delta=R_{\delta'}T_H\) is precisely
+\[\delta'=\delta+H\rho-\rho H
+       =\delta+u(HP-PH).                                     \qquad(\text{4.7})\]
+This fixes the sign of the equivalence relation. If
+\[H_0=\begin{pmatrix}b&0\\-a&0\end{pmatrix},\]
+then \(H_0P-PH_0=D\). Choosing \(H=-H_0\) in (4.7) kills \(D\). Every equivalence preserves \(\beta\).
+
+The map assigning the surviving coefficient \(\beta\) is therefore a bijection from extension classes to \(k\). It is additive: the Baer sum, obtained by pulling back along the diagonal of the quotient and pushing out along addition of the kernels, adds the off-diagonal entries in (4.3). Thus it adds \(\beta\). This constructs and proves (4.1).
+
+A sheaf extension splits over the underlying scalar module by affine quasi-coherent acyclicity, without assuming a representable middle sheaf. Independent enumeration of all 81 matrices gives nine anticommutator solutions, all commutators, and exactly three simultaneous annihilators. Q32 Proposition 5.2 also computes degrees 0 and 2.
+\end{proof}
+
+\noindent\textit{Source.} From ``Tor independence, fibre powers, and deformations of module schemes: a counterexample to the single-copy ...''. Check in the integration: targeted proof check.
 
 \section{What was learned}
 \label{section-learned}
@@ -828,7 +3190,10 @@ the stated operations.
 Each obstruction belongs to a particular deformation problem. A period calculation sees a cohomology class, whereas a localized trace also sees the virtual multiplicity on an individual supporting component. Removing pairwise intersections of codimension at least two keeps the relevant restriction in first cohomology injective. For the complete intersection one can compute the semiregularity defect directly from its two normal summands and the Koszul resolution. For the Poisson problem the obstruction comes from two matrix identities and a nonzero socle Pfaffian. These tests retain information that would disappear in a single global cohomological pairing.
 
 \noindent
-The chapter follows the Stacks project, Grothendieck (1957–1962), ``Degrees, theta norms, and semiregularity in the 032 construction'', ``Obstructions to cycle constructions and criteria for Mumford’s exceptional classes'', ``A socle-pair obstruction and arbitrary parameter-power point defects''.
+Each of the two monomial ideals fixes a complementary pair of exponents at its maximum. Their intersection fixes all four, which explains why the same proof covers exponents one. The independent calculation for 625 four-variable power ideals, with exponents one through five, confirms all 1,875 complementary-pair intersections.
+
+\noindent
+The chapter follows the Stacks project, Grothendieck (1957–1962).
 
 \bibliography{defos-additions}
 \bibliographystyle{amsalpha}

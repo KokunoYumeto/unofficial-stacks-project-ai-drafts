@@ -1,8 +1,8 @@
 % AI-written extension chapter of the AI-integrated Stacks edition, assembled by script
-% (stacks_format_library/extensions_cut/integrate_cut.py, main 84594201, Claude Opus 5.5 at effort max, 5 December 2026)
-% from the integration pass INTEGRATE_STACKS_ALGEBRAIC_GEOMETRY of GPT-6 Astra (OpenAI), ChatGPT Pro mode, over all the
-% additions of this edition (4-5 December 2026). Original text and proofs: CC0-1.0. The Stacks project's own text is
-% neither modified nor copied here. Provenance, literature and checks: RECORDS.jsonl beside this file.
+% (stacks_format_library/extensions_cut/integrate_cut_all.py, Claude Opus 5.5 at effort max, 7 December 2026)
+% from the integration INTEGRATE_STACKS_ALGEBRAIC_GEOMETRY_ALL of GPT-6 Astra (OpenAI), ChatGPT Pro mode
+% (5-7 December 2026). Original text and proofs: CC0-1.0. The Stacks project's own text is neither modified nor
+% copied here. Provenance, literature and checks: RECORDS.jsonl beside this file.
 
 \input{preamble}
 
@@ -21,10 +21,13 @@
 \label{section-introduction}
 
 \noindent
-This chapter is a suggested addition beside Chapter~\ref{spaces-divisors-section-phantom}. It holds 1 results of this project's AI research runs. An integration pass by GPT-6 Astra (OpenAI), ChatGPT Pro mode, read all the additions of this edition on 4--5 December 2026: it merged repeats, placed each result beside the section of the Stacks project it extends, wrote its statement in the Stacks project's conventions, credited each result that the literature states to the earliest work it found, at the place, and completed proofs that had gaps. After each result: where it is from, its relation to the Stacks project, and the check the pass made. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
+This chapter is a suggested addition beside Chapter~\ref{spaces-divisors-section-phantom}. It holds 1 results of this project's AI research runs. An integration by GPT-6 Astra (OpenAI), ChatGPT Pro mode, read all of this project's algebraic geometry on 5--7 December 2026: the results library, the index of results, the Grothendieck-series and tome runs and this edition's additions. It merged repeats, placed each result beside the section of the Stacks project it extends, wrote its statement in the Stacks project's conventions, credited each result that the literature states to the earliest work it found, at the place, and completed proofs that had gaps; the gaps it could not close are marked as open points. After each result: where it is from, its relation to the Stacks project, and the check the integration made. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
 
 \noindent
-A family of torsion-free rank-one sheaves on smooth integral surfaces has a line bundle as its determinant and a zero-dimensional defect. In Lemma~\ref{lemma-lem-relative-surface-rank-one-defect} the sheaf embeds fibrewise in that line bundle and the quotient is its restriction to a closed subspace flat over the base. For a proper family the defect is finite locally free. This is ``Picard schemes, very ample surfaces and metabelian local groups [0.3em]After Grothendieck, Raynaud and Suzuki'', Lemma 4.3, pp. 16–17, with the fibrewise flatness criterion of Grothendieck and Dieudonné (1966), IV.11.3.8.
+A rank-one torsion-free sheaf on a smooth surface can differ from its determinant only at closed points. In a family, Lemma~\ref{lemma-lem-relative-surface-rank-one-defect} constructs a single inclusion into an invertible sheaf over the total algebraic space. Its quotient is the restriction of that line bundle to a closed subspace flat over the base, with zero-dimensional fibres. Properness of the surface family makes this subspace finite locally free by the Stacks project, Tag 0A4X. The determinant is formed on étale charts by the length-two resolutions of the derived categories chapter.
+
+\noindent
+A coherent sheaf flat over the base and torsion-free of rank one on every geometric fibre of a smooth family of integral surfaces has a determinant line. The comparison into its determinant has a quotient supported on a flat family of zero-dimensional defects. Formation on fibres requires the fibrewise flatness criterion (EGA IV\ensuremath{_{3}}, 11.3.8). If the family of surfaces is proper, the defect is finite locally free over the base.
 
 \section{Effective Cartier divisors and invertible sheaves}
 \label{section-beside-0cpg}
@@ -110,19 +113,22 @@ Tensoring the inclusion by \(\mathcal D^{-1}\) gives an ideal
 \(\mathcal C=\mathcal D\otimes\mathcal O_Z\), so \(Z\) is flat over \(S\).
 Its fibres are supported in \(Y_s\setminus U_s\), which has dimension
 zero. If \(Y/S\) is proper, \(Z/S\) is proper and quasi-finite, hence
-finite {[}lit:Stacks, Tag 0A4X{]}. It is then finite locally free. {[}lit:PolishAlgebraicGeometryPaper02Archive, Lemma 4.3, pp. 16--17, modifications.tex:78.{]}
+finite {[}lit:Stacks, Tag 0A4X{]}. It is then finite locally free.
 \end{proof}
 
-\noindent\textit{Source.} From ``Picard schemes, very ample surfaces and metabelian local groups [0.3em]After Grothendieck, Raynaud and Suzuki'', Lemma 4.3, pp. 16–17, modifications.tex:78. Check in the integration pass: targeted proof check.
+\noindent\textit{Source.} From ``Picard schemes, very ample surfaces and metabelian local groups [0.3em]After Grothendieck, Raynaud and Suzuki''. Check in the integration: targeted proof check.
 
 \section{What was learned}
 \label{section-learned}
 
 \noindent
-The determinant is available because the sheaf has a bounded locally free resolution. Depth two on a relative surface extends its comparison map across the finite defect. Base flatness and fibrewise injectivity then give flatness of the quotient. Merely taking double duals separately on the fibres would leave the necessary base-change comparison unproved.
+A determinant identified on the rank-one free locus must descend across overlaps before it defines a relative defect. Fibrewise regular sequences lift by Grothendieck and Dieudonné (1966), 11.3.8. Depth two uniquely extends identifications of line bundles over the complement by the Stacks project, Tag 0E9I, while depth one suffices to inject the original sheaf. Fibrewise torsion-freeness gives injectivity after specialization. The local flatness criterion, Tag 00MK, now applies to the cokernel and produces the family of defects.
 
 \noindent
-The chapter follows the Stacks project, ``Picard schemes, very ample surfaces and metabelian local groups [0.3em]After Grothendieck, Raynaud and Suzuki'', Grothendieck and Dieudonné (1966).
+The ideal (x,y) on a smooth affine plane is the fibre model. Its determinant is trivial and its quotient in the structure sheaf is the length-one skyscraper at the origin. Taking double duals separately on fibres recovers this line on each surface but gives no comparison across the base. The flat quotient supplies exactly that comparison.
+
+\noindent
+The chapter follows the Stacks project, Grothendieck and Dieudonné (1966).
 
 \bibliography{spaces-divisors-additions}
 \bibliographystyle{amsalpha}

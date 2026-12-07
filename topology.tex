@@ -2065,10 +2065,7 @@ $X = U_i \cup \bigcup U_{i_{j, l}}$, a contradiction.
 
 \begin{definition}
 \label{definition-paracompact}
-A topological space $X$ is called {\it paracompact} if it is Hausdorff
-and every open covering of $X$ has a locally finite open refinement.
-Here locally finite has the meaning of
-Definition \ref{definition-locally-finite}.
+A space $X$ is paracompact if it is Hausdorff and every open covering admits a locally finite open refinement. Here locally finite means that each point has a neighbourhood meeting only finitely many members of the refining family.
 \end{definition}
 
 \begin{lemma}
@@ -2088,51 +2085,7 @@ for every $j \in J$.
 \end{lemma}
 
 \begin{proof}
-We first make two elementary observations about locally finite families.
-If $\{E_j\}$ is locally finite, then $\{\overline{E_j}\}$ is locally
-finite: an open set meeting $\overline{E_j}$ also meets $E_j$. Moreover,
-the union of any subfamily of the closed sets $\overline{E_j}$ is closed.
-Indeed, near a point only finitely many of them have to be avoided.
-
-We next show that if $x \in U \subset X$ with $U$ open, then there is an
-open $V$ such that
-$$
-x \in V \subset \overline{V} \subset U.
-$$
-For every $y \in X \setminus U$, choose disjoint open neighbourhoods
-$A_y$ of $x$ and $B_y$ of $y$. Choose a locally finite refinement
-$X = \bigcup_{j \in J} E_j$ of the open covering consisting of $U$ and
-the opens $B_y$. Let $J' \subset J$ be the set of $j$ such that
-$E_j \cap (X \setminus U)$ is nonempty. Such an $E_j$ is contained in
-some $B_y$, and hence $x \notin \overline{E_j}$. Thus
-$$
-Z = \bigcup_{j \in J'} \overline{E_j}
-$$
-is closed and does not contain $x$. Set $V = X \setminus Z$. Every point
-of $X \setminus U$ has an open neighbourhood $E_j$ contained in $Z$, so
-no such point belongs to $\overline{V}$. This proves the claim.
-
-Choose a locally finite refinement $X = \bigcup_{j \in J} V_j$ of the
-given covering and a map $\alpha : J \to I$ such that
-$V_j \subset U_{\alpha(j)}$. For every $x \in X$, choose $j(x) \in J$
-with $x \in V_{j(x)}$. By the preceding claim there is an open $A_x$
-such that
-$$
-x \in A_x \subset \overline{A_x} \subset V_{j(x)}.
-$$
-Choose a locally finite open refinement $X = \bigcup_{k \in K} B_k$
-of the covering $\{A_x\}_{x \in X}$ and choose $x(k)$ such that
-$B_k \subset A_{x(k)}$. For $j \in J$, set
-$$
-W_j = \bigcup_{j(x(k)) = j} B_k.
-$$
-The family $\{W_j\}$ is a locally finite open covering. By the elementary
-observations at the start of the proof,
-$$
-\overline{W_j} \subset
-\bigcup_{j(x(k)) = j} \overline{B_k} \subset V_j.
-$$
-This finishes the proof.
+Use paracompactness to refine by a locally finite open covering $(V_j)$ and choose $\alpha(j)$ with $V_j\subset U_{\alpha(j)}$. It is point finite. Dieudonné proves that Hausdorff paracompact spaces are normal (\S{}1, Theorem 2) and that a point-finite covering of a normal space has a closed shrinking $(F_j)$ (\S{}2, Theorem 6 and corollary, pp. 70–71). Separate each closed $F_j$ from $X\setminus V_j$ by disjoint open neighbourhoods. The neighbourhood $W_j$ of $F_j$ then has closure contained in $V_j$. The $F_j$ cover $X$, so the $W_j$ cover it. Serre uses exactly this open shrinking in FAC I, \S{}3, no. 25, proof of Lemma 2.
 \end{proof}
 
 \begin{lemma}
@@ -2156,7 +2109,7 @@ $T_{\gamma(x_0) \ldots \gamma(x_p), k}$.
 \end{lemma}
 
 \begin{proof}
-By Lemma \ref{lemma-paracompact-shrinking}, there exist a locally finite
+By the shrinking lemma, there exist a locally finite
 open covering $X = \bigcup_{j \in J} V_j$, a map $\alpha : J \to I$,
 and an open covering $X = \bigcup_{j \in J} W_j$ such that
 $$
@@ -2188,6 +2141,8 @@ $N_{x_a} \subset W_{\tau(x_a)}$. By (2),
 $N_{x_0} \subset V_{\tau(x_a)}$. Hence (3), applied at $x_0$, shows that
 $N_{x_0}$, and therefore the displayed intersection, is contained in
 some $T_{\gamma(x_0) \ldots \gamma(x_p), k}$.
+
+For comparison with the literature, this assertion is equivalent to Hirzebruch's zero-sheaf presheaf lemma (2.9.2). Indeed an arbitrary presheaf cochain whose associated sheaf is zero is locally zero on each of its ordered intersections. Taking the prescribed covers to be covers on which its entries vanish gives that lemma. Conversely, for each ordered tuple $a$ let $O_a$ denote its original intersection. Define a presheaf $P_a(B)$ to be $\mathbb Z$ when $\emptyset\ne B\subseteq O_a$ is contained in no prescribed member for $a$, and zero otherwise. Restrictions between nonzero groups are identities, and all other restrictions are zero. This is a presheaf because a restriction that becomes contained in a prescribed open stays so under further restriction. Its stalks vanish. The pointwise direct sum of all these presheaves has zero associated sheaf as well, since each section has finite support. Form a degree-$p$ cochain whose entry on $O_a$ is its distinguished generator in the $a$-summand, or zero when $O_a$ is already contained in a member or is empty. The zero-sheaf lemma gives a refinement killing all entries. On every nonempty refined intersection the restricted generator vanishes exactly when that intersection lies in a prescribed member. One may index a refinement by points by picking one member containing each point. This verifies equivalence for repeated indices and for independently prescribed covers of all permutations of the same intersection.
 \end{proof}
 
 

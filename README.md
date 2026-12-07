@@ -63,11 +63,13 @@ A pass now takes every result of our algebraic-geometry work into the format of 
 
 ## Tags of the additions (since 1 December 2026)
 
-The additions of this edition have permanent tags of their own, such as Tag AS 0001: 6558 of them, in [tags/AS](tags/AS),
-each with its address in the [reader of the Stacks project](https://kokunoyumeto.github.io/stacks-reader/) under Suggestions (AI)
-([Tag AS 0001](https://kokunoyumeto.github.io/stacks-reader/en/suggestions/as/0001/)). They are not tags of the Stacks project.
-Every result of the additions chapters ([extensions/ADDITIONS.md](extensions/ADDITIONS.md)) has one; the integration of
-5 December 2026 kept them all and gave the new sections theirs ([extensions/INTEGRATION.md](extensions/INTEGRATION.md)).
+The additions of this edition have permanent tags of their own, such as Tag AS 0001: 15,743 of them, in [tags/AS](tags/AS),
+each with its place on this edition's [website](https://kokunoyumeto.github.io/unofficial-stacks-project-ai-drafts/); those given by 5 December 2026 also have an address in the
+[reader of the Stacks project](https://kokunoyumeto.github.io/stacks-reader/) under Suggestions (AI) ([Tag AS 0001](https://kokunoyumeto.github.io/stacks-reader/en/suggestions/as/0001/)).
+They are not tags of the Stacks project. Every result of the additions chapters ([extensions/ADDITIONS.md](extensions/ADDITIONS.md))
+has one; the integrations of 5 and 7 December 2026 kept every tag already given, with its result, and gave the new results and
+sections theirs ([extensions/INTEGRATION.md](extensions/INTEGRATION.md)); a tag whose section is gone is set apart in
+[tags/AS-removed](tags/AS-removed) and never reused.
 The codes `0HB4` to `0HLR`, which this edition had given after the Stacks project's last tag, are withdrawn as names, because
 the Stacks project will give them to labels of its own; [tags/README.md](tags/README.md) says what takes their place.
 

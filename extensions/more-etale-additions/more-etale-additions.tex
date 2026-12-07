@@ -1,0 +1,156 @@
+% AI-written extension chapter of the AI-integrated Stacks edition, assembled by script
+% (stacks_format_library/extensions_cut/integrate_cut_all.py, Claude Opus 5.5 at effort max, 7 December 2026)
+% from the integration INTEGRATE_STACKS_ALGEBRAIC_GEOMETRY_ALL of GPT-6 Astra (OpenAI), ChatGPT Pro mode
+% (5-7 December 2026). Original text and proofs: CC0-1.0. The Stacks project's own text is neither modified nor
+% copied here. Provenance, literature and checks: RECORDS.jsonl beside this file.
+
+\input{preamble}
+
+\begin{document}
+
+\title{Additions to More \'Etale Cohomology}
+
+\maketitle
+
+\phantomsection
+\label{section-phantom}
+
+\tableofcontents
+
+\section{Introduction}
+\label{section-introduction}
+
+\noindent
+This chapter is a suggested addition beside Chapter~\ref{more-etale-section-phantom}. It holds 3 results of this project's AI research runs. An integration by GPT-6 Astra (OpenAI), ChatGPT Pro mode, read all of this project's algebraic geometry on 5--7 December 2026: the results library, the index of results, the Grothendieck-series and tome runs and this edition's additions. It merged repeats, placed each result beside the section of the Stacks project it extends, wrote its statement in the Stacks project's conventions, credited each result that the literature states to the earliest work it found, at the place, and completed proofs that had gaps; the gaps it could not close are marked as open points. After each result: where it is from, its relation to the Stacks project, and the check the integration made. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
+
+\noindent
+A compact-support trace can recover an arithmetic dual or an entire Frobenius module. The constructions use different boundaries. For an open arithmetic curve U = Spec \ensuremath{\mathcal{O}}\_{K,S}, the compact complex is the fibre of global-to-local restriction, including the Tate complex at each real place. For a separated finite-type map of schemes, one can compute the proper-support direct image by extension by zero to a compactification followed by proper direct image (the Stacks project, Tags 0F4W and 0GJY).
+
+\noindent
+The finite-boundary hypothesis matters in Artin–Verdier duality. For a finite set S containing the archimedean places and a finite constructible sheaf F, evaluation followed by the degree-three arithmetic trace pairs Ext\ensuremath{^{i}}(F,\ensuremath{\mathbb{G}}\ensuremath{_{m}}) perfectly with the modified compact group in degree 3\ensuremath{-}i. This is Milne (2006), II, Theorem 3.1(b), recorded in Theorem~\ref{theorem-hexagon-series-w-camp-artin-verdier-middle}. Finite-field duality treats sheaves supported at closed points, and localization and norms reduce the calculation to class field theory. If F is locally constant and killed by an invertible m, the Kummer sequence identifies the dual coefficient as Hom(F,\ensuremath{\mu}\ensuremath{_{m}}). Taking every place in S instead gives U = Spec \ensuremath{\mathbf{Q}}. In degree one the constant sheaf \ensuremath{\mathbf{Z}}/2 yields \ensuremath{\mathbf{Q}}\ensuremath{\times}/(\ensuremath{\mathbf{Q}}\ensuremath{\times})\ensuremath{^{2}}, with independent classes at all rational primes. This is the counterexample in Theorem~\ref{theorem-hexagon-series-w-camp-artin-verdier-middle}.
+
+\noindent
+Over a finite field of odd characteristic, the Artin–Schreier sheaf attached to \ensuremath{\psi}(x\ensuremath{^{2}}) has a single compactly supported cohomology line G\ensuremath{\psi}, in degree one. Tensor it with an arbitrary finite Weil module C and the dual of that line, then shift by one. Compact cohomology of the resulting perverse sheaf J\ensuremath{\psi}(C) recovers C functorially, including its Frobenius action. The stalk traces divide Tr(F\ensuremath{^{n}}|C) by a Gauss factor of modulus q\ensuremath{^{n}}ᐟ\ensuremath{^{2}}. A bound for these traces controls the largest coefficient modulus, and the companion bound for the reciprocal twisted dual controls the smallest. For algebraic eigenvalues and one common weight w across all embeddings, the two sharp bounds characterize purity of weight w. On the quadratic hypersurface \ensuremath{\Sigma} x\ensuremath{_{i}}x\ensuremath{_{i+1}} = 0, the external-power formula requires even length k \ensuremath{\geq} 2 with p not dividing k+1, or (p,k) = (3,2). Theorem~\ref{theorem-ser-alpoge-ii-l-functions-papers-thm-deligne-realization} gives the criterion and the geometric restriction. The twisted convolution and its normalization are proved in Theorem~\ref{trace-additions-theorem-ser-alpoge-ii-l-functions-papers-thm-deligne-convolution}.
+
+\noindent
+The addition map has affine-line fibres with compact trace E(\ensuremath{-}1)[\ensuremath{-}2]. Transport its convolution through the Gaussian twist: the identity (x+y)\ensuremath{^{2}}\ensuremath{-}x\ensuremath{^{2}}\ensuremath{-}y\ensuremath{^{2}} = 2xy gives the kernel and the affine trace cancels its normalization. On the image of J\ensuremath{\psi} this recovers C\ensuremath{\otimes}D, and iterating the affine trace supplies the associative comparisons. Theorem~\ref{theorem-ser-alpoge-ii-l-functions-papers-main-deligne-e} identifies the image unit and the map to it from the ambient unit. Its transported symmetry is the ordinary flip of coefficient modules; the two shifts by one contribute a minus sign if one interchanges the kernel inputs directly.
+
+\noindent
+Compact support enters duality both on schemes over finite fields and on arithmetic curves. In the latter case let U be the ring of S-integers of a number field, with all archimedean places in S. For a finite constructible sheaf F, the pairing uses Ext\ensuremath{^{i}}(F,\ensuremath{\mathbb{G}}\ensuremath{_{m}}) and compactly supported cohomology in degree 3\ensuremath{-}i, with Tate modification at the real places. Milne, Arithmetic Duality Theorems, II, Theorem 3.1(b), gives the comparison. Replacing the Ext group by cohomology of a sheaf dual requires the extra local constancy and invertibility hypotheses.
+
+\section{Sections with compact support}
+\label{section-beside-0f4w}
+
+\noindent
+This section stands beside Section~\ref{more-etale-section-compact-support} of the Stacks project.
+
+\begin{theorem}[Artin–Verdier duality for finite constructible sheaves on an arithmetic curve]
+\label{theorem-hexagon-series-w-camp-artin-verdier-middle}
+Let K be a number field, S a finite set of places containing every archimedean place, and U=Spec \ensuremath{\mathcal{O}}\_{K,S}. A finite constructible étale sheaf F gives perfect pairings of finite groups Ext\ensuremath{^{i}}\_U(F,\ensuremath{\mathbb{G}}\ensuremath{_{m}}) \ensuremath{\times} Ĥ\_c\^{}{3\ensuremath{-}i}(U,F)\ensuremath{\to}\ensuremath{\mathbf{Q}}/\ensuremath{\mathbf{Z}}, with Tate modification at the real places. If F is locally constant and killed by an integer m invertible on U, the Ext group is H\ensuremath{^{i}}(U,Hom(F,\ensuremath{\mu}\ensuremath{_{m}})).
+\end{theorem}
+
+\begin{proof}
+The finite-S hypothesis makes U a nonempty open of Spec \ensuremath{\mathcal{O}}\_K. Apply classical Artin--Verdier duality with its evaluation and arithmetic trace. Its dévissage uses finite-field duality at closed points to shrink U, finite normalization and the norm to reduce to constant cyclic coefficients, then class field theory. At a real boundary component the local term is the complete Tate complex. For a locally constant coefficient of exponent m, étale locally resolve its cyclic summands by multiplication by their respective orders; the invertible-order Kummer sequences show that the derived internal Hom into \ensuremath{\mathbb{G}}\ensuremath{_{m}} is Hom(F,\ensuremath{\mu}\ensuremath{_{m}}) in degree zero.
+\end{proof}
+
+\noindent\textit{Corrected} (integration, December 2026). As first written, the statement was false. Checked the correct finite-open theorem against Milne II.3.1(b) and produced an explicit infinite-S counterexample by Kummer theory. The finite-S statement, including the treatment at real places, remains valid. The corrected statement is the statement above.
+
+\noindent\textit{Source.} Stated in James S. Milne, \emph{Arithmetic Duality Theorems} (2006), II, Theorem 3.1(b) and proof \S{}\S{}3.5–3.16, pp. 176–188, finite constructible sheaves on a nonempty open of the ring of integers. From ``Notes from the Camp''. Check in the integration: targeted proof check.
+
+\section{Compactly supported cohomology}
+\label{section-beside-0gjy}
+
+\noindent
+This section stands beside Section~\ref{more-etale-section-compactly-supported-cohomology} of the Stacks project.
+
+\begin{theorem}[Gaussian realization, exact thresholds, and reciprocal purity]
+\label{theorem-ser-alpoge-ii-l-functions-papers-thm-deligne-realization}
+Let \(q\) be odd, let \(\ell\ne\operatorname{char}\mathbf F_q\), and use a finite coefficient extension \(E/\mathbb Q_\ell\) containing the values of a nontrivial additive character \(\psi:\mathbf F_q\to E^\times\), extending scalars when needed. Put \(\psi_n=\psi\circ\operatorname{Tr}_{\mathbf F_{q^n}/\mathbf F_q}\), let \(\mathcal L_\psi(f)\) denote the Artin--Schreier local system with trace \(\psi_n(f)\), and let \(\chi_q\) be the quadratic character, extended by zero at zero. Write \(\mathcal A_\psi=\mathcal L_\psi(x^2)\) and \(G_\psi=H_c^1(\mathbf A^1,\mathcal A_\psi)\); geometric Frobenius acts on this line by \(\gamma\), and \(E(-1)\) has eigenvalue \(q\). A finite Weil module \(C\) is a finite-dimensional coefficient space over a finite extension of \(\mathbb Q_\ell\) with an invertible linear Frobenius, without a semisimplicity requirement. An underline denotes geometric constant pullback with that Weil structure, and \([j]\) is cohomological shift. Put \(J_\psi(C)=\mathcal A_\psi\otimes\underline{C\otimes G_\psi^\vee}[1]\) and \(K(C)=\underline C(1)[2]\). Let \(A_j(h)\) be the \(j\)-by-\(j\) matrix with diagonal entries \(1\), adjacent off-diagonal entries \(h/2\), and other entries zero, and set \(D_j(h)=\det A_j(h)\), \(D_0=D_1=1\). Thus \(D_j=D_{j-1}-(h^2/4)D_{j-2}\). For even \(k=2m\), set \(a_k=(-1)^m/4^m\), and call \(k\) good when \(p\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax  k+1\) or \((p,k)=(3,2)\), where \(p\) is the odd characteristic. Put \(P_k(\mathbf x)=\sum_{i=1}^{k-1}x_ix_{i+1}\) and \(H_k=\{P_k=0\}\subset\mathbf A^k\), including its vertex. For a good even \(k\), let \(C_k\) be the smooth projective curve with affine equation \(z^2=D_k(h)\), let \(Z_k=\{D_k=0\}\), let \(\varepsilon_{a_k}\) be the quadratic Weil line with eigenvalue \(\chi_q(a_k)\), and set \(V_k=H^0(Z_k,\mathcal L_\chi(D_{k-1}))\), equivalently the anti-invariant part of the finite etale double cover \(z^2=D_{k-1}(h)\) of \(Z_k\). Define \(B_k=G_\psi^{\otimes k}\otimes(H^1(C_k)\oplus\varepsilon_{a_k})\oplus G_\psi^{\otimes(k-1)}(-1)\otimes V_k\). Put \(Q=q^n\), and interpret root moduli after the chosen coefficient embedding; the external product on \(H_k\) includes its possibly singular vertex. For a Weil module \(C\), define
+\[J_\psi(C)=\mathcal L_\psi(x^2)\otimes
+                  \underline{C\otimes G_\psi^\vee}[1].\]
+This is an exact fully faithful functor to perverse Weil sheaves, and
+\(R\Gamma_c(\mathbf A^1,J_\psi(C))\simeq C\) naturally.
+For every good even length, its external-product restriction to \(H_k\)
+has compact cohomology only in degree \(-1\), and
+\begin{equation}
+ Q\sum_{\mathbf x\in H_k(\mathbf F_Q)}
+                   \prod_i t_{C,n}(x_i)
+ =-\operatorname{Tr}\left(F^n\mid
+ C^{\otimes k}\otimes G_\psi^{\vee\otimes k}\otimes B_k\right),
+\end{equation}
+where
+\begin{equation}
+ t_{C,n}(x)=-\gamma^{-n}\operatorname{Tr}(F^n\mid C)\psi_n(x^2).
+\end{equation}
+If \(C\ne0\), fix an embedding and put
+\[b_{\max}=2\log_q\max_\alpha|\alpha|,\qquad
+ b_{\min}=2\log_q\min_\alpha|\alpha|.\]
+There exists a constant \(A\), independent of \(n,x\), with
+\begin{equation}
+ |t_{C,n}(x)|\le A q^{na/2}\quad(n\ge1)
+ \quad\Longleftrightarrow\quad a\ge b_{\max}-1.
+\end{equation}
+The reciprocal realization \(J_{\psi^{-1}}(C^\vee(-1))\) has threshold
+\(1-b_{\min}\).
+Consequently the two bounds with exponents \(w-1\) and \(1-w\)
+hold under every embedding if and only if \(C\) is pure of weight \(w\)
+under every embedding, provided the characteristic roots of \(C\)
+are algebraic; the same specified \(w\) must work for all embeddings.
+For the usual integral-weight purity category take \(w\in\mathbf Z\).
+This assertion allows arithmetic Jordan blocks.
+\end{theorem}
+
+\begin{proof}
+The rank-one Gaussian tensor twist and shift {[}1{]} take lisse pullbacks on the smooth connected line to perverse objects exactly. After canceling the common twist and shift, geometric morphisms between constant sheaves are linear maps; Weil equivariance is commutation with F. Projection formula and R\ensuremath{\Gamma}c(A\ensuremath{\psi})=G\ensuremath{\psi}{[}\ensuremath{-}1{]} identify R\ensuremath{\Gamma}c(J\ensuremath{\psi}(C)) naturally with C. A shift by one contributes the minus sign in its stalk trace. In the good even pencil calculation 18.17 the restricted Gaussian product is in degree k\ensuremath{-}1, which becomes \ensuremath{-}1 after the external shift {[}k{]}; tensor the pencil trace identity with the constant coefficient C\^{}{\ensuremath{\otimes}k}\ensuremath{\otimes}(G\ensuremath{\psi}\ensuremath{\vee})\^{}{\ensuremath{\otimes}k} to obtain the displayed trace, with the factor Q. Since \textbar \ensuremath{\gamma}\textbar=\ensuremath{\surd}q and \textbar \ensuremath{\psi}\_n\textbar=1, the pointwise magnitude is q\^{}(\ensuremath{-}n/2)\textbar Tr(F\ensuremath{^{n}}\textbar C)\textbar. The exponential rate of the latter trace is max\textbar \ensuremath{\alpha}\textbar{} by the finite radius formula with positive multiplicities after grouping; it is bounded above by dim(C)(max\textbar \ensuremath{\alpha}\textbar)\^{}n. This gives the threshold including its endpoint, with no semisimplicity assumption. Applying it to the roots q/\ensuremath{\alpha} gives the reciprocal threshold. The two bounds impose bmax\ensuremath{\leq}w\ensuremath{\leq}bmin, hence equality of every modulus, embedding by embedding; the converse follows from the endpoint bound.
+\end{proof}
+
+\noindent\textit{Source.} From ``Deligne’s Frobenius bound after Alpöge: signed traces, invariant sections and Gaussian realization''. Check in the integration: targeted proof check.
+
+\begin{theorem}[Gaussian symmetric tensor category and three duals]
+\label{theorem-ser-alpoge-ii-l-functions-papers-main-deligne-e}
+Let \(q\) be odd, let \(\ell\ne\operatorname{char}\mathbf F_q\), and use a finite coefficient extension \(E/\mathbb Q_\ell\) containing the values of a nontrivial additive character \(\psi:\mathbf F_q\to E^\times\), extending scalars when needed. Put \(\psi_n=\psi\circ\operatorname{Tr}_{\mathbf F_{q^n}/\mathbf F_q}\), let \(\mathcal L_\psi(f)\) denote the Artin--Schreier local system with trace \(\psi_n(f)\), and let \(\chi_q\) be the quadratic character, extended by zero at zero. Write \(\mathcal A_\psi=\mathcal L_\psi(x^2)\) and \(G_\psi=H_c^1(\mathbf A^1,\mathcal A_\psi)\); geometric Frobenius acts on this line by \(\gamma\), and \(E(-1)\) has eigenvalue \(q\). A finite Weil module \(C\) is a finite-dimensional coefficient space over a finite extension of \(\mathbb Q_\ell\) with an invertible linear Frobenius, without a semisimplicity requirement. An underline denotes geometric constant pullback with that Weil structure, and \([j]\) is cohomological shift. Put \(J_\psi(C)=\mathcal A_\psi\otimes\underline{C\otimes G_\psi^\vee}[1]\) and \(K(C)=\underline C(1)[2]\). On constructible Weil complexes on \(\mathbf A^1\), write
+\[\Phi(A)=\underline{G_\psi(1)}[1]\otimes L_\psi^\vee\otimes A,
+ \qquad
+ A*B=Rm_!(A\boxtimes B),\qquad m(x,y)=x+y.\]
+Transport the usual convolution associator and derived symmetry through the autoequivalence \(\Phi\). The resulting product is
+\[A\star_\psi B=
+ \underline{G_\psi(1)}[1]\otimes
+ Rm_!\left(A\boxtimes B\otimes\mathcal L_\psi(2xy)\right).\]
+On the full image of \(J_\psi\) this gives natural coherent comparisons
+\[J_\psi(C)\star_\psi J_\psi(C')
+       \simeq J_\psi(C\otimes C'),\]
+making \(J_\psi\) an exact fully faithful symmetric strong monoidal equivalence from finite Weil modules onto that image. Its image unit is \(e_\psi=J_\psi(\overline{\mathbf Q}_\ell)\). Write \(\delta_0\) for the skyscraper sheaf with coefficient \(\overline{\mathbf Q}_\ell\) at the origin. The ambient unit is
+\[u_\psi=\delta_0\otimes
+        \underline{G_\psi^\vee(-1)}[-1].\]
+There is a natural map \(u_\psi\to e_\psi\) whose convolution on either side with every image object is an isomorphism. The transported symmetry on image objects is the coefficient flip; the naive derived interchange of the two inputs in the displayed kernel formula is its negative.
+
+The three dual constructions are
+\[J_\psi(C)^{\vee_\star}=J_\psi(C^\vee),\qquad
+ \mathbb D J_\psi(C)\simeq J_{\psi^{-1}}(C^\vee),\qquad
+ J_{\psi^{-1}}(C^\vee(-1))
+       \simeq \mathbb D J_\psi(C)(-1).\]
+Compact cohomology is inverse and strong monoidal on this image. This product is exact and perverse on the image; no global \(t\)-exactness is asserted. For algebraic coefficients pure of integral weight \(w\), \(J_\psi(C)\) is perverse pure of weight \(w\). The pointwise bounds with exponents \(w-1\) for \(J_\psi(C)\) and \(1-w\) for \(J_{\psi^{-1}}(C^\vee(-1))\) hold exactly when all coefficient roots have modulus \(q^{w/2}\) for the chosen embedding; under all embeddings the roots must be algebraic and the same specified \(w\) must apply.
+\end{theorem}
+
+\begin{proof}
+The Gaussian line A\ensuremath{\psi} is the L\ensuremath{\psi} used in \ensuremath{\Phi}. Tensoring by the invertible line and shift defining \ensuremath{\Phi} takes J\ensuremath{\psi}(C) to K(C). Addition m has affine-line fibres; the trace gives Rm!E=E(\ensuremath{-}1){[}\ensuremath{-}2{]} and K(C)*K(D)=K(C\ensuremath{\otimes}D). For r inputs this is the canonical compact trace of affine (r\ensuremath{-}1)-space, independent of the order of integration and invariant under permutations. Transport through \ensuremath{\Phi} gives the kernel since (x+y)\ensuremath{^{2}}\ensuremath{-}x\ensuremath{^{2}}\ensuremath{-}y\ensuremath{^{2}}=2xy. Purity at zero gives \ensuremath{\delta}\ensuremath{_{0}}\ensuremath{\to}E(1){[}2{]}; after convolution with K(C) this is the identity by the degree-one point trace. Inverting \ensuremath{\Phi} gives the two stated units and their comparison. Direct interchange of two shifts {[}1{]} contributes a minus sign; the fibre involution acts trivially on top compact cohomology. The transported flip has no sign. By 18.30 compact cohomology inverts J, which is exact and fully faithful. Under the equivalence the internal dual is J\ensuremath{\psi}(C\ensuremath{\vee}); Verdier dual on the smooth line sends A\ensuremath{\psi} to its inverse with dualizing twist and shift, and the Gaussian pairing G\ensuremath{\psi}\ensuremath{\otimes}G\ensuremath{\psi}\ensuremath{^{-1}}=E(\ensuremath{-}1) gives the two displayed formulas (18.14). The Gaussian stalk normalization subtracts one from the coefficient weight, and the perverse shift restores it. The direct and reciprocal trace thresholds from 18.30 force bmax\ensuremath{\leq}w\ensuremath{\leq}bmin, including the required all-embeddings formulation.
+\end{proof}
+
+\noindent\textit{Source.} From ``Deligne’s Frobenius bound after Alpöge: signed traces, invariant sections and Gaussian realization''. Check in the integration: targeted proof check.
+
+\section{What was learned}
+\label{section-learned}
+
+\noindent
+At a real arithmetic place the complete Tate complex contributes at the prime two. Keeping this contribution and the finite set of omitted places is what allows the arithmetic trace to give a perfect pairing of finite groups. On the geometric affine line the normalization cancels a particular compact cohomology line. The resulting functor recovers Jordan blocks in a Weil module, although traces of powers and the purity bounds only recover eigenvalue moduli. In the tensor calculation one must also distinguish the image unit from the shifted skyscraper that serves as ambient unit. Their comparison uses the degree-one point class and becomes invertible after convolution with an image object.
+
+\noindent
+Support changes the degree in even elementary examples. Over an algebraically closed field, for coefficients \ensuremath{\mathbf{Q}}\ensuremath{\ell} with \ensuremath{\ell} invertible, the affine line has its compactly supported contribution in degree two, with Tate twist \ensuremath{-}1; ordinary degree zero has the constant sections. The localization sequence for a point removed from the projective line accounts for both facts.
+
+\noindent
+The chapter follows the Stacks project, Milne (2006).
+
+\bibliography{more-etale-additions}
+\bibliographystyle{amsalpha}
+
+\end{document}

@@ -1,0 +1,94 @@
+% AI-written extension chapter of the AI-integrated Stacks edition, assembled by script
+% (stacks_format_library/extensions_cut/integrate_cut_all.py, Claude Opus 5.5 at effort max, 7 December 2026)
+% from the integration INTEGRATE_STACKS_ALGEBRAIC_GEOMETRY_ALL of GPT-6 Astra (OpenAI), ChatGPT Pro mode
+% (5-7 December 2026). Original text and proofs: CC0-1.0. The Stacks project's own text is neither modified nor
+% copied here. Provenance, literature and checks: RECORDS.jsonl beside this file.
+
+\input{preamble}
+
+\begin{document}
+
+\title{Additions to More on Flatness}
+
+\maketitle
+
+\phantomsection
+\label{section-phantom}
+
+\tableofcontents
+
+\section{Introduction}
+\label{section-introduction}
+
+\noindent
+This chapter is a suggested addition beside Chapter~\ref{flat-section-phantom}. It holds 3 results of this project's AI research runs. An integration by GPT-6 Astra (OpenAI), ChatGPT Pro mode, read all of this project's algebraic geometry on 5--7 December 2026: the results library, the index of results, the Grothendieck-series and tome runs and this edition's additions. It merged repeats, placed each result beside the section of the Stacks project it extends, wrote its statement in the Stacks project's conventions, credited each result that the literature states to the earliest work it found, at the place, and completed proofs that had gaps; the gaps it could not close are marked as open points. After each result: where it is from, its relation to the Stacks project, and the check the integration made. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
+
+\noindent
+In a countable inverse sequence of surjections between projective modules, each transition splits because its target is projective. Choosing splittings identifies the inverse limit with the first module times the kernels of all the transitions. The identification respects the finite-stage topology. Over a coherent ring the product is flat, as used in Lemma~\ref{lemma-vol-iii-d-schemes-papers-corollary-countable-projective-towe} in the comparison with GrothMontpellier22Cohen.
+
+\noindent
+Another application of projectivity uses its realization as a direct summand of a free module. If the intersection of the powers of a principal ideal in R is zero, the same holds coefficient by coefficient in a free module and hence in a projective summand. This proves Lemma~\ref{lemma-vol-iii-d-schemes-papers-lemma-projective-module-principal-s} from the direct-summand description in the Stacks project, Tag 00NV.
+
+\section{Completion and Mittag-Leffler modules}
+\label{section-beside-05di}
+
+\noindent
+This section stands beside Section~\ref{flat-section-completion-ML} of the Stacks project.
+
+\begin{lemma}[Countable projective towers]
+\label{lemma-vol-iii-d-schemes-papers-corollary-countable-projective-towe}
+Let \(R\) be coherent and let \((P_n)_{n\geq0}\) be an inverse system
+of projective \(R\)-modules with surjective transition maps. Then
+its inverse limit is flat. More precisely, choices of splittings
+give a topological isomorphism
+\[\varprojlim_nP_n\simeq P_0\times
+       \prod_{n\geq0}\ker(P_{n+1}\to P_n),\]
+where the quotients \(P_n\) and the product factors are discrete.
+The same conclusion holds for a directed inverse system with a
+countable cofinal subsystem and surjective transition maps.
+\end{lemma}
+
+\begin{proof}
+Split every transition onto its projective target. The limit is P\ensuremath{_{0}} times the discrete kernels (projective direct summands), with product topology. Coherence ensures products of flat modules are flat; a countable cofinal directed family has a cofinal increasing sequence. The choice of splittings is not canonical.
+
+Split every transition onto its projective target. The limit is P\ensuremath{_{0}} times the discrete kernels (projective direct summands), with product topology. Coherence ensures products of flat modules are flat; a countable cofinal directed family has a cofinal increasing sequence. The choice of splittings is not canonical.
+\end{proof}
+
+\noindent\textit{Source.} Stated in Alexander Grothendieck, \emph{Notes on formal smoothness and Cohen lifting, cote 22} (undated archival manuscript), Scan 011, decomposition of a countable surjective projective tower and its flatness over a coherent base. From ``Lifting formally smooth adic algebras: Cohen lifting, power series and the questions in Grothendieck’s draft''. Check in the integration: independent re-proof.
+
+\begin{lemma}[Separation of projective modules]
+\label{lemma-vol-iii-d-schemes-papers-lemma-projective-module-principal-s}
+Let \(R\) be a ring and \(t\in R\). If \(\bigcap_{N\geq0}t^N R=0\),
+then every projective \(R\)-module \(P\) satisfies
+\(\bigcap_{N\geq0}t^N P=0\).
+\end{lemma}
+
+\begin{proof}
+Embed the projective module as a summand in a free sum. Each free coordinate of an element lying in every t\ensuremath{{}^{N}}P must belong to every t\ensuremath{{}^{N}}R and hence vanish. The summand injection is faithful, with no finite generation requirement.
+\end{proof}
+
+\noindent\textit{Source.} From ``Lifting formally smooth adic algebras: Cohen lifting, power series and the questions in Grothendieck’s draft''. Check in the integration: independent re-proof.
+
+\begin{example}[Flat formally smooth algebra without module projectivity]
+\label{example-vol-iii-d-schemes-example-flat-smooth-not-topologically-proj}
+Give \(\mathbf Z\) and \(\mathbf Q\) their discrete topologies. The field \(\mathbf Q\) is a noetherian ring and a flat formally smooth \(\mathbf Z\)-algebra, but it is not formally projective as a topological \(\mathbf Z\)-module. Here formal projectivity means that every continuous \(\mathbf Z\)-linear map to a discrete module lifts along every surjective map of discrete \(\mathbf Z\)-modules; with the source discrete, this is precisely ordinary module projectivity.
+\end{example}
+
+\noindent
+\textit{Argument.} Localization makes \ensuremath{\mathbf{Q}} flat and formally étale over \ensuremath{\mathbf{Z}}, with discrete topology. Every \ensuremath{\mathbf{Z}}-map \ensuremath{\mathbf{Q}}\ensuremath{\to}\ensuremath{\mathbf{Z}} is zero: its image is divisible by every positive integer. The coordinates of any candidate embedding into a free group would all be zero. Since a projective module embeds as a direct summand, \ensuremath{\mathbf{Q}} cannot be projective, which in this topology is the stipulated module lifting property.
+
+\noindent\textit{Source.} From ``Cohen lifting for Noetherian adic algebras, after Grothendieck, Cohomology and motives IV: schemes, VII''. Check in the integration: independent re-proof.
+
+\section{What was learned}
+\label{section-learned}
+
+\noindent
+The countable tower supplies a product description using choices of splittings. Separation by a principal ideal requires no countability bound on a basis, since every individual vector in a free module has finite support.
+
+\noindent
+The chapter follows the Stacks project, Grothendieck (undated archival manuscript).
+
+\bibliography{flat-additions}
+\bibliographystyle{amsalpha}
+
+\end{document}

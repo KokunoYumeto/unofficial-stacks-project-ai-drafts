@@ -1,0 +1,82 @@
+% AI-written extension chapter of the AI-integrated Stacks edition, assembled by script
+% (stacks_format_library/extensions_cut/integrate_cut_all.py, Claude Opus 5.5 at effort max, 7 December 2026)
+% from the integration INTEGRATE_STACKS_ALGEBRAIC_GEOMETRY_ALL of GPT-6 Astra (OpenAI), ChatGPT Pro mode
+% (5-7 December 2026). Original text and proofs: CC0-1.0. The Stacks project's own text is neither modified nor
+% copied here. Provenance, literature and checks: RECORDS.jsonl beside this file.
+
+\input{preamble}
+
+\begin{document}
+
+\title{Additions to Functors and Morphisms}
+
+\maketitle
+
+\phantomsection
+\label{section-phantom}
+
+\tableofcontents
+
+\section{Introduction}
+\label{section-introduction}
+
+\noindent
+This chapter is a suggested addition beside Chapter~\ref{functors-section-phantom}. It holds 2 results of this project's AI research runs. An integration by GPT-6 Astra (OpenAI), ChatGPT Pro mode, read all of this project's algebraic geometry on 5--7 December 2026: the results library, the index of results, the Grothendieck-series and tome runs and this edition's additions. It merged repeats, placed each result beside the section of the Stacks project it extends, wrote its statement in the Stacks project's conventions, credited each result that the literature states to the earliest work it found, at the place, and completed proofs that had gaps; the gaps it could not close are marked as open points. After each result: where it is from, its relation to the Stacks project, and the check the integration made. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
+
+\noindent
+A functor from modules to modules is tensor product with a bimodule if it preserves colimits. A right exact functor already has this description if it commutes with arbitrary direct sums. The proof presents modules by free modules and computes the bimodule by applying the functor to the rank-one generator (the Stacks project, Tag 0GNS). The distinction between finite and arbitrary sums matters even for vector spaces. For algebraic double dualization, Remark~\ref{remark-hexagon-series-i-elements-f92} uses a functional on the quotient of a countable product by its finite-support subspace. This functional on the dual has no representing vector. Naturality on maps from the ground field forces any proposed tensor comparison to be a scalar multiple of evaluation.
+
+\noindent
+The module gluing problem in Remark~\ref{remark-hexagon-series-i-elements-f83} starts with two prescribed maps out of the two summands of a surjection onto M. Their common composite descends precisely when it kills the whole kernel. The split vector-space diagram with a mixed relation (1,\ensuremath{-}1) corrects the separate-kernel sufficiency assertion in Grothendieck (Undated manuscript), scans 024–025. For quasi-coherent modules, Section 0FZA of the Stacks project constructs functors from kernels by pullback, tensor product and pushforward. Exactness, preservation of colimits, and descent of prescribed maps each require their own hypotheses.
+
+\noindent
+An additive functor on module categories that preserves colimits is determined by the image of the free module of rank one, with its scalar action. Free presentations give the tensor description in Stacks Tag 0GNS. Exactness alone is weaker. Algebraic double dualization is exact on vector spaces and sends the one-dimensional vector space to itself, but it does not preserve all direct sums. A second test concerns a presentation M=(L\ensuremath{\oplus}M\ensuremath{'})/K. A proposed formula on L\ensuremath{\oplus}M\ensuremath{'} descends precisely when it kills the entire relation subspace K.
+
+\section{Functors between categories of modules}
+\label{section-beside-0gnr}
+
+\noindent
+This section stands beside Section~\ref{functors-section-functors} of the Stacks project.
+
+\begin{remark}[An exact covariant functor on vector spaces that is not tensor by its value on the field]
+\label{remark-hexagon-series-i-elements-f92}
+Algebraic double dualization D\ensuremath{^{2}} on vector spaces is exact and k-linear. It is not naturally isomorphic to tensoring with D\ensuremath{^{2}}(k).
+\end{remark}
+
+\noindent
+\textit{Argument.} All short exact sequences of vector spaces split, so the covariant functor D\ensuremath{^{2}} preserves them. D\ensuremath{^{2}}(k)=k. Naturality with respect to maps k\ensuremath{\to}V taking 1 to v would force any natural map V\ensuremath{\to}V⁎⁎ to be a fixed scalar multiple of evaluation. For V with countably infinite basis, V⁎ is k\^{}\ensuremath{\mathbf{N}}. There is a nonzero functional on k\^{}\ensuremath{\mathbf{N}} vanishing on k\^{}(\ensuremath{\mathbf{N}}), obtained by taking a functional on the nonzero quotient. No nonzero evaluation has this property. Thus no such natural map is an isomorphism.
+
+\noindent\textit{Source.} From ``Through the Trenches of the Elements''. Check in the integration: independent re-proof.
+
+\section{Functors on module categories}
+\label{section-beside-0gni}
+
+\noindent
+This section stands beside Section~\ref{functors-section-preliminary} of the Stacks project.
+
+\begin{remark}[The mixed kernel in a two-row lifting problem]
+\label{remark-hexagon-series-i-elements-f83}
+Let \(i:L\to M\), \(\beta:M'\to M\), \(\sigma:L\to J\), and \(h:M'\to J\) be module homomorphisms with \(q=(i,\beta):L\oplus M'\to M\) surjective. Set \(\rho=(\sigma,h)\) on the same direct sum. For \(\lambda:J\to G\), a homomorphism \(\mu:M\to G\) satisfying \(\mu i=\lambda\sigma\) and \(\mu\beta=\lambda h\) exists exactly when \(\lambda\) kills \(\rho(\ker q)\), and is then unique. Killing \(\sigma(\ker i)\) and \(h(\ker\beta)\) separately is insufficient even in the split two-row diagram of cote 91.
+\end{remark}
+
+\noindent
+\textit{Argument.} Since \(M\) is the cokernel of \(\ker q\hookrightarrow L\oplus M'\), the two requirements are equivalent to \(\mu q=\lambda\rho\) and this descends precisely under the stated condition. To test the separate kernels use vector spaces over \(k\). Take the exact top row \(k\xrightarrow{1}k\to0\) and the split exact bottom row \(0\to k\xrightarrow{1}k\), with vertical maps \(\alpha:0\to k\), \(\beta=1_k\) and \(\gamma:k\to0\). The bottom retraction \(\pi':k\to0\) gives the stipulated map \(h=\sigma\alpha\pi'=0\). Take \(J=G=k\) and \(\sigma=\lambda=1\). Both separate kernels are zero. The mixed element \((1,-1)\) lies in \(\ker q\) and has image \(1\) under \(\rho\), forcing the obstruction. Equivalently the first required restriction gives \(\mu=1\) and the second gives \(\mu=0\).
+
+\noindent\textit{Source.} From ``Through the Trenches of the Elements''. Check in the integration: independent re-proof.
+
+\section{What was learned}
+\label{section-learned}
+
+\noindent
+Both tests ask what happens to an explicit relation. Exactness handles every finite presentation of a vector space by a split sequence, while a countable direct sum detects the missing preservation property of its double dual. In the descent problem each summand can even have zero kernel and still impose incompatible values on its common image. Testing the single map out of the direct sum records that compatibility.
+
+\noindent
+For the simplest mixed relation, take L=M\ensuremath{'}=M=k and send both summands identically to M. The two separate kernels vanish, but their sum map has kernel generated by (1,\ensuremath{-}1). Prescribing zero on the first summand and the identity on the second therefore fails to define a map out of M. This relation is lost when the two kernel tests are performed separately.
+
+\noindent
+The chapter follows the Stacks project, Grothendieck (Undated manuscript).
+
+\bibliography{functors-additions}
+\bibliographystyle{amsalpha}
+
+\end{document}

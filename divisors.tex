@@ -6522,46 +6522,11 @@ Omitted.
 \begin{reference}
 \cite[Chapter II, \S 2, no. 40, pp. 232--233]{FAC}
 \end{reference}
-\begin{history}
-In the classical terminology of the cited source, an
-$\mathcal{O}_X$-submodule of the constant sheaf of rational functions is
-called a sheaf of fractional ideals. No invertibility or local-freeness is
-part of this terminology.
-\end{history}
-Let $X$ be a locally Noetherian integral scheme. Let $\mathcal{K}_X$ be
-the sheaf of meromorphic functions.
-\begin{enumerate}
-\item An $\mathcal{O}_X$-submodule $\mathcal{F} \subset \mathcal{K}_X$
-is coherent if and only if it is of finite type.
-\item The $\mathcal{O}_X$-module $\mathcal{K}_X$ is coherent if and only if
-$\dim(X) = 0$.
-\end{enumerate}
+Let $X$ be locally Noetherian and let $\mathcal K_X$ be the sheaf of meromorphic functions. An $\mathcal O_X$-submodule of $\mathcal K_X$ is coherent precisely when it is of finite type. Moreover $\mathcal K_X$ is coherent precisely when every point $x$ is associated, i.e. the maximal ideal of $\mathcal O_{X,x}$ is associated to that ring. In that case $\mathcal K_X=\mathcal O_X$. For reduced $X$ this is equivalent to dimension zero (or $X$ empty); in particular this recovers the assertion for integral schemes.
 \end{lemma}
 
 \begin{proof}
-A coherent module is of finite type by definition. Conversely, suppose that
-$\mathcal{F}$ is of finite type. Fix $x \in X$. After replacing $X$ by an
-affine open neighbourhood $U = \Spec(A)$ of $x$, we may choose
-$f_1, \ldots, f_r \in \mathcal{K}_X(U)$ which generate
-$\mathcal{F}|_U$. By Lemma
-\ref{lemma-meromorphic-functions-integral-scheme}, we may view the $f_i$
-as elements of the fraction field of $A$. Choose a nonzero $b \in A$ such
-that $bf_i \in A$ for all $i$. Multiplication by $b$ identifies
-$\mathcal{F}|_U$ with the finite type submodule
-$b\mathcal{F}|_U \subset \mathcal{O}_U$. The module $\mathcal{O}_U$ is
-coherent by Cohomology of Schemes, Lemma
-\ref{coherent-lemma-coherent-Noetherian}; hence $b\mathcal{F}|_U$ is
-coherent by Modules, Lemma \ref{modules-lemma-coherent-abelian}.
-This proves (1).
-
-If $\dim(X) = 0$, every local ring of the integral scheme $X$ is a field,
-and hence $\mathcal{K}_X = \mathcal{O}_X$ is coherent. Conversely, suppose
-that $\mathcal{K}_X$ is coherent. For every $x \in X$, the fraction field
-of the domain $\mathcal{O}_{X, x}$ is then finite as an
-$\mathcal{O}_{X, x}$-module, and hence integral over
-$\mathcal{O}_{X, x}$. If $a \in \mathcal{O}_{X, x}$ is nonzero, a monic
-equation for $a^{-1}$ shows that $a^{-1} \in \mathcal{O}_{X, x}$.
-Thus every local ring of $X$ is a field and $\dim(X) = 0$.
+Locally take finitely many meromorphic generators. Shrink around a given point so all are quotients of regular functions by nonzerodivisors; multiplying by the product of their denominators identifies their submodule with the image of a map $\mathcal O^r\to\mathcal O$. This image is coherent because locally Noetherian schemes have coherent structure sheaves. The converse is part of the definition. By Stacks, Tag 02OV, the stalk of $\mathcal K_X$ is the total quotient ring $Q(B)$ for $B=\mathcal O_{X,x}$. If this is finite over $B$, every regular $s\in B$ has $s^{-1}$ integral over $B$. Multiplying a monic relation by $s^n$ gives $1\in sB$, so every nonunit is a zerodivisor. The zerodivisors of a Noetherian ring form the union of its finitely many associated primes, and prime avoidance now says its maximal ideal is associated. Conversely if the maximal ideal is associated it consists of zerodivisors. All nonzerodivisors are units and $Q(B)=B$. If this holds at every point, the inclusion $\mathcal O_X\hookrightarrow\mathcal K_X$ is a stalkwise isomorphism, hence $\mathcal K_X$ is coherent. On a reduced Noetherian affine open the associated primes are exactly the minimal primes. Thus all points are associated exactly when every point is generic, equivalently there are no strict specializations. For a nonreduced witness showing the need for this qualification take $k[[t]][z]/(z^2,tz)$. Its spectrum consists of a field generic stalk and the closed point, where $z$ has annihilator $(t,z)$. Although this scheme has dimension one its meromorphic sheaf equals its structure sheaf.
 \end{proof}
 
 \noindent
@@ -7023,18 +6988,11 @@ by Algebra, Lemma \ref{algebra-lemma-characterize-UFD-height-1}.
 \begin{reference}
 \cite[Expos\'e XI, Th\'eor\`eme 3.13(ii)]{SGA2}.
 \end{reference}
-Let $(A, \mathfrak m)$ be a Noetherian local ring which is a complete
-intersection in the sense of Divided Power Algebra, Definition
-\ref{dpa-definition-lci}. If $\dim(A)\geq 4$, then
-$$
-\Pic(\Spec(A)\setminus\{\mathfrak m\})=0.
-$$
+For a Noetherian local complete intersection $(A,\mathfrak m)$ of dimension at least four, every invertible module on $\operatorname{Spec}A\setminus\{\mathfrak m\}$ is trivial.
 \end{theorem}
 
 \begin{proof}
-This is the local complete intersection case of Grothendieck's
-parafactoriality theorem. Since every invertible module over a local ring is
-free, the displayed vanishing is the Picard-group form of the cited result.
+Grothendieck, SGA 2 XI, Theorem 3.13(ii), proves parafactoriality of $A$ under exactly these hypotheses. By XI, Proposition 3.5 this gives depth at least two and the vanishing of the Picard group on the punctured spectrum. The latter is the assertion.
 \end{proof}
 
 \begin{theorem}[Samuel--Grothendieck]
@@ -7042,45 +7000,11 @@ free, the displayed vanishing is the Picard-group form of the cited result.
 \begin{reference}
 \cite[Expos\'e XI, Corollaire 3.14]{SGA2}.
 \end{reference}
-Let $(A, \mathfrak m)$ be a Noetherian local ring which is a complete
-intersection. Set $X=\Spec(A)$.
-\begin{enumerate}
-\item If $A$ is normal and a Weil divisor $D$ on $X$ is Cartier at every
-prime of height at most $3$, then $D$ is Cartier.
-\item If $A_\mathfrak p$ is a UFD for every prime $\mathfrak p$ of height at
-most $3$, then $A$ is a UFD.
-\item In particular, a complete intersection which is regular in codimension
-$\leq 3$ is a UFD.
-\end{enumerate}
+Let $A$ be a Noetherian local complete intersection. In a normal $A$, a Weil divisor is Cartier if and only if this holds at all primes of height at most three. If every $A_{\mathfrak p}$ in that range is factorial, then $A$ is factorial. In particular regularity in codimension at most three implies factoriality.
 \end{theorem}
 
 \begin{proof}
-We first prove (1) by induction on $\dim(A)$. There is nothing to prove when
-$\dim(A)\leq 3$, because the hypothesis then applies at $\mathfrak m$.
-Suppose $\dim(A)\geq 4$. For every nonmaximal prime $\mathfrak p$, the ring
-$A_\mathfrak p$ is again a complete intersection by Divided Power Algebra,
-Lemma \ref{dpa-lemma-ci-good}, and the hypothesis on $D$ localizes. Induction
-therefore shows that $D$ is Cartier on
-$$
-U=X\setminus\{\mathfrak m\}.
-$$
-Theorem \ref{theorem-ci-parafactorial} says that $\Pic(U)=0$. Consequently
-$D|_U$ is the divisor of a rational function $f$. The Weil divisor
-$D-\text{div}(f)$ is supported at the closed point. Since this point has
-codimension at least $4$, it cannot occur in a Weil divisor. Thus
-$D=\text{div}(f)$, proving (1).
-
-A complete intersection is Cohen--Macaulay and hence has property $(S_2)$.
-Under the hypothesis of (2), its localizations at primes of height at most
-$1$ are regular: they are zero-dimensional fields or one-dimensional local
-normal domains. Serre's criterion for normality, Algebra, Lemma
-\ref{algebra-lemma-criterion-normal}, shows that $A$ is normal. Every Weil
-divisor is Cartier at the primes of height at most $3$ by hypothesis and
-hence Cartier by (1). Thus every height one prime of $A$ is principal, so
-$A$ is a UFD by Algebra, Lemma
-\ref{algebra-lemma-characterize-UFD-height-1}. This proves (2). Part (3)
-follows from (2) and More on Algebra, Lemma
-\ref{more-algebra-lemma-regular-local-UFD}.
+When $A$ is normal, induct on its dimension. Below dimension four the closed point is already tested. Otherwise localization at any nonclosed prime has smaller dimension, is still a local complete intersection, and satisfies the same divisor hypothesis. Thus $D$ is Cartier on the punctured spectrum. By divisors-theorem-ci-parafactorial its line bundle is trivial there, so on this open $D$ is the divisor of a rational function. Its difference from the principal divisor on all of $\operatorname{Spec}A$ has no codimension-one support: only the closed point was omitted and it has codimension at least four. This proves the criterion. Equivalently the class of $D$ lies in the kernel of the localization map of Windisch, Theorem 1; that map is injective. For factoriality, a complete intersection is Cohen–Macaulay and satisfies $(S_2)$. At primes of height at most one the UFD assumption gives a field or a discrete valuation ring. Thus $(R_1)$ holds and Serre's criterion (Stacks, Tag 031S) proves normality. Every height-one prime divisor is now Cartier by the first assertion, hence principal on the local spectrum. The height-one criterion (Stacks, Tag 0AFT) yields factoriality. A regular local ring is factorial (Tag 0AG0), giving the last case.
 \end{proof}
 
 

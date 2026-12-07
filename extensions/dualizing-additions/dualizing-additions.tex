@@ -1,8 +1,8 @@
 % AI-written extension chapter of the AI-integrated Stacks edition, assembled by script
-% (stacks_format_library/extensions_cut/integrate_cut.py, main 84594201, Claude Opus 5.5 at effort max, 5 December 2026)
-% from the integration pass INTEGRATE_STACKS_ALGEBRAIC_GEOMETRY of GPT-6 Astra (OpenAI), ChatGPT Pro mode, over all the
-% additions of this edition (4-5 December 2026). Original text and proofs: CC0-1.0. The Stacks project's own text is
-% neither modified nor copied here. Provenance, literature and checks: RECORDS.jsonl beside this file.
+% (stacks_format_library/extensions_cut/integrate_cut_all.py, Claude Opus 5.5 at effort max, 7 December 2026)
+% from the integration INTEGRATE_STACKS_ALGEBRAIC_GEOMETRY_ALL of GPT-6 Astra (OpenAI), ChatGPT Pro mode
+% (5-7 December 2026). Original text and proofs: CC0-1.0. The Stacks project's own text is neither modified nor
+% copied here. Provenance, literature and checks: RECORDS.jsonl beside this file.
 
 \input{preamble}
 
@@ -21,13 +21,10 @@
 \label{section-introduction}
 
 \noindent
-This chapter is a suggested addition beside Chapter~\ref{dualizing-section-phantom}. It holds 9 results of this project's AI research runs. An integration pass by GPT-6 Astra (OpenAI), ChatGPT Pro mode, read all the additions of this edition on 4--5 December 2026: it merged repeats, placed each result beside the section of the Stacks project it extends, wrote its statement in the Stacks project's conventions, credited each result that the literature states to the earliest work it found, at the place, and completed proofs that had gaps. After each result: where it is from, its relation to the Stacks project, and the check the pass made. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
+This chapter is a suggested addition beside Chapter~\ref{dualizing-section-phantom}. It holds 30 results of this project's AI research runs. An integration by GPT-6 Astra (OpenAI), ChatGPT Pro mode, read all of this project's algebraic geometry on 5--7 December 2026: the results library, the index of results, the Grothendieck-series and tome runs and this edition's additions. It merged repeats, placed each result beside the section of the Stacks project it extends, wrote its statement in the Stacks project's conventions, credited each result that the literature states to the earliest work it found, at the place, and completed proofs that had gaps; the gaps it could not close are marked as open points. After each result: where it is from, its relation to the Stacks project, and the check the integration made. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
 
 \noindent
-Let K be the residual complex of a regular Noetherian local ring, graded by heights of primes. Maps between its indecomposable injective summands see specialization of primes. This is the starting point of Proposition~\ref{proposition-i-zero}, which describes degree-zero endomorphisms and the vanishing in negative degrees. The subsequent positive-degree results give the endomorphism spaces the topology of agreement on finite sets of inputs. In Proposition~\ref{proposition-i7b} the differential gives strict maps onto dense column images under the stated index bounds. See ``Grothendieck’s Picard and Jacobian dossiers'', Propositions 9.1 and 9.9.
-
-\noindent
-A complementary description of duality over a graded polynomial ring is Lemma~\ref{more-algebra-lemma-graded-local-duality-polynomial-ring}. Serre’s degreewise vector-space dual and the grading shift recover the local-cohomology pairing (Serre (1955), Chapter III, \S{}4, no. 72, Théorème 1).
+Top local cohomology and Ext on finite-length modules detect the canonical module of a local ring. Matlis duality identifies the dual of the residue field with the socle of its injective hull. If Ext in degree n is left exact on finite-length modules, its values there can be represented by Hom into the nth local cohomology module. Vanishing of the adjacent Bass numbers supplies exactness in the cases treated here. One can then read the number of copies of the injective hull from the Bass number in degree n. The graded counterpart over a polynomial ring pairs homogeneous pieces, with the degree of the canonical module accounting for the shift.
 
 \section{Dualizing complexes over local rings}
 \label{section-beside-0a7m}
@@ -37,7 +34,7 @@ This section stands beside Section~\ref{dualizing-section-dualizing-local} of th
 
 \begin{proposition}[Degree zero and negative degrees of residual endomorphisms]
 \label{proposition-i-zero}
-For a regular Noetherian local ring \(A\), let \(K\) be its residual complex normalized by \(K^i=\bigoplus_{\operatorname{ht}\mathfrak p=i}E_A(A/\mathfrak p)\), where \(E_A(A/\mathfrak p)\) is the injective hull. Write \(\operatorname{End}_A^j(K)=\prod_i\operatorname{Hom}_A(K^i,K^{i+j})\) for graded endomorphisms, with composition and the finite topology (pointwise convergence on finite subsets, with the target modules discrete), and let \(\theta\in\operatorname{End}_A^1(K)\) be the residual differential. There is an isomorphism of topological algebras \(\operatorname{End}_A^0(K)=\prod_{\mathfrak p}\widehat{A_{\mathfrak p}}\), where each factor carries its maximal-ideal-adic topology and the product has its product topology. Moreover \(\operatorname{End}_A^j(K)=0\) for \(j<0\). Both assertions hold for any finite-dimensional Noetherian ring \(A\) and the graded module with one summand \(E_A(A/\mathfrak p)\) in degree \(\operatorname{ht}\mathfrak p\) for each prime. No differential is needed for these two assertions.
+For a regular Noetherian local ring \(A\), let \(K\) be its residual complex normalized by \(K^i=\bigoplus_{\operatorname{ht}\mathfrak p=i}E_A(A/\mathfrak p)\), where \(E_A(A/\mathfrak p)\) is the injective hull. Write \(\operatorname{End}_A^j(K)=\prod_i\operatorname{Hom}_A(K^i,K^{i+j})\) for graded endomorphisms, with composition and the finite topology (pointwise convergence on finite subsets, with the target modules discrete), and let \(\theta\in\operatorname{End}_A^1(K)\) be the residual differential. There is an isomorphism of topological algebras \(\operatorname{End}_A^0(K)=\prod_{\mathfrak p}\widehat{A_{\mathfrak p}}\), where each factor carries its maximal-ideal-adic topology and the product has its product topology. Moreover \(\operatorname{End}_A^j(K)=0\) for \(j<0\). Both assertions hold for any finite-dimensional Noetherian ring \(A\) and the graded module with one summand \(E_A(A/\mathfrak p)\) in degree \(\operatorname{ht}\mathfrak p\) for each prime. No differential is needed for these two assertions. For this graded module the degree-zero description, its product topology and negative-degree vanishing remain valid over every Noetherian ring, including rings of unbounded Krull dimension.
 \end{proposition}
 
 \begin{proof}
@@ -53,10 +50,10 @@ Matlis' endomorphism theorem gives the displayed rings
 subsets of \(E_{\mathfrak p}\) give exactly the local adic topology:
 the submodules killed by powers of the maximal ideal have finite
 length over \(A_{\mathfrak p}\) and exhaust the hull. The direct sum
-gives the product topology. For the extension the same torsion and invertibility argument applies over each localization. For \(R=A_{\mathfrak p}\) and its residue-field hull \(E\), \(E[\mathfrak m^n]=\operatorname{Hom}_R(R/\mathfrak m^n,E)\) is a faithful module over \(R/\mathfrak m^n\) by Matlis duality for finite-length modules. Its finite generating set has annihilator exactly \(\mathfrak m^n\widehat R\) in the completion. Conversely every finite subset of \(E\) lies in some \(E[\mathfrak m^n]\). These tests give both inclusions of topologies.
+gives the product topology. For the extension the same torsion and invertibility argument applies over each localization. For \(R=A_{\mathfrak p}\) and its residue-field hull \(E\), \(E[\mathfrak m^n]=\operatorname{Hom}_R(R/\mathfrak m^n,E)\) is a faithful module over \(R/\mathfrak m^n\) by Matlis duality for finite-length modules. Its finite generating set has annihilator exactly \(\mathfrak m^n\widehat R\) in the completion. Conversely every finite subset of \(E\) lies in some \(E[\mathfrak m^n]\). These tests give both inclusions of topologies. For every prime its localization is a Noetherian local ring with finitely generated maximal ideal, hence the prime has finite height by the height theorem. Strict inclusions therefore strictly increase height. Each element of a direct sum has finite support and finite-input pointwise tests use only finitely many degrees and primes. Degreewise application of the diagonal calculation and then formation of the product over all degrees gives the same result without a uniform height bound.
 \end{proof}
 
-\noindent\textit{Source.} Sharpens a result of ``Grothendieck’s Picard and Jacobian dossiers'', Proposition 9.1, p. 103. Check in the integration pass: targeted proof check.
+\noindent\textit{Source.} From ``Grothendieck’s Picard and Jacobian dossiers'', Proposition 9.1, p. 103. Check in the integration: targeted proof check.
 
 \begin{theorem}[Universal residual-endomorphism presentation on a complete surface]
 \label{theorem-i-surface}
@@ -245,11 +242,11 @@ endomorphism. Finally, all Hom spaces in the finite topology are
 closed subgroups of products of discrete target modules, defined by
 closed \(A\)-linearity equations, so are separated and complete.
 Composition is jointly continuous by controlling finitely many inputs
-and their finitely many intermediate images. Statement AS 02EO
+and their finitely many intermediate images. Statement {[}dualizing-additions-proposition-i-zero{]}
 identifies the degree-zero topology. This proves the theorem.
 \end{proof}
 
-\noindent\textit{Source.} From ``Grothendieck’s Picard and Jacobian dossiers'', Statement 9.2, pp. 103–106. Check in the integration pass: targeted proof check.
+\noindent\textit{Source.} From ``Grothendieck’s Picard and Jacobian dossiers'', Statement 9.2, pp. 103–106. Check in the integration: targeted proof check.
 
 \begin{theorem}[Universal residual-endomorphism presentation on every regular local surface]
 \label{theorem-i-noncomplete}
@@ -262,10 +259,10 @@ The closed-point action embeds \(\widehat A\) in \(C\) by its action on the resi
 
 \begin{proof}
 Put \(B=\widehat A\), \(S=A\setminus\{0\}\) and retain
-\(F,E,E_{\mathfrak p},R_{\mathfrak p},P\) from the proof of AS 02EP.
+\(F,E,E_{\mathfrak p},R_{\mathfrak p},P\) from the proof of {[}dualizing-additions-theorem-i-surface{]}.
 Let \(C_{\mathfrak p}\) be the separated completion of
 \(R_{\mathfrak p}\) in the topology \(\tau_{\mathfrak p}\) of
-the mixed-neighbourhood formula of AS 02EP, now defined using \(A\), and put
+the mixed-neighbourhood formula of {[}dualizing-additions-theorem-i-surface{]}, now defined using \(A\), and put
 \(C=\prod_{\mathfrak p}C_{\mathfrak p}\). We will prove
 \begin{equation}
 \qquad(\text{1})
@@ -282,7 +279,7 @@ surjectively on \(E_{\mathfrak p}\). Its composite with the nonzero
 \(\delta_{\mathfrak p}\) cannot vanish. Exactness and factoriality
 still give the same formula for \(\ker\delta_{\mathfrak p}\),
 so the induced finite topology on \(R_{\mathfrak p}\) is exactly
-the mixed-neighbourhood formula of AS 02EP.
+the mixed-neighbourhood formula of {[}dualizing-additions-theorem-i-surface{]}.
 
 For density, take \(h:E_{\mathfrak p}\to E\) and finitely many
 inputs, contained in the cyclic \(A\)-module generated by
@@ -317,7 +314,7 @@ Let \(Q\) be a separated complete target algebra with the prescribed
 degree zero \(F\times P\times B\) and an element \(T\) satisfying the
 relations. The map \(P\to Q^1\), \(c\mapsto e_mTc\), is continuous
 for \(P_\tau\) by the finite-coordinate and \(\mathfrak m^NA\) argument
-in the proof of AS 02EP. A continuous additive homomorphism is
+in the proof of {[}dualizing-additions-theorem-i-surface{]}. A continuous additive homomorphism is
 uniformly continuous, so it extends uniquely to a continuous map
 \(\beta_Q:C\to Q^1\). This extension is right \(P\)-linear by
 density and continuity. It is also left \(B\)-linear. Indeed,
@@ -328,7 +325,7 @@ on \(\mathop{\mathrm{Hom}}_A(I,E)\), because every tested value in \(E\) is kill
 by a power of \(\mathfrak m\); multiplication in \(Q\) is continuous.
 Passing to limits proves the assertion. In particular
 \[\beta_Q((b\delta_{\mathfrak p})_{\mathfrak p})=b e_mTe_P.\]
-Use the formula of AS 02EP for \(\alpha_Q:S^{-1}P\to Q^1\), and set
+Use the formula of {[}dualizing-additions-theorem-i-surface{]} for \(\alpha_Q:S^{-1}P\to Q^1\), and set
 \[\gamma_Q([c/u])=\beta_Q(c)Te_\eta u_\eta^{-1}
  \qquad(c\in C,\ u\in S).\]
 Clearing denominators proves independence of representation.
@@ -344,7 +341,7 @@ required continuous algebra homomorphism. Density of \(P_\tau\) in
 generated by degree zero and \(\theta\). This proves the theorem.
 \end{proof}
 
-\noindent\textit{Source.} From ``Grothendieck’s Picard and Jacobian dossiers'', Statement 9.3, pp. 106–107. Check in the integration pass: targeted proof check.
+\noindent\textit{Source.} From ``Grothendieck’s Picard and Jacobian dossiers'', Statement 9.3, pp. 106–107. Check in the integration: targeted proof check.
 
 \begin{proposition}[Completion topology for an adjacent residual arrow]
 \label{proposition-i-adjacent}
@@ -411,7 +408,7 @@ The injective dense map therefore identifies it with the separated
 completion just described.
 \end{proof}
 
-\noindent\textit{Source.} From ``Grothendieck’s Picard and Jacobian dossiers'', Proposition 9.4, pp. 107–108. Check in the integration pass: targeted proof check.
+\noindent\textit{Source.} From ``Grothendieck’s Picard and Jacobian dossiers'', Proposition 9.4, pp. 107–108. Check in the integration: targeted proof check.
 
 \begin{proposition}[Dense generation of the residual endomorphism algebra]
 \label{proposition-i-dense}
@@ -423,7 +420,7 @@ First fix \(\mathfrak p\subseteq\mathfrak q\). Induct on the height
 gap to approximate every map \(E_{\mathfrak p}\to E_{\mathfrak q}\)
 on a finite set by finite sums of saturated paths of residual
 arrows with diagonal coefficients. Gap zero follows from
-Proposition AS 02EO; gap one is Proposition AS 02ER.
+Proposition {[}dualizing-additions-proposition-i-zero{]}; gap one is Proposition {[}dualizing-additions-proposition-i-adjacent{]}.
 For larger gap work over \(R=A_{\mathfrak q}\), of dimension \(d\),
 and put the prescribed inputs in a cyclic \(R\)-submodule \(Re\),
 where \(e=e_n/u\) is as in the preceding proof. Its annihilator \(I\)
@@ -454,7 +451,7 @@ Every path lies in the algebra generated by the diagonal algebra
 and \(\theta\), proving density.
 \end{proof}
 
-\noindent\textit{Source.} From ``Grothendieck’s Picard and Jacobian dossiers'', Proposition 9.5, p. 108. Check in the integration pass: targeted proof check.
+\noindent\textit{Source.} From ``Grothendieck’s Picard and Jacobian dossiers'', Proposition 9.5, p. 108. Check in the integration: targeted proof check.
 
 \begin{proposition}[Density of residual-column boundaries in cycles]
 \label{proposition-i-closedexact}
@@ -473,7 +470,7 @@ The kernel at \(j=h\) is zero.
 Continuity gives the inclusion from left to right. For the other
 inclusion, take a cycle \(f:E_{\mathfrak p}\to K_R^j\) and put
 finitely many prescribed inputs in \(Re\) with \(e=e_n/u\) as in
-Proposition AS 02ER. Its annihilator \(I\) is
+Proposition {[}dualizing-additions-proposition-i-adjacent{]}. Its annihilator \(I\) is
 \(\mathfrak p\)-primary and
 \(I R_{\mathfrak p}=(x_1^n,\ldots,x_h^n)\).
 The finite module \(M=\mathop{\mathrm{Ext}}_R^j(R/I,R)\) vanishes after localization
@@ -494,11 +491,11 @@ injectivity and sum, obtaining
 At \(j=h\), only the diagonal summand receives a map from
 \(E_{\mathfrak p}\), so the Hom group is \(\widehat{R_{\mathfrak p}}\).
 Choose a prime immediately above \(\mathfrak p\). The injectivity
-in Proposition AS 02ER gives zero kernel for the next
+in Proposition {[}dualizing-additions-proposition-i-adjacent{]} gives zero kernel for the next
 differential.
 \end{proof}
 
-\noindent\textit{Source.} From ``Grothendieck’s Picard and Jacobian dossiers'', Proposition 9.6, pp. 108–109. Check in the integration pass: targeted proof check.
+\noindent\textit{Source.} From ``Grothendieck’s Picard and Jacobian dossiers'', Proposition 9.6, pp. 108–109. Check in the integration: targeted proof check.
 
 \begin{proposition}[Strict exactness above the first residual arrow over a complete ring]
 \label{proposition-i7}
@@ -533,7 +530,7 @@ injective resolution of \(A\), this proves exactness of \(C^\bullet\).
 
 To prove openness, fix a finite set of inputs in \(E_{\mathfrak p}\)
 and put them in a cyclic submodule \(N=Ae\) as in
-Proposition AS 02ER. Its annihilator \(I\) is
+Proposition {[}dualizing-additions-proposition-i-adjacent{]}. Its annihilator \(I\) is
 \(\mathfrak p\)-primary and \(I A_{\mathfrak p}\) is generated by
 powers of a regular system of parameters. If \(j>h+1\), the finite
 module \(\mathop{\mathrm{Ext}}_A^{j-1}(A/I,A)\) vanishes after localization at
@@ -553,7 +550,7 @@ subgroup \(Z^j\cap\operatorname{Ann}(N')\). This is exactly
 openness of the surjection.
 \end{proof}
 
-\noindent\textit{Source.} From ``Grothendieck’s Picard and Jacobian dossiers'', Proposition 9.7, pp. 109–110. Check in the integration pass: targeted proof check.
+\noindent\textit{Source.} From ``Grothendieck’s Picard and Jacobian dossiers'', Proposition 9.7, pp. 109–110. Check in the integration: targeted proof check.
 
 \begin{theorem}[Universal residual presentation for topologies defined by open left ideals]
 \label{theorem-i-linearuniversal}
@@ -572,7 +569,7 @@ elements are killed by powers of \(\mathfrak pA_{\mathfrak p}\).
 Its differentials are \(A\)-linear. A map between two such point
 modules is zero unless the source prime is contained in the target
 prime, by the element-annihilator argument of
-Proposition AS 02EO. Thus the differential has the required
+Proposition {[}dualizing-additions-proposition-i-zero{]}. Thus the differential has the required
 incidence property. The action of
 \(\widehat{A_{\mathfrak p}}\) on \(M_{\mathfrak p}\) is canonical:
 on each element it is determined modulo a power of
@@ -602,7 +599,7 @@ minimal prime with the corresponding Artinian complete intersection.
 
 For every Cousin complex \(M\), an \(A\)-linear map
 \(N\to Z^h(M)\) extends uniquely to a morphism
-\[C_J\longrightarrow M.          \qquad(\text{I8.1})\]
+\[C_J\longrightarrow M.          \qquad(\text{1})\]
 Here is the full extension argument. In degree \(h\), localize the
 given map at each height-\(h\) prime and take their direct sum. Suppose
 degrees through \(j-1\) have been defined compatibly with the
@@ -622,7 +619,7 @@ through \(C_{J,\mathfrak q}^j\). Take the direct sum over
 so this gives a well-defined morphism, and comparison of all target
 components proves the chain identity. Surjectivity in this
 construction also proves uniqueness at every stage. This proves
-(I8.1).
+(1).
 
 \emph{These resolutions generate every Cousin complex.}
 Take \(v\in M_{\mathfrak p}\) and set
@@ -644,7 +641,7 @@ inductively, using the Cohen--Macaulay quotient property
 (Stacks Project, Lemma 10.104.2, tag 02JN).
 Choose such a sequence and its ideal \(J\).
 The map \(N=A/J\to Z^h(M)\) sending \(1\) to \(av\) extends by
-(I8.1) to \(C_J\to M\).
+(1) to \(C_J\to M\).
 
 The \(\mathfrak p\)-component \(z_{\mathfrak p}\) of the image of
 \(1\in N\) in \(C_J^h\) generates
@@ -654,20 +651,20 @@ The \(\mathfrak p\)-component \(z_{\mathfrak p}\) of the image of
 one such morphism. Taking the sum of these maps gives a surjection
 of Cousin complexes
 \[P:=\bigoplus_\lambda C_{J_\lambda}
-                    \longrightarrow M.                  \qquad(\text{I8.2})\]
+                    \longrightarrow M.                  \qquad(\text{2})\]
 
 \emph{All residual endomorphisms act on the quotient.}
 Every \(C_J=K[J]\) is preserved by all \(A\)-linear graded
 endomorphisms of \(K\). Hence \(P\) is a discrete continuous
 \(\mathop{\mathrm{End}}_A^*(K)\)-module: a finite set of vectors of \(P\) involves only
 finitely many inputs in copies of \(K\).
-The kernel of (I8.2) is preserved by \(B\) and by \(\theta\) because
+The kernel of (2) is preserved by \(B\) and by \(\theta\) because
 the map is a morphism of Cousin complexes. It is consequently
 preserved by every word in these operators. It is also preserved by
 every \(f\in\mathop{\mathrm{End}}_A^*(K)\). To see this without assuming any
 relation theorem, take one vector in the kernel, involving
 finitely many inputs \(z_1,\ldots,z_r\) in copies of \(K\).
-Proposition AS 02ES supplies a word polynomial \(w\) in \(B\)
+Proposition {[}dualizing-additions-proposition-i-dense{]} supplies a word polynomial \(w\) in \(B\)
 and \(\theta\) agreeing with \(f\) on all \(z_i\). Thus the two operators
 give exactly the same value on this vector, and \(w\) preserves the
 kernel. So \(f\) preserves it as well.
@@ -675,7 +672,7 @@ kernel. So \(f\) preserves it as well.
 It follows that \(M\) has a continuous action of the whole
 \(\mathop{\mathrm{End}}_A^*(K)\) extending its diagonals and differential.
 Continuity follows by lifting any finite set of vectors through
-(I8.2) and using the corresponding finite set of inputs in \(K\).
+(2) and using the corresponding finite set of inputs in \(K\).
 Uniqueness follows from density. The same density argument shows
 that every morphism of Cousin complexes commutes with this action.
 This construction proves all relations on every discrete Cousin
@@ -725,7 +722,7 @@ Thus it belongs to the target category and has exactly the asserted
 universal property.
 \end{proof}
 
-\noindent\textit{Source.} From ``Grothendieck’s Picard and Jacobian dossiers'', Statement 9.8, pp. 110–112. Check in the integration pass: targeted proof check.
+\noindent\textit{Source.} From ``Grothendieck’s Picard and Jacobian dossiers'', Statement 9.8, pp. 110–112. Check in the integration: targeted proof check.
 
 \begin{proposition}[Strict dense column quotients without completeness]
 \label{proposition-i7b}
@@ -754,7 +751,7 @@ still maps to \(f\). Therefore
        \subseteq d\bigl(\operatorname{Ann}(N)\bigr),\]
 which proves openness. Membership in the image supplied the
 preimage, so completeness of \(A\) was not used. Density in cycles
-is AS 02ET.
+is {[}dualizing-additions-proposition-i-closedexact{]}.
 
 Finally,
 \[C_h^j=\prod_{\operatorname{ht}\mathfrak p=h}
@@ -764,16 +761,1774 @@ source summands. The product of open surjections is open, and the
 product of dense subgroups is dense. This proves the assertion. Each homogeneous Hom is a closed subgroup of a product of discrete copies of its target: linearity is imposed by closed equalities. It is therefore complete and Hausdorff. Postcomposition is continuous, so its kernel \(Z_h^j\) is closed and complete. Openness onto the image identifies the quotient with its dense subgroup as a topological group and gives the asserted completion.
 \end{proof}
 
-\noindent\textit{Source.} Sharpens a result of ``Grothendieck’s Picard and Jacobian dossiers'', Proposition 9.9, p. 112 and supplementary proof I\_strict\_dense\_columns. Check in the integration pass: targeted proof check.
+\noindent\textit{Source.} From ``Grothendieck’s Picard and Jacobian dossiers'', Proposition 9.9, p. 112 and supplementary proof I\_strict\_dense\_columns. Check in the integration: targeted proof check.
+
+\section{The local duality theorem}
+\label{section-beside-0a81}
+
+\noindent
+This section stands beside Section~\ref{dualizing-section-local-duality} of the Stacks project.
+
+\begin{theorem}[Top local cohomology and analytic unmixedness characterize quasi-Gorenstein rings]
+\label{theorem-research-sa04-d1-6}
+Let \((A,\mathfrak m,k)\) be a commutative Noetherian local ring of Krull dimension \(n\). Write \(\mathsf{fl}(A)\) for its finite-length modules, \(H^i(M)=H^i_{\mathfrak m}(M)\), \(E=E_A(k)\) for the injective hull, \(D(N)=\operatorname{Hom}_A(N,E)\) for Matlis duality, and \(\mu^i(M)=\dim_k\operatorname{Ext}^i_A(k,M)\) for the Bass numbers. Hats denote \(\mathfrak m\)-adic completion, and \(\Omega_A\) or \(\omega_{\widehat A}\) denotes a canonical module when it exists. Negative Ext groups are zero. Comonogenic means having a one-dimensional socle. For any Noetherian local ring \(A\) of dimension \(n\), the following are
+equivalent:
+
+(a) \(A\) is a fundamental module for itself, namely
+\(D(A)\simeq H^n(A)\).
+
+(b) \(H^n(A)\simeq E_A(k)\).
+
+(c) \(H^n(A)\) is injective.
+
+(d) \(H^n(A)\) is comonogenic and \(\widehat A\) is unmixed:
+\(\dim\widehat A/\mathfrak p=n\) for every
+\(\mathfrak p\in\operatorname{Ass}\widehat A\).
+
+Equivalently, in (d) replace unmixedness by the exact condition
+\(\operatorname{Ann}_{\widehat A}H^n(A)=0\).
+These characterize quasi-Gorenstein rings. They do not characterize
+Gorenstein rings without Cohen--Macaulayness.
+
+The doubtful word ``équidim'' in the manuscript's (d) has three
+possible precise readings. With analytic unmixedness as above, (d) is
+correct. With ordinary unmixedness of \(A\) it is correct if a canonical
+module of \(A\) is already assumed to exist, but false for general local
+rings. With mere equality of the dimensions of the minimal components,
+it is false even for complete local rings.
+\end{theorem}
+
+\begin{proof}
+The first two conditions are the same, since \(D(A)=E\).
+Pass to \(T=\widehat A\), which preserves \(H^n(A)\) and its injective hull.
+Let \(\omega_T=D(H^n(A))\) be the canonical module. If (c) holds, its
+Matlis dual is \(T^r\) for a positive finite integer \(r\); positivity is
+top local-cohomology nonvanishing. At any prime
+\(\mathfrak p\) with \(\dim T/\mathfrak p=n\), the localized canonical
+module is the dual of the zero-dimensional local ring \(T_{\mathfrak p}\).
+It has length \(\ell(T_{\mathfrak p})\). Comparing with
+\((T^r)_{\mathfrak p}\) gives \(r=1\). Thus (c) implies (b); the converse
+is immediate.
+
+Here is the annihilator fact needed for (d). The canonical module of a
+complete local ring has associated primes exactly the top-dimensional
+minimal primes. This follows from its support and \((S_2)\) property in
+StacksCanonical (Lemma 47.17.5): the support is the union of the
+components of dimension \(n\), and \((S_1)\) eliminates their embedded
+primes. At each such prime it is a faithful Artinian dual. Consequently
+\[\operatorname{Ann}_T\omega_T
+ =\ker\left(T\longrightarrow
+       \prod_{\dim T/\mathfrak p=n}T_{\mathfrak p}\right)=:U_T.\]
+Indeed, a finite module injects into the product of its localizations
+at its associated primes, so a scalar kills it precisely when it kills
+all those localizations. A primary decomposition of zero identifies
+\(U_T\) with the intersection of the primary components belonging to
+these top-dimensional primes; thus \(U_T=0\) precisely when \(T\) is unmixed.
+Matlis duality gives the same annihilator for \(H^n(A)\).
+If its socle has dimension one, its injective hull is \(E\), so it is a
+submodule of \(E\) and its dual is a cyclic quotient \(T/J\). Its annihilator
+is \(J\). Hence zero annihilator is equivalent to \(J=0\), or (b).
+This proves all the displayed equivalences.
+
+If a finite canonical module \(\Omega_A\) exists before completion, faithful
+flatness gives \(\operatorname{Ann}_A\Omega_A=U_T\cap A=U_A\).
+For the second equality, \(U_A\) is the largest ideal of dimension less
+than \(n\), by a primary decomposition of zero. Completion preserves the
+dimension of every finite ideal and is flat, so an ideal \(J\subset A\)
+has dimension less than \(n\) if and only if \(J\widehat A\) does. Applying
+this to \(J=U_A\) and then to each principal ideal generated by an element
+of \(U_T\cap A\) proves the equality in both directions. Thus no
+excellence assumption is hidden in this step. If \(A\) is unmixed, \(\Omega_A\) is
+faithful. An embedding \(A\hookrightarrow\Omega_A^s\) remains injective
+after completion, so \(\omega_T\) is faithful and \(T\) is unmixed. This
+justifies that version of the reading, including the quotient-regular
+setup on 101/41. The two other readings are refuted explicitly in
+Theorem~(``Counterexamples separating quasi-Gorenstein and Gorenstein criteria'' {[}E:RESEARCH\_SA04:D1-7{]}).
+
+Dualizing injective top local cohomology over the completion makes the canonical module free. Its length at a top-dimensional minimal prime equals the ring length, forcing free rank one. Faithfulness of that module is exactly analytic unmixedness, which must be checked after completion.
+\end{proof}
+
+\noindent\textit{Source.} From ``Regular configurations, tame Euler characteristic and local duality in Grothendieck’s notes''. Check in the integration: targeted proof check.
+
+\begin{theorem}[Each pair of three Bass-number conditions is insufficient]
+\label{theorem-research-sa04-d1-9}
+Let \((A,\mathfrak m,k)\) be a commutative Noetherian local ring of Krull dimension \(n\). Write \(\mathsf{fl}(A)\) for its finite-length modules, \(H^i(M)=H^i_{\mathfrak m}(M)\), \(E=E_A(k)\) for the injective hull, \(D(N)=\operatorname{Hom}_A(N,E)\) for Matlis duality, and \(\mu^i(M)=\dim_k\operatorname{Ext}^i_A(k,M)\) for the Bass numbers. Hats denote \(\mathfrak m\)-adic completion, and \(\Omega_A\) or \(\omega_{\widehat A}\) denotes a canonical module when it exists. Negative Ext groups are zero. Comonogenic means having a one-dimensional socle. Write
+\[P:\mu^{n-1}(M)=0,\qquad Q:\mu^n(M)=1,\qquad
+ R:\mu^{n+1}(M)=0.\]
+For each pair, there is a one-dimensional local ring which is a quotient
+of a regular local ring, and a finite module satisfying exactly that
+pair, for which the conclusion ``\(A\) is Cohen--Macaulay and
+\(M\simeq\Omega_A\)'' is false. Thus the margin is correct in its actual
+quotient-regular setup, even in dimension one and over every field.
+\[\begin{array}{c|c|c|c}
+ \text{pair}&A&M&(\mu^0,\mu^1,\mu^2)\\\hline
+ Q,R&k[[t]]&k&(1,1,0)\\
+ P,R&k[[t]]&A^2&(0,2,0)\\
+ P,Q&k[[x,y]]/(x^2,xy)&A/(x)&(0,1,1)
+\end{array}\]
+The strongest positive replacement for the three conditions together is
+Theorem~823.37; in this quotient-regular setting it gives exactly
+the canonical module.
+\end{theorem}
+
+\begin{proof}
+For \(A=k[[t]]\), the resolution
+\(0\to A\xrightarrow{t}A\to k\to0\) computes all three displayed
+Bass numbers. Applied to \(M=k\) it gives \((1,1,0)\), and applied to
+\(M=A^2\) it gives \((0,2,0)\). The canonical module is \(A\), so neither
+module is it: the first has finite length, and the second has generic
+rank two.
+
+For the third example put \(B=k[[y]]\). As a \(k\)-vector space, and with
+its ring multiplication understood, \(A=B\oplus kx\), with
+\(x^2=xy=0\) and \(xf(y)=f(0)x\). Its dimension is one and its socle
+contains \(x\ne0\), so it is not Cohen--Macaulay. A minimal free
+resolution of its residue field starts
+\[A^5\xrightarrow{d_3}A^3\xrightarrow{d_2}A^2
+ \xrightarrow{d_1}A\longrightarrow k\longrightarrow0,\]
+where
+\[d_1=[\,x\ \ y\,],\qquad
+ d_2=\begin{pmatrix}x&y&0\\0&0&x\end{pmatrix},\qquad
+ d_3=\begin{pmatrix}x&y&0&0&0\\0&0&x&0&0\\0&0&0&x&y\end{pmatrix}.\]
+The products of successive matrices are zero. More substantively,
+if \(ax+by=0\), the direct-sum description gives
+\(a\in\mathfrak m\) and \(b\in(x)\), so
+\(\ker d_1=\mathfrak m\oplus(x)=\operatorname{im}d_2\).
+Likewise \(d_2(a,b,c)=0\) means
+\(a\in\mathfrak m\), \(b\in(x)\), \(c\in\mathfrak m\), so
+\(\ker d_2=\mathfrak m\oplus(x)\oplus\mathfrak m=
+\operatorname{im}d_3\). Thus these are actual initial terms of a free
+resolution, not just a complex.
+
+For \(M=A/(x)=B\), its Hom complex starts with the maps
+\[\begin{aligned}
+ B&\longrightarrow B^2,&m&\longmapsto(0,ym),\\
+ B^2&\longrightarrow B^3,&(a,b)&\longmapsto(0,ya,0),\\
+ B^3&\longrightarrow B^5,&(u,v,w)&\longmapsto(0,yu,0,0,yw).
+ \end{aligned}\]
+Since \(y\) is a nonzerodivisor in \(B\), the cohomology groups in degrees
+\(0,1,2\) are \(0,B/yB,B/yB\). This proves the last triple over every
+field, including characteristics two and three. The symbolic checks
+in `cd\_certificates.py` verify the matrix identities and these
+coordinate kernels exactly. Its finite computations are supplements
+to the power-series proof, not truncations used to infer Ext vanishing.
+
+The two DVR modules are checked by the resolution of the residue field with differential t, giving (1,1,0) and (0,2,0). Over k{[}{[}x,y{]}{]}/(x\ensuremath{^{2}},xy), the module A/(x) gives (0,1,1); it has full support but is not faithful. The three pairs fail independently over every field.
+\end{proof}
+
+\noindent\textit{Source.} From ``Regular configurations, tame Euler characteristic and local duality in Grothendieck’s notes''. Check in the integration: targeted proof check.
+
+\begin{theorem}[A fixed-ideal Matlis-dual Ext test needs a lower Bass gap]
+\label{theorem-research-sa04-d1-11}
+Let \((A,\mathfrak m,k)\) be a commutative Noetherian local ring of Krull dimension \(n\). Write \(\mathsf{fl}(A)\) for its finite-length modules, \(H^i(M)=H^i_{\mathfrak m}(M)\), \(E=E_A(k)\) for the injective hull, \(D(N)=\operatorname{Hom}_A(N,E)\) for Matlis duality, and \(\mu^i(M)=\dim_k\operatorname{Ext}^i_A(k,M)\) for the Bass numbers. Hats denote \(\mathfrak m\)-adic completion, and \(\Omega_A\) or \(\omega_{\widehat A}\) denotes a canonical module when it exists. Negative Ext groups are zero. Comonogenic means having a one-dimensional socle. An ideal of definition \(\mathfrak q\) means an \(\mathfrak m\)-primary ideal. The condition at 101/41(ii bis), with a fixed ideal of definition
+\(\mathfrak q\),
+\[M\text{ finite and faithful},\qquad
+ \operatorname{Ext}^n_A(A/\mathfrak q,M)\simeq D(A/\mathfrak q),
+ \qquad(\text{1})\]
+does not imply that \(A\) is Cohen--Macaulay and \(M\simeq\Omega_A\).
+It fails for a complete one-dimensional quotient of a regular local
+ring having a unique minimal prime. Thus equidimensionality in the
+sense of equal-dimensional minimal primes does not repair it.
+Adding \(\mu^{n-1}(M)=0\) repairs (1), without any equidimensionality
+assumption. This last statement also holds without assuming that
+\(A\) is a quotient of a regular local ring.
+
+The unadorned alternative
+\(\operatorname{Ext}^n_A(A/\mathfrak q,M)\simeq A/\mathfrak q\)
+in the deleted condition (iv) is false even with the lower Bass gap,
+faithfulness, and a Cohen--Macaulay base.
+\end{theorem}
+
+\begin{proof}
+We start from the smallest instance of the construction of
+Goto--Hayasaka--Takahashi
+GotoHayasakaTakahashi2008 (Lemma 5.1 and Theorem 5.4, author version pp.~9--12),
+but prove all identities needed here. Over any field \(k\), set
+\(R=k[[a,x,y,z,w]]/\mathfrak a\), where
+\[\begin{aligned}
+ \mathfrak a=(&ax,ay,z^2,zw,w^2,x^2-az,xy-aw,\\
+             &y^2,xz,xw,yz-az,yw-aw).
+ \end{aligned}\]
+It has the following unique normal form as a \(k[[a]]\)-module:
+\[R=k[[a]]\oplus kx\oplus ky\oplus kz\oplus kw
+       \oplus k(az)\oplus k(aw).
+ \qquad(\text{2})\]
+To verify uniqueness, define multiplication on the displayed module
+by the given relations, set \(a^2z=a^2w=0\), and make \(az,aw\)
+annihilated by the maximal ideal. This multiplication is associative:
+every product of three of \(x,y,z,w\) is zero, and multiplying any of
+their defining products by \(a\) gives zero. It therefore defines an
+algebra receiving the presented power-series quotient. Conversely the
+relations reduce every monomial to the displayed form. The two maps
+are inverse, which proves uniqueness and the asserted multiplication.
+
+Its nilradical is \(W=(x,y,z,w)\), with \(W^3=0\) and
+\(R/W=k[[a]]\). In particular \(R\) has dimension one and a unique
+minimal prime. From (2) we obtain
+\[\begin{aligned}
+ J=(0:_R a)&=(x,y)=kx\oplus ky\oplus k(az)\oplus k(aw),\\
+ (0:_R J)&=aR.
+ \end{aligned}
+ \qquad(\text{3})\]
+For the second equality write an arbitrary element as
+\(f(a)+ux+vy+sz+tw+paz+qaw\).
+Its product with \(x\) forces \(f(0)=u=v=0\); its product with \(y\)
+then forces \(s=t=0\). These are exactly the elements of \(aR\).
+
+Now adjoin a square root of the parameter:
+\[A=R[b]/(b^2-a),\qquad \mathfrak q=(b),\qquad B=A/(b).\]
+The ring \(A=R\oplus bR\) is finite free of rank two over \(R\) and is
+local and complete. Eliminating \(a\) presents it as the quotient of
+\(k[[b,x,y,z,w]]\) by the preceding relations with \(a=b^2\).
+Its nilradical is \(WA\), and \(A/WA=k[[b]]\); hence it too has a
+unique minimal prime and dimension one. For \(u,v\in R\),
+\(b(u+bv)=av+bu\), so
+\[I=(0:_A b)=bJ\subset bA,
+ \qquad (0:_A I)=aR\oplus bR=bA.
+ \qquad(\text{4})\]
+Indeed, \((u+bv)bJ=buJ\) because \(aJ=0\), and the copy \(bR\) is
+free over \(R\). Thus its vanishing is equivalent to \(uJ=0\),
+which is (3). The nonzero element \(b^3z\) is killed by the
+maximal ideal of \(A\), so \(A\) has depth zero.
+
+We have
+\[B=k[x,y,z,w]/(x,y,z,w)^2,\qquad \ell(B)=5.\]
+Let \(D(B)=\operatorname{Hom}_k(B,k)\), with the usual contragredient
+\(B\)-action, and put \(M=A\oplus D(B)\). This is a finite faithful
+\(A\)-module. The initial free resolution
+\[A^2\xrightarrow{[\,bx\quad by\,]}A
+       \xrightarrow{b}A\longrightarrow B\longrightarrow0\]
+is exact at the two rightmost free terms, since \(I=(bx,by)\).
+Consequently, for every module \(N\),
+\[\operatorname{Ext}^1_A(B,N)=(0:_N I)/bN.\]
+For \(N=A\), (4) makes this zero. For \(N=D(B)\) both \(b\) and
+\(I\subset bA\) act as zero, so it is \(D(B)\). Additivity proves
+(1) for the faithful \(M\), whereas \(A\) is not Cohen--Macaulay.
+This is the exact Matlis-dual isomorphism, not merely a
+simple-socle or length comparison. Replacing \(D(B)\) by \(B\) in \(M\)
+also refutes the unadorned isomorphism when no lower gap is assumed.
+
+The finite certificate `code/cd\_fixed\_ideal.py` records every
+structure constant of \(A/(b^5)\) over \(\mathbb F_2\), checks all
+\(17^3\) basis associativity triples, and exhausts all \(2^{17}\)
+elements for the annihilator identities. It explicitly separates
+the extra annihilator \(kb^4\) caused by truncation. It also checks
+the action and faithful simple socle of the five-dimensional dual
+module on all \(32^2\) action pairs. The power-series normal form and
+the resolution above prove the infinite-ring assertions directly.
+
+If \(\mu^{n-1}(M)=0\), Lemma~(``Left-exact Ext on finite-length modules and top local cohomology'' {[}E:RESEARCH\_SA04:D1-2{]}) identifies the Ext module
+in (1) with \((0:_{H^n(M)}\mathfrak q)\). Their socles agree;
+the socle of \(D(A/\mathfrak q)\) is simple, so \(\mu^n(M)=1\).
+The no-gap theorem gives \(\operatorname{depth}M=n\), and
+Theorem~(``Faithful type-one tests for a canonical module'' {[}E:RESEARCH\_SA04:D1-5{]}) gives the stated conclusion. For \(n=0\),
+the same socle argument applies directly to \(M\); negative Ext is
+zero by convention.
+
+Finally let \(C=k[u,v]/(u,v)^2\), let \(A_0=C[[t]]\), take
+\(M_0=A_0\) and \(\mathfrak q_0=(t)\). The element \(t\) is regular,
+so \(\mu^0(M_0)=0\) and
+\(\operatorname{Ext}^1_{A_0}(A_0/(t),M_0)=C\).
+Nevertheless \(A_0\) is not Gorenstein: its regular parameter
+quotient has two-dimensional socle. Thus \(M_0\) is not its
+canonical module, despite faithfulness, the lower gap, and a
+Cohen--Macaulay (hence unmixed) base. The original hat must mean
+Matlis duality for the repaired characterization, as it does
+elsewhere in these notes.
+
+The idealized one-dimensional ring has a fixed-parameter Ext module isomorphic to the Matlis dual despite the embedded associated prime. With the lower Bass gap restored, socles in the torsion submodule give \ensuremath{\mu}\ensuremath{^{n}}=1 and the faithful type-one theorem applies. Replacing the Matlis dual by the cyclic module A/q changes the mathematical test.
+\end{proof}
+
+\noindent\textit{Source.} From ``Regular configurations, tame Euler characteristic and local duality in Grothendieck’s notes''. Check in the integration: targeted proof check.
+
+\begin{theorem}[The fixed-ideal Ext test fails even over a Cohen–Macaulay base]
+\label{theorem-research-sa04-d1-12}
+Let \((A,\mathfrak m,k)\) be a commutative Noetherian local ring of Krull dimension \(n\). Write \(\mathsf{fl}(A)\) for its finite-length modules, \(H^i(M)=H^i_{\mathfrak m}(M)\), \(E=E_A(k)\) for the injective hull, \(D(N)=\operatorname{Hom}_A(N,E)\) for Matlis duality, and \(\mu^i(M)=\dim_k\operatorname{Ext}^i_A(k,M)\) for the Bass numbers. Hats denote \(\mathfrak m\)-adic completion, and \(\Omega_A\) or \(\omega_{\widehat A}\) denotes a canonical module when it exists. Negative Ext groups are zero. Comonogenic means having a one-dimensional socle. Condition (D.1) says that \(M\) is finite and faithful and \(\operatorname{Ext}^n_A(A/\mathfrak q,M)\simeq D(A/\mathfrak q)\) for one fixed \(\mathfrak m\)-primary ideal \(\mathfrak q\). Condition (D.1) does not imply that \(M\) is canonical even when
+\(A\) is complete, Cohen--Macaulay, and unmixed, with a unique
+associated prime, and \(\mathfrak q\) is a regular parameter ideal.
+Thus the stronger historical meaning of ``équidimensionnel''
+in 101/41 does not repair that condition. The lower-gap correction
+in Theorem~823.66 applies to both meanings.
+\end{theorem}
+
+\begin{proof}
+Over any field \(k\) put
+\[\begin{aligned}
+ C&=k[x_1,x_2,x_3,x_4]/(x_1,x_2,x_3,x_4)^2,\\
+ T&=k[[t]],\qquad A=C[[t]],\qquad\mathfrak q=(t).
+ \end{aligned}\]
+The ring \(A\) is free of rank five over the discrete valuation ring
+\(T\), and \(t\) is regular. Its nilradical is
+\(\mathfrak p=(x_1,x_2,x_3,x_4)\), with \(A/\mathfrak p=T\).
+Since every element whose image in \(T\) is nonzero is a
+nonzerodivisor on \(A\), its sole associated prime is \(\mathfrak p\).
+It is therefore a complete Cohen--Macaulay unmixed ring of
+dimension one, explicitly a quotient of
+\(k[[t,x_1,x_2,x_3,x_4]]\).
+
+Let \(f_1,\ldots,f_4\) be the standard basis of \(T^4\) and put
+\(M=T^4\oplus kz\). Define
+\[N_1=E_{31},\quad N_2=E_{32},\quad
+ N_3=E_{41},\quad N_4=E_{42}.\]
+Define the \(A\)-module structure by the ordinary \(T\)-action on
+\(T^4\), by \(tz=0\), and by
+\[x_i f_j=tN_i f_j+\delta_{ij}z,
+ \qquad x_i z=0\qquad(1\leq i,j\leq4).
+ \qquad(\text{1})\]
+These are \(T\)-linear maps: on a power-series coefficient the
+\(z\)-component uses its constant term. Since all \(N_iN_j=0\),
+every composition \(x_ix_j\) is zero. The possible cross-term in
+the \(z\)-component is multiplied by \(t\), hence is zero as well.
+Thus (1) satisfies every defining relation of \(A\).
+
+The induced representation on the free quotient \(M/kz\) sends
+\[a_0(t)+\sum_{i=1}^4a_i(t)x_i
+ \quad\longmapsto\quad
+ a_0(t)I_4+t\sum_{i=1}^4a_i(t)N_i.\]
+The identity matrix and the four displayed matrix units have
+distinct supporting entries and are linearly independent over
+\(T\). As \(t\) is a nonzerodivisor in \(T\), this representation is
+faithful. Hence \(M\) itself is faithful.
+
+Modulo \(tM\), the five basis classes \(z,f_1,f_2,f_3,f_4\) satisfy
+\(x_if_j=\delta_{ij}z\) and \(x_iz=0\). This is precisely \(D(C)\):
+identify \(z\) with the functional dual to \(1\) and \(f_i\) with the
+functional dual to \(x_i\). The regular-element resolution
+\(0\to A\xrightarrow{t}A\to C\to0\) now gives
+\[\operatorname{Ext}^1_A(A/\mathfrak q,M)
+       =M/tM\simeq D(C)=D(A/\mathfrak q).\]
+Nevertheless the nonzero summand \(kz\) is annihilated by the
+maximal ideal, so \(\operatorname{depth}_A M=0\). It cannot be the
+canonical module of the one-dimensional Cohen--Macaulay ring \(A\).
+
+The certificate `code/cd\_unmixed\_fixed\_ideal.py` verifies
+the integral polynomial matrices with the relation \(tz=0\) and
+their five coefficient pivots. Its finite checks exhaust the
+quotient ring and module at \(t^2\), as well as the complete
+\(C\)-module duality table. The truncated representation has
+the expected four-dimensional annihilator generated by the
+\(tx_i\); the certificate records it explicitly. Faithfulness
+of the infinite module is the matrix-independence argument
+above, not an inference from truncation.
+
+C=k{[}x\ensuremath{_{1}},\ensuremath{\ldots},x\ensuremath{_{4}}{]}/(x\ensuremath{_{1}},\ensuremath{\ldots},x\ensuremath{_{4}})\ensuremath{^{2}} has length five, and A=C{[}{[}t{]}{]} is free over k{[}{[}t{]}{]}. Its nilradical is its sole associated prime. Against the one-step regular-parameter resolution, Ext\ensuremath{^{1}}(A/(t),M)=M/tM is D(C); the displayed module still has t-torsion and so cannot be canonical. The original proof establishes faithfulness by coefficient comparison over k{[}{[}t{]}{]}.
+\end{proof}
+
+\noindent\textit{Source.} From ``Regular configurations, tame Euler characteristic and local duality in Grothendieck’s notes''. Check in the integration: targeted proof check.
+
+\section{Dualizing modules}
+\label{section-beside-0dw3}
+
+\noindent
+This section stands beside Section~\ref{dualizing-section-dualizing-module} of the Stacks project.
+
+\begin{remark}[Localization of a canonical module can miss a component of smaller dimension]
+\label{remark-hexagon-series-i-elements-f73}
+Let \(R=k[[x,y,z]]\), \(I=(x)\cap(y,z)\) and \(A=R/I\). Its canonical module \(\omega_A=\operatorname{Ext}^1_R(A,R)\) vanishes after localization at \(P=(y,z)\), but the localization of \(A\) there is a field and has nonzero canonical module.
+\end{remark}
+
+\noindent
+\textit{Argument.} The components have dimensions two and one, so \(\dim A=2\) and the ambient regular ring has dimension three. The canonical module is the displayed Ext in codimension one. Localizing at \(P\) makes \(x\) a unit, giving \(A_P=R_P/PR_P=k((x))\). Ext localizes for these finite modules over the Noetherian ring. The ring \(R_P\) is regular local of dimension two with parameters \(y,z\). Its Koszul resolution of \(k(P)\) has dual cohomology concentrated in degree two, so \((\omega_A)_P=0\). A field is its own canonical module. Localization of a full dualizing complex followed by normalization at the prime accounts for the changed degree.
+
+\noindent\textit{Source.} From ``Through the Trenches of the Elements''. Check in the integration: independent re-proof.
+
+\begin{theorem}[Canonical-module sums after completion and their Azumaya obstruction]
+\label{theorem-research-sa04-d1-3}
+Let \((A,\mathfrak m,k)\) be a commutative Noetherian local ring of Krull dimension \(n\). Write \(\mathsf{fl}(A)\) for its finite-length modules, \(H^i(M)=H^i_{\mathfrak m}(M)\), \(E=E_A(k)\) for the injective hull, \(D(N)=\operatorname{Hom}_A(N,E)\) for Matlis duality, and \(\mu^i(M)=\dim_k\operatorname{Ext}^i_A(k,M)\) for the Bass numbers. Hats denote \(\mathfrak m\)-adic completion, and \(\Omega_A\) or \(\omega_{\widehat A}\) denotes a canonical module when it exists. Negative Ext groups are zero. Comonogenic means having a one-dimensional socle. For a finite \(M\) and an integer \(r>0\), the following conditions are equivalent:
+
+(a) \(\mu^{n-1}(M)=\mu^{n+1}(M)=0\) and \(\mu^n(M)=r\).
+
+(b) \(\operatorname{Ext}^n_A(-,M)\) is exact on \(\mathsf{fl}(A)\),
+and \(\mu^n(M)=r\).
+
+(c) \(A\) is Cohen--Macaulay and
+\(\widehat M\simeq\omega_{\widehat A}^{\oplus r}\).
+
+(d) \(\mu^i(M)=0\) for \(i\ne n\), and \(\mu^n(M)=r\).
+
+All these conditions imply that \(M\) is a faithful maximal
+Cohen--Macaulay module of injective dimension \(n\). Put
+\(\Lambda=\operatorname{End}_A(M)\). Then \(\Lambda\) is an Azumaya
+\(A\)-algebra of rank \(r^2\), and the following three statements are equivalent:
+\[\begin{gathered}
+ A\text{ has a canonical module }\Omega_A;\qquad
+ M\simeq\Omega_A^{\oplus r};\qquad
+ \Lambda\simeq\operatorname{Mat}_r(A).
+ \end{gathered}\]
+In particular the conclusion asked for in Problem C is true if \(r=1\),
+if \(A\) is complete, or if \(A\) is a quotient of a regular local ring.
+Without such a descent hypothesis it is false, as in
+Theorem~823.44. The obstruction is exactly the displayed splitting
+condition, not a missing Cohen--Macaulay hypothesis.
+\end{theorem}
+
+\begin{proof}
+Let \(0\ne M\) be finite over \(A\).
+
+\begin{enumerate}
+\item
+  There are no gaps in the Bass numbers:
+  \[\mu^i(M)>0\quad\Longleftrightarrow\quad
+   \operatorname{depth}_A M\leq i\leq\operatorname{id}_A M,\]
+  where an infinite injective dimension gives no upper bound.
+\item
+  If \(\operatorname{id}_A M<\infty\), then
+  \(\operatorname{id}_A M=\operatorname{depth}A\).
+\item
+  If \(\operatorname{Ext}^t_A(-,M)\) is nonzero and exact on
+  \(\mathsf{fl}(A)\), then
+  \[t=\dim A=\operatorname{depth}_A M=\operatorname{id}_A M.\]
+\item
+  A complete Cohen--Macaulay local ring has a canonical module
+  \(\omega\). A nonzero finite module \(G\) over it with
+  \(\operatorname{depth}G=\operatorname{id}G=\dim A\) is isomorphic to
+  \(\omega^{\oplus r}\), where \(r=\mu^n(G)\). For the canonical module,
+  \(\mu^i(\omega)=\delta_{in}\) and
+  \(A\xrightarrow{\sim}\operatorname{End}_A(\omega)\) is the scalar map.
+\end{enumerate}
+
+Part (a) is Fossum--Foxby--Griffith--Reiten
+FFGR1975 (Theorem 1.1), applied to the maximal prime of \(A\);
+the endpoints are the usual definitions by the first and last nonzero
+Bass number. Part (b) is Bass's formula
+Bass1963 (Lemma 3.3). Part (c) is
+FFGR1975 (Theorem 3.8 and properties (3.2),(3.4)):
+the theorem gives a Gorenstein module and \(t=\dim A\), and those two
+properties give exactly the displayed equalities. Part (d) follows from
+FFGR1975 ((3.6),(3.7), Corollary 4.7). Equivalently, the scalar
+endomorphism statement and the Bass numbers follow by local duality and
+biduality, in the precise formulations
+StacksDuality (Theorem 47.18.3, Lemma 47.15.3).
+These sources were opened at these locators. We do not use Theorem 4.9
+
+Suppose (a). The no-gap theorem forces \(\operatorname{depth}M=n\):
+otherwise \(\mu^{n-1}(M)>0\), since \(\mu^n(M)>0\). It also forces
+\(\operatorname{id}M=n\), since a longer injective resolution would make
+\(\mu^{n+1}(M)>0\). Bass's formula gives \(\operatorname{depth}A=n\).
+The same argument includes \(n=0\), with the lower vanishing automatic.
+
+Completion preserves these Bass numbers. Indeed, tensor a resolution of
+\(k\) by finite free \(A\)-modules with the flat algebra \(\widehat A\) and
+apply \(\operatorname{Hom}\) into \(\widehat M\); flat base change gives
+\[\operatorname{Ext}^i_{\widehat A}(k,\widehat M)
+ \simeq\operatorname{Ext}^i_A(k,M)\otimes_A\widehat A
+ \simeq\operatorname{Ext}^i_A(k,M).\]
+Consequently \(\widehat M\) too has depth and injective dimension \(n\).
+the classification of maximal-dimensional Gorenstein modules over a complete Cohen--Macaulay local ring as finite direct sums of its canonical module {[}lit:SA04ExternalFFGR1975, (3.6), (3.7) and Corollary 4.7{]} gives (c). Conversely (c) gives (d) by the same
+base-change calculation and the Bass numbers of the canonical module.
+Condition (d) gives (a), and Lemma~(``Left-exact Ext on finite-length modules and top local cohomology'' {[}E:RESEARCH\_SA04:D1-2{]}) gives (a)\(\Rightarrow\)(b).
+For (b)\(\Rightarrow\)(c), apply the exact-Ext criterion for a Gorenstein module {[}lit:SA04ExternalFFGR1975, Theorem 3.8 and (3.2), (3.4){]} to the nonzero
+exact functor, then apply the same completion argument. This also proves
+the exact-Ext version inserted on 101/38 without assuming the lower
+vanishing separately.
+
+The scalar action on the completed canonical module is faithful, by
+\(\widehat A\simeq\operatorname{End}_{\widehat A}(\omega_{\widehat A})\).
+Thus \(\widehat M\), and hence \(M\), is faithful. At a minimal prime
+\(\mathfrak q\) of \(\widehat A\), localization of its canonical module is
+the injective hull of the residue field of the Artinian local ring
+\(\widehat A_{\mathfrak q}\); Matlis duality preserves length, so
+\(\ell(\widehat M_{\mathfrak q})=r\ell(\widehat A_{\mathfrak q})\).
+For a minimal prime \(\mathfrak p\) of \(A\), choose a minimal
+\(\mathfrak q\) above it. Flat local base change from \(A_{\mathfrak p}\)
+to \(\widehat A_{\mathfrak q}\) multiplies both finite lengths by the
+same positive number
+\(\ell_{\widehat A_{\mathfrak q}}
+(\widehat A_{\mathfrak q}/\mathfrak p\widehat A_{\mathfrak q})\).
+Cancelling it proves the length formula in Lemma~(``Left-exact Ext on finite-length modules and top local cohomology'' {[}E:RESEARCH\_SA04:D1-2{]}).
+
+Finite-module Hom commutes with this flat base change, so
+\[\widehat A\otimes_A\Lambda
+ \simeq\operatorname{End}_{\widehat A}(\widehat M)
+ \simeq\operatorname{Mat}_r(\widehat A).\]
+Faithfully flat descent makes \(\Lambda\) finite projective, hence free,
+of rank \(r^2\). The multiplication map
+\(\Lambda\otimes_A\Lambda^{\mathrm{op}}\to
+\operatorname{End}_A(\Lambda)\) becomes an isomorphism after completion
+and therefore already is one. This is the Azumaya condition.
+
+If \(\Lambda\) is split, matrix units act on \(M\); with
+\(\Omega=e_{11}M\) they give \(M\simeq\Omega^{\oplus r}\).
+After completion, \(e_{11}\) is a primitive matrix idempotent, whose image
+on \(\omega_{\widehat A}^{\oplus r}\) is one copy of
+\(\omega_{\widehat A}\). Thus \(\Omega\) is a canonical module of \(A\).
+Conversely suppose \(\Omega_A\) exists. The completed modules \(M\) and
+\(\Omega_A^{\oplus r}\) are isomorphic. That isomorphism descends: flat
+base change for their Hom module lets us choose an actual homomorphism
+whose reduction modulo \(\mathfrak m\) agrees with the completed
+isomorphism. Nakayama makes it surjective. Its completion is a surjective
+endomorphism of a finite module after choosing the given isomorphism,
+and is therefore injective as well; faithful flatness kills the original
+kernel. Hence \(M\simeq\Omega_A^{\oplus r}\) and
+\(\Lambda\simeq\operatorname{Mat}_r(A)\).
+For \(r=1\) the scalar map \(A\to\Lambda\) is an isomorphism because its
+completion is. Complete rings have a canonical module; a
+Cohen--Macaulay quotient \(A=S/I\) of a regular local ring of dimension
+\(d\) has canonical module \(\operatorname{Ext}^{d-n}_S(A,S)\) by local
+duality. This verifies all the stated sufficient descent hypotheses.
+
+Completion is flat on finite-module Hom, so the endomorphism algebra becomes Mat\_r after completion. The Azumaya criterion descends faithfully flatly. A full set of matrix units over the original local ring splits M as r identical summands, and completion of each summand is the canonical module. The extra descent condition is exactly splitting of the algebra.
+\end{proof}
+
+\noindent\textit{Source.} From ``Regular configurations, tame Euler characteristic and local duality in Grothendieck’s notes''. Check in the integration: targeted proof check.
+
+\begin{theorem}[A local UFD with a canonical double after completion but no canonical module]
+\label{theorem-research-sa04-d1-4}
+For a Noetherian local ring \((R,\mathfrak m,k)\), write \(\mu^i_R(G)=\dim_k\operatorname{Ext}^i_R(k,G)\) and call a finite module canonical when its completion is a canonical module of \(\widehat R\). There are two-dimensional Cohen--Macaulay local unique factorization
+domains \(R\) and finite \(R\)-modules \(G\) for which
+\[\mu^i_R(G)=\begin{cases}2&i=2,\\0&i\ne2,\end{cases}\]
+but \(R\) has no canonical module. Thus \(G\) satisfies every non-normalized
+Ext hypothesis of Problem C, and cannot be a sum of copies of a
+fundamental module of \(R\).
+\end{theorem}
+
+\begin{proof}
+We give the construction and its precise existence and descent inputs,
+rather than assume that a canonical summand descends. Let
+\[T=\mathbb C[[X^4,X^3Y,X^2Y^2,XY^3,Y^4]],\qquad
+ I=(X^4,X^3Y)T.\]
+Use the local UFD \(R=R_4\) whose completion is \(T\), constructed in the
+Examples of Rotthaus--Weston--Wiegand RWW1999 (pp.~2--4)
+using Heitmann's completion theorem. More precisely, every local UFD
+with completion \(T\) works; the cited existence theorem supplies such
+rings, so no unproved algebraization assertion is part of this choice.
+The ring \(T\) is the invariant subring of \(\mathbb C[[X,Y]]\) for the
+order-four action \((X,Y)\mapsto(iX,iY)\). It is a complete normal local
+domain of dimension two. Thus it is Cohen--Macaulay, and faithful flatness
+of completion makes \(R\) two-dimensional and Cohen--Macaulay as well.
+
+The opened Propositions 1 and 2 of RWW1999 give
+\[\operatorname{Cl}(T)=\mathbb Z/4\mathbb Z\,[I],\qquad
+ \omega_T\simeq I^2,\qquad [\omega_T]=2[I]\ne0.\]
+Their Proposition 3 states: if a two-dimensional local Noetherian ring
+\(R\) has normal-domain completion \(T\), a finite torsion-free \(T\)-module
+\(N\) is extended from \(R\) if and only if its divisor class is in the
+image of \(\operatorname{Cl}(R)\to\operatorname{Cl}(T)\).
+All hypotheses hold here: \(R\) is a UFD, its completion is the displayed
+normal two-dimensional ring, and \(N=\omega_T\oplus\omega_T\) is
+finite and torsion-free. Since \(\operatorname{Cl}(R)=0\) and
+\([N]=4[I]=0\), that proposition supplies a finite torsion-free \(R\)-module
+\(G\) with \(\widehat G\simeq N\). For specificity, its construction is
+as follows. Choose a Bourbaki sequence
+\(0\to T\to N\to L\to0\), with \(L\) an ideal. Its reflexive hull
+\(L^{**}\) has class zero and is \(T\). The quotient \(T/L\) has finite length,
+so the map \(T\to T/L\) descends to \(R\) and its kernel is an ideal \(J\)
+with \(\widehat J\simeq L\). The extension class lies in
+\[\operatorname{Ext}^1_T(L,T)
+ \simeq\widehat R\otimes_R\operatorname{Ext}^1_R(J,R)
+ \simeq\operatorname{Ext}^1_R(J,R),\]
+because this Ext module is supported only at the maximal ideal and has
+finite length. Take \(G\) to be the middle term of the corresponding
+extension \(0\to R\to G\to J\to0\). This is precisely the descent
+construction in the proof of the cited Proposition 3, and proves that
+the chosen module is an actual finite \(R\)-module.
+
+The completion calculation of Theorem~(``Canonical-module sums after completion and their Azumaya obstruction'' {[}E:RESEARCH\_SA04:D1-3{]}) gives the displayed
+Bass numbers. If a canonical module of \(R\) existed, its completion
+would be \(\omega_T\). The same descent criterion would force
+\([\omega_T]=0\) in \(\operatorname{Cl}(T)\), contrary to \(2[I]\ne0\).
+This verifies the failure of the requested conclusion. In particular
+\(R\) cannot be a quotient of a regular local ring: its Cohen--Macaulay
+property would then supply a canonical module, as proved in
+Theorem~(``Canonical-module sums after completion and their Azumaya obstruction'' {[}E:RESEARCH\_SA04:D1-3{]}). Hence this counterexample respects, rather than
+contradicts, the quotient-regular restriction explicitly retained in
+Proposition 14 on 101/32 and in the new setup on 101/41.
+
+For an elementary check of the numerical input, \(T/(X^4,Y^4)\) has basis
+\(1,X^3Y,X^2Y^2,XY^3\); its maximal ideal squares to zero and its socle
+has dimension three. This agrees with the three generators of \(I^2\).
+The accompanying program `cd\_certificates.py` verifies this finite
+quotient and the class arithmetic \(2\ne0\), \(2+2=0\) in \(\mathbb Z/4\).
+The infinite UFD existence and descent steps are the opened theorems,
+not finite computations claimed as proofs.
+
+In the Rotthaus--Weston--Wiegand local UFD example, completion yields the stated two canonical summands. A canonical module over the domain would be rank-one reflexive and therefore free on a local UFD, forcing the completed ring to be Gorenstein. The source rules this out and exhibits the descended double.
+\end{proof}
+
+\noindent\textit{Source.} From ``Regular configurations, tame Euler characteristic and local duality in Grothendieck’s notes''. Check in the integration: targeted proof check.
+
+\begin{theorem}[Faithful type-one tests for a canonical module]
+\label{theorem-research-sa04-d1-5}
+Let \((A,\mathfrak m,k)\) be a commutative Noetherian local ring of Krull dimension \(n\). Write \(\mathsf{fl}(A)\) for its finite-length modules, \(H^i(M)=H^i_{\mathfrak m}(M)\), \(E=E_A(k)\) for the injective hull, \(D(N)=\operatorname{Hom}_A(N,E)\) for Matlis duality, and \(\mu^i(M)=\dim_k\operatorname{Ext}^i_A(k,M)\) for the Bass numbers. Hats denote \(\mathfrak m\)-adic completion, and \(\Omega_A\) or \(\omega_{\widehat A}\) denotes a canonical module when it exists. Negative Ext groups are zero. Comonogenic means having a one-dimensional socle. Let \(M\ne0\) be maximal Cohen--Macaulay, so
+\(\operatorname{depth}_A M=\dim A=n\).
+The conditions \(\mu^{n-1}(M)=\mu^{n+1}(M)=0\) and \(\mu^n(M)=r>0\)
+are equivalent to \(A\) being Cohen--Macaulay and
+\(\widehat M\simeq\omega_{\widehat A}^{\oplus r}\).
+If \(r=1\) or \(A\) is a quotient of a regular local ring, they are equivalent
+to the manuscript's conclusion \(M\simeq\Omega_A^{\oplus r}\).
+
+For the normalized closing theorem the following are equivalent, with no
+quotient-regular assumption:
+
+(a) \(A\) is Cohen--Macaulay and \(M\simeq\Omega_A\).
+
+(b) \(\mu^n(M)=1\) and \(\mu^{n+1}(M)=0\).
+
+(c) \(\operatorname{Ext}^n_A(-,M)\) is a duality on
+\(\mathsf{fl}(A)\), or equivalently \(H^n(M)\simeq E\).
+
+(d) \(M\) is faithful and \(\mu^n(M)=1\).
+
+(e) \(M\) is faithful and, for a fixed \(\mathfrak m\)-primary ideal
+\(\mathfrak q\), \(\operatorname{Ext}^n_A(A/\mathfrak q,M)\) is comonogenic.
+
+(f) \(M\) is faithful and, for a system of parameters
+\(x_1,\ldots,x_n\), \(M/(x_1,\ldots,x_n)M\) is comonogenic.
+
+The assumption that \(M\) is maximal Cohen--Macaulay may in (b)--(e) be
+replaced by \(\mu^{n-1}(M)=0\), provided the nonzero socle/type condition
+is retained. The unqualified version of (f) on 101/33, before faithfulness
+is inserted on 101/40, is false.
+\end{theorem}
+
+\begin{proof}
+Let \(0\ne M\) be finite over \(A\).
+
+\begin{enumerate}
+\item
+  There are no gaps in the Bass numbers:
+  \[\mu^i(M)>0\quad\Longleftrightarrow\quad
+   \operatorname{depth}_A M\leq i\leq\operatorname{id}_A M,\]
+  where an infinite injective dimension gives no upper bound.
+\item
+  If \(\operatorname{id}_A M<\infty\), then
+  \(\operatorname{id}_A M=\operatorname{depth}A\).
+\item
+  If \(\operatorname{Ext}^t_A(-,M)\) is nonzero and exact on
+  \(\mathsf{fl}(A)\), then
+  \[t=\dim A=\operatorname{depth}_A M=\operatorname{id}_A M.\]
+\item
+  A complete Cohen--Macaulay local ring has a canonical module
+  \(\omega\). A nonzero finite module \(G\) over it with
+  \(\operatorname{depth}G=\operatorname{id}G=\dim A\) is isomorphic to
+  \(\omega^{\oplus r}\), where \(r=\mu^n(G)\). For the canonical module,
+  \(\mu^i(\omega)=\delta_{in}\) and
+  \(A\xrightarrow{\sim}\operatorname{End}_A(\omega)\) is the scalar map.
+\end{enumerate}
+
+Part (a) is Fossum--Foxby--Griffith--Reiten
+FFGR1975 (Theorem 1.1), applied to the maximal prime of \(A\);
+the endpoints are the usual definitions by the first and last nonzero
+Bass number. Part (b) is Bass's formula
+Bass1963 (Lemma 3.3). Part (c) is
+FFGR1975 (Theorem 3.8 and properties (3.2),(3.4)):
+the theorem gives a Gorenstein module and \(t=\dim A\), and those two
+properties give exactly the displayed equalities. Part (d) follows from
+FFGR1975 ((3.6),(3.7), Corollary 4.7). Equivalently, the scalar
+endomorphism statement and the Bass numbers follow by local duality and
+biduality, in the precise formulations
+StacksDuality (Theorem 47.18.3, Lemma 47.15.3).
+These sources were opened at these locators. We do not use Theorem 4.9
+
+The first paragraph follows from Theorem~(``Canonical-module sums after completion and their Azumaya obstruction'' {[}E:RESEARCH\_SA04:D1-3{]}) and its descent
+criterion. The assumed depth supplies the lower vanishing. That theorem
+and Lemma~(``Left-exact Ext on finite-length modules and top local cohomology'' {[}E:RESEARCH\_SA04:D1-2{]}) prove (a)\(\Leftrightarrow\)(b)\(\Leftrightarrow\)(c)
+and (a)\(\Rightarrow\)(d).
+
+Suppose (d). Pass to completion; faithfulness transfers because an
+injection \(A\hookrightarrow M^s\) obtained from a finite generating set
+of \(M\) remains injective after tensoring with \(\widehat A\). For a
+maximal Cohen--Macaulay module, the direct-limit description
+\[H^n(M)=\varinjlim_s M/(x_1^s,\ldots,x_n^s)M\]
+has injective transition maps, given by multiplication by
+\(x_1\cdots x_n\), since the parameters form an \(M\)-regular sequence.
+Its annihilator is therefore
+\[\bigcap_{s\geq1}\operatorname{Ann}_A
+       (M/(x_1^s,\ldots,x_n^s)M)=\operatorname{Ann}_A M;\]
+the equality follows from Krull intersection applied to \(M\).
+The same argument over \(\widehat A\) proves that the annihilator of
+\(H^n(M)\) as a \(\widehat A\)-module is zero.
+The edge isomorphism makes its socle one-dimensional, so its injective
+hull is \(E\) and \(H^n(M)\subset E\). Matlis duality turns this inclusion
+into a quotient \(\widehat A\mathchar\numexpr"3000+\symAMSa*"100+"10\relax  D(H^n(M))\), say
+\(D(H^n(M))=\widehat A/J\). Its annihilator is \(J\), which must be zero.
+Consequently \(H^n(M)=E\), proving (c). This argument makes explicit why
+faithfulness over the completed ring, not merely a statement about
+minimal primes of \(A\), is the exact condition used.
+
+For (e), the edge isomorphism identifies its displayed module with
+\((0:_{H^n(M)}\mathfrak q)\). Its socle is exactly the socle of \(H^n(M)\),
+since \(\mathfrak q\subset\mathfrak m\). Thus (e) and (d) are equivalent.
+For an \(M\)-regular element \(x\in\mathfrak m\), the long exact sequence
+of \(0\to M\xrightarrow{x}M\to M/xM\to0\), with multiplication by
+\(x\) zero on \(\operatorname{Ext}^i_A(k,M)\), shifts the first nonzero
+Ext group down by one. Iteration through the parameters gives
+\[\operatorname{Hom}_A(k,M/(x_1,\ldots,x_n)M)
+ \simeq\operatorname{Ext}^n_A(k,M).\]
+This proves (f)\(\Leftrightarrow\)(d), including \(n=0\), when the parameter
+sequence is empty.
+
+Finally, if the lower vanishing replaces maximal Cohen--Macaulayness,
+the positive \(n\)th Bass number and the absence of gaps between the first and final nonzero Bass numbers {[}lit:SA04ExternalFFGR1975, Theorem 1.1{]} force
+\(\operatorname{depth}M=n\). For (e), the positive socle and the edge
+isomorphism supply that positive Bass number. Thus the preceding proof
+applies. Faithfulness cannot be deleted from (f): over
+\(A=k[[x,y]]/(x^2,xy)\), the module \(M=A/(x)=k[[y]]\) is maximal
+Cohen--Macaulay and \(M/yM=k\), but \(A\) has the nonzero socle element
+\(x\) and is not Cohen--Macaulay. This example, including its Bass numbers,
+is checked in Theorem~(``Each pair of three Bass-number conditions is insufficient'' {[}E:RESEARCH\_SA04:D1-9{]}).
+
+For r=1 the endomorphism algebra of rank one is the ground ring. Over a quotient of a regular local ring a canonical module exists independently, so after completion and finite-module descent Hom recovers the canonical direct sums. In the general case faithfulness cannot be weakened to full support.
+\end{proof}
+
+\noindent\textit{Source.} From ``Regular configurations, tame Euler characteristic and local duality in Grothendieck’s notes''. Check in the integration: targeted proof check.
+
+\begin{theorem}[A faithful module with one top Bass number is canonical]
+\label{theorem-research-sa04-d1-10}
+Let \((A,\mathfrak m,k)\) be a commutative Noetherian local ring of Krull dimension \(n\). Write \(\mathsf{fl}(A)\) for its finite-length modules, \(H^i(M)=H^i_{\mathfrak m}(M)\), \(E=E_A(k)\) for the injective hull, \(D(N)=\operatorname{Hom}_A(N,E)\) for Matlis duality, and \(\mu^i(M)=\dim_k\operatorname{Ext}^i_A(k,M)\) for the Bass numbers. Hats denote \(\mathfrak m\)-adic completion, and \(\Omega_A\) or \(\omega_{\widehat A}\) denotes a canonical module when it exists. Negative Ext groups are zero. Comonogenic means having a one-dimensional socle. For a finite \(A\)-module \(M\), the condition
+\[\operatorname{Ann}_A M=0,\qquad\mu^n(M)=1\]
+already implies that \(A\) is Cohen--Macaulay and \(M\simeq\Omega_A\).
+Thus the faithful test contemplated on 101/32,36,41 is true even without
+the lower vanishing. The bracketed alternative ``full support'' on
+101/41 is false. A faithful module with a single comonogenic
+\(\operatorname{Ext}^n_A(A/\mathfrak q,M)\) or parameter quotient is also
+insufficient without further hypotheses, as in Theorem~823.57(d).
+\end{theorem}
+
+\begin{proof}
+We spell out the application of the opened modern source, including the
+input stronger than Roberts's ring theorem. We use Puthenpurakal's
+Puthenpurakal2026 (Theorem 1.6 and Lemma 1.7), whose full arXiv
+LaTeX source and proofs in Sections 3--5 were read. The first says that
+\[\sum_{i=0}^{n-1}(-1)^i\mu^{n-1-i}(M)\geq0,\]
+with equality exactly for maximal Cohen--Macaulay \(M\); the second is
+the inequality
+\(\mu^j(\mathfrak p,M)\leq\mu^{j+1}(\mathfrak q,M)\)
+when \(\mathfrak p\subset\mathfrak q\) is a saturated prime inclusion,
+applied over \(A_{\mathfrak q}\). These are the precise inputs, and the
+following is the derivation of the test from them, as in that paper's
+Section 5. This reference is a 2026 preprint, not a statement attributed
+to Roberts's 1983 paper.
+
+Completion preserves the Bass number and faithfulness, as proved above.
+We work over the completed ring. For any top-dimensional minimal prime
+\(\mathfrak p\), iterate the second inequality along a length-\(n\) chain
+to \(\mathfrak m\). It gives
+\(0<\mu^0(\mathfrak p,M)\leq\mu^n(M)=1\).
+The module \(M_{\mathfrak p}\) is faithful over the Artinian ring
+\(A_{\mathfrak p}\) and has simple socle. The dimension-zero proof in
+Theorem~(``Faithful type-one tests for a canonical module'' {[}E:RESEARCH\_SA04:D1-5{]}) makes it that ring's injective hull, so
+\(\ell(M_{\mathfrak p})=\ell(A_{\mathfrak p})\).
+Local duality over a complete regular local ring mapping onto \(A\)
+then gives the same lengths for
+\(K=D(H^n(M))\) at all those primes. The associativity formula for
+Hilbert--Samuel multiplicity consequently gives
+\(e_n(K)=e_n(A)\), where \(e_n\) is ordinary multiplicity in dimension \(n\)
+and zero for modules of smaller dimension. It is nonnegative and
+additive on finite modules.
+
+In the \(\mathfrak m\)-torsion part of a minimal injective resolution of
+\(M\), the degree-\(n\) term is \(E\) because \(\mu^n(M)=1\). Let \(B\) be the
+image into it, \(Z\) the kernel out of it, and \(U=E/Z\). Dualizing
+\(0\to B\to Z\to H^n(M)\to0\) and
+\(0\to Z\to E\to U\to0\) gives
+\[0\to K\to D(Z)\to D(B)\to0,\qquad
+ 0\to D(U)\to A\to D(Z)\to0.\]
+Additivity and \(e_n(K)=e_n(A)\) force
+\(e_n(D(B))=e_n(D(U))=0\). In particular \(D(B)\) vanishes at every
+top-dimensional minimal prime. Dualizing the part of the resolution
+ending in \(B\) gives a finite complex with terms
+\(A^{\mu^{n-1}(M)},\ldots,A^{\mu^0(M)}\) and left kernel \(D(B)\).
+Its other homology modules are \(D(H^i(M))\), of dimension at most \(i\)
+by local duality. At a top-dimensional minimal prime the complex is
+therefore exact, including its left end. Taking alternating lengths
+shows that the displayed partial Bass-number sum is zero. The first
+quoted input makes \(M\) maximal Cohen--Macaulay. Theorem~(``Faithful type-one tests for a canonical module'' {[}E:RESEARCH\_SA04:D1-5{]})(d)
+now gives the canonical-module conclusion and descends it to the
+original ring. The case \(n=0\) is its Artinian proof directly.
+
+For the full-support alternative, take
+\(A=k[[x,y]]/(x^2,xy)\) and \(M=A/(x)\). The ideal \((x)\) is nilpotent, so
+\(\operatorname{Supp}M=\operatorname{Spec}A\); Theorem~(``Each pair of three Bass-number conditions is insufficient'' {[}E:RESEARCH\_SA04:D1-9{]})
+computes \(\mu^1(M)=1\). Nevertheless \(A\) has depth zero and dimension
+one. Thus full support is strictly insufficient in exactly the
+bracketed formulation.
+
+Puthenpurakal's saturated-chain inequality bounds the Bass number at each top-dimensional minimal prime by one. Faithfulness forces the Artinian localized module with simple socle to be its injective hull, with the ring's length. Multiplicity and the partial Bass sum then force maximal Cohen--Macaulayness; the completed rank-one calculation descends. The paper and theorem numbers are essential inputs to this implication.
+\end{proof}
+
+\noindent\textit{Source.} From ``Regular configurations, tame Euler characteristic and local duality in Grothendieck’s notes''. Check in the integration: targeted proof check.
+
+\section{Injective hull of the residue field}
+\label{section-beside-08z1}
+
+\noindent
+This section stands beside Section~\ref{dualizing-section-hull-residue-field} of the Stacks project.
+
+\begin{example}[Orthogonal complements of cyclic submodules in fraction-module duality]
+\label{example-hexagon-series-w-camp-duality-annihilator-cyclic}
+Over a PID A with fraction field K, pair A/(t) with itself by (a,b)\ensuremath{\mapsto}ab/t in K/A, for a nonzero nonunit t. For d dividing t the submodule dA/tA has annihilator (t/d)A/tA. Thus for t=\ensuremath{\pi}\ensuremath{^{n}} and d=\ensuremath{\pi}\ensuremath{^{r}} its length is n\ensuremath{-}r and that of its annihilator is r. In \ensuremath{\mathbf{Z}}/12 the annihilator of 4\ensuremath{\mathbf{Z}}/12 is {0,3,6,9}.
+\end{example}
+
+\noindent
+\textit{Argument.} A class b is orthogonal to dA/tA exactly when it is orthogonal to the generator d. This means db\ensuremath{\in}tA and is equivalent by cancellation in the domain to b\ensuremath{\in}(t/d)A. The chain by powers of the prime \ensuremath{\pi} has simple factors A/(\ensuremath{\pi}), giving the stated lengths. For d=4 and t=12 the divisibility condition is 3\textbar b.
+
+\noindent\textit{Source.} From ``Notes from the Camp''. Check in the integration: targeted proof check.
+
+\begin{example}[A complete DVR has a reflexive fraction field but an infinite direct sum of cyclic torsion modules is not minimax]
+\label{example-hexagon-series-w-camp-321}
+For a complete DVR R with uniformizer \ensuremath{\pi}, field K and E=K/R, K and R\ensuremath{\oplus}E are minimax and Matlis reflexive. K is neither Noetherian nor Artinian. In contrast, P=\ensuremath{\oplus}\ensuremath{_{n}}\ensuremath{\geq}\ensuremath{_{1}}R/(\ensuremath{\pi}\ensuremath{^{n}}) and R\ensuremath{\oplus}P are not minimax. This refutes Sadeqi, Example 2.7, for R=\ensuremath{\mathbf{Z}}\ensuremath{_{p}}.
+\end{example}
+
+\noindent
+\textit{Argument.} E is the injective hull of the residue field. Its proper submodules are the finite stages \ensuremath{\pi}\ensuremath{^{-n}}R/R (or zero), since a class of exact order \ensuremath{\pi}\ensuremath{^{n}} generates that entire stage. This gives the descending chain condition. The inclusions of R into K and into R\ensuremath{\oplus}E have Artinian quotient E. Thus both middle modules are minimax and Krause's complete-local criterion gives reflexivity. The ascending lattices \ensuremath{\pi}\ensuremath{^{-n}}R and descending lattices \ensuremath{\pi}\ensuremath{^{n}}R witness the two chain failures for K. In P or R\ensuremath{\oplus}P, the projection of any finitely generated submodule to P is supported in a finite initial block. The infinite tail splits off the quotient and has a strictly decreasing sequence of tails. No such quotient is Artinian.
+
+\noindent\textit{Source.} From ``Notes from the Camp''. Check in the integration: targeted proof check.
+
+\begin{remark}[A Matlis-reflexive injective module whose submodules violate the maximal condition]
+\label{remark-hexagon-series-w-camp-f09}
+For a complete DVR R with field K, uniformizer \ensuremath{\pi} and residue field k, E=K/R is injective, pure-injective and Matlis reflexive, but contains a family of nonzero submodules with no maximal member. This contradicts the final equivalence in Sadeqi, Proposition 2.15.
+\end{remark}
+
+\noindent
+\textit{Argument.} E is the injective hull of k: it is divisible, hence injective over the PID, and every nonzero cyclic submodule contains \ensuremath{\pi}\ensuremath{^{-1}}R/R\ensuremath{\cong}k. It is Artinian since its proper submodules are the finite stages \ensuremath{\pi}\ensuremath{^{-n}}R/R. Matlis duality over the complete ring takes E to R and R to E under the canonical evaluation, so E is reflexive. The family \ensuremath{\pi}\ensuremath{^{-n}}R/R for n=1,2,\ensuremath{\ldots}{} is strictly increasing. Injectivity also implies pure-injectivity.
+
+\noindent\textit{Source.} From ``Notes from the Camp''. Check in the integration: targeted proof check.
+
+\begin{remark}[Pure-injective indecomposable modules need not be Matlis reflexive]
+\label{remark-hexagon-series-w-camp-f10}
+Let R=k{[}{[}x,y{]}{]} for a field k and K=Frac(R). The R-module K is injective and indecomposable, and it has no infinite direct sum of nonzero modules as a direct summand. Nevertheless K is not Matlis reflexive. Hence the first proposed equivalence in Sadeqi, Proposition 2.15, also fails.
+\end{remark}
+
+\noindent
+\textit{Argument.} For any nonzero ideal J\ensuremath{\subset}R and R-linear u:J\ensuremath{\to}K, choose 0\ensuremath{\neq}a\ensuremath{\in}J. For b\ensuremath{\in}J, a u(b)=u(ab)=b u(a), so u extends to R by multiplication by u(a)/a. Baer's criterion gives injectivity, and therefore pure-injectivity. An endomorphism of K similarly sends b/a to (b/a)u(1). Thus End\_R K=K, which has no nontrivial idempotents, so K is indecomposable. If N\ensuremath{\subset}K is finitely generated and K/N is Artinian, localization at the nonmaximal prime q=(x) makes that quotient zero: each cyclic submodule of an Artinian module over a Noetherian local ring has finite length and is killed by a power of the maximal ideal. Therefore K=N\_q would be finite over the DVR R\_q. The generators would have x-adic valuations bounded below, whereas K contains x\ensuremath{^{-m}} for all m. This is impossible. Thus K is not minimax, so by Krause's Proposition 6.1 it is not Matlis reflexive.
+
+\noindent\textit{Source.} From ``Notes from the Camp''. Check in the integration: targeted proof check.
+
+\begin{remark}[Noetherian modules need not have finite prime support even when every subquotient excludes infinite direct sums]
+\label{remark-hexagon-series-w-camp-f11}
+In the complete Noetherian local ring R=k{[}{[}x,y{]}{]}, the R-module R has no subquotient isomorphic to an infinite direct sum of nonzero modules. Its ordinary support is infinite. This refutes the support inference in the cited proof of the minimax theorem.
+\end{remark}
+
+\noindent
+\textit{Argument.} Every subquotient of a Noetherian module is Noetherian. An infinite direct sum of nonzero modules contains a strictly increasing chain of finite partial sums. Since Ann\_R(R)=0, Supp\_R(R)=Spec R. The ideals (x\ensuremath{-}y\ensuremath{^{n}}), n\ensuremath{\geq}1, give distinct primes: substituting x=y\ensuremath{^{n}} gives quotient k{[}{[}y{]}{]} and distinguishes the remaining generators. Krause's finite-support condition refers to maximal-ideal completion factors, of which R has just one.
+
+\noindent\textit{Source.} From ``Notes from the Camp''. Check in the integration: targeted proof check.
+
+\section{Local cohomology}
+\label{section-beside-0952}
+
+\noindent
+This section stands beside Section~\ref{dualizing-section-local-cohomology} of the Stacks project.
+
+\begin{theorem}[The isolated-zero formula]
+\label{theorem-oq1022-q07-thm-1}
+Let \(k\) be a field and \(X=\operatorname{Spec}R\) a smooth affine \(k\)-scheme of pure dimension \(n\geq2\), equipped with an étale morphism to \(\mathbb A_k^n\). Denote its coordinate functions by \(x_1,\ldots,x_n\), the basis of \(\Omega=\Omega^1_{X/k}\) by \(dx_1,\ldots,dx_n\), and the dual basis of \(T_X=\mathcal Hom_{\mathcal O_X}(\Omega,\mathcal O_X)\) by \(\partial_1,\ldots,\partial_n\). Write \(\Omega^a=\Lambda^a\Omega\) and
+
+\[\xi=\sum_{i=1}^n f_i\partial_i,\qquad I=(f_1,\ldots,f_n),\qquad
+J=(\partial_jf_i)_{i,j=1}^n,\qquad
+\omega_x=dx_1\wedge\cdots\wedge dx_n.\]
+
+Initially the underlying set of \(V(I)\) is one closed point \(p\). Its scheme structure may be nonreduced. Set \(Y=\{p\}\), \(U=X\setminus Y\), \(i:U\hookrightarrow X\), \(\mathcal F=\mathcal O_X\xi\), and \(N=T_X/\mathcal F\). The localized principal-parts class for Bott's partial connection is denoted \(P(N,D)\), with exactly the construction supplied in {[}S1{]}.
+
+For a square matrix \(A\) over a commutative ring, define
+
+\[\det(1+tA)=\sum_{r\geq0}\sigma_r(A)t^r,\qquad \sigma_0(A)=1.\]
+
+Coefficients past the size of the matrix are zero. If \(P\in\mathbb Z[c_1,c_2,\ldots]\) is homogeneous for \(\operatorname{wt}(c_r)=r\), define \(P(A)=P(\sigma_1(A),\sigma_2(A),\ldots)\), with integer coefficients mapped to \(k\). The proof also permits coefficients in \(k\). Thus \(c_1^n(A)=(\operatorname{tr}A)^n\) and \(c_n(A)=\det A\). These are symmetric polynomials in \(n\) formal roots; no eigenvalue decomposition is required. For P of weight n the symbol K means the positive tensor product of {[}R\ensuremath{\to}R\_f{]} stable-Koszul factors and C means the actual \v{C}ech-to-support boundary. In these conventions {[}\ensuremath{\eta}/f{]}\_K=(\ensuremath{-}1)\ensuremath{^{n}}{[}\ensuremath{\eta}/f{]}\_C.
+
+Under the above hypotheses, \(\mathcal O_X\xrightarrow{1\mapsto\xi}T_X\) is injective, and
+
+\[0\longrightarrow\mathcal O_X\xrightarrow{\xi}T_X
+\longrightarrow N\longrightarrow0\]
+
+is a perfect resolution of \(N\) in degrees \([-1,0]\). Bott's partial connection on \(N|_U\) gives the class (A), equivalently (C), in \(H_p^n(X,\Omega^n)\). The assertions hold in every characteristic, without assuming that the zero is reduced or that \(k(p)/k\) is separable.
+\end{theorem}
+
+\begin{proof}
+3. Geometry, coefficients, and the supported extension
+
+Let \(X=\operatorname{Spec}R\) be smooth of pure dimension \(n\geq2\) over a field \(k\), with the specified étale coordinates \(x_1,\ldots,x_n\). Write
+
+\[\Omega=\Omega^1_{X/k},\quad \omega_x=dx_1\wedge\cdots\wedge dx_n,\quad
+\xi=\sum_i f_i\partial_i,\quad I=(f_1,\ldots,f_n),\quad
+J=(\partial_jf_i)_{i,j}.\]
+
+Initially the underlying set of \(V(I)\) is the single closed point \(p\). Put \(U=X\setminus\{p\}\), \(i:U\hookrightarrow X\), and \(N=T_X/\mathcal O_X\xi\). The \(dx_j\) form a basis of \(\Omega\), with dual basis \(\partial_j\). Their commutators vanish: a commutator kills every \(x_j\), and a derivation killing these coordinates is zero.
+
+On \(U_i=D(f_i)\), the coefficient of \(\partial_i\) gives the direct sum
+
+\[T_X|_{U_i}=\mathcal O_{U_i}\xi\oplus
+\bigoplus_{j\ne i}\mathcal O_{U_i}\partial_j.\]
+
+At \(p\), the regular local ring \(R_p\) is a domain of dimension \(n\). The ideal \(IR_p\) is maximal-ideal-primary, so at least one \(f_i\) is nonzero in this domain. Multiplication by the column \(f\) is therefore injective at \(p\), and the displayed splitting proves injectivity elsewhere. Thus
+
+\[0\longrightarrow\mathcal O_X\xrightarrow{\alpha}T_X
+\xrightarrow{\pi_N}N\longrightarrow0,\qquad \alpha(a)=a\xi, \qquad(\text{3.1})\]
+
+is exact. It supplies a perfect resolution of \(N\) in degrees \([-1,0]\), and \(N|_U\) is locally free of rank \(n-1\). No reducedness or residue-field separability has been used.
+
+Evaluation at the generator \(\xi\) identifies \((\mathcal O_U\xi)^\vee\) with \(\mathcal O_U\). The contraction and its kernel are
+
+\[v=\iota_\xi:\Omega|_U\longrightarrow\mathcal O_U,
+\qquad L=\ker v.
+\qquad(\text{3.2})\]
+
+On \(U_i\), the section \(\theta_i=dx_i/f_i\) satisfies \(v(\theta_i)=1\). Hence \(v\) is surjective, \(L\) is locally free of rank \(n-1\), and \(L=(N|_U)^\vee\). For a column \(s=(s_j)\) of functions, direct computation gives
+
+\[[\xi,s]=\xi(s)-Js.
+\qquad(\text{3.3})\]
+
+This operator descends to Bott's partial connection on \(N|_U\), since \([a\xi,b\xi]=(a\xi(b)-b\xi(a))\xi\).
+
+3.1 The arrow topos and its types
+
+Let \(\mathcal T=\operatorname{Top}^{\mathrm o}(i)\). An \(O^{\mathrm o}\)-module is a triple \((G,F,\gamma:G\to i^*F)\), where \(G\) is an \(\mathcal O_U\)-module and \(F\) an \(\mathcal O_X\)-module. We write such a triple as \((G\to F)\), suppressing the restriction in its arrow. The structure ring is \(O^{\mathrm o}=(\mathcal O_U\xrightarrow{1}\mathcal O_X)\), and
+
+\[p^{-1}E=(E|_U\xrightarrow{1}E).\]
+
+This functor is exact; tensor products and exterior powers are levelwise. Exactness and flatness can therefore be checked separately on the two levels. A finite locally free module on \(X\) becomes a finite locally free module on this ringed topos, and a bounded resolution by such modules remains a bounded perfect resolution after applying \(p^{-1}\). Thus all uses of perfectness below follow from the explicit resolution (3.1).
+
+The global sections of a triple are pairs \((g,f)\) with \(g\in\Gamma(U,G)\), \(f\in\Gamma(X,F)\), and \(\gamma(g)=f|_U\). In particular \(\Gamma(\mathcal T,O^{\mathrm o})=R\), so the matrix entries and their determinant coefficients act as genuine global scalar coefficients. For \((0\to F)\) this condition says exactly that \(f\) has support in \(Y=X\setminus U\). For \((G\to0)\) it imposes no additional condition on \(g\). These descriptions also explain the maps in the support sequence used below.
+
+In particular the following coefficient objects are flat:
+
+\[K=(L\hookrightarrow\Omega),\qquad
+V=(\Omega|_U\xrightarrow{1}\Omega),\qquad
+Q=(\mathcal O_U\to0).\]
+
+Contraction on the \(U\)-level, and zero on the \(X\)-level, give
+
+\[0\longrightarrow K\longrightarrow V\longrightarrow Q\longrightarrow0.
+\qquad(\text{3.4})\]
+
+Let \(q:O^{\mathrm o}\to Q\) have components \((1,0)\). With the specified connecting morphism \(\delta:Q\to K[1]\), put
+
+\[e=\delta q\in\operatorname{Hom}_{D(O^{\mathrm o})}(O^{\mathrm o},K[1])
+=H^1(\mathcal T,K).
+\qquad(\text{3.5})\]
+
+All connecting morphisms here use the cohomological cone \(\operatorname{Cone}(u)^q=B^q\oplus A^{q+1}\), with differential \((b,a)\mapsto(d_Bb+u(a),-d_Aa)\), and the Stacks Tag 0152 boundary \(-p_{\rm cone}q_{\rm cone}^{-1}\). It sends a quotient cocycle to the differential of a lift, with positive sign: if \(d_Bb=u(a)\), the cone cocycle is \((b,-a)\), and its image under \(-p_{\rm cone}\) is \(a\).
+
+For later reference, the partial differential operator \(\nabla_\xi:E|_U\to E|_U\) is \(k\)-linear, whereas its principal-parts representative \(D:P_d(E)|_U\to E|_U\) is \(\mathcal O_U\)-linear. The localized Atiyah class has type
+
+\[\operatorname{at}(E,D):p^{-1}E\longrightarrow p^{-1}E\otimes^{\mathbf L}K[1]
+\quad\text{in }D(O^{\mathrm o});\]
+
+its \(r\)-th Chern class belongs to \(H^r(\mathcal T,\Lambda^rK)\).
+
+4. The exact \v{C}ech computation
+
+4.1 An acyclic cover
+
+Use the ordered subterminal cover of \(\mathcal T\)
+
+\[V_0=(\emptyset\to X),\qquad V_i=(U_i\xrightarrow{1}U_i)\quad(1\leq i\leq n).
+\qquad(\text{4.1})\]
+
+It covers at both levels. An intersection containing \(0\) is \((\emptyset\to U_I)\), whose slice is the ordinary topos of \(U_I\). An intersection without \(0\) is \((U_I\to U_I)\), whose slice is the arrow topos of the identity of \(U_I\).
+
+On the latter slice, sections of \((G\to F)\) are sections of \(G\); their \(F\)-component is forced to be the image. Its derived sections are \(R\Gamma(U_I,G)\). Indeed evaluation at \(G\) is exact and preserves injectives, since its left adjoint \(H\mapsto(H\xrightarrow{1}H)\) is exact. On an intersection containing \(0\), sections and derived sections are those of \(F\) on \(U_I\).
+
+For \(\Lambda^rK\), these sheaves are respectively \(\Lambda^rL\) and \(\Omega^r\); for \(V,Q\), or \((0\to F)\) with \(F\) quasi-coherent, they are likewise quasi-coherent. Every \(U_I\) is affine. Their higher cohomology consequently vanishes. The augmented \v{C}ech resolution of a cover by subterminals is exact, as restriction to any covering member admits the usual insertion contracting homotopy. The double complex obtained by resolving its terms injectively therefore identifies this \v{C}ech complex with derived sections. Acyclicity of the intersections makes this a quasi-isomorphism from the ordinary \v{C}ech cochains.
+
+The empty intersection corresponding to the singleton \(\{0\}\) means \(X\) itself. For a nonempty set \(I\) of positive indices, \(U_I=D(\prod_{i\in I}f_i)\). This notation makes every intersection in the cover explicit. A section on an intersection containing \(0\) restricts to the usual section of the \(X\)-level coefficient on a smaller principal open. A section on a pure intersection restricts through the map \(G\to i^*F\) if the smaller intersection acquires \(0\). Therefore the restriction maps used in the \v{C}ech differential are precisely those encoded by the arrow object; no independent gluing data are being assumed. The cover has \(n+1\) members, so its ordered \v{C}ech complex is bounded in degrees \(0\) through \(n\).
+
+4.2 Compatibility with the lesson's product
+
+For these coefficients the derived product
+
+\[H^r(\mathcal T,\Lambda^rK)\otimes H^s(\mathcal T,\Lambda^sK)
+\longrightarrow H^{r+s}(\mathcal T,\Lambda^{r+s}K)\]
+
+is the ordinary Alexander--Whitney product followed by wedge:
+
+\[(a\smile b)_{i_0\ldots i_{r+s}}
+=a_{i_0\ldots i_r}\wedge b_{i_r\ldots i_{r+s}}.
+\qquad(\text{4.2})\]
+
+Here is the required derived and sign verification. The bounded \v{C}ech resolutions of \(\Lambda^rK\) are termwise flat. For an intersection without \(0\), pushforward has the two components obtained by pushing forward the locally free modules on a principal affine open; these are flat localizations. For an intersection containing \(0\), pushforward is \(p^{-1}\) of the corresponding flat localization on \(X\). Thus their ordinary tensor complexes compute derived tensors.
+
+The lesson's shift map
+
+\[\tau:A[r]\otimes B[s]\longrightarrow(A\otimes B)[r+s]\]
+
+has sign \((-1)^{s|a|}\), with \(|a|\) the degree in the shifted first complex. A degree-\(r\) \v{C}ech cocycle becomes degree zero after shifting by \(r\); hence \(\tau\) contributes \(+1\) to these representatives. Alexander--Whitney is the tensor comparison of the unshifted resolutions, giving (4.2). This verifies compatibility with the specified characteristic-class product, rather than introducing a new cup convention.
+
+4.3 The scalar class and its top power
+
+Lift \(q(1)\) in (3.4) by \(0\) on \(V_0\), and by \(\theta_i\) on \(V_i\). The positive connecting convention takes the \v{C}ech differential of these lifts. Thus
+
+\[e_{0i}=\theta_i,\qquad e_{ij}=\theta_j-\theta_i\quad(1\leq i<j\leq n).
+\qquad(\text{4.3})\]
+
+The latter difference lies in \(L\), as required. On a mixed triple \((0,i,j)\), the cocycle equation is
+\[(\theta_j-\theta_i)-\theta_j+\theta_i=0.\]
+On a pure triple it is the same telescoping identity among the three differences. This verifies the cocycle in both types of coefficients, including the restriction from \(L\) to \(\Omega\). It also checks explicitly that the positive boundary convention yields \(\theta_i\), rather than \(-\theta_i\), on a mixed pair.
+
+On the unique ordered \(n\)-simplex, (4.2) gives
+
+\[(e^n)_{0,1,\ldots,n}
+=\theta_1\wedge(\theta_2-\theta_1)\wedge\cdots\wedge(\theta_n-\theta_{n-1})
+=\theta_1\wedge\cdots\wedge\theta_n
+=\frac{\omega_x}{f_1\cdots f_n}.
+\qquad(\text{4.4})\]
+
+The second equality follows successively because every repeated exterior factor vanishes; this argument works also in characteristic two. Since \(\Lambda^nL=0\), the target coefficient is \(\Lambda^nK=(0\to\Omega^n)\). This is the precise reason the top product is supported. It is unnecessary to choose a trivialization of the normal bundle, to extend the local one-forms across their poles, or to construct a separate transgression form. Both the cocycle and its product already live in the topos defining the requested localized class.
+
+4.4 Support, stable Koszul fractions, and the boundary sign
+
+For \(F=\widetilde M\), let \(B_f^\bullet(F)\) be the \v{C}ech complex of \((0\to F)\) on (4.1). Its only nonzero components are indexed by intersections containing \(0\). Consequently
+
+\[B_f^0(F)=M,\qquad
+B_f^q(F)=\bigoplus_{|I|=q}\Gamma(U_I,F)\quad(q\geq1).\]
+
+Its differential is the **negative** of the positive augmented \v{C}ech differential: in degree zero it is negative restriction; in higher degrees omission of \(0\) contributes zero, and all remaining omission signs have been shifted by one.
+
+Let \(A_f^\bullet(M)\) be the positive augmented complex, equivalently
+
+\[A_f^\bullet(M)=M\otimes_R\bigotimes_{i=1}^n[\,R\longrightarrow R_{f_i}\,],\]
+
+with each positive localization map in degrees \(0,1\), tensor factors in the displayed order. Then
+
+\[\Phi:B_f^\bullet(F)\xrightarrow{\sim}A_f^\bullet(M),\qquad
+\Phi^q=(-1)^q\operatorname{id},
+\qquad(\text{4.5})\]
+
+is a chain isomorphism.
+
+We check its normalization against the canonical support comparison. The exact sequence
+
+\[0\to(0\to F)\to(F|_U\xrightarrow{1}F)\to(F|_U\to0)\to0
+\qquad(\text{4.6})\]
+
+has derived sections \(R\Gamma_Y(F)\to R\Gamma(X,F)\to R\Gamma(U,F|_U)\), with the specified support boundary. This identification can be made on injective sheaf resolutions: restriction of an injective to an open is injective, its restriction on sections is surjective, and the kernel is precisely sections supported in \(Y\). One can check all three derived identifications without assuming a general formula for arrow-topos cohomology. The functor \(F\mapsto(F|_U\xrightarrow{1}F)\) is exact and is right adjoint to evaluation at the \(X\)-component. That evaluation is exact, so this functor carries injectives to injectives and its derived sections are \(R\Gamma(X,F)\). Similarly \(G\mapsto(G\to0)\) is exact and right adjoint to evaluation at the \(U\)-component; its derived sections are \(R\Gamma(U,G)\). For an injective \(F\) on \(X\), its restriction is injective on \(U\), and the restriction of its sections is surjective. Applying the long exact cohomology sequence of (4.6) shows that \((0\to F)\) is acyclic for sections on \(\mathcal T\) and that its sections equal \(\Gamma_Y(X,F)\). Applying the exact functor \(F\mapsto(0\to F)\) to an injective resolution now computes both derived objects. In particular this construction identifies their maps in degree zero by the identity on supported sections, and its derived connecting morphism is the one fixed above. This verifies the support identification as a natural derived comparison, not just an abstract equality of cohomology groups.
+
+Denote the resulting \v{C}ech comparison by
+
+\[q_B:B_f^\bullet(F)\xrightarrow{\sim}R\Gamma_Y(X,F).\]
+
+The induced map from the positive complex is \(q_B\Phi^{-1}\), not its reverse. It is the usual stable-Koszul comparison, as the following resolution check shows. Choose an injective \(R\)-module resolution \(M\to I^\bullet\). The standard stable-Koszul zigzag is
+
+\[A_f^\bullet(M)\longrightarrow A_f^\bullet(I^\bullet)
+\longleftarrow\Gamma_I(I^\bullet),
+\qquad(\text{4.7})\]
+
+where the second arrow is positive inclusion into \v{C}ech degree zero. Both arrows are quasi-isomorphisms. Flatness of the localization complexes proves this for the first. For the second, the usual injective calculation says \(A_f^\bullet(E)\simeq\Gamma_I(E)\) for an injective module \(E\). For completeness, on an injective-hull summand \(E(R/\mathfrak p)\), localization by \(f\in\mathfrak p\) is zero, whereas localization by \(f\notin\mathfrak p\) is the identity. Thus either every positive term vanishes and \(\Gamma_I(E)=E\), or one tensor factor is contractible and \(\Gamma_I(E)=0\). The noetherian injective decomposition and commutation with direct sums give the claim. This is also the positive comparison of Lipman {[}Lip02, \S{}3.1, Proposition 3.1.2{]}.
+
+The corresponding inclusion \(\Gamma_I(I^\bullet)\to B_f^\bullet(\widetilde I^\bullet)\) also occupies \v{C}ech degree zero. Since \(\Phi^0=1\), its square with (4.7) commutes. The same acyclic-resolution construction used for \(q_B\) therefore proves that \(q_B\Phi^{-1}\) is exactly (4.7)'s comparison. This rules out an arbitrary sign renormalization.
+
+Define \([\eta/(f_1,\ldots,f_n)]_K\) by the top positive-complex cocycle \(\eta/(f_1\cdots f_n)\) and this comparison. Equation (4.4) now gives
+
+\[e^n=(-1)^n\left[\frac{\omega_x}{f_1,\ldots,f_n}\right]_K.
+\qquad(\text{4.8})\]
+
+There is a separate sign if one uses the bare punctured-open boundary. A punctured \v{C}ech cocycle \(c\) in degree \(n-1\) is a cocycle in the last term of (4.6). Lift it to the middle \v{C}ech complex with every component containing \(0\) equal to zero. Its differential on \((0,1,\ldots,n)\) is \(+c\). The specified boundary therefore gives \(+c\) in \(B_f^n\), and (4.5) gives \((-1)^nc\) in \(A_f^n\). Hence, with \([\eta/f]_C\) denoting this unmodified boundary,
+
+\[\boxed{[\eta/f]_K=(-1)^n[\eta/f]_C.}
+\qquad(\text{B})\]
+
+This independently recovers Lipman--Nayak--Sastry {[}LNS, \S{}4.1, Lemma 4.1.1{]}.
+
+5. The actual principal-parts extension
+
+For the universal derivation \(d:\mathcal O_X\to\Omega\), define the principal-parts bimodule \(P_d=\mathcal O_X\oplus\Omega\) with its usual left action and right action
+
+\[(a,\eta)\cdot b=(ab,b\eta+a\,db).\]
+
+Put \(P_d(E)=P_d\otimes_{\mathcal O_X,\mathrm{right}}E\), with the resulting left \(\mathcal O_X\)-module structure. Its universal first-jet map is the \(k\)-linear map \(d^1:E\to P_d(E)\), \(s\mapsto(1,0)\otimes s\). It satisfies \(d^1(bs)=b\,d^1(s)+\iota(db\otimes s)\), where \(\iota(\eta\otimes s)=(0,\eta)\otimes s\). The projection is \(\pi((a,\eta)\otimes s)=as\). Thus the difference \(1\otimes b-b\otimes1\) represents \(db\) with the sign stipulated in the question. These maps give
+
+\[0\to\Omega\otimes E\xrightarrow{\iota}P_d(E)\xrightarrow{\pi}E\to0.
+\qquad(\text{5.1})\]
+
+A partial connection \(\nabla_\xi\) corresponds to an \(\mathcal O_U\)-linear map \(D:P_d(E)|_U\to E|_U\), satisfying \(D d^1=\nabla_\xi\) and \(D\iota=v\otimes1\). The localized extension of the question is exactly
+
+\[0\to K\otimes p^{-1}E\to(\ker D\to P_d(E))\to p^{-1}E\to0.
+\qquad(\text{5.2})\]
+
+Its boundary followed by the prescribed coefficient symmetry is \(\operatorname{at}(E,D)\).
+
+5.1 An integral matrix calculation
+
+Let \(E=\mathcal O_X^m\), \(A\in M_m(R)\), and
+
+\[\nabla_\xi(s)=\xi(s)-As.
+\qquad(\text{5.3})\]
+
+The basis connection \(d_E\) splits (5.1) by the \(\mathcal O_X\)-linear map \(s_0=d^1-\iota d_E\). In the resulting coordinates \(P_d(E)=E\oplus(\Omega\otimes E)\),
+
+\[D(s,\eta)=-As+(v\otimes1)\eta.
+\qquad(\text{5.4})\]
+
+Tensor (3.4) with \(p^{-1}E\) and pull back along
+
+\[q_A:p^{-1}E\longrightarrow Q\otimes p^{-1}E,
+\qquad (q_A)_U=A,\quad(q_A)_X=0.\]
+
+At the \(U\)-level its pullback consists exactly of pairs \((s,\eta)\) satisfying \((v\otimes1)\eta=As\); at the \(X\)-level it is \(E\oplus\Omega\otimes E\). Its arrow, inclusion, and projection are precisely those of (5.2). The injection of its kernel sends a form-valued vector to the pair with first component zero; the projection is the first component. Consequently the comparison identifies the entire short exact sequence, not just its middle module or its extension class after forgetting supports. On the \(X\)-level the original extension has been split by \(s_0\), and the comparison uses this same splitting. On the \(U\)-level equation (5.4) is exactly the condition imposing the pullback.
+
+Naturality of the specified boundary and the degree-zero coefficient symmetry therefore prove
+
+\[\operatorname{at}(E,D)=Ae.
+\qquad(\text{5.5})\]
+
+Write \(\det(1+tA)=\sum_r\sigma_r(A)t^r\). The characteristic-series convention in the supplied construction gives the ordinary matrix series \(c_t(A)=\det(1-tA)\). Apply its coefficient naturality to \(e:O^{\mathrm o}\to K[1]\). In degree \(r\), the map is
+
+\[LS^r(e):LS^r(O^{\mathrm o})=O^{\mathrm o}\longrightarrow LS^r(K[1]).\]
+
+These maps preserve the symmetric-power products. The multiplicative shift isomorphism \(\sigma^S:LS^r(K[1])\simeq\Lambda^rK[r]\) consequently sends the image of \(1\) to \(e^r\): this holds in degree one, and multiplicativity proves every degree. Thus
+
+\[\boxed{c^r(E,D)=(-1)^r\sigma_r(A)e^r.}
+\qquad(\text{5.6})\]
+
+This uses exactly coefficient naturality, the shift-ring isomorphism, and the ordinary matrix determinant formula in the supplied L-series lesson. All three are integral constructions. In particular this calculation involves no factorial, division by an integer, eigenvalue decomposition, or characteristic restriction.
+
+More explicitly, the source graded coefficient ring has the ordinary symmetric powers of a rank-one free module, so the product of \(r\) copies of its degree-one generator is its degree-\(r\) generator with coefficient one. Coefficient naturality is a morphism of these graded rings, rather than a formula using symmetrized tensors divided by \(r!\). The shift-ring isomorphism is likewise multiplicative by the lesson's construction. These facts determine the image of that generator as exactly \(e^r\) with the product of (4.2), including in characteristics dividing \(r!\). Applying this observation to the universal determinant polynomial first, and then substituting the entries of \(A\), verifies that (5.6) is an identity over the original coefficient ring.
+
+5.2 Localized Whitney multiplicativity
+
+Suppose \(0\to E'\to E\to E''\to0\) is an exact sequence of \(\mathcal O_X\)-modules of bounded perfect amplitude, carrying horizontal partial connections on \(U\). Then
+
+\[c_t(E,D)=c_t(E',D')c_t(E'',D'').
+\qquad(\text{5.7})\]
+
+Here is why this applies to the particular localized extensions. As a right \(\mathcal O_X\)-module, \(P_d\) is isomorphic to \(\mathcal O_X\oplus\Omega\): its projection has the right-linear splitting \(b\mapsto(b,db)\). Since \(\Omega\) is flat, \(P_d(-)\) is exact. Horizontality gives a morphism from the exact sequence of principal parts to the exact sequence of \(E\)'s on \(U\). Each \(D\) is surjective, since its restriction to \(\Omega\otimes E\) is the surjection \(v\otimes1\). The kernel sequence is exact as well. Explicitly, lift an element of \(\ker D''\) to \(P_d(E)\); its image under \(D\) lies in \(E'\), and a preimage under \(D'\) corrects the lift.
+
+The three extensions (5.2) therefore assemble into an exact filtered extension. Filter \(p^{-1}E\) by \(p^{-1}E'\); its graded objects are \(p^{-1}E'\) and \(p^{-1}E''\), both perfect. The boundary is a morphism in the filtered derived category, whose underlying morphism is \(\operatorname{at}(E,D)\) and whose graded morphisms are the other two localized Atiyah classes. Filtered multiplicativity of the integral characteristic series, followed by the multiplicative shift isomorphism, gives (5.7). This proves multiplicativity for the given supported lift, not merely for its image on \(X\).
+
+To specify the filtration, take \(F^0p^{-1}E=p^{-1}E\), \(F^1p^{-1}E=p^{-1}E'\), and \(F^2p^{-1}E=0\), with \(K\) given its single-step filtration. Give the middle and left terms of (5.2) the induced two-step filtrations. Their associated graded exact sequences are exactly the principal-parts extensions for \(E'\) and \(E''\), because the kernel sequence was proved exact. The filtered boundary thus has source this filtered \(p^{-1}E\) and target its tensor with \(K[1]\), and applying the associated graded functor gives the two expected boundaries with the same connecting convention. Perfectness of the graded pieces is the hypothesis required for the filtered characteristic-series theorem. No additivity claim for arbitrary extensions with unspecified partial connections is being used.
+
+Apply this to (3.1), with
+
+\[\nabla^{\mathcal O}_\xi(a)=\xi(a),\qquad
+\nabla^T_\xi(s)=\xi(s)-Js,\]
+
+and the quotient Bott connection. Indeed \(\xi(f)=Jf\), so
+
+\[\nabla^T_\xi(af)=\xi(a)f+a\xi(f)-aJf=\xi(a)f.\]
+
+Thus both maps are horizontal. The connection on \(\mathcal O_X\) extends to the global ordinary connection \(d\); its splitting \(s_0\) splits (5.2) in the arrow topos. Its localized Atiyah class is zero and its Chern series is \(1\). Equations (5.6) and (5.7) now yield
+
+\[c_t(N,D)=c_t(T_X,\nabla^T),\qquad
+c^r(N,D)=(-1)^r\sigma_r(J)e^r.
+\qquad(\text{5.8})\]
+
+6. The formula and intrinsic checks
+
+If \(P\) is homogeneous of weight \(n\), with \(\operatorname{wt}(c_r)=r\), every monomial in (5.8) has the same sign \((-1)^n\). Hence
+
+\[P(N,D)=(-1)^nP(J)e^n
+=\boxed{\left[\frac{P(J)\omega_x}{f_1,\ldots,f_n}\right]_K}.
+\qquad(\text{A})\]
+
+The first sign comes from \(\det(1-tJ)\); the second, cancelling it by (4.8), comes from the comparison with positive augmented \v{C}ech cochains. In terms of the actual support boundary,
+
+\[\boxed{P(N,D)=(-1)^n\partial_{\rm St}
+\left(\left[\frac{P(J)\omega_x}{f_1\cdots f_n}\right]_{\check C(U)}\right).}
+\qquad(\text{C})\]
+
+The assertion is an equality in the specific group \(H_Y^n(X,\Omega^n)\) furnished by the localized construction. Its proof computes the given extension and its products before any linear functional is applied. In particular a future residue comparison can simply apply the normalized residue to this equality. Conversely, equality of residues would not prove this statement: the supported group generally contains many distinct classes with the same residue.
+
+Thus the numerator uses \(\det(1+tJ)\), and the sign is \(+1\) for positive Koszul fractions, or \((-1)^n\) for the unmodified punctured-open boundary. Transposing \(J\) leaves all its \(\sigma_r\) unchanged. The proof remains valid over every field.
+
+The principal-parts extension of a free bundle with partial connection \ensuremath{\xi}\ensuremath{-}A has coefficient Ae on the arrow topos. The integral determinant identity gives c\_r=(\ensuremath{-}1)\^{}r \ensuremath{\sigma}\_r(A)e\^{}r without division by r!. The normalized \v{C}ech product for e\ensuremath{^{n}} supplies exactly the complementary sign. The height-n isolated zero makes the f\_i a local regular sequence, but no separability or reducedness is required.
+\end{proof}
+
+\noindent\textit{Source.} From ``Local Chern classes of a vector field: the Jacobian fraction, its sign, and de Rham transposition''. Check in the integration: targeted proof check.
+
+\begin{theorem}[Algebraic and Baum–Bott residues]
+\label{theorem-oq1022-q07-thm-2}
+Let \(k\) be a field and \(X=\operatorname{Spec}R\) a smooth affine \(k\)-scheme of pure dimension \(n\geq2\), equipped with an étale morphism to \(\mathbb A_k^n\). Denote its coordinate functions by \(x_1,\ldots,x_n\), the basis of \(\Omega=\Omega^1_{X/k}\) by \(dx_1,\ldots,dx_n\), and the dual basis of \(T_X=\mathcal Hom_{\mathcal O_X}(\Omega,\mathcal O_X)\) by \(\partial_1,\ldots,\partial_n\). Write \(\Omega^a=\Lambda^a\Omega\) and
+
+\[\xi=\sum_{i=1}^n f_i\partial_i,\qquad I=(f_1,\ldots,f_n),\qquad
+J=(\partial_jf_i)_{i,j=1}^n,\qquad
+\omega_x=dx_1\wedge\cdots\wedge dx_n.\]
+
+Initially the underlying set of \(V(I)\) is one closed point \(p\). Its scheme structure may be nonreduced. Set \(Y=\{p\}\), \(U=X\setminus Y\), \(i:U\hookrightarrow X\), \(\mathcal F=\mathcal O_X\xi\), and \(N=T_X/\mathcal F\). The localized principal-parts class for Bott's partial connection is denoted \(P(N,D)\), with exactly the construction supplied in {[}S1{]}.
+
+For a square matrix \(A\) over a commutative ring, define
+
+\[\det(1+tA)=\sum_{r\geq0}\sigma_r(A)t^r,\qquad \sigma_0(A)=1.\]
+
+Coefficients past the size of the matrix are zero. If \(P\in\mathbb Z[c_1,c_2,\ldots]\) is homogeneous for \(\operatorname{wt}(c_r)=r\), define \(P(A)=P(\sigma_1(A),\sigma_2(A),\ldots)\), with integer coefficients mapped to \(k\). The proof also permits coefficients in \(k\). Thus \(c_1^n(A)=(\operatorname{tr}A)^n\) and \(c_n(A)=\det A\). These are symmetric polynomials in \(n\) formal roots; no eigenvalue decomposition is required. For P of weight n the symbol K means the positive tensor product of {[}R\ensuremath{\to}R\_f{]} stable-Koszul factors and C means the actual \v{C}ech-to-support boundary. In these conventions {[}\ensuremath{\eta}/f{]}\_K=(\ensuremath{-}1)\ensuremath{^{n}}{[}\ensuremath{\eta}/f{]}\_C.
+
+Normalize the Grothendieck duality residue
+
+\[\operatorname{Res}_{p/k}:H_p^n(X,\Omega^n)\longrightarrow k\]
+
+so that at a rational smooth point with parameters \(z_1,\ldots,z_n\),
+
+\[\operatorname{Res}_{p/k}
+\left[\frac{dz_1\wedge\cdots\wedge dz_n}{z_1,\ldots,z_n}\right]_K=1.\]
+
+Then, in every characteristic,
+
+\[\operatorname{Res}_{p/k}P(N,D)
+=\operatorname{Res}_{p/k}
+\left[\frac{P(J)\omega_x}{f_1,\ldots,f_n}\right]_K. \qquad(\text{D})\]
+
+Over \(\mathbb C\) this is the Baum--Bott residue of the holomorphic foliation by curves generated by \(\xi\), with the coherent or virtual-normal-sheaf convention. For a sufficiently small admissible residue cycle \(\Gamma_f\) oriented by \(d\arg f_1\wedge\cdots\wedge d\arg f_n>0\), it is
+
+\[\operatorname{BB}_P(\mathcal F,p)
+=\frac{1}{(2\pi i)^n}
+\int_{\Gamma_f}\frac{P(J)\,dz_1\wedge\cdots\wedge dz_n}{f_1\cdots f_n}. \qquad(\text{E})\]
+
+The algebraic formula (D) contains no factor \((2\pi i)^n\). The factor in (E) normalizes the analytic contour defining the same residue.
+
+For clarity, under this one fixed residue functional the sign conventions give:
+
+\textbar{} Convention \textbar{} Coordinate fraction's residue \textbar{} Localized class \textbar{}
+\textbar{} --- \textbar{} --- \textbar{} --- \textbar{}
+\textbar{} Positive stable Koszul, \(K\) \textbar{} \(1\) \textbar{} \([P(J)\omega_x/f]_K\) \textbar{}
+\textbar{} Raw Stacks boundary, \(C\) \textbar{} \((-1)^n\) \textbar{} \((-1)^n[P(J)\omega_x/f]_C\) \textbar{}
+
+A functional instead normalized to \(1\) on coordinate \(C\)-fractions would be \((-1)^n\operatorname{Res}_{p/k}\).
+\end{theorem}
+
+\begin{proof}
+8. The Grothendieck residue and the Baum--Bott comparison
+
+8.1 The algebraic residue, including inseparable points
+
+Throughout this section the fraction convention is the positive augmented \v{C}ech, or \(K\)-fraction, convention of (A). For a smooth scheme of pure dimension \(n\) over a field \(k\) and a closed point \(p\), the Grothendieck duality residue is a \(k\)-linear map
+
+\[\operatorname{Res}_{p/k}:H_p^n(X,\Omega^n_{X/k})\longrightarrow k.\]
+
+Here is a precise construction and normalization. Put \(R=\mathcal O_{X,p}\), \(S=\widehat R\), and \(\widehat\Omega^a=S\otimes_R\Omega^a_{X/k,p}\). The completion is taken for the maximal ideal. The map \(k\to S\) is formally smooth for this adic topology, and \(\widehat\Omega^1\) is its finite module of continuous differentials, of rank \(n\). We do not use the possibly larger module of unrestricted algebraic differentials of the power-series ring. A closed point has finite residue-field extension because the morphism is locally of finite type.
+
+For completeness, adic formal smoothness here follows from smoothness of the original local \(k\)-algebra. A continuous map to an Artinian local target factors through a finite quotient. The infinitesimal lifting property of a smooth algebra lifts its restriction across a nilpotent extension of such targets; elements inverted in the local ring remain units in the lift. The maximal ideal has nilpotent image in the lifted Artinian target, so the lift extends continuously to the completion. This checks the required adic lifting property.
+
+Lipman's canonical local duality theorem {[}Lip02, Theorem 5.3.3\('\), author-PDF p. 40{]} applies to this formally smooth homomorphism of complete noetherian local rings, without a separability assumption. In its present specialization, it supplies a distinguished trace \(\operatorname{Res}_{S/k}:H_{\mathfrak mS}^n(S,\widehat\Omega^n)\to k\) such that, for an \(S\)-module \(E\), the map
+
+\[\operatorname{Hom}_S(E,\widehat\Omega^n)\longrightarrow
+\operatorname{Hom}_k(H_{\mathfrak mS}^n(E),k),
+\qquad u\longmapsto\operatorname{Res}_{S/k}\circ H_{\mathfrak mS}^n(u)\]
+
+is the asserted local-duality isomorphism. Completion of the localization complex gives an isomorphism from \(H_p^n(X,\Omega^n)\) to the trace's domain; its elementary proof is given in \S{}9.3. Compose that map with the trace to define \(\operatorname{Res}_{p/k}\).
+
+At a rational point, with regular parameters \(z_1,\ldots,z_n\), Lipman's formula (5.3.5), author-PDF p. 39, is
+
+\[\operatorname{Res}_{p/k}
+\left[\frac{dz_1\wedge\cdots\wedge dz_n}
+{z_1^{a_1},\ldots,z_n^{a_n}}\right]_K
+=\begin{cases}1,&a_1=\cdots=a_n=1,\\0,&\text{otherwise},\end{cases}
+\qquad a_i\ge1. \qquad(\text{8.1})\]
+
+Thus residue is the coefficient of \(z_1^{-1}\cdots z_n^{-1}\) in a Laurent representative. In characteristic zero, put \(\ell=k(p)\). The extension \(\ell/k\) is finite separable, and
+
+\[\operatorname{Res}_{p/k}
+=\operatorname{Tr}_{\ell/k}\circ\operatorname{res}_{p,\ell}, \qquad(\text{8.2})\]
+
+where the second map is the coefficient residue over the canonical coefficient field \(\ell\) in the completion. Its intrinsic construction and parameter independence are proved in \S{}9.3. The compatibility with the duality trace in (8.2) is the separable differential-trace construction following {[}Lip02, (5.3.6), pp. 39--40{]}: the differential trace over a finite étale coefficient extension becomes its ordinary field trace.
+
+**Proposition 8.1 --- An inseparable field trace does not give the residue.** In arbitrary characteristic the general residue must not be replaced by an inseparable field trace. For an explicit example let \(k=\mathbb F_{\wp}(a)\), where \(\wp\) is prime and \(a\) is transcendental, and let \(p\in\mathbb A_k^n\) be the closed point defined by
+
+\[(x_1^{\wp}-a,x_2,\ldots,x_n).\]
+
+The polynomial \(x_1^{\wp}-a\) is irreducible: \(a\) is not a \(\wp\)th power in \(\mathbb F_{\wp}(a)\), as its valuation at \(a=0\) is \(1\). Thus the residue field is purely inseparable of degree \(\wp\), and its ordinary field trace is zero. Nevertheless
+
+\[\operatorname{Res}_{p/k}
+\left[\frac{x_1^{\wp-1}\,dx_1\wedge\cdots\wedge dx_n}
+{x_1^{\wp}-a,x_2,\ldots,x_n}\right]_K=1. \qquad(\text{8.3})\]
+
+Extend scalars to \(k'=k(b)\) with \(b^{\wp}=a\) and put \(z=x_1-b\). The first denominator becomes \(z^{\wp}\). The coefficient of \(z^{\wp-1}\) in \((z+b)^{\wp-1}\) is \(1\), so (8.1) gives \(1\) after extension. The residue trace in this finite complete-intersection calculation commutes with the extension: its finite free Koszul resolution and top differential generator tensor with \(k'\), while, for its finite quotient \(A\), the canonical map
+
+\[\operatorname{Hom}_k(A,k)\otimes_k k'
+\longrightarrow\operatorname{Hom}_{k'}(A\otimes_k k',k'),
+\quad \lambda\otimes c\longmapsto(a\otimes d\mapsto cd\lambda(a))\]
+
+is an isomorphism and commutes with evaluation at \(1\). These are the Ext presentation and the evaluation trace of finite duality, so they prove the claimed trace compatibility. Faithfulness of field extension proves (8.3) over \(k\).
+
+Applying this well-defined functional to the class equality (A) proves, in every characteristic,
+
+\[\operatorname{Res}_{p/k}P(N,D)
+=\operatorname{Res}_{p/k}
+\left[\frac{P(J)\,\omega_x}{f_1,\ldots,f_n}\right]_K. \qquad(\text{8.4})\]
+
+8.2 The analytic comparison map and its normalization
+
+Now let \(k=\mathbb C\). Translate the étale coordinates so that \(z_j(p)=0\) and restrict to a sufficiently small holomorphic coordinate neighborhood in \(X^{\rm an}\). The homomorphism of local \(\mathbb C\)-algebras
+
+\[\mathcal O_{X,p}\longrightarrow\mathcal O_{X^{\rm an},p}\]
+
+sends \(dg\) to the holomorphic differential of \(g\). Localization at the \(f_i\) and exterior multiplication construct a chain map of positive augmented \v{C}ech complexes for top forms. Taking degree-\(n\) cohomology constructs a \(\mathbb C\)-linear map
+
+\[\chi:H_p^n(X,\Omega^n_{X/\mathbb C})
+\longrightarrow H_{\mathfrak m^{\rm an}}^n
+(\mathcal O_{X^{\rm an},p},\Omega^n_{X^{\rm an},p}). \qquad(\text{8.5})\]
+
+The target here is local cohomology of the analytic local ring. On fractions \(\chi\) sends the algebraic fraction to the identical holomorphic fraction. Both local rings complete to \(\mathbb C[[z_1,\ldots,z_n]]\), and their displayed map induces the identity there. Completion preserves these support groups, by \S{}9.3, so the algebraic and analytic coefficient residues agree under \(\chi\).
+
+We also justify that this coefficient residue is the normalized contour residue. For holomorphic \(h\) and an isolated common zero of \(f_1,\ldots,f_n\), put
+
+\[I_f(h)=\frac{1}{(2\pi i)^n}\int_{\Gamma_f}
+\frac{h\,dz_1\wedge\cdots\wedge dz_n}{f_1\cdots f_n},
+\qquad d\arg f_1\wedge\cdots\wedge d\arg f_n>0, \qquad(\text{8.6})\]
+
+where \(\Gamma_f=\{|f_i|=\varepsilon_i\}\) is a sufficiently small admissible regular level cycle. The analytic transformation law states \(I_f(h)=I_g(h\det A)\) if \(g=Af\) and \(g\) also has an isolated common zero. A checked published statement, with exactly this contour orientation, is {[}Szi24, Definition 2.1, p. 716, and \S{}2, property (P4), p. 717{]}.
+
+Choose \(m_i\ge1\) with \(z_i^{m_i}\in(f_1,\ldots,f_n)\) in the local ring; these exist because the ideal is maximal-ideal-primary. Choose germs \(a_{ij}\) expressing \(z_i^{m_i}=\sum_j a_{ij}f_j\) and set \(A=(a_{ij})\). Both the algebraic determinant transformation for fractions and the cited analytic transformation law replace the denominator by \((z_1^{m_1},\ldots,z_n^{m_n})\) and the numerator by \(h\det A\). Product Cauchy integration then extracts the coefficient of \(z_1^{m_1-1}\cdots z_n^{m_n-1}\) in \(h\det A\). This is exactly (8.1) on the algebraic fraction. Consequently
+
+\[\operatorname{Res}^{\rm an}_p\circ\chi=\operatorname{Res}_{p/\mathbb C},
+\qquad I_f(h)=\operatorname{Res}_{p/\mathbb C}[h\,dz/f]_K. \qquad(\text{8.7})\]
+
+For \(f_i=z_i\), each positively oriented integral of \(dz_i/z_i\) is \(2\pi i\), fixing the sign as \(+1\). There is no \((2\pi i)^n\) in the algebraic equality (8.4); the factor in (8.6) normalizes the analytic integral to that same functional.
+
+8.3 Checking the Baum--Bott hypotheses and the polynomial
+
+The holomorphic sheaf \(\mathcal O\xi\) is coherent of rank one and involutive, since \([a\xi,b\xi]=(a\xi(b)-b\xi(a))\xi\). It is a subbundle away from \(p\). Its analytic normal sheaf is torsion-free, as required by the foliation convention in {[}CoL19, \S{}2{]}. To verify this last condition, work at \(p\) in its regular analytic local domain \(R\). The \(n\) generators of the maximal-ideal-primary ideal \((f)\) form a system of parameters, hence a regular sequence.
+
+If \(s\in R^n\) represents a torsion class modulo \(Rf\), then \(rs=af\) for some \(r\ne0\). Cancellation gives \(f_i s_j=f_j s_i\). Reducing \(f_2s_1=f_1s_2\) modulo \(f_1\) and using regularity of \(f_2\) gives \(s_1=bf_1\). Then cancellation of \(f_1\) gives \(s_j=bf_j\) for every \(j\), so the class was zero. Away from \(p\) the normal sheaf is locally free. This argument uses \(n\ge2\), the range of the question. Moreover \(p\) is actually singular: if \(N_p\) were free, the exact sequence \(0\to R\to R^n\to N_p\to0\) would split, giving \(\sum_i g_i f_i=1\) for some \(g_i\in R\), impossible because every \(f_i\) belongs to its maximal ideal. Thus the normal sheaf has singular set exactly \(\{p\}\).
+
+For the given weight-\(n\) Chern polynomial define
+
+\[\Phi(\lambda_1,\ldots,\lambda_n)
+=P(e_1(\lambda),\ldots,e_n(\lambda)).\]
+
+It is symmetric and homogeneous of ordinary degree \(n\), and its matrix value is \(P(J)\). We use the isolated-curve formula in {[}CoL19, Theorem 1.1 and the isolated-dimension-one formula immediately following it, pp. 527--528{]}, which gives the Baum--Bott number as the Grothendieck residue of precisely this positive-Jacobian numerator. The singular component \(\{p\}\) is compact and isolated; the formula is local and requires no nondegeneracy of \(J(p)\). Compactness of an ambient manifold is needed for a global sum formula, not this local assertion.
+
+In particular one must not set \(c_n\) equal to zero merely because \(N|_U\) has rank \(n-1\). The sheaf on \(X\) is represented by the perfect, virtual-normal resolution \([\mathcal O_X\to T_X]\), and its localized higher Chern classes can be nonzero. The use of a locally free resolution to evaluate \(\Phi(N_{\mathcal F})\) is explicit in {[}CoL19, p. 532{]}; the coherent-sheaf convention is also recorded in {[}LR23, \S{}2.2, pp. 189--190{]}, whose Theorem 2.5 explicitly uses \(c_n\) beyond the normal rank. The polynomial is the specified stable Chern polynomial evaluated through that resolution. The local formula includes \(P=c_n\), whose numerator is \(\det J\); it also includes arbitrary products of total weight \(n\).
+
+The published formula, (8.7), and the actual supported equality (A) therefore give
+
+\[\operatorname{BB}_P(\mathcal F,p)
+=\operatorname{Res}_{p/\mathbb C}P(N,D)
+=\frac1{(2\pi i)^n}\int_{\Gamma_f}
+\frac{P(J)\,dz_1\wedge\cdots\wedge dz_n}{f_1\cdots f_n}.\]
+
+This proves the residue comparison, with its exact sign and normalization.
+
+The local algebra residue fixes the positive Koszul orientation. When the residue field is inseparable, a field-trace times a coefficient need not give duality residue; the finite flat polynomial-coordinate description and change of variables give the correct answer. Over C, the analytic normalization introduces (2\ensuremath{\pi}i)\^{}{\ensuremath{-}n} exactly once. The proof distinguishes scalar residue and supported class.
+\end{proof}
+
+\noindent\textit{Source.} From ``Local Chern classes of a vector field: the Jacobian fraction, its sign, and de Rham transposition''. Check in the integration: targeted proof check.
+
+\begin{proposition}[A nonreduced zero carries more information than its residue]
+\label{proposition-oq1022-q07-prop-7-3}
+Let \(k\) be a field and \(X=\operatorname{Spec}R\) a smooth affine \(k\)-scheme of pure dimension \(n\geq2\), equipped with an étale morphism to \(\mathbb A_k^n\). Denote its coordinate functions by \(x_1,\ldots,x_n\), the basis of \(\Omega=\Omega^1_{X/k}\) by \(dx_1,\ldots,dx_n\), and the dual basis of \(T_X=\mathcal Hom_{\mathcal O_X}(\Omega,\mathcal O_X)\) by \(\partial_1,\ldots,\partial_n\). Write \(\Omega^a=\Lambda^a\Omega\) and
+
+\[\xi=\sum_{i=1}^n f_i\partial_i,\qquad I=(f_1,\ldots,f_n),\qquad
+J=(\partial_jf_i)_{i,j=1}^n,\qquad
+\omega_x=dx_1\wedge\cdots\wedge dx_n.\]
+
+Initially the underlying set of \(V(I)\) is one closed point \(p\). Its scheme structure may be nonreduced. Set \(Y=\{p\}\), \(U=X\setminus Y\), \(i:U\hookrightarrow X\), \(\mathcal F=\mathcal O_X\xi\), and \(N=T_X/\mathcal F\). The localized principal-parts class for Bott's partial connection is denoted \(P(N,D)\), with exactly the construction supplied in {[}S1{]}.
+
+For a square matrix \(A\) over a commutative ring, define
+
+\[\det(1+tA)=\sum_{r\geq0}\sigma_r(A)t^r,\qquad \sigma_0(A)=1.\]
+
+Coefficients past the size of the matrix are zero. If \(P\in\mathbb Z[c_1,c_2,\ldots]\) is homogeneous for \(\operatorname{wt}(c_r)=r\), define \(P(A)=P(\sigma_1(A),\sigma_2(A),\ldots)\), with integer coefficients mapped to \(k\). The proof also permits coefficients in \(k\). Thus \(c_1^n(A)=(\operatorname{tr}A)^n\) and \(c_n(A)=\det A\). These are symmetric polynomials in \(n\) formal roots; no eigenvalue decomposition is required. For P of weight n the symbol K means the positive tensor product of {[}R\ensuremath{\to}R\_f{]} stable-Koszul factors and C means the actual \v{C}ech-to-support boundary. In these conventions {[}\ensuremath{\eta}/f{]}\_K=(\ensuremath{-}1)\ensuremath{^{n}}{[}\ensuremath{\eta}/f{]}\_C.
+
+On \(X=\mathbb A_k^2\), let
+
+\[\xi=x^2\partial_x+y\partial_y,\qquad
+I=(x^2,y),\qquad
+J=\begin{pmatrix}2x&0\\0&1\end{pmatrix}.\]
+
+The zero scheme is supported at the rational origin and has length two over every field. The morphism \(\mathcal O_X\to T_X\) is injective because \(k[x,y]\) is a domain and the vector field is nonzero; thus every hypothesis of Theorem 1 holds. Its supported classes are
+
+\[c_1(N,D)^2
+=\left[\frac{dx\wedge dy}{x^2,y}\right]_K
++4\left[\frac{dx\wedge dy}{x,y}\right]_K,
+\qquad
+c_2(N,D)=2\left[\frac{dx\wedge dy}{x,y}\right]_K.
+\qquad(\text{7.3})\]
+
+Their scalar residues are respectively \(4\) and \(2\), interpreted in \(k\).
+\end{proposition}
+
+\begin{proof}
+Pass to the local algebra and retain only the coefficients of 1 and x in the indicated two numerators. In the stable Koszul inverse monomial basis {[}1/(x\ensuremath{^{2}}y){]} and {[}1/(xy){]} are distinct and have residues zero and one respectively; linearity gives the displayed residue values over every field.
+
+In the local algebra k{[}x,y{]}/(x\ensuremath{^{2}},y), (tr J)\ensuremath{^{2}}=1+4x modulo (x\ensuremath{^{2}},y), while det J=2x. The extra fraction with denominator x\ensuremath{^{2}}y has scalar residue zero but is a nonzero supported class, including in characteristic two; the duality-normalized residues are 4 and 2.
+\end{proof}
+
+\noindent\textit{Source.} From ``Local Chern classes of a vector field: the Jacobian fraction, its sign, and de Rham transposition''. Check in the integration: targeted proof check.
+
+\begin{lemma}[Left-exact Ext on finite-length modules and top local cohomology]
+\label{lemma-research-sa04-d1-2}
+Let \((A,\mathfrak m,k)\) be a commutative Noetherian local ring of Krull dimension \(n\). Write \(\mathsf{fl}(A)\) for its finite-length modules, \(H^i(M)=H^i_{\mathfrak m}(M)\), \(E=E_A(k)\) for the injective hull, \(D(N)=\operatorname{Hom}_A(N,E)\) for Matlis duality, and \(\mu^i(M)=\dim_k\operatorname{Ext}^i_A(k,M)\) for the Bass numbers. Hats denote \(\mathfrak m\)-adic completion, and \(\Omega_A\) or \(\omega_{\widehat A}\) denotes a canonical module when it exists. Negative Ext groups are zero. Comonogenic means having a one-dimensional socle. For any \(A\)-module \(M\), if \(\operatorname{Ext}^i_A(-,M)\) is left exact on
+\(\mathsf{fl}(A)\), there is a natural isomorphism
+\[\operatorname{Ext}^i_A(N,M)\simeq
+ \operatorname{Hom}_A(N,H^i(M))\qquad (N\in\mathsf{fl}(A)).\]
+In particular, assume \(\operatorname{Ext}^{n-1}_A(k,M)=0\). Then the above
+isomorphism holds for \(i=n\), and the following are equivalent:
+
+(a) \(\operatorname{Ext}^{n+1}_A(k,M)=0\);
+
+(b) \(\operatorname{Ext}^n_A(-,M)\) is exact on \(\mathsf{fl}(A)\);
+
+(c) \(H^n(M)\) is an injective \(A\)-module.
+
+When the equivalent conditions (a)--(c) hold and \(M\) is finite, \(H^n(M)\simeq E^{\oplus r}\), where \(r=\mu^n(M)\).
+If \(r>0\), then \(A\) and \(M\) are Cohen--Macaulay of dimension \(n\),
+\(\mu^i(M)=0\) for \(i\ne n\), \(M\) is faithful, and, for every minimal prime
+\(\mathfrak p\) of \(A\),
+\[\ell_{A_{\mathfrak p}}(M_{\mathfrak p})
+       =r\ell_{A_{\mathfrak p}}(A_{\mathfrak p}).\]
+Consequently, at a fixed prime \(\mathfrak p\) with \(\dim A/\mathfrak p=n\),
+the extra condition
+\(0<\ell_{A_{\mathfrak p}}(M_{\mathfrak p})\leq
+\ell_{A_{\mathfrak p}}(A_{\mathfrak p})\)
+is equivalent to \(r=1\), to \(H^n(M)\simeq E\), and to
+\(\operatorname{Ext}^n_A(-,M)\) being a duality on \(\mathsf{fl}(A)\).
+\end{lemma}
+
+\begin{proof}
+Let \(0\ne M\) be finite over \(A\).
+
+\begin{enumerate}
+\item
+  There are no gaps in the Bass numbers:
+  \[\mu^i(M)>0\quad\Longleftrightarrow\quad
+   \operatorname{depth}_A M\leq i\leq\operatorname{id}_A M,\]
+  where an infinite injective dimension gives no upper bound.
+\item
+  If \(\operatorname{id}_A M<\infty\), then
+  \(\operatorname{id}_A M=\operatorname{depth}A\).
+\item
+  If \(\operatorname{Ext}^t_A(-,M)\) is nonzero and exact on
+  \(\mathsf{fl}(A)\), then
+  \[t=\dim A=\operatorname{depth}_A M=\operatorname{id}_A M.\]
+\item
+  A complete Cohen--Macaulay local ring has a canonical module
+  \(\omega\). A nonzero finite module \(G\) over it with
+  \(\operatorname{depth}G=\operatorname{id}G=\dim A\) is isomorphic to
+  \(\omega^{\oplus r}\), where \(r=\mu^n(G)\). For the canonical module,
+  \(\mu^i(\omega)=\delta_{in}\) and
+  \(A\xrightarrow{\sim}\operatorname{End}_A(\omega)\) is the scalar map.
+\end{enumerate}
+
+Part (a) is Fossum--Foxby--Griffith--Reiten
+FFGR1975 (Theorem 1.1), applied to the maximal prime of \(A\);
+the endpoints are the usual definitions by the first and last nonzero
+Bass number. Part (b) is Bass's formula
+Bass1963 (Lemma 3.3). Part (c) is
+FFGR1975 (Theorem 3.8 and properties (3.2),(3.4)):
+the theorem gives a Gorenstein module and \(t=\dim A\), and those two
+properties give exactly the displayed equalities. Part (d) follows from
+FFGR1975 ((3.6),(3.7), Corollary 4.7). Equivalently, the scalar
+endomorphism statement and the Bass numbers follow by local duality and
+biduality, in the precise formulations
+StacksDuality (Theorem 47.18.3, Lemma 47.15.3).
+These sources were opened at these locators. We do not use Theorem 4.9
+
+We first prove the asserted representability of a left exact functor.
+For \(F=\operatorname{Ext}^i_A(-,M)\) and \(B_s=A/\mathfrak m^s\), put
+\(C_s=F(B_s)\) and \(C=\varinjlim_s C_s\). The maps \(C_s\to C_{s+1}\)
+are injective by left exactness. On finite \(B_s\)-modules, presentations
+by finite free \(B_s\)-modules, followed by left exactness, identify \(F(N)\)
+with \(\operatorname{Hom}_{B_s}(N,C_s)\): both are the kernel of the same
+map between finite sums of \(C_s\). Passing to larger \(s\) therefore gives
+\(F(N)=\operatorname{Hom}_A(N,C)\) naturally. The definition of local
+cohomology identifies \(C\) with \(H^i(M)\).
+
+Alternatively, and without presupposing left exactness, take a minimal
+injective resolution \(I^\bullet\) of \(M\). Its \(\mathfrak m\)-torsion part
+in degree \(j\) is \(E^{(\mu^j(M))}\), allowing infinite cardinalities here.
+The assumed lower vanishing makes \(\Gamma_{\mathfrak m}I^{n-1}=0\).
+Every homomorphism from finite-length \(N\) to \(I^j\) factors through
+\(\Gamma_{\mathfrak m}I^j\). Hence
+\[\begin{split}
+ \operatorname{Ext}^n_A(N,M)
+ &=\ker\bigl(\operatorname{Hom}_A(N,\Gamma I^n)
+             \longrightarrow\operatorname{Hom}_A(N,\Gamma I^{n+1})\bigr)\\
+ &=\operatorname{Hom}_A(N,H^n(M)).
+ \end{split}\]
+This proves the particular edge isomorphism on 101/31; it requires no
+unstated vanishing of all the preceding local cohomology groups.
+If (a) holds, then \(\Gamma I^{n+1}=0\), and thus
+\(H^n(M)=\Gamma I^n\) is injective. This proves (a)\(\Rightarrow\)(c).
+Condition (c) and the edge isomorphism prove (b).
+
+Conversely, exactness in (b), applied to the Ext long exact sequence,
+makes \(\operatorname{Ext}^{n+1}_A(-,M)\) left exact on finite-length
+modules. The first paragraph then identifies its value at \(k\) with
+\(\operatorname{Hom}_A(k,H^{n+1}(M))=0\). Here the last equality is
+Grothendieck vanishing above \(\dim A\); for an arbitrary module it follows
+from the finite-module version by writing it as a filtered union of its
+finite submodules. Thus (b)\(\Rightarrow\)(a).
+For completeness, exactness of \(\operatorname{Hom}(-,H)\) on finite-length
+modules is enough to make an \(\mathfrak m\)-torsion module \(H\) injective
+as an \(A\)-module: given \(J\subset A\) and \(f:J\to H\), finite generation
+makes \(\mathfrak m^r f(J)=0\) for some \(r\). Artin--Rees gives \(s\) with
+\(J\cap\mathfrak m^s\subset\mathfrak m^rJ\). Extend the induced map from
+\(J/(J\cap\mathfrak m^s)\) to \(A/\mathfrak m^s\) by the assumed exactness.
+This extends \(f\) to \(A\), and Baer's criterion applies.
+
+For finite \(M\), top local cohomology is Artinian. Its injective
+decomposition is therefore a finite sum of \(E\)'s; its socle, by the edge
+isomorphism, has dimension \(r\). If \(r>0\), the Bass-number interval theorem {[}lit:SA04ExternalFFGR1975, Theorem 1.1{]} together with Bass's formula {[}lit:SA04ExternalBass1963, Lemma 3.3{]}
+now gives \(\operatorname{depth}M=n=\operatorname{id}M=
+\operatorname{depth}A\). Completion preserves the Bass numbers, hence the completed module is the direct sum of \(r\) canonical modules by the classification of Gorenstein modules {[}lit:SA04ExternalFFGR1975, (3.6), (3.7) and Corollary 4.7{]}. Scalar endomorphisms of the canonical module identify its endomorphism ring with the complete local ring, giving faithfulness, which descends along completion. At a minimal prime, the localized canonical module is the injective hull of the residue field of an Artinian local ring. Matlis duality preserves length there, so the generic length of the completed module is \(r\) times that of the ring. The length bound forces the positive integer \(r\) to
+be one. For \(r=1\) the functor is the ordinary Matlis duality \(D\);
+for \(r>1\) it sends the simple object \(k\) to \(k^r\) and cannot be an
+equivalence. This proves exactly the normalized Corollary 2 on 101/32.
+The positive-rank qualification matters: the literal Corollary 1 without
+any nonzero condition is false for \(M=0\) and a non-unmixed ring.
+
+The functor on finite-length modules is represented on A/m\^{}s by F(A/m\^{}s); left exactness and filtered colimits identify its representing union with local cohomology. The finite-length Baer criterion follows by extending an image of an ideal into a common bounded torsion submodule. The decomposition into copies of E requires the equivalent exactness and upper-vanishing conditions. The positive-rank length formula follows after faithful flat completion.
+
+For the local lengths, complete A. The cited classification of nonzero finite maximal Cohen--Macaulay modules of injective dimension n over the completion makes the completed module a sum of r canonical modules. On an Artinian minimal localization the canonical module is the injective hull of the residue field, with the same length as the Artinian ring by Matlis duality. Along a minimal prime of the completion above a minimal prime of A, flat local base change multiplies both finite lengths by the same positive closed-fibre length. Cancelling proves the claimed formula.
+\end{proof}
+
+\noindent\textit{Source.} From ``Regular configurations, tame Euler characteristic and local duality in Grothendieck’s notes''. Check in the integration: targeted proof check.
+
+\section{Local cohomology for Noetherian rings}
+\label{section-beside-0bjd}
+
+\noindent
+This section stands beside Section~\ref{dualizing-section-local-cohomology-noetherian} of the Stacks project.
+
+\begin{proposition}[An explicit polynomial form of Hartshorne’s infinite socle]
+\label{proposition-vol-iii-d-schemes-proposition-polynomial-hartshorne-obstruct}
+For a field k let A=k{[}u,v,x,y{]}, R=A/(ux\ensuremath{-}vy), I=(u,v) and \ensuremath{\mathfrak{m}}=(u,v,x,y). In H\ensuremath{^{2}}\_I(R)=R\_{uv}/(R\ensuremath{_{u}}+R\ensuremath{_{v}}), the classes e\ensuremath{_{n}}={[}x\ensuremath{^{n}}/(uv\ensuremath{^{n+1}}){]}, n\ensuremath{\geq}0, are linearly independent over k and killed by \ensuremath{\mathfrak{m}}. Consequently Hom\_A(A/I,H\ensuremath{^{2}}\_I(R)) is not finite over A.
+\end{proposition}
+
+\begin{proof}
+Use the \v{C}ech complex on u,v. Multiplying e\ensuremath{_{n}} by u leaves a fraction involving only v in its denominator. Multiplying by v gives y\ensuremath{^{n}}/u\ensuremath{^{n+1}}. Likewise xe\ensuremath{_{n}}=y\ensuremath{^{n+1}}/u\ensuremath{^{n+2}} and ye\ensuremath{_{n}}=x\ensuremath{^{n+1}}/v\ensuremath{^{n+2}} in the double localization, so all four products vanish in its quotient. For independence send u,v,x,y to ac,ad,bd,bc. These monomials satisfy the relation; the first three have independent exponent vectors. Thus the kernel from the four-variable polynomial ring is a height-one prime containing the irreducible ux\ensuremath{-}vy and is generated by it. In the Laurent polynomial ring the e\ensuremath{_{n}} become distinct monomials a\ensuremath{^{-n-2}}b\ensuremath{^{n}}c\ensuremath{^{-1}}d\ensuremath{^{-1}}. Every monomial of R\ensuremath{_{u}} has nonnegative d-exponent, and every monomial of R\ensuremath{_{v}} has nonnegative c-exponent. No linear combination of these e\ensuremath{_{n}} can belong to their sum except zero. Their span lies in the \ensuremath{\mathfrak{m}}-annihilator of Hom\_A(A/I,H\ensuremath{^{2}}\_I(R)). If this module were finite, Noetherianity would make its \ensuremath{\mathfrak{m}}-annihilator finite-dimensional over k, a contradiction.
+
+Hartshorne's computation in \S{}3 is the same calculation after I-adic completion: each element of H\ensuremath{^{2}}\_I(R) is killed by a power of I and R/I\ensuremath{^{j}} agrees with its completion modulo I\ensuremath{^{j}}. Flat base change therefore identifies these modules before and after completion. Changing the sign of y and interchanging (x,u) with (y,v) takes his a\ensuremath{_{n+1}} on p. 151 to e\ensuremath{_{n}} up to sign.
+\end{proof}
+
+\noindent\textit{Source.} Stated in Robin Hartshorne, \emph{Affine duality and cofiniteness} (1970), \S{}3, printed pp. 149–151, particularly a\ensuremath{_{n}} on p. 151; equivalent via I-adic completion of a module supported on I. From ``Grothendieck’s SGA 2 questions on local cohomology and homotopical depth''. Check in the integration: used and rechecked in this run.
+
+\section{Gorenstein rings}
+\label{section-beside-0dw6}
+
+\noindent
+This section stands beside Section~\ref{dualizing-section-gorenstein} of the Stacks project.
+
+\begin{theorem}[Counterexamples separating quasi-Gorenstein and Gorenstein criteria]
+\label{theorem-research-sa04-d1-7}
+Let \((A,\mathfrak m,k)\) be a commutative Noetherian local ring of Krull dimension \(n\). Write \(\mathsf{fl}(A)\) for its finite-length modules, \(H^i(M)=H^i_{\mathfrak m}(M)\), \(E=E_A(k)\) for the injective hull, \(D(N)=\operatorname{Hom}_A(N,E)\) for Matlis duality, and \(\mu^i(M)=\dim_k\operatorname{Ext}^i_A(k,M)\) for the Bass numbers. Hats denote \(\mathfrak m\)-adic completion, and \(\Omega_A\) or \(\omega_{\widehat A}\) denotes a canonical module when it exists. Negative Ext groups are zero. Comonogenic means having a one-dimensional socle. The following omissions are false, with the indicated complete
+counterexamples.
+
+(a) Suppose top local cohomology is comonogenic and all minimal
+primes have the same dimension. These conditions do not imply that the
+ring is quasi-Gorenstein. Take \(A=k[[x,y]]/(x^2,xy)\).
+
+(b) Ordinary unmixedness of \(A\) cannot replace analytic
+unmixedness in Proposition 15 without another descent hypothesis.
+There is a two-dimensional local domain \(R\) with completion
+\(T=\mathbb Q[[x,y,z]]/(x^2,xy)\); it has comonogenic top local
+cohomology, but is not quasi-Gorenstein.
+
+(c) Quasi-Gorenstein does not imply Cohen--Macaulay, even for a
+quotient of a regular local ring. An explicit example is \(A=(\mathbb Q[x_1,\ldots,x_9]/I_\Delta)_{(x_1,\ldots,x_9)}\), where \(I_\Delta\) is the Stanley--Reisner ideal of the complex with facets \(125,127,134,139,145,179,236,238,256,278,346,389,458,467,478,569,589,679\); a triple \(ijk\) means \(\{i,j,k\}\). Thus the attempted implication
+on 101/43 from \(\Omega_A\simeq A\) alone to Cohen--Macaulayness is false.
+
+(d) A single comonogenic parameter quotient, or a single
+comonogenic \(\operatorname{Ext}^n_A(A/\mathfrak q,A)\), does not imply
+Gorensteinness without the Cohen--Macaulay assumption in Proposition 16.
+The ring in (a), with parameter \(y\), refutes both assertions.
+
+The corrected statements are respectively Theorem~823.51 and the
+Cohen--Macaulay equivalences of Theorem~823.60.
+\end{theorem}
+
+\begin{proof}
+For (a), the nilradical is \((x)\) and \(A/(x)=k[[y]]\), so there is just one
+minimal component and its dimension is one. The exact sequence
+\(0\to kx\to A\to k[[y]]\to0\) gives
+\(H^1(A)\simeq H^1_{(y)}(k[[y]])\). Its socle is one-dimensional, but
+\(x\) annihilates it. The injective hull of the residue field over the
+complete ring \(A\) is faithful, so this module is not that injective
+hull. Equivalently, the canonical module is \(A/(x)\), not \(A\).
+The embedded associated prime \((x,y)\) is exactly the obstruction to
+unmixedness.
+
+For (b), multiplication by \(z\) is injective on
+\(T=\mathbb Q[[x,y,z]]/(x^2,xy)\), while every nonzero integer is a unit.
+Lech's opened Theorem 1, Lech1986 (p.~241), therefore produces a
+Noetherian local domain \(R\) whose completion is this \(T\): its two
+conditions are torsion-freeness over the prime ring and the maximal
+ideal not being associated. Both were just verified. Such an \(R\) is
+unmixed in the ordinary sense, since its only associated prime is zero
+and its dimension is two. The submodule \((x)T\) is isomorphic to
+\(\mathbb Q[[z]]\) and has dimension one. The local-cohomology sequence
+of \(0\to(x)T\to T\to T/(x)\to0\) therefore gives
+\[H^2(T)\simeq H^2_{(y,z)}(\mathbb Q[[y,z]]).\]
+This has socle dimension one and is killed by \(x\ne0\). Thus its Matlis
+dual is \(T/(x)\), not \(T\). Completion preserves top local cohomology,
+so \(R\) has the advertised properties. This is an existence-theorem
+counterexample, with the complete ring and every condition of the
+existence theorem specified; no excellent or complete domain is being
+claimed.
+
+For (c), work over \(k=\mathbb Q\) and let \(S=k[x_1,\ldots,x_9]\).
+Let \(J\) be generated by the following squarefree monomials:
+\[\begin{split}
+ &x_1x_6,\ x_1x_8,\ x_2x_4,\ x_2x_9,\ x_3x_5,\ x_3x_7,
+   \ x_4x_9,\ x_5x_7,\ x_6x_8,\\
+ &x_1x_2x_3,\ x_1x_4x_7,\ x_1x_5x_9,\ x_2x_5x_8,
+   \ x_2x_6x_7,\\
+ &x_3x_4x_8,\ x_3x_6x_9,\ x_4x_5x_6,\ x_7x_8x_9.
+\end{split}\]
+Set \(A=(S/J)_{(x_1,\ldots,x_9)}\). This is the explicit complex of
+MaSinghWalther2021 (Example 5.3); we independently verify its
+finite combinatorics rather than use a drawing. Its facets, writing
+\(125\) for \(\{1,2,5\}\), are
+\[\begin{split}
+ &125,127,134,139,145,179,236,238,256,\\
+ &278,346,389,458,467,478,569,589,679.
+\end{split}\]
+Every edge belongs to two facets, every vertex link is a connected
+six-cycle, and the facet adjacency graph is connected. In the listed
+order the coefficients
+\[(1,-1,-1,1,-1,-1,1,-1,-1,1,1,1,1,-1,-1,1,-1,1)\]
+give an oriented two-cycle. There are \(9,27,18\) vertices, edges and
+triangles; the rational boundary ranks are \(8,17\). Thus the Betti
+numbers are \((1,2,1)\). All these finite assertions are exhaustively
+checked by `cd\_certificates.py`, with the matrices, facets, links
+and orientation recorded in its JSON output.
+The complex is therefore a normal pseudomanifold with nonzero top
+homology. The opened canonical-module theorem
+VarbaroYu2024 (Theorem 4.4) gives
+\(\omega_{S/J}\simeq S/J\). Localization gives \(\Omega_A\simeq A\).
+On the other hand its first reduced cohomology is \(k^2\), so the
+Stanley--Reisner local-cohomology formula gives
+\([H^2_{\mathfrak m}(S/J)]_0=k^2\ne0\); this precise application is also
+in the opened MaSinghWalther2021 (Example 5.3).
+Localization retains this nonzero \(\mathfrak m\)-torsion module.
+Since \(\dim A=3\), \(A\) is not Cohen--Macaulay. This proves the claimed
+failure within the quotient-regular setup itself.
+
+For (d), in (a) the quotient \(A/yA=k[x]/(x^2)\) is Artinian of socle
+dimension one, although \(A\) has depth zero and dimension one.
+A free resolution of \(A/(y)\) starts with differentials
+\[A^2\xrightarrow{[\,x\ \ y\,]}A\xrightarrow{x}A
+       \xrightarrow{y}A\longrightarrow A/(y)\longrightarrow0.\]
+It is exact at the displayed copies of \(A\) because
+\((0:y)=(x)\) and \((0:x)=\mathfrak m=(x,y)\).
+Applying \(\operatorname{Hom}_A(-,A)\) gives
+\[\operatorname{Ext}^1_A(A/(y),A)
+ =(0:x)/yA=\mathfrak m/yA=kx.\]
+It too is comonogenic. This refutes the tentative deletion of
+Cohen--Macaulayness from both single-ideal tests, even with the faithful
+module \(M=A\). The program checks the finite dual-number quotient.
+
+For k{[}{[}x,y{]}{]}/(x\ensuremath{^{2}},xy) the embedded maximal prime survives while the unique minimal component has dimension one; scalar faithfulness therefore cannot be inferred from equality of minimal dimensions. For the nine-vertex torus, the 18 displayed facets give 27 edges, links are connected hexagons, and the integral orientation chain cancels each edge. The checked vertex links, integral orientation and rational boundary ranks 8,17 are independently reproduced by rows/certificates/lib-0823-canonical-modules/torus.py. The Betti numbers are (1,2,1), yielding a quasi-Gorenstein non-Cohen--Macaulay Stanley--Reisner example.
+\end{proof}
+
+\noindent\textit{Source.} From ``Regular configurations, tame Euler characteristic and local duality in Grothendieck’s notes''. Check in the integration: targeted proof check.
+
+\begin{theorem}[Gorenstein criteria and the single Bass-number theorem]
+\label{theorem-research-sa04-d1-8}
+Let \((A,\mathfrak m,k)\) be a commutative Noetherian local ring of Krull dimension \(n\). Write \(\mathsf{fl}(A)\) for its finite-length modules, \(H^i(M)=H^i_{\mathfrak m}(M)\), \(E=E_A(k)\) for the injective hull, \(D(N)=\operatorname{Hom}_A(N,E)\) for Matlis duality, and \(\mu^i(M)=\dim_k\operatorname{Ext}^i_A(k,M)\) for the Bass numbers. Hats denote \(\mathfrak m\)-adic completion, and \(\Omega_A\) or \(\omega_{\widehat A}\) denotes a canonical module when it exists. Negative Ext groups are zero. Comonogenic means having a one-dimensional socle. Assume first that \(A\) is Cohen--Macaulay of dimension \(n\).
+Each of the following is equivalent to \(A\) being Gorenstein:
+
+(a) Top local cohomology satisfies \(H^n(A)\simeq E_A(k)\) (equivalently, is injective; equivalently, has simple socle and \(\widehat A\) is unmixed).
+
+(b) \(\operatorname{Ext}^n_A(-,A)\) is a duality on
+\(\mathsf{fl}(A)\), or merely an exact functor there.
+
+(c) \(\mu^n(A)=1\).
+
+(d) \(\mu^{n+1}(A)=0\).
+
+(e) For a fixed \(\mathfrak m\)-primary ideal \(\mathfrak q\),
+\(\operatorname{Ext}^n_A(A/\mathfrak q,A)\) is comonogenic.
+
+(f) For a system of parameters \(x_1,\ldots,x_n\),
+\(A/(x_1,\ldots,x_n)\) is comonogenic, equivalently self-dual under
+Artinian Matlis duality.
+
+(g) If \(A=S/I\) for a regular local \(S\) of dimension \(d\), then
+\(\operatorname{Ext}^{d-n}_S(A,S)\simeq A\).
+
+Conditions (b), (c), and (d) each characterize Gorenstein rings even
+without the depth assumption. The Cohen--Macaulay assumption cannot be
+removed from (a), (e), (f), or (g) in general, by
+Theorem~823.57. In (e), ``monogenic'' is not interchangeable with
+``comonogenic''.
+\end{theorem}
+
+\begin{proof}
+Let \(0\ne M\) be finite over \(A\).
+
+\begin{enumerate}
+\item
+  There are no gaps in the Bass numbers:
+  \[\mu^i(M)>0\quad\Longleftrightarrow\quad
+   \operatorname{depth}_A M\leq i\leq\operatorname{id}_A M,\]
+  where an infinite injective dimension gives no upper bound.
+\item
+  If \(\operatorname{id}_A M<\infty\), then
+  \(\operatorname{id}_A M=\operatorname{depth}A\).
+\item
+  If \(\operatorname{Ext}^t_A(-,M)\) is nonzero and exact on
+  \(\mathsf{fl}(A)\), then
+  \[t=\dim A=\operatorname{depth}_A M=\operatorname{id}_A M.\]
+\item
+  A complete Cohen--Macaulay local ring has a canonical module
+  \(\omega\). A nonzero finite module \(G\) over it with
+  \(\operatorname{depth}G=\operatorname{id}G=\dim A\) is isomorphic to
+  \(\omega^{\oplus r}\), where \(r=\mu^n(G)\). For the canonical module,
+  \(\mu^i(\omega)=\delta_{in}\) and
+  \(A\xrightarrow{\sim}\operatorname{End}_A(\omega)\) is the scalar map.
+\end{enumerate}
+
+Part (a) is Fossum--Foxby--Griffith--Reiten
+FFGR1975 (Theorem 1.1), applied to the maximal prime of \(A\);
+the endpoints are the usual definitions by the first and last nonzero
+Bass number. Part (b) is Bass's formula
+Bass1963 (Lemma 3.3). Part (c) is
+FFGR1975 (Theorem 3.8 and properties (3.2),(3.4)):
+the theorem gives a Gorenstein module and \(t=\dim A\), and those two
+properties give exactly the displayed equalities. Part (d) follows from
+FFGR1975 ((3.6),(3.7), Corollary 4.7). Equivalently, the scalar
+endomorphism statement and the Bass numbers follow by local duality and
+biduality, in the precise formulations
+StacksDuality (Theorem 47.18.3, Lemma 47.15.3).
+These sources were opened at these locators. We do not use Theorem 4.9
+
+Under Cohen--Macaulayness, apply Theorem~(``Faithful type-one tests for a canonical module'' {[}E:RESEARCH\_SA04:D1-5{]}) with \(M=A\).
+Faithfulness is automatic. The fixed-ideal and parameter-socle tests
+are exactly its (e),(f), and the canonical-module identification for a
+regular quotient proves (g). If (d) holds, the positive \(n\)th Bass
+number and the lower vanishing give the situation of
+Theorem~(``Canonical-module sums after completion and their Azumaya obstruction'' {[}E:RESEARCH\_SA04:D1-3{]}). The generic-length comparison for \(M=A\) forces
+\(r=1\). Conversely a Gorenstein ring has its only nonzero Bass number
+in degree \(n\), with value one.
+For the assertion ``self-dual'' in (f), let \(B\) be the Artinian local
+parameter quotient. If its socle has dimension one, the inclusion of
+its socle into \(E_B(k)\) extends to \(B\to E_B(k)\). Its kernel is zero
+because the socle of an Artinian module is essential. Both modules have
+length \(\ell(B)\), so this is an isomorphism. Conversely \(E_B(k)\) has
+one-dimensional socle. This checks the exact meaning of the word.
+
+For the unconditional assertion (d), the no-gap theorem implies finite
+injective dimension, since an infinite resolution would have
+\(\mu^{n+1}(A)>0\). Bass's characterization
+{[}lit:BassBig1963, Theorem 4.1, equivalence with finite self-injective dimension{]} then gives Gorensteinness. For (b), top local cohomology of
+\(A\) is nonzero, so the exact functor cannot be zero: otherwise all its
+values on \(A/\mathfrak m^s\) and their direct limit \(H^n(A)\) would vanish.
+the exact-Ext criterion {[}lit:SA04ExternalFFGR1975, Theorem 3.8 and (3.2), (3.4){]} gives Cohen--Macaulayness and finite self-injective
+dimension, or equivalently Gorensteinness. This also explains Bass's
+remark following Theorem 4.1 that the Cohen--Macaulay qualifier in the
+Ext-duality criterion is unnecessary.
+
+The assertion (c) without Cohen--Macaulayness is precisely Roberts's
+Roberts1983 (Theorem, p.~48). We opened and read the publisher's
+first-page preview: its \(n\) is Krull dimension, not depth. Applying it
+with this \(A\) proves the assertion. It does not license replacing \(A\)
+by an arbitrary module, nor replacing \(\mu^n(A)\) by the first nonzero
+Bass number. Indeed, \(k[[x,y]]/(x^2,xy)\) has depth zero and
+one-dimensional socle, and is not Gorenstein.
+Finally, if the uncertain transcription on 101/33 were read as
+``monogenic'' instead of ``comonogenic'', taking \(\mathfrak q=\mathfrak m\)
+makes the test equivalent to type one and it is valid under the stated
+hypotheses. For general \(\mathfrak q\), cyclicity of the Matlis dual
+\(D(A/\mathfrak q)\) requires \(A/\mathfrak q\) itself to be Gorenstein,
+which is not required in the manuscript. For example, over
+\(A=k[[u,v]]\) and \(\mathfrak q=(u,v)^2\), the canonical module \(M=A\)
+satisfies the conclusion but \(D(A/\mathfrak q)\) needs two generators.
+Thus that alternate reading is not an equivalent characterization.
+
+The unconditional inputs are the finite-injective-dimension criterion, Bass no-gaps, and Roberts's theorem for a ring of type one. The equivalence for a single comonogenic parameter test uses Cohen--Macaulayness. The zero-depth, dimension-one example in 823.57 prevents dropping it from that clause.
+\end{proof}
+
+\noindent\textit{Source.} From ``Regular configurations, tame Euler characteristic and local duality in Grothendieck’s notes''. Check in the integration: targeted proof check.
 
 \section{What was learned}
 \label{section-learned}
 
 \noindent
-On a finite subset, one can lift a boundary and then change its lift by a primitive to obtain the specified values. This proves openness onto the image. Passing to completions requires keeping the finite-input topology throughout the construction. In the graded proof the parallel issue is the choice of dual. The vector-space dual of a homogeneous piece and the internal graded module Hom play different roles in local duality.
+The lower and upper Bass gaps play separate roles. Over the discrete valuation ring k[[t]], the residue field has first three Bass numbers (1,1,0), and a free module of rank two has (0,2,0). Over k[[x,y]]/(x\ensuremath{^{2}},xy), the quotient by x has (0,1,1) and the ring has a nonzero socle in dimension one. These three calculations show exactly what remains possible when any one of the conditions (0,1,0) is dropped in the one-dimensional canonical-module criterion.
 
 \noindent
-The chapter follows the Stacks project, Serre (1955), ``Grothendieck’s Picard and Jacobian dossiers''.
+The chapter follows the Stacks project, Serre (1955), Fossum et al. (1975), Bass (1963).
 
 \bibliography{dualizing-additions}
 \bibliographystyle{amsalpha}

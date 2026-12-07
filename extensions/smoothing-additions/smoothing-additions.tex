@@ -1,8 +1,8 @@
 % AI-written extension chapter of the AI-integrated Stacks edition, assembled by script
-% (stacks_format_library/extensions_cut/integrate_cut.py, main 84594201, Claude Opus 5.5 at effort max, 5 December 2026)
-% from the integration pass INTEGRATE_STACKS_ALGEBRAIC_GEOMETRY of GPT-6 Astra (OpenAI), ChatGPT Pro mode, over all the
-% additions of this edition (4-5 December 2026). Original text and proofs: CC0-1.0. The Stacks project's own text is
-% neither modified nor copied here. Provenance, literature and checks: RECORDS.jsonl beside this file.
+% (stacks_format_library/extensions_cut/integrate_cut_all.py, Claude Opus 5.5 at effort max, 7 December 2026)
+% from the integration INTEGRATE_STACKS_ALGEBRAIC_GEOMETRY_ALL of GPT-6 Astra (OpenAI), ChatGPT Pro mode
+% (5-7 December 2026). Original text and proofs: CC0-1.0. The Stacks project's own text is neither modified nor
+% copied here. Provenance, literature and checks: RECORDS.jsonl beside this file.
 
 \input{preamble}
 
@@ -21,10 +21,16 @@
 \label{section-introduction}
 
 \noindent
-This chapter is a suggested addition beside Chapter~\ref{smoothing-section-phantom}. It holds 1 results of this project's AI research runs. An integration pass by GPT-6 Astra (OpenAI), ChatGPT Pro mode, read all the additions of this edition on 4--5 December 2026: it merged repeats, placed each result beside the section of the Stacks project it extends, wrote its statement in the Stacks project's conventions, credited each result that the literature states to the earliest work it found, at the place, and completed proofs that had gaps. After each result: where it is from, its relation to the Stacks project, and the check the pass made. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
+This chapter is a suggested addition beside Chapter~\ref{smoothing-section-phantom}. It holds 1 results of this project's AI research runs. An integration by GPT-6 Astra (OpenAI), ChatGPT Pro mode, read all of this project's algebraic geometry on 5--7 December 2026: the results library, the index of results, the Grothendieck-series and tome runs and this edition's additions. It merged repeats, placed each result beside the section of the Stacks project it extends, wrote its statement in the Stacks project's conventions, credited each result that the literature states to the earliest work it found, at the place, and completed proofs that had gaps; the gaps it could not close are marked as open points. After each result: where it is from, its relation to the Stacks project, and the check the integration made. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
 
 \noindent
 The order needed to approximate an exact solution can grow faster than any linear function of the requested precision. In Proposition~\ref{proposition-b-nonlinear-artin} the equation is U\ensuremath{^{2}}\ensuremath{-}V\ensuremath{^{2}}W over the two-variable complete local ring \ensuremath{\mathbf{Q}}[[s,t]]. Rond’s explicit approximate solutions have error of order m\ensuremath{^{2}}\ensuremath{-}4. None is congruent to an exact solution modulo the (2m\ensuremath{-}2)nd power of the maximal ideal. Consequently any Artin function for this equation must exceed m\ensuremath{^{2}}\ensuremath{-}4 at 2m\ensuremath{-}2 for every m\ensuremath{\geq}5 [Rond (2005)].
+
+\noindent
+Strong Artin approximation asks how accurately a polynomial equation must already hold before a solution can be corrected to prescribed precision. Rond’s example takes the complete regular local ring \ensuremath{\mathbf{Q}}[[s,t]] and the equation U\ensuremath{^{2}}=V\ensuremath{^{2}}W. For each m\ensuremath{\geq}5, truncate the binomial series for the square root of 1+t\^{}(m\ensuremath{-}2)/s\ensuremath{^{2}}, then clear the denominator by a power of s. This gives elements of the original power series ring. Their equation vanishes to order m\ensuremath{^{2}}\ensuremath{-}4, although no exact solution has the same three coordinates modulo (s,t)\^{}(2m\ensuremath{-}2).
+
+\noindent
+For U\ensuremath{^{2}}\ensuremath{-}V\ensuremath{^{2}}W over Q[[s,t]], Rond truncates the binomial expansion of (1+T)\^{}(1/2) immediately before T\ensuremath{^{m}}. After substituting T=t\^{}(m\ensuremath{-}2)/s\ensuremath{^{2}} and clearing the denominator, the first omitted term has total degree 4m\ensuremath{-}4+m(m\ensuremath{-}4)=m\ensuremath{^{2}}\ensuremath{-}4. The later terms have strictly higher degree for m\ensuremath{\geq}5 (Rond (2005), \S{}3, equation (5), specialization p=m\ensuremath{-}2).
 
 \section{The approximation property for G-rings}
 \label{section-beside-07qx}
@@ -44,16 +50,16 @@ In \(R=\mathbb Q[[s,t]]\), with maximal ideal \(\mathfrak m=(s,t)\), put \(f(U,V
  \end{split}\]
 Then \(\operatorname{ord}_{\mathfrak m}f(u_m,v_m,w_m)=m^2-4\), but no exact zero of \(f\) is congruent to \((u_m,v_m,w_m)\) modulo \(\mathfrak m^{2m-2}\). Hence every function \(\beta\) with the stated approximation property for \(f\) satisfies
 \[\beta(2m-2)>m^2-4\qquad(m\ge5),\]
-so no linear bound exists.
+so no linear bound exists. The same bounds hold over every characteristic-zero field. In any field of odd characteristic \(p\), write \(c_j\) for the coefficients of the unique square root of \(1+T\) in \(k[[T]]\) with constant term one. Use \(c_j\) in place of the rational binomial coefficients. The displayed equality and obstruction hold whenever \(m\ge5\) and \(c_m\ne0\), in particular for every \(m=p^e\ge5\). Thus there is no linear approximation bound over any field of characteristic different from two.
 \end{proposition}
 
 \begin{proof}
 Write P=m\ensuremath{-}2 and H(T)=\ensuremath{\Sigma}\_{j=0}\^{}{m\ensuremath{-}1} binom(1/2,j)T\ensuremath{^{j}}. In \ensuremath{\mathbf{Q}}{[}{[}T{]}{]}, (1+T)\^{}{1/2}\ensuremath{-}H(T) starts with binom(1/2,m)T\ensuremath{^{m}}. Thus H(T)\ensuremath{^{2}}\ensuremath{-}1\ensuremath{-}T starts with \ensuremath{-}2binom(1/2,m)T\ensuremath{^{m}}. Substituting T=t\ensuremath{{}^{P}}/s\ensuremath{^{2}} and multiplying by s\^{}{4m\ensuremath{-}4} gives exactly f(u\_m,v\_m,w\_m). Its term of index j has total degree 4m\ensuremath{-}4+j(P\ensuremath{-}2), strictly increasing since P\ensuremath{\geq}3. All exponents are nonnegative, as j\ensuremath{\leq}2m\ensuremath{-}2. At j=m the order equals m\ensuremath{^{2}}\ensuremath{-}4.
 
-The largest possible order of s\ensuremath{^{2}}+t\ensuremath{{}^{P}}\ensuremath{-}z\ensuremath{^{2}} for z\ensuremath{\in}R is P. If it were larger, quadratic initial terms would give z=\ensuremath{\pm}(s+h) with ord(h)\ensuremath{\geq}2. For ord(h)=d\textless P\ensuremath{-}1, the nonzero term 2s in(h) has degree d+1\textless P, strictly below 2d. Otherwise all contributions of degree P from 2sh+h\ensuremath{^{2}} are divisible by s and cannot equal t\ensuremath{{}^{P}}. The bound is attained at z=s. An exact zero with v\ensuremath{\neq}0 has w=(u/v)\ensuremath{^{2}} in the fraction field and u/v\ensuremath{\in}R by integral closedness. Thus its third component cannot be congruent to w\_m modulo m\^{}{2m\ensuremath{-}2}. An exact zero with v=0 has u=0, and v\_m has order 2m\ensuremath{-}3. This excludes every exact zero at the required precision. The strict inequality for \ensuremath{\beta} follows from its definition, and the displayed subsequence grows quadratically. This checks the exact parameter and modulus convention in Rond's example {[}lit:Rond2005, Theorem 1.2, Example 2.4, and \S{}3, preprint pp. 9--10{]} and the explicit specialization in {[}lit:ResearchSa22Run2Archive, Proposition 8.61, pp. 110--111{]}.
+The largest possible order of s\ensuremath{^{2}}+t\ensuremath{{}^{P}}\ensuremath{-}z\ensuremath{^{2}} for z\ensuremath{\in}R is P. If it were larger, quadratic initial terms would give z=\ensuremath{\pm}(s+h) with ord(h)\ensuremath{\geq}2. For ord(h)=d\textless P\ensuremath{-}1, the nonzero term 2s in(h) has degree d+1\textless P, strictly below 2d. Otherwise all contributions of degree P from 2sh+h\ensuremath{^{2}} are divisible by s and cannot equal t\ensuremath{{}^{P}}. The bound is attained at z=s. An exact zero with v\ensuremath{\neq}0 has w=(u/v)\ensuremath{^{2}} in the fraction field and u/v\ensuremath{\in}R by integral closedness. Thus its third component cannot be congruent to w\_m modulo m\^{}{2m\ensuremath{-}2}. An exact zero with v=0 has u=0, and v\_m has order 2m\ensuremath{-}3. This excludes every exact zero at the required precision. The strict inequality for \ensuremath{\beta} follows from its definition, and the displayed subsequence grows quadratically. This checks the exact parameter and modulus convention in Rond's example {[}lit:Rond2005, Theorem 1.2, Example 2.4, and \S{}3, preprint pp. 9--10{]}. Over a field of characteristic different from two the square root with constant term one is unique by recursive coefficient comparison. For a truncation through degree \(m-1\) its first omitted term gives the same nonzero coefficient \(-2c_m\) whenever \(c_m\ne0\). The two-variable order and the obstruction to a nearby square use precisely the preceding argument. In odd characteristic choose \(m=p^e\ge5\). Modulo \(T^{p^{e+1}}\) this square root is \((1+T)^{(p^{e+1}+1)/2}\), since its square is \((1+T)(1+T^{p^{e+1}})\). When \(e\ge1\), the base-\(p\) digits of the exponent are \((p+1)/2\) at place zero and \((p-1)/2\) at places one through \(e\). In the product of the corresponding powers of \((1+T^{p^j})\) the coefficient of \(T^{p^e}\) is therefore \((p-1)/2\). It is nonzero. These unbounded values of \(m\) give the quadratic lower bound along a subsequence.
 \end{proof}
 
-\noindent\textit{Source.} Stated in Guillaume Rond, \emph{Sur la linéarité de la fonction de Artin} (2005), Theorem 1.2, Example 2.4 and \S{}3, equation (5) and specialization p=k\ensuremath{-}2, preprint pp. 8–10. Check in the integration pass: independent re-proof.
+\noindent\textit{Source.} Stated in Guillaume Rond, \emph{Sur la linéarité de la fonction de Artin} (2005), Theorem 1.2, Example 2.4 and \S{}3, equation (5) and specialization p=k\ensuremath{-}2, preprint pp. 8–10. From ``Grothendieck's conformal surgery, thesis questions, and algebra Verification of cotes 66, 67, and 68'', Proposition 8.61, pp. 110–111, explicit equality convention in the specialization. Check in the integration: independent re-proof.
 
 \section{What was learned}
 \label{section-learned}
@@ -62,7 +68,13 @@ The largest possible order of s\ensuremath{^{2}}+t\ensuremath{{}^{P}}\ensuremath
 The obstruction comes from the two-variable order and the constraints on an actual square in the fraction field. Fixing a candidate approximation function without testing those constraints would miss the quadratic sequence of lower bounds. The example leaves ordinary Artin approximation intact.
 
 \noindent
-The chapter follows the Stacks project, Rond (2005), ``Grothendieck's conformal surgery, thesis questions, and algebra Verification of cotes 66, 67, and 68''.
+The order of the first omitted binomial term grows quadratically with m. A hypothetical exact solution with nonzero V would make W a square in the fraction field, hence a square in the integrally closed power series ring. Reducing a square close to s\ensuremath{^{2}}+t\^{}(m\ensuremath{-}2) gives the obstruction in the proof. An exact solution with V zero also fails the required congruence, since the proposed V has order 2m\ensuremath{-}3. These two cases give the lower bound \ensuremath{\beta}(2m\ensuremath{-}2)>m\ensuremath{^{2}}\ensuremath{-}4. It is compatible with strong approximation, which supplies a function without promising a linear bound.
+
+\noindent
+In an exact zero with V\ensuremath{\neq}0, the ratio U/V is integral because its square lies in the normal ring Q[[s,t]]. No square approximates s\ensuremath{^{2}}+t\^{}(m\ensuremath{-}2) to order greater than m\ensuremath{-}2: after the initial term \ensuremath{\pm}s the correction contributing in degree m\ensuremath{-}2 is divisible by s. On the branch V=0 the approximate V has order 2m\ensuremath{-}3. Both branches exclude congruence modulo m\^{}(2m\ensuremath{-}2), so an Artin function with the stated inclusive convention satisfies \ensuremath{\beta}(2m\ensuremath{-}2)>m\ensuremath{^{2}}\ensuremath{-}4. In odd characteristic the same leading coefficient remains nonzero for m=p\ensuremath{^{e}}\ensuremath{\geq}5. The p-adic digits of 1/2 after its units digit are all (p\ensuremath{-}1)/2; the coefficient of T\^{}(p\ensuremath{^{e}}) in the formal square root is therefore (p\ensuremath{-}1)/2 modulo p.
+
+\noindent
+The chapter follows the Stacks project, Rond (2005), BRond2005.
 
 \bibliography{smoothing-additions}
 \bibliographystyle{amsalpha}

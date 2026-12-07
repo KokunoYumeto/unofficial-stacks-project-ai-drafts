@@ -1,8 +1,8 @@
 % AI-written extension chapter of the AI-integrated Stacks edition, assembled by script
-% (stacks_format_library/extensions_cut/integrate_cut.py, main 84594201, Claude Opus 5.5 at effort max, 5 December 2026)
-% from the integration pass INTEGRATE_STACKS_ALGEBRAIC_GEOMETRY of GPT-6 Astra (OpenAI), ChatGPT Pro mode, over all the
-% additions of this edition (4-5 December 2026). Original text and proofs: CC0-1.0. The Stacks project's own text is
-% neither modified nor copied here. Provenance, literature and checks: RECORDS.jsonl beside this file.
+% (stacks_format_library/extensions_cut/integrate_cut_all.py, Claude Opus 5.5 at effort max, 7 December 2026)
+% from the integration INTEGRATE_STACKS_ALGEBRAIC_GEOMETRY_ALL of GPT-6 Astra (OpenAI), ChatGPT Pro mode
+% (5-7 December 2026). Original text and proofs: CC0-1.0. The Stacks project's own text is neither modified nor
+% copied here. Provenance, literature and checks: RECORDS.jsonl beside this file.
 
 \input{preamble}
 
@@ -21,10 +21,16 @@
 \label{section-introduction}
 
 \noindent
-This chapter is a suggested addition beside Chapter~\ref{spaces-more-morphisms-section-phantom}. It holds 1 results of this project's AI research runs. An integration pass by GPT-6 Astra (OpenAI), ChatGPT Pro mode, read all the additions of this edition on 4--5 December 2026: it merged repeats, placed each result beside the section of the Stacks project it extends, wrote its statement in the Stacks project's conventions, credited each result that the literature states to the earliest work it found, at the place, and completed proofs that had gaps. After each result: where it is from, its relation to the Stacks project, and the check the pass made. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
+This chapter is a suggested addition beside Chapter~\ref{spaces-more-morphisms-section-phantom}. It holds 2 results of this project's AI research runs. An integration by GPT-6 Astra (OpenAI), ChatGPT Pro mode, read all of this project's algebraic geometry on 5--7 December 2026: the results library, the index of results, the Grothendieck-series and tome runs and this edition's additions. It merged repeats, placed each result beside the section of the Stacks project it extends, wrote its statement in the Stacks project's conventions, credited each result that the literature states to the earliest work it found, at the place, and completed proofs that had gaps; the gaps it could not close are marked as open points. After each result: where it is from, its relation to the Stacks project, and the check the integration made. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
 
 \noindent
-A proper modification can reveal that its target is a scheme. Suppose an abelian-surface torsor admits a projective map from a scheme proper, flat and finitely presented over the same base, with geometrically integral fibres. In Theorem~\ref{theorem-thm-surface-torsor-modification} either birationality on every geometric fibre or an isomorphism above a dense open of the target suffices. The conclusion appears in ``Picard schemes, very ample surfaces and metabelian local groups [0.3em]After Grothendieck, Raynaud and Suzuki'', Theorem 4.1, pp. 15–19. Chow’s lemma and the modifications over a common open in the Stacks project, Section 088P, explain the geometric role of the assumption on the source.
+A proper modification can reveal that its target is a scheme. Suppose an abelian-surface torsor admits a projective map from a scheme proper, flat and finitely presented over the same base, with geometrically integral fibres. In Theorem~\ref{theorem-thm-surface-torsor-modification} either birationality on every geometric fibre or an isomorphism above a dense open of the target suffices. Chow’s lemma and the modifications over a common open in the Stacks project, Section 088P, explain the geometric role of the assumption on the source.
+
+\noindent
+Relative smoothness gives a resolution bound for a coherent module that is flat over the base. On an étale chart of a smooth algebraic space of pure relative dimension d, take a finite free presentation and continue it for d steps. Flatness over the base passes to the successive kernels. Their reductions on a geometric fibre therefore remain exact. The local rings of the fibre are regular of dimension at most d, so the last kernel is free there. The fibre criterion then makes that kernel flat over the local ring of the chart, hence free because it is finitely presented [Grothendieck and Dieudonné (1966), \S{}11.3.10; Stacks, Tag 09PC].
+
+\noindent
+For an fppf torsor Q under an abelian surface scheme, a projective modification by a scheme can imply that Q itself is a scheme. The source is required to be proper, flat and finitely presented over the base with geometrically integral fibres. One sufficient comparison is birationality on every geometric fibre; another is an isomorphism over a dense open of Q. The proof combines the determinant of a relative ample pushforward with finite flat defect data and Raynaud’s descent criterion (Corollary 3.8 and Theorem 4.2). A related theorem tests schematicity using a projective bundle over an abelian-scheme torsor.
 
 \section{Chow's lemma}
 \label{section-beside-088p}
@@ -201,10 +207,27 @@ The integral source \(X_{i,\bar s}\) therefore maps birationally to
 \(Q_{i,\bar s}\). This holds for every geometric \(\bar s\) of the
 model. The noetherian case already proved applies, making \(Q_i\) a
 scheme. Its base change \(Q\) is a scheme. The affine opens of \(S\)
-cover the original base, which proves the theorem. {[}lit:PolishAlgebraicGeometryPaper02Archive, Theorem 4.1, pp. 15--19, modifications.tex:9.{]}
+cover the original base, which proves the theorem.
 \end{proof}
 
-\noindent\textit{Source.} From ``Picard schemes, very ample surfaces and metabelian local groups [0.3em]After Grothendieck, Raynaud and Suzuki'', Theorem 4.1, pp. 15–19, modifications.tex:9. Check in the integration pass: targeted proof check.
+\noindent\textit{Source.} From ``Picard schemes, very ample surfaces and metabelian local groups [0.3em]After Grothendieck, Raynaud and Suzuki''. Check in the integration: targeted proof check.
+
+\section{Perfect morphisms}
+\label{section-beside-06by}
+
+\noindent
+This section stands beside Section~\ref{spaces-more-morphisms-section-perfect} of the Stacks project.
+
+\begin{lemma}[Perfectness of flat sheaves on smooth families (special case of Stacks 09PC)]
+\label{lemma-vol-iii-c-picard-papers-lem-p05a-smooth-flat-perfect}
+Let \(S\) be locally noetherian, \(Y\to S\) a smooth algebraic space of pure relative dimension \(d\), and \(\mathcal F\) a coherent module flat over \(S\). Then \(\mathcal F\) is perfect, with local resolutions of length at most \(d\) by finite locally free modules.
+\end{lemma}
+
+\begin{proof}
+On an affine étale chart, at a point \(y\) over \(s\), put \(R=\mathcal O_{S,s}\), \(B=\mathcal O_{Y,y}\), and \(M=\mathcal F_y\). The ring \(B\) is \(R\)-flat and its fibre local ring is regular of dimension at most \(d\). Take \(d\) steps of a finite free resolution of \(M\) over \(B\). Each syzygy is \(R\)-flat, so reduction to the residue field of \(R\) preserves exactness. The last syzygy is free on that regular fibre, by its global-dimension bound. The fibre criterion IV\(_3\), 11.3.10 makes this syzygy \(B\)-flat, hence free, since it is finite over the local ring \(B\). Spreading the resolution proves the assertion. For \(d=0\) the same criterion applies directly to \(M\).
+\end{proof}
+
+\noindent\textit{Source.} From ``Schematicity of abelian torsors, after Raynaud''. It is a special case of \ref{more-algebra-lemma-perfect-over-regular-local-ring} of the Stacks project. Check in the integration: independent re-proof.
 
 \section{What was learned}
 \label{section-learned}
@@ -213,7 +236,13 @@ cover the original base, which proves the theorem. {[}lit:PolishAlgebraicGeometr
 The pushforward of a high ample power is flat and commutes with all base changes. On a relative surface its determinant separates an invertible part from a finite flat exceptional subscheme. These supply the divisors and finite data needed for Raynaud’s effective descent (Raynaud (1967–1968), Corollary 3.8 and Theorem 4.2). Finite-presentation approximation then returns from the excellent local calculation to an arbitrary base.
 
 \noindent
-The chapter follows the Stacks project, ``Picard schemes, very ample surfaces and metabelian local groups [0.3em]After Grothendieck, Raynaud and Suzuki'', Raynaud (1967–1968).
+The bound uses the dimension of the smooth fibres and applies over a singular locally noetherian base. Flatness of the given module over that base enters at the first syzygy and at every subsequent one. Without it the reduced presentation may acquire homology, and regularity of the fibre would no longer control the original presentation. In relative dimension two this gives the length-two resolution used to form the determinant in surface modifications.
+
+\noindent
+If E has everywhere positive rank, the projective bundle \ensuremath{\mathbf{P}}\_Q(E) has nonempty projective-space fibres and detects schematicity in the torsor theorem. Rank zero gives the empty scheme over every base and explains the positivity hypothesis. The projective-bundle test and a birational modification extract different data from their schematic sources.
+
+\noindent
+The chapter follows the Stacks project, Raynaud (1967–1968), Grothendieck and Dieudonné (1966).
 
 \bibliography{spaces-more-morphisms-additions}
 \bibliographystyle{amsalpha}

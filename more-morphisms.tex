@@ -671,81 +671,17 @@ Compare \cite[Expos\'e 236, Lemma 2.6, p. 233]{FGA}. Corrected on
 5 December 2026: earlier versions of this edition stated that the diagram
 below is cartesian for every first order thickening; see the end of the proof.
 \end{reference}
-Let $X \subset X'$ be a first order thickening with ideal sheaf
-$\mathcal{I}$. Let $n$ be an integer which is invertible on $X$. Let
-$D \subset H^1(X, \mathcal{I})$ be the image of the boundary map
-$H^0(X, \mathcal{O}_X^*) \to H^1(X, \mathcal{I})$ of
-Lemma \ref{lemma-picard-group-first-order-thickening}. Then the map
-$$
-\Pic(X') \longrightarrow
-\{(a, b) \in \Pic(X') \times \Pic(X) \mid a|_X = nb\},
-\quad c \longmapsto (nc, c|_X)
-$$
-is surjective and its kernel is isomorphic to $D/nD$. In particular the
-diagram
-$$
-\xymatrix{
-\Pic(X') \ar[r]^{[n]} \ar[d] & \Pic(X') \ar[d] \\
-\Pic(X) \ar[r]^{[n]} & \Pic(X)
-}
-$$
-is cartesian if and only if $D = nD$, for example if every global unit of
-$\mathcal{O}_X$ lifts to a global unit of $\mathcal{O}_{X'}$.
+Let $X\subset X\prime$ be a first order thickening with ideal $I$. Write $r:\operatorname{Pic}(X\prime)\to\operatorname{Pic}(X)$ for restriction, and let $D$ be the image in $H^1(X,I)$ of the connecting map on global units of $X$. For $n\geq1$ invertible on $X$, the map
+$$u\longmapsto(nu,r(u)):\operatorname{Pic}(X\prime)\longrightarrow\{(a,b):r(a)=nb\}$$
+is surjective with kernel canonically isomorphic to $D/nD$. The square on classes is therefore cartesian exactly when $D=nD$, in particular if all global units lift.
+
+For a specified line bundle $A$ on $X\prime$, a line bundle $B$ on $X$, and an isomorphism $B^{\otimes n}\simeq A|_X$, the groupoid of lifts is equivalent to a point. A lift consists of a line bundle $C$ together with compatible identifications $C|_X\simeq B$ and $C^{\otimes n}\simeq A$, and morphisms respect both identifications. The assertion about the groupoid of specified lifts holds for an arbitrary nilpotent closed thickening and an integer invertible on the reduction.
 \end{lemma}
 
 \begin{proof}
-By Lemma \ref{lemma-picard-group-first-order-thickening} we have an
-exact sequence
-$$
-H^0(X', \mathcal{O}_{X'}^*) \to H^0(X, \mathcal{O}_X^*) \to
-H^1(X, \mathcal{I}) \to \Pic(X') \to \Pic(X) \to H^2(X, \mathcal{I}).
-$$
-Multiplication by $n$ is an automorphism of the $\mathcal{O}_X$-module
-$\mathcal{I}$, hence of $H^1(X, \mathcal{I})$ and of $H^2(X, \mathcal{I})$.
-The kernel of $\Pic(X') \to \Pic(X)$ is $K = H^1(X, \mathcal{I})/D$.
+The exact sequence of Stacks, Tag 0C6R, identifies $\ker(r)$ with $H^1(X,I)/D$ and embeds $\operatorname{coker}(r)$ into $H^2(X,I)$. Multiplication by $n$ is invertible on both cohomology groups because it is invertible on $I$. If $r(a)=nb$, the obstruction of $b$ to lifting is killed by $n$ and hence vanishes. Choose a lift $c$ of $b$. The difference $a-nc$ belongs to $\ker(r)$, which is $n$-divisible as a quotient of an $n$-divisible group. Adding a suitable element of the kernel to $c$ gives the desired lift. The kernel of the comparison map is $\ker(r)[n]$. For a representative $h\in H^1(X,I)$ of an element of this kernel, $nh$ belongs to $D$. Sending $h+D$ to $nh+nD$ is well defined, with inverse $d+nD\mapsto n^{-1}d+D$.
 
-Let $a \in \Pic(X')$ and $b \in \Pic(X)$ with $a|_X = nb$. The obstruction
-$\delta(b) \in H^2(X, \mathcal{I})$ to lifting $b$ satisfies
-$n\delta(b) = \delta(nb) = \delta(a|_X) = 0$, so $\delta(b) = 0$ and $b$ lifts
-to an element $c \in \Pic(X')$. The element $a - nc$ lies in $K$. The group
-$K$ is $n$-divisible, being a quotient of $H^1(X, \mathcal{I})$; write
-$a - nc = n\kappa$ with $\kappa \in K$. Then $c + \kappa$ restricts to $b$
-and $n(c + \kappa) = a$. This proves surjectivity.
-
-An element of the kernel is an element $\kappa \in K$ with $n\kappa = 0$.
-Choose $x \in H^1(X, \mathcal{I})$ mapping to $\kappa$; then $nx \in D$.
-Sending $\kappa$ to the class of $nx$ in $D/nD$ is well defined, since $x$
-is determined up to an element $d \in D$ and $nd \in nD$. It is injective:
-if $nx = nd$ with $d \in D$, then $x = d$, because multiplication by $n$ is
-injective on $H^1(X, \mathcal{I})$, and so $\kappa = 0$. It is surjective:
-for $d \in D$ the element $n^{-1}d$ of $H^1(X, \mathcal{I})$ maps to an
-element of $K$ killed by $n$ whose image is the class of $d$. Hence the kernel
-is isomorphic to $D/nD$. If every global unit of $\mathcal{O}_X$ lifts, then
-$D = 0$.
-
-The group $D/nD$ need not vanish. Let $k$ be a field of characteristic
-zero, let $E$ be an elliptic curve over $k$, let
-$X = \Spec(k[t, t^{-1}]) \times_k E$, choose a nonzero
-$\eta \in H^1(E, \mathcal{O}_E)$, and let $X'$ be the first order deformation
-of $X$ over $k[\epsilon]$ whose class in $H^1(X, T_{X/k})$ is
-$\partial/\partial t \otimes \eta$. Then $\mathcal{I} \cong \mathcal{O}_X$,
-the global units of $X$ are the $c t^m$ with $c \in k^*$ and
-$m \in \mathbf{Z}$, the constants lift, and the boundary of $t^m$ is
-$m t^{-1}\eta \neq 0$ for $m \neq 0$. Hence $D \cong \mathbf{Z}$ and
-$D/nD \cong \mathbf{Z}/n\mathbf{Z}$. In this example the line bundle on $X'$
-attached to $n^{-1}t^{-1}\eta$ is a nontrivial element of $\Pic(X')[n]$
-whose restriction to $X$ is trivial, so the injectivity of
-$\Pic(X')[n] \to \Pic(X)[n]$ asserted in
-Lemma \ref{lemma-torsion-pic-thickening} fails here: the arguments given
-there do not account for the image of $H^0(X, \mathcal{O}_X^*)$ in the long
-exact sequence. The injectivity holds when every global unit of
-$\mathcal{O}_X$ lifts to $X'$, or when $X$ lies over $\mathbf{F}_p$ for a
-prime $p$ not dividing $n$ (then $D$ is killed by a power of $p$). Earlier
-versions of this edition stated the lemma above without the group $D/nD$ and
-deduced uniqueness from Lemma \ref{lemma-torsion-pic-thickening}. The
-correction was found by an integration pass of GPT-6 Astra (OpenAI), ChatGPT
-Pro mode, on 5 December 2026; the proof and the example above were written
-and checked by Claude Opus 5.5 (Anthropic) at effort max.
+For the last assertion, work on affine opens small enough to trivialize $A$ and $B$. A generator of $A$ can be made compatible on the reduction with the prescribed $n$th power of the generator of $B$: a unit modulo a nilpotent ideal lifts to a unit on each affine. On each overlap, locally lift the transition function of $B$. The quotient of the transition function of $A$ by the $n$th power of this lift has the form $1+h$ with $h\in I$. Multiply the lift by $1+h/n$. This gives the unique lift with the required $n$th power, since $(1+x)^n=1+nx$ on $I$. Uniqueness glues the local answers even on a nonaffine overlap and forces the cocycle identity on triple overlaps. The resulting transitions define the required line bundle and identifications. Applying the same unique lifting of units to the transition between any two local solutions gives a unique global isomorphism preserving the data. Filter by powers of the nilpotent ideal. Each successive closed immersion is square-zero, and invertibility lifts across a nilpotent ideal. Apply the stated square-zero lifting equivalence at each stage with the restriction of the fixed target line and its specified power isomorphism. Induction gives existence, and the unique compatible isomorphisms at each step give uniqueness for the composite.
 \end{proof}
 
 
@@ -767,13 +703,13 @@ $$
 ([\mathcal{N}], d) \longmapsto
 [\pi^*\mathcal{N} \otimes \mathcal{O}_{\mathbf{P}(\mathcal{E})}(d)]
 $$
-is an isomorphism.
+is an isomorphism. For an arbitrary scheme $S$ and locally varying positive rank, put $U=\{\mathrm{rk}(\mathcal E)\ge2\}$. Then $\mathrm{Pic}(\mathbf P(\mathcal E))\simeq\mathrm{Pic}(S)\oplus H^0(U,\underline{\mathbb Z})$.
 \end{lemma}
 
 \begin{proof}
 Let $\mathcal{L}$ be an invertible module on $\mathbf{P}(\mathcal{E})$ and
 let $s \in S$. By Divisors, Lemma
-\ref{divisors-lemma-Pic-projective-space-UFD}, there is a unique integer $d_s$
+Stacks, Tag 0BXJ, there is a unique integer $d_s$
 such that
 $$
 \mathcal{L}|_{\mathbf{P}(\mathcal{E}_s)} \cong
@@ -782,9 +718,9 @@ $$
 Set $\mathcal{F} = \mathcal{L}(-d_s)$. The cohomology of $\mathcal{F}_s$
 is $\kappa(s)$ in degree $0$ and zero in all other degrees by Cohomology of
 Schemes, Lemma
-\ref{coherent-lemma-cohomology-projective-space-over-ring}. By Derived
+Stacks, Tag 01XT. By Derived
 Categories of Schemes, Lemma
-\ref{perfect-lemma-open-where-cohomology-in-degree-i-rank-r-geometric}, after
+Stacks, Tag 0B9S, after
 shrinking $S$ about $s$ we have
 $$
 R\pi_*\mathcal{F} = \mathcal{N}[0]
@@ -805,12 +741,12 @@ $\pi^*\mathcal{N} \to \mathcal{L}(-d)$ is an isomorphism. This proves
 surjectivity. The integer is unique after restriction to a fibre. Once it is
 fixed, $\mathcal{N}$ is recovered by applying $\pi_*$, the projection formula,
 and Cohomology of Schemes, Lemma
-\ref{coherent-lemma-cohomology-projective-bundle}. This proves injectivity.
+Stacks, Tag 01XX. This proves injectivity. On the open-and-closed locus of rank one the projection is an isomorphism. Elsewhere the fibre degree is locally constant by the base-change argument above, so use the appropriate tensor power of the global tautological line on each of its open-and-closed degree loci. The degree-corrected line descends by its invertible direct image and the evaluation isomorphism, also when there are infinitely many degree values. Noohi’s Theorem 4.2 gives the corresponding Picard stack on every trivialization, with the degree locally constant.
 \end{proof}
 
 \begin{lemma}
 \label{lemma-automorphisms-projective-bundle}
-In the situation of Lemma \ref{lemma-picard-group-projective-bundle}, set
+In the situation of Lemma [more-morphisms-lemma-picard-group-projective-bundle], set
 $$
 \Gamma_{\mathcal{E}} =
 \{[\mathcal{N}] \in \Pic(S) \mid
@@ -824,12 +760,12 @@ $$
 \Gamma_{\mathcal{E}} \longrightarrow 1.
 $$
 The first map sends a unit to the corresponding scalar automorphism. Every
-element of $\Gamma_{\mathcal{E}}$ is annihilated by $n + 1$ in $\Pic(S)$.
+element of $\Gamma_{\mathcal{E}}$ is annihilated by $n + 1$ in $\Pic(S)$. For finite locally free $E,F$ of equal locally constant rank at least two on any base, isomorphisms $\mathbf P(E)\to\mathbf P(F)$ are classified by pairs $(L,F\simeq E\otimes L)$ modulo isomorphism of $L$.
 \end{lemma}
 
 \begin{proof}
 Let $X = \mathbf{P}(\mathcal{E})$ and let $u$ be an $S$-automorphism of $X$.
-By Lemma \ref{lemma-picard-group-projective-bundle}, there are a unique integer
+By Lemma [more-morphisms-lemma-picard-group-projective-bundle], there are a unique integer
 $d$ and an invertible module $\mathcal{N}$ on $S$ such that
 $$
 u^*\mathcal{O}_X(1) \cong
@@ -838,7 +774,7 @@ $$
 On a fibre, pullback by $u$ is an automorphism of the Picard group
 $\mathbf{Z}$ and preserves ample invertible modules. Hence $d=1$. Applying
 $\pi_*$, the projection formula, and Cohomology of Schemes, Lemma
-\ref{coherent-lemma-cohomology-projective-bundle}, gives
+Stacks, Tag 01XX, gives
 $$
 \mathcal{E} \cong \mathcal{E} \otimes \mathcal{N}.
 $$
@@ -860,7 +796,7 @@ exactness and also shows that $\Gamma_{\mathcal{E}}$ is a subgroup.
 
 Finally, taking determinants in
 $\mathcal{E} \cong \mathcal{E} \otimes \mathcal{N}$ gives
-$\mathcal{N}^{\otimes(n + 1)} \cong \mathcal{O}_S$.
+$\mathcal{N}^{\otimes(n + 1)} \cong \mathcal{O}_S$. On every fibre an isomorphism pulls the ample positive generator to itself. The preceding Picard calculation on arbitrary bases gives $u^*\mathcal O_{\mathbf P(F)}(1)\cong\mathcal O_{\mathbf P(E)}(1)\otimes\pi^*L$ with a unique class $L$. Its pushforward gives the asserted vector-bundle isomorphism. A different identification of the pulled-back line modifies that isomorphism by a unit on the base, equivalently an automorphism of $L$. Conversely the universal quotient constructs $u$ from the pair, functorially; the two procedures are inverse. Taking $E=F$ recovers the exact sequence, with scalar kernel, without connectedness.
 \end{proof}
 
 
@@ -8529,7 +8465,7 @@ $$
 This is an Artinian local ring. The closed fibre of $G_A \to \Spec(A)$
 has the same underlying topological space as $G_A$. Its identity component
 is open and closed and is quasi-compact by Groupoids, Proposition
-\ref{groupoids-proposition-connected-component}. Let $H_A \subset G_A$
+Stacks, Tag 0B7R. Let $H_A \subset G_A$
 be the corresponding open and closed subscheme. The group operations on
 $G_A$ restrict to $H_A$: multiplication and inversion preserve the
 connected component containing the identity. Thus $H_A$ is an open subgroup
@@ -8544,9 +8480,9 @@ H \longrightarrow G_U
 $$
 over some open neighbourhood $U$ of $\eta$; here $H \to U$ is of finite
 type. We use Limits, Lemmas
-\ref{limits-lemma-descend-finite-presentation},
-\ref{limits-lemma-descend-open-immersion}, and
-\ref{limits-lemma-descend-closed-immersion-finite-presentation}.
+Stacks, Tag 01ZM,
+Stacks, Tag 0EUU, and
+Stacks, Tag 01ZP.
 After shrinking $U$, the identity, inverse, and multiplication of $G_U$
 restrict to $H$ and satisfy the group axioms, because these are equalities
 between morphisms of finite presentation which hold after base change to
@@ -8555,7 +8491,7 @@ $\Spec(A)$. Hence $H$ is an open subgroup scheme of $G_U$.
 The generic fibre of $H \to U$ is geometrically connected: it is connected
 and contains the rational identity point. After shrinking $U$ once more,
 all fibres of $H \to U$ are geometrically connected by
-Lemma \ref{lemma-geometrically-connected-generic-fibre}. For $u \in U$,
+Lemma Stacks, Tag 055G. For $u \in U$,
 the open subgroup $H_u \subset G_u$ contains $G_u^0$. On the other hand,
 $H_u$ is connected and contains the identity, so $H_u \subset G_u^0$.
 This proves $H_u = G_u^0$.
@@ -8580,10 +8516,10 @@ geometrically connected fibres.
 
 \begin{proof}
 The formation of $G^0$ commutes with arbitrary base change by
-Lemma \ref{lemma-base-change-connected-along-section}. We may therefore
+Lemma Stacks, Tag 055M. We may therefore
 work over a quasi-compact open of $S$, which is Noetherian. Noetherian
 induction and
-Lemma \ref{lemma-identity-component-generic-open-subgroup} give a finite
+Lemma [more-morphisms-lemma-identity-component-generic-open-subgroup] give a finite
 stratification
 $$
 S = \coprod_{i = 1}^r S_i
@@ -8598,22 +8534,22 @@ of the finitely many locally closed subsets $|H_i|$, it is quasi-compact.
 \label{lemma-connected-along-section-proper}
 Let $S$ be a locally Noetherian scheme. Let $f : X \to S$ be a proper
 morphism and let $e : S \to X$ be a section. Define $X^0 \subset X$ as in
-Situation \ref{situation-connected-along-section}. Then $X^0$ is closed in
+Situation Stacks, Tag 055L. Then $X^0$ is closed in
 $X$. Endowed with the reduced induced closed subscheme structure, $X^0$ is
-proper over $S$.
+proper over $S$. In the more general proper-component criterion, for a separated finite type morphism to a locally Noetherian base and a locally constructible subset $Z$ universally submersive over its image, it suffices that at every generalization of $s$ its fibre is one geometrically connected fibre component, with its fibre at $s$ proper. Then $Z$ is closed and proper over some neighbourhood of $s$.
 \end{lemma}
 
 \begin{proof}
 The morphism $f$ is of finite presentation. Hence $X^0$ is locally
 constructible by
-Lemma \ref{lemma-connected-along-section-locally-constructible}. Since $X$
+Lemma Stacks, Tag 055P. Since $X$
 is locally Noetherian, it suffices to prove that $X^0$ is stable under
 specialization, see Topology, Lemma
-\ref{topology-lemma-characterize-closed-Noetherian}.
+Stacks, Tag 0542.
 
 Let $x \leadsto x'$ be a specialization in $X$ with $x \in X^0$. By
 Properties, Lemma
-\ref{properties-lemma-locally-Noetherian-specialization-dvr}, there is a
+Stacks, Tag 054F, there is a
 discrete valuation ring $R$ and a morphism
 $$
 b : \Spec(R) \longrightarrow X
@@ -8621,7 +8557,7 @@ $$
 which maps the generic point $\eta$ to $x$ and the closed point $0$ to $x'$.
 Think of $b$ as a section of $X_R \to \Spec(R)$, and denote by $e_R$ the
 base change of $e$. By
-Lemma \ref{lemma-base-change-connected-along-section}, the points $b(\eta)$
+Lemma Stacks, Tag 055M, the points $b(\eta)$
 and $e_R(\eta)$ lie in the same connected component $C_\eta$ of
 $(X_R)_\eta$.
 
@@ -8630,12 +8566,12 @@ proper and of finite presentation over $R$. It is flat over $R$: the
 definition of scheme theoretic closure makes its structure sheaf
 torsion free over $R$, and a torsion free module over a valuation ring is
 flat by More on Algebra, Lemma
-\ref{more-algebra-lemma-valuation-ring-torsion-free-flat}. The generic fibre
+Stacks, Tag 0539. The generic fibre
 $C_\eta$ is geometrically connected because it is connected and contains
 the rational point $e_R(\eta)$, see Varieties, Lemma
-\ref{varieties-lemma-geometrically-connected-if-connected-and-point}.
+Stacks, Tag 04KV.
 By Lemma
-\ref{lemma-proper-flat-nr-geom-conn-comps-lower-semicontinuous}, the special
+Stacks, Tag 0BUI, the special
 fibre $C_0$ has at most one geometric connected component. It is nonempty
 because $C \to \Spec(R)$ is proper and has nonempty generic fibre. Thus
 $C_0$ is connected. Both sections $b$ and $e_R$ factor through $C$ because
@@ -8643,7 +8579,7 @@ their generic points do. Hence $b(0)$ and $e_R(0)$ lie in the same connected
 component of $(X_R)_0$. It follows that $x' \in X^0$, as desired.
 
 Thus $X^0$ is closed. Its reduced induced closed subscheme is proper as a
-closed subscheme of the proper $S$-scheme $X$.
+closed subscheme of the proper $S$-scheme $X$. Here $X^0=\bigcup_s C_s$ with $C_s$ the connected component containing $e(s)$. Globally all the hypotheses of EGA IV\ensuremath{_{3}}, Proposition 15.7.9 hold at each base point: the section gives universal submersiveness, its component is geometrically connected, and the proper fibres have proper open-and-closed components. Thus that stronger proposition also proves the claimed closedness and properness. The final criterion is EGA IV\ensuremath{_{3}}, Proposition 15.7.9, including its definition of properness at a base point in (15.7.1).
 \end{proof}
 
 \begin{lemma}
@@ -8653,29 +8589,29 @@ closed subscheme of the proper $S$-scheme $X$.
 \cite[Expos\'e 236, Corollary 1.7, p. 229]{FGA}.
 \end{reference}
 Let $f : X \to Y$, $s : Y \to X$ be as in
-Situation \ref{situation-connected-along-section}. Assume that $Y$ is
+Situation Stacks, Tag 055L. Assume that $Y$ is
 locally Noetherian and that $f$ is locally of finite type. Let $y \in Y$.
 Assume
 \begin{enumerate}
 \item $X_y^0$ is geometrically reduced over $\kappa(y)$, and
 \item $f$ is universally open along $X_y^0$.
 \end{enumerate}
-Then $X^0$ is a neighbourhood of $X_y^0$ in $X$.
+Then $X^0$ is a neighbourhood of $X_y^0$ in $X$. Here $X^0$ is the union of fibre components containing the section, and $X_y^0$ is that component over $y$.
 \end{lemma}
 
 \begin{proof}
 Base change by $Y_{red} \to Y$. The resulting morphisms on the base and the
 source are universal homeomorphisms by Morphisms, Lemmas
-\ref{morphisms-lemma-reduction-universal-homeomorphism} and
-\ref{morphisms-lemma-base-change-universal-homeomorphism}. The formation of
+Stacks, Tag 054M and
+Stacks, Tag 0CEU. The formation of
 $X^0$ commutes with this base change by
-Lemma \ref{lemma-base-change-connected-along-section}, and universal openness
+Lemma Stacks, Tag 055M, and universal openness
 along the indicated locus is preserved by base change. We may therefore
 assume that $Y$ is reduced.
 
 It is enough to find, for every $x \in X_y^0$, an open neighbourhood of $x$
 contained in $X^0$. The locally Noetherian fibre is locally connected by
-Topology, Lemma \ref{topology-lemma-locally-Noetherian-locally-connected}.
+Topology, Lemma Stacks, Tag 04MF.
 Consequently there is a connected quasi-compact open
 $$
 V \subset X_y^0
@@ -8689,17 +8625,17 @@ $Y$ about $y$, we may assume that $Y$ is affine and that the section factors
 through $W$. For every $v \in V$, the fibre $X_y$ is geometrically reduced at
 $v$, and every irreducible component of $X_y$ through $v$ is contained in
 $X_y^0$. Hence
-Lemma \ref{lemma-universally-open-geometrically-reduced-flat} shows that
+Lemma [more-morphisms-lemma-universally-open-geometrically-reduced-flat] shows that
 $W \to Y$ is flat at every point of $V$.
 
 The flat locus is open by More on Flatness, Lemma
-\ref{flat-lemma-finite-type-flat-X}. Since $V$ is quasi-compact, it has a
+Stacks, Tag 05IM. Since $V$ is quasi-compact, it has a
 quasi-compact open neighbourhood $W'$ in that locus. Shrinking $Y$ once more,
 the section factors through $W'$. The morphism $W' \to Y$ is flat and of
 finite presentation, the latter by Morphisms, Lemma
-\ref{morphisms-lemma-noetherian-finite-type-finite-presentation}. Its fibre
+Stacks, Tag 01TX. Its fibre
 over $y$ is $V$, which is connected and geometrically reduced. Applying
-Lemma \ref{lemma-connected-along-section-open-neighbourhood} to $W' \to Y$
+Lemma Stacks, Tag 055Q to $W' \to Y$
 shows that $(W')^0$ is a neighbourhood of $x$. Since every connected subset
 of a fibre of $W'$ containing the section lies in the corresponding component
 of the fibre of $X$, we have $(W')^0 \subset X^0$, and the proof is complete.
@@ -8814,7 +8750,7 @@ with arbitrary base change between locally Noetherian schemes.
 
 \begin{proof}
 The assertion about base change follows from
-Lemma \ref{lemma-base-change-connected-along-section}. We first show that
+Lemma Stacks, Tag 055M. We first show that
 for every section $a : S \to G$ the set
 $$
 T_a = \{s \in S \mid a(s) \in G_s^\tau\}
@@ -8827,7 +8763,7 @@ We claim that $T_a$ is stable under generalization. Let $s'$ be a
 specialization of $s$ and suppose that $s' \in T_a$. The powers of $a(s')$
 lie in finitely many connected components of $G_{s'}$. Each of these
 components is a translate of $G_{s'}^0$ and is quasi-compact by Groupoids,
-Proposition \ref{groupoids-proposition-connected-component}. Hence there is
+Proposition Stacks, Tag 0B7R. Hence there is
 a quasi-compact open $W \subset G$ which contains all the powers of $a(s')$.
 Since $a(s)$ is a generalization of $a(s')$, all the powers of $a(s)$ lie
 in $W_s$. Connected components of the locally Noetherian scheme $G_s$ are
@@ -8841,15 +8777,15 @@ Let $Z \subset S$ be an irreducible closed subset with generic point $\eta$.
 If $T_a \cap Z$ is nonempty, then $\eta \in T_a$ by the claim. Choose
 $n \geq 1$ such that $[n](a(\eta)) \in G_\eta^0$. The subset
 $G^0 = \bigcup G_s^0$ is locally constructible by
-Lemma \ref{lemma-connected-along-section-locally-constructible}. Hence
+Lemma Stacks, Tag 055P. Hence
 $([n] \circ a)^{-1}(G^0) \cap Z$ is constructible and contains $\eta$.
 It contains a nonempty open of $Z$ by Topology, Lemma
-\ref{topology-lemma-generic-point-in-constructible}. It follows from
+Stacks, Tag 005K. It follows from
 Topology, Lemma
-\ref{topology-lemma-characterize-constructible-Noetherian}
+Stacks, Tag 053Z
 that $T_a$ is constructible. Since it is stable under generalization, it is
 open by Topology, Lemma
-\ref{topology-lemma-characterize-closed-Noetherian}.
+Stacks, Tag 0542.
 
 Apply this result after base change by $G \to S$ to the section of
 $G \times_S G \to G$ which maps $x$ to $(x, x)$. Its inverse image of the
@@ -8860,7 +8796,7 @@ scheme of $G$.
 
 \begin{lemma}
 \label{lemma-order-in-component-group-constructible}
-In the situation of Lemma \ref{lemma-torsion-component-locus-open}, define
+In the situation of Lemma [more-morphisms-lemma-torsion-component-locus-open], define
 $$
 \nu : G^\tau \longrightarrow \{1, 2, 3, \ldots\}, \qquad
 \nu(x) = \min\{n \geq 1 \mid [n](x) \in G_{f(x)}^0\}.
@@ -8887,16 +8823,16 @@ $G^\sigma$ is closed as well.
 
 \begin{proof}
 Let $x \in G^\tau$. By Lemma
-\ref{lemma-torsion-component-locus-open}, we can choose a quasi-compact
+[more-morphisms-lemma-torsion-component-locus-open], we can choose a quasi-compact
 open neighbourhood $U \subset G^\tau$ of $x$. For $n \geq 1$, set
 $$
 E_n = U \cap [n]^{-1}(G^0).
 $$
 These are constructible subsets of the Noetherian scheme $U$ by
-Lemma \ref{lemma-connected-along-section-locally-constructible}. They cover
+Lemma Stacks, Tag 055P. They cover
 $U$. Constructible subsets are open in the constructible topology, and this
 topology on $U$ is quasi-compact by Topology, Lemma
-\ref{topology-lemma-constructible-hausdorff-quasi-compact}. Thus finitely many
+Stacks, Tag 0901. Thus finitely many
 $E_{n_1}, \ldots, E_{n_r}$ cover $U$. It follows that every value of $\nu$
 on $U$ divides one of the $n_i$. In particular $\nu$ has finite image on
 $U$. Moreover, for $n \geq 1$ we have
@@ -8921,7 +8857,7 @@ Suppose $G^0$ is closed. If $x \in G^\tau$ specializes to $x'$, then
 $[n](x) \in G^0$ for some $n$, and hence $[n](x') \in G^0$. Thus
 $G^\tau$ is stable under specialization. Since it is locally constructible,
 it is closed by Topology, Lemma
-\ref{topology-lemma-characterize-closed-Noetherian}.
+Stacks, Tag 0542.
 
 Suppose $p(s)$ is constant, say equal to $p$. If $\nu(x)$ is prime to $p$,
 the integer $n$ can be chosen prime to $p$. Hence $G^\sigma$ is stable under
@@ -8934,7 +8870,7 @@ of $G^0$ gives $x'\in G^0\subset G^\rho$. If $p(f(x))=p$ is prime, then the
 specialization $f(x')$ also has characteristic exponent $p$. For some
 $h\geq 0$ we have $[p^h](x)\in G^0$, and hence
 $[p^h](x')\in G^0$. Thus $x'\in G^\rho$. We conclude that $G^\rho$ is stable
-under specialization; its local constructibility proves that it is closed.
+under specialization; its local constructibility proves that it is closed. Here $G$ is a locally finite type commutative group over a locally Noetherian base, $G^0$ is its fibrewise identity component, and $G^\tau$ the open union of its torsion components. On a quasi-compact open $U\subset G^\tau$ the finite list of powers gives a single exponent $N$ by taking their least common multiple, so every component order on $U$ divides $N$.
 \end{proof}
 
 \begin{lemma}
@@ -8960,7 +8896,7 @@ is open in $G$.
 
 \begin{proof}
 The subset $G^\rho$ is locally constructible by
-Lemma \ref{lemma-order-in-component-group-constructible}. It is therefore
+Lemma [more-morphisms-lemma-order-in-component-group-constructible]. It is therefore
 enough to prove that it is stable under generalization. Let $x' \leadsto x$
 be a generalization with $x \in G^\rho$, and write $y=f(x)$. Replacing
 $x$ and $x'$ by their images under a suitable $[p^h]$, it is enough to
@@ -8968,12 +8904,12 @@ consider the case $x \in G_y^0$.
 
 Choose a quasi-compact open $U \subset G^\tau$ which contains $G_y^0$.
 This is possible because $G_y^0$ is quasi-compact. By
-Lemma \ref{lemma-order-in-component-group-constructible} the function
+Lemma [more-morphisms-lemma-order-in-component-group-constructible] the function
 $\nu$ has finite image on $U$. Let $m$ be a common multiple of the
 prime-to-$p$ parts of all the integers $\nu(z)$ for $z \in U$.
 
 Groupoids, Lemma
-\ref{groupoids-lemma-connected-group-power-surjective} gives
+[groupoids-lemma-connected-group-power-surjective] gives
 $[m](G_y^0)=G_y^0$. As $G_y^0 \subset U$, it follows that
 $x \in [m](U)$. The subset $[m](U)$ is open, and hence it contains the
 generalization $x'$. Choose $z \in U$ with $[m](z)=x'$. Multiplication by
@@ -8984,6 +8920,7 @@ $x' \in G^\rho$, as desired.
 
 \begin{example}[An open primary locus whose structure morphism is not open]
 \label{example-primary-component-open-not-universally-open}
+[An open primary locus whose structure morphism is not open]
 Let $k$ be a field of characteristic $p>0$, let $R=k[[t]]$, and put
 $S=\Spec(R)$. The ideal
 $$
@@ -9005,7 +8942,7 @@ Nevertheless, $G\to S$ is not open. Indeed, $D(x)\subset G$ is a nonempty
 open subset contained in the special fibre, and its image is the closed point
 of $S$. Thus openness of the primary component locus in $G$, even together
 with prime-to-characteristic power-map openness and the absence of additive
-identity components, does not imply that $G^\rho\to S$ is open.
+identity components, does not imply that $G^\rho\to S$ is open. More generally take any scheme $S$ in characteristic $p$ and any closed subscheme $Z\subset S$. There is a finite commutative group scheme whose underlying scheme is $S\amalg\coprod_{a\in\mathbf F_p^*}Z$. Its primary locus is the whole group, all prime-to-$p$ powers are automorphisms, and its structure map is open exactly when $|Z|$ is open in $S$.
 \end{example}
 
 \begin{lemma}
@@ -9029,23 +8966,23 @@ $$
 \bigcup_{h \geq 0} \left|\Ker([n^h] : G_k \to G_k)\right|
 $$
 is dense in $\bigcup_{h \geq 0}G^{(n^h)}_k$. Then $G \to S$ is universally
-open along $\bigcup_{h \geq 0}G^{(n^h)}$.
+open along $\bigcup_{h \geq 0}G^{(n^h)}$. More generally let $u:G\to G$ be any universally open group endomorphism over a scheme $S$. If a subset $Z\subset |G|$ contains the union of the kernels of all iterates and that union is dense in $Z$ on every geometric fibre, $G\to S$ is universally open along $Z$.
 \end{lemma}
 
 \begin{proof}
 The morphism $[n^h]$ is universally open because it is an iterate of $[n]$.
 Its kernel $K_h \to S$ is the base change of $[n^h]$ by the identity section
 $S \to G$, and hence is universally open. By
-Lemma \ref{lemma-universally-open-along}, the structure morphism $G \to S$
+Lemma [more-morphisms-lemma-universally-open-along], the structure morphism $G \to S$
 is universally open along $|K_h|$, and therefore along
 $\bigcup_{h \geq 0}|K_h|$. The density hypothesis and
-Lemma \ref{lemma-universally-open-along-fibrewise-dense} give the result.
+Lemma [more-morphisms-lemma-universally-open-along-fibrewise-dense] give the result. Each kernel projection is a pullback of $u^h$ along the unit, hence universally open. Images of these kernels consequently consist of points where $G\to S$ is universally open. The geometric fibre density lemma extends the conclusion to $Z$, without any commutativity or finiteness condition. The corrected power-map version takes $u=[n]$ and the indicated union of component loci.
 \end{proof}
 
 \begin{remark}
 \label{remark-power-kernel-density-characteristic}
 The density hypothesis in
-Lemma \ref{lemma-power-kernel-density-universally-open} cannot be omitted.
+Lemma [more-morphisms-lemma-power-kernel-density-universally-open] cannot be omitted.
 For example, if $k$ is algebraically closed of characteristic $p > 0$ and
 $G = \mathbf{G}_{m,k}$, then $[p]$ is finite locally free and hence
 universally open, and $G$ has no subgroup isomorphic to $\mathbf{G}_a$.
@@ -9056,7 +8993,7 @@ divides $n$. When $n$ is invertible and the geometric identity components
 have no additive subgroup, the classical structure theorem for connected
 commutative algebraic groups supplies the required density of $n$-primary
 torsion. This prime-to-characteristic restriction is essential for that
-argument.
+argument. Over an algebraically closed field of characteristic $p>0$, for a positive-dimensional split torus and $n>1$, the union of its $n^h$-torsion points is dense exactly when $n$ has a prime factor different from $p$.
 \end{remark}
 
 \begin{example}
@@ -9089,7 +9026,7 @@ the torsion-component locus has to be closed. This example does not decide
 whether either locus is always closed for separated group schemes. The cited
 source also realizes this group as the closure of the neutral section in an
 open subgroup of the Picard prescheme of a family of conics degenerating to
-two intersecting lines.
+two intersecting lines. One can replace $\mathbf Z$ by any discrete abelian group $H$. For each nonempty proper subset $B\subsetneq H$, the union of $D(t)$ and the special points indexed by $B$ is open and dense but not closed. In particular the torsion locus fails to be closed whenever $H$ has an element of infinite order.
 \end{example}
 
 \begin{example}
@@ -9121,7 +9058,7 @@ $$
 x^p-u^{p-1}x=\prod_{a\in\mathbf F_p}(x-au),
 $$
 and all $p$ sections meet in the closed fibre. Thus even for a finite locally
-free separated group scheme the identity-component locus need not be open.
+free separated group scheme the identity-component locus need not be open. Replacing $p$ by any $q=p^h$ produces a finite flat group of rank $q$, with elementary abelian geometric generic component group of rank $h$ and connected special fibre. The identity locus is closed and fails to be open again.
 \end{example}
 
 \begin{example}
@@ -9179,16 +9116,16 @@ is universally open over $S$.
 \begin{proof}
 The formation of the underlying component loci commutes with locally
 Noetherian base change, and $G^\sigma$ is closed by
-Lemma \ref{lemma-order-in-component-group-constructible}. In view of
-Lemma \ref{lemma-test-universally-open}, it is enough to prove that
+Lemma [more-morphisms-lemma-order-in-component-group-constructible]. In view of
+Lemma Stacks, Tag 0F31, it is enough to prove that
 $G^\sigma \to S$ is open after a base change locally of finite presentation.
 Thus we may prove openness over $S$ itself.
 
 Since $G^\sigma \to S$ is locally of finite presentation, it is enough to
 show that generalizations lift, see Morphisms, Lemma
-\ref{morphisms-lemma-locally-finite-presentation-universally-open}. The usual
+Stacks, Tag 01U1. The usual
 trait criterion and quasi-section construction for an open morphism
-(see \cite[IV, Proposition 14.3.7]{EGA}) reduce us, after a further extension
+(see [lit:EGAIV3, IV, Corollary 14.3.7]) reduce us, after a further extension
 of the trait, to the following situation. The scheme $S$ is the spectrum of a
 discrete valuation ring, with closed point $y$ and generic point $y'$, and
 there is a section $g : S \to G$ with
@@ -9251,9 +9188,9 @@ is dense in $\bigcup_{h \geq 0}G^{(n^h)}$.
 
 \begin{proof}
 The reduction $H=(G^0)_{red}$ is a smooth connected subgroup scheme, see
-Groupoids, Lemmas \ref{groupoids-lemma-reduced-subgroup-scheme-perfect},
-\ref{groupoids-lemma-reduced-group-scheme-prefect-field-characteristic-p-smooth},
-and \ref{groupoids-lemma-group-scheme-characteristic-zero-smooth}. The
+Groupoids, Lemmas Stacks, Tag 047R,
+Stacks, Tag 047P,
+and Stacks, Tag 047N. The
 classical structure theorem for connected commutative algebraic groups says
 that the absence of an additive subgroup makes $H$ an extension of an
 abelian variety by a torus. The $n$-primary torsion is dense in such a group.
@@ -9269,10 +9206,10 @@ Let $C$ be a connected component occurring in
 $\bigcup_{h \geq 0}G^{(n^h)}$. Since $k$ is algebraically closed, choose
 $g \in C(k)$. For some $r$ we have $[n^r](g) \in G^0(k)$. Multiplication by
 $n^r$ on $G^0$ is surjective by Groupoids, Lemma
-\ref{groupoids-lemma-connected-group-power-surjective}. Hence, after
+[groupoids-lemma-connected-group-power-surjective]. Hence, after
 multiplying $g$ by a point of $G^0(k)$, we may assume that
 $[n^r](g)=e$. Translation by $g$ now shows that the $n$-primary torsion is
-dense in $C$. This proves the density assertion component by component.
+dense in $C$. This proves the density assertion component by component. More explicitly, choose a prime $\ell\mid n$ and take the closure of the $\ell$-power torsion. It contains the torus since its $\ell$-power roots are dense. It maps onto the abelian quotient, whose $\ell$-power torsion is dense: an abelian subvariety of strictly smaller dimension has strictly fewer $\ell^h$-torsion points for large $h$, even after allowing finitely many translates. Torsion lifts from that quotient because multiplication by $\ell^h$ on the torus is surjective. The closure is a closed algebraic subgroup containing the kernel and surjecting on the quotient, hence is the whole semiabelian group. This supplies the extension step used above.
 \end{proof}
 
 \begin{lemma}
@@ -9286,12 +9223,12 @@ $$
 S \longrightarrow \{0,1,2,\ldots\}, \qquad
 s \longmapsto \dim(G_s)
 $$
-is upper semicontinuous.
+is upper semicontinuous. More generally a locally finite type morphism admitting a section attaining the full fibre dimension in each fibre satisfies the same conclusion. With local finite presentation the function is also locally constructible.
 \end{lemma}
 
 \begin{proof}
 Let $e:S\to G$ be the identity section. For every $n\geq 0$, Morphisms,
-Lemma \ref{morphisms-lemma-openness-bounded-dimension-fibres} shows that
+Lemma Stacks, Tag 02FZ shows that
 $$
 U_n=\{x\in G\mid \dim_x(G_{f(x)})\leq n\}
 $$
@@ -9305,7 +9242,7 @@ component. Consequently
 $$
 \{s\in S\mid \dim(G_s)\leq n\}=e^{-1}(U_n)
 $$
-is open in $S$, which proves the assertion.
+is open in $S$, which proves the assertion. Compose the local fibre dimension on the source with the section, as in SGA 3 VI B, Proposition 4.1. EGA IV\ensuremath{_{3}} 13.1.3 gives upper semicontinuity; with local finite presentation EGA IV\ensuremath{_{3}} 9.9.1 gives local constructibility.
 \end{proof}
 
 \begin{lemma}
@@ -9317,7 +9254,7 @@ $$
 S \longrightarrow \{0,1,2,\ldots\}, \qquad
 s \longmapsto \dim(G_s)
 $$
-is locally constant.
+is locally constant. For any group scheme locally of finite presentation over an arbitrary base the converse also holds: the fibre dimension is locally constant exactly when the structure morphism is universally open at every point of the fibrewise identity component.
 \end{lemma}
 
 \begin{proof}
@@ -9327,11 +9264,11 @@ morphism $U \to S$ is of finite presentation, and
 $\dim(U_s)=\dim(G_s)$ for every $s$: an open neighbourhood of the identity in
 a group over a field has the dimension of the group. Thus the level sets of
 the displayed function are locally constructible by
-Lemma \ref{lemma-dimension-fibres-constructible}.
+Lemma Stacks, Tag 05F9.
 
 It remains to show that the dimension is unchanged under specialization.
 By Properties, Lemma
-\ref{properties-lemma-locally-Noetherian-specialization-dvr}, invariance of
+Stacks, Tag 054F, invariance of
 fibre dimension under field extension, and the universal hypothesis, we may
 base change to the spectrum of a discrete valuation ring. Write $y$ and
 $\eta$ for its closed and generic points, and put $d=\dim(G_y)$. The open
@@ -9339,7 +9276,7 @@ $$
 \{x \in G \mid \dim_x(G_{f(x)}) \leq d\}
 $$
 contains the identity of $G_y$, see Morphisms, Lemma
-\ref{morphisms-lemma-openness-bounded-dimension-fibres}. It therefore contains
+Stacks, Tag 02FZ. It therefore contains
 the identity of $G_\eta$, and hence $\dim(G_\eta) \leq d$.
 
 For the reverse inequality, choose an irreducible component $C$ of $G^0_y$
@@ -9350,15 +9287,15 @@ does not contain $\eta$. Hence $C$ is contained in an irreducible closed
 subscheme $Z \subset G$ which dominates the trait and whose generic fibre is
 an irreducible component of $G_\eta$. The scheme $Z$ is integral and flat
 over the discrete valuation ring. The dimension formula, Algebra, Lemma
-\ref{algebra-lemma-dimension-formula}, gives
+Stacks, Tag 02IJ, gives
 $$
 \dim(C)=\dim(Z_\eta) \leq \dim(G_\eta).
 $$
 Consequently $\dim(G_y)=\dim(G_\eta)$. The locally constructible level sets
 are therefore stable under specialization and generalization, so they are
 open and closed by Topology, Lemma
-\ref{topology-lemma-characterize-closed-Noetherian}. This proves local
-constancy.
+Stacks, Tag 0542. This proves local
+constancy. Apply SGA 3 VI B, Proposition 4.2. A group scheme has equidimensional fibres and the component containing its identity is geometrically irreducible (VI B 1.5, VI A 4.1), precisely the two hypotheses of that proposition. At a single base point it compares universal openness on the entire identity component with local dimension constancy there. Requiring the condition at every point gives the global equivalence.
 \end{proof}
 
 \begin{lemma}
@@ -9386,16 +9323,16 @@ and the function $s \mapsto \dim(G_s)$ is locally constant.
 If condition (1) holds for every $n > 1$ prime to $p$, then $G \to S$ is
 universally open along $G^\sigma$. If, in addition, $G^0$ is closed in $G$,
 then $G^\sigma$ with its reduced induced closed subscheme structure is
-universally open over $S$.
+universally open over $S$. For the fixed-$n$ conclusion and the local constancy of the dimension, equal characteristic is unnecessary: it suffices that $n$ is invertible on $S$.
 \end{lemma}
 
 \begin{proof}
-Lemma \ref{lemma-prime-to-characteristic-torsion-dense} verifies the
+Lemma [more-morphisms-lemma-prime-to-characteristic-torsion-dense] verifies the
 geometric fibrewise-density hypothesis of
-Lemma \ref{lemma-power-kernel-density-universally-open}. That lemma proves
+Lemma [more-morphisms-lemma-power-kernel-density-universally-open]. That lemma proves
 universal openness along the displayed union. Since $G^0$ is contained in
 the union, local constancy of the fibre dimension follows from
-Lemma \ref{lemma-identity-component-open-fibre-dimension}.
+Lemma [more-morphisms-lemma-identity-component-open-fibre-dimension].
 
 If the hypothesis holds for every $n$ prime to $p$, then
 $$
@@ -9403,7 +9340,7 @@ G^\sigma=
 \bigcup_{\substack{n>1 \\ (n,p)=1}}\ \bigcup_{h \geq 0}G^{(n^h)}.
 $$
 Thus $G \to S$ is universally open along $G^\sigma$. The final assertion is
-Lemma \ref{lemma-prime-to-characteristic-locus-universally-open}.
+Lemma [more-morphisms-lemma-prime-to-characteristic-locus-universally-open]. The fixed-$n$ torsion-density proof applies on each geometric fibre as long as $n$ is prime to that fibre characteristic. The general dense-kernel lemma and SGA 3 VI B, Proposition 4.2 then apply. The separate $G^\sigma$ conclusion retains the fixed characteristic exponent as in the statement.
 \end{proof}
 
 
@@ -16560,7 +16497,7 @@ $s \in S$.
 If the connected component $X_s^0$ containing $e(s)$ is proper over
 $\kappa(s)$, then there is an open neighbourhood $U \subset S$ of $s$ such
 that $X_U^0$ is closed in $X_U$. With the reduced induced closed subscheme
-structure, $X_U^0$ is proper over $U$.
+structure, $X_U^0$ is proper over $U$. The finite-type neighbourhood may be chosen around the proper connected component even when $X$ is only locally finite type. The same conclusion holds if a section is available only after a surjective étale base change, provided its selected geometric components are compatible on both projections of the overlap.
 \end{lemma}
 
 \begin{proof}
@@ -16575,17 +16512,17 @@ the fibre containing $e(s)$, reduces us to the case where $f$ is of finite
 type.
 
 Let $A$ be the henselization of $\mathcal{O}_{S, s}$. Apply
-Lemma \ref{lemma-split-off-proper-part-henselian} to $X_A$ and the open and
+Lemma Stacks, Tag 0CT9 to $X_A$ and the open and
 closed proper subscheme $X_s^0$ of its closed fibre. We obtain an open and
 closed subscheme $W_A \subset X_A$ which is proper over $A$ and whose closed
 fibre is $X_s^0$.
 
 By the construction of the henselization in Algebra, Lemma
-\ref{algebra-lemma-henselization}, and the limit results in Limits, Lemmas
-\ref{limits-lemma-descend-finite-presentation},
-\ref{limits-lemma-descend-open-immersion},
-\ref{limits-lemma-descend-closed-immersion-finite-presentation}, and
-\ref{limits-lemma-eventually-proper}, there is an affine \'etale
+Stacks, Tag 04GN, and the limit results in Limits, Lemmas
+Stacks, Tag 01ZM,
+Stacks, Tag 0EUU,
+Stacks, Tag 01ZP, and
+Stacks, Tag 081F, there is an affine \'etale
 neighbourhood $(S', s') \to (S, s)$ and an open and closed subscheme
 $$
 W' \subset X_{S'}
@@ -16599,18 +16536,18 @@ $S' \to S$ is an fpqc covering. In every fibre the connected component
 containing $e'$ is contained in the open and closed subscheme $W'$. Hence
 $(X_{S'})^0$ is the connected-component locus of the proper $S'$-scheme
 $W'$ along $e'$. By
-Lemma \ref{lemma-connected-along-section-proper}, this locus is closed and,
+Lemma [more-morphisms-lemma-connected-along-section-proper], this locus is closed and,
 with its reduced induced structure, proper over $S'$.
 
 Formation of the connected-component locus commutes with base change by
-Lemma \ref{lemma-base-change-connected-along-section}. Since
+Lemma Stacks, Tag 055M. Since
 $X_{S'} \to X$ is a quasi-compact surjective flat morphism, Morphisms,
-Lemma \ref{morphisms-lemma-fpqc-quotient-topology} shows that $X^0$ is closed
+Lemma Stacks, Tag 02JY shows that $X^0$ is closed
 in $X$. Let $Z \subset X$ be the reduced induced closed subscheme. The base
 change $Z_{S'}$ has underlying set $(X_{S'})^0$ and is a closed subscheme of
 the proper scheme $W'$. Hence $Z_{S'}$ is proper over $S'$. Properness is
 fpqc local on the base by Descent, Lemma
-\ref{descent-lemma-descending-property-proper}, so $Z$ is proper over $S$.
+Stacks, Tag 02L1, so $Z$ is proper over $S$. Over a point of the étale cover above $s$, apply the section version and discard the closed complement of a suitable neighbourhood upstairs. Its image is an open neighbourhood of $s$; the restricted étale morphism is a cover of that image. The overlap condition identifies the inverse images of the selected closed subsets, and the étale pullback of a reduced closed subscheme of a locally Noetherian scheme is reduced. Thus the closed subschemes agree on the overlap and descend. Properness is local on the base for the étale topology. The given argument proves the locally-finite-type version by shrinking the total space, whereas EGA 15.7.9 states its general criterion for separated finite-type morphisms.
 \end{proof}
 
 \begin{lemma}
@@ -16639,30 +16576,30 @@ universally open. If moreover $S$ is reduced, then $G^\tau\to S$ is smooth.
 
 \begin{proof}
 The characteristic exponent is $p=1$. Thus the definitions in
-Lemma \ref{lemma-order-in-component-group-constructible} give
+Lemma [more-morphisms-lemma-order-in-component-group-constructible] give
 $G^\sigma=G^\tau$ and $G^\rho=G^0$. The openness of $G^\tau$ follows from
-Lemma \ref{lemma-torsion-component-locus-open}.
+Lemma [more-morphisms-lemma-torsion-component-locus-open].
 
 Assume the additional hypotheses. For every $s \in S$, Lemma
-\ref{lemma-proper-connected-component-neighbourhood} gives an open
+[more-morphisms-lemma-proper-connected-component-neighbourhood] gives an open
 neighbourhood $U$ of $s$ such that $G_U^0$ is closed and its reduced induced
 structure is proper over $U$. Thus $G^0$ is closed and its reduced induced
 structure is proper over $S$, as both assertions are local on the base.
-Finally, Lemma \ref{lemma-order-in-component-group-constructible} shows that
+Finally, Lemma [more-morphisms-lemma-order-in-component-group-constructible] shows that
 $G^\tau$ is closed when $G^0$ is closed.
 
 Suppose every power map in the statement is universally open. Since $p=1$,
-Lemma \ref{lemma-primary-component-locus-open} shows that $G^\rho$ is open.
+Lemma [more-morphisms-lemma-primary-component-locus-open] shows that $G^\rho$ is open.
 As $G^\rho=G^0$, this proves the first additional assertion.
 
 Under the hypothesis excluding additive subgroups,
-Lemma \ref{corollary-prime-to-characteristic-component-openness} shows that
+Lemma [more-morphisms-corollary-prime-to-characteristic-component-openness] shows that
 $G\to S$ is universally open along $G^\sigma=G^\tau$. The latter is an open
 subscheme of $G$, so its structure morphism to $S$ is universally open.
 Finally, every fibre of $G\to S$ is smooth by Groupoids, Lemma
-\ref{groupoids-lemma-group-scheme-characteristic-zero-smooth}. If $S$ is
+Stacks, Tag 047N. If $S$ is
 reduced, apply
-Lemma \ref{corollary-universally-open-smooth-fibre-flat} to $G^\tau\to S$,
+Lemma [more-morphisms-corollary-universally-open-smooth-fibre-flat] to $G^\tau\to S$,
 with the whole fibre as the indicated open subset, at every point of $S$.
 This proves that $G^\tau\to S$ is smooth.
 \end{proof}
@@ -22867,10 +22804,10 @@ We also say that $f$ is (universally) open at the points of $E$.
 For a morphism $f : X \to S$ which is locally of finite presentation,
 universal openness is equivalent to the lifting of generalizations after
 every base change. This follows by combining Morphisms, Lemmas
-\ref{morphisms-lemma-locally-finite-presentation-universally-open} and
-\ref{morphisms-lemma-open-generizing}. Over a locally Noetherian base, the
+Stacks, Tag 01U1 and
+Stacks, Tag 040F. Over a locally Noetherian base, the
 specialization lemma for discrete valuation rings, Properties, Lemma
-\ref{properties-lemma-locally-Noetherian-specialization-dvr}, explains the
+Stacks, Tag 054F, explains the
 usual valuative test: after making the relevant base change, a failure to
 lift a generalization can be witnessed on a trait.
 
@@ -22884,8 +22821,8 @@ and remains valid when a simple component formulation would require extra
 hypotheses.
 
 For the group schemes considered in the cited source, Lemma
-\ref{lemma-prime-to-characteristic-locus-universally-open} and Corollary
-\ref{corollary-prime-to-characteristic-component-openness} give the proved
+[more-morphisms-lemma-prime-to-characteristic-locus-universally-open] and Corollary
+[more-morphisms-corollary-prime-to-characteristic-component-openness] give the proved
 universal-openness statement for the prime-to-characteristic component
 locus. The source's parenthetical suggestion that the full locus of torsion
 components is ``most often'' universally open is explicitly tentative and is
@@ -22911,7 +22848,7 @@ then every point of $f(U)$ has a neighbourhood contained in $f(U)$; hence
 $f(U)$ is open. For (3), after any base change, an open neighbourhood of a
 point in the image of $|g|$ pulls back to an open neighbourhood of a point of
 $Z$. Its image in the base is a neighbourhood and is contained in the image
-of the original open.
+of the original open. For the image assertion after a base change, a point lying above an image point lifts to the base-changed source of $g$ since the tensor product of the two residue field extensions over their common field is nonzero. Apply the openness-of-a-composite criterion EGA IV\ensuremath{_{3}} 14.1.2(iii) there.
 \end{proof}
 
 \begin{lemma}
@@ -22923,7 +22860,7 @@ $E \subset Z \subset |X|$. Assume
 \item for every algebraically closed field $k$ and every morphism
 $\Spec(k) \to S$, the inverse image $E_k$ is dense in $Z_k$.
 \end{enumerate}
-Then $f$ is universally open along $Z$.
+Then $f$ is universally open along $Z$. It suffices that each $Z_s$ lie in the ordinary fibrewise closure of $E_s$ on $X_s$; no geometric pointwise density test is needed.
 \end{lemma}
 
 \begin{proof}
@@ -22933,7 +22870,7 @@ $U \subset X$ be an open neighbourhood of $z$. Choose an algebraic closure
 $k$ of $\kappa(s)$ and a point $\overline{z} \in X_k$ above $z$. The open
 subset $U_k \cap Z_k$ contains $\overline{z}$ and hence meets $E_k$. The
 image of a point of this intersection is a point $e \in U \cap E$ lying over
-$s$. Since $f$ is open at $e$, the set $f(U)$ is a neighbourhood of $s$.
+$s$. Since $f$ is open at $e$, the set $f(U)$ is a neighbourhood of $s$. By EGA IV\ensuremath{_{3}} 14.3.3.1(ii), the locus of points where $f$ is universally open is closed in each fibre. Since that closed subset contains $E_s$, it contains its fibrewise closure. This proves the assertion for the weaker criterion directly.
 \end{proof}
 
 \begin{lemma}
@@ -22950,12 +22887,12 @@ is locally Noetherian. Let $x \in X$ and set $s=f(x)$. Assume
 \item $f$ is universally open at the generic points of every irreducible
 component of $X_s$ which contains $x$.
 \end{enumerate}
-Then $f$ is flat at $x$.
+Then $f$ is flat at $x$. In the coherent-module version, $\mathcal F$ may replace $\mathcal O_X$: assume $\operatorname{Supp}(\mathcal F)=X$, $\mathcal F_s$ geometrically reduced at $x$ in the sense of EGA IV\ensuremath{_{3}} 4.6.22, and the same universal openness and base reducedness. Then $\mathcal F$ is flat over $S$ at $x$.
 \end{lemma}
 
 \begin{proof}
 We use the Noetherian valuative criterion for flatness in
-\cite[IV, 11.8.1]{EGA}. Thus it is enough to consider a local map
+[lit:EGAIV3, IV, 11.8.1]. Thus it is enough to consider a local map
 $$
 \mathcal{O}_{S,s} \longrightarrow R
 $$
@@ -22981,11 +22918,11 @@ to every minimal prime of that ring. The ring $C/\pi C$ is reduced, so
 $c \in \pi C$. Starting with an element $c$ such that $\pi c=0$ and applying
 this observation repeatedly, we obtain $c \in \pi^rC$ for every $r$.
 Krull's intersection theorem, Algebra, Lemma
-\ref{algebra-lemma-intersect-powers-ideal-module-zero}, gives $c=0$.
+Stacks, Tag 00IP, gives $c=0$.
 Consequently $C$ is torsion free over $R$, and hence flat by More on
 Algebra, Lemma
-\ref{more-algebra-lemma-valuation-ring-torsion-free-flat}. The valuative
-criterion now proves that $f$ is flat at $x$.
+Stacks, Tag 0539. The valuative
+criterion now proves that $f$ is flat at $x$. This is EGA IV\ensuremath{_{3}}, Theorem 15.2.2(i)–(iv); the structure-sheaf specialization above is Corollary 15.2.3. Geometric reducedness of a coherent module is used in EGA’s stated sense, rather than the reducedness of its scheme-theoretic support alone.
 \end{proof}
 
 \begin{lemma}
@@ -23001,18 +22938,18 @@ Assume
 \item $X_s$ is smooth over $\kappa(s)$, and
 \item $\mathcal{O}_{S,s}$ is reduced.
 \end{enumerate}
-Then $f$ is flat and smooth at every point of $U$.
+Then $f$ is flat and smooth at every point of $U$. It suffices that $X_s$ be smooth at the points of $U$.
 \end{lemma}
 
 \begin{proof}
 Let $x \in U$. The generic point of every irreducible component of $X_s$
 through $x$ belongs to $U$. Thus
-Lemma \ref{lemma-universally-open-geometrically-reduced-flat} shows that
+Lemma [more-morphisms-lemma-universally-open-geometrically-reduced-flat] shows that
 $f$ is flat at $x$. Since finite type is finite presentation over a locally
 Noetherian base by Morphisms, Lemma
-\ref{morphisms-lemma-noetherian-finite-type-finite-presentation}, smoothness
+Stacks, Tag 01TX, smoothness
 follows from Morphisms, Lemma
-\ref{morphisms-lemma-smooth-flat-smooth-fibres}.
+Stacks, Tag 01V8. Smoothness on the fibre is open, so the same proof may be applied to a total-space neighbourhood whose fibre is contained in the smooth locus and still contains the point under consideration. Flatness and smoothness at a point are unchanged by such restriction.
 \end{proof}
 
 \begin{lemma}
@@ -23031,14 +22968,14 @@ Then $G^0$ is open in $G$. If $S$ is reduced, then $G^0 \to S$ is smooth.
 
 \begin{proof}
 For every $s \in S$, apply
-Lemma \ref{lemma-connected-along-section-universally-open-neighbourhood} to
+Lemma [more-morphisms-lemma-connected-along-section-universally-open-neighbourhood] to
 the neutral section. It shows that $G^0$ is a neighbourhood of $G_s^0$ in
 $G$. Hence $G^0$ is open. If $S$ is reduced, apply
-Lemma \ref{corollary-universally-open-smooth-fibre-flat} with
+Lemma [more-morphisms-corollary-universally-open-smooth-fibre-flat] with
 $U=G_s^0$ for every $s$. This shows that the restriction $G^0 \to S$ is
 smooth. The fibre-smoothness hypothesis is automatic over points of residue
 characteristic zero by Groupoids, Lemma
-\ref{groupoids-lemma-group-scheme-characteristic-zero-smooth}.
+Stacks, Tag 047N.
 \end{proof}
 
 \begin{lemma}

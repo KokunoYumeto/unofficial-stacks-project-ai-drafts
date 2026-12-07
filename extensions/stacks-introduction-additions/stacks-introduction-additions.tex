@@ -1,0 +1,315 @@
+% AI-written extension chapter of the AI-integrated Stacks edition, assembled by script
+% (stacks_format_library/extensions_cut/integrate_cut_all.py, Claude Opus 5.5 at effort max, 7 December 2026)
+% from the integration INTEGRATE_STACKS_ALGEBRAIC_GEOMETRY_ALL of GPT-6 Astra (OpenAI), ChatGPT Pro mode
+% (5-7 December 2026). Original text and proofs: CC0-1.0. The Stacks project's own text is neither modified nor
+% copied here. Provenance, literature and checks: RECORDS.jsonl beside this file.
+
+\input{preamble}
+
+\begin{document}
+
+\title{Additions to Introducing Algebraic Stacks}
+
+\maketitle
+
+\phantomsection
+\label{section-phantom}
+
+\tableofcontents
+
+\section{Introduction}
+\label{section-introduction}
+
+\noindent
+This chapter is a suggested addition beside Chapter~\ref{stacks-introduction-section-phantom}. It holds 15 results of this project's AI research runs. An integration by GPT-6 Astra (OpenAI), ChatGPT Pro mode, read all of this project's algebraic geometry on 5--7 December 2026: the results library, the index of results, the Grothendieck-series and tome runs and this edition's additions. It merged repeats, placed each result beside the section of the Stacks project it extends, wrote its statement in the Stacks project's conventions, credited each result that the literature states to the earliest work it found, at the place, and completed proofs that had gaps; the gaps it could not close are marked as open points. After each result: where it is from, its relation to the Stacks project, and the check the integration made. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
+
+\noindent
+Marking the branch locus of an elliptic double cover of the projective line gives concrete coordinates for some of its symmetries. In characteristic different from two, put the branch values at 0, 1, \ensuremath{\infty} and t, and choose the origin of the elliptic group over t. Duplication descends to a rational map of the line. Its poles give a test of the coordinate and origin conventions: at t=2 in characteristic zero they are 2\ensuremath{\pm}\ensuremath{\surd}2. For a different comparison, a real involution interchanging zero and infinity has the form z\ensuremath{\mapsto}b/conjugate(z) with real b\ensuremath{\neq}0. Its fixed points satisfy |z|\ensuremath{^{2}}=b, so their existence detects the sign of b.
+
+\noindent
+The duplication computation is Remark~\ref{remark-hexagon-series-iii-long-march-f238}, and the level-four marking calculation is Remark~\ref{remark-hexagon-series-iii-long-march-f237}. The group presentations in Theorem~\ref{theorem-research-sa22-a6-matrix-presentations} relate these finite actions to the integral modular group discussed in ConradSL2Z.
+
+\section{The moduli stack of elliptic curves}
+\label{section-beside-072k}
+
+\noindent
+This section stands beside Section~\ref{stacks-introduction-section-moduli-elliptic-curves} of the Stacks project.
+
+\begin{remark}[Reciprocal real structures on the twice-marked projective line]
+\label{remark-hexagon-series-iii-long-march-f110}
+For b a nonzero real number the antiholomorphic involution a(z)=b/conj(z) interchanges zero and infinity. Its real locus is a circle of radius \ensuremath{\surd}b for b\textgreater0 and is empty for b\textless0.
+\end{remark}
+
+\noindent
+\textit{Argument.} Direct substitution gives a\ensuremath{^{2}}(z)=z and the fixed point equation \textbar z\textbar\ensuremath{^{2}}=b. The poles are interchanged, so neither can add a fixed point. The punctured sphere has Euler characteristic zero and its compactification has Euler characteristic two; the two uniformization problems consequently use different normalizations.
+
+\noindent\textit{Source.} From ``The Long March through Galois Theory''. Check in the integration: used and rechecked in this run.
+
+\begin{remark}[The affine torsor of zero-sum lifts from level two to level four]
+\label{remark-hexagon-series-iii-long-march-f237}
+Let M=(\ensuremath{\mathbf{Z}}/4)\ensuremath{^{2}} and W=M/2M. The lifts of the three nonzero elements of W to a triple in M with sum zero form a torsor under End(W). The kernel of GL(M)\ensuremath{\to}GL(W) acts simply transitively.
+\end{remark}
+
+\noindent
+\textit{Argument.} Choose lifts of two independent elements e,f in W. Each fibre has four points; their negative sum is the unique admissible third lift. Changing the first two lifts adds two arbitrary elements of 2M canonically identified with W; these are the values at e,f of a unique endomorphism A. The matrices 1+2A give exactly this translation action. Every invertible matrix modulo two lifts to an invertible matrix modulo four, so the reduction map has kernel size sixteen and the full group has order 96.
+
+\noindent\textit{Source.} From ``The Long March through Galois Theory''. Check in the integration: used and rechecked in this run.
+
+\begin{remark}[Duplication on the four-branch quotient in the coordinate with origin at t]
+\label{remark-hexagon-series-iii-long-march-f238}
+Over a field of characteristic different from two, let an elliptic double cover of \ensuremath{\mathbf{P}}\ensuremath{^{1}} have branch labels 0,1,\ensuremath{\infty},t, with the origin above t and t\ensuremath{\neq}0,1,\ensuremath{\infty}. In the indicated source and target coordinate, doubling on the elliptic curve induces D(z)=t{[}(z\ensuremath{^{2}}\ensuremath{-}2z+t)/(z\ensuremath{^{2}}\ensuremath{-}2tz+t){]}\ensuremath{^{2}}. For t=2 in characteristic zero its poles are 2\ensuremath{\pm}\ensuremath{\surd}2.
+\end{remark}
+
+\noindent
+\textit{Argument.} The translations by the three nonzero points of order two on the double cover induce (z\ensuremath{-}t)/(z\ensuremath{-}1), t/z and t(z\ensuremath{-}1)/(z\ensuremath{-}t). Their fixed points correspond to points P such that 2P is the corresponding point of order two. The first and third sets consequently give the double zeros and double poles: their quadratics are A=z\ensuremath{^{2}}\ensuremath{-}2z+t and C=z\ensuremath{^{2}}\ensuremath{-}2tz+t. They have disjoint roots for the stated t. Degree four leaves only the multiplicative constant. At the branch value \ensuremath{\infty} doubling has value t, so the constant is t. At z=1 the quotient of quadratics is \ensuremath{-}1, as required, and at t=2 the zeros of C are as claimed.
+
+\noindent\textit{Source.} From ``The Long March through Galois Theory''. Check in the integration: used and rechecked in this run.
+
+\begin{remark}[The unsquared tangent marking gives a nonsplit double cover of the branch-label group]
+\label{remark-hexagon-series-iii-long-march-f239}
+If an ordered branch-label change g\ensuremath{\in}S\ensuremath{_{3}} and a frame scalar u\ensuremath{\in}\ensuremath{\mu}\ensuremath{_{4}} must obey u\ensuremath{^{2}}=sgn(g) over \ensuremath{\mathbf{C}}, their stabilizer is a nonsplit central extension of S\ensuremath{_{3}} by \ensuremath{\mu}\ensuremath{_{2}}. Its central scalar \ensuremath{-}1 acts trivially on the squared tangent frame.
+\end{remark}
+
+\noindent
+\textit{Argument.} Multiplication in S\ensuremath{_{3}}\ensuremath{\times}\ensuremath{\mu}\ensuremath{_{4}} preserves the defining equation. Projection to S\ensuremath{_{3}} is surjective and its kernel is {1}\ensuremath{\times}\ensuremath{\mu}\ensuremath{_{2}}. The lifts of each transposition have scalar i or \ensuremath{-}i, so both square to (1,\ensuremath{-}1). A section would have to lift that transposition to an involution, which is impossible. The central action on the square of the weight-one line has scalar (\ensuremath{-}1)\ensuremath{^{2}}=1.
+
+\noindent\textit{Source.} From ``The Long March through Galois Theory''. Check in the integration: used and rechecked in this run.
+
+\begin{remark}[The scalar kernel of the two-eigenline description of a hexagon]
+\label{remark-hexagon-series-iii-long-march-f242}
+Let \ensuremath{\mu}\ensuremath{_{6}}\ensuremath{\times}\ensuremath{\mu}\ensuremath{_{6}} act on the two complex eigenlines of a real rotation plane by (r,z)\ensuremath{\mapsto}(zr,z/r). Its image has order 18 and consists precisely of exponent pairs of equal parity modulo six.
+\end{remark}
+
+\noindent
+\textit{Argument.} If both output scalars are one then z=r\ensuremath{^{-1}}=r and r\ensuremath{^{2}}=1; the kernel is generated by (\ensuremath{-}1,\ensuremath{-}1). The homomorphism has image of size 36/2=18. In additive exponent coordinates the two outputs are j+k,j\ensuremath{-}k, of the same parity. Exactly half of the 36 pairs have this parity, so all are attained.
+
+\noindent\textit{Source.} From ``The Long March through Galois Theory''. Check in the integration: used and rechecked in this run.
+
+\begin{remark}[Cell-count checks on double covers of four-marked rational curves]
+\label{remark-hexagon-series-iii-long-march-f263}
+Suppose a sphere cell decomposition has six vertices, eight edges and four disk faces, with four of its vertices the simple branch points of a connected double cover. The lifted decomposition has counts (8,16,8). Separately a closed torus tiled by two hexagons with only trivalent vertices has counts (4,6,2).
+\end{remark}
+
+\noindent
+\textit{Argument.} The four branch vertices have one preimage each and the other two have two, giving eight. Each open edge and open face is simply connected and unbranched, so their counts double. The Euler characteristic is zero. In the hexagon tessellation there are twelve face-edge incidences, two per edge, and two ends on every edge, three per vertex. Thus E=6 and V=4, again giving characteristic zero. The computation needs the stated vertex valency.
+
+\noindent\textit{Source.} From ``The Long March through Galois Theory''. Check in the integration: used and rechecked in this run.
+
+\begin{remark}[The Legendre quotient does not classify infinitesimal anharmonic orbits]
+\label{remark-hexagon-series-i-elements-f138}
+Let \(k\) be algebraically closed of characteristic different from two and three, \(D=k[e]/(e^2)\), and let \(S_3\) act on \(\mathbf P^1\setminus\{0,1,\infty\}\) by its six anharmonic substitutions. The two \(D\)-points \(t=-1\) and \(t=-1+e\) have the same normalized modular invariant \(J=j/1728\), but belong to distinct \(S_3(D)\)-orbits. Thus an invariant value at this harmonic branch point does not classify the infinitesimal section.
+\end{remark}
+
+\noindent
+\textit{Argument.} The Legendre invariant is \(J(t)=4(t^2-t+1)^3/(27t^2(t-1)^2)\). Factoring its difference from one gives \(J(t)-1=(t+1)^2(t-2)^2(2t-1)^2/(27t^2(t-1)^2)\). For the two specified arguments the denominator is a unit and \((t+1)^2=0\), so both invariants equal one. The constant group \(S_3\) has constant sections over the connected local base \(\operatorname{Spec}D\). Each of its Möbius substitutions has coefficients in the prime field and maps the constant argument \(-1\) to another constant. It cannot give \(-1+e\). For the alternative invariant \(1-J\) on the archive leaf the common value is zero.
+
+\noindent\textit{Source.} From ``Through the Trenches of the Elements'', Book I, reader48, archive cote 62, run table and cote report. Check in the integration: independent re-proof.
+
+\begin{remark}[The square and hexagonal elliptic values of the normalized modular invariant]
+\label{remark-hexagon-series-i-elements-f139}
+For \(J(\tau)=g_2(\Lambda_\tau)^3/(g_2(\Lambda_\tau)^3-27g_3(\Lambda_\tau)^2)\), with \(\Lambda_\tau=\mathbf Z+\tau\mathbf Z\), the values are \(J(i)=1\) and \(J(e^{\pi i/3})=0\).
+\end{remark}
+
+\noindent
+\textit{Argument.} The square lattice is invariant under multiplication by \(i\). Permuting the terms of its absolutely convergent inverse-sixth-power lattice sum multiplies that sum by \(i^{-6}=-1\), forcing \(g_3=0\). On the hexagonal lattice multiplication by \(e^{\pi i/3}\) permutes the lattice and multiplies the inverse-fourth-power sum by a scalar different from one, forcing \(g_2=0\). The lattice discriminant is nonzero in each case. Substitution gives the stated order.
+
+\noindent\textit{Source.} Stated in James S. Milne, \emph{Modular Functions and Modular Forms, version 1.31} (2017), Chapter 4, Proposition 4.3, normalized modular function J and its values at the two elliptic orbits. From ``Through the Trenches of the Elements'', Book I, reader48, archive cote 62, run table and cote report. Check in the integration: independent re-proof.
+
+\begin{remark}[A supersingular reduction whose characteristic-zero point is not a zero of a weight-four Hasse lift]
+\label{remark-hexagon-series-w-camp-f21}
+There is an elliptic curve over Q with good supersingular reduction at 5 for which no nonzero holomorphic level-one form of weight four vanishes at its complex moduli point.
+\end{remark}
+
+\noindent
+\textit{Argument.} Take y\ensuremath{^{2}}=x\ensuremath{^{3}}+5x+1. Its discriminant is \ensuremath{-}8432, a 5-adic unit, and j=864000/527\ensuremath{\neq}0. At x=0,1,2,3,4 the respective numbers of affine points modulo 5 are 2,0,2,0,1. Including infinity gives six and hence trace zero, proving supersingularity. By the valence formula M\ensuremath{_{4}} is generated by E\ensuremath{_{4}} with its single interior zero at the order-three point j=0. A lift congruent to 1 is nonzero, giving the contradiction. Inserting the prescribed j-value as an extra factor into E\ensuremath{_{4}} introduces a cusp pole.
+
+\noindent\textit{Source.} From ``Notes from the Camp''. Check in the integration: independent re-proof.
+
+\begin{remark}[A slope-zero overconvergent eigenform with nonzero constant term]
+\label{remark-hexagon-series-w-camp-f22}
+For every prime p\ensuremath{\geq}5, the full overconvergent space of weight four contains a U\ensuremath{_{p}}-eigenform of slope zero which is classical and noncuspidal.
+\end{remark}
+
+\noindent
+\textit{Argument.} Let V\ensuremath{_{p}}f(q)=f(q\ensuremath{^{p}}). For the normalized Eisenstein series E\ensuremath{_{4}}, T\ensuremath{_{p}}E\ensuremath{_{4}}=(1+p\ensuremath{^{3}})E\ensuremath{_{4}} and U\ensuremath{_{p}}E\ensuremath{_{4}}=(1+p\ensuremath{^{3}})E\ensuremath{_{4}}\ensuremath{-}p\ensuremath{^{3}}V\ensuremath{_{p}}E\ensuremath{_{4}}. Since U\ensuremath{_{p}}V\ensuremath{_{p}}E\ensuremath{_{4}}=E\ensuremath{_{4}}, the form E\ensuremath{_{4}}\ensuremath{-}p\ensuremath{^{3}}V\ensuremath{_{p}}E\ensuremath{_{4}} has eigenvalue one. This classical p-stabilization is overconvergent and has constant term 1\ensuremath{-}p\ensuremath{^{3}}. The strict classicality theorem does not supply a cusp condition.
+
+\noindent\textit{Source.} From ``Notes from the Camp''. Check in the integration: independent re-proof.
+
+\begin{proposition}[Result prop-selmer-quotient-stack]
+\label{proposition-ser-selmer-ogg-prop-selmer-quotient-stack}
+Here \(\pi_0([E/G](K))\) is the set of isomorphism classes of \(K\)-objects of the quotient stack. The symbol \(\operatorname{Sec}\) denotes sections of its arithmetic étale fundamental-group sequence modulo geometric conjugacy. The inverse limits run over positive integers ordered by divisibility, and \(H^1(K,TE^{(d)})\) is continuous Galois cohomology. The Selmer group \(\operatorname{Sel}_m\) imposes local point-Kummer conditions on \(H^1(K,E^{(d)}[m])\).
+
+Let \(E/K\) be an elliptic curve over a number field, and let
+\(G=\mu_n\) act faithfully on \(E\) fixing the origin.
+For each \(d\in H^1(K,G)\) let \(E^{(d)}\) be the corresponding
+twist, and write \(TE^{(d)}=\varprojlim_m E^{(d)}[m]\).
+Then
+\[\pi_0([E/G](K))
+  =\coprod_{d\in H^1(K,G)}E^{(d)}(K)/G(K),\]
+\[\operatorname{Sec}([E/G]/K)
+  =\coprod_{d\in H^1(K,G)}H^1(K,TE^{(d)})/G(K),\]
+where sections are considered modulo geometric conjugacy.
+Within each summand, locally point-theoretic sections are
+the image of \(\varprojlim_m\operatorname{Sel}_m(E^{(d)})\),
+and rational points give the ordinary Kummer images.
+A rational point of the coarse quotient outside its branch
+locus determines one twist class and one \(G(K)\)-orbit.
+No such uniqueness is asserted at the branch points.
+\end{proposition}
+
+\begin{proof}
+A point of the quotient stack is a \(G\)-torsor \(P\to\operatorname{Spec}K\)
+with a \(G\)-equivariant map \(P\to E\).
+After fixing its class \(d\), this is exactly a point of the
+contracted-product twist \(E^{(d)}\); changing the torsor
+trivialization acts by \(G(K)\). This proves the first formula.
+
+The origin splits the geometric fundamental group of the
+quotient stack as \(TE\mathchar\numexpr"2000+\symAMSb*"100+"6F\relax  G(\overline K)\), with its
+natural Galois action. One may see \(\pi_1(E_{\overline K})=TE\)
+directly: every connected finite étale cover of an elliptic
+curve, pointed above its origin, is an isogeny, and is dominated
+by a multiplication map. A section is now a continuous
+one-cocycle in this semidirect product. Its projection to
+\(G\) has a class \(d\); after fixing a representative, the
+remaining cocycle has values in the twisted module \(TE^{(d)}\).
+Conjugation by \(TE\) gives its cohomology class and the
+remaining stabilizer is \(G(K)\), since \(G\) is commutative.
+This proves the second formula.
+
+The Kummer exact sequences at every finite level identify
+the classes which are Kummer at every completion with the
+Selmer groups. The possible correction in passing to continuous
+cohomology of \(TE^{(d)}\) is
+\(\varprojlim{}^{1}H^0(K,E^{(d)}[m])\).
+On the cofinal factorial tower the groups \(H^0(K,E^{(d)}[m])\)
+are finite, so their images stabilize at every level and this
+correction vanishes. To check that the inverse-limit condition
+is actually point-theoretic at a place \(v\), take the closed
+division cosets in the compact group \(E^{(d)}(K_v)\) representing
+its compatible finite-level Kummer classes. They have the
+finite-intersection property and hence a common point. This
+also applies at a real place; multiplication is surjective on
+the connected component, and the remaining component group is
+finite. Thus the compatible inverse limit is exactly the stated
+subgroup. A point defined over \(K\) has its usual compatible
+division cocycle, giving the rational Kummer locus.
+Finally, away from the branch locus, \(E\to E/G\) is a
+\(G\)-torsor. Its fibre over a rational coarse point is the
+unique torsor and orbit in question. At a point fixed by
+\(G\), including the image of the origin, every torsor class
+can instead occur. Faithfulness is needed for the assertion
+about the unramified coarse locus.
+\end{proof}
+
+\noindent\textit{Source.} From ``Selmer curves on the three-point line, after Koymans and Smith: primary groups, boundary norms, and ...''. Check in the integration: targeted proof check.
+
+\begin{example}[Real elliptic twists obstruct an isomorphism-class moduli sheaf]
+\label{example-research-sa23-geo-ke-twist}
+The identity of each displayed elliptic curve is its point at infinity. Consider the presheaf on \(\mathbf R\)-schemes sending \(T\) to the set of isomorphism classes of elliptic curves over \(T\), with isomorphisms required to preserve the identity.
+
+The elliptic curves over \(\mathbf R\)
+\(E:y^2=x^3+x+1\) and \(E':y^2=x^3+x-1\) are isomorphic over \(\mathbf C\)
+and not over \(\mathbf R\) as pointed curves. An isomorphism of short
+Weierstrass equations in characteristic zero requires a nonzero \(u\) with
+\(u^4=1\) and \(u^6=-1\); equivalently \(u^2=-1\). Thus the isomorphism-class
+presheaf is not even separated for the fppf topology and cannot be
+represented by an algebraic space. Both discriminants equal \(-496\).
+The exact polynomial check is in \texttt{geometry\_finite\_checks.py}.
+Keeping the groupoid of objects and isomorphisms is necessary.
+\end{example}
+
+\noindent
+\textit{Argument.} A pointed isomorphism between short Weierstrass forms in characteristic zero scales by (u\ensuremath{^{2}},u\ensuremath{^{3}}); independence of the x\ensuremath{^{2}},xy,y terms forces the additive and mixed parameters to be zero. Matching x and the constant gives u\ensuremath{^{4}}=1 and u\ensuremath{^{6}}=\ensuremath{-}1. Over \ensuremath{\mathbf{C}} take u=i; no real u works. Both curves are smooth since \ensuremath{-}16(4+27)=\ensuremath{-}496, and their distinct isomorphism classes become equal on Spec \ensuremath{\mathbf{C}}\ensuremath{\to}Spec \ensuremath{\mathbf{R}}. This violates fppf separatedness of the isomorphism-class presheaf.
+
+\noindent\textit{Source.} From ``Grothendieck's EGA Drafts and Letters [0.6em] Discrete formal smoothness, Cohen factorizations, regular ...''. Check in the integration: independent re-proof.
+
+\begin{lemma}[Hexagonal ratio and the modular-invariant correction]
+\label{lemma-research-sa22-a7-ratio-j}
+For \(a>0\), let \(E_a\) and \(E'_a\) be the real elliptic curves with complex uniformizations
+\[E_a(\mathbb C)=\mathbb C/(\mathbb Z+i\sqrt a\,\mathbb Z),\qquad
+E'_a(\mathbb C)=\mathbb C/(\mathbb Z+\tfrac{1+i\sqrt a}{2}\mathbb Z),\]
+origin the class of zero, and real structure induced by complex conjugation. The function \(j(\tau)\) is the usual modular invariant normalized by \(j(i)=1728\).
+
+For the hexagonal basis \(u,w\) with \(Q(xu+yw)=x^2+xy+y^2\), the hexagonal ratio is \(3\), not \(\sqrt3\). The usual modular invariant is
+\[j(E_a)=j(i\sqrt a),\qquad
+ j(E'_a)=j\left(\frac{1+i\sqrt a}{2}\right),\]
+and is unchanged by \(a\mapsto1/a\) in either family. It is not \(c\log a\) for either tentative nonzero constant in 67/097.
+\end{lemma}
+
+\begin{proof}
+In the Gram matrix with diagonal 1 and off-diagonal 1/2, Q(2w\ensuremath{-}u)/Q(u)=3. Uniformization of the given lattices gives the displayed j-values. In the rectangular family \ensuremath{\tau}\ensuremath{\mapsto}\ensuremath{-}1/\ensuremath{\tau} takes the parameter a to 1/a. For \ensuremath{\tau}=(1+i\ensuremath{\surd}a)/2 the determinant-one transformation \ensuremath{\tau}\ensuremath{\mapsto}(\ensuremath{\tau}\ensuremath{-}1)/(2\ensuremath{\tau}\ensuremath{-}1) gives (1+i/\ensuremath{\surd}a)/2. Thus each j is inversion invariant, whereas c log a changes sign. The rectangular family has j(i)=1728 at a=1. For the second family the value at (1+i)/2 is likewise 1728 since it is SL\ensuremath{_{2}}(Z)-equivalent to i. This also directly excludes c log a.
+\end{proof}
+
+\noindent\textit{Source.} From ``Conformal surgery, algebraic cycles, and algebra in Grothendieck’s Montpellier cotes 66–68''. Check in the integration: targeted proof check.
+
+\begin{theorem}[Integral modular and extended modular group presentations]
+\label{theorem-research-sa22-a6-matrix-presentations}
+Here \(\operatorname{SL}_2(\mathbb Z)\) and \(\operatorname{GL}_2(\mathbb Z)\) are the determinant-one and invertible integral \(2\times2\) matrix groups. The ordinary once-punctured torus group means its orientation-preserving mapping class group, and the extended group allows orientation reversal; the puncture is fixed. All displayed presentations are presentations of discrete groups.
+
+The presentations, with the involution relations made explicit, are
+\[\operatorname{SL}_2({\ensuremath{\mathbb{Z}}})
+ =\langle \sigma,\rho\mid \sigma^2=\rho^3,\ \rho^6=1\rangle,\]
+\[\operatorname{GL}_2({\ensuremath{\mathbb{Z}}})
+ =\langle r_1,r_2,r_3\mid
+ r_1^2=r_2^2=r_3^2=1,\
+ (r_1r_2)^2=(r_2r_3)^3,\
+ (r_1r_2)^4=1\rangle.\]
+We may take
+\[\sigma=\begin{pmatrix}0&-1\\1&0\end{pmatrix},\quad
+ \rho=\begin{pmatrix}0&-1\\1&1\end{pmatrix},\quad
+ r_1=\begin{pmatrix}-1&0\\0&1\end{pmatrix},\
+ r_2=\begin{pmatrix}0&1\\1&0\end{pmatrix},\
+ r_3=\begin{pmatrix}1&1\\0&-1\end{pmatrix}.\]
+In particular these identify the ordinary and extended once-punctured torus groups.
+\end{theorem}
+
+\begin{proof}
+The projective modular group is \(C_2*C_3\), with the images of \(\sigma,\rho\) as generators; see (Conrad, Appendix C, Theorem C.1). In the first abstract presentation, \(z=\sigma^2=\rho^3\) is central and \(z^2=1\). The quotient by \(z\) is exactly \(C_2*C_3\). The indicated matrix homomorphism is surjective: \(\sigma^{-1}\rho=\left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)\) and the Euclidean algorithm reduces any unimodular integer column using this shear and \(\sigma\). Its kernel is contained in \(\langle z\rangle\), and \(z\) maps to \(-I\ne I\). Thus it is injective.
+
+In the second presentation put \(\sigma=r_1r_2\), \(\rho=r_2r_3\), \(r=r_2\). It becomes the first presentation together with
+\[r^2=1,\qquad r\sigma r=\sigma^{-1},\qquad r\rho r=\rho^{-1}.\]
+The given \(r_2\) induces exactly this automorphism of \(\operatorname{SL}_2({\ensuremath{\mathbb{Z}}})\). Hence the abstract group is \(\operatorname{SL}_2({\ensuremath{\mathbb{Z}}})\mathchar\numexpr"2000+\symAMSb*"100+"6F\relax  C_2\). The determinant map on \(\operatorname{GL}_2({\ensuremath{\mathbb{Z}}})\) has this kernel and is split by \(r_2\), proving the second presentation. Direct matrix multiplication, including all defining relations, is checked in the attached exact program. The identification of torus mapping classes with their actions on \(H_1\) is (Farb--Margalit, Theorem 2.5 and \S{}2.2.4); its punctured version fixes the origin.
+\end{proof}
+
+\noindent\textit{Source.} From ``Conformal surgery, algebraic cycles, and algebra in Grothendieck’s Montpellier cotes 66–68''. Check in the integration: targeted proof check.
+
+\begin{proposition}[A binary-dihedral quotient of the integral modular group]
+\label{proposition-research-sa22-a6-binary-s3}
+Write \(F_2\) for the free discrete group on two generators, \(\Gamma(2)=\ker(\operatorname{SL}_2(\mathbb Z)\to\operatorname{SL}_2(\mathbb F_2))\), and \(\operatorname{PSL}_2(\mathbb Z)=\operatorname{SL}_2(\mathbb Z)/\{\pm I\}\). The binary dihedral group of order twelve has presentation \(\langle r,s\mid r^6=1,\ s^2=r^3,\ srs^{-1}=r^{-1}\rangle\); its quotient by the central subgroup of order two is \(\mathfrak S_3\).
+
+There is an exact sequence
+\[1\longrightarrow F_2\longrightarrow\operatorname{SL}_2({\ensuremath{\mathbb{Z}}})
+ \longrightarrow\widetilde{S}_3\longrightarrow1,\]
+where \(\widetilde{S}_3\) is the binary dihedral group of order \(12\). It can be obtained as a quotient of \(\operatorname{SL}_2({\ensuremath{\mathbb{Z}}}/4{\ensuremath{\mathbb{Z}}})\), as suggested by the partially erased formula on the sheet. Taking the corresponding central quotients gives the exact sequence \(1\to F_2\to\operatorname{PSL}_2(\mathbb Z)\to\mathfrak S_3\to1\). This is not the ordinary reduction-modulo-\(2\) sequence, whose kernel contains \(-I\).
+\end{proposition}
+
+\begin{proof}
+In \(\operatorname{SL}_2({\ensuremath{\mathbb{Z}}}/4{\ensuremath{\mathbb{Z}}})\) put
+\[W=\left\{
+ I,\begin{pmatrix}3&2\\0&3\end{pmatrix},
+ \begin{pmatrix}3&0\\2&3\end{pmatrix},
+ \begin{pmatrix}1&2\\2&1\end{pmatrix}\right\}.\]
+These are \(I+2A\), where \(A\) runs through the two-dimensional subspace
+\(\{0,I+E_{12},I+E_{21},E_{12}+E_{21}\}\) of the trace-zero matrices over \(\mathbf F_2\). Conjugation by the reductions of \(\sigma\) and the elementary shear permutes the three nonzero elements, so \(W\) is normal. It is a Klein four group and does not contain \(-I\). The full kernel of reduction from level \(4\) to level \(2\) has eight elements, so it is \(W\times\{\pm I\}\). The preimage \(K\) of \(W\) in \(\operatorname{SL}_2({\ensuremath{\mathbb{Z}}})\) is consequently a complement to \(\{\pm I\}\) in \(\Gamma(2)\) and maps isomorphically to \(\Gamma(2)/\{\pm I\}=F_2\). The quotient has order \(48/4=12\).
+
+In that quotient the images of \(\rho,\sigma\) satisfy
+\(\rho^6=1\), \(\sigma^2=\rho^3\), and
+\(\sigma\rho\sigma^{-1}=\rho^{-1}\). The first two matrices retain orders six and four because \(-I\notin W\). These relations describe the binary dihedral group of order twelve, and they generate the quotient.
+\end{proof}
+
+\noindent\textit{Source.} From ``Conformal surgery, algebraic cycles, and algebra in Grothendieck’s Montpellier cotes 66–68''. Check in the integration: targeted proof check.
+
+\section{What was learned}
+\label{section-learned}
+
+\noindent
+Markings modulo two also show how automorphisms enter when a marking is lifted. In (\ensuremath{\mathbf{Z}}/4)\ensuremath{^{2}} choose lifts of the three nonzero vectors modulo two and impose that their sum vanish. A choice of the first two lifts fixes the third. Changing a lift by twice a vector is measured by an endomorphism of the two-dimensional space over the field with two elements. The kernel of reduction of the general linear group acts simply transitively on these choices. The matrix presentations later in the chapter distinguish integral mapping classes from their actions on this finite marking data.
+
+\noindent
+The chapter follows Conrad (undated), Grothendieck (undated manuscript), Grothendieck (undated manuscript).
+
+\bibliography{stacks-introduction-additions}
+\bibliographystyle{amsalpha}
+
+\end{document}

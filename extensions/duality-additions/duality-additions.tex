@@ -1,8 +1,8 @@
 % AI-written extension chapter of the AI-integrated Stacks edition, assembled by script
-% (stacks_format_library/extensions_cut/integrate_cut.py, main 84594201, Claude Opus 5.5 at effort max, 5 December 2026)
-% from the integration pass INTEGRATE_STACKS_ALGEBRAIC_GEOMETRY of GPT-6 Astra (OpenAI), ChatGPT Pro mode, over all the
-% additions of this edition (4-5 December 2026). Original text and proofs: CC0-1.0. The Stacks project's own text is
-% neither modified nor copied here. Provenance, literature and checks: RECORDS.jsonl beside this file.
+% (stacks_format_library/extensions_cut/integrate_cut_all.py, Claude Opus 5.5 at effort max, 7 December 2026)
+% from the integration INTEGRATE_STACKS_ALGEBRAIC_GEOMETRY_ALL of GPT-6 Astra (OpenAI), ChatGPT Pro mode
+% (5-7 December 2026). Original text and proofs: CC0-1.0. The Stacks project's own text is neither modified nor
+% copied here. Provenance, literature and checks: RECORDS.jsonl beside this file.
 
 \input{preamble}
 
@@ -21,10 +21,13 @@
 \label{section-introduction}
 
 \noindent
-This chapter is a suggested addition beside Chapter~\ref{duality-section-phantom}. It holds 4 results of this project's AI research runs. An integration pass by GPT-6 Astra (OpenAI), ChatGPT Pro mode, read all the additions of this edition on 4--5 December 2026: it merged repeats, placed each result beside the section of the Stacks project it extends, wrote its statement in the Stacks project's conventions, credited each result that the literature states to the earliest work it found, at the place, and completed proofs that had gaps. After each result: where it is from, its relation to the Stacks project, and the check the pass made. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
+This chapter is a suggested addition beside Chapter~\ref{duality-section-phantom}. It holds 6 results of this project's AI research runs. An integration by GPT-6 Astra (OpenAI), ChatGPT Pro mode, read all of this project's algebraic geometry on 5--7 December 2026: the results library, the index of results, the Grothendieck-series and tome runs and this edition's additions. It merged repeats, placed each result beside the section of the Stacks project it extends, wrote its statement in the Stacks project's conventions, credited each result that the literature states to the earliest work it found, at the place, and completed proofs that had gaps; the gaps it could not close are marked as open points. After each result: where it is from, its relation to the Stacks project, and the check the integration made. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
 
 \noindent
-For a projective scheme over a field, duality can be tested on coherent sheaves in a prescribed degree range. The ample twists in Lemma~\ref{duality-lemma-duality-proper-over-field-in-range} reduce the comparison with a dualizing complex to the canonical maps for its dualizing module. Grothendieck gives the comparison in Grothendieck (1957–1962), Exposé 149, Théorème 3 bis. Frobenius provides a quite different adjoint in Lemma~\ref{lemma-sci-lem-trace}, where the complete-intersection trace must be compared with the map on cohomology.
+For a projective scheme of dimension d over a field, the map from the canonical sheaf shifted by d to the dualizing complex compares Ext into these two objects. Positive ample twists detect coherent cohomology sheaves of its cone. The range where they vanish gives the range of the usual duality isomorphisms, as in Lemma~\ref{duality-lemma-duality-proper-over-field-in-range} and Grothendieck (1957–1962), Exposé 149, Théorème 3 bis.
+
+\noindent
+If a finite set of closed points is removed from a smooth projective scheme, localization supplies a second comparison. Local duality takes place on the completions at the removed points. After sufficient twist, sections of an Ext sheaf describe the global dual. Its support then decides whether restriction is eventually surjective or bijective. The source and the extension to smooth projective schemes are distinguished in Proposition~\ref{proposition-h0a2-1-65}, with the original statement in GrothFiniteBoundary58.
 
 \section{Duality for proper schemes over fields}
 \label{section-beside-0fvu}
@@ -44,7 +47,7 @@ Serre duality, the local-to-global Ext spectral sequence and positive Serre vani
 For the extension take \(\omega_X=\Omega^r_{X/k}\). Proper duality and Serre vanishing still give the displayed identification of the global dual for large \(m\). Local duality with this same dualizing sheaf identifies the \(k\)-dual of the supported group with the completed Ext module at each closed point, compatibly with localization and the proper trace. A finite product of completions can be a quotient of a finite-dimensional global section space only when each stalk has finite length. Conversely, in that case each completed stalk is already its finite-length stalk and the restriction to their direct sum is surjective for large twists by Serre vanishing. Its kernel is the space of sections of the coherent kernel sheaf; eventual vanishing of that space is equivalent to the kernel sheaf being zero by global generation. This gives both criteria over \(k\) without a rational-point assumption.
 \end{proof}
 
-\noindent\textit{Source.} Sharpens a result of ``Projective duality with finite boundary'', Cote 58, digital image 56, printed folio 55, questions (a)–(c), localization sequence and dual diagram; manuscript sketch. Check in the integration pass: targeted proof check.
+\noindent\textit{Source.} Sharpens a result of Alexander Grothendieck, \emph{Projective duality with finite boundary} (from 1964, undated folio), Cote 58, digital image 56, printed folio 55, questions (a)–(c), localization sequence and dual diagram; manuscript sketch. Check in the integration: targeted proof check.
 
 \begin{lemma}[The Frobenius adjoint on an arbitrary complete intersection]
 \label{lemma-sci-lem-trace}
@@ -103,11 +106,11 @@ The formula also descends directly modulo \(J_e\): replacing \(h\)
 by \(h+f_j a\) changes the input by
 \(f_j^p a\prod_{k\ne j}f_k^{p-1}\), whose image under \(\mathcal T\)
 is divisible by \(f_j\). This derivation is the Koszul coefficient
-calculation of Proposition AS 01Z6, now retaining
+calculation of Proposition {[}coherent-additions-proposition-sp-prop-ci-coefficient{]}, now retaining
 the possible nonzero groups from proper Koszul terms.
 
 For the last assertion, choose \(g\) and \(H\) as in
-Lemma AS 01UF. The map of Koszul resolutions
+Lemma {[}more-algebra-additions-lemma-sci-lem-annihilator{]}. The map of Koszul resolutions
 inducing \(\mathcal O_Y\to\mathcal O_X\) has top term multiplication by
 \(\Delta=\det H\). On top ambient cohomology it sends
 \(v\) to \(\Delta v\). Consequently the dual map from
@@ -119,7 +122,7 @@ with eigenvalue \(\alpha\). The ground field is \(\mathbb F_p\), so adjunction
 and rescaling the nonzero generator do not change that scalar. Let \(f=\prod f_i\). On the top ambient cohomology the \(b\)-fold iterate is \(v\mapsto f^{p^b-1}v^{p^b}\) by induction and \(p(p^b-1)+(p-1)=p^{b+1}-1\). Pairing this expression with the same Laurent monomials reads the exponent \(q_0a+(q_0-1)\mathbf1\) at output exponent \(a\). This gives exactly \(\mathcal T_{q_0}\) and restriction to the invariant line gives the stated scalar.
 \end{proof}
 
-\noindent\textit{Source.} Sharpens a result of ``Counting satisfying assignments on smooth projective varieties, after Katz'', Lemma 20.3, pp. 67–68, label sci:lem:trace. Check in the integration pass: targeted proof check.
+\noindent\textit{Source.} From ``Counting satisfying assignments on smooth projective varieties, after Katz'', Lemma 20.3, pp. 67–68, label sci:lem:trace. Check in the integration: targeted proof check.
 
 \begin{proposition}[Frobenius splitting]
 \label{proposition-prop-splitting}
@@ -135,7 +138,7 @@ Here \(F_X:X\to X\) denotes the absolute Frobenius morphism. A splitting of \(\m
 given by composing with \(\mathcal O_X\to (F_X)_*\mathcal O_X\), after choosing a trivialization of \(\omega_X\). The target is \(\mathbb F_p\), since \(X\) is proper and geometrically connected. If coherent Frobenius is nonzero, this map is onto; a homomorphism mapping to \(1\) is a splitting. This is the rank-one form of the criterion in (Huang--Lian--Yau--Yu, Corollary 2.5 and Remark 2.6). In the enlarged setting Frobenius is finite since \(k\) is perfect and \(X\) is of finite type. Coherent Serre duality for a Gorenstein scheme gives the same functorial dual map, including for \(F_*\mathcal O_X\). Its codomain is \(H^0(X,\mathcal O_X)=k\). The top cohomology has dimension one by this duality, and the pushforward has the Frobenius-twisted scalar structure. Thus a nonzero map on the top line is injective and its dual hits the identity. A retraction conversely splits the map on cohomology. The complexity assertion uses the original prime-field inputs.
 \end{proof}
 
-\noindent\textit{Source.} Sharpens a result of ``Counting satisfying assignments on smooth projective varieties, after Katz'', Proposition 5.1, p. 14, label prop:splitting. Check in the integration pass: targeted proof check.
+\noindent\textit{Source.} From ``Counting satisfying assignments on smooth projective varieties, after Katz'', Proposition 5.1, p. 14, label prop:splitting. Check in the integration: targeted proof check.
 
 \begin{proposition}[The dual conormal criterion for Bloch semiregularity]
 \label{proposition-prop-semireg-dual-gate}
@@ -162,16 +165,264 @@ Finally \(\Omega_A^3=\mathcal O_A\otimes\bigwedge^3W\),
 and finite-dimensional duality gives the equivalence. Put \(c=g-d\). Bloch's morphism goes from \(H^1(Y,N)\) to \(H^{c+1}(A,\Omega_A^{c-1})\). Duality on \(A\) and \(Y\) identifies its transpose with restriction followed by the first conormal quotient of \(\bigwedge^{d+1} i^*\Omega_A^1\): the part with at least one conormal factor is the entire exterior power since \(\Omega_Y^1\) has rank \(d\), and its quotient by terms with two such factors is \(N^\vee\otimes\Omega_Y^d\). This is the exterior conormal description in Buchweitz--Flenner \S{}8.1. Trivializing invariant forms on \(A\) gives the formula and linear duality gives equivalence.
 \end{proof}
 
-\noindent\textit{Source.} Sharpens a result of ``Degrees, theta norms, and semiregularity in the 032 construction'', Proposition S-02, label prop:semireg-dual-gate, main TeX lines 4434–4458. Check in the integration pass: targeted proof check.
+\noindent\textit{Source.} From ``Degrees, theta norms, and semiregularity in the 032 construction'', Proposition S-02, label prop:semireg-dual-gate, main TeX lines 4434–4458. Check in the integration: targeted proof check.
+
+\begin{lemma}[Trace vanishing for abelian-surface complete intersections]
+\label{lemma-archive-sa-remainders-abelian-ci-trace}
+Here \(A_i\boxtimes M^{m_i}\) means \(\operatorname{pr}_E^*A_i\otimes\operatorname{pr}_A^*M^{m_i}\); \(H^j(-,\mathcal F)\) is coherent sheaf cohomology and \(\omega_E\) is the canonical line bundle. The cup product and trace in the statement use these coherent cohomology groups.
+
+Let \(k\) be an algebraically closed field of characteristic zero, let \(E\)
+be a smooth projective surface, and let \(L\) be a line bundle on \(E\).
+Let \(A\) be an abelian surface, \(M\) an ample line bundle on \(A\), and
+\[H_i=A_i\boxtimes M^{m_i}\quad(i=1,2),
+ \qquad m_i>0,\]
+where \(A_1,A_2\) are line bundles on \(E\).
+Suppose sections \(s_i\in H^0(E\times A,H_i)\) form a regular sequence
+whose zero scheme \(T\) is a smooth connected surface. Suppose also that
+\(f=\operatorname{pr}_E|_T:T\to E\) is dominant and generically finite,
+and write \(g=\operatorname{pr}_A|_T\).
+Then
+\[\operatorname{tr}_{f,L}\bigl(a\smile g^*b\bigr)=0
+ \quad\text{for every }a\in H^1(T,f^*L),\quad
+ b\in H^1(A,\mathcal O_A).\]
+Here \(\operatorname{tr}_{f,L}:H^2(T,f^*L)\to H^2(E,L)\) is the
+Serre-dual trace, dual to canonical pullback of sections of
+\(\omega_E\otimes L^{-1}\). The morphism \(f\) need not be finite.
+\end{lemma}
+
+\begin{proof}
+Fix a nonzero invariant two-form \(\eta_A\) on \(A\).
+Adjunction gives
+\[\omega_T\otimes f^*\omega_E^{-1}
+       \simeq (H_1\otimes H_2)|_T,\]
+using \(\eta_A\) to trivialize \(\omega_A\).
+Let \(\rho_f\) be the section defined by
+\(f^*\omega_E\to\omega_T\), in this identification.
+For \(b\in H^1(A,\mathcal O_A)\) we shall show
+\begin{equation}
+ \rho_f\smile g^*b=0
+ \quad\text{in }H^1\bigl(T,(H_1\otimes H_2)|_T\bigr).
+\end{equation}
+
+The homomorphism
+\[\phi_M:A\longrightarrow\operatorname{Pic}^0(A),\qquad
+ x\longmapsto t_x^*M\otimes M^{-1},\]
+is an isogeny because \(M\) is ample; see Conrad and Feng,
+\emph{Abelian Varieties} (2015), Proposition~3.4.8 and
+Section~5.1, printed pp.~33--36 and 45--47. In characteristic zero it is
+étale, so its tangent map is an isomorphism
+\[H^0(A,T_A)\xrightarrow{\ \sim\ }H^1(A,\mathcal O_A).\]
+If \(u_{\alpha\beta}\) are transition functions for local frames of
+\(M\), differentiating the transitions
+\(u_{\alpha\beta}(z+x)/u_{\alpha\beta}(z)\) shows that this tangent
+map sends an invariant vector field \(v\) to
+\([v\log u_{\alpha\beta}]=\iota_v c_1(M)\).
+Thus, unless \(b=0\), we can choose a nonzero invariant \(v\) with
+\(b=\iota_vc_1(M)\). Choose an invariant vector field \(w\) such that
+\(\eta_A(v,w)=1\). The case \(b=0\) requires no argument.
+
+Use product affine opens on \(E\times A\) trivializing \(A_i\) and \(M\).
+On an overlap write
+\[e_{i,\beta}=u_{i,\alpha\beta}e_{i,\alpha},\qquad
+ u_{i,\alpha\beta}
+   =r_{i,\alpha\beta}(x)u_{\alpha\beta}(z)^{m_i}.\]
+If \(s_i=s_{i,\alpha}e_{i,\alpha}\), then
+\(s_{i,\beta}=u_{i,\alpha\beta}^{-1}s_{i,\alpha}\).
+All derivatives below are in the \(A\) direction. Put
+\[a_{i,\alpha}=v(s_{i,\alpha})|_T,\qquad
+ b_{i,\alpha}=w(s_{i,\alpha})|_T.\]
+Terms involving \(s_i\) vanish on \(T\), so \(a_i,b_i\) are global
+sections of \(H_i|_T\). The relative Jacobian formula for the canonical
+map gives
+\[\rho_f=a_1b_2-a_2b_1.\]
+This follows equally by taking the residue of
+\(\omega_E\wedge\eta_A/(s_1s_2)\) with the indicated order of the
+two equations. Reversing the adjunction convention changes both
+sides by the same harmless fixed sign.
+
+Set \(\ell_{\alpha\beta}=v\log u_{\alpha\beta}\).
+Differentiating the transition twice and then restricting to \(T\)
+gives the exact identity
+\[v^2(s_{i,\beta})|_T
+ =u_{i,\alpha\beta}^{-1}
+     \bigl(v^2(s_{i,\alpha})|_T
+                    -2m_i\ell_{\alpha\beta}a_{i,\alpha}\bigr).\]
+Indeed the omitted zeroth-order terms are multiples of \(s_i\).
+Define local sections of \((H_1\otimes H_2)|_T\) by
+\[F_\alpha=
+ \frac{v^2(s_{1,\alpha})b_{2,\alpha}}{2m_1}
+ -\frac{v^2(s_{2,\alpha})b_{1,\alpha}}{2m_2}.\]
+In the common \(\alpha\) frame their overlap difference is
+\[(u_{1,\alpha\beta}u_{2,\alpha\beta})F_\beta-F_\alpha
+       =-\ell_{\alpha\beta}
+                    (a_{1,\alpha}b_{2,\alpha}
+                       -a_{2,\alpha}b_{1,\alpha})
+       =-\ell_{\alpha\beta}\rho_f.\]
+Thus the cocycle representing \(\rho_f\smile g^*b\) is a
+\v{C}ech coboundary, proving
+the abelian ci ramification cup calculation. The divisions by \(2m_i\)
+are valid in characteristic zero. The proof controls the actual
+cohomology class, including possible extension terms; it is not a
+vanishing assertion only on an associated graded group.
+
+For \(s\in H^0(E,\omega_E\otimes L^{-1})\), canonical pullback is
+\(f^!s=f^*s\,\rho_f\). Multiplication of
+the abelian ci ramification cup calculation by \(f^*s\) gives
+\[f^!s\smile g^*b=0
+ \quad\text{in }H^1(T,\omega_T\otimes f^*L^{-1}).\]
+By Serre duality and the defining adjunction for trace,
+\[\bigl\langle\operatorname{tr}_{f,L}(a\smile g^*b),s\bigr\rangle_E
+     =\bigl\langle a\smile g^*b,f^!s\bigr\rangle_T=0.\]
+Perfectness of the pairing proves the lemma.
+\end{proof}
+
+\noindent\textit{Source.} From ``Grothendieck’s local Lefschetz conjectures for algebraic cycles''. Check in the integration: targeted proof check.
+
+\begin{proposition}[A normalization conductor with nonzero trace]
+\label{proposition-archive-sa-remainders-beauville-conductor}
+The groups \(H^j(-,\mathcal F)\) are coherent sheaf cohomology. The trace \(\operatorname{tr}_{f,L}:H^2(T,f^*L)\to H^2(E,L)\) is dual under Serre duality to canonical pullback of sections of \(\omega_E\otimes L^{-1}\). The quotient \(\nu_*\mathcal O_T/\mathcal O_W\) is the normalization quotient sheaf occurring in the exact sequence in the proof.
+
+Over an algebraically closed field \(k\) of characteristic zero there exist
+a smooth projective surface \(E\), an ample line bundle \(L=\omega_E\),
+a smooth projective curve \(B\), an integral Cartier divisor
+\(W\subset E\times B\), and a finite normalization
+\(\nu:T\to W\) with \(T\) smooth, such that the composite
+\(f:T\to E\) is finite étale and the following hold.
+Write \(q:W\to B\), \(g=q\nu\), and \(F=\operatorname{pr}_E^*L|_W\).
+Every cup product
+\[H^1(W,F)\otimes H^1(B,\mathcal O_B)\longrightarrow H^2(W,F)\]
+is zero. Nevertheless, some \(a\in H^1(T,f^*L)\) and
+\(b\in H^1(B,\mathcal O_B)\) satisfy
+\[\operatorname{tr}_{f,L}(a\smile g^*b)\ne0.\]
+Such an \(a\) has nonzero image in
+\(H^1(W,F\otimes(\nu_*\mathcal O_T/\mathcal O_W))\).
+\end{proposition}
+
+\begin{proof}
+Let \(C\) and \(B\) both be the Fermat curve
+\(X^5+Y^5+Z^5=0\), of genus six. Fix a primitive fifth root
+\(\zeta\) and let \(G=(\mathbb Z/5)^2\) act on \(C\) by
+\[(a,b)(X:Y:Z)=(\zeta^aX:\zeta^bY:Z).\]
+On \(B\) use instead the action with exponent matrix
+\[M=\begin{pmatrix}1&3\\2&4\end{pmatrix},\qquad
+ (a,b)(U:V:W)=(\zeta^{a+3b}U:\zeta^{2a+4b}V:W).\]
+The nontrivial stabilizers on \(C\) are the three lines
+\(\langle(1,0)\rangle\), \(\langle(0,1)\rangle\),
+\(\langle(1,1)\rangle\). On \(B\) they are
+\(\langle(1,2)\rangle\), \(\langle(1,3)\rangle\),
+\(\langle(1,4)\rangle\). For example, on \(U=0\) the condition is
+\(2a+4b=0\), giving the first of these latter lines;
+on \(V=0\) it is \(a+3b=0\), and on \(W=0\) it is \(a+b=0\).
+The two lists are disjoint. Thus the diagonal action on
+\(T=C\times B\) is free. Its quotient \(E=T/G\) is smooth projective,
+and \(f:T\to E\) is finite étale of degree \(25\).
+This is the classical Beauville-surface construction; see
+Galkin and Shinder, \emph{Exceptional collections of line bundles on
+the Beauville surface}, MPIM~12-60, Section~2.2 and the opening of
+Section~2.3, printed pp.~3--5 (arXiv:1210.3339v2, labels
+\texttt{StabC} and \texttt{StabCp}). Their second matrix is \(2M\),
+which gives the same stabilizer lines.
+The above inertia calculation proves directly the freeness used here.
+
+The canonical bundle satisfies
+\(f^*\omega_E=\omega_T=\omega_C\boxtimes\omega_B\).
+The latter is ample, so \(L=\omega_E\) is ample by finite descent.
+The quotient \(b:B\to B/G=\mathbb P^1\) has degree \(25\), with
+three branch values, inertia order five at each, and five points over
+each branch value. The invariant coordinate can be taken to be
+\(U^5/W^5\); the branch values are \(0,-1,\infty\).
+Projection to \(B/G\) gives a flat projective morphism
+\(\pi:E\to\mathbb P^1\). Its generic geometric fibre is \(C\).
+At a branch value with inertia group \(H\) its fibre is
+\(5(C/H)\), and \(C/H\) is a smooth genus-two curve, because \(H\)
+acts freely on \(C\). These descriptions follow by taking the tame
+quotient of \(C\times\operatorname{Spec}k[[t]]\) with the inertia
+action \(t\mapsto\zeta t\) and base coordinate \(u=t^5\).
+In particular, the scheme-theoretic fibre has \(H^0= k\):
+\[H^0\bigl((C\times\operatorname{Spec}k[t]/t^5)/H,
+             \mathcal O\bigr)
+       =(k[t]/t^5)^H=k.\]
+The ordinary fibres also have \(H^0=k\). Hence
+\(\pi_*\mathcal O_E=\mathcal O_{\mathbb P^1}\), and
+\(R^1\pi_*\mathcal O_E\) is locally free with base change.
+Flatness also follows directly from the regular surface over the
+regular curve and the fact that all fibres have dimension one.
+
+Put \(W=E\times_{\mathbb P^1}B\). It is the pullback of the diagonal
+of \(\mathbb P^1\times\mathbb P^1\), hence an effective Cartier
+divisor in \(E\times B\). The map \(W\to E\) is finite flat of
+degree \(25\). The generic geometric fibre of \(\pi\) is integral,
+so \(k(E)/k(\mathbb P^1)\) is regular and is linearly disjoint from
+the finite extension \(k(B)/k(\mathbb P^1)\). Thus \(W\) is generically
+integral. Finite flatness over integral \(E\) makes its coordinate
+algebras torsion free, so generically reducedness and irreducibility
+imply that \(W\) is integral.
+
+The map \(\nu=(f,\operatorname{pr}_B):T\to W\) is finite, since
+both schemes are finite over \(E\). Over an unramified point of \(B\)
+the stabilizer is trivial, and the \(G\)-orbit description gives exactly
+one point of \(T\) over a general point of \(W\). Thus \(\nu\) is
+birational, and the normality of \(T\) makes it the normalization.
+If \(b_0\in B\) has inertia group \(H\), the fibre curve
+\(C\times\{b_0\}\) maps by the degree-five étale quotient
+\(C\to C/H\) to the reduced fibre of \(W\). In particular \(\nu\) is
+not an isomorphism. The nonnormal locus has a curve over each of
+the fifteen ramification points of \(B\). After an étale localization
+at a generic point of one such curve, the transversal equation is
+\(s^5-t^5=0\), and normalization separates its five branches.
+
+The flat Gorenstein curve morphism \(\pi\) has relative dualizing
+bundle \(\omega_{E/\mathbb P^1}\). Relative Serre duality, with the
+locally free base-change groups verified above, gives
+\[R^1\pi_*L
+ =R^1\pi_*\omega_{E/\mathbb P^1}\otimes\omega_{\mathbb P^1}
+ =\omega_{\mathbb P^1}.\]
+There is also a direct calculation avoiding any question about torsion
+in duality. Exact \(G\)-invariants and the étale cover give
+\(R^1\pi_*\omega_E=(b_*\omega_B)^G\), because
+\(H^1(C,\omega_C)=k\) has trivial \(G\)-action. Invariant differentials
+on the tame quotient curve are precisely differentials on the quotient:
+locally \(t^{e-1}h(t^e)\,dt=e^{-1}h(u)\,du\). This gives the same formula.
+
+Flat base change along \(b\) now gives
+\[R^1q_*F=b^*\omega_{\mathbb P^1}.\]
+This line bundle has negative degree, so its \(H^0\) is zero.
+The Leray sequence therefore identifies \(H^1(W,F)\) with
+\(H^1(B,q_*F)\). Multiplication by a class of \(H^1(B,\mathcal O_B)\)
+then factors through cohomological degree two on the curve \(B\),
+which is zero. Equivalently, the product has Leray filtration two,
+whose corresponding subgroup of \(H^2(W,F)\) vanishes. This proves
+the first assertion without a smoothness assumption on \(W\).
+
+Choose \(0\ne b\in H^1(B,\mathcal O_B)\). Its pullback to
+\(T=C\times B\) is nonzero. Serre duality on \(T\) gives
+\(a\in H^1(T,\omega_T)=H^1(T,f^*L)\) with
+\(\operatorname{Tr}_T(a\smile g^*b)\ne0\). Since \(f\) is étale,
+canonical pullback of the section \(1\) of
+\(\omega_E\otimes L^{-1}=\mathcal O_E\) is the section \(1\) of
+\(\omega_T\otimes f^*L^{-1}=\mathcal O_T\). The definition of
+Serre-dual trace consequently gives
+\[\left\langle\operatorname{tr}_{f,L}(a\smile g^*b),1\right\rangle
+        =\operatorname{Tr}_T(a\smile g^*b)\ne0.\]
+If \(a\) came from \(H^1(W,F)\), its cup product would be zero by the
+first assertion and pullback compatibility. Thus it does not come
+from that group. Finally tensor the normalization sequence by \(F\):
+\[0\to F\to\nu_*f^*L\to
+       F\otimes(\nu_*\mathcal O_T/\mathcal O_W)\to0.\]
+Finite pushforward is exact, so its cohomology sequence proves the
+claimed nonzero image in the conductor quotient cohomology.
+\end{proof}
+
+\noindent\textit{Source.} From ``Grothendieck’s local Lefschetz conjectures for algebraic cycles''. Check in the integration: targeted proof check.
 
 \section{What was learned}
 \label{section-learned}
 
 \noindent
-The dual formulation often gives a smaller geometric map to calculate. In Proposition~\ref{proposition-prop-semireg-dual-gate} the conormal maps and the pairing identify what must be tested for Bloch semiregularity (``Degrees, theta norms, and semiregularity in the 032 construction'', S-02). One has to check the degrees, twists and duals before inferring injectivity from a surjective map. This is the duality calculation subsequently used in the derived category of an abelian variety.
+Both comparisons end with a support calculation. The finite-boundary calculation additionally retains the completed local terms, and these control the difference between eventual surjectivity and bijectivity.
 
 \noindent
-The chapter follows the Stacks project, Grothendieck (1957–1962), ``Degrees, theta norms, and semiregularity in the 032 construction''.
+The chapter follows the Stacks project, Grothendieck (1957–1962), Grothendieck (from 1964, undated folio).
 
 \bibliography{duality-additions}
 \bibliographystyle{amsalpha}

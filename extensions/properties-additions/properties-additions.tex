@@ -1,8 +1,8 @@
 % AI-written extension chapter of the AI-integrated Stacks edition, assembled by script
-% (stacks_format_library/extensions_cut/integrate_cut.py, main 84594201, Claude Opus 5.5 at effort max, 5 December 2026)
-% from the integration pass INTEGRATE_STACKS_ALGEBRAIC_GEOMETRY of GPT-6 Astra (OpenAI), ChatGPT Pro mode, over all the
-% additions of this edition (4-5 December 2026). Original text and proofs: CC0-1.0. The Stacks project's own text is
-% neither modified nor copied here. Provenance, literature and checks: RECORDS.jsonl beside this file.
+% (stacks_format_library/extensions_cut/integrate_cut_all.py, Claude Opus 5.5 at effort max, 7 December 2026)
+% from the integration INTEGRATE_STACKS_ALGEBRAIC_GEOMETRY_ALL of GPT-6 Astra (OpenAI), ChatGPT Pro mode
+% (5-7 December 2026). Original text and proofs: CC0-1.0. The Stacks project's own text is neither modified nor
+% copied here. Provenance, literature and checks: RECORDS.jsonl beside this file.
 
 \input{preamble}
 
@@ -21,13 +21,10 @@
 \label{section-introduction}
 
 \noindent
-This chapter is a suggested addition beside Chapter~\ref{properties-section-phantom}. It holds 3 results of this project's AI research runs. An integration pass by GPT-6 Astra (OpenAI), ChatGPT Pro mode, read all the additions of this edition on 4--5 December 2026: it merged repeats, placed each result beside the section of the Stacks project it extends, wrote its statement in the Stacks project's conventions, credited each result that the literature states to the earliest work it found, at the place, and completed proofs that had gaps. After each result: where it is from, its relation to the Stacks project, and the check the pass made. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
+This chapter is a suggested addition beside Chapter~\ref{properties-section-phantom}. It holds 9 results of this project's AI research runs. An integration by GPT-6 Astra (OpenAI), ChatGPT Pro mode, read all of this project's algebraic geometry on 5--7 December 2026: the results library, the index of results, the Grothendieck-series and tome runs and this edition's additions. It merged repeats, placed each result beside the section of the Stacks project it extends, wrote its statement in the Stacks project's conventions, credited each result that the literature states to the earliest work it found, at the place, and completed proofs that had gaps; the gaps it could not close are marked as open points. After each result: where it is from, its relation to the Stacks project, and the check the integration made. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
 
 \noindent
-Cote 58 asks when connectedness survives the removal of a low-dimensional closed set. For a connected scheme with locally finite irreducible components, Proposition~\ref{proposition-h0a2-1-44} deduces connectedness in dimension at least h from the punctured spectra at closed points. The sharper Proposition~\ref{proposition-h0a2-1-45} needs only ordinary connectedness at the generic points of the small intersections of pairs of components. These sharpen the statement and the marginal variant of ``Notes on connectedness and fibre dimensions, cote 58'', folio 20, Lemma 4, using the component chains of Grothendieck (1962 (published 1968)), Exposé III, Lemma 3.8.
-
-\noindent
-For sheaves the corresponding local-to-global test is localization of sections. A quasi-coherent sheaf on a quasi-compact open of an affine scheme is the restriction of the module of its global sections, with an exact test on principal opens (Lemma~\ref{properties-lemma-characterize-quasi-coherent-quasi-affine}, Grothendieck and Dieudonné (1960), I, Theorem 1.4.1). In the projective setting Lemma~\ref{lemma-lemma-ae2bf599} shows that a positive-degree homogeneous polynomial representation carries an ample rank-two bundle to an ample bundle in characteristic p (``C44\_POS: primitive signs, special axes, and the 1964 programme'', A31p).
+For a quasi-compact open U in an affine scheme, a quasi-coherent sheaf is determined by its module of global sections together with localization on the principal opens contained in U. Choose finitely many principal opens covering U. Sections are the equalizer of the maps to their pairwise intersections. Localization is exact and commutes with these finite products. It therefore identifies the localization of the section module with sections on each smaller principal open, giving the comparison with the associated sheaf.
 
 \section{Dimension}
 \label{section-beside-04ms}
@@ -44,7 +41,7 @@ Let \(X\) be a connected scheme with a locally finite family of irreducible comp
 Suppose a closed \(Z\) of dimension \(<h\) has a disconnected complement, with separation \(X\setminus Z=U\amalg V\) into nonempty open parts. Each irreducible component meeting this complement has its entire nonempty open trace in one part. Assign such a component to that part; assign components lying entirely in \(Z\) to either part. Let \(A,B\) be the unions of the components assigned to the two groups. Each is closed by local finiteness, both are nonempty, and \(A\cup B=X\). The nonempty intersection \(W=A\cap B\) lies in \(Z\). No generic point of any component of \(X\) lies in \(W\), since a component whose generic point lies in another irreducible component must be that component. At each \(x\in W\), both local branches therefore have points outside \(W\): choose the generic points of components of the two groups containing \(x\). These give distinct proper generalizations of \(x\) in \(\operatorname{Spec}\mathcal O_{X,x}\). The finite-dimensional nonempty closed subset \(W\) has a closed point \(x\): start at any point and take successive strict specializations; a chain of length greater than \(\dim W\) is impossible. Such an \(x\) is closed in \(X\). In the punctured local spectrum remove the inverse image of \(W\) there. It is closed and has dimension at most \(\dim W<h\), because the local spectrum identifies with the generalizations of \(x\) and preserves strict specialization chains. The surviving traces of \(A\) and \(B\) are disjoint, relatively closed, nonempty by the two generic points, and cover the complement. This contradicts the local assumption. For \(h=0\) the conclusion is the initial connectedness. See Grothendieck, Montpellier cote 58, PDF leaf 021, Lemme 4, for the Noetherian case under the component-dimension bound; the partition of components inside \(Z\) removes that bound.
 \end{proof}
 
-\noindent\textit{Source.} Sharpens a result of ``Notes on connectedness and fibre dimensions, cote 58'', Cote 58, PDF leaf 021 (manuscript and digital footer 20), the main statement of Lemme 4 and its proof. Check in the integration pass: independent re-proof.
+\noindent\textit{Source.} Sharpens a result of Alexander Grothendieck, \emph{Notes on connectedness and fibre dimensions, cote 58} (undated, catalogue from 1964), Cote 58, PDF leaf 021 (manuscript and digital footer 20), the main statement of Lemme 4 and its proof. Check in the integration: independent re-proof.
 
 \begin{proposition}[A sharper punctured-local connectedness criterion]
 \label{proposition-h0a2-1-45}
@@ -55,7 +52,17 @@ Let \(X\) be a connected scheme with a locally finite family of irreducible comp
 Suppose a closed \(Z\) of dimension \(<h\) has a disconnected complement, with separation \(X\setminus Z=U\amalg V\) into nonempty open parts. Each irreducible component meeting this complement has its entire nonempty open trace in one part. Assign such a component to that part; assign components lying entirely in \(Z\) to either part. Let \(A,B\) be the unions of the components assigned to the two groups. Each is closed by local finiteness, both are nonempty, and \(A\cup B=X\). The nonempty intersection \(W=A\cap B\) lies in \(Z\). No generic point of any component of \(X\) lies in \(W\), since a component whose generic point lies in another irreducible component must be that component. At each \(x\in W\), both local branches therefore have points outside \(W\): choose the generic points of components of the two groups containing \(x\). These give distinct proper generalizations of \(x\) in \(\operatorname{Spec}\mathcal O_{X,x}\). Choose \(x\) to be a generic point of an irreducible component of \(W\), using sobriety of schemes. Then \(\dim\overline{\{x\}}<h\). The point belongs to an intersection of one component from each group. This intersection lies in \(W\), so \(x\) is also a generic point of one of its irreducible components: any generalization in the pairwise intersection would be a generalization in \(W\), where \(x\) is minimal. Thus the local test applies. In the local spectrum the inverse image of \(W\) consists precisely of the closed point \(x\). The two branches from the partition separate the punctured local spectrum, a contradiction. When \(h=0\) the conclusion is the assumed connectedness. Grothendieck gave the all-small-closures test in the margin of Montpellier cote 58, PDF leaf 021; its use also appears in SGA 2 XIII, proof of Corollary 2.2.
 \end{proof}
 
-\noindent\textit{Source.} Sharpens a result of ``Notes on connectedness and fibre dimensions, cote 58'', Cote 58, PDF leaf 021 (manuscript and digital footer 20), left marginal strengthening of Lemme 4. Check in the integration pass: independent re-proof.
+\noindent\textit{Source.} Sharpens a result of Alexander Grothendieck, \emph{Notes on connectedness and fibre dimensions, cote 58} (undated, catalogue from 1964), Cote 58, PDF leaf 021 (manuscript and digital footer 20), left marginal strengthening of Lemme 4. Check in the integration: independent re-proof.
+
+\begin{remark}[An integral projective surface with reducible geometric fibre over its ground field]
+\label{remark-hexagon-series-i-elements-f101}
+The integral \ensuremath{\mathbf{R}}-scheme \ensuremath{\mathbf{P}}\ensuremath{^{2}}\_\ensuremath{\mathbf{C}} is not geometrically irreducible over \ensuremath{\mathbf{R}}; the finite étale projection \ensuremath{\mathbf{P}}\ensuremath{^{2}}\_\ensuremath{\mathbf{C}}\ensuremath{\to}\ensuremath{\mathbf{P}}\ensuremath{^{2}}\_\ensuremath{\mathbf{R}} exhibits the constant-field obstruction.
+\end{remark}
+
+\noindent
+\textit{Argument.} After scalar extension to \ensuremath{\mathbf{C}}, the algebra \ensuremath{\mathbf{C}}\ensuremath{\otimes}\_\ensuremath{\mathbf{R}}\ensuremath{\mathbf{C}} is \ensuremath{\mathbf{C}}\ensuremath{\times}\ensuremath{\mathbf{C}}. Hence the base change of \ensuremath{\mathbf{P}}\ensuremath{^{2}}\_\ensuremath{\mathbf{C}} consists of two disjoint projective planes. Before base change it is integral. Statements requiring a single geometric component therefore need the geometric irreducibility condition over a nonclosed ground field.
+
+\noindent\textit{Source.} From ``Through the Trenches of the Elements''. Check in the integration: independent re-proof.
 
 \section{Ample invertible sheaves}
 \label{section-beside-01pr}
@@ -77,8 +84,7 @@ There is no semisimplicity assumption on \(R\).
 \begin{proof}
 A simple constituent of a homogeneous polynomial representation of
 degree \(d\) has highest weight \((a,b)\) with
-\[a\geq b\geq0,\qquad a+b=d.
-\qquad(\text{A31p.1})\]
+\[a\geq b\geq0,\qquad a+b=d.\]
 Restriction to the diagonal matrix monoid has weights with
 nonnegative exponents and total degree \(d\); a highest weight is one
 of these weights. Highest-weight classification gives the indicated
@@ -86,33 +92,31 @@ simple constituents. Write
 \[a-b=\sum_{i\geq0}m_i p^i,\qquad 0\leq m_i<p.\]
 The corresponding simple module is
 \[(\det)^b\otimes
-           \bigotimes_{i\geq0}(\operatorname{Sym}^{m_i} k^2)^{[i]},
-\qquad(\text{A31p.2})\]
+           \bigotimes_{i\geq0}(\operatorname{Sym}^{m_i} k^2)^{[i]},\]
 where \([i]\) means that the matrix entries in the action are raised
 to their \(p^i\)-th powers.
 
 The rank-two formula has a direct proof.
 For \(m=\sum m_i p^i\), multiplication embeds the tensor product in
-(A31p.2), without its determinant factor, into
+\((\det)^b\otimes \bigotimes_{i\geq0}(\operatorname{Sym}^{m_i} k^2)^{[i]}\), without its determinant factor, into
 \(\operatorname{Sym}^m k^2\) as the span of
 \[x^{m-j}y^j,\qquad
-       j=\sum j_i p^i,\quad 0\leq j_i\leq m_i.
-\qquad(\text{A31p.3})\]
+       j=\sum j_i p^i,\quad 0\leq j_i\leq m_i.\]
 The digit monomials are distinct, so the map is injective.
 It is equivariant by the characteristic-\(p\) binomial formula.
 The only vectors fixed by all substitutions \(y\mapsto y+tx\) in
 \(\operatorname{Sym}^m k^2\) are the multiples of \(x^m\):
 on \(x\ne0\) a fixed vector gives a polynomial in \(y/x\) invariant
 under every translation, hence a constant.
-Every nonzero subrepresentation of (A31p.3) has a nonzero fixed
+Every nonzero subrepresentation of \(x^{m-j}y^j,\qquad j=\sum j_i p^i,\quad 0\leq j_i\leq m_i\) has a nonzero fixed
 vector for this unipotent group, and therefore contains \(x^m\).
-The opposite-unipotent orbit of \(x^m\) spans (A31p.3).
+The opposite-unipotent orbit of \(x^m\) spans \(x^{m-j}y^j,\qquad j=\sum j_i p^i,\quad 0\leq j_i\leq m_i\).
 Indeed
 \((1+T)^m=\prod_i(1+T^{p^i})^{m_i}\) shows that its nonzero
-coefficients are exactly the digit monomials in (A31p.3).
+coefficients are exactly the digit monomials in \(x^{m-j}y^j,\qquad j=\sum j_i p^i,\quad 0\leq j_i\leq m_i\).
 Evaluation at sufficiently many distinct \(t\in k\) extracts every
-coefficient. Thus (A31p.3) is simple, of highest weight \((m,0)\).
-Highest-weight uniqueness proves (A31p.2).
+coefficient. Thus \(x^{m-j}y^j,\qquad j=\sum j_i p^i,\quad 0\leq j_i\leq m_i\) is simple, of highest weight \((m,0)\).
+Highest-weight uniqueness proves \((\det)^b\otimes \bigotimes_{i\geq0}(\operatorname{Sym}^{m_i} k^2)^{[i]}\).
 
 For bundles, the factor with digit \(m_i\) is
 \(\operatorname{Sym}^{m_i}(F_Y^{i*}P)\), with the corresponding
@@ -123,7 +127,7 @@ powers, and tensor products of ample bundles on projective
 varieties are ample in arbitrary characteristic.
 The latter is Barton's published positive-characteristic theorem.
 At least one of \(b,m_0,m_1,\ldots\) is positive because \(d>0\).
-Consequently each simple constituent in (A31p.2) gives an ample
+Consequently each simple constituent in \((\det)^b\otimes \bigotimes_{i\geq0}(\operatorname{Sym}^{m_i} k^2)^{[i]}\) gives an ample
 bundle. A composition series of \(R\) gives an exact filtration
 by these bundles. Extensions of ample bundles on a projective
 variety are ample, so \(R(P)\) is ample.
@@ -132,18 +136,142 @@ Divided powers will be used only as polynomial representations.
 No identification of \(\Gamma^dP\) with \(\operatorname{Sym}^dP\) is
 made, and no claim that every polynomial representation is a
 quotient of a tensor power is needed. For the highest-weight classification and its Frobenius factorization see Riche, Chapter 1, Theorems 1.16 and 2.12. The tensor and extension steps are Lazarsfeld, Theorem 6.1.15, Corollary 6.1.16 and Remark 6.1.17, the last referring to Barton for positive characteristic.
+
+For each restricted digit the unipotent orbit of the highest-weight monomial spans the digit monomials by the binomial product, while a unipotent-fixed vector is a multiple of the highest-weight monomial. This proves the rank-two simple-module description directly and avoids any identification between symmetric and divided powers.
 \end{proof}
 
-\noindent\textit{Source.} From ``C44\_POS: primitive signs, special axes, and the 1964 programme'', A31p, Lemma “Positive polynomial representations in rank two”, equations (A31p.1)–(A31p.3). Check in the integration pass: used and rechecked in this run.
+\noindent\textit{Source.} From ``C44\_POS: primitive signs, special axes, and the 1964 programme'', A31p, Lemma “Positive polynomial representations in rank two”, equations (A31p.1)–(A31p.3). Check in the integration: targeted proof check.
+
+\begin{proposition}[Integral ordinary-jet interpolation]
+\label{proposition-alp-machine-j6}
+Here \(J\) is the source polarized CM abelian threefold, \(R\) its unramified integral coefficient ring at 11, \(L\) its ample polarization line, \(X=J^N\), \(\mathcal L\) the product line, and \(I_0\) the ideal of the identity section; \(v_{11}(11)=1\).
+
+For every integer D\ensuremath{\geq}0 and every M\ensuremath{\geq}3D+2, restriction is surjective: \[H^0(J,L^M)\longrightarrow
+ H^0\!\left(J,\ L^M\otimes\mathcal O_J/I_0^{D+1}\right).
+ \qquad(\text{1})\] The analogous assertion holds on X=J\^{}N with its product line, with the same bound M\ensuremath{\geq}3D+2, independent of N.
+
+\textbf{Known geometric input.} On an abelian variety over a field, the third power of an ample line is very ample. Milne, \emph{Abelian Varieties}, I, \S{}6, ``Ample divisors,'' printed p.~30 {[}lit:MilneAVNotes2008{]}, states this in the chapter's arbitrary-characteristic setting. The higher-cohomology vanishing and integral H\ensuremath{^{0}} base change used below are the classical input already read and applied in DP59 \S{}5, equations (TS11); its primary locator is Mumford (1966), \S{}1(II), printed p.~289. No characteristic-zero vanishing theorem is substituted for the special-fibre assertion.
+\end{proposition}
+
+\begin{proof}
+\textbf{Proof.} The special-fibre line L\ensuremath{^{3}} is very ample. Choose a section \(\bar h_0\) nonzero at zero, and sections \(\bar h_1,\bar h_2,\bar h_3\) vanishing there whose ratios \(\bar h_i/\bar h_0\) have linearly independent differentials. These choices exist because a very ample system has a surjective evaluation map and separates tangent vectors. They can be made over the residue field: these are surjective maps of finite-dimensional vector spaces, and an invertible minor can be chosen over that field.
+
+Integral H\ensuremath{^{0}} base change lifts these sections to sections h\_i of L\ensuremath{^{3}} over R. Normalize h\ensuremath{_{0}}(0)=1 in a rigidified fibre. Subtract h\_i(0)h\ensuremath{_{0}} from h\_i for i\textgreater0. The ratios \[t_i=h_i/h_0,\qquad 1\le i\le3,\] are integral formal parameters at zero because their cotangent determinant is a unit. Integral linear combinations make their first differentials any specified integral basis, including the dual of the actual CM tangent basis. Only unit inverses are used.
+
+For each integer m\ensuremath{\geq}2 there is a section of L\^{}m whose value at zero is a unit. Here is the required special-fibre fact. The square L\ensuremath{^{2}} is generated at every geometric point: choose a translate of a nonzero divisor of L so that neither it nor its opposite translate contains that point; the theorem of the square identifies their product line with L\ensuremath{^{2}}. The forbidden translation sets are two proper closed subsets. Their complement is nonempty over an algebraic closure. Evaluation surjectivity then descends to the residue field. L\ensuremath{^{3}} is generated because it is very ample. Every m\ensuremath{\geq}2 is a sum of copies of 2 and 3, so products give the assertion for all m. Integral H\ensuremath{^{0}} base change lifts a section nonzero at zero to one with unit value over R.
+
+Take m=M\ensuremath{-}3D\ensuremath{\geq}2 and such a section \ensuremath{\eta}\_m of L\^{}m. The section \ensuremath{\eta}\_mh\ensuremath{_{0}}\^{}D trivializes L\^{}M along the D-th infinitesimal neighbourhood of zero. An arbitrary target jet in this frame is \[Q(t)=\sum_{|\beta|\le D}q_\beta t^\beta,\qquad q_\beta\in R.\] The global section \[\eta_m\sum_{|\beta|\le D}
+       q_\beta h_0^{D-|\beta|}
+                h_1^{\beta_1}h_2^{\beta_2}h_3^{\beta_3}
+ \qquad(\text{2})\] has exactly this jet. This proves (1).
+
+For the product, tensor the single-factor restriction maps through order D. A monomial of total degree at most D in all 3N parameters has degree at most D in each three-variable block. Products of the single-factor interpolating sections therefore span every such monomial. After multiplication by the product local frame unit, they span arbitrary total D-jets. The image is contained in H\ensuremath{^{0}}(X,\ensuremath{\mathcal{L}}\^{}M) by the usual product-section map. This proves the product assertion without a dimension-dependent change of M. \ensuremath{\square}
+
+This is the numerical specialization r=3, b=2 of the integral homogenization in accepted DP56(a), not a new claim that an arbitrary ample line on an arbitrary proper variety has that threshold.
+
+Over the residue field choose sections of L\ensuremath{^{3}} defining independent cotangent directions, lift by base change and use generation by L\ensuremath{^{2}} and L\ensuremath{^{3}} to supply the leftover exponent \ensuremath{\geq}2. Multiplication in each factor interpolates every monomial of total degree \ensuremath{\leq}D without changing the threshold as N grows.
+\end{proof}
+
+\noindent\textit{Source.} From ``Mixed CM theta sections, integral jets, and arithmetic lift bounds''. Check in the integration: targeted proof check.
+
+\begin{lemma}[Allowed half-orbit jet surjectivity]
+\label{lemma-alp-machine-j8}
+Here \(J\) is the source polarized CM abelian threefold, \(R\) its unramified integral coefficient ring at 11, \(L\) its ample polarization line, \(X=J^N\), \(\mathcal L\) the product line, and \(I_0\) the ideal of the identity section; \(v_{11}(11)=1\). For a homogeneous differential polynomial \(P=\sum_{|\beta|=D}c_\beta Z^\beta\), the normalized evaluated functional is \(\ell_{P,M}(S)=M^{-D}P(\partial_u)F_S(0)\); \(F_S\) is the source reduced germ, and \(\mathcal W_{M,N}\) is the permitted half-orbit section lattice with integral basis \(\mathcal S_{\mathbf t^{\prime}}\), at \(M=29^e\).
+
+For M=29\^{}e\ensuremath{\geq}3D+2, \[\mathcal W_{M,N}\longrightarrow
+ H^0\!\left(X,\mathcal L^{M^2}
+                    \otimes\mathcal O_X/I_0^{D+1}\right)
+ \quad\text{is surjective over }R.
+ \qquad(\text{1})\]
+\end{lemma}
+
+\begin{proof}
+\textbf{Proof.} The étale isogeny {{[}}\ensuremath{\alpha}{{]}} has degree prime to 11, hence induces an integral formal isomorphism at zero. The rigidified equality {{[}}\ensuremath{\alpha}{{]}}*\ensuremath{\mathcal{L}}\^{}M\ensuremath{\simeq}\ensuremath{\mathcal{L}}\^{}\{M\ensuremath{^{2}}\} is part of the DP59 biextension construction. Its comparison in integral local frames is multiplication by an integral unit. Pulling (``Integral ordinary-jet interpolation'' {[}E:ALP\_MACHINE:J6{]}) back along this formal isomorphism proves (1). The tensor orbit basis in (J4) is the carried DP59 basis on each factor, so the surjection is from exactly the permitted lattice. \ensuremath{\square}
+
+One explicit choice is \[e(D)=\max\!\left(1,\left\lceil\log_{29}(3D+2)\right\rceil\right),
+ \qquad M(D)=29^{e(D)},
+ \qquad
+ 3D+2\le M(D)<29(3D+2).
+ \qquad(\text{2})\] In particular \ensuremath{\kappa}=M\ensuremath{^{2}}\textless29\ensuremath{^{2}}(3D+2)\ensuremath{^{2}}. The threshold is for \textbf{ordinary algebraic jets modulo I\ensuremath{_{0}}\^{}\{D+1\}}, not for divided powers or derivative values normalized to one.
+
+A prime-to-11 isogeny induces an isomorphism of completed local rings. Rigidified pullback identifies the section power with M\ensuremath{^{2}} and the permitted half-orbit is the transported basis. The least permitted positive power satisfies 3D+2\ensuremath{\leq}M\textless29(3D+2), including D=0.
+\end{proof}
+
+\noindent\textit{Source.} From ``Mixed CM theta sections, integral jets, and arithmetic lift bounds''. Check in the integration: targeted proof check.
+
+\section{Noetherian schemes}
+\label{section-beside-01ou}
+
+\noindent
+This section stands beside Section~\ref{properties-section-noetherian} of the Stacks project.
+
+\begin{lemma}[A Frobenius obstruction in nonfield global sections]
+\label{lemma-vol-iii-c-picard-papers-lemma-p12-global-function}
+Let S be a connected reduced locally noetherian scheme over a field of characteristic p\textgreater0. If A=\ensuremath{\Gamma}(S,O) is not a field, it contains a nonzero nonunit t with t\ensuremath{^{p+1}}\ensuremath{\notin}A\ensuremath{^{p}}.
+\end{lemma}
+
+\begin{proof}
+Choose a nonzero nonunit f; its nonvanishing open is nonempty by reducedness and is proper since f is not invertible. It cannot be closed by connectedness. At a point s of its boundary choose a noetherian affine open. Some irreducible component meeting the nonvanishing open has generic point \ensuremath{\eta} specializing to s, since there are finitely many components there. Stacks, Tag 054F, gives a trait realizing \ensuremath{\eta}\ensuremath{\to}s with fraction field \ensuremath{\kappa}(\ensuremath{\eta}). Hence f has strictly positive, finite order N on the trait. Starting with f, whenever a global pth root h of the current (p+1)st power exists, continue with h. The jth element has order N(p+1)\ensuremath{^{j}}/p\ensuremath{^{j}}. Each is a nonzero nonunit, and each order is an integer. Since p and p+1 are coprime the sequence must stop by j=v\ensuremath{_{p}}(N). Its last element works.
+\end{proof}
+
+\noindent\textit{Source.} From ``Grothendieck’s finite-torsor questions and Nori’s fundamental group scheme''. Check in the integration: independent re-proof.
+
+\section{Locally projective modules}
+\label{section-beside-05jn}
+
+\noindent
+This section stands beside Section~\ref{properties-section-locally-projective} of the Stacks project.
+
+\begin{lemma}[Projectivity on a principal cover]
+\label{lemma-vol-iii-d-schemes-24-projectivity-cover}
+Let \(A\) be a commutative ring with identity, let \(f_1,\ldots,f_r\in A\) generate the unit ideal, and write \(A_f=A[f^{-1}]\) and \(M_f=M\otimes_AA_f\).
+
+Let \((f_1,\ldots,f_r)=A\). An arbitrary \(A\)-module \(M\) is
+projective if every \(M_{f_i}\) is projective over \(A_{f_i}\).
+\end{lemma}
+
+\begin{proof}
+The finite product \(S=\prod_iA_{f_i}\) is faithfully flat over
+\(A\). Flatness follows from flatness of localization and
+finiteness of the product. Faithfulness follows because a
+module whose localizations at all the \(f_i\) vanish is zero,
+by the elementwise power argument of
+Numerator bound. A module over the finite
+product \(S\) is projective exactly when each of its components
+is projective. Apply
+Perry's projectivity descent.
+
+For finitely many principal opens covering Spec A the finite product of the localizations is faithfully flat. Multiplication by the product idempotents identifies modules and retractions componentwise. The extended module is therefore projective without cardinality assumptions, so Perry's theorem descends it.
+\end{proof}
+
+\noindent\textit{Source.} Stated in Alexander Grothendieck, \emph{Working notes preserved in the Fonds Grothendieck, Montpellier} (undated working manuscripts), Cote 37, scan 94, the finite principal-cover form of the projectivity assertion, proved by Perry, Theorem 9.6, via the covering product. From ``Finite presentation and projectivity in adic systems, after Grothendieck''. It is a special case of \ref{properties-lemma-locally-projective} of the Stacks project. Check in the integration: targeted proof check.
+
+\section{Constructible sets}
+\label{section-beside-054b}
+
+\noindent
+This section stands beside Section~\ref{properties-section-constructible} of the Stacks project.
+
+\begin{lemma}[Uniform torsion modulo a finite nilpotent ideal]
+\label{lemma-vol-i-a-tower-papers-lem-pp-torsion-compact}
+Let \(S\) be qc, let \(G\to S\) be a separated group scheme and locally of finite type, and let \(h\in G(S)\) have finite order at every geometric point. Then some \(h^q\) is the identity modulo a finite-type nilpotent ideal sheaf \(J\subset\mathcal O_S\). In particular, \(J^r=0\) for some finite \(r\).
+\end{lemma}
+
+\begin{proof}
+On an affine open \(\operatorname{Spec} A\), let \(E_n\) be the equalizer of \(h^n\) and \(e\). Its ideal is finitely generated. Its underlying closed subset is constructible, since its complement is a finite union of principal opens. The sets \(|E_n|\) cover \(\operatorname{Spec} A\). The constructible topology is compact The Stacks Project (Tags 054B and 0901), so finitely many suffice. A common multiple of their indices gives a power equal to the identity at every geometric point. A finite affine cover of \(S\) gives one common \(q\) globally.
+The equality ideal \(J\) for \(h^q=e\) is of finite type and is contained in the nilradical. On an affine open, a finite list of nilpotent generators generates a nilpotent ideal: if the generators have respective exponents \(r_i\), every monomial of total degree greater than \(\sum(r_i-1)\) vanishes. A finite cover gives one global exponent \(r\). By construction \(h^q\) is the identity on the closed subscheme defined by \(J\).
+\end{proof}
+
+\noindent\textit{Source.} From ``Positive powers and additive parameters over general bases, first edition''. Check in the integration: targeted proof check.
 
 \section{What was learned}
 \label{section-learned}
 
 \noindent
-A hypothetical separation of the complement partitions the surviving components. Local finiteness makes the unions closed, and an intersection spanning that partition gives a punctured local spectrum witnessing the failure. The argument has no need for a global minimum component dimension or global Noetherianity. In the ampleness proof a composition series and stability of ampleness under extensions handle representations that are not semisimple. The distinction matters already for polynomial representations in positive characteristic.
+Some connectedness questions can likewise be checked locally, but the finiteness condition has a different role. For a connected scheme with locally finite irreducible components, partition the components according to the two sides of a hypothetical separation after a closed subset is removed. Local finiteness makes unions of the assigned closed components closed. An intersection point then detects the separation in a punctured local spectrum. This argument transfers a specified lower bound for the dimension of connectedness from the local test to the whole scheme.
 
 \noindent
-The chapter follows the Stacks project, ``Notes on connectedness and fibre dimensions, cote 58'', Grothendieck (1962 (published 1968)), Grothendieck and Dieudonné (1960), ``C44\_POS: primitive signs, special axes, and the 1964 programme''.
+The chapter follows the Stacks project, Grothendieck (undated, catalogue from 1964), Grothendieck (1962 (published 1968)), Grothendieck and Dieudonné (1960).
 
 \bibliography{properties-additions}
 \bibliographystyle{amsalpha}

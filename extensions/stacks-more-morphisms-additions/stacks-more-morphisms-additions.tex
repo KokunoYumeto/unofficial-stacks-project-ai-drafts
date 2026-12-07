@@ -1,0 +1,404 @@
+% AI-written extension chapter of the AI-integrated Stacks edition, assembled by script
+% (stacks_format_library/extensions_cut/integrate_cut_all.py, Claude Opus 5.5 at effort max, 7 December 2026)
+% from the integration INTEGRATE_STACKS_ALGEBRAIC_GEOMETRY_ALL of GPT-6 Astra (OpenAI), ChatGPT Pro mode
+% (5-7 December 2026). Original text and proofs: CC0-1.0. The Stacks project's own text is neither modified nor
+% copied here. Provenance, literature and checks: RECORDS.jsonl beside this file.
+
+\input{preamble}
+
+\begin{document}
+
+\title{Additions to More on Morphisms of Stacks}
+
+\maketitle
+
+\phantomsection
+\label{section-phantom}
+
+\tableofcontents
+
+\section{Introduction}
+\label{section-introduction}
+
+\noindent
+This chapter is a suggested addition beside Chapter~\ref{stacks-more-morphisms-section-phantom}. It holds 1 results of this project's AI research runs. An integration by GPT-6 Astra (OpenAI), ChatGPT Pro mode, read all of this project's algebraic geometry on 5--7 December 2026: the results library, the index of results, the Grothendieck-series and tome runs and this edition's additions. It merged repeats, placed each result beside the section of the Stacks project it extends, wrote its statement in the Stacks project's conventions, credited each result that the literature states to the earliest work it found, at the place, and completed proofs that had gaps; the gaps it could not close are marked as open points. After each result: where it is from, its relation to the Stacks project, and the check the integration made. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
+
+\noindent
+For a proper flat groupoid on a separated locally finite-type scheme over a locally Noetherian base, assume also that the joint source and target map is finite. The resulting algebraic-space quotient has geometric fibres equal to the orbits and the map to it is proper, open and surjective. When the groupoid is an equivalence relation the resulting quotient presents the relation as a fibre product. The proof in Proposition~\ref{stacks-more-morphisms-proposition-proper-flat-groupoid-moduli} uses Grothendieck (1957–1962), Exposé 212, Théorème 6.1, and the finite-inertia result of the Stacks project, Tag 0DUT.
+
+\noindent
+For a flat finite-type groupoid with quasi-finite joint source and target over a Noetherian base, the corresponding scheme quotient is first constructed on a dense invariant open. The open is part of the conclusion and restricts both the objects and the arrows. The argument is Proposition~\ref{stacks-more-morphisms-proposition-dense-scheme-quotient-quasi-finite-stabilizer}, following Grothendieck (1957–1962), Exposé 212, Théorème 6.2.
+
+\section{Moduli spaces}
+\label{section-beside-0duf}
+
+\noindent
+This section stands beside Section~\ref{stacks-more-morphisms-section-moduli-spaces} of the Stacks project.
+
+\begin{theorem}[Effective enumeration of maximal special subvarieties]
+\label{theorem-ser-alpoge-ii-l-functions-thm-cm-ao}
+Fix an algebraic projective presentation of \(\mathcal A_g\), including
+its identification with the moduli space and the fixed algebraic
+coordinate maps. For a reduced variety, degree means the sum of the
+degrees of all geometric irreducible components, in every dimension.
+There is a
+terminating algorithm that, from equations over a number field \(F\) for a
+reduced subvariety \(Z\subset\mathcal A_g\), returns its maximal special
+subvarieties with exact algebraic equations. Their degrees are bounded
+by a computable function of \(g\), \(\deg Z\), and \([F:\mathbf Q]\).
+The formulas in Section~(sec-cm-effective-AO-specialization) specify
+such a function through Jaswal's degree, torus-discriminant, and level
+bounds. This assertion uses Jaswal's Theorems 1.1, 1.4 and 1.5 and the proved
+zero-free half-plane theorem of Cureton--Thorner as cited inputs.
+\end{theorem}
+
+\begin{proof}
+There is now a direct effective André--Oort theorem applicable to this
+problem. Jaswal gives degree bounds, bounds for the central torus and its
+level, and a terminating listing algorithm in Mumford's moduli spaces
+Jaswal (Theorems 1.1, 1.4--1.5, pp.~3--4; Theorem 9.9, pp.~45--46;
+Algorithm 11.13 and Theorem 11.14, pp.~67--68).
+His arithmetic input follows from Cureton--Thorner's theorem that every
+Dedekind zeta function is zero-free in \(\operatorname{Re}s>31/32\)
+CT (Theorem 1.1).
+Both sources are recent preprints. We use their theorems as stated;
+the argument below checks the passage to coarse principally polarized
+moduli and the input and output of the listing algorithm.
+In particular, the use of the Dedekind zeta theorem is an additional
+proved source, separate from the Dirichlet \(L\)-function theorem used in
+our CM-orbit estimates.
+
+For \(g=1\), the moduli space is the \(j\)-line. A positive-dimensional
+irreducible subvariety is the whole line and is special. A proper reduced
+subvariety is a finite set of algebraic \(j\)-values. Construct elliptic
+curves with these invariants and compute their geometric endomorphism
+rings by AlpogeLawrence (Theorem 7.7); the points whose rings have
+rank two are exactly the CM points. This is a terminating algorithm.
+The remainder of this section treats \(g\ge2\).
+
+The degree convention and the numerical bound.
+
+Write \(\mathcal A_g\) for the coarse moduli space of principally polarized
+abelian varieties of dimension \(g\). Put
+\[n=\frac{g(g+1)}2,\qquad
+ s_g^{\rm lev}=|\operatorname{Sp}_{2g}(\mathbb F_3)|
+ =3^{g^2}\prod_{i=1}^g(3^{2i}-1),\qquad
+ e_0=\left\lfloor\sum_{k=1}^n k2^{1/k}\right\rfloor+2.\]
+The superscript on \(s_g^{\rm lev}\) distinguishes this level index from
+constants in the orbit bound. Let
+\(\pi_3:\operatorname{Sh}_{K(3)}\longrightarrow\mathcal A_g\) be the
+principal-level-three map and \(\mathcal L_3\) its Baily--Borel line bundle.
+For an irreducible \(Y\subset\mathcal A_g\) and any component \(C\) of
+\(\pi_3^{-1}(Y)\), set
+\[\deg_{\rm BB}Y
+  =\frac{\deg_{\mathcal L_3}C}
+  {[\mathbb C(C):\mathbb C(Y)]}.\]
+This is the convention of Jaswal (Lemma 9.10, pp.~45--46).
+The finite deck group permutes the components transitively and preserves
+\(\mathcal L_3\), so the quotient is independent of \(C\).
+The projection formula shows that it is the degree for the descended
+Baily--Borel \(\mathbb Q\)-line bundle. It agrees with the same definition
+at any neat normal principal level: compare two levels through their
+intersection, apply the projection formula twice, and use multiplicativity
+of the function-field degrees. This definition also records the
+stabilizers along a subvariety; dividing the degree of the entire reduced
+inverse image merely by the generic covering degree would not give the
+displayed quotient at a locus with extra automorphisms.
+
+Let \(Z\subset\mathcal A_g\) be geometrically irreducible, defined over a
+number field \(F\), and put \(z=\dim Z\), \(D=\deg_{\rm BB}Z\), \(d=[F:\mathbb Q]\).
+Let \(c_{\deg}^{\rm ad}(z,D)\) and \(c^{\sharp}(\delta,z,D,d)\) denote
+Jaswal's computable functions in Sections 7--8, for
+\(\operatorname{PGSp}_{2g}\) with its adjoint lattice
+\(\mathfrak{sp}_{2g}(\widehat{\mathbb Z})\) at level \(\lambda(K(3))\).
+Thus their meaning includes the explicit formulas and finite constant
+computations specified in those sections, rather than an unspecified
+existence constant.
+For every special subvariety \(V\) maximal in \(Z\), his Theorem 9.9(b),
+with Cureton--Thorner's theorem substituted at \(\delta=1/32\), gives
+\begin{equation}
+\begin{aligned}
+ \deg_{\rm BB} V&\le c_{\deg}^{\rm ad}\bigl(z,(s_g^{\rm lev}/2)D\bigr),\\
+ \max\{\deg_{\rm BB}V,\,|\operatorname{disc}L_V|,\,\alpha_V\}
+ &\le c^{\sharp}\bigl(1/32,z,(s_g^{\rm lev}/2)D,s_g^{\rm lev}d\bigr).
+\end{aligned}
+\end{equation}
+Here \(L_V\) is the splitting field of the connected center of the image
+of the generic Mumford--Tate group in \(\operatorname{PGSp}_{2g}\);
+\(\alpha_V\) is the torus-level invariant of
+Jaswal (Definition 2.1, p.~7), evaluated at \(\lambda(K(1))\).
+The splitting field is also the splitting field of the connected center
+before passage to the adjoint group: that center contains the weight
+\(\mathbb G_m\) and is isogenous to \(\mathbb G_m\) times the adjoint center,
+so their rational character representations have the same Galois kernel.
+Explicitly, the inclusion of the weight torus and the quotient to the
+adjoint center give an exact sequence of rational character modules with
+a trivial one-dimensional quotient. Averaging any linear splitting over
+the finite Galois image gives a Galois-equivariant splitting. The two
+nontrivial summands therefore have exactly the same Galois kernel.
+
+For Siegel moduli the component issue in the general theorem is resolved
+inside Theorem 9.9. Its proof writes
+\(\operatorname{GSp}_{2g}(\mathbb A_f)=
+\operatorname{GSp}_{2g}(\mathbb Q)_+
+\operatorname{GSp}_{2g}(\widehat{\mathbb Z})\) using the similitude
+character and strong approximation for \(\operatorname{Sp}_{2g}\).
+The integral representatives normalize the principal levels and preserve
+the adjoint lattice. Consequently no uncomputed set of component
+representatives remains in (eq-cm-coarse-AO-source-bound).
+
+A fixed explicit presentation for the algorithm.
+
+The input convention for an algorithm must include coordinates.
+For each fixed \(g\ge2\), use Mumford's marking of type
+\(\Upsilon=(8,\ldots,8)\) and write \(S=M_\Upsilon\).
+Mumford gives quartic theta-null equations and bidegree \((2,2)\)
+equations for the universal family
+MumfordII (Theorem, p.~83; Further Theorem, p.~84).
+Jaswal's Lemma 11.3, p.~55, computes the moduli open from these
+equations. A fixed marked product of elliptic curves supplies a base
+point for identifying the component in that lemma; its marking can be
+computed from its \(16\)-torsion and the action of the finite theta group
+on sections of the polarization bundle.
+
+We fix the finite forgetful morphism
+\[q:S\longrightarrow\mathcal A_g\]
+as part of this presentation, with equations on affine charts.
+Here is an algebraic construction of such a presentation, so this
+choice does not require numerical inversion of period maps.
+After adjoining a primitive \(16\)th root of unity, form the scheme \(T\)
+of symplectic bases of the \(16\)-torsion compatible with the marking.
+Torsion, the pairing, and the basis condition are equations in a finite
+scheme over the universal family. A symplectic basis of the \(16\)-torsion
+determines the symmetric theta structure at level \(8\)
+MumfordI (Section 2, Remark 3, p.~319); compatibility selects
+the principal-level cover, rather than adding independent markings.
+Changing a basis gives the finite symplectic group action. The resulting
+changes of theta coordinates are algebraic: in the finite Heisenberg
+representation their matrices are obtained by solving the intertwining
+linear equations, up to the scalar that disappears in projective
+coordinates. The quotient by the group changing the entire level
+structure is the coarse moduli space; the quotient retaining the
+\(\Upsilon\)-marking is \(S\).
+
+These finite quotients are effective. On invariant affine charts one
+computes generators for invariant rings in characteristic zero by finite
+group averaging and elimination, and glues on invariant overlaps.
+One can first make affine charts invariant by taking the complement of
+the sum of the translates of a hyperplane avoiding the finite orbit in
+question. A finite subcover exists, and its coverage is an ideal-membership
+test. The group acts by the preceding algebraic formulas. Keeping the
+finite cyclotomic base extension, or carrying out its finite Galois descent,
+therefore yields explicit equations for \(q\). Equations given in any other
+chosen presentation can be used through an explicit change of presentation;
+that coordinate map is included in the input data.
+
+For the level bookkeeping, put
+\[E_g=|\operatorname{GSp}_{2g}(\mathbb Z/16\mathbb Z)|
+ =8\,2^{3g(2g+1)}\,
+       2^{g^2}\prod_{i=1}^g(2^{2i}-1).\]
+This is a deliberately loose integral bound for the relevant finite
+degrees. The formula follows by reducing the smooth symplectic group
+modulo \(2\) in three successive steps and multiplying by the \(8\)
+possible units giving the similitude.
+Jaswal's Lemmas 11.1--11.2, pp.~52--55, give
+\[K(16)\subset K_\Upsilon\subset K'(8),\qquad
+ \Gamma(16)\subset\Gamma_\Upsilon\subset\Gamma(8),\qquad
+ c_\Upsilon=[K_\Upsilon:K(16)]\le E_g.\]
+The adelic group \(K_\Upsilon\) contains
+\(\operatorname{diag}(I_g,-I_g)\) and hence has torsion. The arithmetic
+groups on the connected components are neat; the level \(K(16)\) is neat.
+We apply the numerical theorem at \(K(16)\) and use Lemma 11.2 to transport
+its bounds to \(S\).
+
+Changing a fixed projective presentation.
+
+The preceding numerical degree is a Baily--Borel degree. Here is an
+explicit comparison for the projective degree in Theorem~(thm-cm-ao).
+Fix a projective embedding of \(S^{\rm BB}\) by
+\(\mathcal L_\Upsilon^{\otimes a}\) in \(\mathbf P^A\), and the chosen
+projective closure of \(\mathcal A_g\) in \(\mathbf P^B\). These embeddings
+and their algebraic coordinate maps are fixed data of the presentation.
+Let \(\Gamma\) be the closure of the graph of \(q\) in their product.
+In the Segre embedding choose homogeneous equations for \(\Gamma\)
+of degrees \(e_1,\ldots,e_t\), and put
+\[C=2^{A+B}\prod_{i=1}^t\max(1,e_i).\]
+This is a computable integer from the fixed equations.
+
+For an irreducible projective \(Y\subset\mathbf P^B\) of dimension \(r\),
+the Segre degree of \(\mathbf P^A\times Y\) is
+\(\binom{A+r}{A}\deg Y\le2^{A+B}\deg Y\). Intersecting successively
+with the graph equations bounds the sum of the degrees of all reduced
+components by \(C\deg Y\). Indeed intersection with a degree-\(e\)
+hypersurface multiplies that sum by at most \(\max(1,e)\): components
+contained in the hypersurface keep their degrees, and each other
+component contributes its effective hypersurface section.
+Every inverse-image component meeting the moduli open is a component
+of this intersection, since \(q\) is finite there. If \(W\) is such a
+component, projection from its graph and nonnegativity of the mixed
+intersections of the two hyperplane classes give
+\[\deg_{\mathcal L_\Upsilon}W\le C\deg Y,
+ \qquad
+ \deg\overline{q(W)}\le C a^n\deg_{\mathcal L_\Upsilon}W.\]
+The second inequality follows by the same intersection argument
+starting with \(\overline W\times\mathbf P^B\); its projection onto the
+image has a positive generic degree, which only improves the inequality.
+
+For a general reduced input of total component degree \(D_{\rm pr}\),
+there are at most \(D_{\rm pr}\) geometric components. Their defining
+fields have degrees at most \(D_{\rm pr}[F:\mathbf Q]\), by the finite
+Galois permutation of components. Combining the graph bound with the
+level and field bounds below therefore gives computable numerical
+inputs depending on \(g,D_{\rm pr},[F:\mathbf Q]\) in this fixed
+presentation. The final displayed inequality converts each output
+bound back to the chosen projective degree. All algebraic graphs and
+embeddings here are finite fixed program data. The algorithm takes
+varieties in that presented moduli space; it does not require recognition
+of a moduli interpretation from equations of an abstract variety.
+
+Pullback, fields, degrees, and maximality.
+
+Compute the reduced inverse image \(q^{-1}(Z)\) and its geometric
+irreducible components \(Z_1,\ldots,Z_t\) by absolute primary decomposition.
+Each component dominates \(Z\). To see this without a flatness assertion
+at the branch locus, work on the full principal-level cover: a component
+over \(Z\) that dominates \(Z\) exists by finiteness and surjectivity. Its
+translates under the finite deck group cover the full inverse image,
+since the deck group is transitive on every geometric fiber. The
+images of these components give all the components at the intermediate
+theta level. Thus each is dominant and \(t\le E_g\).
+
+Work over \(F'=F(\zeta_{16})\), where the coordinate construction is
+defined. Galois over \(F'\) permutes these components.
+The field fixing one component has degree at most \(t\) over \(F'\).
+In characteristic zero the invariant defining ideal descends to this
+field, so each \(Z_i\) has a computable field of definition \(F_i\) with
+\[[F_i:\mathbb Q]\le8E_g d.\]
+One obtains such a field concretely from coefficients of its reduced
+Gröbner bases. The degree convention above and the projection formula
+give
+\[\deg_{\mathcal L_\Upsilon}Z_i
+   =[\mathbb C(Z_i):\mathbb C(Z)]D\le E_gD.\]
+These bounds allow the finite cyclotomic extension throughout.
+The component fields and degrees are computable and may also be used directly.
+
+Apply Theorem 9.9(a) at \(N=16\) and Lemma 11.2 to each \(Z_i\).
+The latter lemma scales its degree and field inputs by at most
+\(c_\Upsilon\). Thus the single pair \((E_g^2D,8E_g^2d)\) gives
+uniform upper inputs. At level \(16\), Theorem 9.9(a) has the factor
+\(h_K\le\#\{u\in(\mathbb Z/16\mathbb Z)^\times:u^2=1\}/2=2\) and \(h_G=1\).
+Accordingly start with \(D_0=E_g^2D\), \(d_0=8E_g^2d\), and compute
+\[D_{j+1}=e_0^{2n}D_j^2,\qquad d_{j+1}=e_0^{2n}D_j^2d_j
+ \quad(0\le j<z).\]
+Use the bounds \(2c_{\deg}^{\rm ad}(z,D_z)\) and
+\(2c^{\sharp}(1/32,z,D_z,d_z)\), with the functions evaluated at the
+adjoint image of level \(16\).
+The recursion and factor two belong to this level-\(16\) implementation;
+the direct coarse bound (eq-cm-coarse-AO-source-bound) has neither.
+Set \(\delta=1/32\) using
+CT (Theorem 1.1).
+Take the resulting degree, discriminant and level bounds, together
+with the explicit positive lower bound for the constant \(\bar B\)
+specified immediately before Algorithm 11.13, into that algorithm.
+Its output for \(Z_i\) is the finite list of maximal special subvarieties
+of \(Z_i\), by Theorem 11.14(a).
+
+Compute their images under \(q\) by elimination, remove repetitions,
+and delete every member strictly contained in another. This gives
+exactly the maximal special subvarieties of \(Z\).
+For completeness, the argument is as follows. Finite Shimura level
+maps carry special subvarieties to special subvarieties, and each
+irreducible component of the inverse image of a special subvariety is
+special. Analytically, for the same Shimura subdatum defining a
+subdomain \(X_H^+\), the inverse image is the finite union of its
+translates by level coset representatives; each translate is the
+subdomain for the conjugate subdatum. All images put on the list
+are therefore special and contained in \(Z\).
+If \(V\) is maximal special in \(Z\), choose a component \(V'\) of
+\(q^{-1}(V)\) and a component \(Z_i\) containing it. A strict special
+enlargement of \(V'\) in \(Z_i\) would have, under the finite map \(q\),
+a special image of strictly larger dimension containing \(V\) in \(Z\).
+This contradicts maximality. Hence \(V'\) appears in the list for
+\(Z_i\), and \(V=q(V')\) appears in the combined list. Any member of
+the combined list that is not maximal lies in a maximal special
+subvariety of \(Z\); choose one of maximum dimension among its special
+enlargements, using \(\dim Z<\infty\). That enlargement is already on
+the list. The final inclusion test deletes precisely the extra members.
+
+For an arbitrary reduced \(F\)-subvariety, first compute its geometric
+components and apply this procedure to each; then perform the same
+image and inclusion test. The number of components is at most the
+sum of their degrees in any fixed projective embedding, and their
+fields of definition have degree at most that number times \(d\).
+This gives a computable function of the original fixed projective
+degree and \(d\) also in the reducible case.
+Coefficients of the equations are used by the algorithm; no height
+bound is needed in the numerical source bound. One may consequently take a bound
+\(C(g,\deg Z,[F:\mathbb Q],h(Z))\) that is independent of its last
+argument. Changing a fixed projective embedding changes the degree
+comparison by computable constants for that fixed model.
+
+The termination certificate being used.
+
+The decisive final test in Jaswal's algorithm is algebraic, with all
+subspaces placed in the same de Rham fiber. For a weakly special
+\(Y\) in a normalized PEL container \(\widetilde S\), let
+\(\mathfrak h_Y\) and \(\mathfrak h_{\widetilde S}\) be the connected
+algebraic-monodromy Lie algebras, and let \(F^\bullet\) be the Hodge
+filtration at a smooth algebraic point. Lemma 11.10, p.~64, tests
+\[Z_{\mathfrak h_{\widetilde S}}(\mathfrak h_Y)
+       \cap F^1\operatorname{End}(H^1_{\rm dR})=0.\]
+The lemma proves that this is equivalent to rigidity and that a rigid
+weakly special subvariety is special.
+
+Proposition 11.12, pp.~64--67, obtains \(\mathfrak h_Y\) on a curve.
+For \(r=\dim Y\ge2\) it enumerates hyperplane sections over
+\(\mathbb Q(i)\), retains smooth irreducible curves \(C\), and accepts
+exactly when
+\[\dim\mathfrak h_C-\dim(\mathfrak h_C\cap
+       F^0\operatorname{End}(H^1_{\rm dR}))=r.\]
+Lemma 11.11 proves that acceptance implies
+\(\mathfrak h_C=\mathfrak h_Y\). Hamm--Lê's Theorem 1.1.3,
+p.~126, gives an open set of hyperplane sections inducing a surjection
+on fundamental groups, so a tuple in the dense set defined over
+\(\mathbb Q(i)\) eventually passes
+HammLe1985. Each candidate is processed by terminating
+algebraic operations. The regular-singular Gauss--Manin system on
+the curve is passed to Feng's differential-Galois algorithm
+Feng2015 (Algorithm 4.1, pp.~10--11; Sections 4.2 and 4.4, pp.~13--14
+of the arXiv version). The choice of the frame matters here. Feng's algorithm supplies a
+final algebraic regular point \(c\) and an algebraic matrix \(h'\) for
+which the computed group acts on the normalized fundamental matrix
+\(F_c h'\). It does not require an algebraic transition matrix from an
+arbitrarily prescribed initial point. In Jaswal's restriction of
+scalars from the curve to \(\mathbb P^1\), the algebraic evaluation
+matrix \(P_c\) changes from the coefficient basis to the separate
+fibres above \(c\). Conjugation by \(P_c h'\) and projection to a selected
+fibre therefore express \(\mathfrak h_C\) in exactly the de Rham frame
+in which the filtration is computed. This is the same-frame
+construction in Proposition 11.12.
+For \(\dim Y=0\) one uses \(\mathfrak h_Y=0\) and computes the ambient
+Lie algebra and filtration at the point, as Algorithm 11.13 specifies.
+These checks verify the particular stopping-test dependencies used
+here. The degree and torus estimates and the construction of the PEL
+containers remain cited theorems of Jaswal; this specialization does
+not assert an independent reproof of those estimates.
+
+Work component by component after pulling back to a fixed neat level. The degree on each component uses its own function-field degree and the projection formula, including branch stabilizers. Geometric components over a bounded extension are counted in all dimensions. The two explicit finite changes of coordinates bound the degrees via graph intersection. Enumerate the bounded special containers, perform the monodromy acceptance test in the matching P\_c h\ensuremath{'} frame and apply elimination and inclusion-maximality on their exact algebraic images. The hyperplane and differential-Galois algorithms terminate in the source's specified range; membership uses no transcendental precision choice.
+\end{proof}
+
+\noindent\textit{Source.} From ``Explicit Galois orbits of CM abelian varieties, after Tsimerman and Alpöge''. Check in the integration: targeted proof check.
+
+\section{What was learned}
+\label{section-learned}
+
+\noindent
+Orbit descriptions establish the set of geometric fibres. Presenting an effective relation additionally identifies the fibre product of two copies of the source, which retains the scheme structure of the arrows.
+
+\noindent
+The chapter follows the Stacks project, Grothendieck (1957–1962), Nitsure (2005), Gabriel (1970), Rydh (2013).
+
+\bibliography{stacks-more-morphisms-additions}
+\bibliographystyle{amsalpha}
+
+\end{document}

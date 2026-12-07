@@ -1,8 +1,8 @@
 % AI-written extension chapter of the AI-integrated Stacks edition, assembled by script
-% (stacks_format_library/extensions_cut/integrate_cut.py, main 84594201, Claude Opus 5.5 at effort max, 5 December 2026)
-% from the integration pass INTEGRATE_STACKS_ALGEBRAIC_GEOMETRY of GPT-6 Astra (OpenAI), ChatGPT Pro mode, over all the
-% additions of this edition (4-5 December 2026). Original text and proofs: CC0-1.0. The Stacks project's own text is
-% neither modified nor copied here. Provenance, literature and checks: RECORDS.jsonl beside this file.
+% (stacks_format_library/extensions_cut/integrate_cut_all.py, Claude Opus 5.5 at effort max, 7 December 2026)
+% from the integration INTEGRATE_STACKS_ALGEBRAIC_GEOMETRY_ALL of GPT-6 Astra (OpenAI), ChatGPT Pro mode
+% (5-7 December 2026). Original text and proofs: CC0-1.0. The Stacks project's own text is neither modified nor
+% copied here. Provenance, literature and checks: RECORDS.jsonl beside this file.
 
 \input{preamble}
 
@@ -21,13 +21,13 @@
 \label{section-introduction}
 
 \noindent
-This chapter is a suggested addition beside Chapter~\ref{stacks-sheaves-section-phantom}. It holds 13 results of this project's AI research runs. An integration pass by GPT-6 Astra (OpenAI), ChatGPT Pro mode, read all the additions of this edition on 4--5 December 2026: it merged repeats, placed each result beside the section of the Stacks project it extends, wrote its statement in the Stacks project's conventions, credited each result that the literature states to the earliest work it found, at the place, and completed proofs that had gaps. After each result: where it is from, its relation to the Stacks project, and the check the pass made. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
+This chapter is a suggested addition beside Chapter~\ref{stacks-sheaves-section-phantom}. It holds 13 results of this project's AI research runs. An integration by GPT-6 Astra (OpenAI), ChatGPT Pro mode, read all of this project's algebraic geometry on 5--7 December 2026: the results library, the index of results, the Grothendieck-series and tome runs and this edition's additions. It merged repeats, placed each result beside the section of the Stacks project it extends, wrote its statement in the Stacks project's conventions, credited each result that the literature states to the earliest work it found, at the place, and completed proofs that had gaps; the gaps it could not close are marked as open points. After each result: where it is from, its relation to the Stacks project, and the check the integration made. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
 
 \noindent
-Root stacks realize tame ramification along a normal crossings divisor by retaining the inertia characters of its branches. In Proposition~\ref{proposition-d-root-stacks} an ordinary affine Cartier chart becomes a Kummer chart with equivariant finite étale covers (``Grothendieck's questions on cohomological dimension, Picard schemes, pointed torsors, and fundamental...'', Part D, D:root-stacks, lines 7424–7472, and Cadman (2007)). The residual categories of twisted bundles are then described on character covers of the components. In Proposition~\ref{proposition-d-residual-twisted-spectral-category} a cyclic character orbit and its stabilizer determine the descent data even at composite order. Iteration of Frobenius may return to the character and still translate its torsor, as shown in Part D, D:residual-twisted-Frobenius-transport, lines 99–188.
+Along an effective Cartier divisor, a tame root stack remembers a line bundle, its section, and an identification of a specified tensor power with the divisor line and its section. Keeping that section retains the distinction between a divisor and its line-bundle class. The formulation of Proposition~\ref{proposition-d-root-stacks} uses Cadman (2007), Definition 2.2.1 and \S{}2.3.
 
 \noindent
-Along a tree the bundles on the normalized components glue by isomorphisms equivariant for the entire node inertia. In the general normal-crossings case Proposition~\ref{proposition-d-snc-general-residual-category} determines the residual root orders and the compatible node maps when the local pasting operators do not commute (``Grothendieck's questions on cohomological dimension, Picard schemes, pointed torsors, and fundamental...'', Part D, D:SNC-general-residual-category, lines 179–357). Subdivision and elementary transformations construct generators with controlled period, rank and slopes.
+For the specified punctured surface cover and a prime-to-characteristic period M bounded by B, Lemma~\ref{lemma-d-bounded-period-generating-root-anchor} constructs a generating twisted bundle after the stated refinement of the exceptional divisor. The construction uses a rank-M\ensuremath{^{2}} bundle and M\ensuremath{^{2}} line twists, giving rank at most B\ensuremath{^{4}}. The characters of the stabilizers on the refined strata determine the twists needed there.
 
 \section{Tame root stacks and twisted vector bundles}
 \label{section-new-tame-root-stacks-and-twisted-bundles}
@@ -56,7 +56,7 @@ On a base where \(D_i=(a_i)\), set
  H=\prod_i\mu_{n_i}.\]
 The root-stack definition as roots of a line bundle together with
 its section gives \(\mathcal X_T=[W_a/H]\); this is the explicit
-local chart of Cadman [Cadman2007, Definition 2.2.4, Example 2.4.1].
+local chart of Cadman {[}lit:CadmanRootStacks, Definition 2.2.1, Remark 2.2.2 and \S{}2.3{]}.
 The map \(W_a\to[W_a/H]\) is an étale surjective \(H\)-torsor
 on the stack. Effective descent of finite étale morphisms identifies
 finite étale covers of \([W_a/H]\) with \(H\)-equivariant finite
@@ -81,14 +81,14 @@ Kummer realization, and the quotient of the realization is the
 root stack just described.
 \end{proof}
 
-\noindent\textit{Source.} From ``Grothendieck's questions on cohomological dimension, Picard schemes, pointed torsors, and fundamental...'', Part D, paper\_D.tex, D:root-stacks, lines 7424–7472. Check in the integration pass: independent re-proof.
+\noindent\textit{Source.} From ``Grothendieck's questions on cohomological dimension, Picard schemes, pointed torsors, and fundamental ...''. Check in the integration: independent re-proof.
 
 \begin{proposition}[A stable twisted anchor and controlled Hom lattices]
 \label{proposition-d-stable-root-anchor-canonical-comparison}
 Use the fixed complete surface base, a degree-\(t\) normal punctured
 cover \(A/R\), and its original comparable-cycle model
 \(Y_0\to\operatorname{Spec}A\) from
-Proposition~[D:uniform-comparable-reduction-cycle].
+Proposition~resolve-additions-proposition-d-uniform-comparable-reduction-cycle.
 Let \(\rho:Y\to Y_0\) be a regular point-blowup refinement, and
 write \(C=\rho^*C_0\), where
 \((x,y)\mathcal O_{Y_0}=\mathcal O_{Y_0}(-C_0)\) with \(x,y\in J\).
@@ -105,7 +105,7 @@ to \(\mathcal G\). Put
 \[P_0=j_*\mathcal End(\mathcal A_U),\qquad
  P=\rho^*\operatorname{full}_{Y_0}(P_0),
  \qquad j:U\hookrightarrow\operatorname{Spec}A.
-                                                        \qquad(\text{D.BA.1})\]
+                                                        \qquad(\text{1})\]
 Descent of scalar-weight-zero bundles to \(U\) is understood.
 There exists a vector-bundle extension \(\mathcal A_1\) of
 \(\mathcal A_U\), of the same rank \(h\), with an actual left
@@ -113,7 +113,7 @@ There exists a vector-bundle extension \(\mathcal A_1\) of
 \(\mathcal B_1=q_*\mathcal End(\mathcal A_1)\) is locally free
 over \(Y\) and, inside its fixed generic endomorphism algebra,
 \[P\subset\mathcal B_1\subset P^\vee
-                             \subset P(C).             \qquad(\text{D.BA.2})\]
+                             \subset P(C).             \qquad(\text{2})\]
 The middle order need not be Azumaya on the exceptional divisor.
 
 For every punctured twisted bundle \(\mathcal F_U\) of the
@@ -123,12 +123,12 @@ same scalar weight, set
  R_0&=j_*\mathcal Hom(\mathcal F_U,\mathcal A_U),\\
  Q&=\rho^*\operatorname{full}_{Y_0}(Q_0),&
  R_1&=\rho^*\operatorname{full}_{Y_0}(R_0).
- \end{aligned}                                           \qquad(\text{D.BA.3})\]
+ \end{aligned}                                           \qquad(\text{3})\]
 There is a vector-bundle extension \(\mathcal F\) on
 \(\mathcal G\), of the original rank, for which the ordinary
 locally free coarse Hom bundle satisfies
 \[Q\subset q_*\mathcal Hom(\mathcal A_1,\mathcal F)
-       \subset R_1^\vee\subset Q(C).                  \qquad(\text{D.BA.4})\]
+       \subset R_1^\vee\subset Q(C).                  \qquad(\text{4})\]
 Every identification and inclusion restricts to the specified
 one on \(U\). These are assertions about individual geometric
 bundles and actual sheaf lattices, not an assertion about
@@ -138,7 +138,7 @@ Here \((R,\mathfrak m,k)\) is a complete excellent normal local surface with alg
 
 \begin{proof}
 The canonical order and module actions are those of
-Proposition~[D:canonical-order-Morita-conductor].
+Proposition~the integrated result resolve-additions-proposition-d-canonical-order-morita-conductor.
 We recall the dual comparison to fix its precise scope.
 For any finite reflexive module \(L_0\), put
 \(L=\operatorname{full}_{Y_0}(L_0)\) and
@@ -149,7 +149,7 @@ For \(z\in J\), the first-power Noether factorization writes
 The entries \(u_i\) are sections of \(L'\); hence for a local
 \(\lambda\in L^\vee\),
 \[z\lambda=\sum_i\lambda(v_i)u_i\in L'.
-                                                        \qquad(\text{D.BA.5})\]
+                                                        \qquad(\text{5})\]
 Using \(z=x,y\) proves \(L^\vee(-C_0)\subset L'\subset L^\vee\).
 Pull back these actual maps to \(Y\).
 The trace pairings on the puncture extend reflexively over
@@ -157,7 +157,7 @@ the normal surface, so \(P_0=P_0^\vee\) and \(R_0=Q_0^\vee\).
 Thus, on the refined model as well,
 \[P\subset P^\vee\subset P(C),\qquad
  R_1\subset Q^\vee\subset R_1(C),\qquad
- Q\subset R_1^\vee\subset Q(C).                       \qquad(\text{D.BA.6})\]
+ Q\subset R_1^\vee\subset Q(C).                       \qquad(\text{6})\]
 Neither a boundary Azumaya property nor a division by \(h\)
 is used in these dual inclusions.
 
@@ -167,7 +167,7 @@ of \(\mathcal A_U\). Form the coherent image
    \bigl(q^*P\otimes\mathcal A^{(0)}
                    \longrightarrow\mathcal A^{(0)}(*E)\bigr),
              \qquad \mathcal A_1=\mathcal L^{\vee\vee}.
-                                                        \qquad(\text{D.BA.7})\]
+                                                        \qquad(\text{7})\]
 The map is the prescribed generic action. Coherence of the
 image follows locally by clearing finitely many denominators;
 on a finite cover they can be cleared by some exceptional
@@ -180,7 +180,7 @@ The gerbe and the root stack have regular two-dimensional
 etale scheme charts. On these charts a coherent reflexive
 sheaf is locally free, and maps to a reflexive target extend
 uniquely once they extend at height one
-Lemma \ref{more-algebra-lemma-describe-reflexive-hull}, Lemma \ref{divisors-lemma-reflexive-over-regular-dim-2}.
+Stacks (Tags 0AVC and 0B3N; Lemmas 31.13.12--31.13.15).
 Reflexive hull and these maps commute with the etale
 transition maps, so the construction descends to
 \(\mathcal G\). It gives a rank-\(h\) vector bundle and an
@@ -201,18 +201,18 @@ section of \(\mathcal B_1\) and \(a\) a section of \(P\), the
 trace of their product on \(\mathcal A_1\) is regular on
 \(\mathcal G\) and descends to \(\mathcal O_Y\).
 It agrees on \(U\) with the ordinary matrix trace pairing
-used in (D.BA.6). Consequently \(b\in P^\vee\).
-This proves (D.BA.2), including at the closed points.
+used in (6). Consequently \(b\in P^\vee\).
+This proves (2), including at the closed points.
 
-For (D.BA.4), use the right \(P\)-module \(Q\) to define
+For (4), use the right \(P\)-module \(Q\) to define
 \[\mathcal F=
    \bigl((q^*Q\otimes_{q^*P}\mathcal A_1)_{
                   \mathrm{torsion\,free}}\bigr)^{\vee\vee}.
-                                                        \qquad(\text{D.BA.8})\]
+                                                        \qquad(\text{8})\]
 Here torsion-free quotient means the image in the specified
 generic twisted vector space. On \(U\), ordinary matrix
 Morita evaluation identifies that space with \(\mathcal F_U\).
-The regular-chart argument just given makes (D.BA.8) a
+The regular-chart argument just given makes (8) a
 vector bundle of its original rank. Tensor evaluation
 gives the actual map
 \(Q\to q_*\mathcal Hom(\mathcal A_1,\mathcal F)\).
@@ -223,17 +223,17 @@ The canonical composition \(R_1\otimes Q\to P\) also gives
    (q^*Q\otimes_{q^*P}\mathcal A_1)
                  \longrightarrow\mathcal A_1.\]
 It kills torsion. At height one the torsion-free quotient
-is already reflexive; hence this map extends to (D.BA.8),
+is already reflexive; hence this map extends to (8),
 by the same height-one extension criterion. It provides
 \(R_1\to q_*\mathcal Hom(\mathcal F,\mathcal A_1)\).
 Pair this map with \(q_*\mathcal Hom(\mathcal A_1,\mathcal F)\)
 by composition and trace on \(\mathcal A_1\). The pairing is
 regular and is the perfect generic pairing \(Q_0\times R_0\).
 Therefore the coarse Hom lattice lies in \(R_1^\vee\).
-The last inclusion in (D.BA.4) is (D.BA.6). The precise construction and its proof are in Part C/post26\_research, D\_bounded\_period\_root\_anchor\_comparison.tex, D:stable-root-anchor-canonical-comparison, lines 5--170.
+The last inclusion in (4) is (6).
 \end{proof}
 
-\noindent\textit{Source.} From ``Grothendieck's questions on cohomological dimension, Picard schemes, pointed torsors, and fundamental...'', Part C/post26\_research, D\_bounded\_period\_root\_anchor\_comparison.tex, D:stable-root-anchor-canonical-comparison, lines 5–170. Check in the integration pass: independent re-proof.
+\noindent\textit{Source.} From ``Grothendieck's questions on cohomological dimension, Picard schemes, pointed torsors, and fundamental ...''. Check in the integration: targeted proof check.
 
 \begin{lemma}[Bounded-period generating anchors after bipartite refinement]
 \label{lemma-d-bounded-period-generating-root-anchor}
@@ -247,7 +247,7 @@ of rank at most \(B^4\).
 
 More precisely, choose a rank-\(h\) punctured anchor with
 \(h=M^2\) by the qualitative residual-anchor construction
-in Proposition~[D:SNC-general-weighted-presentation],
+in Proposition~moduli-additions-proposition-d-snc-general-weighted-presentation,
 and choose \(\mathcal A_1\) as above. There are \(d=M^2\)
 line twists, each canonically trivial on \(U\), such that
 their sum tensored with \(\mathcal A_1\) is a generating
@@ -256,11 +256,11 @@ bundle. Put \(P^{[d]}=\operatorname{Mat}_d(P)\) and
 identifications, its actual ordinary coarse order satisfies
 \[P^{[d]}(-C)\subset
  q_*\mathcal End(\mathcal A_{\rm gen})
-                  \subset P^{[d]}(2C),                \qquad(\text{D.BA.9})\]
-and the induced extension \(\mathcal F\) of (D.BA.8) satisfies
+                  \subset P^{[d]}(2C),                \qquad(\text{1})\]
+and the induced extension \(\mathcal F\) of equation (8) of {[}stacks-sheaves-additions-proposition-d-stable-root-anchor-canonical-comparison{]} satisfies
 \[Q^{[d]}(-C)\subset
  q_*\mathcal Hom(\mathcal A_{\rm gen},\mathcal F)
-                  \subset Q^{[d]}(C).                 \qquad(\text{D.BA.10})\]
+                  \subset Q^{[d]}(C).                 \qquad(\text{2})\]
 All pole constants are independent of the covering degree,
 coefficient order, rank of \(\mathcal F_U\), and number of
 exceptional components. They remain valid for any scalar
@@ -270,8 +270,8 @@ More explicitly, \(\pi_0:Y_0\to\operatorname{Spec}A\) is the original comparable
 \end{lemma}
 
 \begin{proof}
-Lemma~[D:linear-SNC-refinement-centres] and
-Corollary~[D:SNC-refinement-inherited-cycles] give
+Lemma~the integrated result resolve-additions-lemma-d-linear-snc-refinement-centres and
+Corollary~the integrated result resolve-additions-lemma-d-snc-refinement-inherited-cycles give
 the first SNC refinement with \(O_R(t)\) nodes and the
 inherited Cartier cycles. Blow up each of its nodes once.
 All original components are now pairwise disjoint, and all
@@ -283,11 +283,11 @@ cycle and cohomology identities still hold. Write the two
 sets of components as \(I_0,I_1\).
 
 The actual coefficient class extends to its mixed residue-root
-stack by Lemma~[D:SNC-general-Brauer-geometry]. Its residue
+stack by Lemma~the integrated result etale-cohomology-additions-lemma-d-snc-general-brauer-geometry. Its residue
 orders divide \(M\), so pull it to the common \(M\)-root stack.
 The geometric-period-\(M\) residual anchor of rank \(M^2\),
 followed by formal lifting and algebraization, is precisely
-the qualitative existence construction (D.GP.3)--(D.GP.5).
+the qualitative existence construction (3) of {[}moduli-additions-proposition-d-snc-general-weighted-presentation{]}--equation (5) of {[}moduli-additions-proposition-d-snc-general-weighted-presentation{]}.
 Use its restriction as \(\mathcal A_U\). No finite etale
 splitter of degree bounded in \(M\) is inferred.
 
@@ -298,7 +298,7 @@ Let \(\mathcal D_i\) be the \(M\)-root divisor over \(E_i\), and put
  \quad 0\le a,b<M,\qquad
  \mathcal A_{\rm gen}
        =\bigoplus_{a,b}\mathcal A_1\otimes\mathcal T_{a,b}.
-                                                        \qquad(\text{D.BA.11})\]
+                                                        \qquad(\text{3})\]
 Their effective rational divisor coefficients on \(Y\) are
 \(a/M\) or \(b/M\), all less than one. Every coefficient of
 \(C\) along the exceptional support is a positive integer.
@@ -308,10 +308,10 @@ The canonical root sections therefore give regular maps
  \qquad
  \mathcal O(-C)\longrightarrow
        \mathcal T_{a',b'}\mathcal T_{a,b}^{-1}
-                      \longrightarrow\mathcal O(C),   \qquad(\text{D.BA.12})\]
+                      \longrightarrow\mathcal O(C),   \qquad(\text{4})\]
 all restricting to the chosen identity on \(U\).
 
-At a node, the twists in (D.BA.11) give every character of
+At a node, the twists in (3) give every character of
 \(\mu_M\times\mu_M\) once; at a one-component point they give
 every character of \(\mu_M\). This still generates in the
 presence of a noncommuting central gerbe inertia. Indeed let
@@ -320,7 +320,7 @@ and \(H=D/Z\) its abelian root quotient. For any nonzero
 representation \(V\) of the specified scalar weight,
 \[V\otimes k[H]\simeq
        \operatorname{Ind}_Z^D\operatorname{Res}_Z^D V.
-                                                        \qquad(\text{D.BA.13})\]
+                                                        \qquad(\text{5})\]
 For every irreducible \(W\) of that scalar weight, Frobenius
 reciprocity gives
 \(\operatorname{Hom}_D(W,V\otimes k[H])
@@ -331,35 +331,35 @@ Away from the exceptional divisor the scalar centre alone
 remains, and a nonzero bundle suffices. On the finite root
 charts, this fibrewise statement and Nakayama give a projective
 generator, exactly as in the generating-bundle proof of
-Lemma~[D:SNC-general-Brauer-geometry].
-Thus (D.BA.11) is an actual generating bundle of rank
+Lemma~the integrated result etale-cohomology-additions-lemma-d-snc-general-brauer-geometry.
+Thus (3) is an actual generating bundle of rank
 \(hM^2=M^4\le B^4\).
 
 For each matrix block in its endomorphism algebra,
-(D.BA.12), exact tame pushforward, and (D.BA.2) give
+(4), exact tame pushforward, and equation (2) of {[}stacks-sheaves-additions-proposition-d-stable-root-anchor-canonical-comparison{]} give
 \[P(-C)\subset\mathcal B_1(-C)
  \subset q_*\mathcal Hom(
        \mathcal A_1\mathcal T_{a,b},
        \mathcal A_1\mathcal T_{a',b'})
  \subset\mathcal B_1(C)\subset P(2C).
-                                                        \qquad(\text{D.BA.14})\]
-Summing the blocks proves (D.BA.9). In particular the claim
+                                                        \qquad(\text{6})\]
+Summing the blocks proves (1). In particular the claim
 is not \(P^{[d]}\subset q_*\mathcal End(\mathcal A_{\rm gen})\):
 matrix units between unequal inertia weights can require
 one Cartier factor.
 
 Put \(E_1=q_*\mathcal Hom(\mathcal A_1,\mathcal F)\).
-The positivity in the first part of (D.BA.12) gives
+The positivity in the first part of (4) gives
 \[E_1(-C)\subset
  q_*\mathcal Hom(\mathcal A_1\mathcal T_{a,b},\mathcal F)
-                  \subset E_1.                        \qquad(\text{D.BA.15})\]
-Combine this with (D.BA.4) and sum all \(M^2\) blocks to
-obtain (D.BA.10). All constructions and trace identities
+                  \subset E_1.                        \qquad(\text{7})\]
+Combine this with equation (4) of {[}stacks-sheaves-additions-proposition-d-stable-root-anchor-canonical-comparison{]} and sum all \(M^2\) blocks to
+obtain (2). All constructions and trace identities
 work for any fixed scalar weight coprime to \(n\), giving
-the last assertion. The precise construction and its proof are in Part C/post26\_research, D\_bounded\_period\_root\_anchor\_comparison.tex, D:bounded-period-generating-root-anchor, lines 173--306.
+the last assertion.
 \end{proof}
 
-\noindent\textit{Source.} From ``Grothendieck's questions on cohomological dimension, Picard schemes, pointed torsors, and fundamental...'', Part C/post26\_research, D\_bounded\_period\_root\_anchor\_comparison.tex, D:bounded-period-generating-root-anchor, lines 173–306. Check in the integration pass: independent re-proof.
+\noindent\textit{Source.} From ``Grothendieck's questions on cohomological dimension, Picard schemes, pointed torsors, and fundamental ...''. Check in the integration: targeted proof check.
 
 \begin{proposition}[Composite-order residual spectral equivalence]
 \label{proposition-d-residual-twisted-spectral-category}
@@ -384,7 +384,7 @@ Then the functors
  \mathcal V&\longmapsto
     (\pi_u)_*\mathcal Hom(\Lambda_u,j_u^*\mathcal V),\\
  W&\longmapsto (j_u)_*(\Lambda_u\otimes\pi_u^*W)
- \end{split}                                                    \qquad(\text{D.RF.1})\]
+ \end{split}                                                    \qquad(\text{1})\]
 are inverse equivalences between scalar-weight-\(u\) vector bundles on
 \(\mathcal G\) and vector bundles on \(R_u\). Their evaluation maps and
 the equivalence commute with arbitrary coefficient-base change,
@@ -393,8 +393,8 @@ including nonreduced Artinian bases.
 If the class of \(R_u\) has order \(m\) in
 \(H^1(C,\mathbb Z/n)\), then \(R_u\) has \(n/m\) connected components,
 each of degree \(m\) over \(C\). For a bundle \(W\) of rank \(s_j\) on the
-\(j\)th component, the corresponding bundle in (D.RF.1) has rank
-\[m\sum_j s_j.                         \qquad(\text{D.RF.2})\]
+\(j\)th component, the corresponding bundle in (1) has rank
+\[m\sum_j s_j.                         \qquad(\text{2})\]
 This is a statement about the residual gerbe category. It does not
 assert a rank drop for a representation of a whole punctured surface
 group after restriction to a Brauer-splitting cover.
@@ -405,7 +405,7 @@ Etale-locally on \(C\), the composite \(\mathcal G\to C\) is the
 classifying gerbe of a finite group \(D\) fitting into a central
 extension
 \[1\to\mu_n\to D\to\mu_n\to1.
-                                                               \qquad(\text{D.RF.3})\]
+                                                               \qquad(\text{3})\]
 Indeed the bands are etale of order invertible on \(C\), and one can
 choose objects and their identifications etale-locally. A central
 extension of a cyclic group by a cyclic group is abelian: a lift of
@@ -421,16 +421,16 @@ union of \(n\) copies of \(B\mathbb G_m\). The transition functions act
 by translations of this character torsor, and descent gives \(R_u\)
 and its \(\mathbb G_m\)-gerbe. This is the same character construction
 as the prime-order argument in
-[Lieblich2011ResidualD, Proposition~5.1.6 and its complete proof, pp.~18--19]; the argument just given establishes the
+SA12Lieblich2011ResidualD (Proposition 5.1.6 and its complete proof, pp. 18--19); the argument just given establishes the
 stated composite-order scope without attributing that scope to the
 prime-order source.
 
 Each component of \(R_u\) is a smooth proper curve over \(k\).
 The vanishing \(H^2(R_u,\mathbb G_m)=0\) therefore neutralizes the
 gerbe and supplies \(\Lambda_u\)
-Theorem \ref{etale-cohomology-theorem-vanishing-cohomology-Gm-curve}, Section \ref{etale-cohomology-section-higher-Gm}.
+Stacks (Theorem 59.68.5 and its complete derivation in Section 59.68, Tags 03RM and 03RH).
 
-To check (D.RF.1), use the local presentation \(BD\) just described.
+To check (1), use the local presentation \(BD\) just described.
 The first functor takes the isotypic piece belonging to the selected
 character, after tensoring by its inverse. The second functor sums
 the resulting pieces over all \(n\) characters above \(u\). These are
@@ -444,10 +444,10 @@ finite group is involved.
 The image of the monodromy character of a \(\mathbb Z/n\)-torsor has
 order \(m\) exactly when its cohomology class has order \(m\). Its orbits
 on the \(n\) labels then have size \(m\). This proves the component
-statement and the rank formula (D.RF.2). The precise construction and its proof are in Part D/post18\_research, D\_residual\_twisted\_Frobenius\_category.tex, D:residual-twisted-spectral-category, lines 5--96.
+statement and the rank formula (2).
 \end{proof}
 
-\noindent\textit{Source.} From ``Grothendieck's questions on cohomological dimension, Picard schemes, pointed torsors, and fundamental...'', Part D/post18\_research, D\_residual\_twisted\_Frobenius\_category.tex, D:residual-twisted-spectral-category, lines 5–96. Check in the integration pass: independent re-proof.
+\noindent\textit{Source.} From ``Grothendieck's questions on cohomological dimension, Picard schemes, pointed torsors, and fundamental ...''. Check in the integration: targeted proof check.
 
 \begin{proposition}[Single-sector Morita lattices and compressed normal maps]
 \label{proposition-d-single-sector-root-compression}
@@ -459,7 +459,7 @@ Let \((Y_V,C_V)\) be the regular one-curve normalization of a connected radially
 period of its geometric Brauer class on the puncture,
 put \(h=n/m\), and write \(X_m=\sqrt[m]{(Y_V,C_V)}\).
 Assume its residual Brauer character has order \(m\),
-as is the case in Lemma~\ref{etale-cohomology-additions-lemma-d-coherent-full-root-coefficient-gerbe}.
+as is the case in Lemma~etale-cohomology-additions-lemma-d-coherent-full-root-coefficient-gerbe.
 Let \(D_n,D_m\) be the reduced root divisors, and let
 \(\rho:X_n\to X_m\) be the canonical map. Then
 \(\rho^*D_m=hD_n\).
@@ -480,13 +480,13 @@ For two objects of the same scalar weight in fixed
 sectors, their Hom has one fixed \(\mu_h\) character.
 There is a unique \(c\in\{0,\ldots,h-1\}\) such that
 \[\mathcal Hom(F,G)(-cD_n)=\rho^*\mathcal H_{F,G}
-                                                        \qquad(\text{D.SC.3})\]
+                                                        \qquad(\text{1})\]
 for a vector bundle on \(X_m\); the scalar gerbe has
 already canceled in this formula. Locally the coefficient
 exponents of maps are \(c+h\ell\). Therefore the invertible
 ideal
 \[I=\mathcal O(-hD_n)=\rho^*\mathcal O(-D_m)
-                                                        \qquad(\text{D.SC.4})\]
+                                                        \qquad(\text{2})\]
 retains only one compressed normal layer for each value
 of \(\ell\). Composition has the usual one-step carry
 and one \(p\)-Frobenius has carry at most \(p-1\).
@@ -498,7 +498,7 @@ that operation, and need not fix the selected sector. Here \(\sqrt[d]{(Y,D)}\) i
 
 \begin{proof}
 The residual character calculation of
-Proposition~[D:residual-twisted-spectral-category]
+Proposition~the integrated result stacks-sheaves-additions-proposition-d-residual-twisted-spectral-category
 gives a \(\mathbb Z/n\)-torsor with \(h\) connected
 components, each of degree \(m\). Its monodromy subgroup
 is \(h\mathbb Z/n\). At a geometric point of the curve,
@@ -509,11 +509,11 @@ weight \(u\).
 We can choose the anchor algebraically. The connected
 cyclic degree-\(m\) residue cover lifts to a finite etale
 cover \(Y'\to Y_V\), as in
-Proposition~[D:single-curve-Brauer-residue-cover].
+Proposition~the integrated result etale-cohomology-additions-proposition-d-single-curve-brauer-residue-cover.
 It kills the geometric Brauer class. Root-stack purity
 and its uniqueness statement show that the pullback
 of that Brauer class to \(\sqrt[n]{(Y',C')}\) is zero
-[Lieblich2011ResidualD, Proposition3.2.1 and complete proof].
+SA12Lieblich2011ResidualD (Proposition 3.2.1 and complete proof).
 The pulled-back scalar gerbe therefore has an invertible
 sheaf of scalar weight \(u\). Its residual root character
 can be translated to the selected component by a power
@@ -556,7 +556,7 @@ with a locally free algebra preserves reflexivity.
 A reflexive module on these regular surfaces is
 locally free. Morita evaluation
 \[\rho^*M\otimes_{\rho^*\mathcal B_u} A_u
-                                                        \qquad(\text{D.SC.5})\]
+                                                        \qquad(\text{3})\]
 returns the required lattice of \(E\). Its \(\mu_h\)
 character is the selected scalar one. Conversely
 Hom from \(A_u\) descends for every such lattice, and
@@ -567,7 +567,7 @@ families; no relative reflexive-hull flatness is
 asserted. The reflexive-hull argument is used only
 to cover geometric punctured objects.
 
-The same homogeneous basis proves (D.SC.3). Define
+The same homogeneous basis proves (1). Define
 \(c\) by saying that the Hom fibre character on
 \(\mu_h\) is \(-c\). Tensoring by \(\mathcal O(-cD_n)\)
 cancels this character. Its degree-zero invariant
@@ -577,7 +577,7 @@ when poles are allowed. If two offsets are \(c_1,c_2\)
 and the composite offset is \(c_3\), then
 \[c_1+c_2=c_3+h\epsilon,\quad \epsilon\in\{0,1\};
  \qquad pc=c'+h\epsilon_p,\quad0\leq\epsilon_p\leq p-1.
-                                                        \qquad(\text{D.SC.6})\]
+                                                        \qquad(\text{4})\]
 These follow from division with remainder in the
 integer character grading. They remain exact over
 nonreduced coefficient algebras. Endomorphisms and
@@ -589,19 +589,19 @@ A deck automorphism preserves \(D_n\), the ideal \(I\),
 and normal order. Its induced action on the character
 torsors can translate the sector labels, especially
 when its scalar-band action is nontrivial. Formula
-(D.SC.3) is applied with the resulting actual sector
+(1) is applied with the resulting actual sector
 labels. We do not replace this action or its cocycle
 by an identity. Finally algebraization of formal
 objects and fixed-pole maps follows by using the
 algebraic generator formed from \(A_u\) and its \(h\)
 root-line translates, then ordinary coarse-Hom
 existence and Morita as in
-Proposition~[D:one-curve-coefficient-root-gerbe].
+Proposition~the integrated result etale-cohomology-additions-proposition-d-one-curve-coefficient-root-gerbe.
 That possibly large generator is used for existence,
-not in any coordinate estimate. The precise construction and its proof are in Part B/post21\_research, D\_coherent\_root\_sector\_compression\_B.tex, D:single-sector-root-compression, lines 106--262.
+not in any coordinate estimate.
 \end{proof}
 
-\noindent\textit{Source.} From ``Grothendieck's questions on cohomological dimension, Picard schemes, pointed torsors, and fundamental...'', Part B/post21\_research, D\_coherent\_root\_sector\_compression\_B.tex, D:single-sector-root-compression, lines 106–262. Check in the integration pass: independent re-proof.
+\noindent\textit{Source.} From ``Grothendieck's questions on cohomological dimension, Picard schemes, pointed torsors, and fundamental ...''. Check in the integration: targeted proof check.
 
 \begin{lemma}[Mixed-band anchor and minimal spectral slopes]
 \label{lemma-d-twisted-connected-anchor-minimal-slopes}
@@ -609,7 +609,7 @@ Fix a scalar character \(u\in\mathbb Z/n\). The relative stack of
 scalar-weight-\(u\) lines on \(\mathcal G_{\mathcal D}\) is a
 \(\mathbb G_m\)-gerbe over a finite etale \(\mathbb Z/m\)-torsor
 \(h:R_u\to C\). Suppose this torsor is connected. Then
-\[g(R_u)-1=m(g-1).                         \qquad(\text{D.TD.2})\]
+\[g(R_u)-1=m(g-1).                         \qquad(\text{1})\]
 Choose a universal line \(\Lambda_u\) on
 \(\mathcal G_{\mathcal D}\times_C R_u\). The resulting spectral
 equivalence identifies scalar-weight-\(u\) bundles with ordinary
@@ -625,7 +625,7 @@ Among the formal bundle lattices in its meromorphic bundle there
 is a lattice \(F\) whose residual spectral bundle \(W\) satisfies
 \[g(R_u)-1\ \leq\ \mu_{\min}(W)
        \ \leq\ \mu_{\max}(W)
-       \ \leq\ g(R_u)-1+d.                              \qquad(\text{D.TD.3})\]
+       \ \leq\ g(R_u)-1+d.                              \qquad(\text{2})\]
 The anchor is used to select this lattice. The statement does not
 parameterize \(F\) by an ordinary bundle of rank \(m\operatorname{rk}F\).
 Here \((R,\mathfrak m,k)\) is a complete excellent normal local domain of dimension two with algebraically closed coefficient and residue field \(k\) of characteristic \(p>0\), and \(\pi:Y\to\operatorname{Spec}R\) is a projective regular resolution, an isomorphism off \(\mathfrak m\), whose reduced exceptional fibre is one smooth connected curve \(C\). Write \(g=g(C)\) and \(C^2=-d<0\). For positive integers \(m,n\) prime to \(p\), let \(\mathcal X=\sqrt[m]{(Y,C)}\) be the stack of \(m\)th roots of the line with section defining \(C\), let \(\mathcal D\) be its reduced root divisor, so \(m\mathcal D=C\), and let \(\mathcal G\to\mathcal X\) be a banded \(\mu_n\)-gerbe. The scalar band is this \(\mu_n\); scalar weight \(u\) means it acts through its character \(u\in\mathbb Z/n\). Write \(\mathcal G_{\mathcal D}\) for its restriction and \(\widehat{\mathcal G}\) for its completion along that restriction. Meromorphic bundles and maps here allow finite-order poles along the exceptional divisor. The spectral bundle on \(R_u\) is obtained by tensoring the pullback with \(\Lambda_u^{-1}\) and taking invariant pushforward; the inverse is finite pushforward of \(\Lambda_u\) tensored with that bundle. The quantities \(\mu_{\min}\) and \(\mu_{\max}\) are the extreme Harder--Narasimhan slopes, with slope equal to degree divided by rank.
@@ -637,23 +637,23 @@ Here the two band orders need not be equal. Etale-locally on \(C\),
 the residual gerbe is \(BD\) for a central extension
 \[1\longrightarrow\mu_n\longrightarrow D
                     \longrightarrow\mu_m\longrightarrow1.
-                                                               \qquad(\text{D.TD.4})\]
+                                                               \qquad(\text{3})\]
 The group is abelian, because its kernel is central and its
 quotient is cyclic. After an etale localization it is
 diagonalizable. There are exactly \(m\) characters restricting to
 \(u\) on \(\mu_n\), and they form a torsor under \(\mathbb Z/m\).
 This proves the mixed-band version of the character construction
-in Proposition~\ref{proposition-d-residual-twisted-spectral-category}.
+in Proposition~the integrated result stacks-sheaves-additions-proposition-d-residual-twisted-spectral-category.
 The Picard gerbe over \(R_u\) is neutral since
 \(H^2(R_u,\mathbb G_m)=0\). Taking the selected isotypic summand
 and summing its translates give the same inverse functors as in
 that proposition. In particular, they commute with every
 coefficient-base change. Connectedness and etale Riemann--Hurwitz
-give (D.TD.2).
+give (1).
 
 Proper henselian comparison lifts \(R_u\to C\) uniquely to
 \(Y_u\to Y\); it also lifts its cyclic action
-Lemma \ref{pione-lemma-finite-etale-on-proper-over-henselian}.
+Stacks (Lemma 58.9.1, Tag 0A48, complete proof).
 The obstruction to lifting an invertible sheaf across a
 square-zero thickening is in \(H^2\) of the corresponding ideal.
 In the present situation that cohomology vanishes: the ideal is
@@ -673,7 +673,7 @@ assuming that the twisted lattice itself is a module on
 \(\operatorname{Spec}R\). Write \(q:\widehat{\mathcal G}\to\widehat Y\)
 for the composite coarse map and put
 \[H_F=q_*\mathcal Hom(A_u,F).
-                                                               \qquad(\text{D.TD.5})\]
+                                                               \qquad(\text{4})\]
 First descend the scalar-weight-zero Hom through the scalar gerbe;
 then take root-stack invariants. The result is an ordinary formal
 vector bundle on \(\widehat Y\) of rank \(m\operatorname{rk}F\).
@@ -688,7 +688,7 @@ The \(C\)-adic and closed-fibre-adic topologies on \(Y\) are cofinal.
 Ordinary projective Grothendieck existence algebraizes \(H_F\) to
 a vector bundle on \(Y\); only this ordinary bundle, not the anchor,
 needs to be algebraized here
-Theorem \ref{coherent-theorem-grothendieck-existence}.
+Stacks (Theorem 30.27.1, Tag 088E).
 All \(H_F\) have isomorphic restrictions to \(Y\setminus C\):
 a meromorphic comparison and its inverse have finite pole order,
 and these ordinary Hom maps algebraize after the indicated fixed
@@ -698,7 +698,7 @@ extension and its double dual; normality and the codimension-two
 Hartogs property identify it with the punctured direct image.
 Consequently
 \[e(F)=\operatorname{length}_R\bigl(M/\Gamma(Y,H_F)\bigr)
-                      +\dim_k H^1(Y,H_F)\ \geq\ 0             \qquad(\text{D.TD.6})\]
+                      +\dim_k H^1(Y,H_F)\ \geq\ 0             \qquad(\text{5})\]
 is a finite integer. Both terms are supported at the closed point,
 by properness and the isomorphism over the puncture. The nonempty
 set of these integers has a minimum. Choose \(F\) attaining it.
@@ -707,18 +707,18 @@ Let \(W\mathchar\numexpr"3000+\symAMSa*"100+"10\relax  Q\) be its minimal-slope
 Harder--Narasimhan quotient, and let \(\mathcal Q\) be the
 corresponding bundle on the residual gerbe. The elementary kernel
 \[F'=\ker\bigl(F\longrightarrow i_*\mathcal Q\bigr)
-                                                               \qquad(\text{D.TD.7})\]
+                                                               \qquad(\text{6})\]
 is locally free and meromorphically the same as \(F\). This can be
 checked on a regular root chart, where the divisor is Cartier.
 Applying \(q_*\mathcal Hom(A_u,-)\) is exact and its quotient is
 \emph{exactly} \(i_{C*}h_*Q\). This last assertion is the spectral
 identity
 \[q_{\mathcal D*}\mathcal Hom(A_u|_{\mathcal D},\mathcal Q)
-                            =h_*Q.                            \qquad(\text{D.TD.8})\]
+                            =h_*Q.                            \qquad(\text{7})\]
 There is no additional factor \(m\) in its Euler characteristic.
-Taking the finite-support Euler difference in (D.TD.6) gives
+Taking the finite-support Euler difference in (5) gives
 \[e(F')-e(F)=\chi(R_u,Q)\geq0.
-                                                               \qquad(\text{D.TD.9})\]
+                                                               \qquad(\text{8})\]
 Thus \(\mu_{\min}(W)\geq g(R_u)-1\).
 
 Tensoring by \(\mathcal O_{\mathcal D}(\mathcal D)\) acts on the
@@ -735,25 +735,23 @@ elementary transform \(F''\), characterized by
 \[0\longrightarrow F\longrightarrow F''
           \longrightarrow i_*\bigl(\mathcal S(\mathcal D)\bigr)
           \longrightarrow0.
-                                                               \qquad(\text{D.TD.10})\]
+                                                               \qquad(\text{9})\]
 Explicitly it is the kernel of \(F(\mathcal D)\) mapping to
 \((F|_{\mathcal D}/\mathcal S)(\mathcal D)\), so it is again locally
 free. Minimality now gives
 \[0\leq e(F'')-e(F)
              =-\chi\bigl(R_u,\tau_*(S\otimes L)\bigr).
-                                                               \qquad(\text{D.TD.11})\]
-Hence \(\mu_{\max}(W)\leq g(R_u)-1+d\). This proves (D.TD.3).
-It is the relative-Euler elementary-transformation argument of
-[C\_Langer2026, Definition 1.2 and Lemma 1.3, complete proof], with (D.TD.8) supplying the precise twisted
-correction rather than an assumed untwisted comparison. The precise construction and its proof are in Part D/post18\_research, D\_twisted\_minimal\_lattices\_uniform\_depth.tex, D:twisted-connected-anchor-minimal-slopes, lines 24--185.
+                                                               \qquad(\text{10})\]
+Hence \(\mu_{\max}(W)\leq g(R_u)-1+d\). This proves (2).
+In this calculation the finite-support Euler difference is the Euler characteristic of the spectral quotient itself because its coarse Hom is h\_*Q under a finite map. Applying the same identity to the twisted inverse elementary transform uses the line of degree \ensuremath{-}d. These two identities prove both slope endpoints.
 \end{proof}
 
-\noindent\textit{Source.} From ``Grothendieck's questions on cohomological dimension, Picard schemes, pointed torsors, and fundamental...'', Part D/post18\_research, D\_twisted\_minimal\_lattices\_uniform\_depth.tex, D:twisted-connected-anchor-minimal-slopes, lines 24–185. Check in the integration pass: independent re-proof.
+\noindent\textit{Source.} From ``Grothendieck's questions on cohomological dimension, Picard schemes, pointed torsors, and fundamental ...''. Check in the integration: targeted proof check.
 
 \begin{proposition}[Frobenius spectral transport with final torsor translation]
 \label{proposition-d-residual-twisted-frobenius-transport}
 Use the setting and choices of
-Proposition~\ref{proposition-d-residual-twisted-spectral-category}.
+Proposition~stacks-sheaves-additions-proposition-d-residual-twisted-spectral-category.
 Fix \(f\ge1\) with \(q=p^f\equiv1\pmod n\), and put
 \(u_a=p^a\pmod n\), \(0\le a\le f\).
 Choose universal lines \(\Lambda_a\) on \(\mathcal G_{R_{u_a}}\),
@@ -763,17 +761,17 @@ every connected component lie in \([0,1)\).
 
 Tensoring a line by its \(p\)th power induces an isomorphism
 \[\sigma_a:R_{u_a}\longrightarrow R_{u_{a+1}}
-                                                               \qquad(\text{D.RF.4})\]
+                                                               \qquad(\text{1})\]
 over \(C\). There is a line bundle \(B_a\) on \(R_{u_a}\) with
 \[\Lambda_a^{\otimes p}
      \simeq \sigma_a^*\Lambda_{a+1}\otimes\pi_{u_a}^*B_a,
-       \qquad 0\le\deg(B_a|_Z)\le p-1                    \qquad(\text{D.RF.5})\]
+       \qquad 0\le\deg(B_a|_Z)\le p-1                    \qquad(\text{2})\]
 for every connected component \(Z\) of \(R_{u_a}\); the first pullback
 in this display includes the identity on \(\mathcal G\).
-Under (D.RF.1), absolute Frobenius pullback is exactly the functor
+Under equation (1) of {[}stacks-sheaves-additions-proposition-d-residual-twisted-spectral-category{]}, absolute Frobenius pullback is exactly the functor
 \[W\longmapsto
        (\sigma_a)_*\bigl(F_{R_{u_a}}^*W\otimes B_a\bigr).
-                                                               \qquad(\text{D.RF.6})\]
+                                                               \qquad(\text{3})\]
 This formula, including its structural isomorphisms, commutes with
 coefficient-base change when Frobenius also acts on the coefficient
 ring.
@@ -798,10 +796,10 @@ at the last stage choose the original normalized line again.
 On character labels, tensor-\(p\) is multiplication by \(p\).
 It is a bijection because \(D\) has order prime to \(p\), and it takes
 characters above \(u_a\) to those above \(u_{a+1}\). It thus gives the
-isomorphism (D.RF.4); it is equivariant for multiplication by \(p\)
+isomorphism (1); it is equivariant for multiplication by \(p\)
 on the acting group \(\mathbb Z/n\).
 
-The two lines in the quotient on the left of (D.RF.5) represent
+The two lines in the quotient on the left of (2) represent
 the same point of the relative Picard space. Their quotient has
 trivial total inertia, so it descends to a line \(B_a\) on \(R_{u_a}\).
 On a component, if \(\delta_a,\delta_{a+1}\in[0,1)\) are the
@@ -814,10 +812,10 @@ Absolute Frobenius pullback of an invertible sheaf is canonically
 its \(p\)th tensor power. Moreover, a finite etale map and absolute
 Frobenius form a cartesian square: this is the relative-Frobenius
 isomorphism for an etale morphism
-Lemma \ref{etale-lemma-relative-frobenius-etale}, applied on an atlas and descended.
+Stacks (Lemma 41.14.3 and complete proof, Tag 0EBS), applied on an atlas and descended.
 Therefore Frobenius pullback
 commutes with the finite etale pushforward \(j_{u_a*}\) in
-(D.RF.1). Applying (D.RF.5) to that formula gives (D.RF.6).
+equation (1) of {[}stacks-sheaves-additions-proposition-d-residual-twisted-spectral-category{]}. Applying (2) to that formula gives (3).
 One may also check the identity directly in the character
 decomposition, where it raises coefficient matrices to \(p\)th
 powers and sends each character to its \(p\)th power. This check
@@ -831,14 +829,14 @@ nontrivial translation. For example, take the central extension
 characters are \(1+nj\pmod{n^2}\). Multiplication by \(q=1+n\) sends
 their label \(j\) to \(j+1\pmod n\). This proves the warning directly;
 the finite arithmetic check described below tests precisely this
-identity, not the gerbe geometry. The precise construction and its proof are in Part D/post18\_research, D\_residual\_twisted\_Frobenius\_category.tex, D:residual-twisted-Frobenius-transport, lines 99--188.
+identity, not the gerbe geometry.
 \end{proof}
 
-\noindent\textit{Source.} From ``Grothendieck's questions on cohomological dimension, Picard schemes, pointed torsors, and fundamental...'', Part D/post18\_research, D\_residual\_twisted\_Frobenius\_category.tex, D:residual-twisted-Frobenius-transport, lines 99–188. Check in the integration pass: independent re-proof.
+\noindent\textit{Source.} From ``Grothendieck's questions on cohomological dimension, Picard schemes, pointed torsors, and fundamental ...''. Check in the integration: targeted proof check.
 
 \begin{lemma}[Controlled references for the actual coefficient gerbe]
 \label{lemma-d-controlled-one-curve-gerbe-anchors}
-Use the setting of Proposition~\ref{etale-cohomology-additions-proposition-d-one-curve-coefficient-root-gerbe}.
+Use the setting of Proposition~etale-cohomology-additions-proposition-d-one-curve-coefficient-root-gerbe.
 Fix an ordinary-\(C\) depth \(a\), and fix the characteristic \(p\).
 Let \(n=p^f-1\), let \(\alpha\in H^2(U,\mu_n)\), and let \(m\mid n\)
 be its geometric Brauer period. Put
@@ -864,7 +862,7 @@ be chosen with the following properties.
   references, not arbitrary formal trivializations.
 \item
   On adding the moving determinant lines of
-  Proposition~[D:moving-line-polynomial-background], the
+  Proposition~moduli-additions-proposition-d-moving-line-polynomial-background, the
   reference data meet that proposition's polynomial background
   hypotheses. For diagrams of bounded adjacent-phase range, the
   polynomial is independent of \(f\) and of \(n\). The resulting
@@ -889,21 +887,21 @@ Constants below may increase with the fixed ordinary depth.
 
 \emph{Separate the scalar order from the geometric period.}
 Choose a line \(H\) on \(Y\) with \(\deg(H|_C)=1\), using the
-Picard lifting in Lemma~[D:local-Picard-prime-to-p-generators].
+Picard lifting in Lemma~the integrated result divisors-additions-lemma-d-local-picard-prime-to-p-generators.
 Choose \(\gamma\in H^2(U,\mu_m)\) mapping to the Brauer image
 \(\beta\) of \(\alpha\). In the Kummer diagram for \(m\mid n\),
 the map on the middle \(\mathbf G_m\) is the identity and the
 map on the right \(\mathbf G_m\) is the \((n/m)\)th power.
 Thus pushout along \(\mu_m\hookrightarrow\mu_n\) preserves
 the Brauer image. The Picard calculation in
-Proposition~\ref{etale-cohomology-additions-proposition-d-one-curve-coefficient-root-gerbe} gives
+Proposition~the integrated result etale-cohomology-additions-proposition-d-one-curve-coefficient-root-gerbe gives
 \[\alpha=\iota_*\gamma+\delta_n(H^e|_U),\qquad
-       0\leq e<\gcd(n,d)\leq d.                         \qquad(\text{D.CA.1})\]
+       0\leq e<\gcd(n,d)\leq d.                         \qquad(\text{1})\]
 Here and below an empty choice of a nonzero character when
-\(m=1\) means the identity cover. Formula (D.CA.1) retains
+\(m=1\) means the identity cover. Formula (1) retains
 the actual coefficient class. It does not replace it by its
 Brauer image. Kummer exactness is the usual one for invertible
-orders [StacksControlledAnchorsD, Lemma 59.28.1].
+orders Stacks (Lemma 59.28.1).
 
 Extend \(\gamma\) to the \(m\)th root stack, as in the cited
 coefficient-gerbe proposition. Represent the second summand
@@ -912,18 +910,18 @@ line, put \(u_i\) equal to the residue of \(p^i\) in \([0,n-1]\).
 Then
 \[(T^{u_i})^p=T^{u_{i+1}}\otimes H^{e c_i},\qquad
  c_i=\left\lfloor\frac{p u_i}{n}\right\rfloor,
-                         0\leq c_i\leq p-1.             \qquad(\text{D.CA.2})\]
+                         0\leq c_i\leq p-1.             \qquad(\text{2})\]
 There is no ordinary line of degree proportional to \(n\) in
 this comparison. Scalar-zero Hom cancels the tautological
 line; the only ordinary one-step contribution is the bounded
-power in (D.CA.2). Its pullback degree on \(C'\) is \(O(m)\).
+power in (2). Its pullback degree on \(C'\) is \(O(m)\).
 All subsequent constructions keep this factor separate.
 
 \emph{Controlled geometry of the residue cover.}
 Fix a separating finite map \(x:C\to\mathbb P^1\) once.
 Its composite on \(C'\) is separable of degree \(O(m)\), and
 \(g(C')-1=m(g(C)-1)\). The plane-coordinate construction in
-Proposition~[D:moving-line-polynomial-background] therefore
+Proposition~the integrated result moduli-additions-proposition-d-moving-line-polynomial-background therefore
 gives a primitive equation of degree \(O(m)\), discriminant
 degree \(O(m^2)\), and rational expressions of polynomial degree
 for functions with a polynomially bounded pole divisor.
@@ -957,7 +955,7 @@ the discriminant bound. Since there are only \(a\) ordinary
 normal steps, all these coefficients have polynomial pole
 degree in \(m\). Equivalently this is the explicit infinitesimal
 form of topological invariance of the etale site
-[StacksControlledAnchorsD, Theorems 59.45.1--2 and Proposition 59.45.4].
+Stacks (Theorems 59.45.1--2 and Proposition 59.45.4).
 
 Let \(Y'\to Y\) be the etale lift, and let \(\mathcal X'\) be
 the base change of \(\mathcal X\); write \(D'\) for its root
@@ -972,7 +970,7 @@ layers. Its degree bound is made explicit below.
 The pullback of the geometric Brauer class to \(\mathcal X'\)
 is zero: it is zero on the puncture, and restriction of the
 Brauer group of this regular root stack is injective there,
-as used in Proposition~\ref{etale-cohomology-additions-proposition-d-one-curve-coefficient-root-gerbe}.
+as used in Proposition~the integrated result etale-cohomology-additions-proposition-d-one-curve-coefficient-root-gerbe.
 Thus the pulled-back \(\mu_m\)-gerbe is the root gerbe of
 a line \(M\) on \(\mathcal X'\). The already proved local
 Picard calculation, now on \(Y'\), and the root-character
@@ -980,7 +978,7 @@ description of lines show that its class modulo \(m\) has
 a representative
 \[M=(H')^b\otimes\mathcal O(tD'),
                    0\leq b,t<m,\qquad \deg(H'|_{C'})=1.
-                                                               \qquad(\text{D.CA.3})\]
+                                                               \qquad(\text{3})\]
 Indeed write a line as an ordinary line times a root
 character, reduce that character modulo \(m\), and use
 \(\operatorname{Pic}(Y')/m\simeq\mathbb Z/m\) for the
@@ -990,7 +988,7 @@ The line \(H'\) has a controlled formal representative:
 choose one point in a product chart of \(C'\) and take its
 constant transverse Cartier section, gluing with the
 trivial divisor away from that point. Formal GAGA supplies
-an algebraic representative if desired. Formula (D.CA.3)
+an algebraic representative if desired. Formula (3)
 therefore has both residual degree \(O(m)\) and controlled
 normal transitions. Let \(\Lambda\) denote its tautological
 weight-one line. This is a choice of a controlled root
@@ -1000,9 +998,9 @@ of a previously selected \(\Lambda\).
 \emph{Retain and lift the actual descent data.}
 Let \(\tau\) be a generator of the cyclic cover. On the
 residual root gerbe retain the descent data induced by
-the original period-\(m\) gerbe. In the model (D.CA.3) this
+the original period-\(m\) gerbe. In the model (3) this
 consists of a ratio line \(Q\), its power isomorphism
-\[Q^m\simeq\tau^*M\otimes M^{-1},       \qquad(\text{D.CA.4})\]
+\[Q^m\simeq\tau^*M\otimes M^{-1},       \qquad(\text{4})\]
 and the actual cyclic coherence, in particular the specified
 trivialization of the norm product of the translates of \(Q\).
 These exist because the original gerbe descends. They are
@@ -1012,8 +1010,8 @@ of the following estimates.
 
 The line \(Q\) can have a nonzero root character. Write
 \(Q=Q_0\otimes\mathcal O(jD')\) with \(0\leq j<m\).
-Its total rational degree is zero by (D.CA.4), whence
-\[\deg Q_0=jd=O(m).               \qquad(\text{D.CA.5})\]
+Its total rational degree is zero by (4), whence
+\[\deg Q_0=jd=O(m).               \qquad(\text{5})\]
 Choose divisor representatives of \(Q_0\), and of any
 ordinary residual comparison lines, with positive and
 negative degrees \(O(m)\), using Riemann--Roch on \(C'\).
@@ -1031,7 +1029,7 @@ characters without a second cover trivializing \(D'\).
 
 Lift these divisor lines by constant transverse sections
 on the product charts. Such a lift \(Q_{\mathrm{ref}}\) need
-not yet satisfy (D.CA.4). Its defect is a line trivial on
+not yet satisfy (4). Its defect is a line trivial on
 the residual root gerbe. On the formal Picard kernel,
 multiplication by \(m\) is an isomorphism: each successive
 square-zero kernel is a quotient of the first cohomology
@@ -1050,7 +1048,7 @@ charts. Its normal transition functions are \(1+u\), with
 with \(v^m=1+u\). If
 \(v=1+\sum_{j\geq1}v_jz^j\), coefficient comparison at
 order \(j\) has the form
-\[m v_j=u_j-P_j(v_1,\ldots,v_{j-1}),               \qquad(\text{D.CA.6})\]
+\[m v_j=u_j-P_j(v_1,\ldots,v_{j-1}),               \qquad(\text{6})\]
 where every monomial of \(P_j\) has total normal weight \(j\).
 The recursion divides only by the unit \(m\). No factorial
 or binomial denominator is used, even when \(j\geq p\).
@@ -1084,9 +1082,9 @@ All coefficient bounds just used are rational pole bounds
 on a fixed two-affine cover of \(C'\). The representatives
 for the necessary additive conormal classes may be chosen
 in the finite-pole Cech complexes of
-Proposition~[D:moving-line-polynomial-background].
+Proposition~the integrated result moduli-additions-proposition-d-moving-line-polynomial-background.
 Their residual line degrees and genus are \(O(m)\), so the
-initial pole range is polynomial in \(m\). Formula (D.CA.6)
+initial pole range is polynomial in \(m\). Formula (6)
 and the compatible pole homotopy increase that range by
 at most a polynomial through the retained \(am\) layers.
 Trace-dual conversion in that proposition turns a
@@ -1117,17 +1115,17 @@ of \(f\).
 
 To recover the full coefficient class, use the contracted
 product of the period-\(m\) and \(n\)th-root models in
-(D.CA.1). On their product the line
+(1). On their product the line
 \(\Lambda^{v_i}\otimes T^{u_i}\) descends: the contracted
 \(\mu_m\) acts trivially since \(v_i\equiv u_i\pmod m\).
-The only extra ordinary Frobenius factor is (D.CA.2).
+The only extra ordinary Frobenius factor is (2).
 No degree-\(n\) ordinary splitting cover or line is
 introduced. Even on local trivializations, a power
 \(w^{u_i}\) of a unit \(w\equiv1\) has, at normal order \(j\),
 monomials of total normal weight at most \(j\) independently
 of \(u_i\); its numerical binomial coefficients are simply
 constants in \(k\). When a unit root is required, use
-(D.CA.6) with the invertible integer \(n\). Thus an arbitrarily
+(6) with the invertible integer \(n\). Thus an arbitrarily
 large scalar order cannot enter the pole bound. Scalar-zero
 termwise Hom cancels these tautological factors, leaving
 exactly the ordinary controlled factors described above.
@@ -1136,7 +1134,7 @@ The residual spectral translations and their Frobenius
 comparison maps are those of the retained descent data.
 In particular the final comparison after \(f\) steps is
 retained as prescribed by
-Proposition~[D:residual-twisted-Frobenius-transport];
+Proposition~the integrated result stacks-sheaves-additions-proposition-d-residual-twisted-frobenius-transport;
 it is not declared to be the identity merely because
 \(p^f\equiv1\pmod n\).
 
@@ -1148,16 +1146,16 @@ construction. The larger polynomial pole range only
 affects its rational coefficient matrices. Adding the
 moving determinant lines changes the background degree
 to a polynomial in \(m,s\), exactly as in
-Proposition~[D:moving-line-polynomial-background].
+Proposition~the integrated result moduli-additions-proposition-d-moving-line-polynomial-background.
 All formulas are identities of line bundles, unit
 cocycles, and rational matrices before coefficient
 extension. They therefore remain identities over every
 coefficient algebra on the stated charts. This proves
 all assertions without replacing geometric existence
-of an anchor by an unproved quantitative bound. The precise construction and its proof are in Part D/post19\_research, D\_controlled\_one\_curve\_anchors.tex, D:controlled-one-curve-gerbe-anchors, lines 5--329.
+of an anchor by an unproved quantitative bound.
 \end{proof}
 
-\noindent\textit{Source.} From ``Grothendieck's questions on cohomological dimension, Picard schemes, pointed torsors, and fundamental...'', Part D/post19\_research, D\_controlled\_one\_curve\_anchors.tex, D:controlled-one-curve-gerbe-anchors, lines 5–329. Check in the integration pass: independent re-proof.
+\noindent\textit{Source.} From ``Grothendieck's questions on cohomological dimension, Picard schemes, pointed torsors, and fundamental ...''. Check in the integration: targeted proof check.
 
 \begin{lemma}[Residual spectral category and exact tree-node gluing]
 \label{lemma-d-snc-tree-residual-category}
@@ -1166,7 +1164,7 @@ be the actual coefficient gerbe. On the normalization
 of its reduced exceptional curve, the scalar-weight-one
 category on component \(i\) is equivalent to vector bundles
 on
-\[\mathcal R_i=\sqrt[m_j]{(R_i,P_{ij})}_{j\sim i},      \qquad(\text{D.TR.8})\]
+\[\mathcal R_i=\sqrt[m_j]{(R_i,P_{ij})}_{j\sim i},      \qquad(\text{1})\]
 after choice of a neutralizing line. Here \(R_i\to E_i\)
 is the connected etale cover of degree \(m_i\) determined
 by the residue, and \(P_{ij}\) is the set of its \(m_i\)
@@ -1197,17 +1195,17 @@ The root-\(m_i\) spectral construction on the generic
 \(E_i\) extends over its whole root-marked curve. Its
 character torsor has no monodromy from an adjacent
 root inertia: that monodromy is precisely the
-commutator in (D.TR.7), which is zero. It is therefore
+commutator in equation (7) of {[}etale-cohomology-additions-lemma-d-snc-tree-brauer-geometry{]}, which is zero. It is therefore
 the pullback of \(R_i\to E_i\). Applying the exact
 character decomposition of
-Proposition~[D:residual-twisted-spectral-category]
-on this base yields a Picard gerbe over (D.TR.8).
+Proposition~the integrated result stacks-sheaves-additions-proposition-d-residual-twisted-spectral-category
+on this base yields a Picard gerbe over (1).
 Its geometric Brauer group is zero. Indeed a root
 of a smooth point on a smooth proper curve over \(k\)
 has relative \(R^1\pi_*\mathbf G_m=\mathbb Z/m_j\)
 supported at that point and \(R^2\pi_*\mathbf G_m=0\);
 the latter is the algebraically closed instance of
-[Lieblich2011ResidualD, Lemmas4.1.1--4.1.3 and Proposition4.1.4]. The base curve has zero
+SA12Lieblich2011ResidualD (Lemmas 4.1.1--4.1.3 and Proposition 4.1.4). The base curve has zero
 Brauer group and the point sheaves have zero first
 cohomology. The Leray sequence therefore gives
 \(\operatorname{Br}'(\mathcal R_i)=0\) prime to \(p\).
@@ -1218,7 +1216,7 @@ as in the already proved spectral proposition.
 The rank formula is \(r=m_i s_i\).
 
 At a node all the inertia is the fixed diagonalizable
-group (D.TR.7). Scalar-weight-one modules split into
+group equation (7) of {[}etale-cohomology-additions-lemma-d-snc-tree-brauer-geometry{]}. Scalar-weight-one modules split into
 its characters over every \(k\)-algebra, by the exact
 grading projections. Along either branch their
 restrictions give the same joint-character list
@@ -1229,12 +1227,12 @@ is a matrix of size \(r_{ab}\) and an inverse matrix,
 with the two product identities. Summing the blocks
 gives the asserted coordinate and degree bounds.
 The character labels include the fixed central
-extension (D.TR.7); they are not replaced by an
+extension equation (7) of {[}etale-cohomology-additions-lemma-d-snc-tree-brauer-geometry{]}; they are not replaced by an
 unmarked pair of cyclic groups.
 
 Finally the polynomial model of an ordinary node has
 the fibre-product description
-\[A[x,y]/(xy)=A[x]\times_A A[y]                 \qquad(\text{D.TR.9})\]
+\[A[x,y]/(xy)=A[x]\times_A A[y]                 \qquad(\text{2})\]
 for every coefficient algebra \(A\), and the same identity
 holds on compatible localizations. For branch modules
 with a specified fibre identification, the gluing module
@@ -1252,10 +1250,10 @@ their etale localizations, followed by etale descent,
 then gives vector bundles on the reduced nodal
 exceptional gerbe, proving the asserted equivalence.
 It does not replace the two-dimensional normal
-neighbourhood by its reduced node. The precise construction and its proof are in Part D/post20\_research, D\_SNC\_tree\_Brauer\_geometry.tex, D:SNC-tree-residual-category, lines 182--279.
+neighbourhood by its reduced node.
 \end{proof}
 
-\noindent\textit{Source.} From ``Grothendieck's questions on cohomological dimension, Picard schemes, pointed torsors, and fundamental...'', Part D/post20\_research, D\_SNC\_tree\_Brauer\_geometry.tex, D:SNC-tree-residual-category, lines 182–279. Check in the integration pass: independent re-proof.
+\noindent\textit{Source.} From ``Grothendieck's questions on cohomological dimension, Picard schemes, pointed torsors, and fundamental ...''. Check in the integration: targeted proof check.
 
 \begin{lemma}[Minimal marked spectral slope windows on a tree]
 \label{lemma-d-snc-tree-minimal-marked-windows}
@@ -1265,7 +1263,7 @@ meromorphic bundle such that the coarse spectral bundle
 \(W_{i,0}\) on each \(R_i\) satisfies
 \[\gamma_i-1-\eta_i\ \leq\ \mu_{\min}(W_{i,0})
  \ \leq\ \mu_{\max}(W_{i,0})
- \ \leq\ \gamma_i-1+b_i+2\eta_i.                       \qquad(\text{D.TW.2})\]
+ \ \leq\ \gamma_i-1+b_i+2\eta_i.                       \qquad(\text{1})\]
 The endpoints are \(O(m_i)\) with constants depending only
 on the fixed resolution. The auxiliary generator in the
 proof is used to minimize an integer; it is not an ordinary
@@ -1279,7 +1277,7 @@ The connected residue cover \(h_i:R_i\to E_i\) is finite étale of degree \(m_i\
 Put \(m=\operatorname{lcm}_i(m_i)\) and \(h=m^2\).
 We first construct one residual scalar-weight-one generator
 \(A_E\) of rank \(h\). Choose the neutralizing spectral lines
-from Lemma~\ref{lemma-d-snc-tree-residual-category}. On
+from Lemma~the integrated result stacks-sheaves-additions-lemma-d-snc-tree-residual-category. On
 \(\mathcal R_i\), put \(w_i=h/m_i\). For every marked point
 whose root order is \(m_j\), the integer \(w_i\) is divisible
 by \(m_j\). Choose a direct sum \(V_i\) of \(w_i\) root-point
@@ -1291,7 +1289,7 @@ lines in each summand. Every exponent is in
 \(\{0,\ldots,m_j-1\}\). Consequently
 \[(V_i)_0=\mathcal O_{R_i}^{w_i},\qquad
                  0\leq\mu_{\rm par}(V_i)\leq\eta_i.
-                                                        \qquad(\text{D.TW.3})\]
+                                                        \qquad(\text{2})\]
 Let \(A_i\) be its inverse spectral image. At a node \(i,j\),
 each scalar-weight-one joint character occurs in \(A_i\)
 with multiplicity \(h/(m_i m_j)\). A neutralizing-line
@@ -1308,7 +1306,7 @@ on a proper curve, so the obstruction is zero. Successive
 extensions give a formal bundle \(A\). No uniqueness is
 required. For a formal lattice \(F\) put
 \[H_F=q_*\mathcal Hom(A,F),
-                                                        \qquad(\text{D.TW.4})\]
+                                                        \qquad(\text{3})\]
 where \(q\) is the composite coarse map to \(\widehat Y\).
 This is an ordinary formal vector bundle. Indeed on a
 strict-local crossing chart the root ring has the form
@@ -1324,17 +1322,17 @@ sequences below.
 The exceptional and closed-fibre topologies are cofinal.
 Ordinary Grothendieck existence algebraizes \(H_F\);
 meromorphic comparisons algebraize after fixed Cartier
-twists. As in Lemma~[D:twisted-connected-anchor-minimal-slopes],
+twists. As in Lemma~the integrated result stacks-sheaves-additions-lemma-d-twisted-connected-anchor-minimal-slopes,
 the ordinary bundles \(H_F\) have a common punctured
 restriction with coherent reflexive extension \(M\) to
 \(\operatorname{Spec}R\). Hence
 \[e(F)=\operatorname{length}_R(M/\Gamma(Y,H_F))
                               +\dim_k H^1(Y,H_F)\geq0
-                                                        \qquad(\text{D.TW.5})\]
+                                                        \qquad(\text{4})\]
 is a finite integer. Choose \(F\) minimizing it. This
-argument only uses ordinary existence for (D.TW.4),
+argument only uses ordinary existence for (3),
 exactly as in the previously proved one-curve version
-[StacksTwistedDepthD, Theorem30.27.1, Tag088E].
+Stacks (Theorem 30.27.1, Tag 088E).
 
 Let \(W_i\) be the spectral bundle of \(F|_{\mathcal D_i}\).
 For a locally free quotient \(W_i\mathchar\numexpr"3000+\symAMSa*"100+"10\relax  Q\)
@@ -1342,30 +1340,30 @@ in the root-curve category, form the elementary kernel
 of \(F\to\iota_{i*}\mathcal Q\). A quotient locally free
 on a Cartier divisor makes that kernel locally free
 on the regular root chart. Exact coarse Hom identifies
-the quotient of (D.TW.4) with
+the quotient of (3) with
 \[(\iota_{E_i})_* (h_i)_*
         (\pi_i)_*\mathcal Hom(V_i,Q),
-                                                        \qquad(\text{D.TW.6})\]
+                                                        \qquad(\text{5})\]
 where \(h_i:R_i\to E_i\) and
 \(\pi_i:\mathcal R_i\to R_i\). There is no further
 factor \(m_i\) in the Euler characteristic. Minimality
 therefore says
 \[\chi(\mathcal R_i,V_i^\vee\otimes Q)
-                                  \geq0.              \qquad(\text{D.TW.7})\]
+                                  \geq0.              \qquad(\text{6})\]
 
 For clarity the numerical estimate needed here follows
-directly from ordinary curve Riemann--Roch and (D.TW.1).
+directly from ordinary curve Riemann--Roch and the tame root-stack formula expressing parabolic degree as the coarse degree plus the sum of the normalized inertia weights.
 Tame pushforward is exact; the normalized weights of a
 rank-\(a\) bundle have total contribution between \(0\)
 and \(a\eta_i\). Parabolic degree is additive under
 tensor products in the usual rank-weighted formula.
-Using (D.TW.3), for any positive-rank bundle \(Q\) we obtain
+Using (2), for any positive-rank bundle \(Q\) we obtain
 \[\mu_{\rm par}(Q)+1-\gamma_i-2\eta_i
  \ \leq\
  \frac{\chi(\mathcal R_i,V_i^\vee\otimes Q)}
                   {w_i\operatorname{rk}Q}
  \ \leq\ \mu_{\rm par}(Q)+1-\gamma_i.
-                                                        \qquad(\text{D.TW.8})\]
+                                                        \qquad(\text{7})\]
 Thus every such quotient has parabolic slope at least
 \(\gamma_i-1\).
 
@@ -1384,8 +1382,8 @@ the inverse elementary transform has quotient
 \(\mathcal S(\mathcal D_i)\) and gives
 \[\chi(\mathcal R_i,V_i^\vee\otimes
                      \operatorname{Nor}_i(S))\leq0.
-                                                        \qquad(\text{D.TW.9})\]
-The lower estimate in (D.TW.8) consequently gives
+                                                        \qquad(\text{8})\]
+The lower estimate in (7) consequently gives
 \(\mu_{\rm par}(S)\leq\gamma_i-1+b_i+2\eta_i\).
 
 Finally take an ordinary subbundle or locally free
@@ -1398,11 +1396,11 @@ from their ordinary slope by a number in
 \([0,\eta_i]\). Applying the quotient estimate to the
 last ordinary Harder--Narasimhan quotient and the
 subobject estimate to the first subbundle proves
-(D.TW.2). This proves the assertion without assuming
-tensor semistability in positive characteristic. The precise construction and its proof are in Part D/post20\_research, D\_SNC\_tree\_minimal\_windows.tex, D:SNC-tree-minimal-marked-windows, lines 31--187.
+(1). This proves the assertion without assuming
+tensor semistability in positive characteristic.
 \end{proof}
 
-\noindent\textit{Source.} From ``Grothendieck's questions on cohomological dimension, Picard schemes, pointed torsors, and fundamental...'', Part D/post20\_research, D\_SNC\_tree\_minimal\_windows.tex, D:SNC-tree-minimal-marked-windows, lines 31–187. Check in the integration pass: independent re-proof.
+\noindent\textit{Source.} From ``Grothendieck's questions on cohomological dimension, Picard schemes, pointed torsors, and fundamental ...''. Check in the integration: targeted proof check.
 
 \begin{lemma}[Small framed sources for marked spectral bundles]
 \label{lemma-d-snc-tree-small-marked-source}
@@ -1412,11 +1410,11 @@ Fix a component \(i\), write \(m=m_i\), \(s=r/m\), and let
 for the adjacent root order and \(\mathcal P_x\) for the root
 point. After one fixed positive ordinary exceptional twist,
 every spectral bundle in the windows of
-[D:SNC-tree-minimal-marked-windows] has a presentation
+stacks-sheaves-additions-lemma-d-snc-tree-minimal-marked-windows has a presentation
 \[0\longrightarrow L^{-1}\longrightarrow P_0
        \longrightarrow W\longrightarrow0,
  \qquad (P_0)_0=\mathcal O_R^{s+1},\qquad
- L=\det W_0.                                      \qquad(\text{D.TP.1})\]
+ L=\det W_0.                                      \qquad(\text{1})\]
 The kernel has weight zero at every marked point. The source
 \(P_0\) has an explicit all-ring presentation using only
 homogeneous fibre frames at the marked points.
@@ -1424,17 +1422,17 @@ homogeneous fibre frames at the marked points.
 More precisely, put \(h=s+1\) and
 \[T=\mathcal O_{\mathcal R}
           \left(\sum_{x\in P}(d_x-1)\mathcal P_x\right).
-                                                        \qquad(\text{D.TP.2})\]
+                                                        \qquad(\text{2})\]
 For each marked point choose the normalized source weights
 \(0\leq a_{x\ell}<d_x\), \(1\leq\ell\leq h\), and put
 \(b_{x\ell}=d_x-1-a_{x\ell}\). Define the fixed sheaf
 \[Q_x=\bigoplus_{\ell=1}^{h}
            T/T(-b_{x\ell}\mathcal P_x),
- \qquad Q=\bigoplus_{x\in P}Q_x.                    \qquad(\text{D.TP.3})\]
+ \qquad Q=\bigoplus_{x\in P}Q_x.                    \qquad(\text{3})\]
 A zero summand is omitted. A frame \(g_x\in\operatorname{GL}_h\)
 defines the quotient \(T^h\to Q_x\) by applying \(g_x^{-1}\)
 and then the displayed component reductions. The kernel
-\[P(g)=\ker(T^h\longrightarrow Q)        \qquad(\text{D.TP.4})\]
+\[P(g)=\ker(T^h\longrightarrow Q)        \qquad(\text{4})\]
 is a vector bundle over every coefficient algebra, has
 coarse bundle \(\mathcal O^h\), and realizes the flags defined
 by the chosen frames and weights. These frames use
@@ -1442,7 +1440,7 @@ by the chosen frames and weights. These frames use
 The construction extends over the formal component, using
 the transverse root divisors in place of the root points.
 After applying the fixed inverse spectral construction,
-the quotient in (D.TP.1) lifts to that formal component.
+the quotient in (1) lifts to that formal component.
 Its kernel is a rank-\(m\) formal bundle with residual
 spectral line \(L^{-1}\).
 Here \(R\) is a complete excellent normal local domain of dimension two with algebraically closed coefficient and residue field \(k\) of characteristic \(p>0\), \(Y\to\operatorname{Spec}R\) is a projective regular resolution, and \(U=\operatorname{Spec}R\setminus\{\mathfrak m\}\) is its isomorphism locus. Its reduced exceptional divisor \(E=\bigcup_{i=1}^vE_i\) has strict normal crossings and tree dual graph; write \(g_i=g(E_i)\) and \(b_i=-E_i^2\). Fix \(n\) prime to \(p\), \(\alpha\in H^2_{\mathrm{et}}(U,\mu_n)\), and its geometric Brauer image \(\beta\in H^2_{\mathrm{et}}(U,\mathbb G_m)\). Let \(m_i\) be the exact order of the residue of \(\beta\) on \(E_i\), with \(m_i=1\) for zero. Let \(\mathcal X=\prod_Y\sqrt[m_i]{(Y,E_i)}\) be the product of the indicated root stacks, and \(\mathcal G\to\mathcal X\) the banded \(\mu_n\)-gerbe extending the actual class \(\alpha\). The reduced root components \(\mathcal D_i\) satisfy \(m_i\mathcal D_i=E_i\). Scalar weight one means that the central \(\mu_n\) acts through its standard character. The coefficient gerbe is completed along the union of its exceptional root components when formal bundles are used. The composite coarse map is denoted \(q\).
@@ -1453,7 +1451,7 @@ The minimal ordinary spectral windows are \(\gamma_i-1-\eta_i\leq\mu_{\min}(W_{i
 \begin{proof}
 Choose the positive twist to be \(-tA\), where \(A\) is the
 fixed strictly antinef cycle of
-[D:SNC-tree-uniform-Hom-depth]. Its degree on \(R\) is
+the integrated result algebraization-additions-proposition-d-snc-tree-uniform-hom-depth. Its degree on \(R\) is
 \(tm(-A\cdot E_i)\). The lower slope window, genus and
 number of marked points are all \(O(m)\). A single \(t\)
 therefore makes the coarse bundle generated and makes
@@ -1480,16 +1478,16 @@ In particular the positive-weight flag spaces are
 the chosen split lifts, not the full preimages of
 the target spaces. The resulting strict parabolic
 quotient has kernel with weight zero and
-gives (D.TP.1) under the exact root/flag equivalence
-[Borne2007D, Proposition3 and Theorem4]
-[BorneVistoli2012D, Theorem6.1].
+gives (1) under the exact root/flag equivalence
+BorneRoot (Proposition 3 and Theorem 4)
+BorneVistoliParabolic2012 (Theorem 6.1).
 Over a finite local Artinian coefficient algebra the
 closed-fibre generators lift by the same \(H^1\)
 vanishing and the coefficient-ideal filtration.
 Nakayama preserves generation. With the determinant
 marked, the kernel is the indicated fixed line.
 
-We verify (D.TP.4) without assuming the coefficient
+We verify (4) without assuming the coefficient
 ring reduced. At \(x\) take a root coordinate \(z\) with
 coarse coordinate \(z^{d_x}\). A local generator of \(T\)
 has character \(-(d_x-1)\). The kernel of its reduction
@@ -1511,7 +1509,7 @@ their inverses use \(2h^2\) entries at each of the
 On the lifted formal spectral cover, each marked
 point is the intersection with a transverse root
 divisor. Distinct such divisors are disjoint in this
-formal component. Repeat (D.TP.2)--(D.TP.4) with those
+formal component. Repeat (2)--(4) with those
 divisors. Frame entries are coefficients from the
 parameter algebra and hence define the same maps
 on these transverse divisors. Their equations are
@@ -1530,20 +1528,20 @@ lifts successively through every normal layer,
 including over a finite local Artinian coefficient
 base. It stays surjective by Nakayama. Its kernel
 is a vector bundle of rank \(m\), with the stated
-residual spectral line. This proves the lemma. The precise construction and its proof are in Part D/post21\_research, D\_SNC\_tree\_component\_presentations.tex, D:SNC-tree-small-marked-source, lines 14--145.
+residual spectral line. This proves the lemma.
 \end{proof}
 
-\noindent\textit{Source.} From ``Grothendieck's questions on cohomological dimension, Picard schemes, pointed torsors, and fundamental...'', Part D/post21\_research, D\_SNC\_tree\_component\_presentations.tex, D:SNC-tree-small-marked-source, lines 14–145. Check in the integration pass: independent re-proof.
+\noindent\textit{Source.} From ``Grothendieck's questions on cohomological dimension, Picard schemes, pointed torsors, and fundamental ...''. Check in the integration: targeted proof check.
 
 \begin{proposition}[Ramified spectral categories and noncommuting node pasting]
 \label{proposition-d-snc-general-residual-category}
-Retain (D.GG.3)--(D.GG.4) and fix the coefficient gerbe.
+Retain equation (3) of {[}etale-cohomology-additions-lemma-d-snc-general-brauer-geometry{]}--equation (4) of {[}etale-cohomology-additions-lemma-d-snc-general-brauer-geometry{]} and fix the coefficient gerbe.
 The scalar-weight-one category on normalized component
 \(i\) is, after a fixed neutralizing line, the category
 of vector bundles on
 \[\mathcal R_i=
    \sqrt[m_j/h_x]{(R_i,P_{ix})}_{x\in E_i\cap E_j},
-                                                        \qquad(\text{D.GG.7})\]
+                                                        \qquad(\text{1})\]
 where \(R_i\to E_i\) is the connected cyclic cover of
 degree \(m_i\) determined by its generic residue.
 It is tame of ramification index \(h_x\) at \(x\);
@@ -1556,7 +1554,7 @@ It is tame of ramification index \(h_x\) at \(x\);
  \#\operatorname{Marks}(\mathcal R_i)
    &=\sum_{x\in E_i\cap E_j}m_i/h_x
      \leq m_i\operatorname{valence}(i).
- \end{split}                                           \qquad(\text{D.GG.8})\]
+ \end{split}                                           \qquad(\text{2})\]
 Both the genus and the marked-point count are \(O(m_i)\)
 with constants depending only on \(Y,E\).
 
@@ -1568,12 +1566,12 @@ with \(D_x\)-equivariant identifications at each node.
 On the multiplicity-frame atlas, for a fixed node type
 \(V=\bigoplus_\lambda V_\lambda^{\oplus a_\lambda}\),
 the identifications and inverse identifications use
-\[2\sum_\lambda a_\lambda^2\leq 2r^2             \qquad(\text{D.GG.9})\]
+\[2\sum_\lambda a_\lambda^2\leq 2r^2             \qquad(\text{3})\]
 coordinates and quadratic equations, over every
 coefficient algebra.
 
 On the root-node rectangle
-\[B[s,t]/(s^{a a_i m_i},t^{a a_j m_j}),                 \qquad(\text{D.GG.10})\]
+\[B[s,t]/(s^{a a_i m_i},t^{a a_j m_j}),                 \qquad(\text{4})\]
 the equivariant Hom between rank-\(r\) and rank-\(r'\)
 objects has at most
 \((a a_i)(a a_j)rr'\) coefficient slots after choosing
@@ -1592,7 +1590,7 @@ quotient generators, their action on the fixed scalar
 weight is governed by
 \[X^b=\lambda,\quad Y^c=\mu,\quad
  XY=\zeta YX,\qquad \lambda,\mu\in k^*,\quad
-             \operatorname{ord}(\zeta)=h.             \qquad(\text{D.GG.11})\]
+             \operatorname{ord}(\zeta)=h.             \qquad(\text{5})\]
 The monomials \(X^aY^d\), \(0\leq a<b,0\leq d<c\),
 form a basis of this scalar block of the group algebra.
 Its centre is generated by \(X^h,Y^h\): commuting with
@@ -1608,7 +1606,7 @@ fixed scalars, realize it as \(M_h(k)\).
 They satisfy the prescribed powers, not powers chosen
 by deleting the Kummer part. This proves
 \[k[D_x]_{\text{scalar }1}
-               \simeq\prod_{bc/h^2}M_h(k).             \qquad(\text{D.GG.12})\]
+               \simeq\prod_{bc/h^2}M_h(k).             \qquad(\text{6})\]
 It also proves the transitivity used above: multiplying
 \(X,Y\) by ordinary \(b\)-th and \(c\)-th roots of unity
 acts transitively on the eigenvalues of \(X^h,Y^h\).
@@ -1617,7 +1615,7 @@ with any \(k\)-algebra. Multiplicity modules can be
 projective; the stated frame atlas trivializes them.
 
 Now apply the relative character construction of
-Proposition~[D:residual-twisted-spectral-category]
+Proposition~the integrated result stacks-sheaves-additions-proposition-d-residual-twisted-spectral-category
 to the generic root inertia over \(E_i\).
 The adjacent root inertia at \(x\) translates these
 characters by their commutator, so its permutation
@@ -1628,7 +1626,7 @@ the stabilizer at a point above \(x\) is the kernel
 of this permutation, of order \(m_j/h_x\).
 The strict-local chart is exactly the tame chart
 \(z=u^{h_x}\) with the residual root of order
-\(m_j/h_x\). This proves (D.GG.7), including the number
+\(m_j/h_x\). This proves (1), including the number
 of points and their orders, without claiming that
 \(R_i\to E_i\) is étale at a node.
 
@@ -1640,12 +1638,12 @@ Brauer group, a cyclic point root has
 \(\mathbb Z/d\) and \(R^2\pi_*\mathbf G_m=0\), and
 the point-supported sheaves have zero \(H^1\).
 This is the same exact Leray argument, using
-[Lieblich2011ResidualD, Lemmas4.1.1--4.1.3 and Proposition4.1.4], as in the tree category.
+SA12Lieblich2011ResidualD (Lemmas 4.1.1--4.1.3 and Proposition 4.1.4), as in the tree category.
 A neutralizing line gives the stated equivalence,
 whose inverse is finite pushforward of that line
 tensored with the spectral bundle. The rank is
 \(r=m_i s_i\). Tame Riemann--Hurwitz on \(R_i\to E_i\)
-gives (D.GG.8); each of the \(m_i/h_x\) points has
+gives (2); each of the \(m_i/h_x\) points has
 different exponent \(h_x-1\).
 
 The spectral torsor and its cyclic action lift uniquely
@@ -1663,13 +1661,13 @@ divisible. Fix such lifts as geometric references.
 No polynomial bound for their fixed coefficients
 is asserted or needed here.
 
-At a node, (D.GG.12) describes precisely how the two
+At a node, (6) describes precisely how the two
 branch spectral fibres induce a \(D_x\)-representation.
 They glue if and only if these representations are
 isomorphic. For fixed isotypic multiplicities, Schur
-matrix blocks give (D.GG.9). Over an arbitrary
+matrix blocks give (3). Over an arbitrary
 coefficient algebra this is ordinary Morita for the
-split algebras in (D.GG.12), after passing to the
+split algebras in (6), after passing to the
 frame atlas, not semisimplicity asserted fibrewise.
 The fibre-product ring
 \(B[s,t]/(st)=B[s]\times_B B[t]\), and the explicit
@@ -1677,7 +1675,7 @@ kernel construction for projective modules over it,
 give actual node pasting. Exact invariants preserve
 this construction because \(|D_x|\) is invertible.
 The full module statements are
-[StacksTreePastingD, Lemmas15.6.4--15.6.9, complete proofs]. Descent from the root charts
+Stacks (Lemmas 15.6.4--15.6.9, complete proofs). Descent from the root charts
 therefore gives the asserted reduced-curve category.
 
 Finally the scalar centre acts trivially on
@@ -1689,7 +1687,7 @@ character summands. The variables \(s,t\) carry the
 two corresponding root characters. For each Hom
 character, equivariance fixes one residue class for
 each exponent modulo \(m_i,m_j\). The rectangle in
-(D.GG.10) contains exactly \(a a_i\) and \(a a_j\)
+(4) contains exactly \(a a_i\) and \(a a_j\)
 choices in those two classes. Summing the dimensions
 of the Hom character spaces proves the slot bound.
 An actual equivariant bundle on this nilpotent
@@ -1700,10 +1698,10 @@ over every coefficient algebra locally on the
 projective-multiplicity frame atlas. Thus the slot
 calculation describes actual all-ring maps and their
 compositions, while retaining the noncommuting node
-inertia on the bundles themselves. The precise construction and its proof are in Part D/post22\_research, D\_SNC\_general\_Brauer\_geometry.tex, D:SNC-general-residual-category, lines 179--357.
+inertia on the bundles themselves.
 \end{proof}
 
-\noindent\textit{Source.} From ``Grothendieck's questions on cohomological dimension, Picard schemes, pointed torsors, and fundamental...'', Part D/post22\_research, D\_SNC\_general\_Brauer\_geometry.tex, D:SNC-general-residual-category, lines 179–357. Check in the integration pass: independent re-proof.
+\noindent\textit{Source.} From ``Grothendieck's questions on cohomological dimension, Picard schemes, pointed torsors, and fundamental ...''. Check in the integration: targeted proof check.
 
 \begin{proposition}[A rank-period generator after subdividing root nodes]
 \label{proposition-d-rank-period-generating-root-anchor}
@@ -1745,7 +1743,7 @@ properties.
   coarse map, and set
   \[\mathcal B=q_*\mathcal End(\mathcal A),\qquad
    \mathcal E=q_*\mathcal Hom(\mathcal A,\mathcal F).
-                                                          \qquad(\text{D.RA.1})\]
+                                                          \qquad(\text{1})\]
   The ordinary algebra \(\mathcal B\) is locally free of
   rank \(M^2\), and \(\mathcal E\) is locally free as a
   right \(\mathcal B\)-module of rank \(s\), locally for
@@ -1777,10 +1775,10 @@ Here the cohomology of \(\mu_n\) is étale cohomology, the geometric Brauer imag
 \emph{The known period-index input and the actual coefficient
 gerbe.}
 Theorem 2.1 of the author preprint of
-[C\_CTOP2000LocalPeriodIndex] states that a central
+Colliot-Thélène, Ojanguren and Parimala (CTOPHenselianSurfaces2002) states that a central
 division algebra of prime-to-\(p\) period \(M\) over the
-fraction field of an excellent henselian two-dimensional
-local domain with separably closed residue field is
+fraction field of the excellent henselian two-dimensional
+normal local domain here with separably closed residue field is
 cyclic of index \(M\). We use that precise local
 theorem, not a function-field theorem for algebraic
 surfaces. Its complete written proof is on pp.~11--12
@@ -1804,9 +1802,9 @@ The residue calculation and the vanishing of the
 prime-to-\(p\) Brauer group of the regular proper-local
 model give
 \[M=\operatorname{lcm}_i m_i,\qquad
-           h_x\mid m_i,\ m_j.                         \qquad(\text{D.RA.2})\]
+           h_x\mid m_i,\ m_j.                         \qquad(\text{2})\]
 These are precisely the assertions already proved in
-[D:SNC-general-Brauer-geometry].
+the integrated result etale-cohomology-additions-lemma-d-snc-general-brauer-geometry.
 We next compute the new residues before using the
 mixed-root extension of that result.
 
@@ -1815,7 +1813,7 @@ Work at a node \(x\) with regular parameters \(u,v\).
 In the strictly henselian completed local ring, the
 prime-to-\(p\) ramified class has the form
 \[c(u,v)_n,\qquad c\in\mathbb Z/n.
-                                                        \qquad(\text{D.RA.3})\]
+                                                        \qquad(\text{3})\]
 Indeed the two-dimensional residue complex first
 writes it as an unramified class plus two
 unit-parameter symbols and \(c(u,v)_n\).
@@ -1839,7 +1837,7 @@ order \(h_x\). The old generic residues are unchanged.
 Thus the only new root nodes have orders
 \[(m_i,h_x)\quad\hbox{or}\quad
                     (h_x,m_j),
- \qquad\hbox{commutator order }h_x.                   \qquad(\text{D.RA.4})\]
+ \qquad\hbox{commutator order }h_x.                   \qquad(\text{4})\]
 If \(h_x=1\), the exceptional curve carries no root;
 there is only the single old root inertia at each
 intersection point. This case must not be treated
@@ -1847,10 +1845,10 @@ as a node with two old root orders.
 
 The actual mixed-root Azumaya extension and the
 Kummer correction by an extending line bundle, proved
-in [D:SNC-general-Brauer-geometry], now give an
+in the integrated result etale-cohomology-additions-lemma-d-snc-general-brauer-geometry, now give an
 actual \(\mu_n\)-gerbe \(\mathcal G'\) restricting to
 \(\alpha\). The local Azumaya construction is the
-one in [Lieblich2011ResidualD, Proposition 3.2.1, complete pp.~10--11]; only its already verified
+one in SA12Lieblich2011ResidualD (Proposition 3.2.1, complete pp. 10--11); only its already verified
 componentwise-root application is used.
 In particular the scalar coefficient band remains
 \(\mu_n\), even when \(M<n\).
@@ -1858,7 +1856,7 @@ In particular the scalar coefficient band remains
 \emph{Extending the generic rank-\(M\) object.}
 The existing algebraic generating bundle on
 \(\mathcal G'\), supplied by
-[D:SNC-general-Brauer-geometry], is used here only
+the integrated result etale-cohomology-additions-lemma-d-snc-general-brauer-geometry, is used here only
 as a qualitative coherence tool. Apply its coarse
 Hom functor to the generic rank-\(M\) object.
 Extend the resulting finite generic module to a
@@ -1877,7 +1875,7 @@ remain scalar-weight one, and retain rank \(M\).
 This gives \(\mathcal A\).
 The reflexive extension and regular-surface facts
 are exactly the full proofs recorded under
-Lemma \ref{more-algebra-lemma-describe-reflexive-hull}, Lemma \ref{divisors-lemma-reflexive-over-regular-dim-2}.
+Stacks (Tag 0AVC, Lemma 15.24.19, and Tag 0B3N, Lemma 31.13.15).
 This construction is made over \(k\); it is not
 a claim that relative reflexive hulls preserve
 flatness over arbitrary coefficient rings.
@@ -1894,7 +1892,7 @@ the same multiplicity \(d/m\).
 This also follows directly by Galois permutation
 of the character eigenspaces. The exact residual
 category used here is
-[D:SNC-general-residual-category].
+the integrated result stacks-sheaves-additions-proposition-d-snc-general-residual-category.
 Multiplicities are locally constant along the
 whole component, including its smooth point on
 each new node branch.
@@ -1904,14 +1902,14 @@ every simple.}
 We give the mixed-order algebra, to avoid inferring
 a generating property just from total rank.
 At a geometric node of type \((m,h)\) in
-(D.RA.4), the central extension of
+(4), the central extension of
 \(\mu_m\times\mu_h\) by the scalar band has
 scalar-weight-one commutator of exact order \(h\).
 After scalar normalizations its twisted group
 algebra is generated by \(X,Y\) with
 \[X^m=1,\qquad Y^h=1,\qquad
         XY=\zeta YX,\quad \operatorname{ord}(\zeta)=h.
-                                                        \qquad(\text{D.RA.5})\]
+                                                        \qquad(\text{5})\]
 The scalar normalizations are made over the
 algebraically closed geometric residue field.
 They do not assert a splitting of the central
@@ -1931,13 +1929,12 @@ to exactly one orbit, once at each of its
 \(h\) branch characters. This is the explicit
 mixed-order special case of the node algebra
 already proved in
-[D:SNC-general-residual-category]; compare the
+the integrated result stacks-sheaves-additions-proposition-d-snc-general-residual-category; compare the
 central-extension and commutator computations in
-[Lieblich2011ResidualD, Lemma 4.3.1 and Proposition 4.3.2, complete
-pp.~13--14].
+SA12Lieblich2011ResidualD (Lemma 4.3.1 and Proposition 4.3.2, complete pp. 13--14).
 
 For \(\mathcal A\), every branch character has
-multiplicity \(M/m\). Equation (D.RA.5) therefore
+multiplicity \(M/m\). Equation (5) therefore
 forces every node simple to occur with multiplicity
 \(M/m>0\). For \(\mathcal F\), the same multiplicity
 is \(r/m=s(M/m)\). The other new node type is
@@ -2005,19 +2002,21 @@ transforms are mutually disjoint, as are new
 exceptional curves. Thus the stated centre
 and graph counts are exact. The already proved
 pullback comparison for the inherited cycles
-applies to these ordinary point blowups. The precise construction and its proof are in Part C/post28\_research, D\_rank\_period\_generating\_root\_anchor.tex, D:rank-period-generating-root-anchor, lines 5--312.
+applies to these ordinary point blowups.
+
+Colliot-Thélène and Skorobogatov, The Brauer--Grothendieck Group, Theorem 10.3.5(i), state both cyclicity and ind(D)=exp(D) for the normal henselian excellent ring and the prime-to-residue-characteristic exponent used here. Their proof credits Ford and Saltman, Division algebras over henselian surfaces (1989), Theorem 1.6, as well as CTOP Theorem 2.1. The older citation gives priority for the division-algebra input; neither theorem claims the rank-M mixed-root generating bundle.
 \end{proof}
 
-\noindent\textit{Source.} From ``Grothendieck's questions on cohomological dimension, Picard schemes, pointed torsors, and fundamental...'', Part C/post28\_research, D\_rank\_period\_generating\_root\_anchor.tex, D:rank-period-generating-root-anchor, lines 5–312. Check in the integration pass: independent re-proof.
+\noindent\textit{Source.} From ``Grothendieck's questions on cohomological dimension, Picard schemes, pointed torsors, and fundamental ...''. Check in the integration: targeted proof check.
 
 \section{What was learned}
 \label{section-learned}
 
 \noindent
-A direct-sum character decomposition on an individual component loses both the final torsor translation under Frobenius and the projective multiplicity modules at a node. Keeping the actual coefficient gerbe fixes the shift of degrees under a change of neutralizing line. For small presentations one can control slopes by modifying extremal quotients one at a time, which avoids assuming tensor semistability in positive characteristic. This accounts for the extra lattice and node information in the finite Hom presentations of the moduli chapter.
+Twists that are trivial on the punctured surface can change the characters seen along the exceptional curves and at their intersections. Accounting for both kinds of strata gives the rank estimate.
 
 \noindent
-The chapter follows the Stacks project, Cadman (2007), ``Grothendieck's questions on cohomological dimension, Picard schemes, pointed torsors, and fundamental...''.
+The chapter follows the Stacks project, Cadman (2007).
 
 \bibliography{stacks-sheaves-additions}
 \bibliographystyle{amsalpha}

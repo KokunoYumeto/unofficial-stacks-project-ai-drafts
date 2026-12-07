@@ -1614,7 +1614,7 @@ topology. The converse is the content of the following theorem.
 \cite[Expos\'e 190, n\textsuperscript{o} 3, pp. 308--310]{FGA} and
 \cite[Expos\'e XII, Th\'eor\`eme 5.1]{SGA1}.
 \end{reference}
-Let $X$ be a scheme of finite type over $\mathbf{C}$. The analytification
+Let $X$ be a scheme locally of finite type over $\mathbf{C}$. The analytification
 functor is an equivalence between
 \begin{enumerate}
 \item schemes finite \'etale over $X$, and
@@ -1626,17 +1626,17 @@ covering spaces of $X(\mathbf{C})$.
 
 \begin{proof}
 This is the Riemann existence theorem; see
-\cite[Expos\'e XII, Th\'eor\`eme 5.1]{SGA1}. In particular, no normality
+(SGA 1, Expos\'e XII, Th\'eor\`eme 5.1). In particular, no normality
 hypothesis on $X$ is needed. The passage from a reduced scheme to an arbitrary
 scheme is also visible algebraically: $X_{red} \to X$ is a universal
-homeomorphism, so Proposition \ref{proposition-universal-homeomorphism}
+homeomorphism, so Proposition (Stacks, tag 0BQN)
 identifies their categories of finite \'etale covers, while
 $X_{red}(\mathbf{C}) = X(\mathbf{C})$.
 \end{proof}
 
 \begin{lemma}
 \label{lemma-fundamental-group-complex}
-Let $X$ be a connected scheme of finite type over $\mathbf{C}$, let
+Let $X$ be a connected scheme locally of finite type over $\mathbf{C}$, let
 $x \in X(\mathbf{C})$, and let $\overline{x}$ be the corresponding geometric
 point. There is a canonical isomorphism
 $$
@@ -1649,9 +1649,9 @@ fundamental group.
 \end{lemma}
 
 \begin{proof}
-Apply Theorem \ref{theorem-riemann-existence} to the fibre functors at $x$ and
+Apply Theorem [pione-theorem-riemann-existence] to the fibre functors at $x$ and
 use the classification of finite covering spaces; equivalently, this is
-\cite[Expos\'e XII, Corollaire 5.2]{SGA1}.
+(SGA 1, Expos\'e XII, Corollaire 5.2).
 \end{proof}
 
 
@@ -3635,7 +3635,7 @@ is $H$, and there is a short exact sequence
 $$
 1 \longrightarrow \pi_1(C, \overline{x}) \longrightarrow
 \pi_1(X, \overline{x}) \longrightarrow H \longrightarrow 1.
-$$
+$$ The same conclusion holds for a connected quasi-compact quasi-separated $k$-scheme whenever its geometric connected components are finite in number and open and closed.
 \end{lemma}
 
 \begin{proof}
@@ -3643,7 +3643,7 @@ The connected components of $X_{\overline{k}}$ are open and closed and
 there are only finitely many of them. The group $G_k$ acts transitively on
 this finite set: a union of orbits would be a $G_k$-stable open and closed
 subset and hence would descend to an open and closed subset of $X$ by
-Varieties, Lemma \ref{varieties-lemma-closed-fixed-by-Galois}, applied also
+Varieties, Lemma (Stacks, tag 038B), applied also
 to its complement. This would contradict the connectedness of $X$.
 In particular, $H$ is open in $G_k$.
 
@@ -3657,14 +3657,14 @@ $\overline{k}$ its source is the disjoint union of the conjugates of $C$,
 one for every coset of $H$ in $G_k$, and the morphism identifies these
 with all the connected components of $X_{\overline{k}}$. It is therefore
 an isomorphism after this faithfully flat base change, hence an isomorphism
-by Descent, Lemma \ref{descent-lemma-descending-property-isomorphism}.
+by Descent, Lemma (Stacks, tag 02L4).
 
 \medskip\noindent
 Thus $X$, as a scheme, has the $k'$-structure $X'$, and its base change
 to $\overline{k}$ over $k'$ is the connected scheme $C$. Applying
-Lemma \ref{lemma-ses-field} to $X'/k'$ gives the displayed exact sequence
+Lemma (Stacks, tag 0BTX) to $X'/k'$ gives the displayed exact sequence
 and identifies the image in $G_k$ with
-$\text{Gal}(\overline{k}/k') = H$.
+$\text{Gal}(\overline{k}/k') = H$. For this extension each clopen subscheme and its complement descend across the purely inseparable algebraic extension by topological invariance. Their defining finite partitions over the separable closure descend to a finite Galois extension by finite presentation of clopen immersions and descent along affine limits. The same transitive action and orbit descent apply, and the geometrically connected exact sequence in tag 0BTX needs only quasi-compactness and quasi-separatedness.
 \end{proof}
 
 
@@ -3713,7 +3713,7 @@ $$
 $$
 as an isomorphism, where $f' : X' \to S'$ is the projection; see
 Cohomology of Schemes, Lemma
-\ref{coherent-lemma-flat-base-change-cohomology}. Hence
+(Stacks, tag 02KH). Hence
 $$
 \Gamma(S', \mathcal{O}_{S'}) = \Gamma(X', \mathcal{O}_{X'}).
 $$
@@ -3721,7 +3721,7 @@ If $X'$ were disconnected, the right hand side would contain a nontrivial
 idempotent, contrary to the connectedness of $S'$. Thus pullback by $f$
 sends every connected finite \'etale cover of $S$ to a connected finite
 \'etale cover of $X$. The result follows from
-Lemma \ref{lemma-functoriality-galois-surjective}.
+Lemma (Stacks, tag 0BN6).
 \end{proof}
 
 \begin{lemma}
@@ -3734,7 +3734,7 @@ $$
 X \times_S T \longrightarrow X
 $$
 is \'etale at every point over $t$, then $p$ is \'etale at $t$.
-Consequently, if the base change is \'etale, then $p$ is \'etale.
+Consequently, if the base change is \'etale, then $p$ is \'etale. More generally it suffices that $f$ be quasi-compact, quasi-separated and universally closed, with the same structure-sheaf identity.
 \end{lemma}
 
 \begin{proof}
@@ -3745,8 +3745,8 @@ structure sheaf with zero.
 \medskip\noindent
 The assertion is \'etale local around $s$ and $t$. After an \'etale base change
 the equality of structure sheaves is preserved by Cohomology of Schemes,
-Lemma \ref{coherent-lemma-flat-base-change-cohomology}. Thus, by \'Etale
-Morphisms, Lemma \ref{etale-lemma-finite-unramified-etale-local}, we may
+Lemma (Stacks, tag 02KH). Thus, by \'Etale
+Morphisms, Lemma (Stacks, tag 04HJ), we may
 assume that $S$ is affine and
 $$
 T = \coprod T_i
@@ -3759,7 +3759,7 @@ $s$, we may therefore assume that $X_{T_1} \to X$ is \'etale.
 \medskip\noindent
 The morphism $X_{T_1} \to X$ is both a closed immersion and \'etale, and hence
 is an open immersion by \'Etale Morphisms, Theorem
-\ref{etale-theorem-etale-radicial-open}. Thus $X_{T_1}$ is open and closed in
+(Stacks, tag 025G). Thus $X_{T_1}$ is open and closed in
 $X$. It is defined by an idempotent in
 $$
 \Gamma(X, \mathcal{O}_X) = \Gamma(S, \mathcal{O}_S).
@@ -3773,7 +3773,7 @@ $X$ is zero; the equality $\mathcal{O}_S = f_*\mathcal{O}_X$ therefore gives
 $\mathcal{I}_1|_{S_1} = 0$. Over $S \setminus S_1$ the scheme $X_{T_1}$ is
 empty. Surjectivity of $f$ then implies that $T_1$ is empty there. Hence
 $T_1 = S_1$. Thus $T_1 \to S$ is an open immersion as well as a closed
-immersion, proving that $p$ is \'etale at $t$.
+immersion, proving that $p$ is \'etale at $t$. Indeed the proof only uses universal closedness to remove the image of each bad locus and ensure surjectivity, and quasi-compactness and quasi-separatedness for flat base change of functions. These hypotheses persist under the étale localizations used here.
 \end{proof}
 
 \begin{lemma}
@@ -3808,40 +3808,7 @@ is an isomorphism over $V$.
 \end{lemma}
 
 \begin{proof}
-Write $g : X' \to T$ for the first morphism in the Stein factorization and
-consider
-$$
-\varphi = (h, g) : X' \longrightarrow X \times_S T.
-$$
-By More on Morphisms, Theorem
-\ref{more-morphisms-theorem-stein-factorization-general}, the scheme $T$ is
-the relative spectrum of $(f \circ h)_*\mathcal{O}_{X'}$. This algebra is
-coherent by Cohomology of Schemes, Proposition
-\ref{coherent-proposition-proper-pushforward-coherent}; hence $T$ is finite
-over $S$. It follows that $\varphi$ is finite. Its fibre over $t$ is the
-canonical morphism in assumption (2), and therefore is an isomorphism. The
-isomorphism locus of $\varphi$ is open in $X \times_S T$. Its complement has
-closed image in $T$, because
-$X \times_S T \to T$ is proper, and this image does not contain $t$.
-Let $W \subset T$ be the complement of this image. Thus $W$ is an open
-neighbourhood of $t$ and $\varphi$ is an isomorphism over $W$.
-
-\medskip\noindent
-Choose $c \in C$. Via the isomorphism over $W$, the morphism $h$ is the base
-change of $T \to S$ by $X \to S$ in a neighbourhood of $c$. Consequently
-$$
-\Omega_{T/S, t} \otimes_{\mathcal{O}_{T, t}} \kappa(c)
-= \Omega_{X'/X, c} \otimes_{\mathcal{O}_{X', c}} \kappa(c) = 0
-$$
-by assumption (1). Since $\kappa(c)$ is a field extension of $\kappa(t)$,
-faithful flatness and Nakayama's lemma give $\Omega_{T/S, t} = 0$.
-The morphism $T \to S$ is finite and hence locally of finite type, so
-Morphisms, Lemma \ref{morphisms-lemma-unramified-omega-zero} shows that it is
-unramified at $t$. The isomorphism over $W$ and assumption (1) also show that
-$X \times_S T \to X$ is \'etale at every point over $t$. Lemma
-\ref{lemma-finite-unramified-etale-after-pullback} now shows that $T \to S$ is
-\'etale at $t$. Intersecting $W$ with the \'etale locus gives the required
-open neighbourhood $V$.
+By flat base change for functions, formation of the finite Stein algebra commutes with strict henselization at $s$. The field extension $\kappa(t)/\kappa(s)$ is finite separable: the map $C\to X_s$ is finite étale, is the scalar extension in condition (2), and étaleness descends faithfully flatly by the nonempty $\kappa(s)$-scheme $X_s$. Work over the strict henselization $A$ of $\mathcal O_{S,s}$ and choose a geometric lift of $t$. The finite $A$-algebra of the Stein factor splits as a product of local factors. The corresponding open and closed proper summand $Y$ of $X'_A$ has closed fibre mapped isomorphically to $X_{\kappa(A/\mathfrak m_A)}$: indeed the clopen component in the original $s$-fibre is $X_s\otimes\kappa(t)$, separability splits its scalar factor, and the fibres of the Stein morphism for $X_A\to\operatorname{Spec} A$ are geometrically connected. By condition (1) the finite map $Y\to X_A$ is étale all along this closed fibre. Its nonétale locus is closed in $Y$; its image in the local base is closed by properness and misses the closed point, so it is empty. Its degree is one on the closed fibre and hence everywhere: $X_A$ is connected, since $\Gamma(X_A,\mathcal O)=A$ has no nontrivial idempotent. Therefore $Y\simeq X_A$. Its Stein algebra is $A$, so the chosen factor of $T_A$ is $\operatorname{Spec} A$ and the canonical comparison is an isomorphism there. Étaleness descends to $t$. At every point above $t$ the finite comparison is an isomorphism locally by faithfully flat descent on the target stalks. Its nonisomorphism locus is closed (the kernel and cokernel are coherent), and has closed image in $T$ by properness. Removing that image and restricting to the étale locus gives the desired open neighbourhood.
 \end{proof}
 
 \begin{lemma}
@@ -3870,20 +3837,20 @@ is an isomorphism.
 \end{enumerate}
 In particular, a finite \'etale cover of $X$ is pulled back from a finite
 \'etale cover of $S$ if and only if it is geometrically trivial on every
-fibre of $f$; the cover of $S$ is then unique up to unique isomorphism.
+fibre of $f$; the cover of $S$ is then unique up to unique isomorphism. Uniqueness here concerns the descended cover equipped with its identification after pullback.
 \end{lemma}
 
 \begin{proof}
 The fibres of $f$ are geometrically connected by the structure-sheaf identity
 in the statement and
 More on Morphisms, Theorem
-\ref{more-morphisms-theorem-stein-factorization-general}. Thus if (1) holds,
+(Stacks, tag 03H2). Thus if (1) holds,
 then (2) follows by taking fibres. Conversely, assume (2). The
 morphism $h$ is \'etale along every $C$, so
-Lemma \ref{lemma-local-Stein-trivial-component}, applied at every point of
+Lemma [pione-lemma-local-Stein-trivial-component], applied at every point of
 $T$, shows that $T \to S$ is \'etale and that $\varphi$ is an isomorphism.
 The morphism $T \to S$ is finite by the proof of
-Lemma \ref{lemma-local-Stein-trivial-component}.
+Lemma [pione-lemma-local-Stein-trivial-component].
 
 \medskip\noindent
 Finally, if $X'$ is pulled back from a finite \'etale cover $T' \to S$, then
@@ -3899,7 +3866,7 @@ Hence $T'$ is the middle term of the Stein factorization, proving uniqueness.
 \begin{reference}
 \cite[Expos\'e 182, Corollaire 2, p. 214]{FGA}
 \end{reference}
-In the situation of Lemma \ref{lemma-local-Stein-trivial-component}, assume in
+In the situation of Lemma [pione-lemma-local-Stein-trivial-component], assume in
 addition that $S$, $X$, and $X'$ are integral. Let $K$, $L$, and $L'$ be their
 function fields. Then there is a finite separable extension $K'/K$ contained
 in $L'$ such that the multiplication map
@@ -3916,7 +3883,7 @@ it is the relative spectrum of $(f \circ h)_*\mathcal{O}_{X'}$, and the ring
 of sections over every nonempty affine open of $T$ is the ring of sections of
 a nonempty open of the integral scheme $X'$, hence is a domain. Let $K'$ be
 the function field of $T$. The morphism $T \to S$ is finite by the proof of
-Lemma \ref{lemma-local-Stein-trivial-component}.
+Lemma [pione-lemma-local-Stein-trivial-component].
 
 \medskip\noindent
 The same lemma gives a nonempty open $V \subset T$ which is \'etale over $S$
@@ -4058,13 +4025,13 @@ to unique isomorphism.
 The finite \'etale cover $Y \to X$ corresponds to a finite set with a
 continuous action of $\pi_1(X)$. It is pulled back from $S$ if and only if
 this action factors through $\pi_1(X) \to \pi_1(S)$. By
-Proposition \ref{proposition-first-homotopy-sequence}, this map is surjective
+Proposition (Stacks, tag 0C0J), this map is surjective
 and its kernel is the image of $\pi_1(X_{\overline{s}})$. Thus the action
 factors through $\pi_1(S)$ if and only if its restriction to
 $\pi_1(X_{\overline{s}})$ is trivial. By the Galois category description,
 the latter condition is exactly (2). Uniqueness follows from the full
 faithfulness of $\textit{F\'Et}_S \to \textit{F\'Et}_X$, proved in
-Proposition \ref{proposition-first-homotopy-sequence}.
+Proposition (Stacks, tag 0C0J).
 \end{proof}
 
 \begin{lemma}
@@ -4090,17 +4057,17 @@ $$
 \pi_1(X \times_k Y, \overline{z}) \longrightarrow
 \pi_1(X, \overline{x}) \times \pi_1(Y, \overline{y})
 $$
-is injective. If $k$ is algebraically closed, then it is an isomorphism.
+is injective. If $k$ is algebraically closed, then it is an isomorphism. More generally the connected components of the product correspond to double cosets $H_X\backslash G_k/H_Y$. On the component indexed by $g$ the arithmetic image is $H_X\cap gH_Yg^{-1}$. Here $H_X,H_Y$ stabilize the selected geometric components.
 \end{lemma}
 
 \begin{proof}
 We first prove the result when $k$ is algebraically closed. By
-Lemma \ref{lemma-thickening} we may replace $X$ and $Y$ by their reductions.
+Lemma (Stacks, tag 0BQB) we may replace $X$ and $Y$ by their reductions.
 The induced closed immersion between the products is a thickening as all
 schemes in question are Noetherian, so this replacement does not change the
 fundamental group of the product either. The resulting schemes are
 geometrically reduced by Varieties, Lemma
-\ref{varieties-lemma-perfect-reduced}. After interchanging
+(Stacks, tag 020I). After interchanging
 $X$ and $Y$ if necessary, we may assume that $X$ is proper. The projection
 $$
 p : X \times_k Y \longrightarrow Y
@@ -4108,7 +4075,7 @@ $$
 is flat, proper, and of finite presentation, and its geometric fibres are
 connected and reduced. The assertion is unaffected by changing base points,
 so we may choose them to be $k$-rational. Proposition
-\ref{proposition-first-homotopy-sequence} therefore gives an exact sequence
+(Stacks, tag 0C0J) therefore gives an exact sequence
 $$
 \pi_1(X) \longrightarrow \pi_1(X \times_k Y)
 \longrightarrow \pi_1(Y) \longrightarrow 1.
@@ -4138,7 +4105,7 @@ $$
 P = \pi_1(X, \overline{x}) \times_{G_k}
 \pi_1(Y, \overline{y}).
 $$
-Lemma \ref{lemma-ses-field-component}, applied to $X$, $Y$, and $W$, gives
+Lemma [pione-lemma-ses-field-component], applied to $X$, $Y$, and $W$, gives
 a commutative diagram with exact rows
 $$
 \xymatrix{
@@ -4156,7 +4123,7 @@ $\pi_1(X, \overline{x}) \to H_X$ and
 $\pi_1(Y, \overline{y}) \to H_Y$ are surjective. The left vertical arrow
 is an isomorphism by the algebraically closed case; if one of $X$ and $Y$
 is proper, then the corresponding geometric component is proper. The middle
-vertical arrow is therefore an isomorphism by a diagram chase.
+vertical arrow is therefore an isomorphism by a diagram chase. All geometric components are products of the components of the two geometric factors. They form the $G_k$-set $(G_k/H_X)\times(G_k/H_Y)$. Its diagonal orbits give the components over $k$ by descent, and every orbit has a representative $(H_X,gH_Y)$ with stabilizer $H_X\cap gH_Yg^{-1}$. Applying the arithmetic component sequence proves the claim.
 \end{proof}
 
 
@@ -7288,10 +7255,10 @@ $$
 \pi_1(X) \cong \pi_1(X_{0, \overline{k}_0})
 \cong \pi_1(X_{0, \mathbf{C}})
 $$
-by Lemma \ref{lemma-finite-etale-invariant-over-proper}. The genus is
+by Lemma (Stacks, tag 0A49). The genus is
 unchanged by Algebraic Curves, Lemma
-\ref{curves-lemma-genus-base-change}. By the Riemann existence theorem
-\cite[Expos\'e XII, Corollaire 5.2]{SGA1}, the last group is the profinite
+(Stacks, tag 0BY9). By the Riemann existence theorem
+(SGA 1, Expos\'e XII, Corollaire 5.2), the last group is the profinite
 completion of the usual fundamental group of a compact Riemann surface of
 genus $g$. The latter has the presentation
 $$
@@ -7303,20 +7270,20 @@ This proves the result in characteristic zero.
 \medskip\noindent
 Assume that $k$ has characteristic $p > 0$. Choose a Cohen ring $A$ with
 residue field $k$ by Algebra, Lemma
-\ref{algebra-lemma-cohen-rings-exist}. By Deformation Theory, Lemma
-\ref{defos-lemma-smooth-proper-curve-lift-complete-local}, there is a
+(Stacks, tag 0328). By Deformation Theory, Lemma
+[defos-lemma-smooth-proper-curve-lift-complete-local], there is a
 smooth projective morphism $\mathcal{X} \to \Spec(A)$ whose special fibre
 is $X$. Its geometric fibres are connected by More on Morphisms, Lemma
-\ref{more-morphisms-lemma-proper-flat-geom-red}; indeed, the number of
+(Stacks, tag 0E0N); indeed, the number of
 geometric connected components is locally constant and is one on the
 special fibre. If $\overline{K}$ is an algebraic closure of the fraction
 field of $A$, then $\mathcal{X}_{\overline{K}}$ has genus $g$ by
 Algebraic Curves, Lemma
-\ref{curves-lemma-genus-in-nodal-family-of-curves}. The characteristic-zero
+(Stacks, tag 0GKA). The characteristic-zero
 case supplies $2g$ generators with the stated relation for
 $\pi_1(\mathcal{X}_{\overline{K}})$. Their images have the same relation
 and topologically generate $\pi_1(X)$ because the specialization map is
-surjective by Lemma \ref{lemma-specialization-map-surjective}.
+surjective by Lemma (Stacks, tag 0C0P).
 \end{proof}
 
 \begin{proposition}
@@ -7324,19 +7291,19 @@ surjective by Lemma \ref{lemma-specialization-map-surjective}.
 \begin{reference}
 \cite[Expos\'e 182, Corollaire 4, pp. 217--218]{FGA}
 \end{reference}
-Let $k$ be an algebraically closed field. Let $X$ be a smooth projective
+Let $k$ be an algebraically closed field. Let $X$ be a proper
 connected scheme over $k$. Then $\pi_1(X)$ is topologically finitely
 generated.
 \end{proposition}
 
 \begin{proof}
-We argue by induction on $d = \dim(X)$. If $d = 0$, then $X = \Spec(k)$,
+For arbitrary proper connected schemes this is SGA 1, X, Theorem 2.9. Chow’s lemma and normalization give a proper surjection from finitely many normal projective schemes. Descent of finite generation along this surjection is SGA 1, IX, 5.2. For a normal projective scheme of dimension at least two the hyperplane descent argument of X, 2.9 reduces to lower dimension, and X, 2.6 treats smooth proper curves. The following alternative proof applies to the original smooth projective case. We argue by induction on $d = \dim(X)$. If $d = 0$, then $X = \Spec(k)$,
 and if $d = 1$, the result follows from
-Lemma \ref{lemma-fundamental-group-smooth-proper-curve-generators}.
+Lemma [pione-lemma-fundamental-group-smooth-proper-curve-generators].
 Assume $d \geq 2$. Since $X$ is smooth and connected, it is irreducible.
 Choose a projective embedding of $X$. There is a hyperplane section
 $Y \subset X$ which is smooth and irreducible by More on Morphisms,
-Remark \ref{more-morphisms-remark-geometric-proof-bertini-irreducible}.
+Remark (Stacks, tag 0G4G).
 
 For $x \in X \setminus Y$, regularity of $X$ and the dimension formula give
 $$
@@ -7344,9 +7311,9 @@ $$
 $$
 Hence the restriction functor
 $\textit{F\'Et}_X \to \textit{F\'Et}_Y$ is fully faithful by
-Proposition \ref{proposition-lefschetz-fully-faithful}. Consequently the map
+Proposition (Stacks, tag 0ELC). Consequently the map
 $\pi_1(Y) \to \pi_1(X)$ is surjective by
-Lemma \ref{lemma-functoriality-galois-surjective}. The induction hypothesis
+Lemma (Stacks, tag 0BN6). The induction hypothesis
 shows that $\pi_1(Y)$ is topologically finitely generated, and the same is
 therefore true of its quotient $\pi_1(X)$.
 \end{proof}
@@ -8032,7 +7999,7 @@ sp^t :
 $$
 It is surjective. If the characteristic of $\kappa(\overline{s}_0)$ is zero,
 then it is an isomorphism. If that characteristic is $p > 0$, then it induces
-an isomorphism on maximal prime-to-$p$ quotients.
+an isomorphism on maximal prime-to-$p$ quotients. The same conclusions hold for a divisor with normal crossings relative to $S$. At a specialization staying on the same set of local boundary components, the image of an inertia subgroup is an inertia subgroup at the special point.
 \end{theorem}
 
 \begin{proof}
@@ -8041,7 +8008,7 @@ branch. The cited base change theorem for tame covers says that finite tame
 covers on the two geometric fibres are related by a specialization functor.
 Its degree-zero assertion makes this functor fully faithful. Hence the
 associated homomorphism of Galois groups is surjective by
-Lemma \ref{lemma-functoriality-galois-surjective}.
+Lemma (Stacks, tag 0BN6).
 
 If a finite group $G$ has order invertible at $\overline{s}_0$, the
 degree-one assertion of the same base change theorem identifies the
@@ -8051,7 +8018,7 @@ specialization gives an equivalence on the finite Galois objects of
 prime-to-$p$ order when the residue characteristic is $p > 0$, which is
 exactly the asserted isomorphism on maximal prime-to-$p$ quotients. In residue
 characteristic zero this applies to every finite group and proves that
-$sp^t$ itself is an isomorphism.
+$sp^t$ itself is an isomorphism. For the extension use the relative normal-crossings statement of SGA 1, XIII, Corollary 2.9 and \S{}2.10. The inertia assertion under the equal-component hypothesis is Lemma 2.11 there.
 \end{proof}
 
 \begin{proposition}
@@ -8089,29 +8056,29 @@ inertia group above $s_j$ is generated by $\sigma_j$.
 \begin{proof}
 In characteristic zero every finite cover is tame along the boundary.
 After spreading out the pointed curve and using
-Theorem \ref{theorem-tame-specialization} in characteristic zero, we may
+Theorem [pione-theorem-tame-specialization] in characteristic zero, we may
 embed the field of definition into $\mathbf{C}$. The Riemann existence
-theorem \cite[Expos\'e XII, Corollaire 5.2]{SGA1} identifies the fundamental
+theorem (SGA 1, Expos\'e XII, Corollaire 5.2) identifies the fundamental
 group with the profinite completion of the topological fundamental group of
 a genus $g$ surface punctured at $n$ points. This gives the generators, the
 relation, and the inertia description.
 
 Suppose $k$ has characteristic $p > 0$. Choose a Cohen ring $A$ with residue
 field $k$. By Deformation Theory, Lemma
-\ref{defos-lemma-smooth-proper-curve-lift-complete-local}, the curve $X$
+[defos-lemma-smooth-proper-curve-lift-complete-local], the curve $X$
 lifts to a smooth projective curve $\mathcal{X}$ over $A$. Each $s_j$ lifts
 to a section of $\mathcal{X} \to \Spec(A)$ by More on Algebra, Lemma
-\ref{more-algebra-lemma-lift-smooth-henselian}; the sections are disjoint
+(Stacks, tag 0H74); the sections are disjoint
 because their special-fibre points are distinct. Their union is a smooth
 relative effective Cartier divisor $\mathcal{D}$. The geometric generic
 fibre has genus $g$ as in the proof of
-Lemma \ref{lemma-fundamental-group-smooth-proper-curve-generators}.
+Lemma [pione-lemma-fundamental-group-smooth-proper-curve-generators].
 
-Apply Theorem \ref{theorem-tame-specialization} to
+Apply Theorem [pione-theorem-tame-specialization] to
 $(\mathcal{X}, \mathcal{D})$. The images of the characteristic-zero
 generators topologically generate the tame fundamental group of the special
 fibre and satisfy the displayed relation. The local standard tame coverings
-of Example \ref{example-tamely-ramified} show that the image of each
+of Example (Stacks, tag 0EYF) show that the image of each
 $\sigma_j$ generates the corresponding tame inertia group. The same theorem
 identifies the maximal prime-to-$p$ quotients, proving that there are no
 further relations there. The final formulation follows from the Galois

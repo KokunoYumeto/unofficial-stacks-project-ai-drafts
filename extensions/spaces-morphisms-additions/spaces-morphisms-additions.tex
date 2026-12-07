@@ -1,0 +1,92 @@
+% AI-written extension chapter of the AI-integrated Stacks edition, assembled by script
+% (stacks_format_library/extensions_cut/integrate_cut_all.py, Claude Opus 5.5 at effort max, 7 December 2026)
+% from the integration INTEGRATE_STACKS_ALGEBRAIC_GEOMETRY_ALL of GPT-6 Astra (OpenAI), ChatGPT Pro mode
+% (5-7 December 2026). Original text and proofs: CC0-1.0. The Stacks project's own text is neither modified nor
+% copied here. Provenance, literature and checks: RECORDS.jsonl beside this file.
+
+\input{preamble}
+
+\begin{document}
+
+\title{Additions to Morphisms of Algebraic Spaces}
+
+\maketitle
+
+\phantomsection
+\label{section-phantom}
+
+\tableofcontents
+
+\section{Introduction}
+\label{section-introduction}
+
+\noindent
+This chapter is a suggested addition beside Chapter~\ref{spaces-morphisms-section-phantom}. It holds 3 results of this project's AI research runs. An integration by GPT-6 Astra (OpenAI), ChatGPT Pro mode, read all of this project's algebraic geometry on 5--7 December 2026: the results library, the index of results, the Grothendieck-series and tome runs and this edition's additions. It merged repeats, placed each result beside the section of the Stacks project it extends, wrote its statement in the Stacks project's conventions, credited each result that the literature states to the earliest work it found, at the place, and completed proofs that had gaps; the gaps it could not close are marked as open points. After each result: where it is from, its relation to the Stacks project, and the check the integration made. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
+
+\noindent
+A torsor under an abelian scheme is naturally an algebraic space. One way to prove that it is a scheme is to find a schematic open meeting every geometric fibre. Translation by the group spreads the open through the homogeneous fibres. The local schematicity theorem for homogeneous spaces and descent to a base of finite presentation give the criterion without a noetherian hypothesis on the original base. A proper modification can supply the required open. For a flat source of finite presentation, a fibrewise isomorphism near a point yields an étale neighborhood there. Properness removes the image of the complement of the étale locus. The resulting finite étale morphism has rank one on a neighborhood and hence is an isomorphism.
+
+\noindent
+Lemma~\ref{lemma-vol-iii-c-picard-papers-lem-p05a-saturated-open} gives the schematic-open criterion, and Theorem~\ref{theorem-vol-iii-c-picard-papers-thm-p05a-surface-torsor-modification} applies it to a modification. The arguments combine homogeneous-space results recorded in Bosch et al. (1990) with fibrewise criteria of EGAIV3.
+
+\section{Proper morphisms}
+\label{section-beside-03zl}
+
+\noindent
+This section stands beside Section~\ref{spaces-morphisms-section-proper} of the Stacks project.
+
+\begin{lemma}[A schematic open meeting every torsor fibre]
+\label{lemma-vol-iii-c-picard-papers-lem-p05a-saturated-open}
+An abelian scheme here is a smooth proper group scheme of finite presentation with geometrically connected fibres, without projectivity assumed over the base. Let \(Q\) be an fppf torsor algebraic space under an abelian scheme \(A/S\). If there is an open subspace \(V\subset Q\) that is a scheme and meets every geometric fibre over \(S\), then \(Q\) is a scheme.
+\end{lemma}
+
+\begin{proof}
+If \(S\) is locally noetherian, the \(A\)-translates of \(V\) cover \(Q\), since the action is transitive on geometric fibres. The assertion is exactly Section~6.6, Theorem~2(b); its proof uses Raynaud's descent criterion.
+
+For arbitrary \(S\) the assertion is local on \(S\), so take \(S\) affine. The map \(V\to S\) is smooth and surjective. A finite collection of affine opens of \(V\) has images covering \(S\); replace \(V\) by their union. It is now quasi-compact and of finite presentation over \(S\), and its open immersion into \(Q\) is quasi-compact. Descend \(A,Q,V\), their group and action maps, the torsor isomorphism and its inverse, and this open immersion to a finitely generated \(\mathbb Z\)-subalgebra of \(\mathcal O(S)\). The scheme \(V\) is descended as a scheme. After increasing the model, \(A\) is smooth proper with geometrically connected fibres, \(Q\) is its torsor, and \(V\) is an open scheme with \(V\to S\) smooth surjective. These are the finite-presentation limit properties of EGA~IV\(_3\), 8.8--8.10, IV\(_4\), 17.7.8, and Tag~07SK; geometric connectedness is arranged by the constructible fibre criterion as in the proof of the torsor projective bundle result. The noetherian assertion applies to the model, and its base change proves the lemma.
+\end{proof}
+
+\noindent\textit{Source.} From ``Schematicity of abelian torsors, after Raynaud''. Check in the integration: independent re-proof.
+
+\begin{lemma}[An open isomorphism locus meeting every fibre]
+\label{lemma-vol-iii-c-picard-papers-lem-p05a-fibrewise-iso-open}
+Let \(X\to S\) be flat and finitely presented, let \(Y\to S\) be separated and finitely presented, and let \(f:X\to Y\) be proper. Suppose that, for every geometric point \(\bar s\) of \(S\), the morphism \(f_{\bar s}:X_{\bar s}\to Y_{\bar s}\) is an isomorphism over a nonempty open subset of its target. Then there is an open \(V\subset Y\) meeting every geometric \(S\)-fibre such that \(f^{-1}V\to V\) is an isomorphism.
+\end{lemma}
+
+\begin{proof}
+The morphism is finitely presented by its graph, using that the target is finitely presented and separated. At a fibrewise isomorphism point the fibre is a singleton of residue degree one and the sole source point is étale for f: flatness follows from fibrewise flatness and flatness of X/S, and relative differentials vanish by Nakayama. The nonétale locus is closed. Remove its proper image from Y, obtaining a neighbourhood on which f is proper étale and hence finite étale. Its rank is one near the chosen point, so it is an isomorphism there. Take the union for all geometric fibres.
+\end{proof}
+
+\noindent\textit{Source.} From ``Schematicity of abelian torsors, after Raynaud''. Check in the integration: independent re-proof.
+
+\begin{theorem}[Schematicity from a birational modification of an abelian torsor]
+\label{theorem-vol-iii-c-picard-papers-thm-p05a-surface-torsor-modification}
+An abelian scheme here is a smooth proper group scheme of finite presentation with geometrically connected fibres, without projectivity assumed over the base. Let \(S\) be a scheme and let \(A/S\) be an abelian scheme of arbitrary relative dimension. Let \(Q\) be an fppf \(A\)-torsor algebraic space, and let \(X\) be a scheme, proper, flat and finitely presented over \(S\), with geometrically integral fibres. Either of the following conditions on an \(S\)-morphism \(f:X\to Q\) implies that \(Q\) is a scheme:
+
+\begin{enumerate}
+\item
+  \(f\) is proper, and \(f_{\bar s}\) is birational for every geometric point \(\bar s\) of \(S\);
+\item
+  \(f\) is projective, and it is an isomorphism over a dense open subspace of \(Q\).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Under the first hypothesis each geometric fibre has a dense open isomorphism locus. The relative isomorphism-locus lemma yields a single open V in the torsor meeting every fibre; this open is a scheme since its preimage is an open in X. The schematic-open criterion now gives Q. For the second hypothesis first work over a noetherian affine base. For n large set F=f\_*L\ensuremath{^{n}} for L relatively ample. Relative Serre vanishing and a bounded \v{C}ech complex of S-flat modules give global generation relative to f and pushforward commuting with all base changes. F is flat over S, hence perfect on the smooth torsor. Its virtual rank is locally constant, equal to one on the given dense open, therefore one everywhere. At the generic point of each integral target fibre, \ensuremath{\Gamma}(X\_\ensuremath{\eta},L\ensuremath{^{n}}) has dimension one and generates L\ensuremath{^{n}}. The ample line is thus trivial on that proper scheme, which must be finite, and its ring of functions has dimension one. Therefore X\_\ensuremath{\eta}=Spec \ensuremath{\kappa}(\ensuremath{\eta}); integrality makes each geometric map birational. Apply the first case. Over an arbitrary affine base descend the scheme, the torsor, the morphism and L, preserving geometric fibre integrality. The descended perfect module has a virtual rank pulled back from the base since the fibres of the smooth torsor are connected. Restrict the model to its open-and-closed rank-one base locus, through which the original base factors. This avoids descending the density hypothesis.
+\end{proof}
+
+\noindent\textit{Source.} From ``Schematicity of abelian torsors, after Raynaud''. Check in the integration: independent re-proof.
+
+\section{What was learned}
+\label{section-learned}
+
+\noindent
+For a proper map which is birational on every geometrically integral fibre, taking the union of these neighborhoods gives a schematic open meeting every fibre of the torsor. A projective modification which is an isomorphism over a dense open admits a second argument using the virtual rank of the descended perfect module. Connected fibres make the rank locally constant along each fibre. The rank-one locus can therefore be imposed on a base of finite presentation without a separate descent assertion for density.
+
+\noindent
+The chapter follows the Stacks project, Bosch et al. (1990), Grothendieck and Dieudonné (1966).
+
+\bibliography{spaces-morphisms-additions}
+\bibliographystyle{amsalpha}
+
+\end{document}

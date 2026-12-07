@@ -1,0 +1,78 @@
+% AI-written extension chapter of the AI-integrated Stacks edition, assembled by script
+% (stacks_format_library/extensions_cut/integrate_cut_all.py, Claude Opus 5.5 at effort max, 7 December 2026)
+% from the integration INTEGRATE_STACKS_ALGEBRAIC_GEOMETRY_ALL of GPT-6 Astra (OpenAI), ChatGPT Pro mode
+% (5-7 December 2026). Original text and proofs: CC0-1.0. The Stacks project's own text is neither modified nor
+% copied here. Provenance, literature and checks: RECORDS.jsonl beside this file.
+
+\input{preamble}
+
+\begin{document}
+
+\title{Additions to Algebraization of Formal Spaces}
+
+\maketitle
+
+\phantomsection
+\label{section-phantom}
+
+\tableofcontents
+
+\section{Introduction}
+\label{section-introduction}
+
+\noindent
+This chapter is a suggested addition beside Chapter~\ref{restricted-section-phantom}. It holds 2 results of this project's AI research runs. An integration by GPT-6 Astra (OpenAI), ChatGPT Pro mode, read all of this project's algebraic geometry on 5--7 December 2026: the results library, the index of results, the Grothendieck-series and tome runs and this edition's additions. It merged repeats, placed each result beside the section of the Stacks project it extends, wrote its statement in the Stacks project's conventions, credited each result that the literature states to the earliest work it found, at the place, and completed proofs that had gaps; the gaps it could not close are marked as open points. After each result: where it is from, its relation to the Stacks project, and the check the integration made. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
+
+\noindent
+Let R be a complete noetherian local ring. A compatible proper algebraic space on each infinitesimal neighbourhood of its closed point gives a formal space. To algebraize it one must construct a single proper algebraic space over R and identify all of its reductions with the prescribed system. Formal full faithfulness then identifies two such algebraizations uniquely once their formal identification is fixed (the Stacks project, Tag 0A4Z).
+
+\noindent
+The existence criterion Proposition~\ref{proposition-waiting-review-algprop} starts with an algebraization after a proper surjective base change. Taking closures of suitable generic points and flattening after a blowup produces a finite locally free cover on the modification. The formal identifications on its double and triple products give the isomorphism and the cocycle needed for effective descent. Algebraizations on the infinitesimal neighbourhoods of the centre supply the remaining gluing data. Nilpotent changes of base are handled by the reduction criterion of McQuillan (2025 revision), Setup 6.1 and Lemma 6.5. This use of formal existence for proper spaces complements the affine algebraization of a rig-étale morphism at the Stacks project, Tag 0AR4.
+
+\noindent
+Over a complete noetherian local ring R, a compatible family of proper algebraic spaces modulo the powers of the maximal ideal may acquire an algebraization after a proper surjective base change. The proper-descent result asks whether a proper algebraic space over R realizes the given system. Its flattening step deals with an auxiliary alteration that can have positive generic degree. A separate projectivity theorem for a rigid marked family also uses the Picard identity components of the thickenings and a projective model after proper surjective base change.
+
+\section{Algebraization of rig-'etale morphisms}
+\label{section-beside-0ar1}
+
+\noindent
+This section stands beside Section~\ref{restricted-section-algebraization} of the Stacks project.
+
+\begin{proposition}[Algebraization after a proper surjective base change]
+\label{proposition-waiting-review-algprop}
+Let \(R\) be a complete noetherian local ring and \((X_n)\) a compatible system of proper algebraic spaces over the rings \(R_n=R/\mathfrak m^{n+1}\) (a proper formal algebraic space \(\mathfrak X\) over \(\operatorname{Spf}R\)). Let \(Y\to\operatorname{Spec}R\) be proper and surjective, and \(X'\) an algebraic space which is proper over \(Y\), with compatible isomorphisms \(X'\otimes_RR_n\simeq X_n\times_{\operatorname{Spec}R_n}Y_n\). Then there is a proper algebraic space \(X\) over \(R\) with compatible isomorphisms \(X\otimes_RR_n\simeq X_n\). It is unique up to a unique isomorphism, and flat over \(R\) if the \(X_n\) are flat over the \(R_n\). Here Y\ensuremath{_{n}}=Y\ensuremath{\times}\_{Spec R}Spec R\ensuremath{_{n}}, with the fibre product taken over Spec R.
+\end{proposition}
+
+\begin{proof}
+Formal full faithfulness for proper source and separated target (Stacks 0A4Z) gives uniqueness with the specified completions. For existence use noetherian induction on closed subschemes of Spec R. If R has a nonzero square-zero ideal, induction algebraizes the restriction to that quotient. It has the same reduction, so McQuillan, Setup 6.1 and Lemma 6.5, gives algebraizability; excellence of the complete local base supplies consistency. For reduced R, choose in the auxiliary proper cover a closed point on every generic fibre over a component. The union of their reduced closures is proper surjective and finite flat over a dense open. After an admissible blowup S\ensuremath{_{1}}\ensuremath{\to}Spec R its strict transform Z\ensuremath{_{1}} is finite locally free of positive rank (Stacks 0B49). On Z\ensuremath{_{1}}\ensuremath{\times}\_{S\ensuremath{_{1}}}Z\ensuremath{_{1}} formal full faithfulness identifies the two pullbacks of the given algebraization, with cocycle on the triple product; fppf effectivity for algebraic spaces (0ADV) descends it to X\ensuremath{_{1}} over S\ensuremath{_{1}}. For a nontrivial centre I, every I\ensuremath{^{n}} is nonzero by density of its complement. Induction algebraizes the original system modulo each I\ensuremath{^{n}}. Formal full faithfulness makes these algebraizations compatible, defining an I-adic space W, and identifies its pullback with the completion of X\ensuremath{_{1}} along the exceptional locus. This map to W is a formal modification: a completed blowup gives one (0GDM), and its adic base change preserves this property (0GDN). Artin contraction (0GIB) produces a separated algebraic space X isomorphic off the centre to X\ensuremath{_{1}}, with completion W. The proper cover X\ensuremath{_{1}}\ensuremath{\to}X is surjective, so X is proper over R, and its completion at m agrees with the prescribed system. The local criterion of flatness proves flatness from all the reductions; by properness the open flat locus containing the closed fibre covers X.
+\end{proof}
+
+\noindent\textit{Source.} From ``Descent of proper families, abelian schemes and p-divisible groups along proper morphisms (on a remark in ...''. Check in the integration: targeted proof check.
+
+\begin{lemma}[Projectivity on reduced irreducible components]
+\label{lemma-waiting-review-projectivity}
+Let R be complete noetherian local with residue k and let X/R be a rigid marked family as defined in E:WAITING\_REVIEW:main. Put X\_n=X\ensuremath{\times}\_R R/m\^{}{n+1}, suppose H\ensuremath{^{0}}(X\ensuremath{_{0}},O)=k, and suppose the Picard identity components of the X\_n are flat and compatible under reduction. Suppose a proper surjective R-scheme Y has a projective Y-scheme Q which compatibly induces X\_n\ensuremath{\times}\_R Y modulo all m\^{}{n+1}. Then after a finite étale surjection Spec R\ensuremath{\dagger}\ensuremath{\to}Spec R the family X\_{R\ensuremath{\dagger}} is a scheme, projective on each reduced irreducible component of Spec R\ensuremath{\dagger}.
+\end{lemma}
+
+\begin{proof}
+A closed point of Y\ensuremath{_{0}} with finite residue extension k\ensuremath{'} makes X\ensuremath{_{0}}\ensuremath{\times}\_k k\ensuremath{'} projective. The norm of an ample line bundle along this finite locally free base change is ample, so X\ensuremath{_{0}} is projective. Each X\_n is a nilpotent thickening of a scheme and hence a scheme (Stacks 05ZR). The resulting formal scheme satisfies the componentwise projective-algebraization criterion: the assumed flat compatible Picard identity components and constant global functions, together with the proper cover Q, place it in the first of the four equivalent tests. The fourth test supplies a finite étale extension with projective algebraizations on all reduced components; algebraization from reduced components gives a scheme over the entire new base, including its nilpotents. It is identified with X\_{R\ensuremath{\dagger}} by formal full faithfulness (Stacks 0A4Z).
+\end{proof}
+
+\noindent\textit{Source.} From ``Descent of proper families, abelian schemes and p-divisible groups along proper morphisms (on a remark in ...''. Check in the integration: targeted proof check.
+
+\section{What was learned}
+\label{section-learned}
+
+\noindent
+A relatively ample line bundle on the auxiliary proper cover contains more information than properness alone. The componentwise projectivity theorem Lemma~\ref{lemma-waiting-review-projectivity} uses that additional assumption to obtain a scheme after a finite étale surjective change of base, with projectivity over each reduced irreducible component. Descent of the space uses compatible formal identifications; obtaining one ample line bundle on the union of intersecting components would also require compatible polarizations on their overlaps. In a separate application to punctured covers, Lemma~\ref{pione-additions-lemma-archive-sa-remainders-degree-one-torsion-surjection} uses affine rig-étale algebraization and the finite decomposition over a henselian local base to recover an actual cover from its completion.
+
+\noindent
+The first conclusion is a proper algebraic space realizing the specified compatible formal family. For the projectivity criterion one additionally assumes the stated condition on global functions of the closed fibre and flat, compatible Picard identity components. After finite étale base change the family is a scheme, projective on each reduced irreducible component of the new base. A single relatively ample line bundle across all components requires its own comparison.
+
+\noindent
+The chapter follows the Stacks project, McQuillan (2025 revision), Grothendieck and correspondents (c. 1967–1968).
+
+\bibliography{restricted-additions}
+\bibliographystyle{amsalpha}
+
+\end{document}

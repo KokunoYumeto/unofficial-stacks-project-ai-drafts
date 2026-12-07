@@ -1,0 +1,127 @@
+% AI-written extension chapter of the AI-integrated Stacks edition, assembled by script
+% (stacks_format_library/extensions_cut/integrate_cut_all.py, Claude Opus 5.5 at effort max, 7 December 2026)
+% from the integration INTEGRATE_STACKS_ALGEBRAIC_GEOMETRY_ALL of GPT-6 Astra (OpenAI), ChatGPT Pro mode
+% (5-7 December 2026). Original text and proofs: CC0-1.0. The Stacks project's own text is neither modified nor
+% copied here. Provenance, literature and checks: RECORDS.jsonl beside this file.
+
+\input{preamble}
+
+\begin{document}
+
+\title{Additions to Hypercoverings}
+
+\maketitle
+
+\phantomsection
+\label{section-phantom}
+
+\tableofcontents
+
+\section{Introduction}
+\label{section-introduction}
+
+\noindent
+This chapter is a suggested addition beside Chapter~\ref{hypercovering-section-phantom}. It holds 7 results of this project's AI research runs. An integration by GPT-6 Astra (OpenAI), ChatGPT Pro mode, read all of this project's algebraic geometry on 5--7 December 2026: the results library, the index of results, the Grothendieck-series and tome runs and this edition's additions. It merged repeats, placed each result beside the section of the Stacks project it extends, wrote its statement in the Stacks project's conventions, credited each result that the literature states to the earliest work it found, at the place, and completed proofs that had gaps; the gaps it could not close are marked as open points. After each result: where it is from, its relation to the Stacks project, and the check the integration made. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
+
+\noindent
+A hypercover fills compatible collections of faces locally in every degree. For the simplicial replacement of a diagram of sheaves, Remark~\ref{remark-hexagon-series-v-tame-f39} tests whether realization becomes terminal after hypercompletion by asking whether each boundary admits a local filler after some finite subdivision. This gives a concrete instance of descent in the Stacks project, Tag 01FZ, and DuggerHollanderIsaksen2004.
+
+\noindent
+The crossing space from the closed to the open stratum of the two-stratum sphere in Remark~\ref{remark-hexagon-series-v-tame-f51} is a circle. Groupoid completion recovers the sphere. Replacing that space by its set of components erases the second cohomology detected by a discrete abelian band. Testing maps to constant spaces in Remark~\ref{remark-hexagon-series-v-tame-f36} retains the relevant higher information, as in LurieHTT.
+
+\section{Hypercoverings}
+\label{section-beside-01fz}
+
+\noindent
+This section stands beside Section~\ref{hypercovering-section-hypercoverings} of the Stacks project.
+
+\begin{proposition}[Each matching degree is necessary]
+\label{proposition-hexagon-series-v-tame-22586}
+For every integer m\ensuremath{\geq}0, there is a simplicial set whose boundary matching map fails to be surjective in degree m alone and whose realization is not contractible. Each example extends to a system on nonempty finite sets with all maps, with the same homotopy type on realization.
+\end{proposition}
+
+\begin{proof}
+For m=0 take the empty simplicial set. For m=1 take the constant simplicial set with two elements: its diagonal misses a pair, and every boundary of dimension at least two is connected. For m\ensuremath{\geq}2 set n=m\ensuremath{-}1 and take normalized simplicial n-cocycles on the standard simplices with coefficients in \ensuremath{\mathbf{F}}\ensuremath{_{2}}. For a finite vertex set a map with repeated image on a face sends that face to zero on normalized chains. The usual boundary formula commutes with this operation because duplicate nonzero terms cancel in characteristic two. Pullback therefore defines the symmetric extension. A matching tuple is a cocycle on the boundary. Up to degree n the boundary has no n-faces, so every matching tuple extends. In degree n+1 the n-face labels extend precisely when their sum is zero; giving a single face value one violates the condition. In higher degrees every n-face and every face supporting a cocycle equation already lies in the boundary, so restriction is bijective. The normalized Moore group vanishes below n and equals \ensuremath{\mathbf{F}}\ensuremath{_{2}} in degree n. In higher degrees the vanishing of all but the final face forces all coefficients to vanish except possibly the coefficient on that final face when the degree is n+1; the cocycle equation forces that coefficient to vanish too. Dold--Kan therefore gives the sole positive homotopy group \ensuremath{\mathbf{F}}\ensuremath{_{2}} in degree n. Finally, the comma category for the inclusion of ordinal indexing in symmetric indexing consists of nonempty strings in a fixed finite nonempty set. Prepending one fixed entry gives an endofunctor receiving maps from the identity and the constant singleton, or the reversed natural transformations in opposite variance, by deleting or selecting this entry. Its nerve is contractible. Homotopy finality identifies the two realizations.
+\end{proof}
+
+\noindent\textit{Source.} From ``Tame topology and the geometry of forms''. Check in the integration: independent re-proof.
+
+\section{Hypercoverings a la Verdier}
+\label{section-beside-09vt}
+
+\noindent
+This section stands beside Section~\ref{hypercovering-section-hypercoverings-verdier} of the Stacks project.
+
+\begin{remark}[Hypercovers and ordinary or symmetric flatness]
+\label{remark-hexagon-series-v-tame-f31}
+For ordinary simplicial indexing neither flatness of the coend functor nor the hypercover condition implies the other. For functors on nonempty finite sets with all coordinate maps, flatness implies hypercover, whereas even a symmetric hypercover can fail the cospan epimorphism test.
+\end{remark}
+
+\noindent
+\textit{Argument.} The \v{C}ech nerve of a two-point set over the point cannot amalgamate the tuple 0 with (0,1,0) along the two endpoints: a monotone map identifying the endpoints of {[}2{]} also identifies its middle entry. Conversely \ensuremath{\Delta}{[}1{]} is representable and flat but misses the matching edge (1,0). For symmetric indexing let U(S) be real continuous functions on the simplex on S. Cone boundary functions to zero at the barycentre, giving all matching fillers. Along 1\ensuremath{\leftarrow}2\ensuremath{\to}3 selecting the outer vertices, the zero function and b=t\ensuremath{_{1}}(t\ensuremath{_{0}}\ensuremath{-}t\ensuremath{_{2}}) agree on the selected edge. An amalgamation would identify the two outer vertices and therefore the two side midpoints; b has values \ensuremath{\pm}1/4 there. A flat symmetric system is the tuple power of an inhabited object, whose matching maps in positive degrees are isomorphisms.
+
+\noindent\textit{Source.} From ``Tame topology and the geometry of forms''. Check in the integration: independent re-proof.
+
+\begin{remark}[Testing a diagram of slice shapes by maps to constants]
+\label{remark-hexagon-series-v-tame-f36}
+In an associated sheaf infinity-topos or its fixed hypercompletion let H=colim\ensuremath{_{a}}U\ensuremath{_{a}} for ordinary sheaf objects in a small diagram. The comparison colim\ensuremath{_{a}}Shape(X/U\ensuremath{_{a}})\ensuremath{\to}Shape(X) is an equivalence exactly if Map(1,\ensuremath{\Delta}K)\ensuremath{\to}Map(H,\ensuremath{\Delta}K) is an equivalence for every space K. Full ordinary flatness gives H\ensuremath{\simeq}1 already in the associated sheaf infinity-topos.
+\end{remark}
+
+\noindent
+\textit{Argument.} The constant K in the slice is U\ensuremath{\times}\ensuremath{\Delta}K\ensuremath{\to}U, so maps to K from the slice shape are maps U\ensuremath{\to}\ensuremath{\Delta}K. Mapping a colimit into a constant takes the limit; this identifies both sides. The functors of maps to constants detect pro-objects. A flat coend is the inverse-image functor of a geometric morphism. Its extension to the associated 1-localic infinity-topoi preserves the terminal presheaf; the co-Yoneda expression of that terminal presheaf as the colimit of the representables thus gives H\ensuremath{\simeq}1. Under the locally connected Artin--Mazur comparison one applies \ensuremath{\pi}\ensuremath{_{0}} only after the mapping-space limit.
+
+\noindent\textit{Source.} From ``Tame topology and the geometry of forms''. Check in the integration: independent re-proof.
+
+\begin{remark}[Ordinary and symmetric proper-face matching tests]
+\label{remark-hexagon-series-v-tame-f37}
+For ordinary simplicial indexing the limit-of-proper-face representable equals the full simplex representable in dimensions at least two; for symmetric indexing it does so starting in dimension one. The ordinal indexing functor \ensuremath{\Delta}\ensuremath{^{op}}\ensuremath{\to}Fin\ensuremath{_{+}}\ensuremath{^{op}} is homotopy final.
+\end{remark}
+
+\noindent
+\textit{Argument.} A compatible system of coordinate maps from proper faces into an ordinal fixes all vertex images. For n\ensuremath{\geq}2 every pair belongs to a proper face, forcing monotonicity on all vertices. In degree one an arbitrary reversed pair violates it. Symmetric coordinate maps impose no ordering, giving uniqueness in that degree too. Degree zero tests coverage separately. For each nonempty S, the comma category is the category of nonempty ordered tuples in S. Prepending a fixed s has natural maps to the original tuple and to the constant singleton tuple in the opposite convention. The induced homotopies contract its nerve.
+
+\noindent\textit{Source.} From ``Tame topology and the geometry of forms''. Check in the integration: independent re-proof.
+
+\begin{remark}[A terminal flat diagram of components need not compute the shape]
+\label{remark-hexagon-series-v-tame-f38}
+Even preservation of every ordinary finite limit does not allow computing the shape of a locally connected topos from the homotopy colimit of a single diagram of component sets.
+\end{remark}
+
+\noindent
+\textit{Argument.} Take the terminal indexing category and the terminal sheaf on S\ensuremath{^{2}}. The induced functor sends a set to its constant sheaf and preserves finite limits. Its diagram of components is the point, with zero second integral cohomology. The slice over the terminal object is Sh(S\ensuremath{^{2}}); the contractible good-cover calculation gives shape S\ensuremath{^{2}} and second integral cohomology Z.
+
+\noindent\textit{Source.} From ``Tame topology and the geometry of forms''. Check in the integration: independent re-proof.
+
+\begin{remark}[Local subdivided-boundary fillers detect hypercomplete terminality]
+\label{remark-hexagon-series-v-tame-f39}
+For the simplicial replacement N of a small diagram of sheaves of sets, its realization becomes terminal after hypercompletion precisely when, for every n\ensuremath{\geq}0, the comparison from the filtered colimit of sheaves of maps Sd\ensuremath{^{r}}\ensuremath{\Delta}\ensuremath{^{n}}\ensuremath{\to}N to the analogous colimit for Sd\ensuremath{^{r}}\ensuremath{\partial}\ensuremath{\Delta}\ensuremath{^{n}} is epic.
+\end{remark}
+
+\noindent
+\textit{Argument.} Sectionwise Ex\ensuremath{\infty} makes N Kan without changing its local weak type. Since both simplicial test objects are finite, maps into Ex\ensuremath{\infty} are filtered colimits of maps into Ex\ensuremath{^{r}}, which are maps out of Sd\ensuremath{^{r}} by adjunction. Sheafification is exact, so the indicated epimorphisms express local boundary lifting over the point. By the local acyclic fibration criterion for this locally fibrant map, they are equivalent to local weak equivalence. Local weak equivalence to the point is terminality in the hypercomplete topos.
+
+\noindent\textit{Source.} From ``Tame topology and the geometry of forms''. Check in the integration: independent re-proof.
+
+\begin{remark}[Mapping spaces of the two-stratum sphere]
+\label{remark-hexagon-series-v-tame-f51}
+The exit category of S\ensuremath{^{2}} stratified by a closed point and its complement has one object of each type up to equivalence, contractible endomorphism spaces, no arrows backward, and crossing space S\ensuremath{^{1}}. Its groupoid completion has type S\ensuremath{^{2}}. For a discrete abelian band A the gerbe classes retain H\ensuremath{^{2}}(S\ensuremath{^{2}};A)=A, whereas componentwise replacement of the crossing space loses this information.
+\end{remark}
+
+\noindent
+\textit{Argument.} A small disk has cone link S\ensuremath{^{1}}, the open complement is contractible and the closed point is contractible, so outgoing directions form precisely the link up to homotopy. The directed assembly completes to the suspension pushout *\ensuremath{\leftarrow}S\ensuremath{^{1}}\ensuremath{\to}*. On two contractible disks gerbes trivialize; the difference on their annulus is an A-torsor determined by its monodromy. Equivalently the cohomology connecting isomorphism H\ensuremath{^{1}}(S\ensuremath{^{1}};A)\ensuremath{\to}H\ensuremath{^{2}}(S\ensuremath{^{2}};A) follows from the two-disk Mayer--Vietoris sequence.
+
+\noindent\textit{Source.} From ``Tame topology and the geometry of forms''. Check in the integration: independent re-proof.
+
+\section{What was learned}
+\label{section-learned}
+
+\noindent
+For every m, Proposition~\ref{proposition-hexagon-series-v-tame-22586} gives an example whose matching surjections fail only in degree m and whose realization is not contractible. Thus omitting even one degree from the matching test changes the conclusion. The subdivided criterion allows local choices of finite subdivision and asks for no uniform global filler.
+
+\noindent
+The chapter follows the Stacks project, Dugger et al. (2004), Lurie (2009).
+
+\bibliography{hypercovering-additions}
+\bibliographystyle{amsalpha}
+
+\end{document}

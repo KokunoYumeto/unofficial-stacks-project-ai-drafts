@@ -1,8 +1,8 @@
 % AI-written extension chapter of the AI-integrated Stacks edition, assembled by script
-% (stacks_format_library/extensions_cut/integrate_cut.py, main 84594201, Claude Opus 5.5 at effort max, 5 December 2026)
-% from the integration pass INTEGRATE_STACKS_ALGEBRAIC_GEOMETRY of GPT-6 Astra (OpenAI), ChatGPT Pro mode, over all the
-% additions of this edition (4-5 December 2026). Original text and proofs: CC0-1.0. The Stacks project's own text is
-% neither modified nor copied here. Provenance, literature and checks: RECORDS.jsonl beside this file.
+% (stacks_format_library/extensions_cut/integrate_cut_all.py, Claude Opus 5.5 at effort max, 7 December 2026)
+% from the integration INTEGRATE_STACKS_ALGEBRAIC_GEOMETRY_ALL of GPT-6 Astra (OpenAI), ChatGPT Pro mode
+% (5-7 December 2026). Original text and proofs: CC0-1.0. The Stacks project's own text is neither modified nor
+% copied here. Provenance, literature and checks: RECORDS.jsonl beside this file.
 
 \input{preamble}
 
@@ -21,13 +21,10 @@
 \label{section-introduction}
 
 \noindent
-This chapter is a suggested addition beside Chapter~\ref{stacks-section-phantom}. It holds 8 results of this project's AI research runs. An integration pass by GPT-6 Astra (OpenAI), ChatGPT Pro mode, read all the additions of this edition on 4--5 December 2026: it merged repeats, placed each result beside the section of the Stacks project it extends, wrote its statement in the Stacks project's conventions, credited each result that the literature states to the earliest work it found, at the place, and completed proofs that had gaps. After each result: where it is from, its relation to the Stacks project, and the check the pass made. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
+This chapter is a suggested addition beside Chapter~\ref{stacks-section-phantom}. It holds 39 results of this project's AI research runs. An integration by GPT-6 Astra (OpenAI), ChatGPT Pro mode, read all of this project's algebraic geometry on 5--7 December 2026: the results library, the index of results, the Grothendieck-series and tome runs and this edition's additions. It merged repeats, placed each result beside the section of the Stacks project it extends, wrote its statement in the Stacks project's conventions, credited each result that the literature states to the earliest work it found, at the place, and completed proofs that had gaps; the gaps it could not close are marked as open points. After each result: where it is from, its relation to the Stacks project, and the check the integration made. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
 
 \noindent
-Descent of an object requires isomorphisms over overlaps whose two composites agree on triple overlaps. In Proposition~\ref{proposition-geo-ka} trivial automorphism groups give uniqueness of the local comparison, which forces its cocycle. For reconstructions from finite group realizations, closure of a sieve under products supplies simultaneous representatives for finitely many conditions. Equalizing all parallel arrows imposes the much stronger degeneracy described by Proposition~\ref{proposition-d-alpha-strict-filtering} [``Grothendieck's questions on cohomological dimension, Picard schemes, pointed torsors, and fundamental...''].
-
-\noindent
-Filtered ramification data can also be completed with respect to clopen covers. The quotient construction in Proposition~\ref{proposition-d-prop5} explicitly accounts for finiteness assumptions on the invariant algebra. The completion in Proposition~\ref{proposition-d-prop5-completion} distinguishes the separate choices possible on components from one finite covering datum. The final gerbe results translate objects and automorphisms between an fpqc gerbe with Weil-number band and its presented groupoid. Rigidification records the specified Artin and Tate data [``Grothendieck's finite-field motivic gerbe and the scope of his absolute cohomology RESEARCH\_SA05: a proof...'', Milne (1994)].
+Cartesian sections on an étale site give one way to compare a stack of Galois categories with finite covers of the schemes obtained by realization. For an object in the generating subcategory, the comparison sends a finite set of labels to the corresponding disjoint copies of its realization. Fully faithful restriction identifies its image by a condition on every component of fixed degree. On each such component the realized cover must be constant. To reconstruct the entire category one must prove this condition after an admissible common refinement.
 
 \section{Descent data in fibred categories}
 \label{section-beside-02zc}
@@ -42,7 +39,7 @@ and let \(U\to S\) be a covering. Suppose \(\xi\in\mathcal X(U)\) has trivial
 automorphism sheaf after every base change, and its two pullbacks to
 \(U\times_S U\) are locally isomorphic. Then \(\xi\) descends to \(S\), uniquely
 up to a unique isomorphism compatible with the given object on \(U\).
-In particular, let \(L/k\) be a finite Galois extension such that \(\operatorname{Spec}L\to\operatorname{Spec}k\) is a cover for this topology. An object over \(L\) whose Galois conjugates are isomorphic and whose geometric automorphism group is trivial has a unique effective descent to \(k\) in such a stack.
+For a finite Galois extension \(L/k\) that is a cover, suppose the stack takes finite disjoint unions of spectra of fields to products of groupoids. If every Galois conjugate is isomorphic to \(\xi\) over \(L\) and \(\operatorname{Aut}_L(\xi)=1\), the object has a unique descent compatible with its identification over \(L\).
 \end{proposition}
 
 \begin{proof}
@@ -54,14 +51,15 @@ the third because both have the same source and target. This is a descent
 datum; effectiveness supplies the descended object. Full faithfulness in Stacks, Tag 02ZF, gives the unique compatible isomorphism between any two descents. For a finite Galois extension,
 the components of \(\operatorname{Spec}L\times_k\operatorname{Spec}L\) are
 indexed by the Galois group, so the assumed conjugacy isomorphisms are
-exactly the required local isomorphisms.
+exactly the required local isomorphisms. The same finite-product decomposition holds on the triple overlap. Every two possible conjugacy maps over an individual copy of \(L\) differ by an element of \(\operatorname{Aut}_L(\xi)\) after transport, so the cocycle and uniqueness hold under this weaker field hypothesis.
 \end{proof}
 
-\noindent\textit{Source.} From ``Grothendieck's EGA Drafts and Letters [0.6em] Discrete formal smoothness, Cohen factorizations, regular...'', RESEARCH\_SA23/sections/geometry\_K.tex, geo-Ka (line 16). It is a special case of \ref{stacks-lemma-stack-equivalences} of the Stacks project. Check in the integration pass: independent re-proof.
+\noindent\textit{Source.} From ``Grothendieck's EGA Drafts and Letters [0.6em] Discrete formal smoothness, Cohen factorizations, regular ...''. It is a special case of \ref{stacks-lemma-stack-equivalences} of the Stacks project. Check in the integration: independent re-proof.
 
 \begin{proposition}[Essential image of reconstruction from a sieve closed under finite products]
 \label{proposition-d-alpha-products-image}
-In the setting of 29/202--204, assume in addition that \(C\) is closed
+Let the base be a scheme \(S\). Here \(\mathcal{R}\) is the stack of multigaloisian categories on its étale site, \(e_T\) is the terminal object of \(\mathcal{R}_T\), \(r\) is its cartesian realization, and \(\varphi:C\to\mathcal{R}\) is the fully faithful cartesian generating subcategory. Put \(s(M)=r(\varphi(M))\). The realization properties R1--R4 used in the proof are preservation of finite disjoint unions and finite equivalence-relation quotients, identification of subobjects with open-and-closed subschemes, effective descent over such coverings, and decomposition and gluing over locally constant degree strata. A generating family locally makes every object constant on its degree strata after pullback to some \(\varphi(M)\). An admissible sieve \(C_0\) is closed under precomposition and has objects locally for an étale covering of the base. The source \(\mathcal{R}_S^{C_0}\) consists of objects whose pullbacks over all \(\varphi(M)\) in that sieve are constant on degree strata. The category \(\mathcal E\) has fibre the finite étale covers of \(s(M)\), and \(\alpha\) sends an object to the cartesian section of its realized pullbacks; \(\operatorname{Cart}(C_0,\mathcal E)\) denotes these cartesian sections.
+Assume in addition that \(C\) is closed
 under nonempty finite products in \(\mathcal{R}\): if \(M,N\in C_T\),
 there is an object \(M\times N\in C_T\) whose image is
 \(\varphi(M)\times\varphi(N)\). Keep full faithfulness and the margin
@@ -70,7 +68,6 @@ For every admissible sieve \(C_0\), the functor \(\alpha\) is an equivalence
 onto the full subcategory of cartesian sections \(Z\) for which every
 \(Z(M)\to s(M)\) is constant on its degree strata. This is an exact
 necessary and sufficient condition on its essential image.
-Here the base is a scheme \(S\), \(\mathcal{R}\) is the stack of multigaloisian categories on its étale site, \(e_T\) is the terminal object of \(\mathcal{R}_T\), \(r\) is its cartesian realization, and \(\varphi:C\to\mathcal{R}\) is the fully faithful cartesian generating subcategory. Put \(s(M)=r(\varphi(M))\). The realization properties R1--R4 used in the proof are preservation of finite disjoint unions and finite equivalence-relation quotients, identification of subobjects with open-and-closed subschemes, effective descent over such coverings, and decomposition and gluing over locally constant degree strata. A generating family locally makes every object constant on its degree strata after pullback to some \(\varphi(M)\). An admissible sieve \(C_0\) is closed under precomposition and has objects locally for an étale covering of the base. The source \(\mathcal{R}_S^{C_0}\) consists of objects whose pullbacks over all \(\varphi(M)\) in that sieve are constant on degree strata. The category \(\mathcal E\) has fibre the finite étale covers of \(s(M)\), and \(\alpha\) sends an object to the cartesian section of its realized pullbacks; \(\operatorname{Cart}(C_0,\mathcal E)\) denotes these cartesian sections.
 \end{proposition}
 
 \begin{proof}
@@ -113,18 +110,18 @@ isomorphisms glue by the stack property of \(\mathcal{R}\), completing
 the proof over the original base.
 \end{proof}
 
-\noindent\textit{Source.} From ``Grothendieck's questions on cohomological dimension, Picard schemes, pointed torsors, and fundamental...'', parts/D/paper\_D.tex, D:alpha-products-image (line 7229). Check in the integration pass: independent re-proof.
+\noindent\textit{Source.} From ``Grothendieck's questions on cohomological dimension, Picard schemes, pointed torsors, and fundamental ...''. Check in the integration: independent re-proof.
 
 \begin{lemma}[Recovery after sieve refinement for finite realizations]
 \label{lemma-d-alpha-products-finite}
-With the product hypothesis of Proposition~\ref{proposition-d-alpha-products-image},
+Let the base be a scheme \(S\). Here \(\mathcal{R}\) is the stack of multigaloisian categories on its étale site, \(e_T\) is the terminal object of \(\mathcal{R}_T\), \(r\) is its cartesian realization, and \(\varphi:C\to\mathcal{R}\) is the fully faithful cartesian generating subcategory. Put \(s(M)=r(\varphi(M))\). The realization properties R1--R4 used in the proof are preservation of finite disjoint unions and finite equivalence-relation quotients, identification of subobjects with open-and-closed subschemes, effective descent over such coverings, and decomposition and gluing over locally constant degree strata. A generating family locally makes every object constant on its degree strata after pullback to some \(\varphi(M)\). An admissible sieve \(C_0\) is closed under precomposition and has objects locally for an étale covering of the base. The source \(\mathcal{R}_S^{C_0}\) consists of objects whose pullbacks over all \(\varphi(M)\) in that sieve are constant on degree strata. The category \(\mathcal E\) has fibre the finite étale covers of \(s(M)\), and \(\alpha\) sends an object to the cartesian section of its realized pullbacks; \(\operatorname{Cart}(C_0,\mathcal E)\) denotes these cartesian sections.
+Suppose the generating subcategory is closed under nonempty finite products realized by products in the ambient category and its objects cover the terminal object. Further,
 assume that every \(s(M)\to T\) is finite and retain the generating
 and common-refinement hypotheses. Then reconstruction holds after
 the filtered colimit over admissible sieves:
 \[\mathcal{R}_S\simeq
  \mathop{\mathrm{2\!\operatorname{colim}}}_{C_0}
-          \operatorname{Cart}(C_0,\mathcal E).\]
-Here the base is a scheme \(S\), \(\mathcal{R}\) is the stack of multigaloisian categories on its étale site, \(e_T\) is the terminal object of \(\mathcal{R}_T\), \(r\) is its cartesian realization, and \(\varphi:C\to\mathcal{R}\) is the fully faithful cartesian generating subcategory. Put \(s(M)=r(\varphi(M))\). The realization properties R1--R4 used in the proof are preservation of finite disjoint unions and finite equivalence-relation quotients, identification of subobjects with open-and-closed subschemes, effective descent over such coverings, and decomposition and gluing over locally constant degree strata. A generating family locally makes every object constant on its degree strata after pullback to some \(\varphi(M)\). An admissible sieve \(C_0\) is closed under precomposition and has objects locally for an étale covering of the base. The source \(\mathcal{R}_S^{C_0}\) consists of objects whose pullbacks over all \(\varphi(M)\) in that sieve are constant on degree strata. The category \(\mathcal E\) has fibre the finite étale covers of \(s(M)\), and \(\alpha\) sends an object to the cartesian section of its realized pullbacks; \(\operatorname{Cart}(C_0,\mathcal E)\) denotes these cartesian sections.For this statement \(C\) is closed under nonempty finite products as realized in \(\mathcal{R}\), every \(\varphi(M)\to e_T\) is an epimorphism, and admissible sieves have common refinements. The colimit is the categorical 2-colimit over restrictions to these sieves.
+          \operatorname{Cart}(C_0,\mathcal E).\] For this statement \(C\) is closed under nonempty finite products as realized in \(\mathcal{R}\), every \(\varphi(M)\to e_T\) is an epimorphism, and admissible sieves have common refinements. The colimit is the categorical 2-colimit over restrictions to these sieves.
 \end{lemma}
 
 \begin{proof}
@@ -141,26 +138,25 @@ and refine that covering to split the finitely presented covers
 \(Z(M_i)\to s(M_i)\). Restrict to the sieve generated by these
 base-changed objects. Every value of the restricted cartesian
 section is now a pullback of a split value, hence is constant on
-degree strata. Proposition~\ref{proposition-d-alpha-products-image} supplies
+degree strata. The preceding essential-image theorem supplies
 its preimage. It also gives full faithfulness after intersecting
 admissible sieves. Finally, the generating condition says exactly
 that every object of \(\mathcal{R}_S\) appears in one of the source
 subcategories. These facts prove the displayed equivalence.
 \end{proof}
 
-\noindent\textit{Source.} From ``Grothendieck's questions on cohomological dimension, Picard schemes, pointed torsors, and fundamental...'', parts/D/paper\_D.tex, D:alpha-products-finite (line 7284). Check in the integration pass: independent re-proof.
+\noindent\textit{Source.} From ``Grothendieck's questions on cohomological dimension, Picard schemes, pointed torsors, and fundamental ...''. Check in the integration: independent re-proof.
 
 \begin{proposition}[Parallel-arrow equalization collapses the generating category to terminal objects]
 \label{proposition-d-alpha-strict-filtering}
+Let the base be a scheme \(S\). Here \(\mathcal{R}\) is the stack of multigaloisian categories on its étale site, \(e_T\) is the terminal object of \(\mathcal{R}_T\), \(r\) is its cartesian realization, and \(\varphi:C\to\mathcal{R}\) is the fully faithful cartesian generating subcategory. Put \(s(M)=r(\varphi(M))\). The realization properties R1--R4 used in the proof are preservation of finite disjoint unions and finite equivalence-relation quotients, identification of subobjects with open-and-closed subschemes, effective descent over such coverings, and decomposition and gluing over locally constant degree strata. A generating family locally makes every object constant on its degree strata after pullback to some \(\varphi(M)\). An admissible sieve \(C_0\) is closed under precomposition and has objects locally for an étale covering of the base. The source \(\mathcal{R}_S^{C_0}\) consists of objects whose pullbacks over all \(\varphi(M)\) in that sieve are constant on degree strata. The category \(\mathcal E\) has fibre the finite étale covers of \(s(M)\), and \(\alpha\) sends an object to the cartesian section of its realized pullbacks; \(\operatorname{Cart}(C_0,\mathcal E)\) denotes these cartesian sections.
 Suppose that local filtering means both common refinements and the
 following parallel-arrow condition: for every pair \(u,v:N\mathchar\numexpr"3000+\symAMSa*"100+"13\relax  M\)
 in \(C_T\), an étale covering \(T_i\to T\) and arrows \(Q_i\to N_{T_i}\)
 exist which equalize \(u\) and \(v\). Under full faithfulness, generation,
 and \(\varphi(M)\mathchar\numexpr"3000+\symAMSa*"100+"10\relax  e_T\) for every \(M\), every
 \(\varphi(M)\) is isomorphic to \(e_T\). In particular the product hypothesis
-of Proposition~\ref{proposition-d-alpha-products-image} holds, and its exact-image
-conclusion and Corollary~\ref{lemma-d-alpha-products-finite} apply.
-Here the base is a scheme \(S\), \(\mathcal{R}\) is the stack of multigaloisian categories on its étale site, \(e_T\) is the terminal object of \(\mathcal{R}_T\), \(r\) is its cartesian realization, and \(\varphi:C\to\mathcal{R}\) is the fully faithful cartesian generating subcategory. Put \(s(M)=r(\varphi(M))\). The realization properties R1--R4 used in the proof are preservation of finite disjoint unions and finite equivalence-relation quotients, identification of subobjects with open-and-closed subschemes, effective descent over such coverings, and decomposition and gluing over locally constant degree strata. A generating family locally makes every object constant on its degree strata after pullback to some \(\varphi(M)\). An admissible sieve \(C_0\) is closed under precomposition and has objects locally for an étale covering of the base. The source \(\mathcal{R}_S^{C_0}\) consists of objects whose pullbacks over all \(\varphi(M)\) in that sieve are constant on degree strata. The category \(\mathcal E\) has fibre the finite étale covers of \(s(M)\), and \(\alpha\) sends an object to the cartesian section of its realized pullbacks; \(\operatorname{Cart}(C_0,\mathcal E)\) denotes these cartesian sections.The cited exact-image conclusion says that the image consists precisely of sections whose realized covers are constant on degree strata. When every \(s(M)\to T\) is also finite, its cited finite-realization consequence is \(\mathcal{R}_S\simeq\mathop{\mathrm{2\!\operatorname{colim}}}_{C_0}\operatorname{Cart}(C_0,\mathcal E)\).
+holds. Hence the exact-image theorem applies, as does its finite-realization consequence when its finiteness assumption holds. The cited exact-image conclusion says that the image consists precisely of sections whose realized covers are constant on degree strata. When every \(s(M)\to T\) is also finite, its cited finite-realization consequence is \(\mathcal{R}_S\simeq\mathop{\mathrm{2\!\operatorname{colim}}}_{C_0}\operatorname{Cart}(C_0,\mathcal E)\).
 \end{proposition}
 
 \begin{proof}
@@ -190,7 +186,212 @@ exactly the additional hypothesis in the cited reconstruction
 proposition. The assertion is local on the base, as required.
 \end{proof}
 
-\noindent\textit{Source.} From ``Grothendieck's questions on cohomological dimension, Picard schemes, pointed torsors, and fundamental...'', parts/D/paper\_D.tex, D:alpha-strict-filtering (line 7317). Check in the integration pass: independent re-proof.
+\noindent\textit{Source.} From ``Grothendieck's questions on cohomological dimension, Picard schemes, pointed torsors, and fundamental ...''. Check in the integration: independent re-proof.
+
+\begin{remark}[A cocycle on dense triples need not extend with its prescribed values on pairs]
+\label{remark-hexagon-series-i-elements-f28}
+There is an fpqc stack over \(\mathbf C\), a trivial object over \(T=\mathbf A^1_{\mathbf C}\), and a comparison isomorphism on all of \(T^2\) satisfying the cocycle condition on the dense open of pairwise distinct triples in \(T^3\), which agrees with no descent datum on \(T'^2\) for any nonempty open \(T'\subset T\).
+\end{remark}
+
+\noindent
+\textit{Argument.} Define the abelian group sheaf \(H(Z)=\operatorname{Map}(|Z|,\mathbf Z/2)\). An fpqc covering is jointly onto on points. Two points above the same point downstairs lift to their fibre product: the tensor product of their residue fields over the common residue field is a nonzero algebra and has a prime ideal. Equality on fibre products therefore means that the functions have the same value over each base point, which proves the sheaf condition. Torsors under \(H\) form an fpqc stack. On the trivial torsor an automorphism is addition of a section of \(H\). On \(T^2\) take the indicator of the diagonal. Its three pullbacks vanish on the prescribed open of \(T^3\). If its restriction to \(T'^2\) were descent data, evaluation at \((a,a,a)\) for a closed point \(a\in T'\) would give \(1=1+1\) in \(\mathbf Z/2\). This contradiction concerns agreement on every prescribed pair after shrinking \(T\); permitting a separate shrinking of the pair domain removes this diagonal witness.
+
+\noindent\textit{Source.} From ``Through the Trenches of the Elements''. Check in the integration: independent re-proof.
+
+\begin{theorem}[Natural objects of prescribed order in a fibred category with Zariski descent]
+\label{theorem-vol-iii-d-schemes-theorem-categorical-natural-bundles}
+For a scheme \(S\) and integers \(d,n\geq0\), let \(R_{d,n}=\mathcal O_S[t_1,\ldots,t_d]/(t_1,\ldots,t_d)^{n+1}\), augmented by \(t_i\mapsto0\), and let \(G_n\) be its group scheme of augmented \(\mathcal O_S\)-algebra automorphisms; \(G_0\) is the trivial group scheme. For a smooth \(X/T\) of pure relative dimension \(d\), with \(T\to S\), let \(P^n_{X/T}\) be the augmented algebra of principal parts of order \(n\) along the diagonal, and let \(\mathcal F_n(X/T)\) be the sheaf of augmented algebra isomorphisms from \(\mathcal O_X[t_1,\ldots,t_d]/(t_1,\ldots,t_d)^{n+1}\) to \(P^n_{X/T}\); its right \(G_n\)-action is source composition. Let \(\Phi\) be a category fibred over \(S\)-schemes, with effective Zariski descent for objects and morphisms. A cartesian assignment gives \(\mathcal B_{X/T}\in\Phi(X)\), compatibly with changes of base and étale maps; it is pointed \(n\)-local when germs with the same order-\(n\) map at a section give equal comparison morphisms in \(\Phi(T)\). Then the associated-object construction using the right frame torsor \(\mathcal F_n(X/T)\) and the relation \((pg,v)\sim(p,gv)\) gives an equivalence between \(G_n\)-equivariant objects of \(\Phi(S)\) and pointed \(n\)-local assignments. An action is an automorphism of the pullback of an object over \(G_n\), satisfying the identity and multiplication laws. No finiteness or affineness assumption on these objects is needed.
+\end{theorem}
+
+\begin{proof}
+Use coordinate frames and the group action to form descent isomorphisms between chartwise pullbacks of \ensuremath{\xi}. The group identity gives the triple-overlap equation. Effective descent produces the object and descent of morphisms identifies it canonically after refinement and pullback. For the converse translate by the universal point of affine space to trivialize on that space, evaluate at zero, and apply cartesian comparison for the universal degree-n polynomial coordinate change étale near zero. The formal argument in the fixed-order classification compares two pointed maps over G\_n\ensuremath{\times}G\_n to give the action law. Over the intersection of two chart domains, regarded as parameter scheme, compare their centered representatives. Equality of their n-jets gives precisely the transition determined by that action. These steps only pull back objects, compose isomorphisms and equate morphisms. They apply verbatim in the fibred category, including the zero-dimensional and zero-order cases. Effective descent identifies the given object with the glued object. Evaluating equivariance at zero and gluing morphisms are inverse by the same chart calculation.
+\end{proof}
+
+\noindent\textit{Source.} From ``Algebraic natural bundles and the finite-jet question in Grothendieck’s archive''. Check in the integration: targeted proof check.
+
+\begin{proposition}[Failure of reconstruction for an individual admissible sieve]
+\label{proposition-research-sa12-alpha-counterexample}
+The axioms R1--R4, full faithfulness and local filtering of \(C\), and
+the generating property stated on 29/202 do not imply essential
+surjectivity of the functor \(\alpha\) for each admissible sieve \(C_0\).
+This failure occurs even with \(r(e)=S\) and with all realizations finite
+over their bases.
+Here the base is a scheme \(S\), \(\mathcal{R}\) is the stack of multigaloisian categories on its étale site, \(e_T\) is the terminal object of \(\mathcal{R}_T\), \(r\) is its cartesian realization, and \(\varphi:C\to\mathcal{R}\) is the fully faithful cartesian generating subcategory. Put \(s(M)=r(\varphi(M))\). The realization properties R1--R4 used in the proof are preservation of finite disjoint unions and finite equivalence-relation quotients, identification of subobjects with open-and-closed subschemes, effective descent over such coverings, and decomposition and gluing over locally constant degree strata. A generating family locally makes every object constant on its degree strata after pullback to some \(\varphi(M)\). An admissible sieve \(C_0\) is closed under precomposition and has objects locally for an étale covering of the base. The source \(\mathcal{R}_S^{C_0}\) consists of objects whose pullbacks over all \(\varphi(M)\) in that sieve are constant on degree strata. The category \(\mathcal E\) has fibre the finite étale covers of \(s(M)\), and \(\alpha\) sends an object to the cartesian section of its realized pullbacks; \(\operatorname{Cart}(C_0,\mathcal E)\) denotes these cartesian sections.In the counterexample \(S=\operatorname{Spec}\mathbb F_3\), \(\mathcal{R}_T\) is the category of finite étale covers of \(T\), \(C_T\) contains only \(T\to T\), and \(C_0=C\). Then \(\alpha\) is the inclusion of constant finite covers into all finite étale covers of \(S\) and misses \(\operatorname{Spec}\mathbb F_9\).
+\end{proposition}
+
+\begin{proof}
+Take \(S=\operatorname{Spec}\mathbb F_3\). Over an étale \(S\)-scheme
+\(T\), let \(\mathcal{R}_T\) be the category of finite étale covers of
+\(T\), with the evident realization functor. This is a stack of
+multigaloisian categories. R1 is the existence and effectiveness of
+finite disjoint unions and finite equivalence-relation quotients of
+finite étale covers. R2 identifies subobjects with open-and-closed
+subschemes. R3 is étale descent on such an open cover, and R4 is
+the locally constant degree decomposition of a finite étale map.
+
+Let \(C_T\) contain just the terminal cover \(T\to T\). These terminal
+objects and their pullbacks form a fibrewise terminal category \(C\).
+Its inclusion \(\varphi:C\to\mathcal{R}\) is cartesian and fully
+faithful, and \(C\) is locally filtering under either the strict or the
+local version of filtering. It is generating in the manuscript's
+definition: every finite étale cover becomes a constant finite
+cover after an étale covering of \(T\). Every \(\varphi(M)\to e_T\)
+is an isomorphism, so the additional margin hypothesis of 29/204 holds.
+
+Take the whole sieve \(C_0=C\), which is admissible. Because this sieve
+contains \(e_S\), the source \(\mathcal{R}_S^{C_0}\) consists exactly of
+constant finite covers of the connected scheme \(S\). A cartesian section
+of \(\mathcal E|C\) is, on the other hand, exactly a finite étale
+cover of \(S\): evaluate at \(S\), and obtain all its other values by
+pullback. Hence \(\alpha\) is the inclusion of constant finite covers
+into all finite étale covers. The connected degree-two cover
+\(\operatorname{Spec}\mathbb F_9\to\operatorname{Spec}\mathbb F_3\)
+is not in its image. We use \(\mathbb F_9=\mathbb F_3[T]/(T^2+1)\);
+irreducibility, separability and the nine-element field arithmetic are
+checked in the accompanying program.
+
+This example distinguishes two different statements. Restriction to
+the sieve generated by \(\operatorname{Spec}\mathbb F_9\) trivializes
+this particular cover; therefore it refutes the asserted equivalence
+for each fixed sieve, without by itself refuting an equivalence after
+taking the filtered colimit over sieves.
+\end{proof}
+
+\noindent\textit{Source.} From ``Grothendieck's questions on cohomological dimension, Picard schemes, pointed torsors, and fundamental ...''. Check in the integration: targeted proof check.
+
+\begin{proposition}[Failure of unrestricted reconstruction after sieve refinement]
+\label{proposition-research-sa12-alpha-geometric-counterexample}
+If only the axioms written on 29/191--192 are imposed, the filtered
+colimit reconstruction can also fail. A further hypothesis controlling
+finite étale covers of the realizations is necessary.
+Here the base is a scheme \(S\), \(\mathcal{R}\) is the stack of multigaloisian categories on its étale site, \(e_T\) is the terminal object of \(\mathcal{R}_T\), \(r\) is its cartesian realization, and \(\varphi:C\to\mathcal{R}\) is the fully faithful cartesian generating subcategory. Put \(s(M)=r(\varphi(M))\). The realization properties R1--R4 used in the proof are preservation of finite disjoint unions and finite equivalence-relation quotients, identification of subobjects with open-and-closed subschemes, effective descent over such coverings, and decomposition and gluing over locally constant degree strata. A generating family locally makes every object constant on its degree strata after pullback to some \(\varphi(M)\). An admissible sieve \(C_0\) is closed under precomposition and has objects locally for an étale covering of the base. The source \(\mathcal{R}_S^{C_0}\) consists of objects whose pullbacks over all \(\varphi(M)\) in that sieve are constant on degree strata. The category \(\mathcal E\) has fibre the finite étale covers of \(s(M)\), and \(\alpha\) sends an object to the cartesian section of its realized pullbacks; \(\operatorname{Cart}(C_0,\mathcal E)\) denotes these cartesian sections.The counterexample takes \(S=\operatorname{Spec}\mathbb C\), \(T=\mathbb G_{m,\mathbb C}\), the stack of finite étale covers of the base, and realization \(r(A)=A\times_ST\), with \(C\) fibrewise terminal. The connected cover \(z\mapsto z^2\) of \(T\) is absent from the constant-cover image after every admissible refinement.
+\end{proposition}
+
+\begin{proof}
+Let \(S=\operatorname{Spec}\mathbb C\), and put
+\(T=\mathbb G_{m,\mathbb C}\). Take the same stack of finite étale
+covers on \(\operatorname{Et}(S)\), but realize a cover \(A\to S'\)
+as \(r(A)=A\times_ST\to S'\). Since \(T\) is geometrically connected,
+the open-and-closed subsets of \(A\times_ST\) correspond exactly to
+those of \(A\). Thus R2 holds. Products with \(T\) preserve the disjoint
+unions and the finite quotient diagrams in R1; R3 and R4 are unchanged.
+The fibrewise terminal \(C\) is still fully faithful, locally filtering,
+and generating. The étale site of an algebraically closed point has
+only disjoint unions of that point. Therefore refining admissible
+sieves changes neither the fact that source objects are constant finite
+covers nor the fact that the target contains the connected cover
+\(\mathbb G_m\to\mathbb G_m\), \(z\mapsto z^2\).
+This cover remains connected after every nonempty étale base change
+of \(S\), and it cannot come from a constant finite cover. No sieve
+refinement repairs the obstruction.
+
+The written axioms permit this realization: they do not require
+\(r(e)=S\). Indeed, the construction on 29/196 starts from an arbitrary
+\(S\)-scheme \(Z\) with group action and realizes its final object as
+\(Z/G\). If one adds \(r(e)=S\), the preceding example no longer applies,
+but the fixed-sieve counterexample over the three-element field still does.
+\end{proof}
+
+\noindent\textit{Source.} From ``Grothendieck's questions on cohomological dimension, Picard schemes, pointed torsors, and fundamental ...''. Check in the integration: targeted proof check.
+
+\begin{proposition}[Common refinements alone do not ensure reconstruction]
+\label{proposition-research-sa12-alpha-common-refinement}
+If local filtering only supplies common refinements, then even with
+finite realizations a cartesian section whose values are all
+piecewise constant need not lie in the image of \(\alpha\).
+The failure can persist after every admissible sieve refinement.
+Thus the earlier candidate exact-image theorem and its finite-realization
+corollary are false under this convention without an additional hypothesis.
+Here the base is a scheme \(S\), \(\mathcal{R}\) is the stack of multigaloisian categories on its étale site, \(e_T\) is the terminal object of \(\mathcal{R}_T\), \(r\) is its cartesian realization, and \(\varphi:C\to\mathcal{R}\) is the fully faithful cartesian generating subcategory. Put \(s(M)=r(\varphi(M))\). The realization properties R1--R4 used in the proof are preservation of finite disjoint unions and finite equivalence-relation quotients, identification of subobjects with open-and-closed subschemes, effective descent over such coverings, and decomposition and gluing over locally constant degree strata. A generating family locally makes every object constant on its degree strata after pullback to some \(\varphi(M)\). An admissible sieve \(C_0\) is closed under precomposition and has objects locally for an étale covering of the base. The source \(\mathcal{R}_S^{C_0}\) consists of objects whose pullbacks over all \(\varphi(M)\) in that sieve are constant on degree strata. The category \(\mathcal E\) has fibre the finite étale covers of \(s(M)\), and \(\alpha\) sends an object to the cartesian section of its realized pullbacks; \(\operatorname{Cart}(C_0,\mathcal E)\) denotes these cartesian sections. Explicitly, over \(\operatorname{Spec}\mathbb C\) take \(H=C_2\), \(\mathcal{R}_S=\operatorname{FinSet}\times\operatorname{Fin}(H\text{-sets})\), \(r(A,B)=A\amalg(B/H)\), and \(C\) the full subcategory on \((\{*\},H)\). Then \(\alpha(A,B)=(A_{\mathrm{triv}},B)\), which misses a free two-element action in the first factor although its underlying cover is constant.
+\end{proposition}
+
+\begin{proof}
+Let \(S=\operatorname{Spec}\mathbb C\), put \(H=C_2\), and let the fibre
+over \(S\) be
+\[\mathcal{R}_S=\operatorname{FinSet}\times\operatorname{Fin}(H\text{-sets}),
+ \qquad r(A,B)=A\amalg(B/H),\]
+where the finite sets on the right denote disjoint unions of copies
+of \(S\). Over an arbitrary étale \(S\)-scheme we take these categories
+and constructions separately on its components. They form a stack.
+Finite unions and quotients are preserved by orbit sets, giving R1.
+Subobjects of an \(H\)-set are unions of orbits, giving R2. Covering
+families of such subsets have effective descent, giving R3; and
+the fibre cardinality of an equivariant map is constant on each
+orbit, giving R4. These are multigaloisian categories.
+
+Let \(C\) be the full fibrewise subcategory on
+\(P=(\{*\},H)\), with \(H\) acting regularly on the second component.
+Its pullbacks are used over other base objects. Its endomorphisms
+over \(S\) form \(H\). There is just one object, so any two objects
+have a common refinement. The object \(P\) maps epimorphically to
+the final object, and every \((A,B)\) is subordinate to it: the first
+component is already a finite constant set, while
+\(B\times H\to H\) is a trivial equivariant cover. Thus this is
+a fully faithful generating system with finite realizations.
+
+The scheme \(s(P)\) has two points and every endomorphism of \(P\)
+induces the identity on those points. A cartesian section over \(C\)
+is consequently a pair of finite \(H\)-sets. The functor \(\alpha\) is
+\[(A,B)\longmapsto(A_{\mathrm{triv}},B).\]
+Indeed, \((B\times H)/H\) identifies with the underlying set of \(B\);
+right translation on the second factor induces its given \(H\)-action.
+The two-element free \(H\)-set on the first point, together with a
+one-element set on the second, is a cartesian section. Its underlying
+covers of the two points are constant, but it is not in this image.
+No equivariant bijection identifies a trivial two-element action
+with the free action; the accompanying finite computation checks
+this directly.
+
+Every nonempty étale \(S\)-scheme has an \(S\)-section. Hence an
+admissible sieve, by restriction along that section, contains \(P\)
+over \(S\), and then contains all its pullbacks. No admissible
+refinement can remove the counterexample. This category is not
+locally cofiltered in the stronger sense: the identity and the
+nontrivial automorphism of \(P\) cannot be equalized by any arrow
+from its only object. The example therefore makes no claim against
+the strict parallel-arrow-equalization hypothesis.
+\end{proof}
+
+\noindent\textit{Source.} From ``Grothendieck's questions on cohomological dimension, Picard schemes, pointed torsors, and fundamental ...''. Check in the integration: targeted proof check.
+
+\begin{theorem}[Proper descent for p-divisible groups]
+\label{theorem-waiting-review-bt}
+For a proper surjection f:Y\ensuremath{\to}S write Y\ensuremath{_{2}}=Y\ensuremath{\times}\_S Y, let B be the equalizer of f\_*O\_Y\ensuremath{\mathchar\numexpr"3000+\symAMSa*"100+"13\relax }(f pr\ensuremath{_{1}})\_*O\_{Y\ensuremath{_{2}}}, and put S\ensuremath{^{b}}=Spec\_S B. A descent datum is an isomorphism between the two pullbacks to Y\ensuremath{_{2}} satisfying the cocycle identity on Y\ensuremath{\times}\_S Y\ensuremath{\times}\_S Y. Let p be prime. If S and Y are noetherian, pullback from S\ensuremath{^{b}} to Y is an equivalence from p-divisible groups to p-divisible groups on Y with descent data.
+\end{theorem}
+
+\begin{proof}
+The finite O\_S-module f\_*O\_Y contains B, hence S\ensuremath{^{b}} is noetherian. Replacing S by S\ensuremath{^{b}} preserves overlap products and makes O\_S the function equalizer. Maps of finite locally free modules satisfy the same equalizer after tensoring with their dual Hom module. Checking the Hopf operations gives full faithfulness for finite flat groups and then for p-divisible groups. It suffices to descend each finite level: inclusions and multiplication by p then descend, and their exactness and flatness follow on geometric fibres. A finite level which descends over a local completion descends over the local ring by affine fpqc descent and full faithfulness on the double completion, then spreads to a neighbourhood. Thus work over a complete local (R,m,k). If p is invertible, SGA 1 IX 4.12 gives proper descent for finite étale schemes. Otherwise descend the special-fibre group G\ensuremath{_{0}} by fppf descent. Over its Cohen ring \ensuremath{\Lambda}, Illusie's deformation theorem gives unobstructed liftings with no framed automorphisms and a tangent space V=Lie(G\ensuremath{_{0}})\ensuremath{\otimes}Lie(G\ensuremath{_{0}}\ensuremath{{}^{D}}). Schlessinger yields \ensuremath{\Lambda}{[}{[}z\ensuremath{_{1}},\ensuremath{\ldots},z\_dim V{]}{]} with bijective Kodaira--Spencer map, also for imperfect k. On any affine R/m\^{}{n+1}-scheme a marked lift is uniquely classified by its parameters: on passing from n\ensuremath{-}1 to n, choices differ by V\ensuremath{\otimes}(m\ensuremath{^{n}}A), and the Kodaira--Spencer map adjusts the lifted parameters uniquely by that difference. Uniqueness glues across affine charts. The compatible maps to functions on all thickenings of Y therefore factor through R, by formal functions on Y and Y\ensuremath{_{2}} and the equalizer identity. The resulting compatible finite locally free Hopf algebras at each torsion level algebraize over the complete R. Maps and cocycle comparisons algebraize by proper formal functions on Y and Y\ensuremath{_{2}}, giving the sought global descent.
+\end{proof}
+
+\noindent\textit{Source.} From ``Descent of proper families, abelian schemes and p-divisible groups along proper morphisms (on a remark in ...''. Check in the integration: targeted proof check.
+
+\begin{lemma}[Function descent detects effective p-divisible descent]
+\label{lemma-waiting-review-btcrit}
+For a proper surjection f:Y\ensuremath{\to}S write Y\ensuremath{_{2}}=Y\ensuremath{\times}\_S Y, let B be the equalizer of f\_*O\_Y\ensuremath{\mathchar\numexpr"3000+\symAMSa*"100+"13\relax }(f pr\ensuremath{_{1}})\_*O\_{Y\ensuremath{_{2}}}, and put S\ensuremath{^{b}}=Spec\_S B. A descent datum is an isomorphism between the two pullbacks to Y\ensuremath{_{2}} satisfying the cocycle identity on Y\ensuremath{\times}\_S Y\ensuremath{\times}\_S Y. For a fixed prime p and a proper surjection of noetherian schemes, p-divisible groups descend effectively on S and on each open subscheme if and only if O\_S\ensuremath{\to}B is an isomorphism at every point of residue characteristic p.
+\end{lemma}
+
+\begin{proof}
+The isomorphism locus of O\_S\ensuremath{\to}B is open by coherence. On it use the proper-descent theorem for p-divisible groups. On S{[}1/p{]} apply topological invariance of the étale site to S\ensuremath{^{b}}\ensuremath{\to}S at each finite level. For the converse work at a local ring (R,m) of residue characteristic p and its finite local radicial equalizer R\ensuremath{\to}B. For a unit u let G\_u denote the p-divisible group of the 1-motive {[}Z\ensuremath{\to}G\_m,1\ensuremath{\mapsto}u{]}. The extension of Z/p\ensuremath{^{n}} by \ensuremath{\mu}\_{p\ensuremath{^{n}}} at level n has Kummer class u modulo p\ensuremath{^{n}}th powers, as follows by taking the fibre above 1. If a\ensuremath{\neq}0 is in the kernel, a is nilpotent and G\_{1+a} and G\ensuremath{_{1}} become identically identified. A descended identification preserves the multiplicative and étale pieces, and is the identity on each: the finite \ensuremath{\mu}-groups have connected closed fibre and admit no map to the constant étale quotient; the scalar actions on the two heights one are detected on the cover. Hence 1+a is a p\ensuremath{^{n}}th power for all n, necessarily of a principal unit by reduction. Because (1+m)\^{}{p\ensuremath{^{n}}}\ensuremath{\subset}1+m\^{}{n+1}, Krull intersection forces a=0. Now assume R\ensuremath{\subset}B but R\ensuremath{\neq}B. If the residue extension \ensuremath{\kappa}/k is nontrivial, choose a unit u of B with residue outside k; otherwise choose u=1+b, b in the maximal ideal of B but outside R. These parameters spread near the point and give compatible families on Y. Effectiveness would descend G\_u. Over the completed local ring its connected--étale sequence is ordinary with its height-one pieces constant multiplicative and constant étale: this is true after the finite radicial base change, which preserves finite étale schemes, and equally for the Cartier dual connected part. Up to a single scalar \ensuremath{\alpha}\ensuremath{\in}Z\_p\^{}\ensuremath{\times} on the extension classes, at each level this gives u\^{}{a\_n}=r\_n w\_n\^{}{p\ensuremath{^{n}}} for a\_n\ensuremath{\equiv}\ensuremath{\alpha} mod p\ensuremath{^{n}}, r\_n\ensuremath{\in}\ensuremath{\hat{R}}\^{}\ensuremath{\times} and w\_n\ensuremath{\in}\ensuremath{\hat{B}}\^{}\ensuremath{\times}. If \ensuremath{\kappa}\ensuremath{\neq}k, choose n with \ensuremath{\kappa}\^{}{p\ensuremath{^{n}}}\ensuremath{\subset}k. Then both the a\_nth and the p\ensuremath{^{n}}th powers of the residue of u belong to k. Coprimality forces the residue into k. If \ensuremath{\kappa}=k, absorb a lift of the residue of w\_n into r\_n so that both are principal units. The w\_n\^{}{p\ensuremath{^{n}}} tend to 1 and u\^{}{a\_n} tends to u\^{}\ensuremath{\alpha}; closedness of \ensuremath{\hat{R}} in the finite \ensuremath{\hat{R}}-module \ensuremath{\hat{B}} and exponentiation by \ensuremath{\alpha}\ensuremath{^{-1}} give u\ensuremath{\in}\ensuremath{\hat{R}}. Faithful flatness gives B\ensuremath{\cap}\ensuremath{\hat{R}}=R, contradicting the choice of b.
+\end{proof}
+
+\noindent\textit{Source.} From ``Descent of proper families, abelian schemes and p-divisible groups along proper morphisms (on a remark in ...''. Check in the integration: targeted proof check.
+
+\section{Stacks in groupoids}
+\label{section-beside-02zh}
+
+\noindent
+This section stands beside Section~\ref{stacks-section-stacks-in-groupoids} of the Stacks project.
+
+\begin{theorem}[Rigid descent, including a finite Galois cover]
+\label{theorem-vol-iii-d-schemes-theorem-rigid-descent}
+Let \ensuremath{\xi} be an object over a cover U \ensuremath{\to} S of a stack in groupoids. If its automorphism sheaf on U is trivial and its two pullbacks to U \ensuremath{\times}\ensuremath{_{s}} U are locally isomorphic, it has exactly one descent datum. The groupoid of marked descents is equivalent to the terminal groupoid, and the descended automorphism sheaf is trivial. For a finite Galois extension L/k and an fppf stack, conjugate invariance and Aut over L equal to 1 suffice for the same marked descent and triviality of automorphisms over k.
+\end{theorem}
+
+\begin{proof}
+On the double overlap the Isom sheaf is locally inhabited; any two local isomorphisms differ by an automorphism and are equal. Sheaf gluing supplies its unique global section. On the triple overlap both possible composites are therefore equal, and the diagonal restriction is the identity. The stack axiom gives a descent with the chosen marking and a unique arrow between any two marked descents. After arbitrary base change the automorphism sheaf is trivial locally on the pullback cover and hence globally. For a finite Galois extension the double overlap splits into copies of Spec L indexed by the Galois group. Each conjugacy isomorphism is unique over L. On the triple overlap, also a disjoint union of copies of Spec L, the two composites coincide by the same L-point condition. Apply effective descent and then faithfulness on automorphisms over k.
+\end{proof}
+
+\noindent\textit{Source.} Stated in the Stacks project, Tags 02ZI and 02ZF, effective descent and full faithfulness for stacks, applied with subterminal Isom; Tag 0CDQ, split iterated Galois overlap. From ``Flatness and torsor descent in Grothendieck’s quotient questions''. Check in the integration: targeted proof check.
 
 \section{Stackification of fibred categories}
 \label{section-beside-02zm}
@@ -200,7 +401,7 @@ This section stands beside Section~\ref{stacks-section-stackify} of the Stacks p
 
 \begin{proposition}[Filtered ramification data from admissible finite-group quotients on a quasi-compact base]
 \label{proposition-d-prop5}
-Let \(B\to S\) be quasi-compact and quasi-separated. Let \(I\) be a
+Let \(B\to S\) be quasi-compact. Let \(I\) be a
 filtered index category and let \((Z_i,G_i)\) be an inverse system of
 schemes with admissible actions of finite groups. Suppose that
 \(Z_i\to B\) is finite, \(Z_i/G_i=B\), and each transition is equivariant
@@ -229,8 +430,7 @@ of equivariant finite étale covers commute with pullback, proving
 exactness. Iterated quotient also gives
 \(W_j/G_j=W_i/G_i\), so realizations agree.
 
-At one level, this is the construction of 29/196, Proposition 4.
-Here are direct checks of its axioms. Finite sums and quotient by an
+At a fixed index the quotient realizes each equivariant finite étale cover. Finite sums and quotient by an
 equivalence relation commute with the final group quotient, giving R1.
 An invariant clopen part of \(W_i\) is exactly the inverse image of a
 clopen part of \(W_i/G_i\); this gives R2. Covers by such parts have
@@ -246,17 +446,16 @@ For R3, work over an affine étale base \(T\). On an affine of B\_T, the finite 
 
 For reconstruction, every object of the original datum belongs,
 étale locally on the base, to the subcategory locally subordinate
-to one of the stated Galois objects. The equivariant description of
-that subcategory on 29/195 is precisely \(\mathcal{R}_i\). Its proof
+to one of the stated Galois objects. The category of equivariant objects trivialized on the chosen Galois cover is \(\mathcal{R}_i\). Its proof
 is ordinary descent of an object made piecewise constant by the
 Galois object, together with R1--R4: clopen partitions lift uniquely by R2,
 finite constant objects lift by R1, and R3 glues their degree strata. The fully faithful local equivalences
 therefore glue. Without this local generation assumption one only
 obtains the generated subdatum, exactly as the warning after
-``Prop. 5'' on 29/197 says.
+``Prop. 5'' on 29/197 says. Quasi-compactness is stable under base change. Taking an affine étale T therefore makes its entire base change of B quasi-compact. The proof uses no intersection bound for two affine opens of B. The quotient realizations are relatively affine, so their étale descent is the effective descent of quasi-coherent algebras over B.
 \end{proof}
 
-\noindent\textit{Source.} From ``Grothendieck's questions on cohomological dimension, Picard schemes, pointed torsors, and fundamental...'', parts/D/paper\_D.tex, D:prop5 (line 7476). Check in the integration pass: independent re-proof.
+\noindent\textit{Source.} From ``Grothendieck's questions on cohomological dimension, Picard schemes, pointed torsors, and fundamental ...''. Check in the integration: independent re-proof.
 
 \begin{proposition}[Completion for descent along clopen covers in filtered ramification data]
 \label{proposition-d-prop5-completion}
@@ -265,7 +464,7 @@ For an arbitrary inverse system of admissible finite-group actions
 and \(Z_i=Z_j/\ker(G_j\to G_i)\), the following construction always
 produces a ramification datum satisfying R1--R4. Start with the
 finite-level categories of equivariant finite étale covers which
-are locally piecewise constant as in Proposition~\ref{proposition-d-prop5}.
+are locally piecewise constant after an étale base cover.
 First complete their filtered union for descent under arbitrary
 covers by clopen subsets of \(B_T\), and then for étale descent
 in \(T\to S\) (equivalently, use the topology generated by both
@@ -276,7 +475,7 @@ This is universal among ramification data receiving compatible
 exact functors from the finite-level categories and preserving
 their realizations. The ordinary étale stackified filtered union
 embeds fully faithfully into this completion. It need not be
-essentially surjective, by Example~[D:prop5-counterexample].
+essentially surjective, as witnessed by a disjoint union of points carrying independent order-two characters at unbounded levels.
 The completion is not asserted to preserve the additional global
 bounded-rank condition preceding Proposition 5 in the manuscript.
 Here R1--R4 are the realization properties used in the proof: preservation of finite sums and finite equivalence-relation quotients, bijective lifting of clopen subobjects, effective descent for covers by these subobjects, and the locally constant degree-stratum decomposition and its gluing. A finite cover is piecewise constant when it is constant on each of its clopen degree strata.
@@ -337,7 +536,7 @@ operations. Étale stackification in
 
 Maps between two fixed-level objects are already sheaves for clopen
 covers. Any map that appears only after a later index descends
-uniquely by the full faithfulness proved in Proposition~\ref{proposition-d-prop5}.
+uniquely by the full faithfulness proved in the finite-level transition argument: taking the kernel quotient recovers the original finite étale cover since étale pullback is flat.
 Consequently the original union embeds fully faithfully. Finally,
 in any receiving ramification datum, R2 uniquely lifts the clopen
 base pieces and R3 glues their objects and morphisms; its étale
@@ -346,7 +545,7 @@ force the extension functor and all its compatibilities uniquely.
 This proves the universal property. For an explicit proper inclusion take S=Spec k, k algebraically closed, B the disjoint union of points b\_n for n\ensuremath{\geq}1, and Z\_i=B with trivial G\_i=(C\ensuremath{_{2}})\^{}i-action and the coordinate projections as transitions. On b\_n take the two-point cover with G\_n acting through coordinate n. These pieces glue in the clopen completion. Any object of the ordinary étale-stackified union would come from some common i: an étale cover of Spec k has a section over a component, and an étale-local representative can be pulled back along that section. But at b\_n with n\textgreater i the nth coordinate acts nontrivially, whereas it is trivial on the inflation of any G\_i-set. Thus the displayed functor need not be essentially surjective.
 \end{proof}
 
-\noindent\textit{Source.} From ``Grothendieck's questions on cohomological dimension, Picard schemes, pointed torsors, and fundamental...'', parts/D/paper\_D.tex, D:prop5-completion (line 7627). Check in the integration pass: independent re-proof.
+\noindent\textit{Source.} From ``Grothendieck's questions on cohomological dimension, Picard schemes, pointed torsors, and fundamental ...''. Check in the integration: independent re-proof.
 
 \section{Gerbes}
 \label{section-beside-06ny}
@@ -365,9 +564,7 @@ a realization functor induces a morphism of such groupoids;
 its map on kernels is \(1\to P_{\mathbb Q_\ell}\) for \(\ell\ne p\),
 \(D(\mathbb Q)\to P_{\mathbb Q_p}\) at \(p\), and \({\mathbb G_m}\to P_\mathbb R\) at infinity.
 Conversely fpqc descent for this groupoid recovers \(\mathcal{P}\).
-Changing \(x\) changes the groupoid by an isomorphism whose
-conjugacy ambiguity is exactly the change of the chosen
-identification of objects.
+Given another choice \(y\) and an isomorphism \(x\to y\), conjugating the two pullbacks identifies the two groupoids. Two choices of this isomorphism differ by an automorphism of the chosen object. The comparison exists fpqc locally whenever an isomorphism has only been chosen locally.
 \end{proposition}
 
 \begin{proof}
@@ -382,15 +579,15 @@ inverse functors and proves the converse, rather than identifying
 a groupoid with its kernel alone. A tensor realization gives a
 contravariant morphism on fibre-functor gerbes. The kernel maps
 are read from weight and slope, as in Milne, Motives over finite fields, Examples 3.26--3.28: at p the character \ensuremath{\lambda} acts with slope v\_p(\ensuremath{\lambda}), at infinity its weight gives the character of the weight torus, and at \ensuremath{\ell}\ensuremath{\neq}p the realization is ordinary vector spaces with trivial source kernel, so all
-morphisms in the dictionary type-check. Milne gives the Tannakian equivalence and its change-of-object compatibility in [AMilne1994, \S3, Examples 3.26--3.28] and
-[AMilne2003, \S6].
+morphisms in the dictionary type-check. Milne gives the Tannakian equivalence and its change-of-object compatibility in Milne, Motives over finite fields, Section 3, Examples 3.26--3.28 and
+Milne, Gerbes and abelian motives, Section 6. Explicitly, for \(f:x_1\to x_2\) and chosen \(u:x\to y\), the resulting arrow is \(u_2fu_1^{-1}\). Substituting \(ua\) for \(u\) gives the claimed inner change.
 \end{proof}
 
-\noindent\textit{Source.} Stated in James S. Milne, \emph{Motives over finite fields} (1994), \S{}3, Theorem 3.24 and Examples 3.26–3.28. Check in the integration pass: independent re-proof.
+\noindent\textit{Source.} Stated in James S. Milne, \emph{Motives over finite fields} (1994), \S{}3, Theorem 3.24 and Examples 3.26–3.28. From ``Grothendieck's finite-field motivic gerbe and the scope of his absolute cohomology RESEARCH\_SA05: a proof ...''. Check in the integration: independent re-proof.
 
 \begin{theorem}[The Artin–Tate-rigidified gerbe for the Weil-number band and its automorphisms]
 \label{theorem-a-unconditional}
-Fix a prime \(p\). Let \(\Gamma=W(p)\) consist of nonzero algebraic numbers \(a\) such that \(p^Na\) is integral for some \(N\ge0\) and all complex conjugates of \(a\) have absolute value \(p^{w(a)/2}\) for an integer \(w(a)\). Put \(M=\ker(w)/\mu_\infty\), \(G=D(\Gamma)\), \(G^0=D(\Gamma/\mu_\infty)\), \(H=D(\Gamma/\langle\mu_\infty,p\rangle)\) and \(H^0=D(M)\), where \(D\) is the contravariant group-of-multiplicative-type construction on Galois character modules. Let \(\xi_0=(a_p,b_{p,\infty})\in H^2(\mathbf Q,H^0)\times H^2(\mathbf Q,\mu_2)\), where \(a_p\) has local functional \(m\mapsto v_p(m)\bmod\mathbf Z\) at p and zero at other places, and \(b_{p,\infty}\) is the quaternion Brauer class with invariant one half at p and infinity and zero elsewhere. Choose a cofinal countable increasing exhaustion of M by Galois-stable finite-rank lattices \(L_n\) and put \(T_n=D(L_n)\). The class in Theorem~\ref{etale-cohomology-additions-theorem-a-class} defines an \(H\)-gerbe over
+Fix a prime \(p\). Let \(\Gamma=W(p)\) consist of nonzero algebraic numbers \(a\) such that \(p^Na\) is integral for some \(N\ge0\) and all complex conjugates of \(a\) have absolute value \(p^{w(a)/2}\) for an integer \(w(a)\). Put \(M=\ker(w)/\mu_\infty\), \(G=D(\Gamma)\), \(G^0=D(\Gamma/\mu_\infty)\), \(H=D(\Gamma/\langle\mu_\infty,p\rangle)\) and \(H^0=D(M)\), where \(D\) is the contravariant group-of-multiplicative-type construction on Galois character modules. Let \(\xi_0=(a_p,b_{p,\infty})\in H^2(\mathbf Q,H^0)\times H^2(\mathbf Q,\mu_2)\), where \(a_p\) has local functional \(m\mapsto v_p(m)\bmod\mathbf Z\) at p and zero at other places, and \(b_{p,\infty}\) is the quaternion Brauer class with invariant one half at p and infinity and zero elsewhere. Choose a cofinal countable increasing exhaustion of M by Galois-stable finite-rank lattices \(L_n\) and put \(T_n=D(L_n)\). The class \(\xi_0\) just specified defines an \(H\)-gerbe over
 \(\mathbb Q\) with exactly the prescribed local classes. It is unique up
 to \(H\)-equivalence. No nonzero class can be added without changing
 some local class. The group of isomorphism classes of its
@@ -398,33 +595,750 @@ band-preserving self-equivalences is
 \[H^1(\mathbb Q,H)=\mathbb Q^\times/\mathbb Q^{\times2}\times
   \frac{\prod_n T_n(\mathbb Q)}
   {\{(a_n f_n(a_{n+1})^{-1})_n:(a_n)_n\in\prod_nT_n(\mathbb Q)\}},\]
-for the explicit lattice exhaustion in Theorem~\ref{etale-cohomology-additions-theorem-a-hasse};
+for the chosen exhaustion;
 \(f_n:T_{n+1}\to T_n\) is its transition. The group of automorphisms
 of any one such equivalence is \(H(\mathbb Q)=\{\pm1\}\).
 \end{theorem}
 
 \begin{proof}
-Banded commutative gerbes are classified by \(H^2\); the descent
-cocycle construction of AS 039T realizes any such
-class. Existence and uniqueness were proved in
-AS 039X. Twisting a band-preserving equivalence by
+Banded commutative gerbes are classified by \(H^2\); the gerbe of local trivializations of a representing degree-two cocycle realizes its class. The companion local-to-global class theorem constructs the specified class by restricting the valuation functional to each lattice and adjoining the quaternion class by Brauer reciprocity. Twisting a band-preserving equivalence by
 an \(H\)-torsor gives every other one, with \(H(\mathbb Q)\) as its
 \(2\)-automorphism group. This is the elementary torsor form of
-the gerbe classification in [AMilne2003, \S5].
+the gerbe classification in Milne, Gerbes and abelian motives, Section 5.
 
-For clarity, the Galois module \ensuremath{\Gamma}/\ensuremath{\mu}\ensuremath{\infty} splits as M\ensuremath{\oplus}\ensuremath{\mathbf{Z}} via the class of \ensuremath{\surd}p: both choices of sign agree modulo \ensuremath{\mu}\ensuremath{\infty} and every weight occurs. The class of p is twice this splitting generator. Thus H=H\ensuremath{^{0}}\ensuremath{\times}\ensuremath{\mu}\ensuremath{_{2}}. AS 039W and AS 039X identify the unique global class with these local components. In particular the vanishing of the degree-two localization kernel concerns the protorus and the quaternion summand here. For each lattice L\_n a finite splitting field of degree d\_n kills H\ensuremath{^{1}}(\ensuremath{\mathbf{Q}},T\_n) by restriction, Hilbert 90 and corestriction. M is uniquely divisible (nth roots of weight-zero Weil units again have weight zero, and ambiguity is torsion). A later lattice contains (1/d\_n)L\_n, so its map on H\ensuremath{^{1}} factors through multiplication by d\_n and vanishes. Hence the inverse system is pro-zero. Milne, Proposition 2.8 in degree one and the fpqc identification in Proposition 2.10, give H\ensuremath{^{1}}(\ensuremath{\mathbf{Q}},H\ensuremath{^{0}})=lim\ensuremath{^{1}} T\_n(\ensuremath{\mathbf{Q}}). For a countable tower of abelian groups this is precisely the cokernel of the displayed product difference map. Kummer supplies the \ensuremath{\mathbf{Q}}\ensuremath{\times}/\ensuremath{\mathbf{Q}}\ensuremath{\times}\ensuremath{^{2}} factor. If h is a rational point of H\ensuremath{^{0}}, equivariance puts every h(m/n) in the same number field fixed by the stabilizer of m. Since h(m) is an nth power there for all n, its valuations vanish and the unit theorem followed by finiteness of roots of unity gives h(m)=1. Thus H(\ensuremath{\mathbf{Q}})=\ensuremath{\mu}\ensuremath{_{2}}(\ensuremath{\mathbf{Q}}).
+For clarity, the Galois module \ensuremath{\Gamma}/\ensuremath{\mu}\ensuremath{\infty} splits as M\ensuremath{\oplus}\ensuremath{\mathbf{Z}} via the class of \ensuremath{\surd}p: both choices of sign agree modulo \ensuremath{\mu}\ensuremath{\infty} and every weight occurs. The class of p is twice this splitting generator. Thus H=H\ensuremath{^{0}}\ensuremath{\times}\ensuremath{\mu}\ensuremath{_{2}}. The degree-two localization theorem for the weight-zero protorus gives injectivity on its summand, while Brauer reciprocity gives injectivity on the \(\mu_2\) summand. In particular the vanishing of the degree-two localization kernel concerns the protorus and the quaternion summand here. For each lattice L\_n a finite splitting field of degree d\_n kills H\ensuremath{^{1}}(\ensuremath{\mathbf{Q}},T\_n) by restriction, Hilbert 90 and corestriction. M is uniquely divisible (nth roots of weight-zero Weil units again have weight zero, and ambiguity is torsion). A later lattice contains (1/d\_n)L\_n, so its map on H\ensuremath{^{1}} factors through multiplication by d\_n and vanishes. Hence the inverse system is pro-zero. Milne, Proposition 2.8 in degree one and the fpqc identification in Proposition 2.10, give H\ensuremath{^{1}}(\ensuremath{\mathbf{Q}},H\ensuremath{^{0}})=lim\ensuremath{^{1}} T\_n(\ensuremath{\mathbf{Q}}). For a countable tower of abelian groups this is precisely the cokernel of the displayed product difference map. Kummer supplies the \ensuremath{\mathbf{Q}}\ensuremath{\times}/\ensuremath{\mathbf{Q}}\ensuremath{\times}\ensuremath{^{2}} factor. If h is a rational point of H\ensuremath{^{0}}, equivariance puts every h(m/n) in the same number field fixed by the stabilizer of m. Since h(m) is an nth power there for all n, its valuations vanish and the unit theorem followed by finiteness of roots of unity gives h(m)=1. Thus H(\ensuremath{\mathbf{Q}})=\ensuremath{\mu}\ensuremath{_{2}}(\ensuremath{\mathbf{Q}}).
 \end{proof}
 
-\noindent\textit{Source.} From ``Grothendieck's finite-field motivic gerbe and the scope of his absolute cohomology RESEARCH\_SA05: a proof...'', sections/part\_a.tex, A:unconditional (line 705). Check in the integration pass: independent re-proof.
+\noindent\textit{Source.} From ``Grothendieck's finite-field motivic gerbe and the scope of his absolute cohomology RESEARCH\_SA05: a proof ...''. Check in the integration: independent re-proof.
+
+\begin{proposition}[Artin and Tate rigidifications of the Weil band]
+\label{proposition-vol-iii-a-motives-papers-prop-gerbe-compact-band}
+Work in the sign-modified semisimple category of rational numerical motives generated by abelian varieties and Artin motives over the stated finite field, with the all-powers Tate input used in the source. A fibre functor with coefficient field \(L\) is an exact faithful tensor functor to finite-dimensional \(L\)-vector spaces. For a Galois character module \(C\), write \(D(C)\) for the group of multiplicative type with character group \(C\). Cohomology of these groups is faithfully flat cohomology. Let \(q=p^a\) with \(a\ge1\). Let \(W(q)\) be the multiplicative group of nonzero algebraic numbers \(z\) such that \(p^Nz\) is integral for some \(N\ge0\) and all complex conjugates have absolute value \(q^{w(z)/2}\) for an integer weight \(w(z)\). Put \(W_0(q)=\ker w\) and \(M=W_0(q)/\mu_\infty\), where \(\mu_\infty\) is the group of all roots of unity. One has the Galois-module decompositions \[W(q)/\mu_\infty=M\oplus\mathbb Z[\sqrt q], \qquad W(q)/\langle \mu_\infty,q\rangle=M\oplus\mathbb Z/2.\] Here the first summand is a uniquely divisible group on which complex conjugation acts as \(-1\). In the group with character module \(W(q)\), rigidifying the Artin part gives the connected Weil-number protorus \(D(M)\times\mathbf G_m\); rigidifying the Artin part and the Tate line gives \(D(M)\times\mu_2\).
+\end{proposition}
+
+\begin{proof}
+The choice of square root is immaterial modulo roots of unity, so the weight map splits Galois-equivariantly by the class of \(\sqrt q\). The Tate character is twice that generator. Each \(d\)th root of a weight-zero Weil number is still such a number and any two choices differ by a root of unity. If \(x^d\) is a root of unity so is \(x\); multiplication by \(d\) on \(M\) is therefore bijective. Complex conjugation acts by \(x\mapsto x^{-1}\) in weight zero. Passing to the kernel of the projection on Artin characters corresponds under character duality to dividing by the roots of unity. Trivializing also the Tate line divides the character group by \(q\). These operations give the two displayed bands.
+\end{proof}
+
+\noindent\textit{Source.} From ``Kontsevich’s fibre-functor question for finite-field abelian motives, after Honda, Tate and Milne''. Check in the integration: targeted proof check.
+
+\begin{lemma}[Faithfully flat cohomology of a countable tower]
+\label{lemma-vol-iii-a-motives-papers-lem-gerbe-fpqc-tower}
+Let \((T_j)\) be a countable inverse sequence of commutative affine
+group schemes over a field with faithfully flat transitions. For
+\(U=\varprojlim T_j\) the faithfully flat cohomology groups fit into
+\[0\longrightarrow \varprojlim\nolimits^1 H^{r-1}_{\rm fpqc}(k,T_j)
+ \longrightarrow H^r_{\rm fpqc}(k,U)
+ \longrightarrow \varprojlim H^r_{\rm fpqc}(k,T_j)
+ \longrightarrow0 \qquad(r\ge1).\]
+\end{lemma}
+
+\begin{proof}
+Work on the affine fpqc site. Products are exact for abelian
+sheaves on this site. Indeed, given local lifting problems over
+an affine ring \(R\), choose a faithfully flat affine cover
+\(R\to R_i\) solving each problem. Their tensor product over \(R\),
+formed as the filtered colimit over finite subsets, is faithfully
+flat and solves all of them simultaneously. For faithfulness, the
+transition maps in the filtered system are faithfully flat, and a
+nonzero module remains nonzero under their filtered union: its
+elements inject after each faithfully flat base change.
+Products of injective sheaves are injective by the defining
+extension property. Taking products of injective resolutions thus
+computes the cohomology of their product and gives the product of
+their cohomology groups.
+
+The endomorphism of \(\prod_jT_j\) given in additive notation by
+\((x_j)\mapsto(x_j-f_jx_{j+1})\) is an epimorphism of fpqc sheaves.
+Starting with \(x_0=0\), solve the successive equations over the
+pullbacks of the faithfully flat transitions and take the filtered
+union of the resulting faithfully flat affine rings. Its kernel
+is \(U\). The long exact sequence now gives the assertion, since
+for a countable sequence the kernel and cokernel of the
+corresponding difference on products are respectively the limit
+and its first derived limit. This verifies the topology used here
+directly; {[}lit:AMilne2003, Proposition 2.8{]} gives the continuous-cochain
+version for separable protori.
+\end{proof}
+
+\noindent\textit{Source.} From ``Kontsevich’s fibre-functor question for finite-field abelian motives, after Honda, Tate and Milne''. Check in the integration: targeted proof check.
+
+\begin{theorem}[Local-to-global classification for the weight-zero protorus]
+\label{theorem-vol-iii-a-motives-papers-thm-gerbe-local-global}
+Work in the sign-modified semisimple category of rational numerical motives generated by abelian varieties and Artin motives over the stated finite field, with the all-powers Tate input used in the source. A fibre functor with coefficient field \(L\) is an exact faithful tensor functor to finite-dimensional \(L\)-vector spaces. For a Galois character module \(C\), write \(D(C)\) for the group of multiplicative type with character group \(C\). Cohomology of these groups is faithfully flat cohomology. Let \(q=p^a\) with \(a\ge1\). Let \(W(q)\) be the multiplicative group of nonzero algebraic numbers \(z\) such that \(p^Nz\) is integral for some \(N\ge0\) and all complex conjugates have absolute value \(q^{w(z)/2}\) for an integer weight \(w(z)\). Put \(W_0(q)=\ker w\) and \(M=W_0(q)/\mu_\infty\), where \(\mu_\infty\) is the group of all roots of unity. For \(U=D(M)\) the kernel of \(H^2(\mathbb Q,U)\to\prod_v H^2(\mathbf Q_v,U)\) is zero. The real local group is zero, and for a finite place \(v\) the local group is \(\mathop{\mathrm{Hom}}(M^{G_v},\mathbb Q/\mathbb Z)\). Here \(G_v\) denotes a decomposition group. Normalize \(v_p\) by \(v_p(q)=1\). The functional \(m\mapsto v_p(m)\bmod\mathbb Z\) on \(M^{G_p}\) and zero components at all other places determine an existing, unique global class. For \(U\times\mu_2\) this class can be paired with the unique quaternion class ramified at \(p\) and the real place.
+\end{theorem}
+
+\begin{proof}
+First let \(C\) be a finite-rank Galois-stable lattice in \(M\) and \(T=D(C)\). Its complex conjugation acts by \(-1\). In the finite quotient of the absolute Galois group acting faithfully on \(C\), this involution is central. A continuous homomorphism to a discrete torsion-free lattice from the absolute Galois group of a splitting field vanishes. Inflation--restriction thus identifies \(H^1(\mathbb Q,C)\) with the first cohomology of that finite quotient and injects it into \(H^1(\mathbb R,C)\), since \(C^{\langle c\rangle}=0\). The rank-zero case is trivial. Poitou--Tate duality, {[}lit:MilneArithmeticDuality, Theorem I.4.20{]}, gives the injection of \(H^2(\mathbb Q,T)\) into the sum of the local degree-two groups. Its cokernel is dual to \(C^{G_\mathbb Q}=0\), hence the map onto that sum is an isomorphism.
+
+Exhaust \(M\) by countably many nested finite-rank Galois-stable lattices \(C_j\). This is possible because the algebraic numbers are countable and each has finite Galois orbit. Put \(T_j=D(C_j)\). The group \(H^1(\mathbb Q,T_j)\) is killed by the degree \(d\) of a splitting field by Hilbert 90 and restriction--corestriction. The transition from a sufficiently large lattice factors through \(C_j\subset d^{-1} C_j\), since \(M\) is uniquely divisible. Dually the map on \(H^1\) factors through multiplication by \(d\); it is zero. The inverse system is pro-zero and its derived inverse limit vanishes. The degree-two inverse-limit sequence of Faithfully flat cohomology of a countable tower identifies \(H^2(\mathbb Q,U)\) with the limit of the \(H^2(\mathbb Q,T_j)\). The argument applies over each completion as well. A locally trivial class now has trivial image at every finite level, so it vanishes. At a finite place, local duality {[}lit:MilneArithmeticDuality, Theorem I.2.4{]} identifies the limit with homomorphisms from the union of the invariant lattices to \(\mathbb Q/\mathbb Z\). This union is \(M^{G_v}\). Each real torus here is a product of norm-one circles, whose degree-two groups vanish by the norm sequence, proving the real assertion.
+
+The valuation of a weight-zero class is independent of its root-of-unity representative. Restrict the functional to each \(C_j^{G_p}\). Finite-level surjectivity supplies a global class supported at \(p\), uniqueness gives compatibility as \(j\) varies, and the inverse-limit identity supplies and identifies the claimed class. The quaternion component follows from global Brauer reciprocity and the Kummer sequence for \(\mu_2\).
+\end{proof}
+
+\noindent\textit{Source.} From ``Kontsevich’s fibre-functor question for finite-field abelian motives, after Honda, Tate and Milne''. Check in the integration: targeted proof check.
+
+\begin{theorem}[Supported Serre-torus torsors as a graph cycle space]
+\label{theorem-vol-iii-a-motives-papers-thm-gerbe-serre-support}
+Let \(K\) be a CM field with maximal real field \(F\), and let \(S^K\) be the Serre torus with character lattice consisting of integer functions \(n\) on the embeddings of \(K\) for which \(n_\sigma+n_{c\sigma}\) is independent of \(\sigma\). The neutral CM category in the conclusion has tensor automorphism group \(S^K\) for its Betti fibre. Let \(L\) be a number field, \(T\) a finite set of its places, and \(F\otimes_\mathbb Q L=\prod_{i=1}^s F_i\). Make a bipartite multigraph whose two vertex sets are the factors \(i\) and the places \(v\in T\). For each place \(u\) of \(F_i\) above \(v\) draw an edge if the quadratic algebra \(K\otimes_F(F_i)_u\) is a field. Then \[\ker\!\left(H^1(L,S^K)\to\prod_{v\notin T}H^1(L_v,S^K)\right) \simeq H_1(\mathrm{graph},\mathbf F_2).\] In these coordinates restrictions simply retain the local entries, and the classes are characterized by even incidence at each vertex. Their dimension is the number of edges minus the number of vertices plus the number of connected components, including isolated vertices. In particular the number of rational fibre-functor forms of the base-changed neutral CM category agreeing with Betti at every finite completion of \(L\) is one if \(L\) is totally imaginary. If \(L\) has \(t>0\) real places, their number is \(2^{\,t([F:\mathbb Q]-1)-s+1}\).
+\end{theorem}
+
+\begin{proof}
+The character description gives an exact sequence
+\[1\to\mathop{\mathrm{Res}}_{F/\mathbb Q}\mathbf G_m\xrightarrow{a\mapsto(a,N_{F/\mathbb Q}(a)^{-1})}
+       \mathop{\mathrm{Res}}_{K/\mathbb Q}\mathbf G_m\times\mathbf G_m\to S^K\to1\]
+by taking characters: being in the kernel says precisely that
+all pair sums equal the coefficient of the last factor. After
+extension to \(L\), Hilbert~90 and Shapiro identify \(H^1(L,S^K)\)
+with the subgroup of \(\prod_i\mathop{\mathrm{Br}}(F_i)\) killed by restriction to
+\(K\otimes L\) and by the sum of the corestrictions to \(L\). The same
+injection is available over each completion. A class locally
+trivial away from \(T\) has zero entries there. At a split quadratic
+place the restriction forces the corresponding invariant to vanish.
+At a nonsplit place it forces the invariant to be killed by two,
+hence to be zero or \(1/2\). This includes the real to complex
+extension with its usual invariants. Thus an edge carries one bit.
+
+Brauer reciprocity for each field \(F_i\) imposes even parity on its
+incident edges. Local invariants of corestriction add without local
+degree factors {[}lit:HodgeHDMilneCFT2020, VIII, Theorem 4.2{]}; their vanishing at each
+\(v\) is precisely the parity relation at the other endpoint. Conversely
+global Brauer reciprocity produces a unique class of each \(F_i\) for
+any finitely supported admissible local invariants. The two tests
+put it in the indicated kernel. The space of edge vectors with zero
+boundary is the cycle space. A spanning forest gives the asserted
+dimension formula.
+
+For \(T\) the real places all extensions over a real embedding of \(F_i\)
+are complex on the quadratic side, because \(K\) is CM. Since \(F\) is
+totally real, each real \(v\) has exactly \([F_i:L]\) real extensions to
+\(F_i\) (tensor the separable real embedding decomposition of \(F\)
+with the indicated embedding of \(L\)). Thus for \(t>0\) the graph is
+connected, has \(t[F:\mathbb Q]\) edges and \(s+t\) vertices. For \(t=0\)
+it has no edges. Finally twists of a given neutral tensor fibre
+functor are classified by \(H^1\) of its group of tensor automorphisms.
+This gives the interpretation for the CM category. Over \(\mathbb Q\) the
+formula reduces to even sign vectors at the \([F:\mathbb Q]\) real places
+of \(F\). It recovers the finite-place ambiguity while allowing the
+coefficient field and set of omitted finite comparisons to vary.
+\end{proof}
+
+\noindent\textit{Source.} From ``Kontsevich’s fibre-functor question for finite-field abelian motives, after Honda, Tate and Milne''. Check in the integration: targeted proof check.
+
+\begin{proposition}[When slope parity restricts integrally]
+\label{proposition-vol-iii-a-motives-papers-prop-gerbe-slope-parity}
+Work in the sign-modified semisimple category of rational numerical motives generated by abelian varieties and Artin motives over the stated finite field, with the all-powers Tate input used in the source. A fibre functor with coefficient field \(L\) is an exact faithful tensor functor to finite-dimensional \(L\)-vector spaces. For a Galois character module \(C\), write \(D(C)\) for the group of multiplicative type with character group \(C\). Cohomology of these groups is faithfully flat cohomology. Let \(q=p^a\) with \(a\ge1\). Let \(W(q)\) be the multiplicative group of nonzero algebraic numbers \(z\) such that \(p^Nz\) is integral for some \(N\ge0\) and all complex conjugates have absolute value \(q^{w(z)/2}\) for an integer weight \(w(z)\). Put \(W_0(q)=\ker w\) and \(M=W_0(q)/\mu_\infty\), where \(\mu_\infty\) is the group of all roots of unity. Let \(C\) be a Galois-stable subgroup of the weight-zero character space and let \(s_u:C\to\mathbb Q\) be the additive slope at \(u\mid p\), normalized by \(v_u(q)=1\). A parity restriction at \(u\) means a homomorphism \(C\to\mathbb Z/2\) whose value on every character of integral slope is that slope modulo two. Such a restriction exists at \(u\) if and only if \(s_u(C)\subset\mathbf Z_{(2)}\), the rationals with odd denominator. It is unique there. The largest Galois-stable subgroup admitting these restrictions simultaneously is \[C^{(2)}=\bigcap_{u\mid p}s_u^{-1}(\mathbf Z_{(2)}).\] If a slope has even denominator, passage to \(D(\mathbb Q)\) cannot supply a restriction on the original group.
+\end{proposition}
+
+\begin{proof}
+Odd denominators are invertible modulo two, so reduction on \(\mathbf Z_{(2)}\) gives a unique additive parity. If a slope equals \(a/(2^tb)\) in lowest terms with \(t>0\), then \(2^tb\) times its character has odd integral slope, yet must evaluate to zero under any map to \(\mathbb Z/2\). Intersecting the allowed domains gives the displayed subgroup and the Galois action permutes its defining conditions. Finally \(\mathop{\mathrm{Hom}}(\mu_2,D(\mathbb Q))=\mathop{\mathrm{Hom}}(\mathbb Q,\mathbb Z/2)=0\), since multiplication by two on \(\mathbb Q\) is surjective.
+\end{proof}
+
+\noindent\textit{Source.} From ``Kontsevich’s fibre-functor question for finite-field abelian motives, after Honda, Tate and Milne''. Check in the integration: targeted proof check.
+
+\begin{proposition}[Real and rational orbits of parity choices]
+\label{proposition-vol-iii-a-motives-papers-prop-gerbe-real-orbits}
+Let \(N\) be the character lattice of a real torus with weight homomorphism \(w:N\to\mathbb Z\) and Tate element \(e\in N\), satisfying \(w(e)=2\) and \(c(x)=w(x)e-x\). A parity choice is a homomorphism \(a:N\to\mathbb Z/2\) with \(a(e)=1\). For rational orbits require automorphisms to commute with the entire rational Galois action. Suppose \(e\) is primitive. Under real torus automorphisms preserving \(e,w\), the parity choices form one orbit if \(w(N)=\mathbb Z\). If \(w(N)=2\mathbb Z\), the orbits are the singleton \(\{w/2\bmod2\}\) and, when nonempty, its complement. Over \(\mathbb Q\), even in the primitive weight case, two orbits already occur in rank three.
+\end{proposition}
+
+\begin{proof}
+The real automorphisms of the lattice preserving \(w,e\) automatically
+commute with complex conjugation. If \(w=2w_0\), then
+\(N=\mathbb Z e\oplus\ker w_0\). The automorphisms fix \(e\) and act on the
+kernel by its full integral general linear group. Elementary basis
+operations act transitively on nonzero linear functionals on the
+kernel modulo two. For primitive \(w\), choose \(x\) of weight one and
+write \(e=2x+v\). At least one coordinate of \(v\) on \(\ker w\) is odd;
+replace \(x\) by \(x+k\) for a suitable \(k\) in the kernel to make that
+coordinate one. Thus \(v\) extends to a basis, and
+\(N=\mathbb Z x\oplus\mathbb Z v\oplus N'\). Every choice has \(a(v)=1\).
+Shearing individual basis vectors of \(N'\) by \(v\) changes
+\(a|_{N'}\) arbitrarily, while \(x\mapsto x+v\), \(v\mapsto-v\) changes
+\(a(x)\) and fixes \(e,w\). These operations prove transitivity.
+
+For \(q=17\) take \(\alpha=1+4i\), \(\beta=3+2\sqrt{-2}\), and generate
+\(N\) by \(x=\alpha\), \(y=\bar\alpha\), \(t=\beta/\bar\beta\) in
+multiplicative notation. Both norms are \(17\). Conjugating the
+second quadratic field alone in any relation shows its exponent
+of \(t\) is zero, since \(t\) has unequal valuations at the primes over
+\(17\). The two distinct prime ideals generated by \(\alpha\) and its
+conjugate force both remaining exponents to vanish. Here \(e=x+y\),
+\(w=(1,1,0)\). One rational Galois involution exchanges \(x,y\) and
+another negates \(t\). Their three simultaneous rational eigenspaces
+are the lines of \(x+y,x-y,t\). An integral automorphism commuting
+with both preserves the primitive lattice on each line and acts
+there by a sign. Fixing \(e\) forces its sign to be positive.
+On \((a(x),a(y),a(t))\), only interchange of the first two entries
+can result, and it actually occurs. Thus the four parity choices
+form exactly two orbits distinguished by \(a(t)\). More generally the
+rational orbits are those of the reductions modulo two of the
+integral centralizer of the Galois action preserving \(e,w\). This
+last description uses the actual integral centralizer, since a
+centralizing matrix modulo two need not lift.
+\end{proof}
+
+\noindent\textit{Source.} From ``Kontsevich’s fibre-functor question for finite-field abelian motives, after Honda, Tate and Milne''. Check in the integration: targeted proof check.
+
+\begin{theorem}[Infinite-level protorus torsors invisible at every finite level]
+\label{theorem-vol-iii-a-motives-papers-thm-gerbe-protorsors}
+Let \(p\) and \(\ell\) be distinct primes, let \(C=\overline{\mathbb F}_p\), and let \(k\) be the perfect closure of \(C(t)\). Put \(A=\bigoplus_{a\in C}\mathbb Z[1/p]\), indexed by divisors of \(t-a\). Its \(\ell\)-adic completion \(\widehat A_\ell\) consists of tuples in \(\prod_{a\in C}\mathbb Z_\ell\) with finite support modulo every \(\ell^n\). Put \(T=\varprojlim(\mathbb G_m,[\ell])\) and let \(W(k)\) be the Witt ring. Reduction and Teichmüller units give mutually inverse identifications \[H^1_{\mathrm{fpqc}}(W(k),T)\simeq H^1_{\mathrm{fpqc}}(k,T) \simeq\widehat A_\ell/A .\] All these torsors have trivial pushout to every finite torus in the presentation \(T=\varprojlim(\mathbf G_m,\,[\ell])\). There are continuum many classes; an explicitly specified one has no point over any finite extension of \(k\). Its integral lift has no point over any finite extension of \(\operatorname{Frac}W(k)\).
+\end{theorem}
+
+\begin{proof}
+For either local base \(B=k,W(k)\) every line bundle is trivial.
+Choose a coordinate on each pushout of a \(T\)-torsor to the \(n\)th
+copy of \(\mathbf G_m\). The equivariant transition in these
+coordinates is \(z_n=b_n z_{n+1}^\ell\) for \(b_n\in B^\times\).
+Changing coordinates multiplies \((b_n)\) by a sequence
+\((c_n c_{n+1}^{-\ell})\). Conversely, the inverse limit of these
+affine torsors is faithfully flat and quasi-compact over \(B\):
+its coordinate ring is a filtered union along finite free
+faithfully flat transitions from the Laurent polynomial rings.
+The map \(P\times T\to P\times_B P\) is an isomorphism by the
+finite-level identities. A given torsor is recovered from its
+pushouts, since this holds after a faithfully flat trivialization,
+where it is the presentation of \(T\). This proves directly that the
+group sought is the cokernel of the displayed sequence operator.
+
+The multiplicative Teichmüller section splits \(W(k)^\times\) as
+\(k^\times\times(1+pW(k))\). On the second factor raising to \(\ell\)
+is an automorphism by Hensel's lemma, since \(\ell\) is a unit.
+Whenever the power map is onto, the sequence operator is onto by
+successively choosing roots. This proves the asserted reduction
+isomorphism. The divisor of a rational function on the projective
+line is determined, up to a nonzero constant, by its orders at the
+finite points, since its order at infinity is minus their sum.
+Using the generators \(t-a\) splits this group, and adjoining all
+\(p\)-power roots gives \(k^\times\simeq C^\times\times A\).
+The constant group is divisible and contributes nothing.
+
+It remains to evaluate the additive cokernel for the torsion-free
+group \(A\). Send \((b_n)_{n\ge0}\) to the residue of
+\(\sum_{n\ge0}\ell^n b_n\) in \(\widehat A_\ell/A\). Every element
+of the completion admits such an expansion by lifting its
+successive residues in \(A/\ell A\). The sum of a difference
+\((c_n-\ell c_{n+1})\) equals \(c_0\). Conversely, if the sum equals
+\(c\in A\), its partial sums satisfy
+\(c-\sum_{j<n}\ell^j b_j\in\ell^n A\), because
+\(A\cap\ell^n\widehat A_\ell=\ell^n A\) coordinatewise.
+The quotients by \(\ell^n\) give the required \(c_n\).
+The displayed restricted product is the completion because its
+reduction modulo \(\ell^n\) is the finite-support direct sum for
+each \(n\).
+
+The group \(A\) is countable. A single coordinate already contains
+\(\mathbf Z_\ell\), and the countable product of such coordinates
+has cardinality continuum. In the coordinate of \(a=0\) put
+\(x=\sum_{j\ge2}\ell^{j!}\) and set all other coordinates to zero.
+Its \(\ell\)-adic digits have arbitrarily long gaps and infinitely
+many ones, hence are not eventually periodic. Rational
+\(\ell\)-adic integers have eventually periodic digits by long
+division. Thus no positive multiple of \(x\) belongs to \(A\).
+If a finite field extension \(k'/k\) split the torsor, taking
+coordinatewise norms in \(b_n=c_n c_{n+1}^{-\ell}\) would make
+\([k':k]\) times this class zero in the computed group. This
+contradicts infinite order. A point after finite extension of the
+integer ring would specialize to a point over its finite residue
+extension. In the fraction field of a finite extension, a compatible
+point obeys \(v(z_n)=\ell v(z_{n+1})\) since all transition scalars are
+units. Its integral discrete valuations are divisible by arbitrarily
+large powers of \(\ell\), hence vanish. The point therefore extends over
+the valuation ring, giving the same contradiction.
+\end{proof}
+
+\noindent\textit{Source.} From ``Kontsevich’s fibre-functor question for finite-field abelian motives, after Honda, Tate and Milne''. Check in the integration: targeted proof check.
+
+\begin{lemma}[Artin correction as a local cyclic-algebra pairing]
+\label{lemma-vol-iii-a-motives-papers-lem-gerbe-artin-pairing}
+Work in the sign-modified semisimple category of rational numerical motives generated by abelian varieties and Artin motives over the stated finite field, with the all-powers Tate input used in the source. A fibre functor with coefficient field \(L\) is an exact faithful tensor functor to finite-dimensional \(L\)-vector spaces. For a Galois character module \(C\), write \(D(C)\) for the group of multiplicative type with character group \(C\). Cohomology of these groups is faithfully flat cohomology. Let \(K\) be an imaginary quadratic field split at \(p\) and let \(\gamma\in K\) be a norm-one \(p\)-unit with \(h=v_p(\gamma)\ne0\) at a chosen embedding into \(\mathbf Q_p\), where \(v_p(p)=1\). Let \(\Gamma_\gamma\) be generated by \(\mu_{p^\infty}\) and a compatible sequence of \(p^r\)th roots of \(\gamma\). Its torsion-free quotient is the sign lattice \(C=\mathbb Z[1/p][\gamma]\); put \(U_\gamma=D(C)\). The geometric class \(\xi_\gamma\in H^2(\mathbb Q,U_\gamma)\) at the chosen split place evaluates on \([\gamma]/p^r\) as \(h/p^r\) modulo \(\mathbb Z\), and its localizations outside \(p\) are zero. For any global character \(\chi:G_\mathbb Q\to\mathbf Z_p\), the boundary for \[1\longrightarrow U_\gamma\longrightarrow D(\Gamma_\gamma) \longrightarrow \mathbf Z_p\longrightarrow1\] evaluates locally at a finite split place \(v\) on the same character as \(\chi(\operatorname{rec}_v\gamma)/p^r\) modulo \(\mathbb Z\), up to the single sign determined by the reciprocity convention. The groups \(H^2\) here classify commutatively banded gerbes for the faithfully flat topology.
+\end{lemma}
+
+\begin{proof}
+A conjugate of a chosen root is that root or its inverse times a
+\(p\)-power root of unity. The valuations show that an element of the
+generated group is torsion exactly when its exponent on \([\gamma]\)
+vanishes. These labels use the full union of Weil-number modules.
+In a finite-stage description one can have to enlarge the auxiliary
+CM field to meet its local-degree conditions, even though the
+endomorphism centre of the geometric label is \(K\). The associated subcategory has band \(D(\Gamma_\gamma)\)
+by taking the tensor category generated by the corresponding finite
+Galois orbits. For the geometric class the evaluation is the
+weight-zero slope functional
+of Local-to-global classification for the weight-zero protorus, with \(q=p\).
+Equivalently the geometric label \([\gamma]/p^r\) can be represented
+over \(\mathbf F_{p^{p^r}}\) with Frobenius \(\gamma\). Its centre is \(K\),
+even after passing to any further finite field, because its two
+conjugates have opposite nonzero valuations. Tate's local invariant
+of the division algebra is \(v_p(\gamma)/p^r\) at this degree-one
+place, with its negative at the conjugate place, and vanishes at
+other primes. Evaluating the class of the gerbe is precisely taking
+this splitting-algebra class {[}lit:MotivesRefM06b6b74, Proposition 2.6{]}.
+
+For the boundary take a geometric \(p^r\)th root \(\theta\) of
+\(\gamma\). At a split place the character \([\gamma]/p^r\) is
+invariant and its lift changes by the Kummer cocycle
+\(\sigma\theta/\theta\in\mu_{p^r}\). Pushing the boundary to
+\(\mathbf G_m\) therefore pairs this cocycle with
+\(\chi\bmod p^r\): choosing the lift gives the factor
+\((\sigma\theta/\theta)^{\chi(\tau)}\) or its inverse in the
+two-cocycle on \(\sigma,\tau\). This is the cyclic algebra pairing
+in {[}lit:MotivesRefM06b6b74, \S{}4.6, Lemma 4.8{]}. Local reciprocity evaluates its
+invariant as asserted. Only this common sign depends on conventions.
+\end{proof}
+
+\noindent\textit{Source.} From ``Kontsevich’s fibre-functor question for finite-field abelian motives, after Honda, Tate and Milne''. Check in the integration: targeted proof check.
+
+\begin{lemma}[The rank-one protorus Hasse principle]
+\label{lemma-vol-iii-a-motives-papers-lem-gerbe-rank-one-hasse}
+Work in the sign-modified semisimple category of rational numerical motives generated by abelian varieties and Artin motives over the stated finite field, with the all-powers Tate input used in the source. A fibre functor with coefficient field \(L\) is an exact faithful tensor functor to finite-dimensional \(L\)-vector spaces. For a Galois character module \(C\), write \(D(C)\) for the group of multiplicative type with character group \(C\). Cohomology of these groups is faithfully flat cohomology. Let \(K/\mathbb Q\) be imaginary quadratic, split at \(p\), and let \(\gamma\in K\) be a norm-one \(p\)-unit of nonzero valuation. Put \(U_\gamma=D(\mathbb Z[1/p][\gamma])\), with conjugation acting by sign. Localization on \(H^2(\mathbb Q,U_\gamma)\) is injective. At a finite nonsplit place its target is zero; it is also zero at infinity. Multiplication by \(p\) is an automorphism of this cohomology group after every extension of coefficient fields.
+\end{lemma}
+
+\begin{proof}
+At a finite lattice stage the torus is the norm-one torus \(T\) of
+\(K/\mathbb Q\). Its \(H^1\) is \(\mathbb Q^*/N K^*\) and has exponent two, as does its
+local analogue. Transitions on these groups are multiplication by
+\(p\). The system is constant up to isomorphism for odd \(p\) and
+pro-zero for \(p=2\). Hence its first derived limit vanishes. The
+cohomology sequence of Faithfully flat cohomology of a countable tower identifies
+degree two with the inverse limit of the finite-rank groups,
+globally and locally. At each finite-rank stage the norm sequence and Hilbert 90 embed
+\(H^2(\mathbb Q,T)\) into \(\mathop{\mathrm{Br}}(K)\). The Brauer--Hasse theorem thus gives
+the Hasse injection. At a nonsplit place the local group is the
+kernel of corestriction from \(\mathop{\mathrm{Br}}(K_w)\) to \(\mathop{\mathrm{Br}}(\mathbf Q_v)\). At finite
+places corestriction preserves the local invariant and is injective;
+at the real place the source is zero. Finally multiplication by \(p\) is already a band automorphism, since
+the character module is \(\mathbb Z[1/p]\) with its sign action.
+\end{proof}
+
+\noindent\textit{Source.} From ``Kontsevich’s fibre-functor question for finite-field abelian motives, after Honda, Tate and Milne''. Check in the integration: targeted proof check.
+
+\begin{theorem}[Exact periods in one cyclotomic direction]
+\label{theorem-vol-iii-a-motives-papers-thm-gerbe-cyclotomic-period}
+Work in the sign-modified semisimple category of rational numerical motives generated by abelian varieties and Artin motives over the stated finite field, with the all-powers Tate input used in the source. A fibre functor with coefficient field \(L\) is an exact faithful tensor functor to finite-dimensional \(L\)-vector spaces. For a Galois character module \(C\), write \(D(C)\) for the group of multiplicative type with character group \(C\). Cohomology of these groups is faithfully flat cohomology. For a norm-one algebraic number \(\gamma\), let \(\Gamma_\gamma\) be the group generated by \(\mu_{p^\infty}\) and a compatible sequence of \(p\)-power roots of \(\gamma\). The corresponding category is generated by the finite Galois orbits of these Weil labels. For \(h\ge1\) choose the root \(\gamma_h\) of \(X+X^{-1}=p^{-h}\) of \(p\)-adic valuation \(h\). Let \(b=1\) for odd \(p\) and \(b=2\) for \(p=2\). For the arithmetic weight-zero category with character module \(\Gamma_{\gamma_h}\), including its full \(p\)-primary Artin tower without a specified fibre there, the order of its gerbe class is \[d_h=p^{\max\{0,\,2h-b-v_p(h)\}}.\] Every number field giving a fibre functor has degree divisible by \(d_h\). A real subfield of the cyclotomic \(\mathbf Z_p\)-extension of \(\mathbb Q\) of degree \(d_h\) gives such a functor. Thus the least coefficient degree equals the order, and these degrees are unbounded even with a one-dimensional geometric character space.
+\end{theorem}
+
+\begin{proof}
+There is a unique \(u_h\in1+p^{2h}\mathbf Z_p\) satisfying
+\(u_h=1+p^{2h}u_h^2\) by Hensel's lemma. Put \(\gamma_h=p^hu_h\).
+The discriminant \(p^{-2h}-4\) is negative, the conjugates have
+product one and the monic polynomial is integral away from \(p\).
+They have distinct valuations \(h,-h\). Thus
+\(K_h=\mathbb Q(\gamma_h)\) is imaginary quadratic and split at \(p\);
+\(v_p(u_h-1)=2h\) exactly.
+
+Kronecker--Weber {[}lit:HodgeHDMilneCFT2020, Chapter I, Theorem 4.16{]} identifies the abelianized absolute Galois group of
+\(\mathbb Q\) with \(\prod_\ell\mathbf Z_\ell^*\).
+A continuous homomorphism to \(\mathbf Z_p\) kills the factors away from \(p\):
+on the pro-\(\ell\) unit subgroup its image is both pro-\(\ell\) and
+pro-\(p\), hence trivial, and the remaining finite quotient cannot map
+nontrivially to a torsion-free group. Vanishing on all individual
+factors implies vanishing on their product by density and continuity.
+The remaining group of global characters is one copy of \(\mathbf Z_p\).
+Choose its generator \(\lambda\) with unit normalization
+\(\lambda(\operatorname{rec}_p u)=\log(u)/\log(g)\) up to sign
+for \(u\in1+p^b\mathbf Z_p\), where \(g=1+p\) for odd \(p\) and \(g=5\) at \(2\).
+Local reciprocity on the cyclotomic tower sends the uniformizer \(p\)
+to the identity. The character is unramified on that tower away from \(p\).
+These elementary cyclotomic reciprocity formulas are the ones used
+in Kontsevich's observation {[}lit:MotivesRefM06b6b74, \S{}9{]}; see also {[}lit:HodgeHDMilneCFT2020, Chapter I, \S{}1 and \S{}3{]}.
+
+Let \(c_h\) be the unframed class. Exactness gives \(dc_h=0\) if and
+only if \(d\xi_{\gamma_h}=\partial\chi\) for some global \(\mathbf Z_p\)
+character. Over \(\mathbb Q\), \(H^1(\mathbb Q,\mathbf Z_p)\) is the group of such characters:
+at the constant finite quotient levels the transition maps on
+rational points are onto, so there is no first derived-limit
+contribution in degree one. At \(p\), applying
+Artin correction as a local cyclic-algebra pairing to all \(r\) gives the equality
+in \(\mathbf Z_p\) (with the harmless sign absorbed in \(c\))
+\[d h=c\,\frac{\log(u_h)}{\log(g)},
+                     \qquad c\in\mathbf Z_p.\]
+At any other split prime \(\gamma_h\) is a unit and the global
+character is unramified there. The nonsplit and infinite places
+give zero by The rank-one protorus Hasse principle.
+All these conditions together suffice by that lemma and the fact
+that the \([\gamma_h]/p^r\) generate the local lattice at \(p\).
+On \(1+p^b\mathbf Z_p\) the \(p\)-adic logarithm preserves the valuation
+of the difference from one. Consequently the right-hand coefficient
+of \(c\) has valuation \(2h-b\). The annihilating positive integers \(d\)
+are exactly the multiples of the displayed \(d_h\).
+
+Restriction to a splitting field of degree \(D\) implies \(Dc_h=0\).
+For completeness, finite separable extension of constants has the
+usual transfer on commutatively banded cohomology: the Weil
+restriction of the band is the coinduced sheaf and its norm is
+multiplication over the embeddings; after restriction of a class
+the composite is multiplication by \(D\). This argument uses finite
+products and applies equally to the groups of multiplicative type
+here. Conversely put \(d=d_h\) and choose \(\chi\) with
+\(d\xi_{\gamma_h}=\partial\chi\). In the degree-\(d\) layer \(L\) of
+the cyclotomic \(\mathbf Z_p\)-extension every such character restricts to a
+multiple \(d\chi'\) since the restriction of the generator has image
+\(d\mathbf Z_p\). Thus \(d(\xi_{\gamma_h}|_L-\partial\chi')=0\).
+Multiplication by \(d\) is an automorphism by
+The rank-one protorus Hasse principle, so the restricted unframed
+class vanishes. For \(d=1\) the same statement takes \(L=\mathbb Q\).
+\end{proof}
+
+\noindent\textit{Source.} From ``Kontsevich’s fibre-functor question for finite-field abelian motives, after Honda, Tate and Milne''. Check in the integration: targeted proof check.
+
+\begin{theorem}[Two unframed directions force infinite order]
+\label{theorem-vol-iii-a-motives-papers-thm-gerbe-unframed-two-directions}
+Work in the sign-modified semisimple category of rational numerical motives generated by abelian varieties and Artin motives over the stated finite field, with the all-powers Tate input used in the source. A fibre functor with coefficient field \(L\) is an exact faithful tensor functor to finite-dimensional \(L\)-vector spaces. For a Galois character module \(C\), write \(D(C)\) for the group of multiplicative type with character group \(C\). Cohomology of these groups is faithfully flat cohomology. The \(p\)-primary Artin tower consists of the finite Artin objects with Frobenius labels in \(\mu_{p^\infty}\), without a chosen identification of their fibre. Choose any two distinct imaginary quadratic fields \(K_1,K_2\) in which \(p\) splits. In each choose a norm-one \(p\)-unit \(\gamma_i\) of nonzero valuation \(h_i\) in \(\mathbf Q_p\). The arithmetic category generated by the two systems of \(p\)-power roots and the \(p\)-primary Artin tower has a gerbe class of infinite order. In particular the weight-zero motives of abelian type over any finite field of characteristic \(p\), with all Artin objects, admit no fibre functor over a number field, even without a prescribed identification on the Artin objects. The same conclusion holds for any larger Tannakian category containing this one by an exact tensor inclusion.
+\end{theorem}
+
+\begin{proof}
+Such units exist: take a generator \(a_i\) of a positive principal
+power of a chosen prime over \(p\) and set \(\gamma_i=a_i/\bar a_i\).
+Infinitely many imaginary quadratic fields split at \(p\), for example
+by choosing the discriminant with the required square unit residue
+at odd \(p\) or residue \(1\) modulo \(8\) at \(2\).
+If a nonzero integer \(d\) annihilated the class, the same global
+\(\mathbf Z_p\) character would have to satisfy the local equations of
+Artin correction as a local cyclic-algebra pairing for both directions at all levels.
+Thus \(\chi(\operatorname{rec}_p\gamma_i)=\pm d h_i\) with one
+common sign. In particular \(\chi\) is nonzero. But it must vanish on
+the local unit \(z=\gamma_1^{h_2}/\gamma_2^{h_1}\). The restriction
+of a nonzero global \(\mathbf Z_p\) character to the local units at \(p\) has
+finite kernel consisting of roots of unity, by the above logarithm
+formula. The element \(z\) is not a root of unity: in the compositum
+the involution fixing \(K_1\) and conjugating \(K_2\) would then imply
+that \(\gamma_2^{2h_1}\) is a root of unity, contrary to its valuation.
+This proves infinite order. Alternatively the single-direction
+periods of Exact periods in one cyclotomic direction already preclude
+a finite order on the full category.
+
+A finite coefficient field splitting the two-direction class would
+annihilate it by its degree, by the same transfer. A fibre functor
+on the full category restricts to this subcategory. For a finite
+extension of the ground field \(\mathbf F_p\) compose any proposed fibre
+functor with extension of the motivic ground field, an exact tensor
+functor which preserves the unit. The composition would be a fibre
+functor on the prime-field category. The proof addresses the
+compatibility of the entire Artin tower. The next section treats a separate finite-stage question and the necessity claim in its 2006 manuscript formulation.
+\end{proof}
+
+\noindent\textit{Source.} From ``Kontsevich’s fibre-functor question for finite-field abelian motives, after Honda, Tate and Milne''. Check in the integration: targeted proof check.
+
+\begin{proposition}[The finite cyclic-character criterion and its stronger field test]
+\label{proposition-vol-iii-a-motives-papers-prop-gerbe-finite-cyclic-correction}
+Work in the sign-modified semisimple category of rational numerical motives generated by abelian varieties and Artin motives over the stated finite field, with the all-powers Tate input used in the source. A fibre functor with coefficient field \(L\) is an exact faithful tensor functor to finite-dimensional \(L\)-vector spaces. For a Galois character module \(C\), write \(D(C)\) for the group of multiplicative type with character group \(C\). Cohomology of these groups is faithfully flat cohomology. A finite signed weight-zero stage has a finitely generated Galois-stable character group \(\Gamma\) of weight-zero algebraic \(p\)-units, torsion \(\mu_N\), and \(P=\Gamma^N\). Its connected band \(D(P)\) has the signed-permutation valuation lattice on pairs of complex-conjugate primes; this means a basis is permuted up to sign by Galois. The arithmetic band is \(D(\Gamma)\) and fits into \(1\to D(P)\to D(\Gamma)\to\mathbb Z/N\to1\). The canonical geometric class \(\xi\) evaluates a label \(\alpha=\pi^N\) over a completion \(E/\mathbb Q_p\) as \([E:\mathbb Q_p]v_p(\alpha)/(aN)\), with \(v_p(p)=1\), and has zero invariants away from \(p\) in weight zero. The arithmetic class is its image under the band inclusion; its period is its order in degree-two cohomology. In statements normalized at \(q=p\), take \(a=1\). The full-inert cyclic field condition asks for a cyclic extension of \(\mathbb Q\) of degree \(N\) in which \(p\) is unramified and inert and for which every parameter \(\pi^N\), \(\pi\in\Gamma\), is a local norm from the induced cyclic algebra over its field of definition at every place away from \(p\) where the cyclic extension ramifies, including real places. The finite-stage criterion in the proof of Milneś Theorem 5.2 is the existence of a continuous character \(\chi:G_{\mathbb Q}\to\mathbb Z/N\) with \(\partial\chi=\xi\), where \(\partial\) is the boundary for the displayed band sequence. Its order may divide \(N\). The full-inert cyclic field condition is sufficient, but is not necessary, even when the geometric character rank is nonzero. The literal field-existence question has a negative answer when \(p=2\) and \(8\mid N\).
+\end{proposition}
+
+\begin{proof}
+Let \(P_K\) be the finite-stage geometric band, and \(D(\Gamma_f)\) the
+arithmetic band. By {[}lit:MotivesRefM06b6b74, Lemma 3.1, Proposition 3.2{]} their
+quotient is the constant group \(\mathbb Z/N\). The arithmetic class is the
+image of the geometric class. Exactness in flat cohomology therefore
+gives neutrality exactly when the latter is a boundary from
+\(H^1(\mathbb Q,\mathbb Z/N)\). Evaluation of the boundary on the character
+represented by \(\pi\) gives the cyclic algebra of \(\pi^N\) over
+\(\mathbb Q(\pi^N)\) for that character, even if its image is a proper
+subgroup. The family of evaluations is injective
+{[}lit:MotivesRefM06b6b74, Propositions 2.5--2.6, Lemma 4.8 and (10){]}.
+This is the claimed exact version. When an extension of full degree
+is unramified and inert at \(p\), its Frobenius provides a generator.
+The unramified cyclic-algebra invariant gives (10) at \(p\).
+At all remaining ramified places the given norm condition makes the
+cyclic algebra split; away from ramification the parameters are units
+and hence local norms. This is the forward construction in
+{[}lit:MotivesRefM06b6b74, proof of Theorem 5.2{]}.
+
+Wang proved that \(2\) cannot remain inert in a cyclic extension
+of \(\mathbb Q\) of degree eight {[}lit:WangGrunwald1948, The 1948 counterexample shows that 2 cannot stay inert in a cyclic degree-eight extension of Q; the same printed entry separately lists the 1950 follow-up.{]}. Here is the exact
+obstruction used in this setting. A purported extension gives a
+cyclic degree-eight quotient unramified at \(2\) on which the
+Frobenius of \(2\) is a generator. By Kronecker--Weber it is given
+by an odd-conductor Dirichlet character into \(\mathbb Z/8\):
+the whole inertia at \(2\) on its cyclotomic factors is killed.
+For a prime power \(t^a\) of that odd conductor, if \(8\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax  t-1\),
+its local unit group has two-primary exponent at most four, so
+its image in \(\mathbb Z/8\) consists of even classes. If \(8\mid t-1\),
+then \(2\) is a square modulo \(t\) and hence modulo \(t^a\) by Hensel.
+Its image is again even. Summing the local values shows that
+Frobenius at 2 cannot generate. A cyclic extension of degree
+divisible by eight with 2 inert would give this forbidden quotient.
+
+Now take \(p=2\), \(K=\mathbb Q(\sqrt{-7})\) and \(n=4\). The two primes
+over 2 are principal, since \((1+\sqrt{-7})/2\) has norm \(2\).
+Thus the local degrees and the required ideal-class factor are
+one, \(m=2\), and \(N=8\). Put \(a=(1+\sqrt{-7})/2\) and
+\(\gamma=a/\bar a\), of valuations \(1,-1\).
+If \(\pi\in\Gamma_f\), both valuations of \(\pi^4\) are multiples
+of four and opposite. For a suitable \(j\) the quotient
+\(\pi^4/\gamma^{4j}\) is now a global unit of absolute value one
+in \(K\), hence \(\pm1\). Conversely each \(\zeta\gamma^j\),
+\(\zeta\in\mu_8\), satisfies the defining conditions. Hence
+\(\Gamma_f=\mu_8\times\langle\gamma\rangle\) with its Galois action,
+and its geometric character rank is one. For every \(j\) the
+geometric Brauer invariant of \([\gamma^j]\) is integral at
+the two places above 2 and vanishes elsewhere. Proposition~2.5
+of {[}lit:MotivesRefM06b6b74{]}, or Hilbert 90 for the norm-one torus followed
+by the Brauer--Hasse injection, makes the geometric class zero.
+Its pushout is neutral; the trivial character already satisfies
+(10). The purported necessary field is excluded by Wang.
+
+More generally take a finite Galois CM field in which \(2\) splits
+completely and \(n\) sufficiently divisible with \(8\mid mn\).
+Every character centre in \(K\) again has local degree one at \(2\).
+The defining integrality of \(v_w(\pi^n)/n\) therefore makes
+all geometric Brauer invariants zero, including after passing
+to the fields generated by the corresponding Weil germs.
+Away from \(2\) the invariants vanish, and in weight zero the real
+invariant is zero. Propositions~2.5--2.6 of {[}lit:MotivesRefM06b6b74{]} imply
+neutrality of the geometric gerbe and hence of its arithmetic
+pushout. Such \(K\) have arbitrarily large degree: compose
+\(\mathbb Q(\sqrt{-7})\) with independent totally real quadratic fields
+of discriminant \(1\) modulo eight. The error occurs in the converse
+following (10), where full degree and inertness are inferred by
+testing the available valuations. In these examples the valuations
+do not force either inference. This correction concerns the
+22 July 2006 manuscript.
+\end{proof}
+
+\noindent\textit{Source.} From ``Kontsevich’s fibre-functor question for finite-field abelian motives, after Honda, Tate and Milne''. Check in the integration: targeted proof check.
+
+\begin{proposition}[Density of prime-conductor full-inert constructions]
+\label{proposition-vol-iii-a-motives-papers-prop-gerbe-prime-degree-density}
+Work in the sign-modified semisimple category of rational numerical motives generated by abelian varieties and Artin motives over the stated finite field, with the all-powers Tate input used in the source. A fibre functor with coefficient field \(L\) is an exact faithful tensor functor to finite-dimensional \(L\)-vector spaces. For a Galois character module \(C\), write \(D(C)\) for the group of multiplicative type with character group \(C\). Cohomology of these groups is faithfully flat cohomology. A finite signed weight-zero stage has a finitely generated Galois-stable character group \(\Gamma\) of weight-zero algebraic \(p\)-units, torsion \(\mu_N\), and \(P=\Gamma^N\). Its connected band \(D(P)\) has the signed-permutation valuation lattice on pairs of complex-conjugate primes; this means a basis is permuted up to sign by Galois. The arithmetic band is \(D(\Gamma)\) and fits into \(1\to D(P)\to D(\Gamma)\to\mathbb Z/N\to1\). The canonical geometric class \(\xi\) evaluates a label \(\alpha=\pi^N\) over a completion \(E/\mathbb Q_p\) as \([E:\mathbb Q_p]v_p(\alpha)/(aN)\), with \(v_p(p)=1\), and has zero invariants away from \(p\) in weight zero. The arithmetic class is its image under the band inclusion; its period is its order in degree-two cohomology. In statements normalized at \(q=p\), take \(a=1\). The full-inert cyclic field condition asks for a cyclic extension of \(\mathbb Q\) of degree \(N\) in which \(p\) is unramified and inert and for which every parameter \(\pi^N\), \(\pi\in\Gamma\), is a local norm from the induced cyclic algebra over its field of definition at every place away from \(p\) where the cyclic extension ramifies, including real places. Write \(\Gamma_f=\Gamma\). Let \(F\) be the field generated by \(\Gamma_f\), and \(B=F(\mu_N)\). Among rational primes \(t\) splitting completely in \(B\), seek those for which the image of \(p\) generates the degree-\(N\) quotient of \((\mathbb Z/t)^*\). Their Dirichlet density among all primes is \[\frac{1}{[B:\mathbb Q]}\prod_{\ell\mid N}(1-1/\ell)\] if \(p\) has no \(\ell\)th root in \(B\) for any prime \(\ell\mid N\), and zero otherwise. In the latter case there are no such primes, apart from any excluded primes dividing the data. Odd prime radicals cannot occur in \(B\). Hence only \(\sqrt p\in B\) can obstruct this particular construction when \(N\) is even. Every such prime yields a cyclic field satisfying the full-inert condition just specified.
+\end{proposition}
+
+\begin{proof}
+Take \(t\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax  pN\) unramified in the indicated finite fields.
+The \(N\)th cyclotomic roots of unity split at \(t\), so \(N\mid t-1\).
+In a finite cyclic group the requested generator condition is
+that \(p\) is a non-\(\ell\)th power in its residue field for each
+\(\ell\mid N\). If an \(\ell\)th root already belongs to \(B\),
+any split residue prime supplies such a root. Otherwise each
+Kummer extension \(B(p^{1/\ell})/B\) is cyclic of prime degree
+\(\ell\). For the distinct primes they are jointly linearly
+disjoint by coprime degrees. Their compositum is Galois over
+\(\mathbb Q\) because \(B\) is Galois and contains the necessary roots
+of unity. The Frobenius elements restricting trivially to
+\(B\) and nontrivially to each Kummer factor form a union of
+conjugacy classes of the stated proportion. Finite Chebotarev
+gives their density. Every complex conjugation acts on each
+weight-zero generator by inversion; it is therefore central
+on the normal field generated by these elements and roots of
+unity. Its real subfield is totally real. A real \(\ell\)th root
+of \(p\) for odd prime \(\ell\) is not totally real by Eisenstein
+and its nonreal conjugates. Since \(\mu_\ell\subset B\), any
+\(\ell\)th root in \(B\) would put that real root in \(B\), which
+is impossible.
+
+The degree-\(N\) subfield of \(\mathbb Q(\mu_t)\) is cyclic and \(p\) is
+inert in it. Only \(t\) is ramified at finite places. As \(t\) splits
+in \(F\), every embedding of each \(\pi\) at \(t\) puts it in \(\mathbf Q_t\);
+in particular \(\pi^N\) is already an \(N\)th power there.
+It is a norm from the local cyclic algebra, also after base
+change. The only real weight-zero parameters \(\pi^N\) are \(1\):
+a real conjugate forces \(\pi\) to be torsion, and the torsion has
+order dividing \(N\). This verifies the infinite places as well.
+This argument proves the fixed finite-quotient construction
+in {[}lit:MotivesRefM06b6b74, Theorems 5.3 and 6.3{]} without a Riemann hypothesis
+in the stated range. It does not give a primitive root in the
+whole group \((\mathbb Z/t)^*\).
+\end{proof}
+
+\noindent\textit{Source.} From ``Kontsevich’s fibre-functor question for finite-field abelian motives, after Honda, Tate and Milne''. Check in the integration: targeted proof check.
+
+\begin{theorem}[Character conditions for finite-stage neutrality]
+\label{theorem-vol-iii-a-motives-papers-thm-gerbe-finite-character-decision}
+Work in the sign-modified semisimple category of rational numerical motives generated by abelian varieties and Artin motives over the stated finite field, with the all-powers Tate input used in the source. A fibre functor with coefficient field \(L\) is an exact faithful tensor functor to finite-dimensional \(L\)-vector spaces. For a Galois character module \(C\), write \(D(C)\) for the group of multiplicative type with character group \(C\). Cohomology of these groups is faithfully flat cohomology. A finite signed weight-zero stage has a finitely generated Galois-stable character group \(\Gamma\) of weight-zero algebraic \(p\)-units, torsion \(\mu_N\), and \(P=\Gamma^N\). Its connected band \(D(P)\) has the signed-permutation valuation lattice on pairs of complex-conjugate primes; this means a basis is permuted up to sign by Galois. The arithmetic band is \(D(\Gamma)\) and fits into \(1\to D(P)\to D(\Gamma)\to\mathbb Z/N\to1\). The canonical geometric class \(\xi\) evaluates a label \(\alpha=\pi^N\) over a completion \(E/\mathbb Q_p\) as \([E:\mathbb Q_p]v_p(\alpha)/(aN)\), with \(v_p(p)=1\), and has zero invariants away from \(p\) in weight zero. The arithmetic class is its image under the band inclusion; its period is its order in degree-two cohomology. In statements normalized at \(q=p\), take \(a=1\). Put \(F=\mathbb Q(\Gamma)\), a finite normal field. For a rational prime \(t\), let \(J_t\subset\mathbb Q_t^\times\) be generated by \(N_{\mathbb Q_t(\alpha)/\mathbb Q_t}(\alpha)\) for every embedded \(\alpha\in P\). Put \(U_t=\mathbb Z_t^\times\). For \(t\ne p\), allowable inertia characters are continuous \(\theta_t:U_t\to\mathbb Z/N\) vanishing on \(J_t\), which consists of units there. Let \(C\subset\mathbb Z/N\) be generated by their values \(-\theta_t(p)\) over all such primes. Choose generators \(x_i=p^{v_i}u_i\) of \(J_p\), with \(v_i\in\mathbb Z\) and \(u_i\in\mathbb Z_p^\times\), for \(1\le i\le b\). Put \(V=(\mathbb Z/N)^b\), \(v=(v_i\bmod N)_i\), and \(I=\{(a_0v_i+\theta_p(u_i))_i:a_0\in C,\ \theta_p\in\operatorname{Hom}_{\mathrm{cts}}(\mathbb Z_p^\times,\mathbb Z/N)\}\). The full-inert cyclic field condition asks for a cyclic extension of \(\mathbb Q\) of degree \(N\) in which \(p\) is unramified and inert and for which every parameter \(\pi^N\), \(\pi\in\Gamma\), is a local norm from the induced cyclic algebra over its field of definition at every place away from \(p\) where the cyclic extension ramifies, including real places. With these data the following assertions hold.
+
+\begin{enumerate}
+\item
+  A cyclic number field satisfying the full-inert condition exists if and only if \(C=\mathbb Z/N\). Whenever it exists it can be chosen as a composite of cyclic extensions of degrees \(\ell^a\) for \(\ell^a\Vert N\), one prime-power conductor for each Sylow factor, all prime to \(p\). The conductor primes for different factors may coincide.
+\item
+  Let \(c\) be the gerbe class of the arithmetic weight-zero category at this stage. Its order is the order of \(v+I\) in \(V/I\). In particular the category is neutral over \(\mathbb Q\) precisely when \(v\in I\). An integer \(d\) annihilates \(c\) precisely when \(d v\in I\). Here the motivic identification uses the usual Tate input for the category, as in {[}lit:MotivesRefM06b6b74, Proposition 2.6 and the diagram in the proof of Theorem 5.2{]}.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Write a global character with values in \(\mathbb Z/N\) via Kronecker--Weber and local reciprocity as a finite collection of its inertia characters \(\theta_t:U_t\to\mathbb Z/N\). Every such collection determines a unique character. This follows from \(\operatorname{Gal}(\mathbb Q^{\rm ab}/\mathbb Q)=\prod_t\mathbf Z_t^\times\) and the isomorphisms, up to the fixed sign, from local units onto each cyclotomic inertia factor. No additional archimedean choice is needed. The value \(a\) on \(\operatorname{rec}_p(p)\) satisfies
+\[a=-\sum_{t\ne p}\theta_t(p).\]
+Indeed global reciprocity kills the principal idele \(p\), whose real coordinate is positive. The character on \(\mathbf Q_p^\times\) is consequently \(p^j u\mapsto ja+\theta_p(u)\).
+
+For an arbitrary \(\pi\in\Gamma\) the parameter in Milne's cyclic algebra is \(\alpha=\pi^N\), with centre \(E_\alpha=\mathbb Q(\alpha)\). For a place \(v\) over \(t\), restriction of the character to \(E_{\alpha,v}\) pairs with \(\alpha\) by evaluation on its norm to \(\mathbf Q_t\) divided by \(N\). This uses functoriality of local reciprocity and the invariant of a cyclic algebra {[}lit:MotivesRefM06b6b74, \S{}4.6, Lemma 4.8, Proposition 4.9{]}. The local field \(\mathbf Q_t(\alpha)\) in the chosen embedding is \(F_w^{H_\alpha}\) for its stabilizer \(H_\alpha\subset D_t\). Its norm is among the generators of \(J_t\). Conversely, whenever \(H\subset H_\alpha\), the norm using \(H\) is that same norm raised to the power \([H_\alpha:H]\). Conjugates of \(\alpha\) already range through \(P\), so one fixed \(w\) treats all embeddings and places. These facts show that generation by the \(P^H\) imposes precisely the necessary tests, including for centres of smaller degree.
+
+For \(t\ne p\) the parameter \(\alpha\) is a unit. Hence all the unramified parts of the local character vanish on it after norm. At an exceptional finite \(t\ne p\) the entire vanishing condition is therefore \(\theta_t(J_t)=0\). At a good \(t\) let \(g\) be arithmetic Frobenius in \(G\). A character of \(U_t\) of exact order \(e\mid N\) exists precisely when \(e\mid t-1\), since \(t\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax  N\). This is exactly the condition that \(g\) fix \(\mu_e\). Its kernel on \(\mathbf F_t^\times\) is the group of \(e\)th powers. Write \(\alpha=\beta^e\) for \(\beta\in\Gamma_e\). If \(f\) is the orbit length of \(\alpha\) under \(g\), the norm from its unramified local field is \(\prod_{j=0}^{f-1}g^j\alpha\). An \(e\)th root of this norm is \(z=\prod_{j=0}^{f-1}g^j\beta\), with \(gz/z=g^f\beta/\beta\in\mu_e\). Its residue has an \(e\)th root over \(\mathbf F_t\) exactly when \(g^f\beta=\beta\). Indeed all \(e\)th roots differ by roots of unity fixed by \(g\), and reduction is injective on \(\mu_e\). This argument uses the full orbit length on algebraic numbers, which is the residue degree at an unramified place of the number field they generate. The residue of the number itself may happen to lie in a proper subfield, without changing the computed norm.
+
+If \(g^i\beta/\beta\in\mu_e\) then \(f\mid i\). The preceding condition on all \(\beta\) implies the gerbe tame lattice test construction by taking \(i=1\). Conversely \(g^i\beta/\beta=g\beta'/\beta'\) with \(\beta'=\prod_{j=0}^{i-1}g^j\beta\in\Gamma_e\). Thus the single test implies the condition for \(i=f\) and every \(\beta\). For a retained pair the order of \(p\) in \(\mathbf F_t^\times/(\mathbf F_t^\times)^e\) is \(s(g,e)\): the Frobenius ratio of an \(e\)th root of \(p\) is its Kummer symbol. The possible values \(\theta_t(p)\) for characters of exact order \(e\) generate the subgroup of order \(s(g,e)\) in \(\mathbb Z/N\). The test and this order are invariant under conjugation in \(G\). Chebotarev supplies infinitely many rational primes of each admissible Frobenius type. By using separate primes of that type if needed, every element in each generated subgroup can be realized as a finite sum. Conversely every good prime contributes inside the subgroup computed from its pair. The exceptional primes contribute exactly their groups \(C_t\), even when only one such prime is available, since allowed characters there already form a group. This proves that \(C\) is exactly the set of attainable \(a\) when all cyclic-algebra local norm conditions away from \(p\) hold. It also proves that the field can be constructed by finite prime search once a compatible tuple is given. At infinity, nonreal parameters have complex completions, and a real weight-zero \(\alpha\) is \(1\) here: \(\alpha=\pi^N\) real implies \(\pi\) is torsion and all torsion in \(\Gamma\) has order dividing \(N\).
+
+For assertion (1), being unramified at \(p\) forces \(\theta_p=0\), and being inert of full degree requires \(a\) to generate \(\mathbb Z/N\). A choice of generator of the cyclic Galois group then makes \(a=1\). Such a choice exists precisely when \(C=\mathbb Z/N\). For the finer conductor statement project a successful global character to \(\mathbb Z/\ell^a\) for each \(\ell^a\Vert N\). Since the sum of its values at \(p\) coming from \(t\ne p\) generates, at least one summand \(\theta_t(p)\) generates. The associated inertia character by itself is a global Dirichlet character of order \(\ell^a\) supported at \(t\). At \(t\) its norm tests are inherited by projection from the successful character, since all other contributions are unramified on units. At the other finite places away from \(p\) the same tests hold by unramifiedness. Combine these isolated characters for the distinct Sylow factors. Their fields have coprime degrees and their local Frobenius at \(p\) generates their product, giving the required full-order field. At an exceptional conductor prime the conductor may be a higher power of \(t\).
+
+For (2), let \(\xi\) be the geometric class with connected band, and let \(\partial\) be the boundary from the cyclic Artin band at this stage. Exactness of the band sequence gives \(dc=0\) precisely when \(d\xi=\partial\chi\) for some global character to \(\mathbb Z/N\), including characters of smaller order and those ramified at \(p\). By {[}lit:MotivesRefM06b6b74, Propositions 2.5 and 2.6, Lemma 5.1{]} evaluation on the geometric labels, followed by the local Brauer invariants of their splitting algebras, tests this equality. At \(v\mid p\), Tate's local slope formula gives for the label represented by \(\pi\) the invariant
+\[\frac{[E_{\alpha,v}:\mathbf Q_p]\,v_p(\alpha)}{N}
+      =\frac{v_p\bigl(N_{E_{\alpha,v}/\mathbf Q_p}\alpha\bigr)}N,\]
+where \(v_p\) on algebraic numbers extends \(v_p(p)=1\). This is precisely the normalization checked by an unramified character with value one on \(p\). At every finite place outside \(p\) the geometric invariant vanishes, and the real invariants vanish in weight zero. Therefore the only remaining equation for the global character is
+\[a v_p(x)+\theta_p\bigl(xp^{-v_p(x)}\bigr)=d v_p(x)\pmod N\quad (x\in J_p).\]
+Every \(a\in C\) is independently realizable with every \(\theta_p\). Testing on the finite generating set for \(J_p\) gives exactly \(dv\in I\). This proves the formula for the order. A simultaneous reversal of reciprocity and splitting-algebra conventions replaces characters by their inverses and leaves both output tests unchanged.
+\end{proof}
+
+\noindent\textit{Source.} From ``Kontsevich’s fibre-functor question for finite-field abelian motives, after Honda, Tate and Milne''. Check in the integration: targeted proof check.
+
+\begin{theorem}[Finite-stage periods divide two]
+\label{theorem-vol-iii-a-motives-papers-thm-gerbe-finite-period-two}
+Work in the sign-modified semisimple category of rational numerical motives generated by abelian varieties and Artin motives over the stated finite field, with the all-powers Tate input used in the source. A fibre functor with coefficient field \(L\) is an exact faithful tensor functor to finite-dimensional \(L\)-vector spaces. For a Galois character module \(C\), write \(D(C)\) for the group of multiplicative type with character group \(C\). Cohomology of these groups is faithfully flat cohomology. A finite signed weight-zero stage has a finitely generated Galois-stable character group \(\Gamma\) of weight-zero algebraic \(p\)-units, torsion \(\mu_N\), and \(P=\Gamma^N\). Its connected band \(D(P)\) has the signed-permutation valuation lattice on pairs of complex-conjugate primes; this means a basis is permuted up to sign by Galois. The arithmetic band is \(D(\Gamma)\) and fits into \(1\to D(P)\to D(\Gamma)\to\mathbb Z/N\to1\). The canonical geometric class \(\xi\) evaluates a label \(\alpha=\pi^N\) over a completion \(E/\mathbb Q_p\) as \([E:\mathbb Q_p]v_p(\alpha)/(aN)\), with \(v_p(p)=1\), and has zero invariants away from \(p\) in weight zero. The arithmetic class is its image under the band inclusion; its period is its order in degree-two cohomology. In statements normalized at \(q=p\), take \(a=1\). Put \(F=\mathbb Q(\Gamma)\), a finite normal field. For a rational prime \(t\), let \(J_t\subset\mathbb Q_t^\times\) be generated by \(N_{\mathbb Q_t(\alpha)/\mathbb Q_t}(\alpha)\) for every embedded \(\alpha\in P\). Put \(U_t=\mathbb Z_t^\times\). For \(t\ne p\), allowable inertia characters are continuous \(\theta_t:U_t\to\mathbb Z/N\) vanishing on \(J_t\), which consists of units there. Let \(C\subset\mathbb Z/N\) be generated by their values \(-\theta_t(p)\) over all such primes. Choose generators \(x_i=p^{v_i}u_i\) of \(J_p\), with \(v_i\in\mathbb Z\) and \(u_i\in\mathbb Z_p^\times\), for \(1\le i\le b\). Put \(V=(\mathbb Z/N)^b\), \(v=(v_i\bmod N)_i\), and \(I=\{(a_0v_i+\theta_p(u_i))_i:a_0\in C,\ \theta_p\in\operatorname{Hom}_{\mathrm{cts}}(\mathbb Z_p^\times,\mathbb Z/N)\}\). The full-inert cyclic field condition asks for a cyclic extension of \(\mathbb Q\) of degree \(N\) in which \(p\) is unramified and inert and for which every parameter \(\pi^N\), \(\pi\in\Gamma\), is a local norm from the induced cyclic algebra over its field of definition at every place away from \(p\) where the cyclic extension ramifies, including real places. For every prime \(p\) and every finite signed stage specified above, the order of the arithmetic gerbe class divides two. The subgroup \(C\) defined above contains \(2(\mathbb Z/N)\). Thus the remaining arithmetic choice between success and failure of the degree-\(N\) field test is a single index-two question. There are finite stages with positive-dimensional geometric band for which the period and the least coefficient degree of a fibre functor are both two.
+\end{theorem}
+
+\begin{proof}
+Write \(E=F(\mu_N)\), \(\rho=p^{1/N}>0\), and \(s=[E(\rho):E]\). The field \(E\) is normal and complex conjugation is central on it. Indeed every Galois conjugate of a weight-zero label has complex conjugate its inverse. The same holds on \(\mu_N\), and these elements generate \(E\). Thus every real element in \(E\) is totally real. Since \(\mu_N\subset E\), Kummer theory identifies the action on \(\rho\) with the unique subgroup \(\mu_s\) of order \(s\). Consequently \(\rho^s=p^{1/(N/s)}\) belongs to \(E\). Eisenstein's criterion at \(p\) and the nonreal roots of \(X^j-p\) for \(j>2\) give \(N/s\leq2\).
+
+Choose by Chebotarev a prime \(t\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax  Np\) unramified in \(E(\rho)\) with Frobenius conjugate to a generator of \(\operatorname{Gal}(E(\rho)/E)\). It splits in \(E\). The class of \(p\) in \(\mathbf F_t^\times/(\mathbf F_t^\times)^N\) has order \(s\), by the Frobenius action on \(\rho\). A tame character of order \(N\) at \(t\) takes \(p\) to an element of order \(s\). Every place of a parameter centre above \(t\) is split in \(E\), and the parameter \(\pi^N\) is an \(N\)th power there. The character therefore satisfies each norm test away from \(p\). This puts the subgroup of order \(s\) inside \(C\). In particular \(2v\in I\), which proves the annihilation assertion. More explicitly, one may choose \(a=2\) and the trivial inertia character at \(p\).
+
+For sharpness take
+\[p=2,\qquad K_0=\mathbb Q(\sqrt{-7}),\qquad K=K_0(\sqrt2),\qquad n=4.\]
+Put \(b=(1+\sqrt{-7})/2\), \(\delta=b/\sqrt2\) and \(y=b/\bar b=\delta^2\). Here \(b\bar b=2\). The two primes over two have completion \(\mathbf Q_2(\sqrt2)\), residue degree one and principal square because their contractions in \(K_0\) are generated by \(b\) and \(\bar b\). The admissibility condition \(f_Kh_K\mid n\) holds. The three quadratic subfields of \(K\) are \(K_0,\mathbb Q(\sqrt2),\mathbb Q(\sqrt{-14})\). These exclude \(i\) and the primitive cubic roots, and the cyclotomic fields of degree four and cyclic Galois group cannot be subfields of \(K\). Hence \(m=2\), \(N=8\). Each weight-zero \(2\)-unit of \(K\) has opposite valuations at the two chosen primes, in \(\tfrac12\mathbb Z\), with \(\delta\) of valuation \(1/2\) at the place where \(v_2(b)=1\). Elements with valuation zero at both primes are roots of unity by Kronecker's theorem. For \(\pi^4\in K\) the defining slope integrality in \(W_0^K(2;4)\) requires \(v_2(\pi^4)\in2\mathbb Z\). It follows that \(\Gamma^8=\langle\delta^8\rangle=\langle y^4\rangle\). This is a rank-one sign lattice for \(K_0/\mathbb Q\).
+
+In the selected completion of \(K_0\),
+\[y^4=2^4\bar b^{-8},\qquad \bar b\in\mathbf Z_2^\times .\]
+Every global character \(\chi\) to \(\mathbb Z/8\) takes the local uniformizer \(2\) to an even element. The odd conductor components have this property by the quadratic-residue calculation in The finite cyclic-character criterion and its stronger field test. In global reciprocity the component at two itself makes no contribution to the value on its own uniformizer. Thus the local value of the boundary on \(y^4\) is zero even for characters ramified at two, while the geometric invariant is \(4/8\). This proves \(c\ne0\).
+
+Finally the geometric band is the norm-one torus of \(K_0/\mathbb Q\). Its second cohomology embeds into \(\mathop{\mathrm{Br}}(K_0)\) by the norm exact sequence and Hilbert 90, and this remains true after extension of coefficients to \(L=\mathbb Q(\sqrt5)\) with \(K_0L/L\) quadratic. The geometric gerbe class has invariant \(1/2\) at both primes over two and zero elsewhere. The polynomial \(X^2-X-1\) is irreducible modulo two, hence \(L\) is unramified quadratic at two. Both invariants vanish over \(K_0L\). The geometric class, and consequently its arithmetic image, vanishes over \(L\). The period is two, so restriction and corestriction force every finite splitting degree to be even.
+\end{proof}
+
+\noindent\textit{Source.} From ``Kontsevich’s fibre-functor question for finite-field abelian motives, after Honda, Tate and Milne''. Check in the integration: targeted proof check.
+
+\begin{theorem}[One quadratic field splits every individual finite stage]
+\label{theorem-vol-iii-a-motives-papers-thm-gerbe-uniform-quadratic}
+Work in the sign-modified semisimple category of rational numerical motives generated by abelian varieties and Artin motives over the stated finite field, with the all-powers Tate input used in the source. A fibre functor with coefficient field \(L\) is an exact faithful tensor functor to finite-dimensional \(L\)-vector spaces. For a Galois character module \(C\), write \(D(C)\) for the group of multiplicative type with character group \(C\). Cohomology of these groups is faithfully flat cohomology. A finite signed weight-zero stage has a finitely generated Galois-stable character group \(\Gamma\) of weight-zero algebraic \(p\)-units, torsion \(\mu_N\), and \(P=\Gamma^N\). Its connected band \(D(P)\) has the signed-permutation valuation lattice on pairs of complex-conjugate primes; this means a basis is permuted up to sign by Galois. The arithmetic band is \(D(\Gamma)\) and fits into \(1\to D(P)\to D(\Gamma)\to\mathbb Z/N\to1\). The canonical geometric class \(\xi\) evaluates a label \(\alpha=\pi^N\) over a completion \(E/\mathbb Q_p\) as \([E:\mathbb Q_p]v_p(\alpha)/(aN)\), with \(v_p(p)=1\), and has zero invariants away from \(p\) in weight zero. The arithmetic class is its image under the band inclusion; its period is its order in degree-two cohomology. In statements normalized at \(q=p\), take \(a=1\). For every prime \(p\) there is an imaginary quadratic field \(L\), independent of the finite stage, over which the canonical arithmetic gerbe of every finite signed stage specified above is neutral. One may take \(L=\mathbb Q(\sqrt{-t})\) for any prime \(t>3\) congruent to \(3\) modulo \(4\) for which \(p\) is inert. A uniform bound of two on the coefficient degree is optimal in general. The splitting characters depend on the stage.
+\end{theorem}
+
+\begin{proof}
+For odd \(p\) impose the additional condition that \(-q\) be a nonsquare modulo \(p\). For \(p=2\) impose \(q\equiv3\pmod8\). The Chinese remainder theorem and Dirichlet's theorem give such primes. The discriminant of \(L\) is \(-q\), the unique prime \(v\) over \(p\) is \((p)\), its completion is unramified quadratic over \(\mathbf Q_p\), and \(\mathcal O_L^\times=\{1,-1\}\). Its class number is odd. Indeed, conjugation inverts ideal classes. If the class of \(\mathfrak a\) has order dividing two, write \(\bar{\mathfrak a}=\mathfrak a(\alpha)\). Then \(\alpha\bar\alpha\) is a positive rational unit, hence one. Write \(\alpha=\beta/\bar\beta\) by Hilbert 90. The fractional ideal \(\mathfrak a(\beta)\) is invariant under conjugation. Grouping its prime factors in pairs shows that it is a rational fractional ideal times a power of the unique ramified prime. The latter is \((\sqrt{-q})\). This proves the assertion about the class group.
+
+Fix a stage, retain \(N=|\mu(K)|n\), \(\Gamma=W_0^K(p;n)\) and put \(P=\Gamma^N\) as in Character conditions for finite-stage neutrality. Choose a normal CM extension \(F'/\mathbb Q\) containing \(L\), \(\mu_{2N}\) and the finitely many generators of \(\Gamma\) together with their conjugates. Such a field exists since complex conjugation takes every conjugate of each weight-zero generator to its inverse and is central on the normal field they generate. Every real element of \(F'\) is therefore totally real.
+
+Write \(N=Mu\) with \(M\) a power of two and \(u\) odd. We first produce auxiliary primes. For \(d\in\{M,u\}\), \(d>1\), put \(s=[F'(p^{1/d}):F']\), taking the positive real root. Since \(\mu_d\subset F'\), the relative Galois group identifies with the subgroup of \(\mu_d\) of order \(s\). Hence \(p^{s/d}\in F'\). A real root \(p^{1/j}\) for \(j>2\) has nonreal conjugates by Eisenstein's criterion applied to \(T^j-p\). Consequently \(d/s\) is one or two, and equals one when \(d\) is odd. By Chebotarev in the normal extension \(F'(p^{1/d})/\mathbb Q\), choose a rational prime \(t\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax  2Npq\) with Frobenius conjugate to a generator of the relative group. It splits in \(F'\). In the cyclic group \(\mathbf F_t^\times/(\mathbf F_t^\times)^d\) the class of \(p\) has order \(s\), since its power-residue symbol expresses the action of Frobenius on \(p^{1/d}\). Thus a character \(\mathbf F_t^\times\to\mathbb Z/d\) can take the value \(1\) at \(p\) when \(d=u\), and the value \(2\) at \(p\) when \(d=M\). The auxiliary primes for the two components can be chosen distinct.
+
+For \(u>1\) take the Dirichlet character at the chosen \(t\) with this value \(1\) at \(p\) and restrict it to \(G_L\). At \(v\) the restricted unramified character takes arithmetic Frobenius to \(2\bmod u\). For \(M>2\) choose just one of the primes \(\lambda\) of \(L\) above its auxiliary \(t\). Its residue field is \(\mathbf F_t\). The chosen \(M\)-power residue character is trivial on \(\mathcal O_L^\times\) since \(2M\mid t-1\). The ray class sequence contains
+\[1\longrightarrow
+  (\mathcal O_L/\lambda)^\times/\operatorname{im}(\mathcal O_L^\times)
+  \longrightarrow \operatorname{Cl}_\lambda(L)
+  \longrightarrow \operatorname{Cl}(L)\longrightarrow1 .\]
+The left group and the middle group have the same \(2\)-Sylow subgroup because their index is odd. Thus the residue character extends to a character of the ray class group with values in \(\mathbb Z/M\). Its value on the ray class of \((p)\) is \(2\) after choosing the sign in the injection to agree with the arithmetic Frobenius convention: the prime ideal is generated by the rational number \(p\). Class field theory now gives a character unramified outside \(\lambda\), with value \(2\bmod M\) at \(\operatorname{Frob}_v\). For \(M=2\) take the trivial character; factors of order one may be omitted. The Chinese remainder theorem combines the components into \(\chi:G_L\to\mathbb Z/N\). In particular \(\chi(\operatorname{Frob}_v)=2\bmod N\).
+
+Let \(\xi\) denote the geometric canonical class with band \(D(P)\), and let \(\partial\chi\) be the connecting class for \(1\to D(P)\to D(\Gamma)\to\mathbb Z/N\to1\). We test them using the cyclic-algebra convention of Character conditions for finite-stage neutrality. For a character of \(D(P)\) represented by \(\alpha=\pi^N\in P\), take a completion \(E\) of its field of definition over \(L\). Above \(p\), write \(v_p(p)=1\) and give \(\operatorname{ord}_E\) value one at a uniformizer. Milne's slope formula and the unramified cyclic-algebra formula give, respectively,
+\[\frac{[E:\mathbf Q_p]v_p(\alpha)}{N},\qquad
+ \frac{2 f(E/L_v)\operatorname{ord}_E(\alpha)}{N}\quad\text{in }\mathbb Q/\mathbb Z .\]
+They agree: \([L_v:\mathbf Q_p]=f(L_v/\mathbf Q_p)=2\) and \(\operatorname{ord}_E(\alpha)=e(E/\mathbf Q_p)v_p(\alpha)\). At an auxiliary rational prime all generators of \(\Gamma\) are defined over \(\mathbf Q_t\) at every embedding, since \(t\) splits in \(F'\). Thus \(\alpha\) is an \(N\)th power in \(E\), even at a ramified place of \(\chi\). At every other finite place away from \(p\) it is a unit and \(\chi\) is unramified. The slope class and the cyclic symbol are zero in both cases. All infinite places of \(L\) are complex. These local formulas are the finite-stage evaluation of {[}lit:MotivesRefM06b6b74, \S{}\S{}3.5, 4.6--4.9{]} and Artin correction as a local cyclic-algebra pairing.
+
+For completeness, these character tests still detect the global class after base change. The valuation lattice of {[}lit:MotivesRefM06b6b74, Proposition 2.1, Corollaries 2.2--2.3{]} is the kernel of the map from the free lattice on primes of \(K\) over \(p\) to the free lattice on their conjugate pairs. It has one signed coordinate for each two-element pair and none for a singleton. Decomposing the pairs into \(G_L\)-orbits expresses \(D(P)_L\) as a product of restrictions of scalars from number fields \(E_0/L\) of norm-one tori of quadratic étale algebras \(E_1/E_0\). This includes a split pair \(E_1=E_0\times E_0\). Shapiro's lemma and the norm sequence embed the second cohomology of each factor in \(\mathop{\mathrm{Br}}(E_1)\), since \(H^1(E_0,\mathbf G_m)=0\). Componentwise this map is evaluation at a signed coordinate over its field of definition, precisely one of the tests above. The Brauer--Hasse--Noether injection for each field component of \(E_1\) now gives \(\xi_L=\partial\chi\). Its image in \(H^2(L,D(\Gamma))\) is zero. The obstructed stage of Finite-stage periods divide two proves optimality at \(p=2\).
+\end{proof}
+
+\noindent\textit{Source.} From ``Kontsevich’s fibre-functor question for finite-field abelian motives, after Honda, Tate and Milne''. Check in the integration: targeted proof check.
+
+\begin{lemma}[A CM ray character with prescribed slope value]
+\label{lemma-vol-iii-a-motives-papers-lem-gerbe-cm-ray-slope}
+Write \(G_L\) for the absolute Galois group of \(L\), and use arithmetic Frobenius. Let \(L\) be a CM field in which \(p\) is inert and unramified, \(N\ge1\), and \(F'/\mathbb Q\) a finite normal CM extension containing \(L,\mu_N\). There exists a character \(\chi:G_L\to\mathbb Z/N\) unramified at every finite place except possibly one place \(\lambda\) above a rational prime split in \(F'\). At the unique \(v\mid p\) it has \(\chi(\operatorname{Frob}_v)=2\bmod N\). One may avoid any prescribed finite list in choosing \(\lambda\).
+\end{lemma}
+
+\begin{proof}
+For each class in \(\operatorname{Cl}(L)[N]\) choose a fractional ideal \(\mathfrak a_j\) prime to \(p\) and \(\beta_j\) with \(\mathfrak a_j^N=(\beta_j)\). Let \(V\subset L^\times\) be generated by the units and the \(\beta_j\). It is finitely generated and consists of \(v\)-units. If \(p^j u=x^N\) with \(u\in V\), \(x\in F'\), then
+\[(x c(x))^N=p^{2j}u c(u)\]
+for complex conjugation \(c\). It preserves \(L\) and is central on \(F'\). Every Galois conjugate of \(xc(x)\) is positive real in the chosen complex embedding. Hence every automorphism of \(F'/L\) fixes this unique positive \(N\)th root of the right side and \(xc(x)\in L\). The valuation at \(v\), for which \(\operatorname{ord}_v(p)=1\), gives \(N\mid 2j\). It follows that the rule \(p^j u\mapsto\zeta_N^{2j}\) is a character of the subgroup generated by \(p,V\) in \(F'^\times/F'^{\times N}\). Kummer duality realizes it by an automorphism of the extension obtained by adjoining their \(N\)th roots. Extend that automorphism to the normal closure over \(\mathbb Q\) while fixing \(F'\). Chebotarev supplies a prime there with this Frobenius. Its underlying rational prime \(t\) splits in \(F'\) and may avoid \(pN\), the supports of the auxiliary ideals, and any given finite list. At the specified \(\lambda\mid t\) of \(L\), the residue field is \(\mathbf F_t\). The \(N\)th-power residue symbol, using the residue of \(\zeta_N\) to identify its image with \(\mathbb Z/N\), gives a character \(\theta\) of \(\mathbf F_t^\times\) trivial on \(V\) and taking \(p\) to \(2\).
+
+Use the ray class sequence at \(\lambda\), with kernel \(J=(\mathcal O_L/\lambda)^\times/\operatorname{im}\mathcal O_L^\times\) in \(\operatorname{Cl}_\lambda(L)\). We claim that \(\theta\) vanishes on \(J\cap N\operatorname{Cl}_\lambda(L)\). A ray class in this intersection is represented by \(\mathfrak b^N\) where the ordinary class of \(\mathfrak b\) has order dividing \(N\). Write \(\mathfrak b=\mathfrak a_j(z)\); here \(z\) is a \(\lambda\)-unit. The generator of its \(N\)th power is \(\beta_j z^N\) up to a global unit. All three factors give zero under \(\theta\). Thus \(\theta\) is a character on a subgroup of \(\operatorname{Cl}_\lambda(L)/N\). Extend to \(\mathbb Q/\mathbb Z\) by divisibility; the whole quotient has exponent dividing \(N\), so this extension takes values in its cyclic group of \(N\)-torsion. Inverting the identification of residue with ray classes if required gives arithmetic Frobenius value \(2\) on the principal prime ideal \(v=(p)\). Class field theory now supplies \(\chi\). This argument imposes no restriction on the class number or unit rank of \(L\).
+\end{proof}
+
+\noindent\textit{Source.} From ``Kontsevich’s fibre-functor question for finite-field abelian motives, after Honda, Tate and Milne''. Check in the integration: targeted proof check.
+
+\begin{theorem}[Uniform coefficient degree twice the field exponent]
+\label{theorem-vol-iii-a-motives-papers-thm-gerbe-uniform-prime-power}
+Fix \(q=p^a\) with \(p\) prime and \(a\ge1\). Work in the sign-modified semisimple category of rational numerical motives generated by abelian varieties and Artin motives over the stated finite field, with the all-powers Tate input used in the source. A fibre functor with coefficient field \(L\) is an exact faithful tensor functor to finite-dimensional \(L\)-vector spaces. For a Galois character module \(C\), write \(D(C)\) for the group of multiplicative type with character group \(C\). Cohomology of these groups is faithfully flat cohomology. A finite signed weight-zero stage has a finitely generated Galois-stable character group \(\Gamma\) of weight-zero algebraic \(p\)-units, torsion \(\mu_N\), and \(P=\Gamma^N\). Its connected band \(D(P)\) has the signed-permutation valuation lattice on pairs of complex-conjugate primes; this means a basis is permuted up to sign by Galois. The arithmetic band is \(D(\Gamma)\) and fits into \(1\to D(P)\to D(\Gamma)\to\mathbb Z/N\to1\). The canonical geometric class \(\xi\) evaluates a label \(\alpha=\pi^N\) over a completion \(E/\mathbb Q_p\) as \([E:\mathbb Q_p]v_p(\alpha)/(aN)\), with \(v_p(p)=1\), and has zero invariants away from \(p\) in weight zero. The arithmetic class is its image under the band inclusion; its period is its order in degree-two cohomology. Every CM coefficient field \(L\) of degree \(2a\) in which \(p\) is inert and unramified neutralizes every individual signed-permutation weight-zero Milne stage at \(q=p^a\). Such fields exist for every \(p,a\). Every finitely generated weight-zero subcategory contained in such a stage consequently has a fibre functor over this same \(L\). The choices for different stages are independent.
+\end{theorem}
+
+\begin{proof}
+Choose \(F'\) as in the lemma containing the finitely many stage characters \(\Gamma\) and their conjugates, and put \(N=|\Gamma_{\rm tors}|\), \(P=\Gamma^N\). The normal field generated by these weight-zero numbers is CM or totally real: conjugation acts by inversion on each weight-zero conjugate and commutes with the Galois action. Its compositum with the normal closure of \(L\) and the cyclotomic field is again normal CM. For \(\alpha=\pi^N\in P\) and a local field \(E\) of definition over \(L_v\) at \(v\mid p\), the geometric class has invariant
+\[\frac{[E:\mathbf Q_p]\,v_p(\alpha)}{aN}
+ =\frac{2f(E/L_v)\operatorname{ord}_E(\alpha)}{N}.\]
+Since \(L_v/\mathbf Q_p\) is unramified of degree \(2a\), the equality follows with the usual normalized integer valuation on \(E\). The right side is precisely the invariant of the boundary of the unramified local character from The local character of a CM field, with the arithmetic Frobenius convention fixed above. At the ramified auxiliary place every element of \(P\) is an \(N\)th power because all the stage numbers already lie in \(\mathbf Q_t\). At all other places away from \(p\) the character is unramified and the parameters are units. There are no real places. These evaluations detect the global class on the signed-permutation lattice by the norm-one torus, Shapiro and Brauer--Hasse--Noether argument of One quadratic field splits every individual finite stage. Hence the geometric class is a boundary and its image in the arithmetic band vanishes. Restriction of the resulting fibre functor proves the subcategory assertion without a local-global assumption on a quotient torus.
+
+To construct \(L\), take a totally real field \(L_0/\mathbb Q\) of degree \(a\) unramified and inert at \(p\). For instance start with \(\prod_{i=1}^a(T-iM)\) and perturb its lower coefficients by bounded integers to give an irreducible reduction of degree \(a\) modulo \(p\). For \(M\) sufficiently large scaling \(T\) by \(M\) shows that all roots remain real and distinct, while the reduction is separable and irreducible. Choose \(b\in\mathcal O_{L_0}\) exceeding \(1/4\) at every real place such that \(T^2+T+b\) is irreducible at the residue field of the unique prime over \(p\): for odd \(p\) choose \(1-4b\) nonsquare there, and in characteristic two choose \(b\) of absolute trace one. Add large positive integral multiples of \(p\) to preserve that residue. The resulting quadratic field \(L/L_0\) is totally imaginary, hence CM, and has the desired unramified completion.
+\end{proof}
+
+\noindent\textit{Source.} From ``Kontsevich’s fibre-functor question for finite-field abelian motives, after Honda, Tate and Milne''. Check in the integration: targeted proof check.
+
+\begin{lemma}[The quotient formula at a prime power]
+\label{lemma-vol-iii-a-motives-papers-cor-gerbe-character-decision-q}
+Fix \(q=p^a\) with \(a\ge1\). Work in the sign-modified semisimple category of rational numerical motives generated by abelian varieties and Artin motives over the stated finite field, with the all-powers Tate input used in the source. A fibre functor with coefficient field \(L\) is an exact faithful tensor functor to finite-dimensional \(L\)-vector spaces. For a Galois character module \(C\), write \(D(C)\) for the group of multiplicative type with character group \(C\). Cohomology of these groups is faithfully flat cohomology. A finite signed weight-zero stage has a finitely generated Galois-stable character group \(\Gamma\) of weight-zero algebraic \(p\)-units, torsion \(\mu_N\), and \(P=\Gamma^N\). Its connected band \(D(P)\) has the signed-permutation valuation lattice on pairs of complex-conjugate primes; this means a basis is permuted up to sign by Galois. The arithmetic band is \(D(\Gamma)\) and fits into \(1\to D(P)\to D(\Gamma)\to\mathbb Z/N\to1\). The canonical geometric class \(\xi\) evaluates a label \(\alpha=\pi^N\) over a completion \(E/\mathbb Q_p\) as \([E:\mathbb Q_p]v_p(\alpha)/(aN)\), with \(v_p(p)=1\), and has zero invariants away from \(p\) in weight zero. The arithmetic class is its image under the band inclusion; its period is its order in degree-two cohomology. Put \(F=\mathbb Q(\Gamma)\), a finite normal field. For a rational prime \(t\), let \(J_t\subset\mathbb Q_t^\times\) be generated by \(N_{\mathbb Q_t(\alpha)/\mathbb Q_t}(\alpha)\) for every embedded \(\alpha\in P\). Put \(U_t=\mathbb Z_t^\times\). For \(t\ne p\), allowable inertia characters are continuous \(\theta_t:U_t\to\mathbb Z/N\) vanishing on \(J_t\), which consists of units there. Let \(C\subset\mathbb Z/N\) be generated by their values \(-\theta_t(p)\) over all such primes. Choose generators \(x_i=p^{v_i}u_i\) of \(J_p\), with \(v_i\in\mathbb Z\) and \(u_i\in\mathbb Z_p^\times\), for \(1\le i\le b\). Put \(V=(\mathbb Z/N)^b\), \(v=(v_i\bmod N)_i\), and \(I=\{(a_0v_i+\theta_p(u_i))_i:a_0\in C,\ \theta_p\in\operatorname{Hom}_{\mathrm{cts}}(\mathbb Z_p^\times,\mathbb Z/N)\}\). The full-inert cyclic field condition asks for a cyclic extension of \(\mathbb Q\) of degree \(N\) in which \(p\) is unramified and inert and for which every parameter \(\pi^N\), \(\pi\in\Gamma\), is a local norm from the induced cyclic algebra over its field of definition at every place away from \(p\) where the cyclic extension ramifies, including real places. Use the finite signed weight-zero stage just specified. Use the groups \(P,J_t,C\), the generators \(x_i=p^{v_i}u_i\), and \(I\) just defined. Let \(\widetilde v=(v_i\bmod aN)_i\) and let \(\iota:(\mathbb Z/N)^b\hookrightarrow(\mathbb Z/(aN))^b\) multiply every component by \(a\). The order of the normalized arithmetic gerbe class \(c_q\) is the order of \(\widetilde v+\iota(I)\) in \((\mathbb Z/(aN))^b/\iota(I)\). In particular it divides \(2a\). The separate full-inert cyclic field condition depends only on the numbers, their parameter centres and \(p\), and still reads \(C=\mathbb Z/N\) when posed with these data.
+\end{lemma}
+
+\begin{proof}
+At a place of a parameter centre \(E/\mathbf Q_p\) the target invariant evaluated on \(\alpha=\pi^N\) is \([E:\mathbf Q_p]v_p(\alpha)/(aN)\). The integer \([E:\mathbf Q_p]v_p(\alpha)\) is the ordinary \(p\)-valuation of its norm to \(\mathbf Q_p\). This is a formula for the actual slope, so no division of a class in \(\mathbb Q/\mathbb Z\) is performed. Away from \(p\) the norm restrictions on allowable characters are the same as in Character conditions for finite-stage neutrality, and the possible local evaluations on the \(x_i\) have numerators in \(I\) and denominator \(N\). For an integer \(d\), equality of the slope and a boundary for \(dc_q\) is exactly the system \(d v_i=a j_i\bmod aN\) with \((j_i\bmod N)\in I\). The local tests detect the class by the signed-permutation hypothesis. The Kummer argument with a totally real positive root in Finite-stage periods divide two gives \(2(\mathbb Z/N)\subset C\), so \(2v\bmod N\) belongs to \(I\). This proves the bound.
+\end{proof}
+
+\noindent\textit{Source.} From ``Kontsevich’s fibre-functor question for finite-field abelian motives, after Honda, Tate and Milne''. Check in the integration: targeted proof check.
+
+\begin{lemma}[Persistent failure of the full-degree field condition]
+\label{lemma-vol-iii-a-motives-papers-cor-gerbe-milne-question-all-primes}
+Work in the sign-modified semisimple category of rational numerical motives generated by abelian varieties and Artin motives over the stated finite field, with the all-powers Tate input used in the source. A fibre functor with coefficient field \(L\) is an exact faithful tensor functor to finite-dimensional \(L\)-vector spaces. For a Galois character module \(C\), write \(D(C)\) for the group of multiplicative type with character group \(C\). Cohomology of these groups is faithfully flat cohomology. A finite signed weight-zero stage has a finitely generated Galois-stable character group \(\Gamma\) of weight-zero algebraic \(p\)-units, torsion \(\mu_N\), and \(P=\Gamma^N\). Its connected band \(D(P)\) has the signed-permutation valuation lattice on pairs of complex-conjugate primes; this means a basis is permuted up to sign by Galois. The arithmetic band is \(D(\Gamma)\) and fits into \(1\to D(P)\to D(\Gamma)\to\mathbb Z/N\to1\). The canonical geometric class \(\xi\) evaluates a label \(\alpha=\pi^N\) over a completion \(E/\mathbb Q_p\) as \([E:\mathbb Q_p]v_p(\alpha)/(aN)\), with \(v_p(p)=1\), and has zero invariants away from \(p\) in weight zero. The arithmetic class is its image under the band inclusion; its period is its order in degree-two cohomology. In statements normalized at \(q=p\), take \(a=1\). The full-inert cyclic field condition asks for a cyclic extension of \(\mathbb Q\) of degree \(N\) in which \(p\) is unramified and inert and for which every parameter \(\pi^N\), \(\pi\in\Gamma\), is a local norm from the induced cyclic algebra over its field of definition at every place away from \(p\) where the cyclic extension ramifies, including real places. For every prime \(p\) there is a finite signed weight-zero stage over \(\mathbf F_p\) such that every larger admissible signed stage containing its character group fails the full-inert cyclic field condition just specified.
+\end{lemma}
+
+\begin{proof}
+Take \(a=1\) and a weight-zero example of arithmetic period two from A sharp dyadic period and coefficient degree or Exact coefficient degree for all odd \(p\). It lies in a signed stage by cofinality. A cyclic field satisfying conditions (a) and (b) of {[}lit:MotivesRefM06b6b74, Theorem 5.2{]} at any larger admissible stage would neutralize that stage by the sufficient direction, and its fibre functor would restrict to a rational one on the example. This contradicts period two.
+\end{proof}
+
+\noindent\textit{Source.} From ``Kontsevich’s fibre-functor question for finite-field abelian motives, after Honda, Tate and Milne''. Check in the integration: targeted proof check.
+
+\begin{lemma}[A CM residue-degree criterion outside the even inert case]
+\label{lemma-vol-iii-a-motives-papers-cor-gerbe-cm-characterization}
+Work in the sign-modified semisimple category of rational numerical motives generated by abelian varieties and Artin motives over the stated finite field, with the all-powers Tate input used in the source. A fibre functor with coefficient field \(L\) is an exact faithful tensor functor to finite-dimensional \(L\)-vector spaces. For a Galois character module \(C\), write \(D(C)\) for the group of multiplicative type with character group \(C\). Cohomology of these groups is faithfully flat cohomology. Fix \(q=p^a\) with \(a\ge1\). A finite subcategory means the full tensor subcategory generated by a finite collection of objects; fibre functors for different collections may be chosen independently. For a finite prime \(v\), \(f(v/p)\) is its absolute residue degree. Suppose \(L/R\) is CM with maximal totally real subfield \(R\). Assume that \(a\) is odd, or that no prime of \(R\) above \(p\) stays inert in \(L\). Then \(L\) admits a fibre functor on each finitely generated weight-zero subcategory over \(\mathbf F_{p^a}\) if and only if \(a\mid f(w/p)\) for every \(w\mid p\) in \(R\). The same equivalence holds for finite collections of arbitrary weights.
+\end{lemma}
+
+\begin{proof}
+At a split or ramified prime \(v\mid w\) of a quadratic extension the residue degrees \(f(v/p)\) and \(f(w/p)\) coincide. At an inert prime \(f(v/p)=2f(w/p)\), and an odd integer \(a\) divides this residue degree precisely when it divides \(f(w/p)\). Apply Residue-degree obstructions for a fixed coefficient field and CM coefficient fields with sufficient real residue degrees.
+\end{proof}
+
+\noindent\textit{Source.} From ``Kontsevich’s fibre-functor question for finite-field abelian motives, after Honda, Tate and Milne''. Check in the integration: targeted proof check.
+
+\begin{proposition}[A narrow-class-group parity test for coefficient fields]
+\label{proposition-vol-iii-a-motives-papers-prop-gerbe-narrow-parity}
+Work in the sign-modified semisimple category of rational numerical motives generated by abelian varieties and Artin motives over the stated finite field, with the all-powers Tate input used in the source. A fibre functor with coefficient field \(L\) is an exact faithful tensor functor to finite-dimensional \(L\)-vector spaces. For a Galois character module \(C\), write \(D(C)\) for the group of multiplicative type with character group \(C\). Cohomology of these groups is faithfully flat cohomology. Fix \(q=p^a\) with \(a\ge1\). A finite subcategory means the full tensor subcategory generated by a finite collection of objects; fibre functors for different collections may be chosen independently. For a finite prime \(v\), \(f(v/p)\) is its absolute residue degree. Let \(L/R\) be CM with maximal real field \(R\), and assume \(a\mid f_v\) for every \(v\mid p\) in \(L\), where \(f_v=f(v/p)\). Choose a finite set \(D\) of prime ideals of \(L\) containing all places above \(p\) and generating the ordinary class group of \(L\). Write \(W\) for the primes of \(R\) below \(D\), and define \[\Lambda_W=\ker\!\left(\mathbb Z^W\longrightarrow\operatorname{Cl}^+(R)\right), \qquad (n_w)\longmapsto\left[\prod_{w\in W}w^{n_w}\right].\] Suppose there is a vector \(\epsilon\in\mathbb F_2^W\) with these properties:
+
+\begin{enumerate}
+\item
+  \(\epsilon_w=0\) if \(w\) splits or ramifies in \(L/R\).
+\item
+  For inert \(w\mid p\), \(\epsilon_w\) is the reduction modulo two of \(f_v/a\).
+\item
+  \(\sum_w\epsilon_wn_w=0\) for every \((n_w)\in\Lambda_W\).
+\end{enumerate}
+
+Then \(L\) neutralizes every individual finite signed weight-zero stage at \(q\), and the same coefficient field works on every finitely generated subcategory of arbitrary weights in the category specified here.
+\end{proposition}
+
+\begin{proof}
+For \(w\mid p\) put \(d_w=f_w/a\). For the other primes \(w\in W\), put \(d_w=\epsilon_w/2\) using the representatives \(0,1\). Thus \(d_w\) is integral at every split or ramified prime, and \(2d_w\equiv\epsilon_w\pmod 2\) at all \(w\in W\). Assign to a prime \(v\in D\) over \(w\) the integer \(b_v=f(v/w)d_w\). This gives \(b_v=f_v/a\) at \(p\). Write \(I_D\) for the free subgroup of fractional ideals on \(D\), and \(B=\{x\in L^\times:(x)\in I_D\}\). The homomorphism \(S:B\to\mathbb Z\) given by \(S(x)=\sum_{v\in D}b_v\operatorname{ord}_v(x)\) kills all units.
+
+For a given stage with torsion order \(N\), choose a normal CM auxiliary field \(F'\) containing \(L\), its conjugates, the stage generators, \(\mu_N\), and \(\sqrt q\) when including nonzero weights. If \(x=y^N\in B\) with \(y\in F'\), then \(t=y\bar y\) belongs to \(R\) and is totally positive. Indeed \(t^N=x\bar x\) and all its conjugates are positive in the chosen real embedding; each automorphism fixing \(L\) fixes the unique positive root. Complex conjugation also fixes \(t\). The norm formula for ideals gives
+\[\frac{S(x)}{N}=\sum_{w\in W}d_w\operatorname{ord}_w(t).\]
+The valuation vector of \(t\) belongs to \(\Lambda_W\); primes outside \(W\) see zero valuations by the same norm identity. The assumed parity condition makes the displayed sum integral. Therefore \(x\mapsto S(x)\bmod N\) defines a character on the image of \(B\) in \(F'^\times/F'^{\times N}\).
+
+For completeness, adjoining \(N\)th roots of generators of the finitely generated group \(B\) gives a finite Kummer extension over \(F'\). Take its normal closure over \(\mathbb Q\), extend the associated \(\mu_N\)-valued Kummer automorphism to this closure over \(F'\), and choose a rational prime with that Frobenius, outside \(D\), and an oriented place above it. The prime splits in \(F'\). At the induced prime \(\lambda\) of \(L\) its power-residue character \(\theta\) has values \(S(x)\) on \(B\) (after identifying \(\mu_N\) with \(\mathbb Z/N\)). In particular \(\theta\) kills the global units. On the ideal group away from \(\lambda\), the prescribed values \(b_v\) on \(I_D\) are compatible on principal ideals with the residue value \(\theta\). These two subgroups generate the entire ideal group because \(D\) generates \(\operatorname{Cl}(L)\); on their intersection the compatibility is the defining identity for \(S\). Hence the homomorphism descends to the ray class group at \(\lambda\). As before it has the prescribed unramified Frobenius \(f_v/a\) at every \(v\mid p\); the auxiliary prime splits all stage numbers and all other away-from-\(p\) parameters are units evaluated by unramified characters. This neutralizes the stage. The extra rational connected factor for arbitrary weights is tested by the same character.
+\end{proof}
+
+\noindent\textit{Source.} From ``Kontsevich’s fibre-functor question for finite-field abelian motives, after Honda, Tate and Milne''. Check in the integration: targeted proof check.
+
+\begin{lemma}[An unramified CM parity criterion]
+\label{lemma-vol-iii-a-motives-papers-cor-gerbe-unramified-cm-parity}
+Work in the sign-modified semisimple category of rational numerical motives generated by abelian varieties and Artin motives over the stated finite field, with the all-powers Tate input used in the source. A fibre functor with coefficient field \(L\) is an exact faithful tensor functor to finite-dimensional \(L\)-vector spaces. For a Galois character module \(C\), write \(D(C)\) for the group of multiplicative type with character group \(C\). Cohomology of these groups is faithfully flat cohomology. Fix \(q=p^a\) with \(a\ge1\). A finite subcategory means the full tensor subcategory generated by a finite collection of objects; fibre functors for different collections may be chosen independently. For a finite prime \(v\), \(f(v/p)\) is its absolute residue degree. Let \(L/R\) be CM with maximal real field \(R\), and write \(f_v=f(v/p)\) for \(v\mid p\) in \(L\). Suppose \(L/R\) is unramified at every finite place, \(a\mid f_v\) for all \(v\mid p\), and the integers \(f_v/a\) have the same parity at all primes above \(p\) which are inert in \(L/R\). Then this \(L\) works for every finite subcategory of arbitrary weights specified here. In particular \(\mathbb Q(\zeta_{12})\) works at \(q=11^2\) in the optimal degree four, although its maximal real subfield has residue degree one at both primes over \(11\).
+\end{lemma}
+
+\begin{proof}
+For common even parity take \(\epsilon=0\). For common odd parity let \(\epsilon_w=1\) precisely at the primes in \(W\) inert in \(L/R\). This is the Artin character of the quadratic extension. It kills the principal ideals generated by totally positive elements, since the extension is unramified at every finite place and such elements act trivially at all real places. Apply A finite parity test. For the example take \(L=\mathbb Q(\zeta_{12})\) and \(R=\mathbb Q(\sqrt3)\). The discriminants are \(144\) and \(12\), so the relative discriminant has norm one. Frobenius at \(11\) is complex conjugation, by reduction modulo \(12\). The two primes of \(R\) over \(11\) therefore have degree one and are inert in \(L/R\), giving \(f_v/a=1\) at both. The degree-four lower bound is supplied by the sharp example at \(a=2\).
+\end{proof}
+
+\noindent\textit{Source.} From ``Kontsevich’s fibre-functor question for finite-field abelian motives, after Honda, Tate and Milne''. Check in the integration: targeted proof check.
 
 \section{What was learned}
 \label{section-learned}
 
 \noindent
-On a non-Noetherian base an invariant subalgebra of a finite module need not be finite. That obstruction enters before one can appeal to descent of a finite cover. In the gerbe argument an equivalence of the underlying categories leaves a band and rigidifications to be compared. Trivial automorphisms, when actually established, are what make the first descent argument simpler.
+The connected double cover z\ensuremath{\mapsto}z\ensuremath{^{2}} of the complex multiplicative group detects the missing hypothesis in an unrestricted reconstruction. Realize a cover of the base by taking its product with the multiplicative group and take a terminal generating category. Every cover produced this way is constant on the geometric multiplicative-group fibre. Its connected double cover stays outside the image on each admissible refinement. The corrected reconstruction therefore records the essential image explicitly and gives a finite-realization case in which the colimit comparison is an equivalence.
 
 \noindent
-The chapter follows the Stacks project, ``Grothendieck's questions on cohomological dimension, Picard schemes, pointed torsors, and fundamental...'', ``Grothendieck's EGA Drafts and Letters [0.6em] Discrete formal smoothness, Cohen factorizations, regular...'', ``Grothendieck's finite-field motivic gerbe and the scope of his absolute cohomology RESEARCH\_SA05: a proof...'', Milne (1994).
+The chapter follows the Stacks project, Milne (1994), Grothendieck (1960–1961 (published 1971)).
 
 \bibliography{stacks-additions}
 \bibliographystyle{amsalpha}

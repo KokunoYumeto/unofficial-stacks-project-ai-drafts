@@ -3226,16 +3226,7 @@ is a homeomorphism onto its image.
 \end{lemma}
 
 \begin{proof}
-The map is continuous by Lemma \ref{lemma-spec-functorial}. If
-$\mathfrak q$ and $\mathfrak q'$ have the same inverse image in $R$,
-then the assumption shows that every $g \in S$ is in $\mathfrak q$ if
-and only if it is in $\mathfrak q'$. Thus the map is injective. Finally,
-if $g = u\varphi(f)$ as in the statement, then
-$$
-D(g) = \Spec(\varphi)^{-1}(D(f)).
-$$
-Since the standard opens form a basis, the map is a homeomorphism onto
-its image.
+For $g=u\varphi(f)$ and every prime $\mathfrak q$ of $S$, membership of $g$ in $\mathfrak q$ is equivalent to membership of $f$ in $\varphi^{-1}\mathfrak q$. Thus contractions distinguish primes. Moreover $D(g)$ is the inverse image of $D(f)$, and these opens form a basis. Continuity (Stacks, Tag 00E2) and the basis identity give the asserted embedding, as in EGA I, Corollary 1.2.4.
 \end{proof}
 
 \begin{lemma}
@@ -3688,11 +3679,7 @@ $V(I) \subset U$, then $U = \Spec(R)$.
 \end{lemma}
 
 \begin{proof}
-Suppose that $Z = \Spec(R) \setminus U$ is nonempty. Write $Z = V(J)$
-for an ideal $J \subset R$. Then $J$ is a proper ideal, so it is contained
-in a maximal ideal $\mathfrak m$. Since $I$ is contained in every maximal
-ideal, we have $\mathfrak m \in V(I) \cap V(J)$. This contradicts
-$V(I) \subset U$.
+Every nonempty closed subset $V(J)$ contains a maximal ideal containing $J$. Every maximal ideal of $R$ contains $I$, so each such $V(J)$ meets $V(I)$. The closed complement of $U$ is therefore empty. This is EGA I, Proposition 1.1.15.
 \end{proof}
 
 \begin{lemma}
@@ -13546,27 +13533,7 @@ We omit the definition of the $S$-action.
 \cite[Chapter III, \S 4, no. 68, definition of the graded Hom module,
 p. 261]{FAC}
 \end{reference}
-\begin{history}
-The cited source introduces these conventions for the standard polynomial
-ring $K[t_0, \ldots, t_r]$. It calls an $S$-linear map homogeneous of degree
-$s$ when it sends $M_n$ into $M'_{n + s}$; this is an element of
-$\text{GrHom}_s(M, M')$ in the notation above, whereas an unqualified map of
-graded modules here has degree zero. Both conventions use
-$M(n)_p = M_{n + p}$. Thus a homogeneous basis element of degree $d$
-corresponds to a summand $S(-d)$, and the source's graded free modules are
-precisely direct sums of twists $S(n_i)$ (finite direct sums in the finite
-free case). The formulation above works over every nonnegatively graded
-ring, not only a polynomial ring over a field.
-
-No. 68 uses the direct sum of these homogeneous-map groups as its internal
-graded Hom module. It also records the important finiteness boundary: if
-$M$ is finite, every ungraded $S$-linear map $M\to N$ is a finite sum of
-homogeneous maps, so $\text{GrHom}(M,N)$ agrees with $\Hom_S(M,N)$ after
-forgetting the grading. This need not hold when $M$ is not finite.
-\end{history}
-With the conventions above, an $S$-linear map homogeneous of degree $s$ is
-an element of $\text{GrHom}_s(M, M')$. Moreover, a homogeneous basis element
-of degree $d$ determines a graded free summand $S(-d)$.
+For a nonnegatively graded commutative ring $S$ and $\mathbb Z$-graded modules, put $M(a)_n=M_{n+a}$. An $S$-map of degree $s$ belongs to $\operatorname{GrHom}_s(M,N)=\operatorname{Hom}_{\rm gr}(M,N(s))$. A homogeneous basis element in degree $d$ contributes a free summand $S(-d)$. Internal Hom is the direct sum over all $s$. When $M$ is finitely generated, forgetting its grading gives all $S$-linear maps from $M$ to $N$.
 \end{remark}
 
 \begin{lemma}
@@ -13575,13 +13542,7 @@ of degree $d$ determines a graded free summand $S(-d)$.
 \cite[Chapter III, \S 4, no. 68, construction of a graded free
 resolution, p. 261]{FAC}
 \end{reference}
-\begin{history}
-The cited source makes this construction for
-$S=K[t_0,\ldots,t_r]$ and uses degree-zero differentials. The formulation
-below isolates the categorical input and the Noetherian finiteness condition,
-so it applies to every nonnegatively graded ring.
-\end{history}
-Let $S$ be a graded ring. The category of graded $S$-modules and degree-zero
+Let $S$ be a nonnegatively graded commutative ring and use $\mathbb Z$-graded modules with $M(a)_n=M_{a+n}$. The category of graded $S$-modules and degree-zero
 maps is abelian and has enough projectives. More precisely:
 \begin{enumerate}
 \item every direct sum of twists $S(n)$ is projective,
@@ -13613,7 +13574,7 @@ the resolution in (2). If $S$ is Noetherian and $M$ is finite, we may begin
 with finitely many homogeneous generators. Every successive kernel is a
 finite graded submodule of a finite graded free module, which proves (3).
 
-Finally, the usual comparison argument lifts a map first from the degree-zero
+Finally, the projective comparison argument of Stacks, Tags 0649 and 064B, lifts a map first from the degree-zero
 projective term and then successively from the kernels. Applied to the
 difference of two lifts, the same argument constructs a homotopy one degree
 at a time. Every lift is taken in the category of graded modules, hence has
@@ -13626,31 +13587,7 @@ degree zero. This proves (4).
 \cite[Chapter III, \S 4, no. 68, definition of the graded Ext modules,
 pp. 261--262]{FAC}
 \end{reference}
-\begin{history}
-The cited source writes $\Hom_S(M,N)$ for $\text{GrHom}(M,N)$ and
-$\Ext^q_S(M,N)$ for the internal graded Ext module defined below. Its
-footnote warns that these conventions differ from ordinary ungraded Hom and
-Ext when the first module is not finite. We retain the prefix Gr to keep
-that distinction visible.
-\end{history}
-Let $S$ be a graded ring and let $M,N$ be graded $S$-modules. Choose a
-graded free resolution $L_\bullet\to M$ as in
-Lemma \ref{lemma-graded-free-resolutions}. For $q\geq 0$ and
-$n\in\mathbf Z$ set
-$$
-\text{GrExt}^q_S(M,N)_n=
-H^q(\text{GrHom}_n(L_\bullet,N))
-$$
-and set
-$$
-\text{GrExt}^q_S(M,N)=
-\bigoplus_{n\in\mathbf Z}\text{GrExt}^q_S(M,N)_n.
-$$
-Multiplication by an element of $S_d$ maps the degree-$n$ cochain complex
-to the degree-$(n+d)$ cochain complex and makes this direct sum a graded
-$S$-module. Part (4) of Lemma \ref{lemma-graded-free-resolutions} shows that
-the construction is functorial and independent, up to canonical
-isomorphism, of the chosen resolution.
+For a nonnegatively graded commutative ring $S$, graded $S$-modules $M,N$, a graded free resolution $L_\bullet\to M$ with degree-zero differentials, $q\ge0$ and $n\in\mathbb Z$, define $\operatorname{GrExt}^q_S(M,N)_n=H^q(\operatorname{GrHom}_n(L_\bullet,N))$. Their direct sum over $n$ is a graded $S$-module, contravariantly functorial in $M$, covariantly in $N$, and canonically independent of $L_\bullet$.
 \end{definition}
 
 \begin{lemma}
@@ -13663,29 +13600,7 @@ pp. 265--267]{FAC}
 \cite[Chapter III, \S 5, no. 77, graded Ext twist preceding
 Proposition 2, p. 271]{FAC}
 \end{reference}
-\begin{history}
-For a polynomial ring in $r+1$ variables over a field, the source combines
-the graded construction with Hilbert's syzygy theorem to obtain vanishing
-above degree $r+1$. The proof below separates the internal grading from the
-ordinary Ext comparison and the global-dimension input. It also records the
-shift signs and the variance of both exact sequences explicitly.
-
-No. 72 applies the contravariant long exact sequence in the first variable
-to identify internal graded Ext into $S(-r-1)$ with the reversed dual of
-positive Koszul--{\v C}ech cohomology. It also uses the finiteness assertion
-for a finite graded representative to deduce finiteness of the positive
-dual-cohomology modules. More on Algebra, Lemma
-\ref{more-algebra-lemma-graded-local-duality-polynomial-ring} supplies the
-complete comparison, including the two exceptional degrees; the present
-lemma supplies the Ext delta functor and its finite-module boundary.
-
-No. 77 uses the shift formula in part (2), with
-$\Omega=S(-r-1)$, to replace vanishing of
-$\text{GrExt}^q_S(M,S)$ by vanishing of
-$\text{GrExt}^q_S(M,\Omega)$. This changes only the internal degree and not
-the cohomological range.
-\end{history}
-Let $S$ be a graded ring and let $M,N$ be graded $S$-modules.
+Let $S$ be a nonnegatively graded commutative ring with shift $M(a)_n=M_{n+a}$ and let $M,N$ be graded $S$-modules.
 \begin{enumerate}
 \item We have $\text{GrExt}^0_S(M,N)=\text{GrHom}(M,N)$.
 \item For every $a\in\mathbf Z$ and $q\geq 0$ there are canonical
@@ -13719,7 +13634,7 @@ $$
 \text{GrExt}^q_S(M,N)\longrightarrow\Ext^q_S(M,N).
 $$
 If also $N$ is finite, these are finite $S$-modules.
-\item If $S=K[t_0,\ldots,t_r]$ for a field $K$ and $M$ is finite, then
+\item If $S=K[t_0,\ldots,t_r]$ for a field $K$, then
 $\text{GrExt}^q_S(M,N)=0$ for $q>r+1$.
 \end{enumerate}
 \end{lemma}
@@ -13741,8 +13656,8 @@ For (3), applying $\text{GrHom}_n(L_i,-)$ to the short exact sequence gives
 a short exact sequence for every $i$ and $n$, because $L_i$ is projective in
 the category of graded modules. The long cohomology sequences assemble over
 $n$ and all connecting maps have degree zero. The proof of the reverse long
-exact sequence in Lemma \ref{lemma-reverse-long-exact-seq-ext} applies in
-the same category, using Lemma \ref{lemma-graded-free-resolutions}; this
+exact sequence in the projective horseshoe lemma (Stacks, Tag 064C) applies in
+the same category, using [algebra-lemma-graded-free-resolutions]; this
 proves (4).
 
 Under the hypotheses of (5), choose $L_i$ finite graded free for every $i$.
@@ -13752,10 +13667,7 @@ $$
 \text{GrHom}(L_\bullet,N)\longrightarrow\Hom_S(L_\bullet,N)
 $$
 is an isomorphism. This proves the comparison. Finiteness follows from
-Lemma \ref{lemma-ext-noetherian}. Finally, a polynomial ring in $r+1$
-variables over a field has global dimension $r+1$ by Proposition
-\ref{proposition-finite-gl-dim-polynomial-ring}. Part (6) follows from the
-comparison and Lemma \ref{lemma-projective-dimension-ext}.
+Stacks, Tag 08YR. Finally $S=K[t_0,\ldots,t_r]$ has global dimension $r+1$ (Stacks, Tag 00OQ). Every graded module has the same graded and ungraded projective dimension (Năstăsescu–Van Oystaeyen, I \S{}3.3, Corollary 3.3.12). Indeed the $(r+1)$st graded syzygy in any free resolution is projective after forgetting degrees, and its degree-zero component splits a graded surjection by Corollary 3.3.7. Thus graded Ext vanishes above $r+1$ for every graded $M$, without the finite-generation hypothesis needed in the comparison argument.
 \end{proof}
 
 \begin{definition}
@@ -13764,22 +13676,6 @@ comparison and Lemma \ref{lemma-projective-dimension-ext}.
 \cite[Chapter III, \S 4, no. 70, definition of the dual module and
 the Macaulay inverse-system remark, pp. 263--264]{FAC}
 \end{reference}
-\begin{history}
-The cited source takes $S=K[t_0,\ldots,t_r]$ and writes $M^*$ for the
-degreewise dual below. Its printed alternative formula has
-$\operatorname{Hom}_S(M,K)$, with $K=S/(t_0,\ldots,t_r)$. This cannot be
-correct: for $M=S$ the internal graded $S$-linear Hom is just $K$, whereas
-the displayed component definition has the dual of every $S_n$. The
-transposed action printed immediately before that formula instead gives
-$\text{GrHom}_K(M,K)$, where $K$ is concentrated in degree zero. We record
-that correction explicitly.
-
-The direct sum is essential. Ordinary ungraded $\Hom_K(M,K)$ is generally
-the product of the dual homogeneous pieces. For a homogeneous ideal $I$ in
-the polynomial ring, the source calls $(S/I)^\vee$ the inverse system of
-$I$ in Macaulay's sense; this historical apolarity terminology is distinct
-from a categorical inverse system indexed by a directed set.
-\end{history}
 Let $K$ be a field, let $S$ be a graded $K$-algebra, and let $M$ be a
 graded $S$-module. The {\it graded $K$-dual} of $M$ is
 $$
@@ -13796,7 +13692,7 @@ Equivalently, if $K$ is viewed as a graded $K$-module concentrated in
 degree zero, then
 $$
 M^\vee=\text{GrHom}_K(M,K).
-$$
+$$ In FAC the coefficient algebra is polynomial. Serre identifies the dual of a homogeneous quotient with its Macaulay inverse system. The displayed identification with internal Hom over the polynomial ring in no. 70 needs internal Hom over the coefficient field instead. Here S is commutative. For an associative graded K-algebra the same formula defines the graded right dual of a graded left module. For S=K[t] and M=S, the internal Hom over S to the augmentation module K is supported only in degree zero; the graded K-dual has a one-dimensional piece in each nonpositive degree.
 \end{definition}
 
 \begin{lemma}
@@ -13816,7 +13712,7 @@ finite dimensional over $K$.
 $(M(a))^\vee\cong M^\vee(-a)$.
 \item If every $S_n$ is finite dimensional over $K$ and $M$ is a finite
 graded $S$-module, then $M\to M^{\vee\vee}$ is an isomorphism.
-\end{enumerate}
+\end{enumerate} Conversely the evaluation map is surjective only if each component M_n is finite-dimensional. For a graded associative algebra, the first dual exchanges left and right modules; the bidual has the original variance.
 \end{lemma}
 
 \begin{proof}
@@ -13848,7 +13744,7 @@ we obtain (3).
 Finally, choose homogeneous generators of $M$ of degrees
 $d_1,\ldots,d_t$. For every $n$, the vector space $M_n$ is a quotient of
 $\bigoplus_{i=1}^t S_{n-d_i}$ and is therefore finite dimensional under
-the hypothesis in (4). Part (2) finishes the proof.
+the hypothesis in (4). Part (2) finishes the proof. For a component V with infinite basis indexed by I, its full linear dual is K^I. The constant function 1 is independent of the subspace K^(I) of finitely supported functions. Extend the prescription \ensuremath{\lambda}(1)=1 and \ensuremath{\lambda}(K^(I))=0 to a linear functional on K^I. Were it evaluation at v, its value on each coordinate vector would force all coordinates of v to be zero, contradicting \ensuremath{\lambda}(1)=1. This proves the necessity in each degree. On left modules the transpose action is on the right, and dualizing twice restores the original left action.
 \end{proof}
 
 \begin{lemma}
@@ -14250,20 +14146,6 @@ $(xf^m)/(g f^n)$.
 \cite[Chapter III, \S 5, no. 73, Proposition 1(b) and proof,
 pp. 267--268]{FAC}
 \end{reference}
-\begin{history}
-The cited source takes $S=K[t_0,\ldots,t_r]$, writes the degree-zero
-homogeneous localization at a projective point as a subscript $x$, and
-computes internal graded Ext from a resolution finite graded free in every
-degree. It localizes the cocycle and coboundary sequences and observes that
-every localized twist is free over the local ring. The statement below
-isolates exactly that argument for a Noetherian graded ring generated in
-degree one and includes all scheme points of $\operatorname{Proj}(S)$.
-
-This is not ordinary localization at the homogeneous prime. Both the ring
-$S_{(\mathfrak p)}$ and every module on the right are the degree-zero parts
-of homogeneous localizations. The degree-one hypothesis is what makes every
-graded free twist become free after applying this functor.
-\end{history}
 Let $S$ be a Noetherian graded ring generated by $S_1$ over $S_0$.
 Let $M$ be a finite graded $S$-module and let $N$ be a graded $S$-module.
 For $\mathfrak p\in\operatorname{Proj}(S)$ and $q\geq0$, the canonical map
@@ -14284,10 +14166,10 @@ $$
 Choose $f\in S_1\setminus\mathfrak p$; such an $f$ exists because $S$ is
 generated in degree one and $\mathfrak p$ does not contain $S_+$. Choose a
 graded free resolution $L_\bullet\to M$ which is finite graded free in every
-degree, as supplied by Lemma \ref{lemma-graded-free-resolutions}.
+degree, as supplied by [algebra-lemma-graded-free-resolutions].
 
 The functor $P\mapsto P_{(\mathfrak p)}$ is exact. Indeed, after first taking
-degree-zero localization at $f$, Lemma \ref{lemma-proj-prime} identifies it
+degree-zero localization at $f$, Stacks, Tag 00JR identifies it
 with ordinary localization at the corresponding prime of $S_{(f)}$.
 Moreover, each $L_i{}_{(\mathfrak p)}$ is finite free over
 $S_{(\mathfrak p)}$: in the homogeneous localization $f$ is an invertible
@@ -27874,16 +27756,6 @@ for $M$ by adding $F$ to the front.
 \cite[Chapter III, \S 5, no. 74, Lemma 1 and proof,
 p. 269]{FAC}
 \end{reference}
-\begin{history}
-For the regular local ring at a point of projective space, the cited lemma
-characterizes a finite module of projective dimension at most $n$ by the
-vanishing of $\Ext^i(M,R)$ for $i>n$. Its proof descends from the syzygy
-bound and uses the characterization by vanishing against every finite
-module. The statement below isolates the sharper local mechanism: in a
-minimal finite free resolution the top nonzero term survives after applying
-$\Hom_R(-,R)$. It applies to every finite module of finite projective
-dimension over a Noetherian local ring.
-\end{history}
 Let $R$ be a Noetherian local ring. Let $M$ be a finite $R$-module of
 finite projective dimension. For $n\geq0$, the following are equivalent:
 \begin{enumerate}
@@ -27895,26 +27767,7 @@ $\Ext^d_R(M,R)$ is nonzero.
 \end{lemma}
 
 \begin{proof}
-The result is immediate if $M=0$, so assume that $M$ is nonzero and let
-$d$ be its projective dimension. By Lemma
-\ref{lemma-what-kind-of-resolutions-Noetherian-local} there is a finite
-free resolution
-$$
-0\longrightarrow F_d\longrightarrow F_{d-1}\longrightarrow\cdots
-\longrightarrow F_0\longrightarrow M\longrightarrow0.
-$$
-Using Lemma \ref{lemma-add-trivial-complex}, remove trivial summands until
-every matrix entry of every differential belongs to the maximal ideal
-$\mathfrak m$ of $R$. Minimality of $d$ implies that $F_d$ is nonzero.
-Consequently
-$$
-\Ext^d_R(M,R)=\Coker\left(\Hom_R(F_{d-1},R)\longrightarrow
-\Hom_R(F_d,R)\right)
-$$
-surjects onto the nonzero vector space
-$\Hom_R(F_d,R)/\mathfrak m\Hom_R(F_d,R)$. Thus the top Ext module is
-nonzero, while the displayed resolution gives $\Ext^i_R(M,R)=0$ for
-$i>d$. The two conditions in the statement now follow immediately.
+For $M=0$ the bound and the vanishing both hold. If $M$ is nonzero and has finite projective dimension $d$, apply the lemma on p. 3 of Hochster’s October 5 lecture: a minimal resolution by finite free modules gives $\operatorname{Ext}^d_R(M,R)\ne0$ and vanishing above $d$. At $d=0$, $M$ is a nonzero finite free module, so the dual in degree zero is nonzero. These assertions give both implications for each $n\ge0$.
 \end{proof}
 
 \begin{lemma}
@@ -27922,14 +27775,6 @@ $i>d$. The two conditions in the statement now follow immediately.
 \begin{reference}
 \cite[Chapter III, \S 5, no. 77, Lemma 3, p. 271]{FAC}
 \end{reference}
-\begin{history}
-For a finite graded module over a polynomial ring, the cited lemma calls
-projective dimension the dimension of the module and tests it by vanishing
-of internal graded Ext into the ring. Algebra, Lemma
-\ref{lemma-graded-ext-properties} compares that internal Ext with ordinary
-Ext. The statement below isolates the more general ungraded fact over every
-Noetherian ring, under the necessary finite-projective-dimension hypothesis.
-\end{history}
 Let $R$ be a Noetherian ring and let $M$ be a finite $R$-module of finite
 projective dimension. For $n\geq0$, the following are equivalent:
 \begin{enumerate}
@@ -27941,27 +27786,7 @@ $\Ext^d_R(M,R)$ is nonzero.
 \end{lemma}
 
 \begin{proof}
-The implication (1) $\Rightarrow$ (2) follows from Lemma
-\ref{lemma-projective-dimension-ext}. Suppose $M$ is nonzero and has
-projective dimension $d$. There is a maximal ideal $\mathfrak m$ such that
-$M_{\mathfrak m}$ has projective dimension $d$. For $d=0$, choose any
-maximal ideal in the support of $M$. For $d>0$, choose a resolution of $M$
-by finite free modules and let $K$ be the finite syzygy which tests the bound
-$d-1$ in Lemma \ref{lemma-what-kind-of-resolutions}. If no such maximal
-ideal existed, then $K_{\mathfrak m}$ would be projective for every maximal
-ideal $\mathfrak m$. Lemma \ref{lemma-finite-projective} would make $K$
-finite projective, contradicting the minimality of $d$.
-
-Localizing a finite projective resolution of $M$ of length $d$ gives
-$$
-\Ext^d_R(M,R)_{\mathfrak m}=
-\Ext^d_{R_{\mathfrak m}}(M_{\mathfrak m},R_{\mathfrak m}).
-$$
-The right hand side is nonzero by Lemma
-\ref{lemma-projective-dimension-ext-local-ring}. Hence the global top Ext
-module is nonzero. If (2) holds and the projective dimension were larger
-than $n$, this top nonvanishing would be a contradiction. Thus (2) implies
-(1), and the final assertion has been proved at the same time.
+Assume $M\ne0$ and write $d=\operatorname{pd}_R(M)$. Choose a finite resolution by finitely generated projectives of length $d$, with final term $P$. When $d>0$ the identity on $P$ gives a nonzero element of $\operatorname{Ext}^d_R(M,P)$: if it were a coboundary, $P\to P_{d-1}$ would have a left inverse and the resolution would shorten. This is Kohn, Lemma 2, p. 649. For $d=0$ take $P=M$ and use its nonzero identity. Choose $P'$ with $P\oplus P'=R^m$. The nonzero group just obtained is a summand of $\operatorname{Ext}^d_R(M,R)^m$, so top Ext into $R$ is nonzero. The resolution gives vanishing in higher degrees. For the zero module the asserted equivalence holds directly.
 \end{proof}
 
 \begin{lemma}
@@ -28516,23 +28341,6 @@ dimension has not changed we conclude.
 \cite[Chapter III, \S 5, no. 76, Lemma 2 and proof,
 pp. 270--271]{FAC}
 \end{reference}
-\begin{history}
-The cited source calls projective dimension the dimension of a module. For a
-finite module over the regular local ring of a point of projective space, it
-proves the formula below from the long exact Ext sequence: higher Ext gives
-the upper bound, while a nonzero top Ext module and Nakayama's lemma give the
-lower bound.
-
-The source does not explicitly exclude the zero module, but its proof sets
-$p = \text{pd}(M)$ and chooses a nonzero top Ext module. Thus nonzeroness is
-an implicit source hypothesis which is made explicit in the statement below.
-
-The statement below isolates the same change of projective dimension over an
-arbitrary Noetherian local ring, assuming only that the original module has
-finite projective dimension. The short exact sequence first gives finite
-projective dimension for the quotient, after which the depth drop and the
-Auslander--Buchsbaum formula give the equality directly.
-\end{history}
 Let $(R, \mathfrak m)$ be a Noetherian local ring. Let $M$ be a nonzero
 finite $R$-module of finite projective dimension. If $x\in\mathfrak m$ is a
 nonzerodivisor on $M$, then
@@ -28546,10 +28354,10 @@ Put $d=\text{pd}_R(M)$. The short exact sequence
 $$
 0\longrightarrow M\xrightarrow{x}M\longrightarrow M/xM\longrightarrow0
 $$
-and Lemma \ref{lemma-exact-sequence-projective-dimension} show that $M/xM$
+and Stacks, Tag 065S show that $M/xM$
 has finite projective dimension at most $d+1$. It is nonzero by Nakayama's
-lemma (Lemma \ref{lemma-NAK}). Lemma \ref{lemma-depth-drops-by-one} and
-Proposition \ref{proposition-Auslander-Buchsbaum} now give
+lemma (Stacks, Tag 00DV). Stacks, Tag 090R and
+Stacks, Tag 090V now give
 $$
 \begin{aligned}
 \text{pd}_R(M/xM)
@@ -28557,7 +28365,7 @@ $$
 &=\text{depth}(R)-\text{depth}(M)+1\\
 &=\text{pd}_R(M)+1.
 \end{aligned}
-$$
+$$ There is also a direct proof, avoiding depth. Take a minimal finite free resolution P of M and its chain map x\ensuremath{\cdot}id. Its mapping cone resolves M/xM since multiplication by x on H\ensuremath{_{0}}(P)=M is injective. After tensoring with R/\ensuremath{\mathfrak{m}} the cone has zero differentials: this holds for those in P by minimality and for the other entries because x\ensuremath{\in}\ensuremath{\mathfrak{m}}. The degree d+1 term is P_d\ensuremath{\neq}0, so its residue homology is nonzero in degree d+1. No shorter projective resolution is possible.
 \end{proof}
 
 

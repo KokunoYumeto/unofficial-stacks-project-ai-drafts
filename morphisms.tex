@@ -11420,39 +11420,11 @@ Omitted.
 \begin{reference}
 \cite[Proposition 5.1.6]{EGA1}
 \end{reference}
-Let $f : X \to Y$ be a morphism of schemes and let
-$f_{red} : X_{red} \to Y_{red}$ be the morphism of
-Schemes, Lemma \ref{schemes-lemma-reduction-functorial}.
-Then
-\begin{enumerate}
-\item $f$ is surjective if and only if $f_{red}$ is surjective,
-\item $f$ is universally injective if and only if $f_{red}$ is universally
-injective, and
-\item if $f$ is an immersion, a closed immersion, or an open immersion, then
-the same is true of $f_{red}$.
-\end{enumerate}
+Let $f:X\to Y$ be a morphism of schemes and $f_{\rm red}:X_{\rm red}\to Y_{\rm red}$ its induced morphism on reductions. Surjectivity and universal injectivity (radiciality) are each equivalent for $f$ and $f_{\rm red}$. An immersion, closed immersion, open immersion, morphism which is locally on its source an immersion, or local isomorphism induces a morphism with the same property on reductions.
 \end{lemma}
 
 \begin{proof}
-The reductions have the same underlying spaces as the original schemes, and
-the vertical maps in the defining square induce isomorphisms on residue
-fields. The first assertion follows immediately. The second follows from
-Lemma \ref{lemma-universally-injective}, which characterizes universal
-injectivity by the map on points and the residue field extensions.
-
-Suppose that $f$ is a closed immersion. Reduction does not change the
-underlying topological map. The induced map on stalks for $f_{red}$ is
-obtained from the surjective stalk map for $f$ by dividing source and target
-by their nilradicals, and hence is surjective. The map on structure sheaves
-is therefore surjective by Sheaves, Lemma
-\ref{sheaves-lemma-characterize-epi-mono}. Thus $f_{red}$ is a closed
-immersion by Schemes, Lemma
-\ref{schemes-lemma-characterize-closed-immersions}. If $f$ is an open
-immersion, then its stalk maps are isomorphisms and its image is open; both
-properties remain true after reduction, so $f_{red}$ is an open immersion.
-Finally, factor an immersion as a closed immersion followed by an open
-immersion. Functoriality of reduction and Schemes, Lemma
-\ref{schemes-lemma-composition-immersion} prove the general immersion case.
+Reduction preserves underlying points and all residue fields. Thus surjectivity is unaffected and the point-injectivity/pure-inseparability test for radicial morphisms is unaffected (Stacks 01S4). On affine opens a surjection of rings induces a surjection after quotienting by the respective nilradicals. This proves the closed immersion case locally on the target. Reduction commutes with restriction to an open subscheme, giving the open immersion case. Factoring an immersion into a closed and an open immersion proves its case; source-local immersion and local isomorphism follow by restricting to a witnessing open cover. These are precisely the cases in EGA I, Proposition 5.1.6. The two equivalences also follow from the general theorem on arbitrary morphisms of thickenings, Stacks 09ZV(2),(7).
 \end{proof}
 
 \begin{lemma}
@@ -11460,41 +11432,11 @@ immersion. Functoriality of reduction and Schemes, Lemma
 \begin{reference}
 \cite[Proposition 5.1.7]{EGA1}
 \end{reference}
-Let $X \to S$ and $Y \to S$ be morphisms of schemes. There is a canonical
-isomorphism
-$$
-X_{red} \times_{S_{red}} Y_{red}
-\longrightarrow
-X_{red} \times_S Y_{red}.
-$$
-Via this isomorphism, the canonical morphism
-$$
-X_{red} \times_{S_{red}} Y_{red} \longrightarrow X \times_S Y
-$$
-is a closed immersion and a universal homeomorphism.
+Let $(X_i\to S)_{i\in I}$ be a nonempty set-indexed family of schemes whose fibre product $P=\prod_{S,i}X_i$ exists as a scheme. The products $Q=\prod_{S,i}(X_i)_{\rm red}$ and $\prod_{S_{\rm red},i}(X_i)_{\rm red}$ exist and agree canonically. The map $Q\to P$ is a closed immersion and a universal homeomorphism. In particular $Q_{\rm red}=P_{\rm red}$ canonically. This includes the two-factor product over any base scheme.
 \end{lemma}
 
 \begin{proof}
-The maps from $X_{red}$ and $Y_{red}$ to $S$ factor through $S_{red}$ by
-Schemes, Lemma \ref{schemes-lemma-reduction-functorial}. Since
-$S_{red} \to S$ is a monomorphism, the two fibre products in the statement
-have the same universal property. This gives the canonical isomorphism.
-
-After replacing the source by $X_{red} \times_S Y_{red}$, the morphism to
-$X \times_S Y$ factors as
-$$
-X_{red} \times_S Y_{red} \longrightarrow
-X \times_S Y_{red} \longrightarrow X \times_S Y.
-$$
-Both arrows are base changes of reduction morphisms, and hence are closed
-immersions by Schemes, Lemma
-\ref{schemes-lemma-fibre-product-immersion}. Their composition is a closed
-immersion by Schemes, Lemma \ref{schemes-lemma-composition-immersion}. Both
-arrows are universal homeomorphisms by Lemmas
-\ref{lemma-reduction-universal-homeomorphism} and
-\ref{lemma-base-change-universal-homeomorphism}; their composition is a
-universal homeomorphism by
-Lemma \ref{lemma-composition-universal-homeomorphism}.
+Let $p_i:P\to X_i$ be the projections. In $\mathcal O_P$ take the sum of the image ideals $\mathcal I_i$ of the pulled-back nilradicals. This is quasi-coherent: affine-locally it is a sum of module ideals. Each $\mathcal I_i$ is nil, since its local elements are finite sums of multiples of nilpotent elements. The entire sum is still nil by the same finite-sum argument in each stalk. The closed subscheme $Q$ it defines thus has the underlying space of $P$, and remains a surjective closed immersion after any base change by the same nilpotence argument. A test map to $P$ factors through $Q$ if and only if each projection factors through $(X_i)_{\rm red}$, which proves the product property even for arbitrary $I$. Since $I$ is nonempty, the common structural map of such a family factors through $S_{\rm red}$ by choosing any one factor. Its factorization there is unique because $S_{\rm red}\to S$ is a monomorphism. This proves the second product property. Modulo the nilradical the stalk quotient has unchanged reduction. For two factors, EGA I, Proposition 5.1.7 and Corollary 5.1.8 give the identification, also obtained by two successive base changes of 054M and composition (0CEU, 0CEV).
 \end{proof}
 
 \begin{lemma}
@@ -12875,29 +12817,11 @@ as a local subring of $R(X)$.
 \begin{reference}
 \cite[Chapter II, \S 1, no. 36, p. 230]{FAC}
 \end{reference}
-Let $X$ be an integral scheme and let $U \subset X$ be a nonempty open.
-Using the embeddings above, we have
-$$
-\Gamma(U, \mathcal{O}_X)
-=
-\bigcap_{x \in U} \mathcal{O}_{X, x}
-$$
-as subrings of $R(X)$.
+Let $X$ be an integral scheme with generic point $\eta$, let $U\subset X$ be nonempty open and let $\mathcal F$ be a torsion-free quasi-coherent module. If $E\subset U$ contains a specialization in $U$ of every point of $U$, then $\Gamma(U,\mathcal F)=\bigcap_{x\in E}\mathcal F_x$ in $\mathcal F_\eta$. In particular $\Gamma(U,\mathcal O_X)=\bigcap_{x\in U}\mathcal O_{X,x}$ in the rational function field $R(X)$.
 \end{lemma}
 
 \begin{proof}
-Let $\eta$ be the generic point of $X$. The map
-$\Gamma(U, \mathcal{O}_X) \to \mathcal{O}_{X, \eta} = R(X)$ is injective.
-Indeed, this can be checked on an affine open covering of $U$, where it is
-the injection of a domain into its fraction field. Its image is contained
-in every $\mathcal{O}_{X, x}$ for $x \in U$.
-
-Conversely, let $f \in R(X)$ belong to $\mathcal{O}_{X, x}$ for every
-$x \in U$. For each $x$, choose an open neighbourhood $U_x \subset U$
-and a section $f_x \in \Gamma(U_x, \mathcal{O}_X)$ representing $f$.
-On every nonempty overlap $U_x \cap U_y$, the sections $f_x$ and $f_y$
-have the same image in $R(X)$ and hence are equal by the injectivity just
-proved. Thus the $f_x$ glue to a section over $U$ whose image is $f$.
+On an affine open $\operatorname{Spec}A$ meeting $U$, the module representing $\mathcal F$ is torsion free by Stacks 0AXS. All its localizations inject into its tensor product with the fraction field. Thus every nonempty open section and every stalk inject into $\mathcal F_\eta$ by an affine cover (also 0AXR), and $\mathcal F_x\subset\mathcal F_y$ when $x$ specializes $y$. A generic element belonging to $\mathcal F_x$ for all $x\in E$ therefore belongs to every stalk over $U$. Around each point choose a local section representing the given element; generic injectivity makes these sections agree on their overlaps, so they glue. Serre, FAC II \S{}1 no. 36, gives the structure sheaf case for irreducible varieties, and EGA I, (8.2.1.1), gives it for general integral schemes. The proof works without finiteness on the module or separatedness on the scheme.
 \end{proof}
 
 \begin{lemma}

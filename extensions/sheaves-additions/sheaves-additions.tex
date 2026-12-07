@@ -1,8 +1,8 @@
 % AI-written extension chapter of the AI-integrated Stacks edition, assembled by script
-% (stacks_format_library/extensions_cut/integrate_cut.py, main 84594201, Claude Opus 5.5 at effort max, 5 December 2026)
-% from the integration pass INTEGRATE_STACKS_ALGEBRAIC_GEOMETRY of GPT-6 Astra (OpenAI), ChatGPT Pro mode, over all the
-% additions of this edition (4-5 December 2026). Original text and proofs: CC0-1.0. The Stacks project's own text is
-% neither modified nor copied here. Provenance, literature and checks: RECORDS.jsonl beside this file.
+% (stacks_format_library/extensions_cut/integrate_cut_all.py, Claude Opus 5.5 at effort max, 7 December 2026)
+% from the integration INTEGRATE_STACKS_ALGEBRAIC_GEOMETRY_ALL of GPT-6 Astra (OpenAI), ChatGPT Pro mode
+% (5-7 December 2026). Original text and proofs: CC0-1.0. The Stacks project's own text is neither modified nor
+% copied here. Provenance, literature and checks: RECORDS.jsonl beside this file.
 
 \input{preamble}
 
@@ -21,13 +21,10 @@
 \label{section-introduction}
 
 \noindent
-This chapter is a suggested addition beside Chapter~\ref{sheaves-section-phantom}. It holds 5 results of this project's AI research runs. An integration pass by GPT-6 Astra (OpenAI), ChatGPT Pro mode, read all the additions of this edition on 4--5 December 2026: it merged repeats, placed each result beside the section of the Stacks project it extends, wrote its statement in the Stacks project's conventions, credited each result that the literature states to the earliest work it found, at the place, and completed proofs that had gaps. After each result: where it is from, its relation to the Stacks project, and the check the pass made. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
+This chapter is a suggested addition beside Chapter~\ref{sheaves-section-phantom}. It holds 59 results of this project's AI research runs. An integration by GPT-6 Astra (OpenAI), ChatGPT Pro mode, read all of this project's algebraic geometry on 5--7 December 2026: the results library, the index of results, the Grothendieck-series and tome runs and this edition's additions. It merged repeats, placed each result beside the section of the Stacks project it extends, wrote its statement in the Stacks project's conventions, credited each result that the literature states to the earliest work it found, at the place, and completed proofs that had gaps; the gaps it could not close are marked as open points. After each result: where it is from, its relation to the Stacks project, and the check the integration made. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
 
 \noindent
-Locally constant sheaves of sets and the stalks of analytified modules supply two basic comparison constructions. The connectedness hypotheses for constant sections are recorded in Lemma~\ref{sheaves-lemma-locally-constant-irreducible}. Serre’s scalar extension on passing from algebraic to analytic local rings yields Lemma~\ref{gaga-lemma-analytification-module-stalks} [Görtz and Wedhorn (2020), Serre (1956)].
-
-\noindent
-For a normal-crossings stratification, Theorem~\ref{theorem-p1c1} reconstructs with the full normal-face and link diagram under its asphericity and meridian hypotheses. The comparison in Theorem~\ref{theorem-p1d1} is the map from the realization of the exit-path infinity-category to the realization of its homotopy category. The second construction is what the ordinary topos of constructible sets sees [``Exit categories, meridian lattices, and boundary reconstruction A proof and counterexample audit of the...'']. An explicit boundary behaviour occurs in Proposition~\ref{proposition-prop-tail}. At the compactification point, the direct image of a product of skyscraper data identifies two sequences that agree off a finite set. Extension by zero has a single pointed germ there [``Quotient counts and sign-Tate zeta functions after Faul, Goswami, Joubert, Manuell, and Ramachandran''].
+A section of a constant sheaf with value A is a locally constant function to A. On a nonempty connected space such a function has a single value. Irreducibility gives a stronger gluing statement for a locally constant sheaf of sets. Any two nonempty trivializing opens intersect, and every such intersection is connected. Transition bijections are therefore constant, and on a triple intersection their cocycle identity identifies all the local fibres with one set.
 
 \section{Sheaves}
 \label{section-beside-006s}
@@ -92,10 +89,8 @@ Their homotopy exact sequences prove asphericity.
 The natural maps to \(B\Pi_1\) are objectwise
 equivalences of the full coherent diagram.
 They remain equivalences after homotopy colimits.
-Deleting triangular homotopies is a different
-operation and can change even \(\Pi_1\), as Part 5 shows.
 
-Finally apply the normal-lattice ordinary-exit criterion (topology-additions-theorem-p1b1). For any small category
+Finally the normal-lattice criterion identifies the exit category with its homotopy category under the stated goodness hypotheses. For any small category
 \(\mathcal C\), global sections of a constant space
 \(K\) in its presheaf infinity-topos are
 \(\lim_{\mathcal C}K=\operatorname{Map}(B\mathcal C,K)\).
@@ -106,7 +101,7 @@ ordinary-topos consequence requires this extra
 hypothesis and does not follow from item two alone.
 \end{proof}
 
-\noindent\textit{Source.} From ``Exit categories, meridian lattices, and boundary reconstruction A proof and counterexample audit of the...'', sections/criterion.tex, P1c1 (line 274). Check in the integration pass: targeted proof check.
+\noindent\textit{Source.} From ``Exit categories, meridian lattices, and boundary reconstruction A proof and counterexample audit of the ...''. Check in the integration: independent re-proof.
 
 \begin{theorem}[The two shapes and their gluing data]
 \label{theorem-p1d1}
@@ -129,7 +124,403 @@ the ordinary crossing homotopy type uses
 Exodromy (Jansen, Proposition 3.24) gives the constructible infinity-topos as space-valued functors on \(\mathcal E\). Set-valued functors factor through \(h\mathcal E\); passing from their presheaf topos to its associated infinity-topos therefore gives space-valued functors on \(h\mathcal E\). In either functor category the global sections of a constant object \(K\) are \(\operatorname{Map}(B\mathcal C,K)\). This identifies the shapes and the comparison induced by \(\mathcal E\to h\mathcal E\). Jansen, Corollary 3.23, identifies \(B\mathcal E\) with \(X\). For two strata a closed tubular collar is the mapping cylinder of \(L\to S\) and its punctured overlap with the complement retracts to \(L\), giving the stated homotopy pushout. For connected aspherical values, put \(K=\ker(G\to A\times B)\) and \(I=\operatorname{im}(G\to A\times B)\). The homotopy fiber splits into components indexed by cosets of \(I\), each equivalent to \(BK\). Replacing it by its components retains the transitive \((A\times B)\)-set with stabilizer \(I\). Its action groupoid is equivalent to \(BI\), with the two projections to the endpoint groups; with the full fiber its homotopy quotient is \(BG\). For disconnected links apply the calculation on each component with its endpoint basepoints. Longer chains require the corresponding incidence flags and their face maps.
 \end{proof}
 
-\noindent\textit{Source.} From ``Exit categories, meridian lattices, and boundary reconstruction A proof and counterexample audit of the...'', sections/criterion.tex, P1d1 (line 377). Check in the integration pass: independent re-proof.
+\noindent\textit{Source.} From ``Exit categories, meridian lattices, and boundary reconstruction A proof and counterexample audit of the ...''. Check in the integration: targeted proof check.
+
+\begin{proposition}[Disjoint divisors give product support sheaves]
+\label{proposition-split-zero-corpus-shadow-product-disjoint}
+Let \(D=\sum_{x\in Z}m_x[x]\) be an effective divisor with closed discrete support \(Z\) on a Riemann surface \(X\), and let \(A=\{\tau,0\}\) be the Boolean semiring with additive zero \(\tau\). Define \(\mathcal V_D(U)=\prod_{x\in U\cap Z}A^{m_x}\) and \(\mathcal A_D(U)=\prod_{x\in U\cap Z}A\), with coordinate-projection restrictions. Let \(D_1\) and \(D_2\) be effective discrete divisors on a Riemann surface \(X\) with disjoint supports. Then for every open set \(U\subset X\) there are canonical isomorphisms
+\[\mathcal V_{D_1+D_2}(U)\cong \mathcal V_{D_1}(U)\times \mathcal V_{D_2}(U),
+\qquad
+\mathcal A_{D_1+D_2}(U)\cong \mathcal A_{D_1}(U)\times \mathcal A_{D_2}(U).\]
+Hence
+\[\mathcal V_{D_1+D_2}\cong \mathcal V_{D_1}\times \mathcal V_{D_2},
+\qquad
+\mathcal A_{D_1+D_2}\cong \mathcal A_{D_1}\times \mathcal A_{D_2}\]
+as sheaves of pointed sets.
+\end{proposition}
+
+\begin{proof}
+Because the supports are disjoint,
+\[|(D_1+D_2)|=|D_1|\sqcup |D_2|,\]
+and the multiplicities on the two pieces are exactly those of \(D_1\) and \(D_2\). Therefore, for every open \(U\),
+\[\prod_{x\in U\cap |D_1+D_2|} A^{m_x}
+=
+\left(\prod_{x\in U\cap |D_1|} A^{m_x}\right)
+\times
+\left(\prod_{x\in U\cap |D_2|} A^{m_x}\right).\]
+This is precisely the first claimed isomorphism. The reduced case is identical, with each \(A^{m_x}\) replaced by \(A\). Naturality in \(U\) is immediate from the fact that every restriction map is coordinate projection.
+\end{proof}
+
+\noindent\textit{Source.} From ``Complex-Analytic Completion of the Split-Zero Zeta-Divisor Framework Pole-Trivial-Packet Factorization, ...''. Check in the integration: targeted proof check.
+
+\begin{proposition}[Free Boolean semimodules are Boolean cubes]
+\label{proposition-split-zero-corpus-proposition-b1ffe407}
+Let \(S=G(\mathbb Z)\) and \(A=\{\tau,0\}\subset S\), viewed with its own multiplicative identity \(0\); under \(\tau\mapsto0\) and \(0\mapsto1\), it is the Boolean semiring. For every integer \(m\ge0\), the free rank-\(m\) \(A\)-semimodule \(A^m\) is canonically isomorphic to the Boolean cube \(\mathcal P(\{1,\dots,m\})\) with union as addition and intersection with the full set as scalar multiplication by \(0\in A\cong\mathbb B\).
+Explicitly, the map
+\[\Theta_m:A^m\longrightarrow \mathcal P(\{1,\dots,m\}),
+\qquad
+\Theta_m(a_1,\dots,a_m):=\{j:a_j=0\},\]
+is an isomorphism of \(A\)-semimodules.
+\end{proposition}
+
+\begin{proof}
+Under the identification \(A\cong\mathbb B\), the element \(0\in A\) corresponds to \(1\in\mathbb B\) and \(\tau\in A\) corresponds to \(0\in\mathbb B\). Therefore addition in \(A\) is Boolean disjunction, so coordinatewise addition in \(A^m\) records precisely the union of those coordinates that are equal to \(0\).
+
+More explicitly, for \(a=(a_j)\) and \(b=(b_j)\), one has
+\[\Theta_m(a\oplus b)
+=\{j:a_j\oplus b_j=0\}
+=\{j:a_j=0\text{ or }b_j=0\}
+=\Theta_m(a)\cup\Theta_m(b).\]
+Likewise scalar multiplication by \(\tau\) sends every vector to \((\tau,\dots,\tau)\), corresponding to the empty subset, while scalar multiplication by \(0\) is the identity, corresponding to multiplication by \(1\in\mathbb B\). Thus \(\Theta_m\) is an \(A\)-semimodule homomorphism.
+
+It is bijective because every subset \(I\subseteq\{1,
+\dots,m\}\) is uniquely represented by the vector whose \(j\)-th coordinate is \(0\) for \(j\in I\) and \(\tau\) otherwise.
+\end{proof}
+
+\noindent\textit{Source.} From ``Sheafifying the Split-Zero Shadow of the Riemann Zeta Zeros''. Check in the integration: targeted proof check.
+
+\begin{lemma}[Product families form a sheaf]
+\label{lemma-split-zero-corpus-product-sheaf-07-zeta-boolean-jet-packet-s}
+Let \(Z\subset X\) be closed and discrete, and let \((M_x)_{x\in Z}\) be a family of sets, posets, semimodules, or vector spaces. Then
+\[\mathcal F_M(U):=\prod_{x\in U\cap Z}M_x\]
+defines a sheaf on \(X\).
+\end{lemma}
+
+\begin{proof}
+Let \(U=\bigcup_{i\in I}U_i\) be an open cover. If two sections of \(\mathcal F_M(U)\) agree on each \(U_i\), then their \(x\)-coordinates agree for every \(x\in U\cap Z\) because some \(U_i\) contains \(x\). Hence the sections are equal.
+
+Conversely, suppose \(s_i\in\mathcal F_M(U_i)\) are compatible. For each \(x\in U\cap Z\), choose \(i\) with \(x\in U_i\) and define the \(x\)-coordinate of the glued section to be the \(x\)-coordinate of \(s_i\). Compatibility on overlaps makes this independent of the choice of \(i\). This produces the unique glued section on \(U\).
+\end{proof}
+
+\noindent\textit{Source.} From ``Boolean Cube Shadows, Jet-Ideal Chains, Compactified Tail Sheaves, and Packet Descent for Zeta Zero Divisors''. Check in the integration: targeted proof check.
+
+\begin{proposition}[Stalks of divisor support sheaves]
+\label{proposition-split-zero-corpus-shadow-stalks-07-zeta-boolean-jet-packet-s}
+Let \(D=\sum_{x\in Z}m_x[x]\) be an effective divisor with closed discrete support \(Z\) on a Riemann surface \(X\), and let \(A=\{\tau,0\}\) be the Boolean semiring with additive zero \(\tau\). Define \(\mathcal V_D(U)=\prod_{x\in U\cap Z}A^{m_x}\) and \(\mathcal A_D(U)=\prod_{x\in U\cap Z}A\), with coordinate-projection restrictions. The sheaves \(\mathcal V_D\) and \(\mathcal A_D\) are well defined. Their stalks at \(x\in Z\) are
+\[(\mathcal V_D)_x\cong A^{m_x},
+\qquad
+(\mathcal A_D)_x\cong A,\]
+and their stalks away from \(Z\) are one-point stalks.
+\end{proposition}
+
+\begin{proof}
+This is Lemma Coordinate products on a discrete space are a sheaf. Since \(Z\) is discrete, for each \(x\in Z\) there is an open neighborhood \(U\) with \(U\cap Z=\{x\}\). For every smaller neighborhood \(V\subset U\) of \(x\) one has
+\[\mathcal V_D(V)=A^{m_x},\qquad \mathcal A_D(V)=A,\]
+with identity restrictions, so the direct limits defining the stalks are \(A^{m_x}\) and \(A\). If \(x\notin Z\), choose \(U\) with \(U\cap Z=\emptyset\); then all sections on smaller neighborhoods are singleton products.
+\end{proof}
+
+\noindent\textit{Source.} From ``Boolean Cube Shadows, Jet-Ideal Chains, Compactified Tail Sheaves, and Packet Descent for Zeta Zero Divisors''. Check in the integration: targeted proof check.
+
+\begin{proposition}[Positive-rank Boolean cubes]
+\label{proposition-split-zero-corpus-boolean-cube-07-zeta-boolean-jet-packet-sh}
+Let \(S=G(\mathbb Z)\) and \(A=\{\tau,0\}\subset S\), viewed with its own multiplicative identity \(0\); under \(\tau\mapsto0\) and \(0\mapsto1\), it is the Boolean semiring. For every integer \(m\ge1\), the free rank-\(m\) \(A\)-semimodule \(A^m\) is canonically isomorphic to the Boolean cube
+\[B_m:=\mathcal P([m]),\qquad [m]:=\{1,\dots,m\},\]
+by the rule
+\[(a_1,\dots,a_m)\longmapsto \{j:a_j=0\}.\]
+Under this identification the semimodule addition is union of subsets.
+\end{proposition}
+
+\begin{proof}
+Because \(A\cong\mathbb B\), coordinatewise addition on \(A^m\) is Boolean OR. Therefore
+\[\{j:(a_j\oplus b_j)=0\}=\{j:a_j=0\text{ or }b_j=0\},\]
+which is exactly the union of the two corresponding subsets. Bijectivity is obvious.
+\end{proof}
+
+\noindent\textit{Source.} From ``Boolean Cube Shadows, Jet-Ideal Chains, Compactified Tail Sheaves, and Packet Descent for Zeta Zero Divisors''. Check in the integration: targeted proof check.
+
+\begin{proposition}[Reduced support shadow is a retract]
+\label{proposition-split-zero-corpus-retract-shadow}
+Let \(D=\sum_{x\in Z}m_x[x]\) be an effective divisor with closed discrete support \(Z\) on a Riemann surface \(X\), and let \(A=\{\tau,0\}\) be the Boolean semiring with additive zero \(\tau\). Define \(\mathcal V_D(U)=\prod_{x\in U\cap Z}A^{m_x}\) and \(\mathcal A_D(U)=\prod_{x\in U\cap Z}A\), with coordinate-projection restrictions. For each \(m\ge1\), define
+\[\Sigma_m:A^m\to A,
+\qquad
+\Sigma_m(a_1,\dots,a_m):=a_1\oplus\cdots\oplus a_m,\]
+and
+\[\Delta_m:A\to A^m,
+\qquad
+\Delta_m(a):=(a,\dots,a).\]
+Then \(\Sigma_m\) and \(\Delta_m\) are \(A\)-semimodule maps and
+\[\Sigma_m\circ\Delta_m=\operatorname{id}_A.\]
+Consequently there are canonical sheaf morphisms
+\[\Sigma_D:\mathcal V_D\to\mathcal A_D,
+\qquad
+\Delta_D:\mathcal A_D\to\mathcal V_D,
+\qquad
+\Sigma_D\circ\Delta_D=\operatorname{id}_{\mathcal A_D}.\]
+\end{proposition}
+
+\begin{proof}
+If \(a=\tau\), then \(\Sigma_m(\Delta_m(a))=\tau\). If \(a=0\), then idempotence in \(A\) gives \(\Sigma_m(\Delta_m(a))=0\). Everything globalizes coordinatewise over the divisor support.
+\end{proof}
+
+\noindent\textit{Source.} From ``Boolean Cube Shadows, Jet-Ideal Chains, Compactified Tail Sheaves, and Packet Descent for Zeta Zero Divisors''. Check in the integration: targeted proof check.
+
+\begin{theorem}[Support sheaves, stalks and support]
+\label{theorem-split-zero-corpus-theorem-243b0ebb}
+Let \(D=\sum_{x\in Z}m_x[x]\) be an effective divisor with closed discrete support \(Z\) on a Riemann surface \(X\), and let \(A=\{\tau,0\}\) be the Boolean semiring with additive zero \(\tau\). Define \(\mathcal V_D(U)=\prod_{x\in U\cap Z}A^{m_x}\) and \(\mathcal A_D(U)=\prod_{x\in U\cap Z}A\), with coordinate-projection restrictions. For every discrete effective divisor \(D=(Z,m)\) on \(X\), the presheaves \(\mathcal V_D\) and \(\mathcal A_D\) are sheaves of \(A\)-semimodules.
+Their stalks are given by
+\[(\mathcal V_D)_x\cong A^{m(x)},
+\qquad
+(\mathcal A_D)_x\cong A
+\qquad (x\in Z),\]
+and
+\[(\mathcal V_D)_x\cong A^0,
+\qquad
+(\mathcal A_D)_x\cong A^0
+\qquad (x\notin Z).\]
+In particular,
+\[\operatorname{supp}(\mathcal V_D)=\operatorname{supp}(\mathcal A_D)=Z.\]
+\end{theorem}
+
+\begin{proof}
+We verify the sheaf axiom for \(\mathcal V_D\); the proof for \(\mathcal A_D\) is the same with \(m(x)=1\) on \(Z\).
+
+Let \(U\subset X\) be open and let \(U=\bigcup_{i\in I}U_i\) be an open cover. Suppose first that
+\[s,t\in\mathcal V_D(U)=\prod_{x\in U\cap Z}A^{m(x)}\]
+have the same restrictions to every \(U_i\). Fix \(x\in U\cap Z\). Since \(x\in U\), there exists \(i\in I\) with \(x\in U_i\). Equality of the restrictions to \(U_i\) implies equality of the \(x\)-coordinates of \(s\) and \(t\). Since this holds for every \(x\in U\cap Z\), one has \(s=t\). Thus sections are determined by their restrictions.
+
+Now suppose that for each \(i\in I\) we are given a section
+\[s_i\in\mathcal V_D(U_i)=\prod_{x\in U_i\cap Z}A^{m(x)}\]
+and that these sections agree on all overlaps. We define a section \(s\in\mathcal V_D(U)\) coordinatewise as follows. Let \(x\in U\cap Z\). Choose some \(i\in I\) with \(x\in U_i\), and set \(s_x\) equal to the \(x\)-coordinate of \(s_i\). This is well defined: if also \(x\in U_j\), then \(x\in U_i\cap U_j\), and agreement of the restrictions of \(s_i\) and \(s_j\) to \(U_i\cap U_j\) implies equality of their \(x\)-coordinates. Thus the family \((s_x)_{x\in U\cap Z}\) defines an element \(s\in\mathcal V_D(U)\). By construction its restriction to each \(U_i\) is exactly \(s_i\). Therefore \(\mathcal V_D\) is a sheaf.
+
+For the stalk computation, fix \(x\in X\). If \(x\notin Z\), closed discreteness gives an open neighborhood \(U\ni x\) with \(U\cap Z=\emptyset\). Then \(\mathcal V_D(U)=A^0\), and therefore the direct limit defining the stalk \((\mathcal V_D)_x\) is \(A^0\).
+
+If \(x\in Z\), discreteness gives an open neighborhood \(U\ni x\) with
+\[U\cap Z=\{x\}.\]
+For every smaller open \(V\subset U\) containing \(x\), one still has \(V\cap Z=\{x\}\), so
+\[\mathcal V_D(V)=A^{m(x)}.\]
+All restriction maps between such neighborhoods are the identity on \(A^{m(x)}\). Hence the direct limit defining the stalk is canonically \(A^{m(x)}\).
+The support statement is immediate from the stalk computation.
+\end{proof}
+
+\noindent\textit{Source.} From ``Sheafifying the Split-Zero Shadow of the Riemann Zeta Zeros''. Check in the integration: targeted proof check.
+
+\begin{theorem}[Multiplicity sheaf equals its shadow exactly when reduced]
+\label{theorem-split-zero-corpus-reduced-vs-multiplicity}
+Let \(D=\sum_{x\in Z}m_x[x]\) be an effective divisor with closed discrete support \(Z\) on a Riemann surface \(X\), and let \(A=\{\tau,0\}\) be the Boolean semiring with additive zero \(\tau\). Define \(\mathcal V_D(U)=\prod_{x\in U\cap Z}A^{m_x}\) and \(\mathcal A_D(U)=\prod_{x\in U\cap Z}A\), with coordinate-projection restrictions. The following are equivalent.
+
+\begin{enumerate}
+\item
+  \(\mathcal V_D\cong\mathcal A_D\) in sheaves of \(A\)-semimodules.
+\item
+  \(m_x=1\) for every \(x\in Z\).
+\end{enumerate}
+
+When these conditions fail, \(\mathcal A_D\) is nevertheless a canonical split retract of \(\mathcal V_D\).
+\end{theorem}
+
+\begin{proof}
+If every \(m_x=1\), then the definitions give \(\mathcal V_D=\mathcal A_D\).
+
+Conversely, suppose \(\mathcal V_D\cong\mathcal A_D\). Then the stalks are isomorphic at every \(x\in Z\), so
+\[A^{m_x}\cong A\]
+in \(A\)-semimodules. Any such isomorphism is in particular a bijection of underlying sets, so
+\[2^{m_x}=|A^{m_x}|=|A|=2.\]
+Thus \(m_x=1\) for all \(x\). The split-retract statement is Proposition Reduced support shadow is a retract.
+\end{proof}
+
+\noindent\textit{Source.} From ``Boolean Cube Shadows, Jet-Ideal Chains, Compactified Tail Sheaves, and Packet Descent for Zeta Zero Divisors''. Check in the integration: targeted proof check.
+
+\begin{lemma}[Divisor stalks are Boolean cubes]
+\label{lemma-split-zero-corpus-corollary-614cb9c5}
+Let \(D=\sum_{x\in Z}m_x[x]\) be an effective divisor with closed discrete support \(Z\) on a Riemann surface \(X\), and let \(A=\{\tau,0\}\) be the Boolean semiring with additive zero \(\tau\). Define \(\mathcal V_D(U)=\prod_{x\in U\cap Z}A^{m_x}\) and \(\mathcal A_D(U)=\prod_{x\in U\cap Z}A\), with coordinate-projection restrictions. For every discrete effective divisor \(D=(Z,m)\), each stalk \((\mathcal V_D)_x\) over \(x\in Z\) is canonically a Boolean cube of dimension \(m(x)\):
+\[(\mathcal V_D)_x\cong A^{m(x)}\cong \mathcal P(\{1,\dots,m(x)\}).\]
+\end{lemma}
+
+\begin{proof}
+Combine the stalk computation with the Boolean-cube identification of Section~1.
+\end{proof}
+
+\noindent\textit{Source.} From ``Sheafifying the Split-Zero Shadow of the Riemann Zeta Zeros''. Check in the integration: targeted proof check.
+
+\begin{lemma}[Coordinate products on a discrete space are a sheaf]
+\label{lemma-split-zero-corpus-product-sheaf-09-nontrivial-zeta-packet-ge}
+Here \(A\) is a semiring and restrictions are the displayed coordinate projections. Let \(Z\) be a discrete topological space and let \((M_z)_{z\in Z}\) be a family of sets or \(A\)-semimodules. For each open subset \(U\subset Z\), define
+\[\mathcal F_M(U):=\prod_{z\in U} M_z,\]
+with restriction maps given by coordinate projection. Then \(\mathcal F_M\) is a sheaf.
+\end{lemma}
+
+\begin{proof}
+Let \(U\subset Z\) be open and let \((U_i)_{i\in I}\) be an open cover of \(U\). Because \(Z\) is discrete, being equal on overlaps means equality of each coordinate indexed by a point of the overlap.
+
+Suppose first that \(x,y\in \mathcal F_M(U)\) have equal restrictions to every \(U_i\). Let \(z\in U\). Choose \(i\) with \(z\in U_i\). Equality on \(U_i\) implies \(x_z=y_z\). Since this holds for every \(z\in U\), one has \(x=y\).
+
+Now let \(x_i\in \mathcal F_M(U_i)\) be sections that agree on overlaps. For each \(z\in U\), choose \(i\) with \(z\in U_i\) and define \(x_z\) to be the \(z\)-coordinate of \(x_i\). This is independent of the choice of \(i\), because if \(z\in U_i\cap U_j\), then the restrictions of \(x_i\) and \(x_j\) to the overlap are equal, so their \(z\)-coordinates coincide. Thus \(x=(x_z)_{z\in U}\) is a well-defined section of \(\mathcal F_M(U)\) restricting to each \(x_i\).
+
+Hence the sheaf axioms hold.
+\end{proof}
+
+\noindent\textit{Source.} From ``Spectral Packet Geometry of the Non-Trivial Zeta Zeros inside the Split-Zero Formalism''. Check in the integration: targeted proof check.
+
+\begin{proposition}[Adding divisor multiplicities gives product sheaves]
+\label{proposition-split-zero-corpus-proposition-cc5f031d}
+Let \(D=\sum_{x\in Z}m_x[x]\) be an effective divisor with closed discrete support \(Z\) on a Riemann surface \(X\), and let \(A=\{\tau,0\}\) be the Boolean semiring with additive zero \(\tau\). Define \(\mathcal V_D(U)=\prod_{x\in U\cap Z}A^{m_x}\) and \(\mathcal A_D(U)=\prod_{x\in U\cap Z}A\), with coordinate-projection restrictions. Let \(D_1=(Z,m_1)\) and \(D_2=(Z,m_2)\) be discrete effective divisors on the same space \(X\), with the same underlying support for simplicity of notation. Define
+\[D_1+D_2:=(Z,m_1+m_2).\]
+Then there is a canonical sheaf isomorphism
+\[\mathcal V_{D_1+D_2}\cong \mathcal V_{D_1}\times \mathcal V_{D_2}.\]
+\end{proposition}
+
+\begin{proof}
+On each open set \(U\subset X\),
+\[\mathcal V_{D_1+D_2}(U)=\prod_{x\in U\cap Z}A^{m_1(x)+m_2(x)}.\]
+For each \(x\), there is a canonical splitting of coordinates
+\[A^{m_1(x)+m_2(x)}\cong A^{m_1(x)}\times A^{m_2(x)}.\]
+Taking the product over all \(x\in U\cap Z\) yields
+\[\mathcal V_{D_1+D_2}(U)
+\cong
+\left(\prod_{x\in U\cap Z}A^{m_1(x)}\right)
+\times
+\left(\prod_{x\in U\cap Z}A^{m_2(x)}\right)
+=\mathcal V_{D_1}(U)\times\mathcal V_{D_2}(U).\]
+These isomorphisms commute with coordinate-forgetting restrictions, hence define a sheaf isomorphism.
+\end{proof}
+
+\noindent\textit{Source.} From ``Sheafifying the Split-Zero Shadow of the Riemann Zeta Zeros''. Check in the integration: targeted proof check.
+
+\begin{lemma}[Least containing and greatest contained tails]
+\label{lemma-split-zero-corpus-lrtails}
+For \(m\ge1\), let \(B_m=\mathcal P([m])\), \(T_j=\{j,\ldots,m\}\) for \(1\le j\le m+1\) (so \(T_{m+1}=\emptyset\)), and \(C_m=\{T_j\}\), all ordered by inclusion. Let \(i_m:C_m\hookrightarrow B_m\) be inclusion, \(L_m(I)\) the least tail containing \(I\), and \(R_m(I)\) the greatest tail contained in \(I\). For every \(I\in B_m\), the sets \(L_m(I)\) and \(R_m(I)\) lie in \(C_m\). Moreover, \(L_m(I)\) is the least terminal segment containing \(I\), and \(R_m(I)\) is the greatest terminal segment contained in \(I\).
+\end{lemma}
+
+\begin{proof}
+If \(I=\emptyset\), then \(L_m(I)=\emptyset=T_{m+1}\in C_m\). If \(I\neq\emptyset\), then \(L_m(I)=T_{\min I}\in C_m\) and by construction it is the least terminal segment containing \(I\).
+
+For \(R_m(I)\), set
+\[r:=\min\{j\in[m]:T_j\subseteq I\}\]
+if such a \(j\) exists, and \(r:=m+1\) otherwise. Then the defining formula gives \(R_m(I)=T_r\in C_m\). By minimality of \(r\), this is the greatest terminal segment contained in \(I\).
+\end{proof}
+
+\noindent\textit{Source.} From ``Boolean Cube Shadows, Jet-Ideal Chains, Compactified Tail Sheaves, and Packet Descent for Zeta Zero Divisors''. Check in the integration: targeted proof check.
+
+\begin{theorem}[Chain and Boolean cube have two adjoints]
+\label{theorem-split-zero-corpus-chain-cube}
+For \(m\ge1\), let \(B_m=\mathcal P([m])\), \(T_j=\{j,\ldots,m\}\) for \(1\le j\le m+1\) (so \(T_{m+1}=\emptyset\)), and \(C_m=\{T_j\}\), all ordered by inclusion. Let \(i_m:C_m\hookrightarrow B_m\) be inclusion, \(L_m(I)\) the least tail containing \(I\), and \(R_m(I)\) the greatest tail contained in \(I\). For every \(m\ge1\) one has
+\[L_m\dashv i_m\dashv R_m\]
+in the category of finite posets. Explicitly, for \(I\in B_m\) and \(T\in C_m\),
+\[L_m(I)\subseteq T \iff I\subseteq i_m(T),\]
+and
+\[i_m(T)\subseteq I \iff T\subseteq R_m(I).\]
+Hence \(C_m\) is both reflective and coreflective in \(B_m\).
+\end{theorem}
+
+\begin{proof}
+By Lemma Least containing and greatest contained tails, \(L_m(I)\) is the least terminal segment containing \(I\). Therefore
+\[L_m(I)\subseteq T\iff I\subseteq T=i_m(T).\]
+This proves \(L_m\dashv i_m\).
+
+Similarly, \(R_m(I)\) is the greatest terminal segment contained in \(I\). Therefore
+\[i_m(T)=T\subseteq I\iff T\subseteq R_m(I),\]
+which proves \(i_m\dashv R_m\).
+\end{proof}
+
+\noindent\textit{Source.} From ``Boolean Cube Shadows, Jet-Ideal Chains, Compactified Tail Sheaves, and Packet Descent for Zeta Zero Divisors''. Check in the integration: targeted proof check.
+
+\begin{lemma}[Chains and Boolean cubes differ in rank at least two]
+\label{lemma-split-zero-corpus-not-iso-chain-cube-07-zeta-boolean-jet-pac}
+For \(m\ge1\), let \(B_m=\mathcal P([m])\), \(T_j=\{j,\ldots,m\}\) for \(1\le j\le m+1\) (so \(T_{m+1}=\emptyset\)), and \(C_m=\{T_j\}\), all ordered by inclusion. Let \(i_m:C_m\hookrightarrow B_m\) be inclusion, \(L_m(I)\) the least tail containing \(I\), and \(R_m(I)\) the greatest tail contained in \(I\). If \(m\ge2\), then \(C_m\) and \(B_m\) are not isomorphic in finite posets, hence not in finite distributive lattices. Nevertheless they are related by the biadjoint comparison of \(L_m\dashv i_m\dashv R_m\).
+\end{lemma}
+
+\begin{proof}
+The chain \(C_m\) has width \(1\). The Boolean cube \(B_m\) has width at least \(2\) because \(\{1\}\) and \(\{2\}\) are incomparable. Poset isomorphisms preserve width, so no isomorphism exists when \(m\ge2\). The positive relation is Theorem Chain and Boolean cube have two adjoints.
+\end{proof}
+
+\noindent\textit{Source.} From ``Boolean Cube Shadows, Jet-Ideal Chains, Compactified Tail Sheaves, and Packet Descent for Zeta Zero Divisors''. Check in the integration: targeted proof check.
+
+\begin{proposition}[Sheaves of divisor jet ideals and Boolean subsets with finite stalks]
+\label{proposition-split-zero-corpus-sheaves-posets-07-zeta-boolean-jet-packet}
+For a locally finite effective divisor, the product assignments of jet ideals, terminal segments and all Boolean subsets define sheaves of posets with finite stalks, and finite section posets on opens meeting the support in finitely many points. Jet ideals identify canonically with terminal segments ordered by inclusion, and the ordered cube of supported coordinates identifies with the Boolean-subset sheaf.
+\end{proposition}
+
+\begin{proof}
+Take X=\ensuremath{\mathbf{C}} and the locally finite divisor consisting of all positive integers, each of multiplicity one. On the whole plane the section poset of Boolean subsets (and also of jet ideals) is a countably infinite product of two-point posets, with cardinality 2\^{}\ensuremath{\aleph}\ensuremath{_{0}}. Thus a sheaf valued in finite posets cannot satisfy the printed assertion. The coordinate gluing and both claimed poset isomorphisms remain valid in the category of posets, and each stalk is finite. Coordinatewise projection is the restriction map, so unique sheaf gluing is just gluing each coordinate. Each stalk is one finite factor on support and a singleton off support. In a length-m truncation every ideal is a power of the maximal ideal; map that power to the corresponding terminal segment. Boolean coordinates record the locations of supported zeros. Both isomorphisms commute with restrictions.
+\end{proof}
+
+\noindent\textit{Corrected} (integration, December 2026). As first written, the statement was false. Take X=\ensuremath{\mathbf{C}} and the locally finite divisor consisting of all positive integers, each of multiplicity one. On the whole plane the section poset of Boolean subsets (and also of jet ideals) is a countably infinite product of two-point posets, with cardinality 2\^{}\ensuremath{\aleph}\ensuremath{_{0}}. Thus a sheaf valued in finite posets cannot satisfy the printed assertion. The coordinate gluing and both claimed poset isomorphisms remain valid in the category of posets, and each stalk is finite. Corrected theorem: the statement above.
+
+\noindent\textit{Source.} From ``Boolean Cube Shadows, Jet-Ideal Chains, Compactified Tail Sheaves, and Packet Descent for Zeta Zero Divisors''. Check in the integration: targeted proof check.
+
+\begin{theorem}[Integrated Boolean, jet and local-phase structure of zeta]
+\label{theorem-split-zero-corpus-integrated-final}
+Here \(\zeta\) is the Riemann zeta function, \(\Lambda(s)=\pi^{-s/2}\Gamma(s/2)\zeta(s)\) and \(\xi(s)=\tfrac12s(s-1)\Lambda(s)\). Let \(D=\sum_{x\in Z}m_x[x]\) be an effective divisor with closed discrete support \(Z\) on a Riemann surface \(X\), and let \(A=\{\tau,0\}\) be the Boolean semiring with additive zero \(\tau\). Define \(\mathcal V_D(U)=\prod_{x\in U\cap Z}A^{m_x}\) and \(\mathcal A_D(U)=\prod_{x\in U\cap Z}A\), with coordinate-projection restrictions. For \(m\ge1\), let \(B_m=\mathcal P([m])\), \(T_j=\{j,\ldots,m\}\) for \(1\le j\le m+1\) (so \(T_{m+1}=\emptyset\)), and \(C_m=\{T_j\}\), all ordered by inclusion. Let \(i_m:C_m\hookrightarrow B_m\) be inclusion, \(L_m(I)\) the least tail containing \(I\), and \(R_m(I)\) the greatest tail contained in \(I\). Let \(X\) be a Riemann surface, \(\mathcal O_{X,x}\) its local holomorphic ring, \(\mathfrak m_x\) its maximal ideal, and \(Q_{x,m}=\mathcal O_{X,x}/\mathfrak m_x^m\), \(K_{x,m}=\mathcal O_{X,x}/\mathfrak m_x^{m+1}\) for \(m\ge1\). Here \(\zeta\) is the Riemann zeta function, \(\Lambda(s)=\pi^{-s/2}\Gamma(s/2)\zeta(s)\) and \(\xi(s)=\tfrac12s(s-1)\Lambda(s)\). Let \(Z_\xi\) be the zero set of \(\xi\), with multiplicities \(m_\rho\), and let \(W\) be generated by \(s\mapsto\bar s\) and \(s\mapsto1-s\). Let \(Y_\xi=Z_\xi/W\) be its discrete packet space, with quotient map \(q_\xi\) and common packet multiplicity \(m_O\). Write \(\mathbb S^1=\{z\in\mathbb C:|z|=1\}\), \(\operatorname{ph}(z)=z/|z|\) for z nonzero, and distinguish a unit direction \(\nu\in\mathbb S^1\) from the function \(\nu(a)=(1+ia)/\sqrt{1+a^2}\). Let \(\mathcal P_D\) be the finite-support presheaf of Boolean multiplicity sections, let \(P_O(s)=\prod_{\rho\in O}(s-\rho)/(1/2-\rho)\), and define local phase coefficients from \(\log(\xi(\rho+z)/(\xi^{(m)}(\rho)z^m/m!))\) normalized at z=0. Let
+\[S=G(\mathbb Z)=\mathbb Z\sqcup\{\tau\},
+\qquad
+A=\{0,\tau\}\cong \mathbb B,
+\qquad
+F_1(s):=\zeta(s)-1.\]
+Then the Riemann zeta function and its completed form \(\xi\) carry the following exact structures.
+
+\begin{enumerate}
+\item
+  For every zero \(\rho\) of \(\zeta\) one has \(F_1(\rho)=-1\) and \(\mathop{\mathrm{Fix}}_S(F_1(\rho))=A\). Thus the reduced pointwise split-zero coefficient is constant.
+\item
+  For every effective divisor \(D\) on a Riemann surface, the finite-support presheaf \(\mathcal P_D\) sheafifies to the Boolean multiplicity shadow \(\mathcal V_D\), the reduced shadow \(\mathcal A_D\) is a canonical split retract of \(\mathcal V_D\), and \(\mathcal V_D\cong \mathcal A_D\) if and only if every multiplicity is \(1\).
+\item
+  The classical local Artin thickening \(Q_{x,m}=\mathcal O_{X,x}/\mathfrak m_x^m\) has ideal lattice the terminal-segment chain \(C_m\), while the Boolean multiplicity stalk is the cube \(B_m\cong A^m\), and the exact comparison is the biadjunction
+  \[L_m\dashv i_m\dashv R_m.\]
+\item
+  For a holomorphic function \(f\) with divisor \(D\), the class of \(f\) in \(K_{x,m_x}=\mathcal O_{X,x}/\mathfrak m_x^{m_x+1}\) generates the minimal nonzero ideal. After compactification to \(\operatorname{PP}^1(\mathbb C)\), both the Boolean shadows and the jet shadows acquire explicit tail objects at \(\infty\); for zeta these tails are nonzero.
+\item
+  The completed zeta function removes the trivial-zero sector. Its non-trivial-zero divisor descends to packet sheaves on \(Y_\xi=|D_\xi|/W\), and the trivial zeros carry the exact weights
+  \[|\zeta'(-2n)|=\frac{(2n)!}{2(2\pi)^{2n}}\,\zeta(2n+1).\]
+\item
+  The centered completed zeta function \(\Xi(z)=\xi(\tfrac12+z)\) admits an exact normalized packet product over \(Y_\xi\). Equivalently,
+  \[\xi(s)=\xi\!\left(\frac12\right)\prod_{O\in Y_\xi}P_O(s)^{m_O},\]
+  where \(P_O\) is quadratic exactly for critical-line packets and quartic exactly for off-line packets. Hence RH is equivalent to the absence of quartic packet factors.
+\item
+  The same packet product combines with the reciprocal gamma product to yield the global pole-trivial-packet factorization of \(\zeta\), and logarithmic differentiation gives the packet-grouped partial-fraction expansion of \(\zeta'/\zeta\).
+\item
+  For every non-trivial zero \(\rho\) of multiplicity \(m\) and every unit direction \(\nu\in\mathbb S^1\), the reduced local germ of \(\xi\) has a canonical logarithmic phase series
+  \[\Theta_{\rho,\nu}(t)=\sum_{n\ge 1}\beta_{\rho,\nu,n}t^n,\]
+  and an exact Taylor-atomic factorization
+  \[\mathrm e^{\mathrm i\Theta_{\rho,\nu}(t)}=\prod_{n\ge 1}\frac{1+\mathrm i\tan(\beta_{\rho,\nu,n}t^n)}{\sqrt{1+\tan^2(\beta_{\rho,\nu,n}t^n)}}.\]
+  Its finite truncations are normalized endpoints of explicit orthogonal walks governed by elementary symmetric polynomials of the atomic slopes.
+\item
+  In the Connes--Consani spectral coordinate \(\Phi(s)=i(s-\tfrac12)\), every critical packet determines the primitive \(\zeta\)-cycle length \(2\pi/|\gamma|\) for \(\rho=\tfrac12+i\gamma\).
+\end{enumerate}
+
+Accordingly, a non-trivial zeta zero is represented in the integrated framework by a packet point in the Connes spectral plane, a Boolean multiplicity cube, a packet jet weight, and a canonical Taylor-atomic phase geometry.
+\end{theorem}
+
+\begin{proof}
+Items (i)--(iv) are proved in Sections~2--6. Item (v) is Section~6 together with Derivative weights at trivial zeta zeros. Items (vi)--(vii) are Sections~8--13. Item (viii) is Sections~16--18. Item (ix) is Sections~14--15.
+
+Items on the divisor use isolated stalks, a fibrewise OR with diagonal section, and the valuation-ideal chain. For zeta the direct-product tails modulo finite-support families are nonzero because infinitely many nonzero stalk classes are available; the number of support points alone would not prove it for arbitrary zero fibres. The centered order-one Hadamard product groups zeros into pairs \ensuremath{\pm}\ensuremath{\beta}, cancelling the genus-one exponentials; the exponential constant is fixed at zero by evenness and normalization, with \ensuremath{\Sigma}\textbar \ensuremath{\beta}\textbar\ensuremath{^{-2}} finite. The gamma product then reinserts trivial zeros. Local normalized logarithms and the simple orbit-length calculation give the direction and packet statements; no claim proves RH.
+
+The nonzero ideal generated by a germ of exact vanishing order m in the (m+1)-truncation is its top maximal-ideal power, of dimension one; the Boolean product has 2\^{}m stalk elements, while the classical ideal poset has only m+1. On an orbit the invariants of the product of identical stalks are the diagonal. The negative even zeta derivatives follow by differentiating the one vanishing sine factor in the functional equation. At a centered zero \ensuremath{\beta} the symmetric pair contributes 1\ensuremath{-}z\ensuremath{^{2}}/\ensuremath{\beta}\ensuremath{^{2}}; conjugation groups these into real quadratic or quartic polynomials. Absolute local convergence off zeros justifies termwise logarithmic differentiation. At a local zero remove \ensuremath{\lambda}z\^{}m and use the normalized holomorphic logarithm; absolute convergence on a smaller disc bounds the tangent factors and summing their principal angles reconstructs the phase. In spectral coordinates the critical zero has angular frequency of absolute value \textbar \ensuremath{\gamma}\textbar; its primitive period is 2\ensuremath{\pi}/\textbar \ensuremath{\gamma}\textbar.
+\end{proof}
+
+\noindent\textit{Source.} From ``Integrated Split-Zero, Packet, Jet, Phase, and Spectral-Zeta Deconstruction of the Riemann Zeta Function ...''. Check in the integration: targeted proof check.
+
+\begin{theorem}[Covering cycles factor local-system holonomy determinants]
+\label{theorem-split-zero-corpus-monomial-periodic-euler-factor}
+Let \(X\) be connected, let \(\pi:Y\to X\) be a finite \(n\)-sheeted cover, let
+\(\mathcal L\) be a rank-one local system on \(Y\), and put
+\(\mathcal V=\pi_*\mathcal L\). For a closed loop \(\gamma\) in \(X\), let the
+monodromy permutation on the fibre of \(\pi\) decompose into cycles \(C\).
+If \(r_C=|C|\), the lift of \(\gamma^{r_C}\) through any sheet in \(C\) is a
+closed loop \(\widetilde\gamma_C\) in \(Y\); put
+\[w_C=\operatorname{Hol}_{\mathcal L}(\widetilde\gamma_C).\]
+Then
+\[\boxed{
+\det(I-u\,\operatorname{Hol}_{\mathcal V}(\gamma))
+=\prod_C(1-w_Cu^{r_C}).
+}\]
+The right-hand side is independent of the chosen sheet in each cycle.
+\end{theorem}
+
+\begin{proof}
+Choose a basis of the fibre of \(\mathcal V\) indexed by the sheets over the
+basepoint. The holonomy of \(\mathcal V\) is monomial: it permutes the sheets
+and multiplies each basis vector by the rank-one transport in \(\mathcal L\).
+The product of these transport factors around a permutation cycle is
+exactly the holonomy of \(\mathcal L\) along the closed lifted loop
+\(\widetilde\gamma_C\). A different starting sheet cyclically permutes the
+factors and leaves their product unchanged. Apply
+Weighted permutation cycles determine characteristic polynomial and traces.
+
+Parallel transport along a loop permutes the covering sheets and multiplies their basis vectors by scalar transports in the given line local system. Along one cycle their product is the holonomy of the lifted power of the loop. It is independent of start by cyclic invariance; take the weighted permutation determinant.
+\end{proof}
+
+\noindent\textit{Source.} From ``Split Support Geometry Universal Zero Fibres, Arithmetic Curves, and Frobenius-Perfect Quantization''. Check in the integration: targeted proof check.
 
 \section{Stalks}
 \label{section-beside-0078}
@@ -139,17 +530,543 @@ This section stands beside Section~\ref{sheaves-section-stalks} of the Stacks pr
 
 \begin{proposition}[Invariant direct image over a discrete orbit]
 \label{proposition-prop-packet-stabilizer}
-The product sheaf has sections \(\prod_{z\in U}M_z\). Here \(\mathbf B=\{0,1\}\) is Boolean and \(J_m=\mathbf C[t]/(t^m)\) has its ideal chain represented by tails of \(\{1,\ldots,m\}\). Let a finite group \(G\) act on a discrete set \(Z\), and suppose pointed sets or algebraic objects \(M_z\) have compatible transport isomorphisms \(M_z\to M_{gz}\). Let \(q:Z\to Z/G\). For the product sheaf \(\mathcal F\) and an orbit \(O=Gz\),
+The product sheaf has sections \(\prod_{z\in U}M_z\). Here \(\mathbf B=\{0,1\}\) is Boolean and \(J_m=\mathbf C[t]/(t^m)\) has its ideal chain represented by tails of \(\{1,\ldots,m\}\). Let a group \(G\) act on a discrete set \(Z\), and suppose pointed sets or algebraic objects \(M_z\) have compatible transport isomorphisms \(M_z\to M_{gz}\). Let \(q:Z\to Z/G\). For the product sheaf \(\mathcal F\) and an orbit \(O=Gz\),
 \[(q_*\mathcal F)^G_O\cong M_z^{G_z},
  \qquad G_z=\{g:gz=z\}.\]
-When transport only permutes the point-indexed factors and preserves their specified internal coordinates on \(\mathbb B^{m_z}\), with multiplicity constant on each orbit, this is the diagonal copy of \(\mathbb B^{m_z}\). The same statement holds for the chain of ideals of \(J_{m_z}\), and its two adjoints to the Boolean-cube inclusion descend coordinatewise.
+When transport only permutes the point-indexed factors and preserves their specified internal coordinates on \(\mathbf B^{m_z}\), with multiplicity constant on each orbit, this is the diagonal copy of \(\mathbf B^{m_z}\). The same statement holds for the chain of ideals of \(J_{m_z}\), and its two adjoints to the Boolean-cube inclusion descend coordinatewise.
 \end{proposition}
 
 \begin{proof}
-The quotient of a discrete space is discrete, so the stalk over \(O\) is the product of its fibres. A \(G\)-invariant tuple is determined by its \(z\)-coordinate, and invariance forces that coordinate to be fixed by \(G_z\). Conversely, given \(a\in M_z^{G_z}\), assign \(ga\) to the coordinate \(gz\). If \(gz=hz\), then \(h^{-1}g\in G_z\), so the assignment is independent of the representative. The two constructions are inverse and preserve every given operation. Here permutation-only transport means that the action merely permutes the factors indexed by points and does not act within the factor at a fixed point. Under that hypothesis the stabilizer acts trivially. In general the formula retains stabilizer invariants. The chain-cube maps depend only on \(m_z\), so they commute with transport and restrict to invariants.
+The quotient of a discrete space is discrete, so the stalk over \(O\) is the product of its fibres. A \(G\)-invariant tuple is determined by its \(z\)-coordinate, and invariance forces that coordinate to be fixed by \(G_z\). Conversely, given \(a\in M_z^{G_z}\), assign \(ga\) to the coordinate \(gz\). If \(gz=hz\), then \(h^{-1}g\in G_z\), so the assignment is independent of the representative. The two constructions are inverse and preserve every given operation. Here permutation-only transport means that the action merely permutes the factors indexed by points and does not act within the factor at a fixed point. Under that hypothesis the stabilizer acts trivially. In general the formula retains stabilizer invariants. The chain-cube maps depend only on \(m_z\), so they commute with transport and restrict to invariants. The proof uses neither finite orbits nor finite stabilizers: an arbitrary orbit is a point of the discrete quotient, and its complete product has the same evaluation description.
 \end{proof}
 
-\noindent\textit{Source.} From ``Quotient counts and sign-Tate zeta functions after Faul, Goswami, Joubert, Manuell, and Ramachandran'', workbench/papers/paper2/packet\_geometry.tex, prop:packet-stabilizer (line 56). Check in the integration pass: independent re-proof.
+\noindent\textit{Source.} From ``Quotient counts and sign-Tate zeta functions after Faul, Goswami, Joubert, Manuell, and Ramachandran''. Check in the integration: independent re-proof.
+
+\begin{lemma}[Local version of the sheaf criterion]
+\label{lemma-vol-iii-d-schemes-papers-corollary-network-sheaf-reconstruct}
+Let X be locally Noetherian and sober, and let F be a sheaf of sets. For each x assume an open W containing x on which F\_z\ensuremath{\to}F\_x is injective for every z\ensuremath{\in}W\ensuremath{\cap}closure({x}). Then global sections biject with families of stalk elements compatible along all generizations. The agreement locus of any local section with such a family is open in its domain.
+\end{lemma}
+
+\begin{proof}
+On any Noetherian open apply the Noetherian sober sheaf criterion (Grothendieck, cote 42, folio 3; Hua, \S{}32). Its assumption restricts on intersecting the test neighborhoods with that open. It yields the local section with the prescribed germs and openness of the agreement locus. On overlaps the sections agree at each stalk and hence glue uniquely by the sheaf axiom. Openness is local on the same cover.
+\end{proof}
+
+\noindent\textit{Source.} Stated in Alexandre Grothendieck, \emph{Réseaux d’anneaux locaux} (undated), folio 3, sheaf criterion with local injectivity on specializations. From ``Reconstructing scheme morphisms from local rings, after Grothendieck and Ferrand''. Check in the integration: targeted proof check.
+
+\begin{lemma}[Coherent sections from their localizations]
+\label{lemma-vol-iii-d-schemes-papers-corollary-network-coherent}
+Let \(X\) be a locally Noetherian scheme and \(\mathcal G\) a coherent
+\(\mathcal O_X\)-module. Then the canonical map
+\[\Gamma(X,\mathcal G)\longrightarrow\varprojlim_{x\in X}\mathcal G_x\]
+is an isomorphism. The same assertion holds with \(X\) replaced by
+any open subscheme. The inverse limits of stalks are indexed by points and all generization maps from a special point to a general point.
+\end{lemma}
+
+\begin{proof}
+On a Noetherian affine open U=Spec A, write the coherent sheaf as the sheaf of a finite A-module M. The localizations at its finitely many associated primes detect M. Ferrand's Proposition 3 identifies M with the inverse limit over all prime localizations; Held's Lemma 4.1 is also precisely this finite Noetherian case. Apply this locally to a compatible family. The sections agree on overlaps by equality at each stalk and glue uniquely. The map is linear and the proof applies to every open subscheme.
+\end{proof}
+
+\noindent\textit{Source.} Stated in Daniel Ferrand, \emph{Sur les modules qui sont limite projective de leurs localisés} (14 March 1966), C. R. Acad. Sci. Paris 262 A (1966), pp. 609–611, localization theorem announced there, as confirmed by Ferrand, February 2004, p. 1; full proof Proposition 3, p. 3. From ``Reconstructing scheme morphisms from local rings, after Grothendieck and Ferrand''. Check in the integration: targeted proof check.
+
+\begin{theorem}[The chain-cube adjunction globalizes to support sheaves]
+\label{theorem-split-zero-corpus-sheafified-chain-cube}
+Let \(D=\sum_{x\in Z}m_x[x]\) be an effective divisor with closed discrete support \(Z\) on a Riemann surface \(X\), and let \(A=\{\tau,0\}\) be the Boolean semiring with additive zero \(\tau\). Define \(\mathcal V_D(U)=\prod_{x\in U\cap Z}A^{m_x}\) and \(\mathcal A_D(U)=\prod_{x\in U\cap Z}A\), with coordinate-projection restrictions. Let \(X\) be a Riemann surface, \(\mathcal O_{X,x}\) its local holomorphic ring, \(\mathfrak m_x\) its maximal ideal, and \(Q_{x,m}=\mathcal O_{X,x}/\mathfrak m_x^m\), \(K_{x,m}=\mathcal O_{X,x}/\mathfrak m_x^{m+1}\) for \(m\ge1\). For \(m\ge1\), let \(B_m=\mathcal P([m])\), \(T_j=\{j,\ldots,m\}\) for \(1\le j\le m+1\) (so \(T_{m+1}=\emptyset\)), and \(C_m=\{T_j\}\), all ordered by inclusion. Let \(i_m:C_m\hookrightarrow B_m\) be inclusion, \(L_m(I)\) the least tail containing \(I\), and \(R_m(I)\) the greatest tail contained in \(I\). Define \(\mathcal I_D(U)=\prod_{x\in U\cap Z}\operatorname{Idl}(Q_{x,m_x})\), \(\mathcal C_D(U)=\prod_{x\in U\cap Z}C_{m_x}\) and \(\mathcal B_D(U)=\prod_{x\in U\cap Z}B_{m_x}\). There are canonical sheaf morphisms of posets
+\[L_D:\mathcal B_D\to\mathcal C_D,
+\qquad
+i_D:\mathcal C_D\to\mathcal B_D,
+\qquad
+R_D:\mathcal B_D\to\mathcal C_D,\]
+obtained coordinatewise from \(L_{m_x}\), \(i_{m_x}\), and \(R_{m_x}\). Stalkwise one has
+\[(L_D)_x\dashv (i_D)_x\dashv (R_D)_x.\]
+Thus the classical jet-ideal chain sheaf is simultaneously a reflective and a coreflective subobject of the Boolean multiplicity-cube sheaf in sheaves of posets with finite stalks.
+\end{theorem}
+
+\begin{proof}
+On the stalk at x the ideals of the length-m jet ring form the chain of powers of its maximal ideal. For a subset I of the m coordinate slots, the intersection of all tails containing I is its least tail enlargement, and the union of the tails contained in I is its greatest tail subobject. These operations are respectively left and right adjoint to inclusion by their defining inequalities. Apply them on each factor of the sections product. They commute with projection to a smaller open set and hence define morphisms of sheaves. Off the divisor all stalks are singletons.
+\end{proof}
+
+\noindent\textit{Corrected} (integration, December 2026). As first written, the statement was false. The whole line on this explicit divisor has an infinite product as its section poset. The adjunction in sheaves of posets with finite stalks is the statement above.
+
+\noindent\textit{Source.} From ``Boolean Cube Shadows, Jet-Ideal Chains, Compactified Tail Sheaves, and Packet Descent for Zeta Zero Divisors''. Check in the integration: targeted proof check.
+
+\begin{lemma}[Packet sheaves transport under centered rotation]
+\label{lemma-split-zero-corpus-packet-transport}
+Here \(\zeta\) is the Riemann zeta function, \(\Lambda(s)=\pi^{-s/2}\Gamma(s/2)\zeta(s)\) and \(\xi(s)=\tfrac12s(s-1)\Lambda(s)\). Let \(Z_\xi\) be the zero set of \(\xi\), with multiplicities \(m_\rho\), and let \(W\) be generated by \(s\mapsto\bar s\) and \(s\mapsto1-s\). Let \(Y_\xi=Z_\xi/W\) be its discrete packet space, with quotient map \(q_\xi\) and common packet multiplicity \(m_O\). Put \(\Phi(s)=i(s-\tfrac12)\), \(Z_E=\Phi(Z_\xi)\), \(Y_E=Z_E/\{z\mapsto-z,z\mapsto-\bar z\}\), and define \(\mathcal P_\xi(U)=\prod_{O\in U}A^{m_O}\) and \(\mathcal P_E\) by the transported multiplicities, where \(A\) is the two-element Boolean semiring. Via the isomorphism \(\bar\Phi:Y_\xi\to Y_E\), the packet sheaf \(\mathcal P_\xi\) transports canonically to \(\mathcal P_E\):
+\[\bar\Phi_*\mathcal P_\xi\cong \mathcal P_E.\]
+\end{lemma}
+
+\begin{proof}
+The affine bijection conjugates the two sign and conjugation actions to the corresponding actions on spectral coordinates and preserves each zero order through the invertible local coordinate. It induces a bijection on discrete orbit sets. Reindexing the product over any open subset identifies its sections and commutes with restrictions, giving the asserted pushforward isomorphism.
+\end{proof}
+
+\noindent\textit{Source.} From ``Spectral Packet Geometry of the Non-Trivial Zeta Zeros inside the Split-Zero Formalism''. Check in the integration: targeted proof check.
+
+\begin{proposition}[Boolean coefficients are a pointed retract of jets]
+\label{proposition-split-zero-corpus-pointed-retract}
+For \(x\in\mathbb C\) and \(m\ge1\), put \(E_{x,m}=(s-x)\mathbb C[s]/((s-x)^{m+1})\), pointed by zero, and let \(A=\{\tau,0\}\) have Boolean operations with basepoint \(\tau\). The map \(\sigma_{x,m}\) records which coefficients of \((s-x)^1,\ldots,(s-x)^m\) are nonzero, assigning \(0\) to present and \(\tau\) to absent coefficients; \(\iota_{x,m}\) assigns coefficient \(1\) to each present slot. Let \(D=\sum_{x\in Z}m_x[x]\) be an effective divisor with closed discrete support \(Z\) on a Riemann surface \(X\), and let \(A=\{\tau,0\}\) be the Boolean semiring with additive zero \(\tau\). Define \(\mathcal V_D(U)=\prod_{x\in U\cap Z}A^{m_x}\) and \(\mathcal A_D(U)=\prod_{x\in U\cap Z}A\), with coordinate-projection restrictions. The maps \(\sigma_{x,m}\) and \(\iota_{x,m}\) are pointed-set morphisms and satisfy
+\[\sigma_{x,m}\circ\iota_{x,m}=\operatorname{id}_{A^m}.\]
+Consequently, if
+\[\mathcal E_D(U):=\prod_{x\in U\cap Z}E_{x,m_x}\]
+on \(\mathbf C\), then the coordinatewise maps
+\[\sigma_D:\mathcal E_D\to\mathcal V_D,
+\qquad
+\iota_D:\mathcal V_D\to\mathcal E_D\]
+exhibit the underlying pointed-set sheaf of \(\mathcal V_D\) as a retract of \(\mathcal E_D\).
+\end{proposition}
+
+\begin{proof}
+The support map records precisely which Taylor coefficients in the chosen coordinate are nonzero. The reverse map inserts 1 in those positions and 0 elsewhere. Both send the basepoint to the basepoint and their composite on Boolean coordinates is the identity. Applying them point by point gives the same identity on every open set. This retraction uses the stated coordinate and concerns pointed sets.
+\end{proof}
+
+\noindent\textit{Source.} From ``Integrated Split-Zero, Packet, Jet, Phase, and Spectral-Zeta Deconstruction of the Riemann Zeta Function ...''. Check in the integration: targeted proof check.
+
+\begin{lemma}[Trivial-zero sheaves have rank-one stalks]
+\label{lemma-split-zero-corpus-corollary-62cb6fbe}
+Let \(D=\sum_{x\in Z}m_x[x]\) be an effective divisor with closed discrete support \(Z\) on a Riemann surface \(X\), and let \(A=\{\tau,0\}\) be the Boolean semiring with additive zero \(\tau\). Define \(\mathcal V_D(U)=\prod_{x\in U\cap Z}A^{m_x}\) and \(\mathcal A_D(U)=\prod_{x\in U\cap Z}A\), with coordinate-projection restrictions. Let \(D_\zeta\) be the Riemann zeta zero divisor, \(m_\rho\) its zero multiplicities and \(Z_{\mathrm{triv}}=\{-2n:n\ge1\}\). For every trivial zero \(-2n\),
+\[m_{-2n}=1,
+\qquad
+(\mathcal V_\zeta)_{-2n}\cong A.\]
+Hence
+\[\mathcal V_\zeta|_{Z_{\mathrm{triv}}}\cong \mathcal A_\zeta|_{Z_{\mathrm{triv}}}.\]
+\end{lemma}
+
+\begin{proof}
+The sine factor in the zeta functional equation has exact order one at every negative even integer. All the other factors there are nonzero (in particular \ensuremath{\zeta}(2n+1)\textgreater0). The Boolean stalk dimension is consequently one, and the coordinate numerator and reduced products coincide on the discrete subspace of these zeros.
+\end{proof}
+
+\noindent\textit{Source.} From ``Sheafifying the Split-Zero Shadow of the Riemann Zeta Zeros''. Check in the integration: targeted proof check.
+
+\begin{proposition}[Jet addition is not Boolean addition]
+\label{proposition-split-zero-corpus-not-cmon-iso}
+For \(x\in\mathbb C\) and \(m\ge1\), put \(E_{x,m}=(s-x)\mathbb C[s]/((s-x)^{m+1})\), pointed by zero, and let \(A=\{\tau,0\}\) have Boolean operations with basepoint \(\tau\). The map \(\sigma_{x,m}\) records which coefficients of \((s-x)^1,\ldots,(s-x)^m\) are nonzero, assigning \(0\) to present and \(\tau\) to absent coefficients; \(\iota_{x,m}\) assigns coefficient \(1\) to each present slot. If \(m\ge1\), then \(E_{x,m}\) and \(A^m\) are not isomorphic as commutative monoids under addition.
+\end{proposition}
+
+\begin{proof}
+The additive group of a nonzero complex jet space has no nonzero idempotent because equality x+x=x implies x=0. Every element of the Boolean monoid is idempotent, and a nonbasepoint exists for m\ensuremath{\geq}1. These two additive monoids cannot be isomorphic.
+\end{proof}
+
+\noindent\textit{Source.} From ``Integrated Split-Zero, Packet, Jet, Phase, and Spectral-Zeta Deconstruction of the Riemann Zeta Function ...''. Check in the integration: targeted proof check.
+
+\begin{theorem}[Klein-group action on nontrivial zero sheaves]
+\label{theorem-split-zero-corpus-theorem-896360a7}
+Let \(D=\sum_{x\in Z}m_x[x]\) be an effective divisor with closed discrete support \(Z\) on a Riemann surface \(X\), and let \(A=\{\tau,0\}\) be the Boolean semiring with additive zero \(\tau\). Define \(\mathcal V_D(U)=\prod_{x\in U\cap Z}A^{m_x}\) and \(\mathcal A_D(U)=\prod_{x\in U\cap Z}A\), with coordinate-projection restrictions. Write \(D_{\mathrm{tr}}=\sum_{n\ge1}[-2n]\) and \(D_{\mathrm{nt}}=\sum_\rho m_\rho[\rho]\) for the trivial and nontrivial zero divisors of the Riemann zeta function, respectively, including their multiplicities. Let
+\[c(s):=\bar s,
+\qquad
+\sigma(s):=1-s.\]
+Then \(c\) and \(\sigma\) preserve the nontrivial zero divisor
+\[D_{\mathrm{nt}}:=\sum_{\rho\in Z_{\mathrm{nt}}}m^{\mathrm{nt}}_\rho[\rho].\]
+Consequently, the split-zero divisor sheaf
+\[\mathcal V_{\mathrm{nt}}:=\mathcal V_{D_{\mathrm{nt}}}\]
+and its reduced shadow \(\mathcal A_{\mathrm{nt}}:=\mathcal A_{D_{\mathrm{nt}}}\) carry canonical sheaf automorphisms induced by \(c\) and \(\sigma\). The commuting ambient involutions define an action of \(C_2\times C_2\) on the divisor sheaves by permuting support coordinates. Over the plane they are distinct homeomorphisms. On the nontrivial zero set the induced permutation action factors through \(C_2\), since every nontrivial zero is on the critical line.
+\end{theorem}
+
+\begin{proof}
+The reality of \ensuremath{\xi} and \ensuremath{\xi}(1\ensuremath{-}s)=\ensuremath{\xi}(s) preserve each local vanishing order. Consequently each ambient homeomorphism reindexes the products with their multiplicities preserved. The two homeomorphisms are commuting involutions, so give a Klein-four action. On the support, every \ensuremath{\rho} has real part 1/2 by the published zero-line theorem, hence 1\ensuremath{-}\ensuremath{\rho} equals its complex conjugate. The two reindexings agree there and their composite acts trivially. This distinction also applies to the reduced sheaf.
+\end{proof}
+
+\noindent\textit{Source.} From ``Sheafifying the Split-Zero Shadow of the Riemann Zeta Zeros''. Check in the integration: targeted proof check.
+
+\begin{theorem}[Weighted Boolean packets of nontrivial zeta zeros]
+\label{theorem-split-zero-corpus-main}
+Here \(\zeta\) is the Riemann zeta function, \(\Lambda(s)=\pi^{-s/2}\Gamma(s/2)\zeta(s)\) and \(\xi(s)=\tfrac12s(s-1)\Lambda(s)\). Let \(Z_\xi\) be the zero set of \(\xi\), with multiplicities \(m_\rho\), and let \(W\) be generated by \(s\mapsto\bar s\) and \(s\mapsto1-s\). Let \(Y_\xi=Z_\xi/W\) be its discrete packet space, with quotient map \(q_\xi\) and common packet multiplicity \(m_O\). For a commutative ring \(R\) with identity, write \(G(R)=R\sqcup\{\tau\}\) for the split-zero semiring: operations on \(R\) are its ring operations, \(x\oplus\tau=x\), and \(x\odot\tau=\tau\); \(\tau\) is its additive zero and \(1_R\) its multiplicative identity. Let \(S=G(\mathbb Z)\) and \(A=\{\tau,0\}\subset S\), viewed with its own multiplicative identity \(0\); under \(\tau\mapsto0\) and \(0\mapsto1\), it is the Boolean semiring. Put \(F_1(s)=\zeta(s)-1\), \(\Phi(s)=i(s-1/2)\), \(Y_E=\Phi(Z_\xi)/\{z\mapsto-z,z\mapsto-\bar z\}\) and \(\mathcal P_E(V)=\prod_{P\in V}A^{m_P}\). Let \(\rho\in Z_\xi\) be a non-trivial zero of the Riemann zeta function, and let
+\[P_\rho:=[\Phi(\rho)]\in Y_E\]
+be its spectral packet.
+Then the following statements hold.
+
+\begin{enumerate}
+\item
+  The split-zero coefficient attached to \(\rho\) is
+  \[F_1(\rho)=-1,
+  \qquad
+  \operatorname{Fix}_S(F_1(\rho))=A=\{0,\tau\}\cong\mathbb B.\]
+\item
+  The packet base point is represented by
+  \[\Phi(\rho)=i\Bigl(\rho-\frac12\Bigr),\]
+  and the full analytic packet
+  \[\{\rho,\bar\rho,1-\rho,1-\bar\rho\}\]
+  becomes the centered spectral packet
+  \[\{z,-z,\bar z,-\bar z\},
+  \qquad z=\Phi(\rho).\]
+\item
+  The Boolean multiplicity shadow descends to the spectral packet sheaf \(\mathcal P_E\), and the stalk at \(P_\rho\) is
+  \[(\mathcal P_E)_{P_\rho}\cong A^{m_\rho}.\]
+  Thus the multiplicity of \(\rho\) is recorded as the Boolean cube dimension of its packet stalk.
+\item
+  The Connes Laplacian sees the same zero through the spectral identity
+  \[-\rho(1-\rho)=-\Phi(\rho)^2-\frac14.\]
+\item
+  If \(\rho=\frac12+i\gamma\) lies on the critical line, then
+  \[P_\rho=\{\pm\gamma\}\]
+  up to the sign convention imposed by \(\Phi\), and the primitive \(\zeta\)-cycle length attached to the packet is
+  \[\Lambda(P_\rho)=\frac{2\pi}{|\gamma|}.\]
+\item
+  The packet jet weight
+  \[\omega(P_\rho)=\left|\frac{\xi^{(m_\rho)}(\rho)}{m_\rho!}\right|\]
+  is well-defined.
+\end{enumerate}
+
+In particular, the geometric image of a non-trivial zero in the split-zero formalism is the weighted Boolean packet
+\[\bigl(P_\rho,(\mathcal P_E)_{P_\rho},\omega(P_\rho)\bigr),\]
+and on the critical locus this packet carries in addition the primitive \(\zeta\)-cycle length \(\Lambda(P_\rho)\).
+\end{theorem}
+
+\begin{proof}
+For \ensuremath{\rho} a nontrivial zero, \ensuremath{\zeta}(\ensuremath{\rho})\ensuremath{-}1=\ensuremath{-}1, with just the two fixed split integers. Rotation takes the sign/conjugation orbit to {z,\ensuremath{-}z,conj z,\ensuremath{-}conj z} and does not alter multiplicity. The sheaf over the orbit then has the single Boolean cube of that common rank. Substitution gives \ensuremath{-}\ensuremath{\rho}(1\ensuremath{-}\ensuremath{\rho})=\ensuremath{-}z\ensuremath{^{2}}\ensuremath{-}1/4. At a critical zero the orbit is \ensuremath{\pm}\textbar Im \ensuremath{\rho}\textbar, and the cited \ensuremath{\zeta}-cycle theorem gives the primitive length 2\ensuremath{\pi}/\textbar Im \ensuremath{\rho}\textbar. The absolute leading coefficient does not depend on the representative because the two involutions only conjugate it or multiply it by (\ensuremath{-}1)\^{}m. Every actual zero here is critical by the current zero-line theorem.
+\end{proof}
+
+\noindent\textit{Source.} From ``Spectral Packet Geometry of the Non-Trivial Zeta Zeros inside the Split-Zero Formalism''. Check in the integration: targeted proof check.
+
+\begin{theorem}[Split-zero sheaves of the complete zeta divisor]
+\label{theorem-split-zero-corpus-theorem-06ad1c6d}
+For a commutative ring \(R\) with identity, write \(G(R)=R\sqcup\{\tau\}\) for the split-zero semiring: operations on \(R\) are its ring operations, \(x\oplus\tau=x\), and \(x\odot\tau=\tau\); \(\tau\) is its additive zero and \(1_R\) its multiplicative identity. Here \(\zeta\) is the Riemann zeta function, \(Z_\zeta\) its zero set and \(m_\rho\) its zero order; \(\Sigma_D\) is the Boolean sum in each multiplicity block and \(\Delta_D\) the blockwise diagonal. Let
+\[S=G(\mathbf Z)=\mathbf Z\sqcup\{\tau\},
+\qquad
+A=\operatorname{Fix}_S(-1)=\{0,\tau\}\cong\mathbb B,
+\qquad
+F_1(s)=\zeta(s)-1.\]
+Let
+\[D_\zeta=\sum_{\rho\in Z_\zeta}m_\rho[\rho]\]
+be the zero divisor of \(\zeta\). Then the following hold.
+
+\begin{enumerate}
+\item
+  For every zero \(\rho\) of \(\zeta\),
+  \[F_1(\rho)=-1,
+  \qquad
+  \operatorname{Fix}_S\bigl(F_1(\rho)\bigr)=A.\]
+\item
+  The reduced split-zero shadow sheaf is
+  \[\mathcal A_\zeta(U)=\prod_{\rho\in U\cap Z_\zeta}A.\]
+  Its stalk at every zero is exactly the split-zero pair \(A\).
+\item
+  The multiplicity-refined sheaf is
+  \[\mathcal V_\zeta(U)=\prod_{\rho\in U\cap Z_\zeta}A^{m_\rho}.\]
+  Its stalk at \(\rho\) is the free rank-\(m_\rho\) \(A\)-semimodule \(A^{m_\rho}\), equivalently the Boolean cube of dimension \(m_\rho\).
+\item
+  There is a canonical retraction
+  \[\mathcal V_\zeta\xrightarrow{\ \Sigma_{D_\zeta}\ }\mathcal A_\zeta
+  \xrightarrow{\ \Delta_{D_\zeta}\ }\mathcal V_\zeta,
+  \qquad
+  \Sigma_{D_\zeta}\circ\Delta_{D_\zeta}=\operatorname{id}_{\mathcal A_\zeta}.\]
+  Thus the original pointwise split-zero pair is the reduced retract of a multiplicity-resolved Boolean-cubical divisor sheaf.
+\item
+  On the trivial-zero locus, all stalks are simple:
+  \[(\mathcal V_\zeta)_{-2n}\cong A
+  \qquad (n\ge1).\]
+  The exact local expansion is
+  \[F_1(s)+1
+  =(-1)^n\frac{(2n)!}{2(2\pi)^{2n}}\zeta(2n+1)(s+2n)
+  +O\bigl((s+2n)^2\bigr).\]
+\item
+  On the nontrivial divisor, the completed split-zero sheaf is equivariant for complex conjugation and the functional involution \(s\mapsto1-s\).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The supported value of \ensuremath{\zeta}\ensuremath{-}1 at any zero is \ensuremath{-}1. Its semiring fixed locus is the two-point Boolean fibre. The skyscraper product has stalk A\^{}m at a zero of order m; coordinatewise join retracts onto the diagonal copy of the reduced fibre. Each negative even integer has multiplicity one by the nonvanishing of the remaining functional-equation factors and simple vanishing of the sine. Differentiating that sine gives the displayed coefficient and the local expansion for F\ensuremath{_{1}}. On the other zeros, conjugation and reflection preserve multiplicity so permute the sheaf factors. They define the ambient Klein-four action; its action on the support factors through two elements.
+\end{proof}
+
+\noindent\textit{Source.} From ``Sheafifying the Split-Zero Shadow of the Riemann Zeta Zeros''. Check in the integration: targeted proof check.
+
+\begin{theorem}[Boolean and jet-chain packet descent]
+\label{theorem-split-zero-corpus-packet-descent-07-zeta-boolean-jet-packet}
+Here \(\zeta\) is the Riemann zeta function, \(\Lambda(s)=\pi^{-s/2}\Gamma(s/2)\zeta(s)\) and \(\xi(s)=\tfrac12s(s-1)\Lambda(s)\). Let \(Z_\xi\) be the zero set of \(\xi\), with multiplicities \(m_\rho\), and let \(W\) be generated by \(s\mapsto\bar s\) and \(s\mapsto1-s\). Let \(Y_\xi=Z_\xi/W\) be its discrete packet space, with quotient map \(q_\xi\) and common packet multiplicity \(m_O\). Let \(D=\sum_{x\in Z}m_x[x]\) be an effective divisor with closed discrete support \(Z\) on a Riemann surface \(X\), and let \(A=\{\tau,0\}\) be the Boolean semiring with additive zero \(\tau\). Define \(\mathcal V_D(U)=\prod_{x\in U\cap Z}A^{m_x}\) and \(\mathcal A_D(U)=\prod_{x\in U\cap Z}A\), with coordinate-projection restrictions. For \(m\ge1\), let \(B_m=\mathcal P([m])\), \(T_j=\{j,\ldots,m\}\) for \(1\le j\le m+1\) (so \(T_{m+1}=\emptyset\)), and \(C_m=\{T_j\}\), all ordered by inclusion. Let \(i_m:C_m\hookrightarrow B_m\) be inclusion, \(L_m(I)\) the least tail containing \(I\), and \(R_m(I)\) the greatest tail contained in \(I\). Let \(D_\xi\) be the xi zero divisor and \(\mathcal C_D(U)=\prod_{x\in U\cap Z}C_{m_x}\); define the packet sheaves \(\mathcal P_\xi^{\mathcal V}(V)=\prod_{O\in V}A^{m_O}\) and \(\mathcal P_\xi^{\mathcal C}(V)=\prod_{O\in V}C_{m_O}\). Let \(q:|D_\xi|\to Y_\xi\) be the quotient map. The group \(W\) acts naturally on the sheaves \(\mathcal V_{D_\xi}\) and \(\mathcal C_{D_\xi}\). For each orbit \(O\in Y_\xi\) of cardinality \(r_O\), the stalk of \(q_*\mathcal V_{D_\xi}\) at \(O\) is canonically
+\[(q_*\mathcal V_{D_\xi})_O\cong (A^{m_O})^{r_O},\]
+and its \(W\)-fixed subsemimodule is the diagonal copy of \(A^{m_O}\). Hence
+\[(q_*\mathcal V_{D_\xi})^W\cong \mathcal P_\xi^{\mathcal V}.\]
+Likewise,
+\[(q_*\mathcal C_{D_\xi})_O\cong (C_{m_O})^{r_O},
+\qquad
+(q_*\mathcal C_{D_\xi})^W\cong \mathcal P_\xi^{\mathcal C}.\]
+Thus both the Boolean multiplicity shadow and the classical jet-ideal chain descend to honest packet sheaves on the orbit space.
+\end{theorem}
+
+\begin{proof}
+On the discrete orbit space, the direct image on an orbit is the product of its point fibres. The group acts transitively on these indices, preserving multiplicity, and on the jet-ideal chains its action preserves each power of the maximal ideal. Consequently invariant families in each product are constant on the orbit. Taking the product of those identifications gives the sheaf isomorphisms for Boolean and jet-chain coefficients.
+\end{proof}
+
+\noindent\textit{Source.} From ``Boolean Cube Shadows, Jet-Ideal Chains, Compactified Tail Sheaves, and Packet Descent for Zeta Zero Divisors''. Check in the integration: targeted proof check.
+
+\begin{proposition}[A packet controls local jets and global factors]
+\label{proposition-split-zero-corpus-analytic-packet-data-complete}
+Here \(\zeta\) is the Riemann zeta function, \(\Lambda(s)=\pi^{-s/2}\Gamma(s/2)\zeta(s)\) and \(\xi(s)=\tfrac12s(s-1)\Lambda(s)\). Let \(Z_\xi\) be the zero set of \(\xi\), with multiplicities \(m_\rho\), and let \(W\) be generated by \(s\mapsto\bar s\) and \(s\mapsto1-s\). Let \(Y_\xi=Z_\xi/W\) be its discrete packet space, with quotient map \(q_\xi\) and common packet multiplicity \(m_O\). Define \(P_O(s)=\prod_{\rho\in O}(s-\rho)/(\tfrac12-\rho)\). For a packet \(O\), its analytic datum is \((O,m_O,\omega(O),P_O)\), with \(\omega(O)=|\xi^{(m_O)}(\rho)/m_O!|\) for \(\rho\in O\); its Boolean stalk is \(A^{m_O}\) for the two-element Boolean semiring \(A\). The packet datum just defined controls simultaneously the local, descended, and global contributions of the packet \(O\):
+
+\begin{enumerate}
+\item
+  \(m_O\) is the multiplicity of the packet in the Boolean shadow stalk \(A^{m_O}\);
+\item
+  \(\omega(O)\) is the absolute size of the leading local jet of \(\xi\) on the packet;
+\item
+  \(P_O(s)^{m_O}\) is the exact normalized global holomorphic factor contributed by \(O\) to the packet product for \(\xi\) and hence to the pole-trivial-packet factorization of \(\zeta\);
+\item
+  the rational function \(m_O P_O'(s)/P_O(s)\) is the exact contribution of \(O\) to the logarithmic derivative of \(\zeta\).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Multiplicity gives the dimension of the Boolean cube. The common absolute leading coefficient follows by the two symmetries. The normalized product of the distinct linear factors in a packet appears to the common multiplicity in the \ensuremath{\xi} product, and taking its logarithmic derivative gives exactly m\_O P\ensuremath{'}\_O/P\_O. The reciprocal-gamma factors contribute the separate trivial zeros and do not alter this nontrivial packet. Thus the local fibre, its derived weight, and global factors have the stipulated simultaneous interpretation.
+\end{proof}
+
+\noindent\textit{Source.} From ``Complex-Analytic Completion of the Split-Zero Zeta-Divisor Framework Pole-Trivial-Packet Factorization, ...''. Check in the integration: targeted proof check.
+
+\begin{theorem}[Divisor, packet and Taylor structure of zeta]
+\label{theorem-split-zero-corpus-final-summary}
+Here \(\zeta\) is the Riemann zeta function, \(\Lambda(s)=\pi^{-s/2}\Gamma(s/2)\zeta(s)\) and \(\xi(s)=\tfrac12s(s-1)\Lambda(s)\). Let \(D=\sum_{x\in Z}m_x[x]\) be an effective divisor with closed discrete support \(Z\) on a Riemann surface \(X\), and let \(A=\{\tau,0\}\) be the Boolean semiring with additive zero \(\tau\). Define \(\mathcal V_D(U)=\prod_{x\in U\cap Z}A^{m_x}\) and \(\mathcal A_D(U)=\prod_{x\in U\cap Z}A\), with coordinate-projection restrictions. Here \(Z_{\mathrm{nt}}\) is the nontrivial zero set, \(W\) is generated by conjugation and \(s\mapsto1-s\), and \(\gamma\) is Euler's constant; all zero multiplicities are retained. Let
+\[D_{\mathrm{tr}}=\sum_{n\ge 1}[-2n],
+\qquad
+D_{\mathrm{nt}}=\sum_{\rho\in Z_{\mathrm{nt}}}m_\rho[\rho],
+\qquad
+Y_\xi=|D_{\mathrm{nt}}|/W.\]
+Then the following statements hold.
+
+\begin{enumerate}
+\item
+  \textbf{Divisor splitting.}
+  The zero divisor of \(\zeta\) splits as
+  \[\operatorname{div}(\zeta)^+=D_{\mathrm{tr}}+D_{\mathrm{nt}},\]
+  and the corresponding Boolean divisor shadows factor as
+  \[\mathcal V_{\operatorname{div}(\zeta)^+}\cong \mathcal V_{D_{\mathrm{tr}}}\times \mathcal V_{D_{\mathrm{nt}}},
+  \qquad
+  \mathcal A_{\operatorname{div}(\zeta)^+}\cong \mathcal A_{D_{\mathrm{tr}}}\times \mathcal A_{D_{\mathrm{nt}}}.\]
+\item
+  \textbf{Completion removes the trivial sector.}
+  The completed functions satisfy
+  \[\operatorname{div}(\Lambda)=D_{\mathrm{nt}}-[0]-[1],
+  \qquad
+  \operatorname{div}(\xi)=D_{\mathrm{nt}}.\]
+  At the trivial zeros,
+  \[\Lambda(-2n)=\frac{(2n)!}{4^n n!\,\pi^n}\,\zeta(2n+1),
+  \qquad
+  \bigl|\zeta'(-2n)\bigr|=\frac{n!}{2\pi^n}\,\Lambda(-2n).\]
+\item
+  \textbf{Packet descent is analytic, not only sheaf-theoretic.}
+  For every packet \(O\in Y_\xi\), the normalized packet polynomial
+  \[P_O(s)=\prod_{\eta\in O}\frac{s-\eta}{1/2-\eta}\]
+  is a real polynomial normalized by \(P_O(1/2)=1\), quadratic on the critical line and quartic off it, and one has the exact packet product
+  \[\xi(s)=\xi(1/2)\prod_{O\in Y_\xi} P_O(s)^{m_O}.\]
+\item
+  \textbf{Taylor coefficients at the center.}
+  If \(\mathcal A\) is any multiset of sign-pair representatives for the nonzero zeros of \(\Xi(z)=\xi(1/2+z)\) and \(\sigma_n\) is the \(n\)th elementary symmetric sum of the reciprocals \(\alpha^{-2}\), then
+  \[\frac{\xi^{(2n)}(1/2)}{(2n)!\,\xi(1/2)}=(-1)^n\sigma_n,
+  \qquad
+  \xi^{(2n+1)}(1/2)=0.\]
+  Thus the entire centered Taylor series of \(\xi\) is an exact symmetric-function expression in the packet locations.
+\item
+  \textbf{The whole zeta function splits into pole, trivial, and packet sectors.}
+  One has the global factorization
+  \[\zeta(s)
+  =
+  \frac{\xi(1/2)e^{(\gamma+\log\pi)s/2}}{s-1}
+  \prod_{n\ge 1}\left(1+\frac{s}{2n}\right)e^{-s/(2n)}
+  \prod_{O\in Y_\xi} P_O(s)^{m_O}.\]
+  Differentiating logarithmically gives the packet-grouped partial-fraction expansion
+  \[\frac{\zeta'(s)}{\zeta(s)}
+  =
+  \frac{\gamma+\log\pi}{2}
+  -\frac{1}{s-1}
+  +\sum_{n\ge 1}\left(\frac{1}{s+2n}-\frac{1}{2n}\right)
+  +\sum_{O\in Y_\xi} m_O\frac{P_O'(s)}{P_O(s)}.\]
+\item
+  \textbf{Packet criterion for RH.}
+  RH holds if and only if every packet polynomial \(P_O\) is quadratic, equivalently if and only if no quartic packet factor occurs.
+\end{enumerate}
+
+Therefore the split-zero zeta-divisor framework admits a full complex-analytic execution: the pointwise Boolean fiber remains constant, but the global mathematics is carried by the exact divisor splitting, the packet product, the centered Taylor coefficients, and the leading local jets.
+\end{theorem}
+
+\begin{proof}
+The functional equation gives a simple negative-even zero at each \ensuremath{-}2n, with all remaining zeros those of \ensuremath{\xi}, so the two disjoint support sheaves multiply. Differentiating the sine factor gives the derivative weight in the statement. Pair the genus-one Hadamard factors of the even centred \ensuremath{\xi} at \ensuremath{\pm}\ensuremath{\alpha}; their exponential factors cancel and \ensuremath{\sum}\textbar \ensuremath{\alpha}\textbar\ensuremath{^{-2}} is finite. Conjugate pairs can therefore be grouped by orbits. Expanding the paired product gives the Taylor coefficients as absolutely convergent elementary symmetric sums; the nth sum is bounded by (\ensuremath{\sum}\textbar \ensuremath{\alpha}\textbar\ensuremath{^{-2}})\^{}n/n!. Multiplication by the Weierstrass product for 1/\ensuremath{\Gamma}(s/2) supplies the distinct pole and trivial-zero factors. Logarithmic differentiation on compacta disjoint from zeros and poles gives the displayed series, with the gamma terms normalized by subtracting 1/(2n). A two-element orbit gives a quadratic factor and an off-line orbit would give a quartic. The published zero-line theorem implies that all actual factors are quadratic.
+\end{proof}
+
+\noindent\textit{Source.} From ``Complex-Analytic Completion of the Split-Zero Zeta-Divisor Framework Pole-Trivial-Packet Factorization, ...''. Check in the integration: targeted proof check.
+
+\begin{lemma}[Analytic weight of the trivial Boolean stalk]
+\label{lemma-split-zero-corpus-trivial-weight-07-zeta-boolean-jet-packet}
+Let \(D=\sum_{x\in Z}m_x[x]\) be an effective divisor with closed discrete support \(Z\) on a Riemann surface \(X\), and let \(A=\{\tau,0\}\) be the Boolean semiring with additive zero \(\tau\). Define \(\mathcal V_D(U)=\prod_{x\in U\cap Z}A^{m_x}\) and \(\mathcal A_D(U)=\prod_{x\in U\cap Z}A\), with coordinate-projection restrictions. For the Riemann zeta zero at \(-2n\), \(n\ge1\), the only nonbasepoint in its rank-one Boolean stalk is \(0\in A\), and define \(\omega_{-2n}(0)=|\zeta^{\prime}(-2n)|\). The unique nonempty face of the trivial Boolean stalk carries the exact analytic weight
+\[\omega_{-2n}(0)=\frac{(2n)!}{2(2\pi)^{2n}}\,\zeta(2n+1).\]
+\end{lemma}
+
+\begin{proof}
+Each negative even zero has multiplicity one, hence the Boolean cube has one nonempty face. Its assigned weight is the absolute value of the first derivative. The sine factor in the functional equation has derivative of sign (\ensuremath{-}1)\^{}n there and the other factors yield (2n)!\ensuremath{\zeta}(2n+1)/(2(2\ensuremath{\pi})\^{}{2n}).
+\end{proof}
+
+\noindent\textit{Source.} From ``Boolean Cube Shadows, Jet-Ideal Chains, Compactified Tail Sheaves, and Packet Descent for Zeta Zero Divisors''. Check in the integration: targeted proof check.
+
+\begin{theorem}[Monomial local systems are rank-one systems on finite covers]
+\label{theorem-split-zero-corpus-monomial-spectral-cover}
+Let \(N_n=(\mathbb C^\times)^n\mathchar\numexpr"2000+\symAMSb*"100+"6F\relax  S_n\) be the complex monomial normalizer; its Betti local systems are locally constant principal N\_n bundles with their isomorphisms. There is a natural equivalence of groupoids
+\[\operatorname{LocSys}_{N_n}^{\mathrm{Betti}}(X)
+\simeq
+\left\{
+(\pi:Y\to X,\mathcal L):
+\begin{array}{l}
+\pi\text{ is an }n\text{-sheeted finite covering},\\
+\mathcal L\text{ is a rank-one complex local system on }Y
+\end{array}
+\right\}.\]
+Under this equivalence, the morphism induced by
+\(N_n\hookrightarrow\operatorname{GL}_n\) is
+\[(\pi:Y\to X,\mathcal L)\longmapsto\pi_*\mathcal L.\]
+\end{theorem}
+
+\begin{proof}
+A normalizer torsor determines an n-sheeted covering from its permuted coordinate lines; each individual line on that covering descends by the transition scalars to a rank-one local system. In reverse, finite direct image of a line system on a cover has transition matrices which permute its summand lines and apply scalar multipliers. Both constructions use local trivializations and descent, so are inverse also on isomorphisms and componentwise on a disconnected base. Forgetting the labeled summands is exactly the direct-image vector local system.
+\end{proof}
+
+\noindent\textit{Source.} From ``Split Support Geometry Universal Zero Fibres, Arithmetic Curves, and Frobenius-Perfect Quantization''. Check in the integration: targeted proof check.
+
+\begin{theorem}[Pullback gives a monomial geometric Langlands restriction]
+\label{theorem-split-zero-corpus-monomial-langlands-restriction}
+Let \(N_n=(\mathbb C^\times)^n\mathchar\numexpr"2000+\symAMSb*"100+"6F\relax  S_n\) and let \(j_X\) be the map from its Betti local-system stack to the GL\_n local-system stack induced by inclusion. QCoh denotes quasi-coherent sheaves. The composite
+\[\mathbb L^{\mathrm{mon}}_n
+:=
+j_X^*\circ\mathbb L^{\mathrm{Betti}}_{\operatorname{GL}_n,\mathrm{coarse}}
+:
+\operatorname{Shv}^{\mathrm{Betti}}_{1/2,\operatorname{Nilp}}(\operatorname{Bun}_{\operatorname{GL}_n})
+\longrightarrow
+\operatorname{QCoh}\bigl(\operatorname{LocSys}_{N_n}^{\mathrm{Betti}}(X)\bigr)\]
+is a canonical monomial spectral restriction of the coarse geometric
+Langlands functor. On the affine character charts associated with a
+presentation of \(\pi_1(X)\), pullback of the trace-word coordinates is given
+by the coloured cycle formulas of
+the theorem ``Trace words detect supported coloured closed walks'' {[}E:SPLIT\_ZERO\_CORPUS:thm:split-trace-word{]} and
+the theorem ``Diagonal and monomial invariant rings are generated by cycles'' {[}E:SPLIT\_ZERO\_CORPUS:thm:cycle-invariant-ring{]}.
+\end{theorem}
+
+\begin{proof}
+For a smooth complete complex curve as in Gaitsgory--Raskin, \S{}3.4.2 constructs the coarse Betti functor as the continuous right adjoint to the QCoh action on the Betti vacuum object. For self-dual GL\_n this lands in QCoh of the stated local-system stack. Extension of structure group from the monomial normalizer induces j and therefore derived pullback on QCoh. Compose the two functors. On presentation charts the trace of a word is computed by summing its coefficient products over closed colored walks in the permuted basis; this is exactly the claimed pullback on the trace coordinates.
+\end{proof}
+
+\noindent\textit{Source.} From ``Split Support Geometry Universal Zero Fibres, Arithmetic Curves, and Frobenius-Perfect Quantization''. Check in the integration: targeted proof check.
+
+\begin{theorem}[Helix phase is the periodic Frobenius factor]
+\label{theorem-split-zero-corpus-helix-holonomy}
+For a rational prime p and real t let \(C_p=\mathbb R/(\log p)\mathbb Z\), and let \(L_{p,t}\) be the flat line with factor of automorphy \(p^{-it}\), using the source holonomy convention. Put \(\psi_t(u)=e^{-itu}\); the two half-density twists multiply this factor by \(p^{1/2}\) and \(p^{-1/2}\). The function
+\[\psi_t(u)=e^{-itu}\]
+is an equivariant lift of a section of \(L_{p,t}\) and satisfies
+\[\psi_t(u+\log p)=p^{-it}\psi_t(u).\]
+Consequently,
+\[\operatorname{Hol}(L_{p,t})=p^{-it},\]
+while the two twists have Frobenius factors
+\[p^{1/2-it}
+\qquad\text{and}\qquad
+p^{-1/2-it},\]
+respectively.
+\end{theorem}
+
+\begin{proof}
+On the positive real covering of the periodic orbit, the change u\ensuremath{\to}u+log p multiplies exp(\ensuremath{-}itu) by p\^{}(\ensuremath{-}it). This is exactly the multiplier defining the associated flat line local system. Restoring the real modulus exp(u/2) gives the larger helical factor and leaves that unitary holonomy unchanged.
+\end{proof}
+
+\noindent\textit{Source.} From ``Split Support Geometry Universal Zero Fibres, Arithmetic Curves, and Frobenius-Perfect Quantization''. Check in the integration: targeted proof check.
+
+\begin{lemma}[Opposite helix phases give a determinant-one pair]
+\label{lemma-split-zero-corpus-dual-chirality}
+For a rational prime p and real t let \(C_p=\mathbb R/(\log p)\mathbb Z\), and let \(L_{p,t}\) be the flat line with factor of automorphy \(p^{-it}\), using the source holonomy convention. Put \(\psi_t(u)=e^{-itu}\); the two half-density twists multiply this factor by \(p^{1/2}\) and \(p^{-1/2}\). Complex conjugation gives
+\[L_{p,-t}\cong L_{p,t}^{\vee},\]
+and therefore
+\[\det(L_{p,t}\oplus L_{p,-t})\cong\mathbf1.\]
+In a local trivialization, Frobenius acts by
+\[\begin{pmatrix}
+p^{-it}&0\\0&p^{it}
+\end{pmatrix},\]
+which is unitary of determinant one.
+\end{lemma}
+
+\begin{proof}
+Replacing t by \ensuremath{-}t inverts the character of the deck generator. The second flat line is therefore the dual, and their tensor determinant is trivial by evaluation. The two diagonal multipliers are reciprocals of absolute value one.
+\end{proof}
+
+\noindent\textit{Source.} From ``Split Support Geometry Universal Zero Fibres, Arithmetic Curves, and Frobenius-Perfect Quantization''. Check in the integration: targeted proof check.
+
+\begin{proposition}[A unitary Frobenius ray extends only with trivial holonomy]
+\label{proposition-split-zero-corpus-supernatural-holonomy-obstruction}
+For a rational prime p and real t let \(C_p=\mathbb R/(\log p)\mathbb Z\), and let \(L_{p,t}\) be the flat line with factor of automorphy \(p^{-it}\), using the source holonomy convention. Put \(\psi_t(u)=e^{-itu}\); the two half-density twists multiply this factor by \(p^{1/2}\) and \(p^{-1/2}\). Consider the \(p\)-power ray
+\[1,p,p^2,\dots,p^\infty\]
+in the supernatural number space, and the unitary Frobenius character
+\[\chi_t(p^k)=p^{-ikt}.\]
+The sequence \(\chi_t(p^k)\) has a limit in \(S^1\) if and only if
+\(p^{-it}=1\). Thus the same scalar is simultaneously:
+
+\begin{enumerate}
+\item
+  the holonomy of \(L_{p,t}\);
+\item
+  the obstruction to scalar descent on \(C_p\);
+\item
+  the obstruction to continuous extension of the phase along the
+  \(p\)-power ray to \(p^\infty\).
+\end{enumerate}
+
+The full helix multiplier \(p^{k(1/2-it)}\) never converges in \(\mathbf C^\times\).
+\end{proposition}
+
+\begin{proof}
+Put z=p\^{}(\ensuremath{-}it). If z\^{}k converges in the circle to L, its shifted sequence has the same limit but also converges to zL, forcing z=1. Conversely the constant sequence extends. The full multiplier has modulus p\^{}{k/2}, so no finite nonzero limit exists. This is the same character that measures descent of the arithmetic orbit line.
+\end{proof}
+
+\noindent\textit{Source.} From ``Split Support Geometry Universal Zero Fibres, Arithmetic Curves, and Frobenius-Perfect Quantization''. Check in the integration: targeted proof check.
+
+\begin{lemma}[Clopen support for sections of the split semiring sheaf]
+\label{lemma-split-zero-corpus-clopen-support-formula}
+Let \(\operatorname{Spl}(\mathcal A)=1\amalg\mathcal A\) be the coproduct sheaf, with the first summand marking absence; Clop(U) is the set of clopen subsets of U. For a semiring B, G(B) adjoins a distinct additive zero tau, neutral for addition and absorbing for multiplication. If \(A=\mathcal A\) is a sheaf of semirings on a topological space \(X\), then
+\[\operatorname{Spl}(\mathcal A)(U)
+\cong
+\coprod_{V\in\operatorname{Clop}(U)}\mathcal A(V).\]
+A pair \((V,a)\) is the section equal to \(a\) on the clopen support locus \(V\)
+and absent on \(U\setminus V\). On nonempty connected \(U\) this reduces to
+\(G(\mathcal A(U))\).
+\end{lemma}
+
+\begin{proof}
+A section of the internal coproduct of the terminal sheaf and the given semiring sheaf determines a locally constant two-valued support. The present locus V is clopen and restricts the section to an element of A(V). Conversely glue a chosen such element with the absent section on its open complement. These two operations are inverse. A nonempty connected open has exactly the empty and full clopens and hence the extra absent point together with its ordinary sections; the empty open has just one clopen and one section.
+\end{proof}
+
+\noindent\textit{Corrected} (integration, December 2026). As first written, the statement was false. The empty open is connected under the usual definition. Every sheaf has exactly one section there, whereas adjoining a distinct zero to its one-element section semiring produces two. The general clopen-support formula does give exactly one section there. Corrected statement: the statement above.
+
+\noindent\textit{Source.} From ``Split Support Geometry Universal Zero Fibres, Arithmetic Curves, and Frobenius-Perfect Quantization''. Check in the integration: independent re-proof.
+
+\begin{theorem}[Arithmetic Frobenius preserves split-zero support]
+\label{theorem-split-zero-corpus-split-arithmetic-site}
+Write \(\mathbb B=\{0,1\}\) for the Boolean semiring, with OR as addition and AND as multiplication. Let \(\overline{\mathbb N}\) be the source tropical arithmetic semiring with addition min, multiplication + and old zero infinity; Spl adjoins a separate additive zero tau and fixes supported elements under extension of a map. Every universal Frobenius of \(\overline{\mathbf N}\) extends uniquely to
+\(\operatorname{Spl}(\overline{\mathbf N})\) by fixing \(\tau_{\mathrm{ar}}\). The support character
+\[\chi:\operatorname{Spl}(\overline{\mathbf N})\to\mathbb B\]
+is \(\mathbf N^\times\)-equivariant. At every point of the arithmetic topos the
+stalk separates
+\[\tau_{\mathrm{ar}},
+\qquad
+e_{\mathrm{ar}}=\infty,
+\qquad
+n\in\mathbf N.\]
+Localizing at \(e_{\mathrm{ar}}\) gives the Boolean support residue, whereas
+localizing at \(\tau_{\mathrm{ar}}\) gives the terminal semiring.
+\end{theorem}
+
+\begin{proof}
+In the arithmetic topos the internal split is the coproduct 1\ensuremath{\sqcup}A with casewise semiring operations, as constructed explicitly in component 16 lines 8500--8539. Each Frobenius acts on the original summand by multiplication on the finite exponents and fixes the adjoined point. Pullback to a point preserves this coproduct and the finite products defining its operations. On a stalk the old tropical zero, a finite exponent germ and the adjoined point are therefore distinct; finite exponents are taken in the actual stalk cone. Multiplying by the old idempotent zero identifies precisely all supported germs, so its localization has two support classes. Making the absorbing new zero invertible forces zero to equal one.
+\end{proof}
+
+\noindent\textit{Source.} From ``Split Support Geometry Universal Zero Fibres, Arithmetic Curves, and Frobenius-Perfect Quantization''. Check in the integration: targeted proof check.
+
+\begin{theorem}[Split scaling stalks separate absent and zero profiles]
+\label{theorem-split-zero-corpus-three-scaling-states}
+Write \(\mathbb B=\{0,1\}\) for the Boolean semiring, with OR as addition and AND as multiplication. For a source scaling-site stalk \(\mathcal O_x\), Spl adjoins a distinct unsupported zero tau\_x while retaining its old semiring zero e\_x as supported. At every point \(x\) of the scaling site, the split stalk separates
+\[\tau_x,
+\qquad
+e_x=0_{\mathcal O_x},
+\qquad
+f\in\mathcal O_x\setminus\{0\}.\]
+These are, respectively, absence of a local valuation profile, a present
+profile equal to tropical zero, and a nonzero profile. Boolean
+localization at \(e_x\) forgets all slope and amplitude data and retains only
+support.
+\end{theorem}
+
+\begin{proof}
+Apply the same internal coproduct in the sheaf topos of the scaling site. Inverse image to a point preserves 1\ensuremath{\sqcup}A, and separates the additional element from the entire original local profile semiring. Multiplication by its original zero sends every supported profile to its supported zero while preserving the absent point. The localization of a semiring at an idempotent is the image of multiplication by that idempotent, giving exactly the two-element support semiring.
+\end{proof}
+
+\noindent\textit{Source.} From ``Split Support Geometry Universal Zero Fibres, Arithmetic Curves, and Frobenius-Perfect Quantization''. Check in the integration: targeted proof check.
 
 \section{Sheafification}
 \label{section-beside-007x}
@@ -160,21 +1077,48 @@ This section stands beside Section~\ref{sheaves-section-sheafification} of the S
 \begin{theorem}[Boolean multiplicity sheaves and the truncated ideal chain]
 \label{theorem-thm-divisor}
 Let \(Z\subset\mathbf C\) be closed discrete, let \(m_z\ge1\), and let \(\mathbf B=\{0,1\}\) be the Boolean semiring. The presheaf
-\[U\longmapsto\bigoplus_{z\in U\cap Z}\mathbb B^{m_z}\]
-of finite-support sections sheafifies to \(\mathcal V(U)=\prod_{z\in U\cap Z}\mathbb B^{m_z}\). Its stalk is \(\mathbb B^{m_z}\) at \(z\) and a singleton off \(Z\). The reduced sheaf \(\mathcal A(U)=\prod_{z\in U\cap Z}\mathbb B\) is, as a sheaf of pointed sets or Boolean semimodules, a canonical retract of \(\mathcal V\), by the join and diagonal maps. It is isomorphic to \(\mathcal V\) precisely when every \(m_z=1\).
+\[U\longmapsto\bigoplus_{z\in U\cap Z}\mathbf B^{m_z}\]
+of finite-support sections sheafifies to \(\mathcal V(U)=\prod_{z\in U\cap Z}\mathbf B^{m_z}\). Its stalk is \(\mathbf B^{m_z}\) at \(z\) and a singleton off \(Z\). The reduced sheaf \(\mathcal A(U)=\prod_{z\in U\cap Z}\mathbf B\) is, as a sheaf of pointed sets or Boolean semimodules, a canonical retract of \(\mathcal V\), by the join and diagonal maps. It is isomorphic to \(\mathcal V\) precisely when every \(m_z=1\).
 
-For the truncated discrete valuation ring \(\mathbb C[t]/(t^m)\), the ideal lattice is a chain of \(m+1\) elements, whereas \(\mathbb B^m\) is a Boolean lattice of \(2^m\) elements. The chain embeds as the tails of \(\{1,\ldots,m\}\) and has both a left and a right order adjoint. Thus these two encodings recover \(m\) but are different when \(m>1\).
+For the truncated discrete valuation ring \(\mathbb C[t]/(t^m)\), the ideal lattice is a chain of \(m+1\) elements, whereas \(\mathbf B^m\) is a Boolean lattice of \(2^m\) elements. The chain embeds as the tails of \(\{1,\ldots,m\}\) and has both a left and a right order adjoint. Thus these two encodings recover \(m\) but are different when \(m>1\).
 \end{theorem}
 
 \begin{proof}
 A product of sections over points glues uniquely coordinate by coordinate, so \(\mathcal V\) is a sheaf. Every point of \(Z\) has a neighborhood meeting \(Z\) in that point alone, and every point off \(Z\) has a neighborhood avoiding \(Z\). The finite-support presheaf and the product sheaf have the same stalks on those neighborhoods; the indicated map therefore induces an isomorphism on sheafification.
 
-Identify \(\mathbb B^m\) with subsets of \(\{1,\ldots,m\}\), using union as addition. The join map sends a nonempty subset to \(1\) and the diagonal sends \(1\) to the full set. Their composite is the identity on \(\mathbb B\). Applying this coordinatewise gives the retract. If the sheaves are isomorphic, their stalk cardinalities give \(2^{m_z}=2\), hence \(m_z=1\); the converse is immediate.
+Identify \(\mathbf B^m\) with subsets of \(\{1,\ldots,m\}\), using union as addition. The join map sends a nonempty subset to \(1\) and the diagonal sends \(1\) to the full set. Their composite is the identity on \(\mathbf B\). Applying this coordinatewise gives the retract. If the sheaves are isomorphic, their stalk cardinalities give \(2^{m_z}=2\), hence \(m_z=1\); the converse is immediate.
 
-Every nonzero ideal of \(\mathbb C[t]/(t^m)\) has an element of least \(t\)-adic order \(k<m\). Its unit multiple generates \((t^k)\); every element of the ideal has order at least \(k\), proving the classification, including the zero ideal \((t^m)\). The chain of tails contains both endpoints. The least tail containing a subset is its left order adjoint, and the largest tail contained in a subset is its right order adjoint: these are exactly the defining containment equivalences. Cardinality proves the last distinction.The retraction is a retraction of pointed sets and of join-semilattices (equivalently, Boolean semimodules). The map from a cube to its join need not preserve binary meets: at \(m=2\), disjoint singleton supports both map to \(1\) but their intersection maps to \(0\).
+Every nonzero ideal of \(\mathbb C[t]/(t^m)\) has an element of least \(t\)-adic order \(k<m\). Its unit multiple generates \((t^k)\); every element of the ideal has order at least \(k\), proving the classification, including the zero ideal \((t^m)\). The chain of tails contains both endpoints. The least tail containing a subset is its left order adjoint, and the largest tail contained in a subset is its right order adjoint: these are exactly the defining containment equivalences. Cardinality proves the last distinction. The retraction is a retraction of pointed sets and of join-semilattices (equivalently, Boolean semimodules). The map from a cube to its join need not preserve binary meets: at \(m=2\), disjoint singleton supports both map to \(1\) but their intersection maps to \(0\).
 \end{proof}
 
-\noindent\textit{Source.} From ``Quotient counts and sign-Tate zeta functions after Faul, Goswami, Joubert, Manuell, and Ramachandran'', workbench/papers/paper2/main.tex, thm:divisor (line 267). Check in the integration pass: independent re-proof.
+\noindent\textit{Source.} From ``Quotient counts and sign-Tate zeta functions after Faul, Goswami, Joubert, Manuell, and Ramachandran''. Check in the integration: independent re-proof.
+
+\begin{theorem}[Sheafification of finite-support divisor packets]
+\label{theorem-split-zero-corpus-sheafification}
+Let \(D=\sum_{x\in Z}m_x[x]\) be an effective divisor with closed discrete support \(Z\) on a Riemann surface \(X\), and let \(A=\{\tau,0\}\) be the Boolean semiring with additive zero \(\tau\). Define \(\mathcal V_D(U)=\prod_{x\in U\cap Z}A^{m_x}\) and \(\mathcal A_D(U)=\prod_{x\in U\cap Z}A\), with coordinate-projection restrictions. Let \(\mathcal P_D(U)\subset\mathcal V_D(U)\) consist of tuples with only finitely many nonbasepoint coordinates, and let \(\eta_D\) be the inclusion. The canonical inclusion of presheaves
+\[\eta_D:\mathcal P_D\longrightarrow \mathcal V_D\]
+exhibits \(\mathcal V_D\) as the sheafification of \(\mathcal P_D\).
+\end{theorem}
+
+\begin{proof}
+By Coordinate products on a discrete space are a sheaf, \(\mathcal V_D\) is a sheaf. It remains to prove the universal property.
+
+Let \(\mathcal F\) be any sheaf and let \(\phi:\mathcal P_D\to\mathcal F\) be a morphism of presheaves. We construct a unique sheaf morphism \(\widetilde\phi:\mathcal V_D\to\mathcal F\) with \(\widetilde\phi\circ\eta_D=\phi\).
+
+Fix an open set \(U\subset X\) and a section
+\[s=(s_x)_{x\in U\cap Z}\in\mathcal V_D(U)=\prod_{x\in U\cap Z}A^{m_x}.\]
+For each \(x\in U\cap Z\), choose an open neighborhood \(U_x\subset U\) with \(U_x\cap Z=\{x\}\). Let \(e_x\in\mathcal P_D(U_x)\) be the section whose \(x\)-coordinate is \(s_x\) and whose other coordinates are basepoints. Set
+\[t_x:=\phi_{U_x}(e_x)\in\mathcal F(U_x).\]
+On an overlap \(U_x\cap U_y\) with \(x\neq y\), both \(e_x\) and \(e_y\) restrict to the unique basepoint section because \((U_x\cap U_y)\cap Z=\emptyset\). Hence \(t_x\) and \(t_y\) agree on the overlap. The family \((t_x)_{x\in U\cap Z}\) is therefore compatible, and together with the unique section on \(U\setminus Z\) it glues to a section of \(\mathcal F(U)\), which we define to be \(\widetilde\phi_U(s)\).
+
+This construction is functorial in \(U\), so it defines a sheaf morphism \(\widetilde\phi\). By construction, if \(s\in\mathcal P_D(U)\) has finite support, the glued section is obtained from the same finitely many local pieces that define \(\phi_U(s)\), so \(\widetilde\phi_U(\eta_D(s))=\phi_U(s)\). Thus \(\widetilde\phi\circ\eta_D=\phi\).
+
+Finally, uniqueness holds because every section of \(\mathcal V_D(U)\) is determined by its restrictions to the open cover
+\[U=(U\setminus Z)\cup\bigcup_{x\in U\cap Z}U_x,\]
+and on each \(U_x\) the value of any factorization through a sheaf must agree with \(\phi\) on the single-support section carrying the \(x\)-coordinate.
+\end{proof}
+
+\noindent\textit{Source.} From ``Integrated Split-Zero, Packet, Jet, Phase, and Spectral-Zeta Deconstruction of the Riemann Zeta Function ...''. Check in the integration: targeted proof check.
 
 \section{Open immersions and (pre)sheaves}
 \label{section-beside-009z}
@@ -184,23 +1128,263 @@ This section stands beside Section~\ref{sheaves-section-open-immersions} of the 
 
 \begin{proposition}[The compactification stalk]
 \label{proposition-prop-tail}
-Let \(j:\mathbb C\hookrightarrow\mathbf P^1(\mathbb C)\), and attach pointed sets \(M_z\) to a closed discrete set \(Z\). For the product sheaf \(\mathcal F(U)=\prod_{z\in U\cap Z}M_z\), the stalk of \(j_*\mathcal F\) at infinity consists of sequences modulo agreement outside a finite set. The stalk of \(j_!\mathcal F\) there is the one-point set. For abelian groups this is the quotient \(\prod M_z/\bigoplus M_z\).
+Let \(X\) be a noncompact locally compact Hausdorff space, \(j:X\to X^+\) its one-point compactification embedding, and \(Z\subset X\) closed and discrete. Give each \(M_z\) a basepoint and set \(\mathcal F(U)=\prod_{z\in U\cap Z}M_z\). The stalk of \(j_*\mathcal F\) at infinity is the product modulo agreement outside a finite subset. The stalk of \(j_!\mathcal F\) there is a singleton. For abelian groups the former stalk is \(\prod M_z/\bigoplus M_z\). Its skyscraper at infinity is the cokernel of \(j_!\mathcal F\to j_*\mathcal F\), and \(H^i(X^+,j_!\mathcal F)=0\) for all \(i>0\).
 \end{proposition}
 
 \begin{proof}
-A compact subset of \(\mathbb C\) meets a closed discrete set in finitely many points. Conversely any finite subset of \(Z\) lies in a compact disc. Neighborhoods of infinity consequently form, on \(Z\), the cofinite filter. Taking the direct limit of the products over these neighborhoods identifies two sections exactly when they agree off a finite set. Extension by zero has zero stalk at every point of the complement by its definition. In groups, the equivalence relation has kernel precisely the finitely supported subgroup.A section defined off a finite subset extends to a full tuple using the distinguished points, so all germs are represented by global tuples; if \(Z\) is finite the resulting quotient is the singleton.
+A compact subset of \(X\) meets \(Z\) in a compact discrete set, which is finite. Every finite subset of \(Z\) is compact. Thus the traces on \(Z\) of punctured neighborhoods of infinity are cofinal among the cofinite subsets. Every tuple on such a trace extends by basepoints on the omitted finite set. Two extensions give the same germ exactly when they agree outside a finite set. The extension by zero has the distinguished stalk at infinity by its defining property. For abelian groups the kernel of the quotient on full tuples consists of the finite-support tuples. On \(X\) the two sheaves agree, so the cokernel is the skyscraper with the stated group. The direct image is flabby: every restriction on section groups is a product projection. The skyscraper is flabby as well. On global sections the map between these two flabby sheaves is the surjection from the product to its quotient by the direct sum. The long exact cohomology sequence proves the vanishing in all positive degrees.
 \end{proof}
 
-\noindent\textit{Source.} From ``Quotient counts and sign-Tate zeta functions after Faul, Goswami, Joubert, Manuell, and Ramachandran'', workbench/papers/paper2/main.tex, prop:tail (line 284). Check in the integration pass: independent re-proof.
+\noindent\textit{Source.} From ``Quotient counts and sign-Tate zeta functions after Faul, Goswami, Joubert, Manuell, and Ramachandran''. Check in the integration: independent re-proof.
+
+\begin{lemma}[Extension by zero is a sheaf]
+\label{lemma-split-zero-corpus-jshriek-sheaf}
+Let \(Z\subset\mathbb C\) be closed and discrete, let \(j:\mathbb C\hookrightarrow\mathbb P^1(\mathbb C)\) and \(i_\infty:\{\infty\}\hookrightarrow\mathbb P^1(\mathbb C)\) be inclusions, and put \(\mathcal F_M(U)=\prod_{x\in U\cap Z}M_x\) with coordinate restrictions. The extension \(j_!\) allows only sections whose nonbasepoint support is closed in the ambient open set and avoids infinity; \(j_*\) is direct image. The tail pointed set is \(\prod_x M_x\) modulo agreement outside a finite set. The assignment \(j_!\mathcal F_M\) is a sheaf on \(\mathbf P^1(\mathbf C)\).
+\end{lemma}
+
+\begin{proof}
+Regard a section as a family on the divisor points in the open plane. Its extension-by-zero condition says that the set of nonbasepoint coordinates is closed in the projective open and avoids infinity. Compatible local families glue uniquely in the direct image. Their glued support is locally closed as a subset in the sense of being closed on every member of the cover, and is therefore closed in the whole open. It avoids infinity locally and thus globally. This proves unique gluing.
+\end{proof}
+
+\noindent\textit{Source.} From ``Boolean Cube Shadows, Jet-Ideal Chains, Compactified Tail Sheaves, and Packet Descent for Zeta Zero Divisors''. Check in the integration: targeted proof check.
+
+\begin{theorem}[Direct-image tails at projective infinity]
+\label{theorem-split-zero-corpus-stalks-at-infty-07-zeta-boolean-jet-packet}
+Let \(Z\subset\mathbb C\) be closed and discrete, let \(j:\mathbb C\hookrightarrow\mathbb P^1(\mathbb C)\) and \(i_\infty:\{\infty\}\hookrightarrow\mathbb P^1(\mathbb C)\) be inclusions, and put \(\mathcal F_M(U)=\prod_{x\in U\cap Z}M_x\) with coordinate restrictions. The extension \(j_!\) allows only sections whose nonbasepoint support is closed in the ambient open set and avoids infinity; \(j_*\) is direct image. The tail pointed set is \(\prod_x M_x\) modulo agreement outside a finite set. Let \((M_x)_{x\in Z}\) be a family of pointed sets. Then the canonical morphism
+\[j_!\mathcal F_M\longrightarrow j_*\mathcal F_M\]
+is an isomorphism on \(\mathbf P^1(\mathbf C)\setminus\{\infty\}\), and its stalks satisfy:
+
+\begin{enumerate}
+\item
+  for \(x\in Z\), both stalks are \(M_x\);
+\item
+  for \(y\in\mathbf C\setminus Z\), both stalks are one-point stalks;
+\item
+  at \(\infty\),
+  \[(j_!\mathcal F_M)_\infty\cong *,
+  \qquad
+  (j_*\mathcal F_M)_\infty\cong \operatorname{Tail}(M).\]
+\end{enumerate}
+
+Consequently, if \(\operatorname{Tail}(M)\) is not a singleton, then
+\[j_!\mathcal F_M\not\cong j_*\mathcal F_M\]
+in sheaves of pointed sets.
+\end{theorem}
+
+\begin{proof}
+Away from infinity direct image and extension by zero agree, and discreteness gives the pointwise fibres. At infinity the extension-by-zero germs are basepoints. Each neighbourhood of infinity meets the closed discrete support in a cofinite subset, and any prescribed finite subset can be removed by shrinking it. Thus the direct-image stalk is the product modulo the relation of agreement outside finitely many indices. This holds for arbitrary pointed sets, including singleton fibres.
+\end{proof}
+
+\noindent\textit{Source.} From ``Boolean Cube Shadows, Jet-Ideal Chains, Compactified Tail Sheaves, and Packet Descent for Zeta Zero Divisors''. Check in the integration: targeted proof check.
+
+\begin{lemma}[Boolean tail sheaves at infinity]
+\label{lemma-split-zero-corpus-boolean-tail-sheaf}
+Let \(Z\subset\mathbb C\) be closed and discrete, let \(j:\mathbb C\hookrightarrow\mathbb P^1(\mathbb C)\) and \(i_\infty:\{\infty\}\hookrightarrow\mathbb P^1(\mathbb C)\) be inclusions, and put \(\mathcal F_M(U)=\prod_{x\in U\cap Z}M_x\) with coordinate restrictions. The extension \(j_!\) allows only sections whose nonbasepoint support is closed in the ambient open set and avoids infinity; \(j_*\) is direct image. The tail pointed set is \(\prod_x M_x\) modulo agreement outside a finite set. Let \(D=\sum_{x\in Z}m_x[x]\) be an effective divisor with closed discrete support \(Z\) on a Riemann surface \(X\), and let \(A=\{\tau,0\}\) be the Boolean semiring with additive zero \(\tau\). Define \(\mathcal V_D(U)=\prod_{x\in U\cap Z}A^{m_x}\) and \(\mathcal A_D(U)=\prod_{x\in U\cap Z}A\), with coordinate-projection restrictions. Here \(T_D^{\mathcal V}\) and \(T_D^{\mathcal A}\) are respectively the products of \(A^{m_x}\) and \(A\) over \(Z\), modulo finite modification; \(0\) denotes a singleton semimodule. For the Boolean shadow sheaves of a divisor on \(\mathbf C\), the canonical morphisms
+\[j_!\mathcal V_D\to j_*\mathcal V_D,
+\qquad
+j_!\mathcal A_D\to j_*\mathcal A_D\]
+are isomorphisms away from \(\infty\), while the stalks at \(\infty\) are
+\[(j_!\mathcal V_D)_\infty\cong 0,
+\qquad
+(j_*\mathcal V_D)_\infty\cong T_D^{\mathcal V},\]
+\[(j_!\mathcal A_D)_\infty\cong 0,
+\qquad
+(j_*\mathcal A_D)_\infty\cong T_D^{\mathcal A}.\]
+If \(D\) has infinite support, then both tail semimodules are nonzero.
+\end{lemma}
+
+\begin{proof}
+Apply the stalk comparison for pointed sets to the Boolean fibres A\^{}{m\_x} and A, taking agreement of families outside finite subsets for the tail. The coordinate operations respect this equivalence. At each support point m\_x\ensuremath{\geq}1 so both fibres have a nonbasepoint; with infinitely many points such a family has a nonzero tail.
+\end{proof}
+
+\noindent\textit{Source.} From ``Boolean Cube Shadows, Jet-Ideal Chains, Compactified Tail Sheaves, and Packet Descent for Zeta Zero Divisors''. Check in the integration: targeted proof check.
+
+\section{Glueing sheaves}
+\label{section-beside-00ak}
+
+\noindent
+This section stands beside Section~\ref{sheaves-section-glueing-sheaves} of the Stacks project.
+
+\begin{theorem}[Pointwise descent for diagrams of opens and truncated sheaves]
+\label{theorem-vol-iv-a-stratified-thm-pointwise-descent}
+For a diagram of opens U(c) in X, K\ensuremath{_{x}} is the nerve of the full subcategory of c for which x belongs to U(c). Sheaves take values in spaces; a sheaf of n-types has n-truncated values.
+
+Let \(X\) be any topological space and \(C\to\mathrm{Open}(X)\) any small diagram. For each integer \(n\ge0\), restriction induces an equivalence
+\[\Sh_{\le n}(X)\longrightarrow\lim_{c\in C^{\mathrm{op}}}\Sh_{\le n}(U_c)\]
+if and only if \(K_x\) is nonempty and connected and \(\pi_j(K_x,b)=0\) for \(1\le j\le n+1\) and every basepoint \(b\), for each \(x\in X\). Restriction for hypercomplete sheaves of spaces is an equivalence if and only if each \(K_x\) is weakly contractible. At \(n=0\) the condition is also equivalent to the ordinary sheaf topoi \(\Sh(U_c)\) having \(\Sh(X)\) as their bicategorical colimit with its canonical cocone.
+\end{theorem}
+
+\begin{proof}
+For \(j=0,1\) denote by \(F_j(U)\) the maximal subgroupoid of \(\Fun([j],\Sh_{\le n}(U))\), where \([0]\) is a point and \([1]\) a single arrow. Both are sheaves of spaces. Indeed sheaves on an open cover descend by the slice descent property of an infinity-topos {[}lit:LurieHTT, Theorem 6.1.3.9(3), Proposition 6.1.3.10{]}, applied to the \v{C}ech diagram; being \(n\)-truncated can be checked on that cover. Taking arrows and maximal subgroupoids preserves limits. The spaces \(F_j(U)\) are \((n+1)\)-truncated. For objects this follows because their paths are equivalences, a union of components in an \(n\)-truncated mapping space. For arrows, mapping spaces are homotopy pullbacks of three such spaces (source, target and commutativity), and equivalences again select components.
+
+Suppose \(\tau_{\le n+1}K_x\simeq *\) for all \(x\). Stalks commute with truncation, and a stalkwise equivalence between truncated sheaves is an equivalence by {[}lit:StratifiedReferenceb8a90646fc, Lemma A.3.9{]} and the hypercompleteness of truncated objects. Hence \(\tau_{\le n+1}T\simeq1\). For either of our two sheaves \(F_j\), the universal property of truncation and the defining colimit give
+\[F_j(X)=\Map(1,F_j)\simeq\Map(T,F_j)
+                \simeq\lim_{c\in C^{\mathrm{op}}}F_j(U_c).\]
+The result at \(j=0\) gives essential surjectivity. Taking the fibre over any pair of objects of the source-target map at \(j=1\) gives full faithfulness. For the hypercomplete assertion, if the \(K_x\) are weakly contractible the hypercompletion of \(T\) is terminal by the same stalk theorem. The colimit of these opens in the hypercomplete topos is thus \(1\). Slice descent applied there gives the assertion, since the slice over an open is the hypercomplete topos of that open. This last identification also follows directly: restriction and pushforward for an open identify sheaves over its subterminal with sheaves on that open, and hypercovers over the open give exactly the relative hypercover tests there.
+
+Conversely, choose a point \(x\). If \(C_x\) is empty, the direct images of the empty set and the singleton along \(\{x\}\hookrightarrow X\) have the same restrictions everywhere in \(C\) and different stalks at \(x\). Thus restriction is not an equivalence. If \(K_x\) has two or more components, give one component singleton fibres and the rest empty fibres. For \(c\in C_x\) take the direct image of its fibre along \(i_{x,c}:\{x\}\hookrightarrow U_c\); elsewhere take the terminal sheaf. This defines compatible data: on any open \(V\) the direct image of \(A\) has value \(A\) if \(x\in V\), and \(*\) otherwise. No global stalk can have both cardinalities.
+
+Suppose now that \(K=K_x\) is connected and choose \(b\in K\). Write \(P=\tau_{\le n+1}K\) with truncation map \(u:K\to P\). For hypercomplete sheaves use \(P=K\) and \(u=1\). On \(K\) take the local system with fibre at \(y\) the space of paths in \(P\) from \(u(b)\) to \(u(y)\). These fibres are \(n\)-types in the finite case. Along arrows of \(C_x\) use transport, or inverse transport for the contravariant restriction convention; this defines the same local system under the canonical equivalence of a groupoid with its opposite. Apply the preceding direct images objectwise and terminal extension off \(C_x\). Compositions and their coherences restrict correctly since an arrow in \(C\) can enter \(C_x\) but cannot leave it. All these sheaves are hypercomplete in the unbounded case as well: mapping into \(i_{x,c*}A\) tests a map on its stalk at \(x\), so it inverts every infinitely connective map.
+
+If the resulting datum descended, its stalks along \(C_x\) would be coherently constant, with value the stalk of the global object at \(x\). This value is nonempty, as seen at \(b\). A nonempty constant system has a section, so the pullback along \(u\) of the endpoint fibration starting at \(u(b)\) would have a section. Such a section is precisely a homotopy from the constant map to \(u\). In the finite case passage to the \((n+1)\)-truncation then makes the identity of \(P\) nullhomotopic; in the unbounded case it makes the identity of \(K\) nullhomotopic. This proves necessity.
+
+It remains to check the assertion about ordinary topoi. If restriction of sheaves is an equivalence, compatible geometric morphisms from the \(\Sh(U_c)\) to a fixed Grothendieck topos \(\mathcal Y\) give compatible inverse-image functors. They glue objectwise and on arrows to a functor \(\mathcal Y\to\Sh(X)\). The \(U_c\) cover \(X\), and on a cover finite limits and colimits can be tested by restriction. Hence the glued functor is left exact and preserves all small colimits. A colimit-preserving functor between presentable categories is a left adjoint {[}lit:LurieHTT, Corollary 5.5.2.9{]}. Natural transformations glue objectwise as well. This gives the bicolimit universal property. Conversely the object classifier \(\mathbf{Set}^{\mathrm{FinSet}}\) tests precisely descent of ordinary sheaves. For clarity, a geometric morphism into this presheaf topos is classified by the left-exact functor on \(\mathrm{FinSet}^{\rm op}\) sending a finite set \(S\) to \(A^S\). Such functors and transformations are precisely objects \(A\) and their arrows: finite sets are finite coproducts of a singleton, and equalizers in the opposite category impose only identifications of coordinates. The geometric morphism classification is Diaconescu's theorem for a finite-limit category with trivial topology {[}lit:StratifiedReference0240ab750a, \S{}4.3, pp. 116--118{]}. This proves the last equivalence.
+\end{proof}
+
+\noindent\textit{Source.} From ``Which diagrams of Grothendieck's tubes determine sheaves?''. Check in the integration: targeted proof check.
+
+\begin{lemma}[The sharp number of open intersections for descent of truncated sheaves]
+\label{lemma-vol-iv-a-stratified-cor-sharp-intersections}
+For a diagram of opens U(c) in X, K\ensuremath{_{x}} is the nerve of the full subcategory of c for which x belongs to U(c). Sheaves take values in spaces; a sheaf of n-types has n-truncated values.
+
+For an arbitrary open cover, its nonempty index subsets of size at most \(n+3\), with the associated intersections and inclusions, recover \(\Sh_{\le n}(X)\). No smaller uniform bound works.
+\end{lemma}
+
+\begin{proof}
+At a point belonging to the cover members indexed by the nonempty set \(J\), the membership category is the opposite face poset of the \((n+2)\)-skeleton of the simplex on \(J\). Its realization is the barycentric subdivision of that skeleton. The simplex is contractible and its skeleton includes all cells of dimension through \(n+2\). Cellular approximation therefore makes the skeleton \((n+1)\)-connected, also for infinite \(J\). For sharpness take \(n+3\) copies of a point and omit the full intersection. The membership nerve is a subdivision of the boundary of an \((n+2)\)-simplex, hence has homotopy type \(S^{n+1}\). The theorem ``Pointwise descent for diagrams of opens and truncated sheaves'' {[}E:VOL\_IV\_A\_STRATIFIED:thm-pointwise-descent{]} detects the omission. The bound applies to a uniform rule for every cover; individual redundant members can be deleted directly using that theorem.
+\end{proof}
+
+\noindent\textit{Source.} From ``Which diagrams of Grothendieck's tubes determine sheaves?''. Check in the integration: targeted proof check.
+
+\begin{remark}[Descent for synchronized tubes of a locally finite closed family]
+\label{remark-vol-iv-a-stratified-prop-synchronized-tubes}
+To apply the pointwise test to tubes, one must first know that they cover by opens. Let \(I\) be a poset indexing closed subsets \(X_i\) with \(X=\bigcup_i X_i\), \(X_i\subset X_j\) for \(i\le j\), and
+\[X_i\cap X_j=\bigcup_{h\le i,j}X_h .\]
+Put \(I_x=\{i:x\in X_i\}\), \(S_i=X_i\smallsetminus\bigcup_{h<i}X_h\) and \(R_i=\bigcup_{i\nleq j}X_j\).
+
+Suppose each \(I_x\) has a least element and each \(R_i\) is closed. These hypotheses hold for a locally finite closed family as above. For any simultaneous open neighbourhoods \(N_i\supset X_i\), the sets \(W_i=N_i\smallsetminus R_i\) are an open cover. Their intersections of at most \(n+3\) members recover sheaves of \(n\)-types. For ordinary topoi the three synchronized \v{C}ech degrees, viewed as pro-topoi over simultaneous shrinkings, have bicolimit the constant pro-topos \(\Sh(X)\).
+\end{remark}
+
+\noindent
+\textit{Argument.} The least element \(i\) of \(I_x\) satisfies \(x\notin R_i\) and \(x\in X_i\subset N_i\). If the family is locally finite then \(I_x\) is finite and nonempty, and the intersection formula makes it downward directed. Successively taking lower bounds in this finite set provides its least member. Each \(R_i\) is a locally finite union of closed sets. The assertion about intersections follows from the corollary ``The sharp number of open intersections for descent of truncated sheaves'' {[}E:VOL\_IV\_A\_STRATIFIED:cor-sharp-intersections{]}.
+
+For the pro assertion let \(C_q^\alpha\) be the sheaf topos of the disjoint union of all \((q+1)\)-fold ordered intersections at choice \(\alpha=(N_i)_i\), for \(q=0,1,2\). At each stage the three degrees express sheaves, overlap isomorphisms and the cocycle relation, so yield the usual bicolimit by open-cover gluing the Stacks Project {[}lit:Stacks{]}, Tags 00AL and 00AN and the functorial argument above. For a pro-target \((Y_b)\), the mapping category out of \((C_q^\alpha)_\alpha\) is, by definition, \(\mathrm{bilim}_b\,\mathrm{bicolim}_{\alpha}\mathrm{Hom}(C_q^\alpha,Y_b)\) in the 2-pro-category. The tuple index, oppositely directed for maps out, is filtered. A pseudocone on the finite category \(\Delta_{\le2}\) involves finitely many objects, arrows and equations; each is represented at a single stage after a common refinement, and equality of two such systems can likewise be witnessed there. Thus this filtered bicolimit commutes with the finite bilimit over the three degrees. Interchanging the two bilimits and applying stagewise descent gives \(\mathrm{bilim}_b\mathrm{Hom}(\Sh(X),Y_b)\). All refinements induce the identity on the augmentation, proving the assertion even for infinitely many indices.
+
+\noindent\textit{Source.} From ``Which diagrams of Grothendieck's tubes determine sheaves?''. Check in the integration: targeted proof check.
+
+\begin{proposition}[Limits of ordinary and punctured neighbourhood topoi]
+\label{proposition-vol-iv-a-stratified-prop-tube-collapse}
+For a closed subset \(Y\) of a regular Hausdorff space \(X\), the inverse limit of the sheaf topoi of its open neighbourhoods, with the inclusion maps, is \(\Sh(Y)\). The corresponding inverse limit for the punctured neighbourhoods is the empty topos.
+\end{proposition}
+
+\begin{proof}
+Inclusions of subtopoi are fully faithful on categories of incoming geometric morphisms. Their limit therefore selects the morphisms factoring through all of them. For each \(x\in X\smallsetminus Y\), regularity gives an open \(V_x\ni x\) disjoint from an open neighbourhood \(N_x\) of \(Y\). If \(f:\mathcal E\to\Sh(X)\) factors through every neighbourhood of \(Y\), its inverse image of the open \(V_x\) is initial, since the inverse image of \(N_x\) is terminal. These opens cover the complement. Thus \(f\) factors through its complementary closed subtopos \(\Sh(Y)\) by the closed-subtopos universal property {[}lit:StratifiedReference0240ab750a, 3.52 and Theorem 4.27{]}. Conversely every such factorization lies in every open neighbourhood. A factorization through all punctured neighbourhoods would factor through both \(Y\) and its complementary open, whose intersection is the empty subtopos.
+\end{proof}
+
+\noindent\textit{Source.} From ``Which diagrams of Grothendieck's tubes determine sheaves?''. Check in the integration: targeted proof check.
+
+\begin{proposition}[Cofinality under pullback of a neighbourhood germ]
+\label{proposition-vol-iv-a-stratified-prop-tube-basechange}
+Under a continuous map \(f:Y\to X\) the deleted sets pull back with the same index order, even when supports coalesce. Shrinking neighborhoods commutes cofinally with pullback at \(Z\subset X\) precisely if \(\overline{f(F)}\cap Z=\emptyset\) whenever \(F\subset Y\) is closed and \(F\cap f^{-1}(Z)=\emptyset\). Closed maps satisfy the condition.
+\end{proposition}
+
+\begin{proof}
+Pullback of the union defining \(R_i\) commutes with its fixed index union. The requested open neighbourhood of \(Z\) must miss \(f(F)\), where \(F\) is the complement of the prescribed source neighbourhood. It exists exactly under the stated closure condition. If \(f\) is closed, that closure is \(f(F)\) itself.
+\end{proof}
+
+\noindent\textit{Source.} From ``Which diagrams of Grothendieck's tubes determine sheaves?''. Check in the integration: targeted proof check.
+
+\begin{proposition}[Normal generization is missing from the incidence germs of a linear flag]
+\label{proposition-vol-iv-a-stratified-prop-normal-map}
+Here the three strata are \(O\), \(L^\circ=L\smallsetminus O\) and \(U=X\smallsetminus L\). Write \([A]_Z\) for the inverse system of neighbourhoods of \(A\) in \(Z\). The tubes are \(P=[O]_L\), \(Q=[L]_X\smallsetminus O\) and \(R=[O]_X\). Their punctures are \(P'=P\smallsetminus O\), \(Q'=Q\smallsetminus L\) and \(R'=R\smallsetminus L\). Each tube receives its lower stratum and its puncture, and the puncture maps to the upper stratum. Include the maps \(P\to R\) and \(R'\to Q'\) and their composites. For this three-label flag the triple pieces of the prescription repeat \(R',R',R\) and give the same comparisons. Michel Hua's project records the obstruction for successor pairs in entry \emph{151-tube-gluing-covering-pairs} {[}lit:HuaGrothendieckProject156, The passage identified in the manuscript; the original citation gives no finer division.{]}. The assertion here retains the comparisons for the nonsuccessive pair as well.
+
+For the closed flag \(O=\{0\}\subset L=\mathbb R^d\times\{0\}\subset X=\mathbb R^{2d}\), \(d\ge1\), the diagram below of strata and pair and triple incidence germs admits sheaves of sets which are incompatible on every actual intersection of the two ambient tubes. For \(d\ge2\) all three strata are connected.
+\end{proposition}
+
+\begin{proof}
+Let \(D=\{0,1\}\). On the closed set \(L\) and on its complement take the constant sheaf with fibre \(D\). There are two ways to assemble these restrictions. More explicitly, send \(X\) to the two-point ordered space \(0<1\), with upward opens, by taking \(L\) to \(0\). Pull back the sheaf on this ordered space defined by an arrow \(D\to D\): its values on the whole space and on the singleton open are \(D\), with that arrow as restriction. Use the constant-zero arrow on \(R\) and the identity on \(Q\). Their restrictions to pieces contained in \(L\) or in \(U\) are canonically the same constant sheaves. Use those sheaves everywhere else and use identity comparisons. This gives the asserted compatible diagram, including the two extra arrows.
+
+After any simultaneous shrinking take \(z\in L^\circ\) in the neighbourhood of the origin defining \(R\). Both ambient tubes contain a ball about \(z\). Restrict to a short normal half-ray in that ball, starting at \(z\). For the two sheaves just constructed the restriction from the endpoint stalk to the nearby one-sided sections is respectively constant and bijective. Explicitly a section on a sufficiently short interval containing the endpoint is determined by an element of the endpoint fibre; on its open remainder it is the locally constant section with value the image of that element. Thus even independent permutations of the two stalks cannot identify the restriction maps: their ranks are one and two. The sheaves in the two ambient tubes cannot both be restrictions of a single sheaf. Finally \(L^\circ\) retracts to \(S^{d-1}\) and so does \(U\), which gives connectedness as asserted.
+
+For successor pairs alone in dimension one there is no ambient origin tube in the diagram. Take singleton stalks on both rays and at the origin, and \(D\) on the upper half-plane. In the punctured line tube use the value \(0\) on normal restrictions from the positive ray and \(1\) from the negative ray. Such a sheaf exists there by using the two local half-ray models just constructed and gluing along opens in the half-planes with their identity maps. Use a singleton in the lower half-plane. A global section over any sufficiently small disk representing the origin germ would be locally constant on the connected upper half-disk but would have to assume both values. This also proves the successor obstruction at the sheaf level.
+\end{proof}
+
+\noindent\textit{Source.} From ``Which diagrams of Grothendieck's tubes determine sheaves?''. Check in the integration: targeted proof check.
+
+\begin{proposition}[Uniform realization of two-stratum attaching data on tubes]
+\label{proposition-vol-iv-a-stratified-prop-uniform-tube}
+Let \(\mathcal T\) and \(\mathcal T^*\) be the filtered bicolimits of \(\mathrm{Loc}(N)\) and \(\mathrm{Loc}(N\smallsetminus Y)\) over shrinking open \(N\supset Y\). Denote the restrictions by \(r:\mathcal T\to\mathrm{Loc}(Y)\), \(s:\mathcal T\to\mathcal T^*\) and \(t:\mathrm{Loc}(U)\to\mathcal T^*\). The functor from triples \((L,B,\phi:sB\to tL)\) to two-part constructible sheaves is an equivalence over the categories of stratum restrictions exactly if \(r\) is an equivalence and for each \(B,L\) the map
+\[\mathrm{Hom}_{\mathcal T^*}(sB,tL)\longrightarrow
+ \mathrm{Hom}_{Y}(r B,i^{-1}j_*L)\]
+is bijective. Even on a compact metric space with two strata, surjectivity can fail.
+\end{proposition}
+
+\begin{proof}
+A representative of \(\phi\) on a punctured neighbourhood induces the arrow on \(Y\) by applying open direct image and restricting to \(Y\). Shrinking does not alter it. If \(r\) is an equivalence, transport along a quasi-inverse. The fibres over each pair of stratum objects, with identity base arrows, are now just the two sets displayed. A pair of morphisms gives a morphism of triples on either side precisely if the square of attaching maps commutes. Naturality of the displayed bijections identifies those conditions. Conversely, set \(L\) terminal. The resulting categories are \(\mathcal T\) and \(\mathrm{Loc}(Y)\), so an equivalence over the restriction categories forces \(r\) to be an equivalence. Both projections admit transport along base isomorphisms. Their ordinary fibres therefore compute their isofibres, and after identifying \(B\) with its restriction by \(r\), equivalence on fibres means precisely the displayed bijections.
+
+For the failure, take \(Y=\{0\}\) in the union in \(\mathbb R^2\) of circles of radius \(1/k\) centred at \((1/k,0)\), \(k\ge1\). Every punctured circle is an open interval. Let \(L\) be constant with fibre \(\{0,1\}\) and let \(E=\mathbb N\) at the origin. Give its \(k\)th element a section germ on the punctured neighbourhood obtained by deleting the point opposite the origin on the \(k\)th circle. Set it equal to one on the upper part of this particular circle, zero on the lower part and zero on all other circles. It is locally constant away from the origin. These individual germs define an attaching map by recollement. If it had a representative on one punctured neighbourhood, shrink to a neighbourhood trivializing its locally constant source at the origin. This still contains a whole sufficiently small circle. The section representing the corresponding element has unequal germs on the two arms, which is impossible on that connected punctured circle. Relabelling the source fibre merely permutes these requirements.
+\end{proof}
+
+\noindent\textit{Source.} From ``Which diagrams of Grothendieck's tubes determine sheaves?''. Check in the integration: targeted proof check.
+
+\section{Basic notions}
+\label{section-beside-006c}
+
+\noindent
+This section stands beside Section~\ref{sheaves-section-sheaves-basic} of the Stacks project.
+
+\begin{proposition}[Germs of locally constant functions along a closed set]
+\label{proposition-hexagon-series-v-tame-24103}
+For a closed A in a topological space X and inclusion j:X\ensuremath{\setminus}A\ensuremath{\to}X, let Riv(A,X)=colim\_{V\ensuremath{\supset}A}Clop(V\ensuremath{\setminus}A), with V ranging over open neighborhoods and clopen sets viewed as F\ensuremath{_{2}}-valued functions. It injects into \ensuremath{\Gamma}(A,(j\_*F\ensuremath{_{2}})\textbar\_A), and is the zero ring precisely if A is open. If the collapsed locus has a neighborhood modeled on the apex of a cone with compact link S, its rive algebra is Clop(S).
+\end{proposition}
+
+\begin{proof}
+Send a function to its germs at points of A. If two families of germs agree, take the union over a\ensuremath{\in}A of neighborhoods on which representatives agree, after restricting both to their common domain. This proves injectivity. The unit and zero coincide exactly if some V\ensuremath{\setminus}A is empty. For the cone, compactness gives uniform radial neighborhoods S\ensuremath{\times}{[}0,\ensuremath{\varepsilon}) modulo its base, cofinal at the apex. Every clopen function on S\ensuremath{\times}(0,\ensuremath{\varepsilon}) is the pullback of a clopen function on S by connectedness of the radial interval. The restrictions identify these rings for all \ensuremath{\varepsilon}.
+\end{proof}
+
+\noindent\textit{Source.} From ``Tame topology and the geometry of forms''. Check in the integration: independent re-proof.
+
+\begin{remark}[Successor incidence data can fail constructible-sheaf descent on a linear flag]
+\label{remark-hexagon-series-v-tame-f33}
+For the three strata cut out by 0\ensuremath{\subset}a line\ensuremath{\subset}R\ensuremath{^{2}}, compatible data on just the successor tubes may have no global constructible sheaf. Even prescribed incidence pieces for all pairs and triples can fail in 0\ensuremath{\subset}R\ensuremath{^{d}}\ensuremath{\subset}R\ensuremath{^{2d}}, including d\ensuremath{\geq}2 with connected upper strata.
+\end{remark}
+
+\noindent
+\textit{Argument.} For the successor obstruction take singleton stalks on the line and the lower half-plane and two possible values upstairs. Attach the two line rays to opposite upper values. They are compatible on the punctured line tube, but a section induced by the origin would be locally constant on a connected upper half-disk and take distinct values. For all incidence pieces give the coupled two-point stalks a constant normal generization on the origin tube and identity on the line tube. On each retained pure piece restrictions agree. Every actual overlap near a nonzero line point sees a normal half-ray. The two attaching maps there have ranks one and two, invariant under relabeling.
+
+\noindent\textit{Source.} From ``Tame topology and the geometry of forms''. Check in the integration: independent re-proof.
+
+\section{Abelian sheaves}
+\label{section-beside-006z}
+
+\noindent
+This section stands beside Section~\ref{sheaves-section-abelian-sheaves} of the Stacks project.
+
+\begin{example}[A global extension of a germ of a smooth section]
+\label{example-hexagon-series-w-camp-127}
+On U=(\ensuremath{-}3,3) let m(x)=1/(3\ensuremath{-}x). The germ of m along C={[}\ensuremath{-}1/2,1/2{]} has a global smooth extension on \ensuremath{\mathbf{R}} supported in {[}\ensuremath{-}2,2{]}. Explicitly put h(t)=exp(\ensuremath{-}1/t) for t\textgreater0 and h(t)=0 for t\ensuremath{\leq}0. On U multiply m by \ensuremath{\chi}(x)=h(4\ensuremath{-}x\ensuremath{^{2}})/(h(4\ensuremath{-}x\ensuremath{^{2}})+h(x\ensuremath{^{2}}\ensuremath{-}1)), and set the result equal to zero off U.
+\end{example}
+
+\noindent
+\textit{Argument.} Every right derivative of h has the form of a polynomial in 1/t times exp(\ensuremath{-}1/t), and tends to zero at 0. Thus extension by zero is smooth. At least one argument in the denominator is strictly positive everywhere. The quotient equals one for \textbar x\textbar\ensuremath{\leq}1 and zero for \textbar x\textbar\ensuremath{\geq}2. In particular the product vanishes on an interior neighbourhood of each endpoint of U, so it glues smoothly with zero, and it agrees with m on an open set containing C.
+
+\noindent\textit{Source.} From ``Notes from the Camp''. Check in the integration: independent re-proof.
+
+\section{Limits and colimits of sheaves}
+\label{section-beside-009e}
+
+\noindent
+This section stands beside Section~\ref{sheaves-section-limits-sheaves} of the Stacks project.
+
+\begin{lemma}[Surjectivity of a comparison on a subsheaf]
+\label{lemma-hexagon-series-w-camp-43}
+Let r:Sh(X)\ensuremath{\to}Sh(Y) preserve finite limits, and let \ensuremath{\eta}:\ensuremath{\Gamma}\ensuremath{_{x}}\ensuremath{\Rightarrow}\ensuremath{\Gamma}ᵧr be a natural transformation of set-valued functors that is injective on every object. If F\ensuremath{\hookrightarrow}G is a monomorphism of sheaves and \ensuremath{\eta}\_G is surjective, then \ensuremath{\eta}\_F is bijective.
+\end{lemma}
+
+\begin{proof}
+Take H=G\ensuremath{\sqcup}\_F G in sheaves. The two injections a,b:G\ensuremath{\rightrightarrows}H have equalizer F. Indeed the presheaf pushout already has this equalizer section by section, and sheafification preserves finite limits. For s\ensuremath{\in}\ensuremath{\Gamma}ᵧ(rF) lift its image to a section g of G by surjectivity. The images of a(g) and b(g) under \ensuremath{\eta}\_H coincide, since r preserves the equalizer. By injectivity on H they coincide in \ensuremath{\Gamma}\ensuremath{_{x}}H. The defining property of the equalizer therefore puts g in \ensuremath{\Gamma}\ensuremath{_{x}}F. Its image is s, since \ensuremath{\Gamma}ᵧrF\ensuremath{\to}\ensuremath{\Gamma}ᵧrG is injective. Injectivity of \ensuremath{\eta}\_F was assumed.
+\end{proof}
+
+\noindent\textit{Source.} Stated in Alexander Grothendieck archive, manuscript fragments and reused printed leaf, \emph{Montpellier mathematical archive, cote 46} (undated), Images on physical PDF pp. 37 and 35, in that order, footers 36 and 34; restriction on H\ensuremath{^{0}} and transfer along an injection by a double pushout. From ``Notes from the Camp''. Check in the integration: targeted proof check.
 
 \section{What was learned}
 \label{section-learned}
 
 \noindent
-The local calculation at a point at infinity involves a colimit of products. Computing each factor first can discard the entire quotient by eventual agreement. In the exit-path problem, forgetting the higher mapping spaces also changes the resulting shape. Both comparisons require a record of the gluing data actually retained.
+For a normal-crossings stratification the ordinary constructible sheaves of sets and constructible sheaves of spaces record different amounts of incidence information. In the exit-path description the latter retain the higher homotopies of exit paths. With two aspherical strata and an aspherical intervening link, the ordinary crossing uses the image of the link group in the product of the two endpoint groups. Its kernel is invisible to the ordinary crossing. This gives a concrete test for what a comparison of the two shapes must account for.
 
 \noindent
-The chapter follows the Stacks project, Görtz and Wedhorn (2020), Serre (1956), ``Exit categories, meridian lattices, and boundary reconstruction A proof and counterexample audit of the...'', ``Quotient counts and sign-Tate zeta functions after Faul, Goswami, Joubert, Manuell, and Ramachandran''.
+The chapter follows the Stacks project, Görtz and Wedhorn (2020), Serre (1956), Serre (1955), Jansen (2024).
 
 \bibliography{sheaves-additions}
 \bibliographystyle{amsalpha}

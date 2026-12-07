@@ -1,8 +1,8 @@
 % AI-written extension chapter of the AI-integrated Stacks edition, assembled by script
-% (stacks_format_library/extensions_cut/integrate_cut.py, main 84594201, Claude Opus 5.5 at effort max, 5 December 2026)
-% from the integration pass INTEGRATE_STACKS_ALGEBRAIC_GEOMETRY of GPT-6 Astra (OpenAI), ChatGPT Pro mode, over all the
-% additions of this edition (4-5 December 2026). Original text and proofs: CC0-1.0. The Stacks project's own text is
-% neither modified nor copied here. Provenance, literature and checks: RECORDS.jsonl beside this file.
+% (stacks_format_library/extensions_cut/integrate_cut_all.py, Claude Opus 5.5 at effort max, 7 December 2026)
+% from the integration INTEGRATE_STACKS_ALGEBRAIC_GEOMETRY_ALL of GPT-6 Astra (OpenAI), ChatGPT Pro mode
+% (5-7 December 2026). Original text and proofs: CC0-1.0. The Stacks project's own text is neither modified nor
+% copied here. Provenance, literature and checks: RECORDS.jsonl beside this file.
 
 \input{preamble}
 
@@ -21,10 +21,13 @@
 \label{section-introduction}
 
 \noindent
-This chapter is a suggested addition beside Chapter~\ref{models-section-phantom}. It holds 9 results of this project's AI research runs. An integration pass by GPT-6 Astra (OpenAI), ChatGPT Pro mode, read all the additions of this edition on 4--5 December 2026: it merged repeats, placed each result beside the section of the Stacks project it extends, wrote its statement in the Stacks project's conventions, credited each result that the literature states to the earliest work it found, at the place, and completed proofs that had gaps. After each result: where it is from, its relation to the Stacks project, and the check the pass made. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
+This chapter is a suggested addition beside Chapter~\ref{models-section-phantom}. It holds 24 results of this project's AI research runs. An integration by GPT-6 Astra (OpenAI), ChatGPT Pro mode, read all of this project's algebraic geometry on 5--7 December 2026: the results library, the index of results, the Grothendieck-series and tome runs and this edition's additions. It merged repeats, placed each result beside the section of the Stacks project it extends, wrote its statement in the Stacks project's conventions, credited each result that the literature states to the earliest work it found, at the place, and completed proofs that had gaps; the gaps it could not close are marked as open points. After each result: where it is from, its relation to the Stacks project, and the check the integration made. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
 
 \noindent
-The real forms of an elliptic curve are visible on its period lattice. Theorem~\ref{theorem-a7-real-topology} determines the real loci, the torsors and the associated quotient surfaces from the lattice and its conjugation. The half-translation for the nontrivial torsor has to be kept when passing from pointed elliptic curves to curves of genus one (``Grothendieck's conformal surgery, thesis questions, and algebra Verification of cotes 66, 67, and 68'', \S{}7). The arithmetic examples then ask which cyclic quotients of a Fermat curve are wild at the residue prime. Lemma~\ref{lemma-lem-irreg-wild-exists} gives one for every odd prime, including three (``Fermat's theorem for Selmer sections in solvable quotients Grothendieck's programme, after Kummer,...'', Lemma 7.5).
+For the Legendre family, the j-invariant detects a multiplicative cusp directly. When a parameter in the cross-ratio orbit has positive valuation s, its complement and its quadratic expression 1\ensuremath{-}\ensuremath{\lambda}+\ensuremath{\lambda}\ensuremath{^{2}} are units. This gives v(j)=8v(2)\ensuremath{-}2s. Once this is negative, Tate uniformization gives v(q)=\ensuremath{-}v(j) after a quadratic twist, with the valuation on the extension kept in the original normalization. The local Fermat-curve application is Lemma~\ref{lemma-lem-local-points} and the uniformization is given in TateUniformization1995.
+
+\noindent
+Potentially good elliptic reduction requires a different test. In Theorem~\ref{groupoids-additions-theorem-thm-b-rd8} an elliptic curve over a 3-adic field has all of its 3-torsion rational and acquires good reduction with semistability defect twelve. The proof combines an explicit extension giving good reduction with a lower bound on the ramification required. The inertia criterion for good reduction is compared with SerreTate1968Good.
 
 \section{Linear algebra}
 \label{section-beside-0c5t}
@@ -53,10 +56,10 @@ The scalar before the fixed matrix \(D_{(kl)}\) is exactly
 All coefficient vectors are rational in the same tangent and primitive
 bases. Multiplication by \(408^2\) makes them integral.
 
-The denominator assertion uses the integral tangent and primitive bases of the cited construction. Number the coordinates 0 through 7. The frame is g=G/408 with G\_{ij}=408\ensuremath{\delta}\_{ij}\ensuremath{-}102+(32\ensuremath{-}4i)(j+1). Its tangent basis matrices are E\_{ae}+E\_{ea}, with a,e in opposite four-dimensional blocks, so the scalars X,Y are integers. For each noncrossing matching M of the eight positions form the column of \ensuremath{\prod}\_(i,j)\ensuremath{\in}M(x\_i\ensuremath{-}x\_j) in the lexicographically ordered squarefree degree-four monomial basis. The resulting matrix C is 70\ensuremath{\times}14. In recursive order (partner for the first unused vertex in increasing order, with the two intervening submatchings ordered recursively), the zero-based row indices 0,1,2,3,5,6,7,9,10,15,16,17,19,20 give a square minor of determinant \ensuremath{-}1. For each transposition s solve C R\_s=sC on these rows. Direct integer substitution in all 70 rows gives C R\_s=sC in all 28 cases, and I\ensuremath{-}R\_s is an integral matrix. Each Laurent coefficient before I\ensuremath{-}R\_s contains precisely two entries of g times an integral tangent entry, so multiplication by 408\ensuremath{^{2}} clears its denominator. This last bound is for the stated archival frame and bases. {[}lit:HodgeEffectiveArchive, \S{}13, Lemma 13.5, p. 81.{]}
+The denominator assertion uses the integral tangent and primitive bases of the cited construction. Number the coordinates 0 through 7. The frame is g=G/408 with G\_{ij}=408\ensuremath{\delta}\_{ij}\ensuremath{-}102+(32\ensuremath{-}4i)(j+1). Its tangent basis matrices are E\_{ae}+E\_{ea}, with a,e in opposite four-dimensional blocks, so the scalars X,Y are integers. For each noncrossing matching M of the eight positions form the column of \ensuremath{\prod}\_(i,j)\ensuremath{\in}M(x\_i\ensuremath{-}x\_j) in the lexicographically ordered squarefree degree-four monomial basis. The resulting matrix C is 70\ensuremath{\times}14. In recursive order (partner for the first unused vertex in increasing order, with the two intervening submatchings ordered recursively), the zero-based row indices 0,1,2,3,5,6,7,9,10,15,16,17,19,20 give a square minor of determinant \ensuremath{-}1. For each transposition s solve C R\_s=sC on these rows. Direct integer substitution in all 70 rows gives C R\_s=sC in all 28 cases, and I\ensuremath{-}R\_s is an integral matrix. Each Laurent coefficient before I\ensuremath{-}R\_s contains precisely two entries of g times an integral tangent entry, so multiplication by 408\ensuremath{^{2}} clears its denominator. This last bound is for the stated archival frame and bases.
 \end{proof}
 
-\noindent\textit{Source.} From ``Obstructions to cycle constructions and criteria for Mumford’s exceptional classes'', \S{}13, Lemma 13.5 (four-mode identity), p. 81; explicit frame and lattice in \S{}\S{}12–13. Check in the integration pass: computation or formal certificate.
+\noindent\textit{Source.} From ``Obstructions to cycle constructions and criteria for Mumford’s exceptional classes''. Check in the integration: computation or formal certificate.
 
 \section{Classification of minimal type for genus zero and one}
 \label{section-beside-0c8r}
@@ -139,17 +142,17 @@ For the hexagonal lattice choose unit vectors \(u,v\) with angle
 anti-invariant vector is \(2v-u\), the eigenlattice has index two,
 and
 \[|2v-u|^2=4|v|^2-4\operatorname{Re}(v\overline u)+|u|^2
-         =4-2+1=3.\]
+ =4-2+1=3.\]
 The parameter is \(3\), not \(\sqrt3\). The opposite reflection gives
 \(1/3\). This proves the correction at all three occurrences on
 67/098. The displayed \(j\) formulas follow from the period ratios.
 The two real forms of a given complex curve have the same \(j\), so
 \(j(a)=j(1/a)\). If \(j=c\log a\), this equality would give
 \(2c\log a=0\) for all \(a>0\), forcing \(c=0\). But \(j(1)=1728\) in
-both families, so the identically zero possibility also fails. The source is ResearchSa22Run2Archive, Theorem 7.1, PDF p. 60, RESEARCH\_SA22/sections/part\_A567.tex, A:real-elliptic, lines 2032--2123.
+both families, so the identically zero possibility also fails.
 \end{proof}
 
-\noindent\textit{Source.} From ``Grothendieck's conformal surgery, thesis questions, and algebra Verification of cotes 66, 67, and 68'', Theorem 7.1, PDF p. 60, RESEARCH\_SA22/sections/part\_A567.tex, A:real-elliptic, lines 2032–2123. Check in the integration pass: independent re-proof.
+\noindent\textit{Source.} From ``Grothendieck's conformal surgery, thesis questions, and algebra Verification of cotes 66, 67, and 68''. Check in the integration: independent re-proof.
 
 \begin{theorem}[Real loci, torsors and quotient surfaces of the two elliptic families]
 \label{theorem-a-real-topology}
@@ -212,10 +215,10 @@ with a reversal. The free glide reflection in the split case
 identifies the ends of a cylinder with a reversal, giving a
 Klein bottle. These explicit fundamental polygons establish
 the asserted topologies and the absence of boundary in the
-torsor case. The source is ResearchSa22Run2Archive, Theorem 7.4, PDF p. 62, RESEARCH\_SA22/sections/part\_A567.tex, A:real-topology, lines 2227--2295.
+torsor case.
 \end{proof}
 
-\noindent\textit{Source.} From ``Grothendieck's conformal surgery, thesis questions, and algebra Verification of cotes 66, 67, and 68'', Theorem 7.4, PDF p. 62, RESEARCH\_SA22/sections/part\_A567.tex, A:real-topology, lines 2227–2295. Check in the integration pass: independent re-proof.
+\noindent\textit{Source.} Stated in Adnan Melekoğlu, \emph{Automorphisms of Klein Surfaces of Algebraic Genus One} (2006), \S{}1, classification table for tori with an antiholomorphic involution, including conjugation followed by translation by 1/2. From ``Grothendieck's conformal surgery, thesis questions, and algebra Verification of cotes 66, 67, and 68''. Check in the integration: independent re-proof.
 
 \begin{theorem}[Real elliptic loci, torsors and quotient surfaces]
 \label{theorem-a7-real-topology}
@@ -242,16 +245,16 @@ Let \(\Gamma=\operatorname{Gal}({\ensuremath{\mathbb{C}}}/{\ensuremath{\mathbb{R
 The higher cohomology of the real vector space \({\ensuremath{\mathbb{C}}}\) vanishes by averaging over the order-two group. The periodic resolution for a cyclic group therefore gives
 \[H^1(\Gamma,E({\ensuremath{\mathbb{C}}}))\simeq H^2(\Gamma,\Lambda)
  =\Lambda^\sigma/(1+\sigma)\Lambda.\]
-In the split case the numerator is \({\ensuremath{\mathbb{Z}}} u\) and the denominator \(2{\ensuremath{\mathbb{Z}}} u\). In the nonsplit case \((1+\sigma)w=u\), so the quotient is zero. This is Galois cohomology of the elliptic curve, which classifies its torsors by [MilneEC2021A567, IV, Theorem 7.8]; alternatively the description follows directly by changing a chosen complex point on a torsor, changing the translation term of its real involution by a coboundary.
+In the split case the numerator is \({\ensuremath{\mathbb{Z}}} u\) and the denominator \(2{\ensuremath{\mathbb{Z}}} u\). In the nonsplit case \((1+\sigma)w=u\), so the quotient is zero. This is Galois cohomology of the elliptic curve, which classifies its torsors by Milne (IV, Theorem 7.8, lit:MilneEllipticCurves); alternatively the description follows directly by changing a chosen complex point on a torsor, changing the translation term of its real involution by a coboundary.
 
 For the nontrivial split cocycle, \(\tau[z]=[\bar{z}+1/2]\) satisfies \(\tau^2[z]=[z+1]=[z]\). A fixed point would satisfy \(z-\bar{z}=1/2+m+ni\sqrt a\) for integers \(m,n\), impossible upon taking real parts. Thus the torsor has no real points. Conversely any real point on a torsor trivializes it by translation, so this nontrivial class is the only pointless form with that Jacobian.
 
 The quotient by either reflection is a compact surface whose boundary is exactly its fixed locus: locally the quotient of complex conjugation is a half-disc. Its Euler characteristic is
 \[\chi(E({\ensuremath{\mathbb{C}}})/\sigma)=\tfrac12\bigl(\chi(E({\ensuremath{\mathbb{C}}}))+\chi(E({\ensuremath{\mathbb{R}}}))\bigr)=0,\]
-as follows from a triangulation compatible with the fixed circles. The classification of compact surfaces therefore gives an annulus when there are two boundary circles and a Möbius band when there is one. The free involution \(\tau\) reverses orientation; its quotient is closed, nonorientable, and has Euler characteristic zero, hence is a Klein bottle. In particular the struck word ``sans'' on 67/101 must be restored: a nontrivial torsor gives a surface without boundary. Every genus-one real curve is a torsor under its Jacobian by [MilneEC2021A567, IV, Theorem 7.19], and the preceding cohomology calculation exhausts all such torsors. Distinct parameters remain distinct because an isomorphism of real genus-one curves induces an isomorphism of their real Jacobians. Every real \(j\) has two real forms of its pointed elliptic curve. Each contributes its trivial torsor and contributes one further unpointed curve exactly when its real locus is disconnected. For \(j>1728\) both pointed forms have positive discriminant and disconnected real locus, giving four unpointed curves. At \(j=1728\) only the square rectangular form is disconnected, and for \(j<1728\) neither is disconnected. Distinct pointed Jacobians distinguish the resulting unpointed curves. The source is ResearchSa22Archive, Theorem 7.6, PDF p. 77, RESEARCH\_SA22/sections/part\_a7.tex, A7-real-topology, lines 121--154.
+as follows from a triangulation compatible with the fixed circles. The classification of compact surfaces therefore gives an annulus when there are two boundary circles and a Möbius band when there is one. The free involution \(\tau\) reverses orientation; its quotient is closed, nonorientable, and has Euler characteristic zero, hence is a Klein bottle. In particular the struck word ``sans'' on 67/101 must be restored: a nontrivial torsor gives a surface without boundary. Every genus-one real curve is a torsor under its Jacobian by Milne (IV, Theorem 7.19, lit:MilneEllipticCurves), and the preceding cohomology calculation exhausts all such torsors. Distinct parameters remain distinct because an isomorphism of real genus-one curves induces an isomorphism of their real Jacobians. Every real \(j\) has two real forms of its pointed elliptic curve. Each contributes its trivial torsor and contributes one further unpointed curve exactly when its real locus is disconnected. For \(j>1728\) both pointed forms have positive discriminant and disconnected real locus, giving four unpointed curves. At \(j=1728\) only the square rectangular form is disconnected, and for \(j<1728\) neither is disconnected. Distinct pointed Jacobians distinguish the resulting unpointed curves.
 \end{proof}
 
-\noindent\textit{Source.} Sharpens a result of ``Conformal surgery, algebraic cycles, and algebra in Grothendieck’s Montpellier cotes 66–68'', Theorem 7.6, PDF p. 77, RESEARCH\_SA22/sections/part\_a7.tex, A7-real-topology, lines 121–154. Check in the integration pass: independent re-proof.
+\noindent\textit{Source.} Stated in Adnan Melekoğlu, \emph{Automorphisms of Klein Surfaces of Algebraic Genus One} (2006), \S{}1, classification table for tori with an antiholomorphic involution, including conjugation followed by translation by 1/2. From ``Conformal surgery, algebraic cycles, and algebra in Grothendieck’s Montpellier cotes 66–68''. Check in the integration: independent re-proof.
 
 \begin{proposition}[The commutator norm gap for supersingular endomorphisms]
 \label{proposition-c30}
@@ -266,7 +269,7 @@ In particular every endomorphism of norm at most three lies in \(\mathcal O_K\) 
 \end{proposition}
 
 \begin{proof}
-The supersingular endomorphism algebra is the quaternion division algebra ramified at \(p\) and infinity, and the reduced norm of an endomorphism is its degree [MilneEC, II, Proposition 6.4, p.~71; Theorem 6.9, p.~73]. Write
+The supersingular endomorphism algebra is the quaternion division algebra ramified at \(p\) and infinity, and the reduced norm of an endomorphism is its degree Milne (II, Proposition 6.4, p. 71; Theorem 6.9, p. 73, lit:MilneEllipticCurves). Write
 \[D=K\oplus Kj,\qquad jk=\bar k j,\qquad j^2=-c,\]
 where \(c>0\), and set \(s=\omega-\bar\omega\), so \(s^2=-3\). For \(u=\alpha+\beta j\) one has
 \[n(u)=\operatorname{Nm}(\alpha)+c\operatorname{Nm}(\beta),\quad
@@ -274,10 +277,10 @@ n_\perp(u)=c\operatorname{Nm}(\beta),\quad
 [\omega,u]=s\beta j.\]
 Taking norms proves the displayed factor three.
 
-If \(u\) is an actual endomorphism, the commutator is an actual endomorphism. Its differential at the identity vanishes because the tangent space of \(E\) has dimension one, so the two induced scalar maps commute. Translation then shows that its differential vanishes everywhere. If \(u\notin K\), the formula above shows that the commutator is nonzero. It is therefore an inseparable isogeny of elliptic curves, whose degree is divisible by \(p\); see the function-field description in [MilneEC, V, \S7, p.~216]. This proves the divisibility and the inequalities. Finally an element of \(K\cap\operatorname{End}(E)\) is an algebraic integer, and \(\mathcal O_K\) is the full ring of integers of \(K\). The source is GhostsArchive, Proposition 15.1 (C30), PDF p. 60, commutator norm calculation.
+If \(u\) is an actual endomorphism, the commutator is an actual endomorphism. Its differential at the identity vanishes because the tangent space of \(E\) has dimension one, so the two induced scalar maps commute. Translation then shows that its differential vanishes everywhere. If \(u\notin K\), the formula above shows that the commutator is nonzero. It is therefore an inseparable isogeny of elliptic curves, whose degree is divisible by \(p\); see the function-field description in Milne (V, \S{}7, p. 216, lit:MilneEllipticCurves). This proves the divisibility and the inequalities. Finally an element of \(K\cap\operatorname{End}(E)\) is an algebraic integer, and \(\mathcal O_K\) is the full ring of integers of \(K\).
 \end{proof}
 
-\noindent\textit{Source.} From ``GHOSTS: bounded cycle complexity, CM transport, and an exact Eisenstein Weil-class calculation'', Proposition 15.1 (C30), PDF p. 60, commutator norm calculation. Check in the integration pass: independent re-proof.
+\noindent\textit{Source.} From ``GHOSTS: bounded cycle complexity, CM transport, and an exact Eisenstein Weil-class calculation'', Proposition 15.1 (C30), PDF p. 60, commutator norm calculation. Check in the integration: independent re-proof.
 
 \begin{proposition}[The geometric endomorphism order in characteristic five]
 \label{proposition-c32}
@@ -298,7 +301,7 @@ n(\alpha+\beta q)&=\operatorname{Nm}(\alpha+\beta/s)+\frac53\operatorname{Nm}(\b
 \end{proposition}
 
 \begin{proof}
-The five affine \(\mathbb F_5\)-points are \((0,1),(0,4),(2,2),(2,3),(4,0)\). With the point at infinity this gives \(\#E(\mathbb F_5)=6\), hence Frobenius trace zero and \(\pi^2=-5\). Also \(\zeta^5=\zeta^2\), so \(\pi\omega=\bar\omega\pi\). The algebra is noncommutative and thus is the supersingular quaternion algebra of discriminant five by [MilneEC, II, Theorem 6.9].
+The five affine \(\mathbb F_5\)-points are \((0,1),(0,4),(2,2),(2,3),(4,0)\). With the point at infinity this gives \(\#E(\mathbb F_5)=6\), hence Frobenius trace zero and \(\pi^2=-5\). Also \(\zeta^5=\zeta^2\), so \(\pi\omega=\bar\omega\pi\). The algebra is noncommutative and thus is the supersingular quaternion algebra of discriminant five by Milne (II, Theorem 6.9, lit:MilneEllipticCurves).
 
 Since \(s=\omega(1-\omega)\), its kernel is
 \[E[s]=\{O,(0,1),(0,-1)\}.\]
@@ -314,12 +317,841 @@ Its reduced trace is zero and its norm is two. The lattice \(\mathcal O=\mathcal
 1&-1&2&-3
 \end{pmatrix},
 \qquad \det=-25.\]
-Thus \(\mathcal O\) has reduced discriminant five. By [Voight, Theorem 15.5.5, p.~241] it is maximal, since its reduced discriminant equals that of the quaternion algebra. The already proved inclusion into the order \(\operatorname{End}(E)\) must therefore be equality. No class-number computation or uniqueness assertion about conjugacy classes of maximal orders is required.
+Thus \(\mathcal O\) has reduced discriminant five. By Voight (Theorem 15.5.5, p. 249, lit:VoightQuaternionAlgebras2021) it is maximal, since its reduced discriminant equals that of the quaternion algebra. The already proved inclusion into the order \(\operatorname{End}(E)\) must therefore be equality. No class-number computation or uniqueness assertion about conjugacy classes of maximal orders is required.
 
-Finally the \(K\) component of \(q=s^{-1}-s^{-1}\pi\) is \(s^{-1}\), while the perpendicular component has norm \(5/3\). Orthogonality gives the three asserted formulas. All geometric \(j=0\) curves in characteristic five are isomorphic to this model; transporting the marking replaces \(\omega\) by \(\omega\) or \(\bar\omega\), so the formula holds after this explicit choice of marking. It does not assert descent of the entire endomorphism ring to \(\mathbb F_5\). Any such endomorphism has \(\beta\ne0\) and norm at least \(5/3\), hence integral norm at least two. Norm two forces \(\operatorname{Nm}(\beta)=1\) and \(\operatorname{Nm}(\alpha/\beta+1/s)=1/3\). Since \(1/s=-(1+2\omega)/3\), writing \(\alpha/\beta=a+b\omega\) gives \((3a-1)^2-(3a-1)(3b-2)+(3b-2)^2=3\). Completing the square bounds both absolute coordinates by two; the three solutions are \((a,b)=(0,0),(0,1),(1,1)\). Each of the six units gives three distinct elements as asserted. The source is GhostsArchive, Proposition 15.3 (C32), PDF pp. 61--62, actual characteristic-five maximal endomorphism order.
+Finally the \(K\) component of \(q=s^{-1}-s^{-1}\pi\) is \(s^{-1}\), while the perpendicular component has norm \(5/3\). Orthogonality gives the three asserted formulas. All geometric \(j=0\) curves in characteristic five are isomorphic to this model; transporting the marking replaces \(\omega\) by \(\omega\) or \(\bar\omega\), so the formula holds after this explicit choice of marking. It does not assert descent of the entire endomorphism ring to \(\mathbb F_5\). Any such endomorphism has \(\beta\ne0\) and norm at least \(5/3\), hence integral norm at least two. Norm two forces \(\operatorname{Nm}(\beta)=1\) and \(\operatorname{Nm}(\alpha/\beta+1/s)=1/3\). Since \(1/s=-(1+2\omega)/3\), writing \(\alpha/\beta=a+b\omega\) gives \((3a-1)^2-(3a-1)(3b-2)+(3b-2)^2=3\). Completing the square bounds both absolute coordinates by two; the three solutions are \((a,b)=(0,0),(0,1),(1,1)\). Each of the six units gives three distinct elements as asserted.
 \end{proof}
 
-\noindent\textit{Source.} Sharpens a result of ``GHOSTS: bounded cycle complexity, CM transport, and an exact Eisenstein Weil-class calculation'', Proposition 15.3 (C32), PDF pp. 61–62, actual characteristic-five maximal endomorphism order. Check in the integration pass: independent re-proof.
+\noindent\textit{Source.} From ``GHOSTS: bounded cycle complexity, CM transport, and an exact Eisenstein Weil-class calculation'', Proposition 15.3 (C32), PDF pp. 61–62, actual characteristic-five maximal endomorphism order. Check in the integration: independent re-proof.
+
+\begin{remark}[A ramified quadratic twist of a Tate curve with additive reduction]
+\label{remark-hexagon-series-i-elements-f115}
+The quadratic twist by \(5\) of the split Tate curve with parameter \(5\) over \(\mathbf Q_5\) has \(v_5(j)=-1\) and additive reduction. Its Tate-module quotient of rank one in the twisted Tate sequence carries the ramified quadratic character, which stays nontrivial after passing to the completion of the maximal unramified extension, although that field has algebraically closed residue field.
+\end{remark}
+
+\noindent
+\textit{Argument.} The minimal split Tate model has \(v_5(c_4)=0\), \(v_5(\Delta)=v_5(5)=1\). Since \(2,3\) are units, choose integral short Weierstrass form. The twist multiplies the invariants by \(5^2\) and \(5^6\), respectively, so the new valuations are \(2\) and \(7\). This integral model is minimal since a drop in the discriminant valuation under a change to another integral model is a multiple of twelve. The short coefficients vanish modulo 5, giving a cuspidal special cubic with additive smooth identity group. The ratio \(c_4^3/\Delta\) still has valuation \(-1\). The split Tate uniformization gives an exact sequence of Tate modules with first term \(\mathbf Z_5(1)\) and trivial quotient \(\mathbf Z_5\), as in Brinon--Conrad, Example 2.2.4. Twisting tensors the sequence with the quadratic character for \(\sqrt5\). The completed maximal unramified extension has value group \(\mathbf Z\), so it contains no square root of an element of valuation one. Its inertia thus still acts nontrivially on the rank-one quotient.
+
+\noindent\textit{Source.} From ``Through the Trenches of the Elements''. Check in the integration: independent re-proof.
+
+\section{Models}
+\label{section-beside-0c2r}
+
+\noindent
+This section stands beside Section~\ref{models-section-models} of the Stacks project.
+
+\begin{proposition}[Local reduction of the marked surface and its eleven CM fibres]
+\label{proposition-ser-selmer-ogg-prop-selmer-cm-fibre-types}
+The fourth family is \(E_t:y^2+t^2(t-1)y=x^3-\tfrac34t^3(t-1)x\), with marked point \((0,0)\), and its \(j\)-invariant is \(1728t\). The valuation \(v_p\) is normalized by \(v_p(p)=1\) and \((a/p)\) is the quadratic residue symbol. A CM discriminant means the discriminant of the quadratic imaginary endomorphism order.
+
+Let \(t\in\mathbb Q\setminus\{0,1\}\), let \(E_t\) be the fourth
+surface above, and let \(p\ge5\). Its Kodaira symbol is determined
+by the following rules:
+\[\begin{array}{c|c}
+\text{condition}&\text{symbol}\\\hline
+v_p(t)=a>0& I_0,\ IV^*,\ IV\quad(a\equiv0,1,2\pmod3)\\
+v_p(t-1)=b>0&I_0,\ III,\ I_0^*,\ III^*
+                   \quad(b\equiv0,1,2,3\pmod4)\\
+v_p(t)<0&I_{-v_p(t)}\\
+v_p(t)=v_p(t-1)=0&I_0.
+\end{array}\]
+The multiplicative case is split if and only if \((6/p)=1\).
+The eleven rational CM values \(j=1728t\ne0,1728\) have the
+following bad fibres at primes at least five; every prime
+not displayed has good reduction:
+
+\small
+
+\begin{tabular}{r r l l}
+\hline
+CM discriminant&$j$&type $III$&type $I_0^*$\\\hline
+$-7$&$-3375$&$7$&---\\
+$-8$&$8000$&---&$7$\\
+$-11$&$-32768$&$11$&$7$\\
+$-12$&$54000$&---&$11$\\
+$-16$&$287496$&---&$7$\\
+$-19$&$-884736$&$19$&---\\
+$-27$&$-12288000$&---&$11,23$\\
+$-28$&$16581375$&$7$&$19$\\
+$-43$&$-884736000$&$43$&$7$\\
+$-67$&$-147197952000$&$67$&$7,31$\\
+$-163$&$-262537412640768000$&$163$&$7,11,19,127$\\
+\hline
+\end{tabular}
+\end{proposition}
+
+\begin{proof}
+The invariants of the displayed equation are
+\[c_4=36t^3(t-1),\qquad c_6=-216t^4(t-1)^2,
+\qquad\Delta=27t^8(t-1)^3.\]
+For \(p\ge5\), completing the square and cube is integral;
+the largest admissible scaling exponent is
+\(\min(\lfloor v_p(c_4)/4\rfloor,
+\lfloor v_p(c_6)/6\rfloor)\).
+If \(v_p(t)=a>0\), this is \(\lfloor2a/3\rfloor\).
+The resulting discriminant valuations are \(0,8,4\) as
+\(a\equiv0,1,2\pmod3\), and Tate's algorithm gives
+\(I_0,IV^*,IV\). If \(v_p(t-1)=b>0\), the scaling is
+\(\lfloor b/4\rfloor\) and the remaining discriminant
+valuations are \(0,3,6,9\), giving the second row.
+If \(v_p(t)=-k<0\), scale by \(p^{-k}\). Then \(c_4\) is a
+unit and the discriminant has valuation \(k\), giving \(I_k\);
+the square class of \(-c_6\) is \(216\), or \(6\), so the stated
+split criterion follows. The unit case is immediate.
+These are precisely the characteristic-at-least-five
+valuation rules in [SS2010, Section~4.5, Table~1].
+
+The class-number-one theorem gives exactly the thirteen
+order discriminants
+\[-3,-4,-7,-8,-11,-12,-16,-19,-27,-28,-43,-67,-163\]
+[CaeiroDarmon2025, p.~68, equation~(1)].
+The first two give the excluded values. For each of the
+others the degree-one class polynomial gives the integer
+\(j\) in the table. Factor \(j\) and \(j-1728\): at primes
+\(p\ge5\) their nonzero valuations are respectively
+multiples of three, and either one or two modulo four.
+The first part now proves every entry and the asserted
+good reduction elsewhere. The exact class polynomials,
+factorizations and local valuations are reproduced in the
+workbench by \texttt{SER\_SELMER\_OGG\_cm\_fibre\_types}.
+Its independent complex-ball evaluation of each singular
+modulus lies within \(10^{-40}\) of the stated integer;
+the integrality and degree-one class polynomial fix the
+integer uniquely. The proof of the local rules above does
+not depend on those numerical evaluations.
+\end{proof}
+
+\noindent\textit{Source.} From ``Selmer curves on the three-point line, after Koymans and Smith: primary groups, boundary norms, and ...''. Check in the integration: targeted proof check.
+
+\begin{proposition}[Complete local reduction of the cubic isogeny pair]
+\label{proposition-ser-selmer-ogg-prop-selmer-cubic-reduction}
+For a nonzero rational parameter \(t\), write
+\[A_t:y^2=x^3+16t^2,\qquad C_t:y^2=x^3-432t^2,
+ \qquad T_t=(0,4t).\]
+Let \(\phi:A_t\to C_t\) be the degree-three isogeny with kernel
+\(\langle T_t\rangle\), given away from the kernel by
+\[\phi(x,y)=\left(x+64t^2/x^2,\ y(1-128t^2/x^3)\right),\]
+and let \(\psi:C_t\to A_t\) be its dual, so that both composites are
+multiplication by three. The identity point is denoted by \(O\).
+Let \(D\in\mathbb Q^\times\). Here \(f_p\) is the local
+conductor exponent and \(c_p\) is the Tamagawa number, the number
+of residue-field points of the component group.
+For the curves \(A_D\) and \(C_D\), replace \(D\) by its local cube class.
+At \(p\ge5\), put \(e=v_p(D)\bmod3\). The reduction is good if \(e=0\).
+For \(e=1,2\) the types are respectively \(\mathrm{IV},\mathrm{IV}^*\)
+on both curves, and
+\[f_p=2,\qquad c_p(A_D)=3,\qquad
+ c_p(C_D)=\begin{cases}3,&p\equiv1\pmod3,\\1,&p\equiv2\pmod3.\end{cases}\]
+At \(p=2\) the same type, conductor and component formulas hold,
+with \(c_2(C_D)=1\); when \(e=0\) both curves have good reduction.
+
+At \(p=3\), write \(D=3^a2^b\) modulo cubes, \(0\le a,b<3\).
+The complete table is
+\[\begin{array}{cc|ccc|ccc}
+&&A_D&&&C_D&&\\
+a&b&\text{type}&f_3&c_3&\text{type}&f_3&c_3\\\hline
+0&0&\mathrm{II}&3&1&\mathrm{IV}^*&3&3\\
+0&1&\mathrm{III}&2&2&\mathrm{III}^*&2&2\\
+0&2&\mathrm{II}&3&1&\mathrm{IV}^*&3&1\\
+1&0,1,2&\mathrm{IV}&5&3&\mathrm{II}^*&5&1\\
+2&0,1,2&\mathrm{IV}^*&5&3&\mathrm{II}&5&1.
+\end{array}\]
+\end{proposition}
+
+\begin{proof}
+Multiplying \(D\) by a cube gives an isomorphic curve by scaling
+\(x,y\) by its square and cube. At \(p\ge5\), the valuations of the
+minimal discriminant are \(4\) and \(8\) when \(e=1,2\); Tate's
+algorithm gives the displayed types. In these types the split
+condition is that the leading unit in the constant coefficient
+be a square in the residue field. For \(A_D\) that unit is a square;
+for \(C_D\) its square class is \(-3\), giving the stated congruence.
+The conductor exponent is two.
+
+The cube map is an automorphism of \(\mathbb Z_2^\times\), so
+\(1,2,4\) exhaust the cube classes at two. Applying Tate's
+algorithm to these three explicit equations gives respectively
+good reduction, \(\mathrm{IV}\) and \(\mathrm{IV}^*\), with the
+component orders in the statement. At three the unit cube classes
+are generated by \(2\), so \(3^a2^b\) exhaust the nine classes.
+Tate's algorithm on those nine representatives gives the displayed
+table. These finite calculations are exact: the integral changes,
+discriminant valuations, symbols and component orders are given by
+the \emph{Local twist reduction} program at \url{https://github.com/KokunoYumeto/zeta-and-l-functions-workbench}.
+The algorithm, including the small-characteristic branches, is
+[TateAlgorithm, \S\S7--8, pp.~47--52].
+Since every local twist is one of these representatives, this is
+an exhaustive verification, not a sampling of integer parameters.
+\end{proof}
+
+\noindent\textit{Source.} From ``Selmer curves on the three-point line, after Koymans and Smith: primary groups, boundary norms, and ...''. Check in the integration: targeted proof check.
+
+\begin{proposition}[Complete local reduction of the quartic twists]
+\label{proposition-ser-selmer-ogg-prop-selmer-quartic-reduction}
+Let \(D\in\mathbb Q^\times\). Here \(f_p\) is the conductor
+exponent and \(c_p\) is the Tamagawa number at \(p\).
+For \(E_D:y^2=x^3-Dx\), replace \(D\) by its local fourth-power class.
+At an odd prime put \(e=v_p(D)\bmod4\). For \(e=0\) the reduction
+is good. For \(e=1,2,3\), its type is respectively
+\(\mathrm{III},\mathrm I_0^*,\mathrm{III}^*\) and \(f_p=2\).
+The component order is two, except that in the middle case it
+is four when the unit \(D/p^2\) is a square modulo \(p\).
+
+At two write \(D=2^e u\) with \(0\le e<4\) and \(u\) odd modulo sixteen.
+The complete table is
+\[\begin{array}{cclrr}
+e&u\pmod{16}&\text{type}&f_2&c_2\\\hline
+0&1,5,9,13&\mathrm{III}&5&2\\
+0&3,7,11,15&\mathrm{II}&6&1\\
+1&\text{all}&\mathrm{III}&8&2\\
+2&1,9&\mathrm I_2^*&6&4\\
+2&5,13&\mathrm I_2^*&6&2\\
+2&3,15&\mathrm I_3^*&5&4\\
+2&7,11&\mathrm I_3^*&5&2\\
+3&\text{all}&\mathrm{III}^*&8&2.
+\end{array}\]
+\end{proposition}
+
+\begin{proof}
+At odd \(p\), the minimal discriminant valuations are \(3,6,9\).
+Tate's algorithm gives the three types. In the middle case
+its component polynomial is \(X(X^2-u)\), where \(u=D/p^2\).
+One or three rational roots give component order two or four.
+The other two types have component order two.
+
+At two the fourth powers in \(\mathbb Z_2^\times\) are exactly
+\(1+16\mathbb Z_2\). The inclusion follows by expanding an odd fourth
+power; the reverse inclusion follows from the logarithm on
+\(1+4\mathbb Z_2\), on which fourth powering multiplies the logarithm
+by four. Thus \(2^e u\), \(0\le e<4\), \(u=1,3,\ldots,15\),
+is a complete set of local isomorphism representatives.
+Tate's algorithm on these thirty-two equations gives the table.
+For example \(D=4\) gives \(\mathrm I_2^*\) with \((f_2,c_2)=(6,4)\),
+whereas \(D=12\) gives \(\mathrm I_3^*\) with \((5,4)\).
+The valuations are \(v_2(\Delta)=6+3e\); with the displayed
+numbers of geometric components they also verify Ogg's
+formula \(f_2=v_2(\Delta)+1-\#\text{components}\).
+The same finite representative calculation covers every dyadic
+class. The checking procedure is specified below.
+\end{proof}
+
+\noindent\textit{Source.} From ``Selmer curves on the three-point line, after Koymans and Smith: primary groups, boundary norms, and ...''. Check in the integration: targeted proof check.
+
+\begin{proposition}[Local arithmetic of the specialized families]
+\label{proposition-ser-selmer-ogg-prop-selmer-arithmetic-specialization}
+All local coefficients below are nonzero and the elliptic models are nonsingular. The valuation \(v_p\) is normalized by \(v_p(p)=1\), \(f_p\) is the conductor exponent, \(c_p\) is the Tamagawa number and \(\Delta_{\min}\) is the discriminant of a minimal equation. The symbol \((u/p)\) is the quadratic residue symbol.
+
+Let \(p\ge5\). For a Mordell curve \(y^2=x^3+B\), remove a local
+sixth power and write \(B=p^e u\), where \(0\le e<6\) and \(p\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax  u\).
+Then the local equation is minimal and its data are
+\[\begin{array}{c|rrrrrr}
+e&0&1&2&3&4&5\\ \hline
+\text{type}&\mathrm I_0&\mathrm {II}&\mathrm {IV}&\mathrm I_0^*
+ &\mathrm {IV}^*&\mathrm {II}^*\\
+v_p(\Delta_{\min})&0&2&4&6&8&10\\
+f_p&0&2&2&2&2&2
+\end{array}\]
+The Tamagawa number is one for \(e=0,1,5\). For \(e=2,4\) it is
+three if \(u\) is a square modulo \(p\), and one otherwise. For \(e=3\)
+it is \(1+\#\{z\in\mathbf F_p:z^3+u=0\}\).
+
+For the universal-\(j\) specialization, put \(j=a/b\), with
+\(\gcd(a,b)=1\), \(b>0\), \(ab(a-1728b)\ne0\), and \(c=a-1728b\).
+Use the integral Mordell coefficient \(B=-1728a^2bc^3\).
+The following rules determine all local data at \(p\ge5\).
+
+\begin{enumerate}
+\item
+  If \(p\mid a\), then \(v_p(a)\equiv0,1,2\pmod3\) gives
+  respectively good reduction, type \(\mathrm {IV}\), and type
+  \(\mathrm {IV}^*\). Both bad types have \(c_p=3\).
+\item
+  If \(p\mid c\), an even valuation gives good reduction.
+  An odd valuation gives type \(\mathrm I_0^*\), with \(c_p=4\) for
+  \(p\equiv1\pmod3\) and \(c_p=2\) for \(p\equiv2\pmod3\).
+\item
+  If \(p\mid b\), apply the preceding Mordell table with
+  \(e\equiv v_p(b)\pmod6\) and the actual normalized unit of \(B\).
+  If \(p\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax  abc\), the reduction is good.
+\end{enumerate}
+
+For the marked family \(y^2=x^3+\kappa^3x+\kappa^4\), put
+\(\kappa=N/M\) in lowest terms, with \(NM(4N+27M)\ne0\).
+An integral model has \(a_4=N^3M\), \(a_6=N^4M^2\).
+
+\begin{enumerate}
+\item
+  If \(p\mid N\), the residues \(v_p(N)\equiv0,1,2\pmod3\)
+  give good reduction, \(\mathrm {IV}^*\), \(\mathrm {IV}\),
+  respectively. Both bad types have \(c_p=3\) and \(f_p=2\).
+\item
+  If \(p\mid M\), the residues \(v_p(M)\equiv0,1,2,3\pmod4\)
+  give good reduction, \(\mathrm {III}\), \(\mathrm I_0^*\),
+  \(\mathrm {III}^*\), respectively. The bad conductor exponents
+  are two. Types \(\mathrm {III}\) and \(\mathrm {III}^*\) have
+  \(c_p=2\). For type \(\mathrm I_0^*\), put
+  \(M_0=M/p^{v_p(M)}\); then \(c_p=4\) if \(-NM_0\) is a square
+  modulo \(p\), and \(c_p=2\) otherwise.
+\item
+  If \(p\mid4N+27M\), put \(e=v_p(4N+27M)\).
+  The type is \(\mathrm I_e\) and \(f_p=1\). It is split exactly when
+  \((6/p)=1\). In the split case \(c_p=e\); in the nonsplit case
+  \(c_p=1\) for odd \(e\) and \(c_p=2\) for even \(e\).
+\end{enumerate}
+
+There is good reduction at all remaining primes \(p\ge5\).
+\end{proposition}
+
+\begin{proof}
+For the Mordell equation, \(\Delta=-432B^2\) has valuation \(2e<12\),
+which proves minimality. The successive tests of Tate's algorithm
+[TateAlgorithm, \S\S7--8, steps~2,4--6,8--10, pp.~47--52]
+give the displayed types. Its quadratic splitting tests for
+\(\mathrm {IV}\) and \(\mathrm {IV}^*\) ask whether \(u\) is a square;
+its \(\mathrm I_0^*\) test is the separable cubic \(Z^3+u\).
+These give the component groups in the statement. Ogg's conductor
+formula gives \(f_p=2\) in each bad case.
+
+At \(p\ge5\) the supports of \(a,b,c\) are disjoint. If \(p\mid a\)
+and \(a=p^n a_0\), the normalized exponent is \(2n\bmod6\), and its
+unit reduces to
+\(1728^4a_0^2b^4\), a nonzero square. If \(p\mid c\) and
+\(c=p^n c_0\), the normalized exponent is \(3n\bmod6\).
+In the odd case the residual cubic is
+\(Z^3-(1728bc_0)^3\). It has three roots for \(p\equiv1\pmod3\)
+and one for \(p\equiv2\pmod3\). The remaining universal-\(j\) cases
+follow directly from the Mordell table.
+
+For the marked family, direct calculation gives
+\[\Delta=-16N^8M^3(4N+27M),\qquad
+ c_4=-48N^3M,\qquad c_6=-864N^4M^2.\]
+The three bad supports are disjoint at \(p\ge5\).
+If \(v_p(N)=3h+r\), scale by \(p^{2h}\) for \(r=0,1\) and
+by \(p^{2h+1}\) for \(r=2\). The resulting triples
+\((v_p(a_4),v_p(a_6),v_p(\Delta))\) are
+\[(h,0,0),\qquad(h+3,4,8),\qquad(h+2,2,4).\]
+They give the asserted types. In the two additive cases the
+quadratic splitting unit is \(N_0^4M^2\), hence is a square.
+If \(v_p(M)=4h+r\), scaling by \(p^h\) gives
+\((r,2h+2r,3r)\). The asserted four types follow. At \(r=2\)
+the residual cubic is \(Z(Z^2+N^3M_0)\), with three or one roots
+according as \(-NM_0\) is a square or a nonsquare.
+Finally, on the last bad support \(c_4\) is a unit, giving
+multiplicative reduction of type \(\mathrm I_e\).
+The split criterion is that \(-c_6\) be a square; here
+\(-c_6=6(12N^2M)^2\). The split and nonsplit component groups
+give the stated Tamagawa numbers.
+\end{proof}
+
+\noindent\textit{Source.} From ``Selmer curves on the three-point line, after Koymans and Smith: primary groups, boundary norms, and ...''. Check in the integration: targeted proof check.
+
+\begin{proposition}[Wild local coefficient classes for Mordell curves]
+\label{proposition-ser-selmer-ogg-prop-selmer-mordell-wild-classes}
+A Mordell coefficient \(B\in\mathbb Q_p^\times\) determines the nonsingular curve \(y^2=x^3+B\); changing \(B\) by a sixth power gives the usual rational scaling of its equation.
+
+For Mordell curves over \(\mathbf Q_2\) there are exactly 24
+sixth-power classes of coefficients, represented by
+\(2^e u\) with \(0\le e<6\) and \(u\in\{1,3,5,7\}\).
+Over \(\mathbf Q_3\) there are exactly 36, represented by
+\(3^e u\) with \(0\le e<6\) and \(u\in\{1,2,4,5,7,8\}\).
+The following tuples are (conductor exponent, PARI Kodaira code, Tamagawa order, minimal discriminant valuation). Codes 1,2,3,4,\ensuremath{-}1,\ensuremath{-}2,\ensuremath{-}3,\ensuremath{-}4 denote good, II, III, IV, I\ensuremath{_{0}}*, II*, III*, IV*. p=2, e=0, in the listed ascending order of u: (2,4,3,4), (4,2,1,4), (2,4,1,4), (4,2,1,4). p=2, e=1, in the listed ascending order of u: (6,2,1,6), (6,2,1,6), (6,2,1,6), (6,2,1,6). p=2, e=2, in the listed ascending order of u: (2,-4,3,8), (4,-1,2,8), (2,-4,1,8), (4,-1,2,8). p=2, e=3, in the listed ascending order of u: (6,-1,2,10), (6,-1,2,10), (6,-1,2,10), (6,-1,2,10). p=2, e=4, in the listed ascending order of u: (0,1,1,0), (4,-2,1,12), (0,1,1,0), (4,-2,1,12). p=2, e=5, in the listed ascending order of u: (6,-2,1,14), (6,-2,1,14), (6,-2,1,14), (6,-2,1,14). p=3, e=0, in the listed ascending order of u: (2,3,2,3), (3,2,1,3), (3,2,1,3), (3,2,1,3), (3,2,1,3), (2,3,2,3). p=3, e=1, in the listed ascending order of u: (5,2,1,5), (5,2,1,5), (5,2,1,5), (5,2,1,5), (5,2,1,5), (5,2,1,5). p=3, e=2, in the listed ascending order of u: (5,4,3,7), (5,4,1,7), (5,4,3,7), (5,4,1,7), (5,4,3,7), (5,4,1,7). p=3, e=3, in the listed ascending order of u: (2,-3,2,9), (3,-4,3,9), (3,-4,3,9), (3,-4,1,9), (3,-4,1,9), (2,-3,2,9). p=3, e=4, in the listed ascending order of u: (5,-4,3,11), (5,-4,1,11), (5,-4,3,11), (5,-4,1,11), (5,-4,3,11), (5,-4,1,11). p=3, e=5, in the listed ascending order of u: (5,-2,1,13), (5,-2,1,13), (5,-2,1,13), (5,-2,1,13), (5,-2,1,13), (5,-2,1,13).
+\end{proposition}
+
+\begin{proof}
+Valuations are taken modulo six. Cubing is an automorphism of
+\(\mathbf Z_2^\times\), whose squares are \(1+8\mathbf Z_2\).
+Thus its sixth powers are exactly \(1+8\mathbf Z_2\).
+For \(\mathbf Z_3^\times=\{\pm1\}\times(1+3\mathbf Z_3)\),
+the sixth power kills the sign; the 3-adic logarithm identifies
+its image on the second factor with \(6(3\mathbf Z_3)=9\mathbf Z_3\).
+Its sixth powers are therefore \(1+9\mathbf Z_3\).
+The table is a finite exact application of Tate's algorithm to
+all these representatives, with its successive divisibility and residual-polynomial tests
+[TateAlgorithm, \S\S7--8, pp.~47--52].
+The saved integral changes of variables verify the minimal
+discriminants; the component counts verify the conductor formula.
+The finite input set is exactly the sixty representatives just proved
+complete; hence this checks every local coefficient class.
+In particular, the entries \(e=4\), \(u=1,5\) at two require an
+additional local change of variables to reach good reduction.
+\end{proof}
+
+\noindent\textit{Source.} From ``Selmer curves on the three-point line, after Koymans and Smith: primary groups, boundary norms, and ...''. Check in the integration: targeted proof check.
+
+\begin{proposition}[Complete dyadic reduction with unbounded cancellation]
+\label{proposition-ser-selmer-ogg-prop-selmer-wild-two}
+Let \(N,M\) be nonzero integers, coprime at two, with
+\(L=4N+27M\ne0\). For
+\[E:\quad y^2=x^3+N^3Mx+N^4M^2,\]
+put \(a=v_2(N)\), \(b=v_2(M)\), \(n=N/2^a\), \(m=M/2^b\) and
+\(z=m/n\in\mathbf Z_2^\times\). Congruences of these units use the
+inverse of the odd denominator. Entries list the conductor exponent,
+Kodaira type, Tamagawa number and minimal discriminant valuation,
+in that order.
+For \(b=0\) the complete table is
+\[\begin{array}{c|c}
+\text{condition}&\text{entry}\\ \hline
+a=0,\ z\equiv1\pmod4&(4,\mathrm{II},1,4)\\
+a=0,\ z\equiv3\pmod8&(2,\mathrm{IV},1,4)\\
+a=0,\ z\equiv7\pmod8&(2,\mathrm{IV},3,4)\\
+a=1&(5,\mathrm{III}^*,2,12)\\
+a=2&(3,\mathrm I_1^*,c,8),\ c=4\text{ if }z\equiv3\pmod4,\ c=2\text{ otherwise}\\
+a=3&(3,\mathrm{III},2,4)\\
+a\ge4,\ a\equiv0\pmod3&(2,\mathrm{IV},3,4)\\
+a\ge4,\ a\equiv1\pmod3&(0,\mathrm I_0,1,0)\\
+a\ge4,\ a\equiv2\pmod3&(2,\mathrm{IV}^*,3,8).
+\end{array}\]
+For \(b=1\) the entry is \((7,\mathrm{III},2,8)\). For \(b\ge3\) write
+\(b=4k+r\), \(0\le r\le3\). Then
+\[\begin{array}{c|c}
+\text{condition}&\text{entry}\\ \hline
+r=0,\ z\equiv1\pmod4&(6,\mathrm{II},1,6)\\
+r=0,\ z\equiv3\pmod4&(5,\mathrm{III},2,6)\\
+r=1&(8,\mathrm{III},2,9)\\
+r=3&(8,\mathrm{III}^*,2,15)\\
+r=2,\ z\equiv3\pmod4&(6,\mathrm I_2^*,c,12),\ c=4\text{ if }z\equiv7\pmod8,\ c=2\text{ otherwise}\\
+r=2,\ z\equiv1\pmod4&(5,\mathrm I_3^*,c,12).
+\end{array}\]
+In the last row, \(c=4\) exactly when \(z\equiv5,9\pmod{16}\) for \(k=1\),
+or \(z\equiv1,13\pmod{16}\) for \(k\ge2\); otherwise \(c=2\).
+
+For the remaining case \(b=2\), set
+\[\nu=v_2(L)\ge3,\qquad w=\frac{L}{2^\nu N}\in\mathbf Z_2^\times,
+ \qquad
+ \chi_{-2}(w)=\begin{cases}1&w\equiv1,3\pmod8,\\-1&w\equiv5,7\pmod8.
+ \end{cases}\]
+The complete cancellation table is
+\[\begin{array}{c|c}
+\text{condition}&\text{entry}\\ \hline
+\nu=3&(7,\mathrm I_2^*,c,13),\ c=4\text{ if }w\equiv3\pmod4,\ c=2\text{ otherwise}\\
+\nu=4\text{ or }5&(6,\mathrm I_\nu^*,c,\nu+10),\ c=4\text{ if }w\equiv1,7\pmod8,\ c=2\text{ otherwise}\\
+\nu\ge6&(6,\mathrm I_\nu^*,3+(-1)^\nu\chi_{-2}(w),\nu+10).
+\end{array}\]
+In particular the statement covers unbounded cancellation valuations.
+\end{proposition}
+
+\begin{proof}
+We apply Tate's algorithm and its splitting quadratics
+[TateAlgorithm, \S\S7--8, pp.~47--52]. The invariants are
+\[\Delta=-16N^8M^3L,\qquad c_4=-48N^3M,\qquad c_6=-864N^4M^2.\]
+For any integral Weierstrass model, \(c_4\) is either odd or divisible by \(16\).
+Indeed, if \(a_1\) is odd then \(b_2\) and \(c_4\) are odd. Otherwise \(4\mid b_2\)
+and \(2\mid b_4\), hence \(16\mid b_2^2-24b_4\). A model with
+\(v_2(c_4)=6\) or \(7\) therefore cannot admit a further division by \(2\), which
+would give \(v_2(c_4)=2\) or \(3\). All other scaled models below have
+discriminant valuation below \(12\) and are minimal for that reason.
+
+Scale by the unit \(n\) and translate the marked point to \(y=0\). This gives
+\begin{equation}
+ y^2+2^{1+2a+b}zy=x^3+2^{3a+b}zx.
+\end{equation}
+For \(a=b=0\), translate \(x=X+1\), \(y=Y+X\). The coefficients become
+\((2,2,2z,3-z,z+1)\). If \(z\equiv1\pmod4\), the constant term has
+valuation one, giving II. Otherwise
+\(b_8=11z^2+6z+3\) is divisible by \(8\) and \(b_6=4(z^2+z+1)\) has
+valuation two. The IV quadratic splits precisely when \(b_6\equiv4\pmod{32}\),
+equivalently \(z\equiv7\pmod8\).
+
+For \(a=1\), both \(a_3\) and \(a_4\) in [eq-selmer-two-marked] have
+valuation three. The first cubic is triple, the IV\(^*\) quadratic double,
+and \(v_2(a_4)=3\) gives III\(^*\). For \(a=2\), scale by \(2\) to get
+\(a_3=a_4=4z\). Translating the double root by \(x=X+2\) gives
+\[a_2=6,\quad a_3=4z,\quad a_4=4(z+3),\quad a_6=8(z+1).\]
+The first I\(^*\) quadratic has odd linear coefficient \(z\) and splits
+exactly when \((z+1)/2\) is even. For \(a=3\), scaling by \(4\) gives
+\(a_3=a_4=2z\); then \(v_2(b_8)=2\) gives III.
+For \(a\ge4\), write \(a=3k+e\) and scale by \(2^{2k}\) for \(e=0\),
+and by \(2^{2k+1}\) for \(e=1,2\). The valuations
+\((v_2(a_3),v_2(a_4),v_2(\Delta))\) become
+\[(1,k,4),\qquad(0,k-1,0),\qquad(2,k+2,8),\]
+respectively. These give split IV, good reduction, and split IV\(^*\);
+the respective splitting quadratics use the square \(z^2\) and
+\(T^2+zT\) over \(\mathbf F_2\).
+
+For \(b=1\), the marked coefficients are \(a_3=4z,a_4=2z\), and
+\(v_2(b_8)=2\) gives III. For \(b=4k+r\ge3\), scaling by \(2^k\) gives
+\[a_3=A=2^{k+r+1}z,\qquad a_4=2^rz,\qquad a_6=0,
+ \qquad v_2(\Delta)=6+3r.\]
+For \(r=0\), translate \(x=X+1,y=Y+X\): the new constant is \(z+1\),
+giving II if \(z\equiv1\pmod4\). Otherwise
+\(b_8=3A^2+12(z+1)-(z+3)^2\equiv4\pmod8\), giving III.
+For \(r=1\), the same \(b_8\) valuation holds directly. For \(r=3\), the
+triple cubic and double IV\(^*\) quadratic lead to \(v_2(a_4)=3\), hence III\(^*\).
+
+For \(r=2\), translate \(x=X+2\) to obtain
+\[a_2=6,\quad a_3=2^{k+3}z,\quad a_4=4(z+3),\quad a_6=8(z+1).\]
+If \(z\equiv3\pmod4\), the second I\(^*\) quadratic has odd linear
+coefficient \((z+3)/2\) and constant \((z+1)/4\). This is I\(_2^*\),
+with the stated splitting test. If \(z\equiv1\pmod4\), translate
+\(y=Y+4\), then translate \(x=X+4\) precisely when \(z\equiv5\pmod8\).
+The third quadratic has odd linear coefficient \(2^kz+1\). Its constant,
+up to sign modulo \(2\), is
+\[\begin{cases}
+ (z-1)/8-2^{k-1}z,&z\equiv1\pmod8,\\
+ (3z+25)/8-2^{k-1}z,&z\equiv5\pmod8.
+ \end{cases}\]
+It is even exactly in the stated residue classes modulo \(16\). This proves
+the denominator table away from \(b=2\).
+
+For \(b=2\), the relation is \(1+27z=2^{\nu-2}w\). In the short model
+\(y^2=x^3+4zx+16z^2\), translate \(x=X+2/9\). The exact coefficients are
+\begin{equation}
+ a_1=a_3=0,\quad a_2=2/3,\quad a_4=2^\nu w/27,\quad
+ a_6=2^{\nu+1}w(-1+2^{\nu-1}w)/729.
+\end{equation}
+This model is minimal since \(v_2(c_4)=6\), and
+\(v_2(\Delta)=\nu+10\). Its first cubic is \(T^2(T+1)\).
+For clarity, the subsequent I\(_j^*\) tests, modulo \(2\), are
+\[\begin{array}{ll}
+ j=2h-1:&T^2+(a_3/2^{h+1})T-a_6/2^{2h+2},\\
+ j=2h:&(a_2/2)T^2+(a_4/2^{h+2})T+a_6/2^{2h+3}.
+ \end{array}\]
+A double root one requires translation by \(2^{h+1}\) in \(y\) or \(x\),
+respectively. A double root zero requires no translation. An odd
+linear coefficient ends the algorithm; its component number is \(4\)
+if the constant is even and \(2\) if it is odd. For [eq-selmer-two-node],
+all tests before \(j=\nu-2\) have zero translation root, and that test
+has root one.
+
+If \(\nu=2k\ge4\), first translate \(x=X+2^k\). The next odd test has
+double root \(\epsilon\equiv(3-w)/2\pmod2\), with \(\epsilon\in\{0,1\}\).
+Translate \(y=Y+\epsilon2^{k+1}\). The even test at \(j=\nu\) has odd
+linear coefficient and constant
+\[\frac{243-w-1458\epsilon}{4\cdot729}
+ +\frac{2^{2k-3}w^2}{729}+2^{k-3}(1+w/27)\pmod2.\]
+For \(k\ge3\) the last two terms are even, and the first is even
+exactly for \(w\equiv1,3\pmod8\). For \(k=2\), the last term changes
+the splitting classes to \(w\equiv1,7\pmod8\).
+
+If \(\nu=2k+1\ge3\), first translate \(y=Y+2^{k+1}\). Then
+\(a_3=2^{k+2}\) and
+\(a_6=2^{2k+2}(-w-729+2^{2k}w^2)/729\).
+For \(k=1\), the next even test already has odd linear coefficient and
+constant \((3-w)/2\pmod2\). This gives I\(_2^*\) at \(\nu=3\).
+For \(k\ge2\), that test instead has double root
+\(\epsilon\equiv(3-w)/2\pmod2\). Translate \(x=X+\epsilon2^{k+1}\).
+The odd test at \(j=\nu\) has odd linear coefficient and constant,
+up to sign,
+\[\frac{-w-729+486\epsilon}{4\cdot729}
+ +\frac{2^{2k-2}w^2}{729}
+ +\frac{\epsilon2^{k-2}w}{27}+\epsilon2^{k-1}\pmod2.\]
+For \(k\ge3\) the last three terms are even, and the first is even
+exactly for \(w\equiv5,7\pmod8\). For \(k=2\), the third term changes
+the splitting classes to \(w\equiv1,7\pmod8\).
+These calculations prove every cancellation row, including arbitrarily
+large \(\nu\). Finally the conductor formula for I\(_j^*\) is
+\(f_2=v_2(\Delta_{\min})-j-4\). It gives seven at \(\nu=3\) and six
+thereafter; the usual component counts give the other displayed
+conductor exponents.
+\end{proof}
+
+\noindent\textit{Source.} From ``Selmer curves on the three-point line, after Koymans and Smith: primary groups, boundary norms, and ...''. Check in the integration: targeted proof check.
+
+\begin{proposition}[Complete three-adic reduction of the marked family]
+\label{proposition-ser-selmer-ogg-prop-selmer-wild-three}
+The valuation \(v_3\) is normalized by \(v_3(3)=1\), and being coprime at three means \(\min(v_3(N),v_3(M))=0\). The symbol \((u/3)\) is the quadratic residue symbol of a three-adic unit.
+
+Let \(N,M\) be nonzero integers, coprime at three, with
+\(L=4N+27M\ne0\). For
+\[E:\quad y^2=x^3+N^3Mx+N^4M^2,\]
+put \(a=v_3(N)\), \(b=v_3(M)\), \(n=N/3^a\), and \(m=M/3^b\).
+Entries list the conductor exponent, Kodaira type, Tamagawa number,
+and minimal discriminant valuation, in that order.
+When \(a=b=0\) the entry is \((0,\mathrm I_0,1,0)\).
+For \(b>0\) the complete table is
+\[\begin{array}{c|c}
+b\bmod4&\text{entry}\\ \hline
+0&(0,\mathrm I_0,1,0)\\
+1&(2,\mathrm{III},2,3)\\
+2&(2,\mathrm I_0^*,c,6),\quad c=4\text{ if }-nm\equiv1\pmod3,\ c=2\text{ otherwise}\\
+3&(2,\mathrm{III}^*,2,9).
+\end{array}\]
+For \(a>0\), apart from \(a=3\), the table is
+\[\begin{array}{c|c}
+\text{condition}&\text{entry}\\ \hline
+a=1&(3,\mathrm{IV}^*,3,9)\\
+a=2&(4,\mathrm{IV},3,6)\\
+a\ge4,\ a\equiv1\pmod3&(5,\mathrm{IV}^*,3,11)\\
+a\ge4,\ a\equiv2\pmod3&(5,\mathrm{IV},3,7)\\
+a\ge6,\ a\equiv0\pmod3,\ (n^2M)^2\equiv1\pmod9&(2,\mathrm{III},2,3)\\
+a\ge6,\ a\equiv0\pmod3,\ (n^2M)^2\not\equiv1\pmod9&(3,\mathrm{II},1,3).
+\end{array}\]
+If \(a=3\), put \(\nu=v_3(L)\ge3\), \(z=L/3^\nu\) and
+\(\chi=\left(\frac{nz}{3}\right)\). Then
+\[\begin{array}{c|c}
+\text{condition}&\text{entry}\\ \hline
+\nu=3,\ (n^2M)^2\equiv4\pmod9&(2,\mathrm{III},2,3)\\
+\nu=3,\ (n^2M)^2\not\equiv4\pmod9&(3,\mathrm{II},1,3)\\
+\nu=4&(4,\mathrm{II},1,4)\\
+\nu=5&(3,\mathrm{IV},2+\chi,5)\\
+\nu=6&(2,\mathrm I_0^*,(3-\chi)/2,6)\\
+\nu\ge7&(2,\mathrm I_{\nu-6}^*,3+\chi,\nu).
+\end{array}\]
+These formulas apply to arbitrarily large valuations.
+\end{proposition}
+
+\begin{proof}
+We use Tate's algorithm and its component splitting tests
+[TateAlgorithm, \S\S7--8, pp.~47--52]. The invariants are
+\[\Delta=-16N^8M^3L,\quad c_4=-48N^3M,\quad c_6=-864N^4M^2.\]
+If \(a=b=0\), the discriminant is a unit. If \(b=4k+e>0\),
+scaling by \(3^k\) gives coefficient and discriminant valuations
+\((e,2k+2e,3e)\). The discriminant valuation is below 12, proving
+minimality. For \(e=1\), the valuation of \(b_8=-a_4^2\) is two,
+giving type III. For \(e=2\), the separable residual cubic is
+\(T(T^2+n^3m)\); it has three or one roots according to the
+stated square test. Its one-plus-root-count gives \(c_3\).
+For \(e=3\), the first residual cubic has a triple root, the
+IV\(^*\) quadratic has a double root, and \(v_3(a_4)=3\),
+giving III\(^*\). The component numbers and the conductor
+formula \(f_3=v_3(\Delta_{\min})+1-\#\text{components}\)
+give the first table.
+
+Write \(a=3k+e>0\). Scale by \(3^{2k}\) for \(e=0,1\) and by
+\(3^{2k+1}\) for \(e=2\). When \(a=1\), the valuations of
+\((a_4,a_6,\Delta)\) are \((3,4,9)\); the IV\(^*\) quadratic
+is \(T^2-n^4M^2\) and splits. When \(a=2\), the valuations
+are \((2,2,6)\) and the IV quadratic likewise splits.
+For \(a\ge4\) with residues \(e=1,2\), the corresponding
+triples are \((k+3,4,11)\) and \((k+2,2,7)\), respectively,
+so the same tests apply. All these discriminant valuations
+are below 12.
+
+For \(a=3k\ge6\), the scaled equation is
+\[y^2=x^3+3^kn^3Mx+n^4M^2,\qquad v_3(\Delta)=3.\]
+Translate \(x=X-1\) to the singular residue point.
+The new \(a_6=n^4M^2-3^kn^3M-1\) is divisible by 9 exactly
+when \((n^2M)^2\equiv1\pmod9\). Otherwise the type is II.
+In the divisible case the new \(a_4=3+3^kn^3M\) has
+valuation one, so \(b_8\) has valuation two and the type is III.
+This proves the nonexceptional numerator table.
+
+For \(a=3\), scale by 9 to obtain
+\[y^2=x^3+3n^3Mx+n^4M^2,\qquad v_3(\Delta)=\nu.\]
+If \(\nu=3\), then \(M\equiv n\pmod3\). Translation by \(-1\)
+makes the constant coefficient divisible by 9 precisely when
+\((n^2M)^2\equiv4\pmod9\). In that case the new
+\(a_4=3(1+n^3M)\) has valuation one, giving III; otherwise
+one obtains II.
+
+For \(\nu\ge4\), write \(k=\nu-3\) and \(M=-4n+3^kz\).
+Translation \(x=X+2n^2\) gives \(a_1=a_3=0\) and
+\[a_2=6n^2,\quad a_4=3^{k+1}n^3z,\quad
+ a_6=3^kn^4z(-2n+3^kz).\]
+Their valuations are \(1,k+1,k\), and the last unit is
+\(nz\) modulo 3. For \(k=1\), Tate stops at II. For \(k=2\),
+it stops at IV, with component squareclass \(nz\).
+For \(k=3\), the residual cubic is \(T^3+2T^2+nz\).
+It is separable and has no root for \(nz=1\) and exactly
+one for \(nz=-1\) in \(\mathbf F_3\). This proves the
+rows \(\nu=4,5,6\).
+
+For \(k\ge4\), the first residual cubic is \(T^2(T+2)\).
+The ensuing I\(_r^*\) tests have zero translation roots until
+the first nonzero contribution of \(a_6\). Their quadratics
+alternate between a monic polynomial with constant term
+\(-a_6/3^j\) and one with leading coefficient \(2n^2\)
+and constant term \(a_6/3^j\); the linear terms stay zero
+because \(a_3=0\) and \(v_3(a_4)=k+1\).
+The first nonzero constant occurs at \(j=k\), after \(k-3\)
+steps. Both terminal discriminants have squareclass \(nz\),
+since \(-2n^2\) is a square modulo 3. Thus the type is
+I\(_{k-3}^*\) and \(c_3=3+\chi\). The stopping step proves
+minimality, and the conductor exponent is
+\((k+3)-4-(k-3)=2\). This proves the unbounded final row.
+\end{proof}
+
+\noindent\textit{Source.} From ``Selmer curves on the three-point line, after Koymans and Smith: primary groups, boundary norms, and ...''. Check in the integration: targeted proof check.
+
+\begin{lemma}[Every local cubic isogeny Kummer image]
+\label{lemma-ser-selmer-ogg-lem-selmer-local-images}
+For a nonzero rational parameter \(t\), write
+\[A_t:y^2=x^3+16t^2,\qquad C_t:y^2=x^3-432t^2,
+ \qquad T_t=(0,4t).\]
+Let \(\phi:A_t\to C_t\) be the degree-three isogeny with kernel
+\(\langle T_t\rangle\), given away from the kernel by
+\[\phi(x,y)=\left(x+64t^2/x^2,\ y(1-128t^2/x^3)\right),\]
+and let \(\psi:C_t\to A_t\) be its dual, so that both composites are
+multiplication by three. The identity point is denoted by \(O\).
+The \(\psi\)-Kummer map is
+\(\delta_\psi(x,y)=[y-4D]\) away from \(O,T_D\), with
+\(\delta_\psi(O)=1\) and \(\delta_\psi(T_D)=[D]^{-1}\);
+in particular \(\delta_\psi(-T_D)=[D]\).
+Write \(\delta=\delta_\psi\).
+Write \(D=3^a2^b\) in \(\mathbb Q_3^\times/\mathbb Q_3^{\times3}\),
+where \(a,b\in\{0,1,2\}\), and identify \(3^v2^w\) with
+\((v,w)\in\mathbb F_3^2\). The subgroup \(L_3(D)\) is the indicated table entry:
+\[\begin{array}{c|ccc}
+ &b=0&b=1&b=2\\\hline
+a=0&\{(0,0)\}&\{(0,0),(0,1),(0,2)\}&\{(0,0),(0,1),(0,2)\}\\
+a=1&\mathbb F_3^2&\mathbb F_3^2&\mathbb F_3^2\\
+a=2&\{(0,0),(1,0),(2,0)\}&\{(0,0),(1,2),(2,1)\}&\{(0,0),(1,1),(2,2)\}.
+\end{array}\]
+The map \(h_3\) sends a rational cube class to these local coordinates.
+Let \(D\) be positive and cube-free. For \(p\mid D\), \(p\ne3\),
+the image of \(\delta:A_D(\mathbb Q_p)\to\mathbb Q_p^\times/\mathbb Q_p^{\times3}\)
+is the line generated by \(D\). At three it is \(L_3(D)\) in
+the identity \(\begin{array}{c|c} h_3(D)=(a,b)&L_3(D)\\\hline (0,0)&0\\ (0,b),\ b\ne0&\langle(0,1)\rangle\\ (1,b)&\mathbb F_3^2\\ (2,b)&\langle(2,b)\rangle. \end{array}\). Away from \(3D\) it is the unramified
+subgroup, and the real image is trivial.
+\end{lemma}
+
+\begin{proof}
+Suppose first \(p\ne2,3\) divides \(D\), and put \(e=v_p(D)\).
+For \(k=v_p(y-4D)\) there are three possibilities. If \(k<e\),
+both factors \(y\pm4D\) have valuation \(k\), and their ratio is a
+principal unit, hence a cube. Their product is a cube, so their
+common cube class has square one and is trivial. If \(k>e\),
+then \([y+4D]=[8D]=[D]\), whence \([y-4D]=[D]^{-1}\).
+If \(k=e\), the other factor must have valuation greater than \(e\);
+otherwise the product has valuation \(2e\), not divisible by three.
+Now \([y-4D]=[-8D]=[D]\). The image is contained in the line,
+and \(-T_D\) supplies its generator. At \(p=2\mid D\) the local
+cube-class group has order three and is already generated by \(D\).
+
+Here is an exact finite verification at three. For
+\(\sum A_ix_i^3=0\), remove cube factors from the coefficients so
+their valuations lie in \(\{0,1,2\}\). If these valuations
+are distinct, the least valuation among nonzero terms is unique
+and no local point exists. Otherwise choose a repeated valuation
+\(r\), divide by \(3^r\), and absorb powers \(3^{3j}\) into the
+variables to make the new coefficient valuations lie in
+\(\{0,1,2\}\). At least two coefficients are now units. A primitive
+zero must have a unit variable at a unit coefficient: if all those
+variables were divisible by three, the remaining term could not
+cancel them, whether or not its variable was a unit.
+
+Normalize one such variable to one. The cube residues modulo \(27\) are
+\[\mathcal C=\{0,\pm1,\pm8,\pm10\}.\]
+The exact test is
+\begin{equation}
+ \exists j\ (3\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax  A_j),\quad \exists c_i\in\mathcal C\ (i\ne j):
+ \qquad A_j+\sum_{i\ne j}A_ic_i\equiv0\pmod{27}.
+\end{equation}
+Necessity follows by reduction. For sufficiency, choose integer
+cube roots of the \(c_i\) modulo \(27\) and vary the coordinate
+initially equal to one. The polynomial value has valuation at
+least three and its derivative valuation one. The strict
+Hensel inequality \(3>2\) supplies a zero in \(\mathbb Q_3\).
+
+Apply the test to \((-t^2,1,-8Dt)\) for
+\(D=3^a2^b\), \(t=3^v2^w\), \(a,b,v,w\in\{0,1,2\}\).
+The complete result, giving the allowed pairs \((v,w)\), is
+\[\begin{array}{c|ccc}
+ &b=0&b=1&b=2\\\hline
+ a=0&\{(0,0)\}&\{(0,0),(0,1),(0,2)\}&\{(0,0),(0,1),(0,2)\}\\
+ a=1&\mathbb F_3^2&\mathbb F_3^2&\mathbb F_3^2\\
+ a=2&\{(0,0),(1,0),(2,0)\}&
+       \{(0,0),(1,2),(2,1)\}&\{(0,0),(1,1),(2,2)\}.
+\end{array}\]
+Each entry is obtained from the seven residues in
+[eq-selmer-local27-test] after the stated coefficient normalization.
+The table treats all eighty-one pairs of local classes and is
+precisely [eq-selmer-local-three].
+
+For the remaining primes use \(y_0^2+Dy_0=x_0^3\), with
+\((x,y)=(4x_0,8y_0+4D)\). Its discriminant is \(-27D^4\).
+Away from \(3D\) it has good reduction and the isogeny degree
+is prime to the residue characteristic. Reduction and the
+formal group give the unramified Kummer image, which in
+multiplicative coordinates is the unit subgroup. Finally
+\(\mathbb R^\times=\mathbb R^{\times3}\).
+\end{proof}
+
+\noindent\textit{Source.} From ``Selmer curves on the three-point line, after Koymans and Smith: primary groups, boundary norms, and ...''. Check in the integration: targeted proof check.
+
+\begin{lemma}[Odd local conditions]
+\label{lemma-ser-selmer-ogg-lem-selmer-quartic-odd}
+Let \(b\ne0\) be a signed fourth-power-free integer, let \(a\) be a signed square-free divisor of \(b\), and put \(c=b/a\). The weighted projective quartic under consideration is \(N^2=aU^4+cV^4\); solubility means a point with \((U,V)\ne(0,0)\).
+
+Let \(p\mid b\) be odd, and put
+\(a=p^\alpha a_0\), \(c=p^\gamma c_0\) with \(a_0,c_0\in\mathbb Z_p^\times\).
+Here \(\alpha\in\{0,1\}\) and \(1\leq\alpha+\gamma\leq3\).
+The quartic is soluble over \(\mathbb Q_p\) exactly in the following cases:
+\[\begin{array}{c|c|l}
+ \alpha&\gamma&\text{condition}\\ \hline
+ 0&1,2,3&a_0\text{ is a square, or }
+                 (\gamma=2\text{ and }c_0\text{ is a square})\\
+ 1&0,2&c_0\text{ is a square}\\
+ 1&1&-c_0/a_0\text{ is a fourth power}.
+\end{array}\]
+Square and fourth-power tests can be taken in \(\mathbb F_p^\times\).
+\end{lemma}
+
+\begin{proof}
+Scale a local point so that \(U,V\in\mathbb Z_p\) and at least one is a unit.
+If \(\alpha=0\) and \(U\) is a unit, reduction modulo \(p\) forces \(a_0\)
+to be a square. If instead \(U\) is divisible by \(p\), then \(V\) is a
+unit; because \(v_p(aU^4)\geq4\) and \(\gamma\leq3\), the right side
+has valuation \(\gamma\). It is a square exactly when \(\gamma=2\)
+and \(c_0\) is a square. For \(\alpha=1\) and \(\gamma=0\) or \(2\),
+the two summands have different valuation parity unless the even
+valuation term is dominant. Its unit factor is \(c_0\) times a fourth
+power, giving the stated condition. In these cases a square unit
+coefficient already gives a point with one of \(U,V\) equal to zero,
+after removing its even power of \(p\).
+
+If \(\alpha=\gamma=1\), a primitive solution must have both \(U,V\)
+units, and reduction after division by \(p\) forces
+\(a_0U^4+c_0V^4\equiv0\pmod p\). Thus \(-c_0/a_0\) is a fourth
+power. Conversely a fourth root lifts because \(p\) is odd; choosing
+\(V=1\), \(U^4=-c_0/a_0\), and \(N=0\) gives a local point.
+\end{proof}
+
+\noindent\textit{Source.} From ``Selmer curves on the three-point line, after Koymans and Smith: primary groups, boundary norms, and ...''. Check in the integration: targeted proof check.
+
+\begin{lemma}[A uniform dyadic test]
+\label{lemma-ser-selmer-ogg-lem-selmer-quartic-two}
+Let \(b\ne0\) be a signed fourth-power-free integer, let \(a\) be a signed square-free divisor of \(b\), and put \(c=b/a\). The quartic is \(N^2=aU^4+cV^4\) in weighted coordinates \((U,V,N)\) of weights \((1,1,2)\). In particular \(0\le v_2(a)\le1\) and \(0\le v_2(c)\le3\).
+
+The quartic \(N^2=aU^4+cV^4\) is soluble over \(\mathbb Q_2\)
+if and only if it has a solution modulo \(2^{11}\) with at least one
+of \(U,V\) odd. It suffices to test \(U=1\) and \(V=1\) in turn.
+\end{lemma}
+
+\begin{proof}
+A local solution can be scaled to make \(U,V\) integral and primitive;
+then \(N\) is integral. Conversely let \((U,V,N)\) be a primitive
+solution modulo \(2^{11}\), and let \(f=N^2-aU^4-cV^4\).
+If \(U\) is odd then \(v_2(\partial f/\partial U)=2+v_2(a)\leq3\).
+If \(V\) is odd then \(v_2(\partial f/\partial V)=2+v_2(c)\leq5\).
+Thus some partial derivative has valuation at most \(5\), and
+\(11>2\cdot5\) permits the strict Hensel inequality in that variable.
+For the final assertion divide \(U,V,N\) by an odd coordinate, its
+first power, first power and square respectively, modulo \(2^{11}\).
+\end{proof}
+
+\noindent\textit{Source.} From ``Selmer curves on the three-point line, after Koymans and Smith: primary groups, boundary norms, and ...''. Check in the integration: targeted proof check.
+
+\begin{lemma}[The odd local ratio]
+\label{lemma-ser-selmer-ogg-cor-selmer-quartic-local-ratio}
+Write \(F_b:y^2=x^3+bx\) and let \(\alpha_b:F_b\to F_{-4b}\) be the degree-two isogeny \(\alpha_b(x,y)=(x+b/x,y(1-b/x^2))\) for \(x\ne0\), with kernel \(\{O,(0,0)\}\). Assume \(D\ne0\). At two and infinity define \(c_v\) by the same local quotient divided by its two-element kernel. Valuations use \(v_p(p)=1\).
+
+Let \(D\) be a signed fourth-power-free integer and orient the isogeny
+as \(F_{-D}\to F_{4D}\). At an odd prime \(p\) put
+\[c_p=\frac{\#(F_{4D}(\mathbb Q_p)/\alpha_{-D}F_{-D}(\mathbb Q_p))}{2}.\]
+Then \(c_p=1\) unless \(p\equiv3\pmod4\) and \(v_p(D)=2\).
+In that case, writing \(e=D/p^2\), one has
+\[c_p=\begin{cases}1/2,&e\text{ is a square modulo }p,\\
+                   2,&e\text{ is a nonsquare modulo }p.
+       \end{cases}\]
+At two, \(-1\leq\log_2c_2\leq2\); at infinity,
+\(-1\leq\log_2c_\infty\leq0\).
+\end{lemma}
+
+\begin{proof}
+Apply Lemma~lem-selmer-quartic-odd to the target coefficient
+\(4D\) and the two-dimensional local square-class space. Valuation
+one or three imposes one equation. In valuation two and residue
+characteristic \(p\equiv1\pmod4\), there is again one equation.
+For \(p\equiv3\pmod4\) there are two independent equations if \(e\)
+is a square and none otherwise. At good odd primes the image is
+the one-dimensional unramified space. The quotient therefore has
+order two, one, or four as claimed. At two and infinity the
+quotient embeds respectively in square-class spaces of dimensions
+three and one. Dividing by the two-element kernel proves the bounds.
+\end{proof}
+
+\noindent\textit{Source.} From ``Selmer curves on the three-point line, after Koymans and Smith: primary groups, boundary norms, and ...''. Check in the integration: targeted proof check.
 
 \section{Semistable reduction}
 \label{section-beside-0cdb}
@@ -327,7 +1159,7 @@ Finally the \(K\) component of \(q=s^{-1}-s^{-1}\pi\) is \(s^{-1}\), while the p
 \noindent
 This section stands beside Section~\ref{models-section-semistable-reduction} of the Stacks project.
 
-\begin{lemma}[Existence of a wild cyclic quotient]
+\begin{lemma}[A wild cyclic Fermat quotient at every odd prime]
 \label{lemma-lem-irreg-wild-exists}
 Use \(F_p:X^p+Y^p=Z^p\) and its smooth cyclic quotient \(C_{a,b,c}:y^p=x^a(1-x)^b\), with \(a,b,c\) nonzero modulo \(p\) and \(a+b+c=0\) modulo \(p\). Here wild means \(\gamma^p\not\equiv\gamma\pmod{p^2}\) for \(\gamma=a^a b^b c^c\) in the indicated parameter presentation. For every prime \(p\geq3\), at least one of the quotients
 \(C_{1,k,-k-1}\), \(1\leq k\leq p-2\), is wild. For \(p=3\) the unique \(k=1\) suffices.
@@ -345,11 +1177,10 @@ Here \(q_p(-1)=0\). Also
 The telescoping sum is therefore
 \[\sum_{k=1}^{p-2}q_p(\gamma_k)
    =q_p(1)-(p-1)q_p(p-1)=1\quad\text{in }\mathbb F_p.\]
-At least one summand is nonzero, which is exactly
-[eq:irreg-wild]. The calculation also applies to \(p=3\) since \(k=1\) is allowed and \(q_3(1/4)=1\) in \(\mathbf F_3\).
+At least one summand is nonzero, and for a unit \(\gamma\), \(q_p(\gamma)\ne0\) if and only if \(\gamma^p\not\equiv\gamma\pmod {p^2}\). For \(p=3\) the sole candidate has \(\gamma=1/4\equiv7\pmod9\), and \(7^3\equiv1\not\equiv7\pmod9\).
 \end{proof}
 
-\noindent\textit{Source.} Sharpens a result of ``Fermat's theorem for Selmer sections in solvable quotients Grothendieck's programme, after Kummer,...'', Lemma 7.5, p. 39, and equation preceding it, Fermat quotient criterion for wildness for p\ensuremath{\geq}5. Check in the integration pass: independent re-proof.
+\noindent\textit{Source.} From ``Fermat's theorem for Selmer sections in solvable quotients Grothendieck's programme, after Kummer, ...'', Lemma 7.5, p. 39, criterion immediately preceding it, manuscript statement for p\ensuremath{\geq}5. Check in the integration: computation or formal certificate.
 
 \section{Semistable reduction in genus one}
 \label{section-beside-0ceg}
@@ -357,122 +1188,383 @@ At least one summand is nonzero, which is exactly
 \noindent
 This section stands beside Section~\ref{models-section-semistable-reduction-genus-one} of the Stacks project.
 
-\begin{lemma}[Local ordinary points]
+\begin{lemma}[Reduction of the Legendre curve at a local Fermat point]
 \label{lemma-lem-local-points}
 Write \(F_n\) for the projective Fermat curve \(X^n+Y^n+Z^n=0\) over \(\mathbb Q\) and \(U_n\) for its complement of \(XYZ=0\). For prime \(\ell\ge5\), take the Legendre elliptic curve \(y^2=x(x-1)(x-\lambda)\) with \(\lambda=-(X/Z)^\ell\) on \(U_\ell\). Let \((a,b)\in U_\ell(\mathbb Q_p)\), so \(a^\ell+b^\ell+1=0\), and set
 \(\lambda=-a^\ell\). At an odd prime \(p\), the Legendre curve has good
 reduction or is, after a quadratic twist, a Tate curve with
 \(\ell\mid v_p(q)\). At \(p=2\) it is potentially multiplicative and
 \[v_2(q)\equiv-8\pmod\ell.\]
+
+More generally, let \(K\) be a complete discretely valued field of characteristic zero. If a parameter \(t\) in the six-element cross-ratio orbit of \(\lambda\) has \(s=v(t)>0\), then \(v(j)=8v(2)-2s\). When \(s>4v(2)\) there is a Tate parameter \(q\) with \(v(q)=2s-8v(2)\) for the quadratic twist giving split multiplicative reduction. The valuation on an extension is understood to extend \(v\).
 \end{lemma}
 
 \begin{proof}
-If \(v_p(a)>0\), then \(\lambda^2-\lambda+1\) and \(1-\lambda\) are units,
-so the identities \(j=2^8(\lambda^2-\lambda+1)^3/(\lambda^2(1-\lambda)^2)\) and \(\Delta=16\lambda^2(1-\lambda)^2\) gives
-\[v_p(j)=8v_p(2)-2\ell v_p(a).\]
-If \(v_p(a)<0\), then
-\(v_p(1-\lambda)=v_p(\lambda)\) and
-\(v_p(\lambda^2-\lambda+1)=2v_p(\lambda)\); hence in both cases
-\begin{equation}
- v_p(j)=8v_p(2)-2\ell|v_p(a)|.
-\end{equation}
-If \(a\) is a unit but \(\lambda\equiv1\pmod p\), use
-\(1-\lambda=-b^\ell\) instead. The remaining case at an odd prime has
-\(\lambda\) and \(1-\lambda\) both units, and the discriminant in
-the identities \(j=2^8(\lambda^2-\lambda+1)^3/(\lambda^2(1-\lambda)^2)\) and \(\Delta=16\lambda^2(1-\lambda)^2\) is a unit, proving good reduction.
+The invariants of the displayed model are
+\[\Delta=16\lambda^2(1-\lambda)^2,\qquad
+  j=256(1-\lambda+\lambda^2)^3/(\lambda^2(1-\lambda)^2).\]
+The second expression is invariant under permuting the three cusps. If \(v(t)=s>0\) in one of the cusp coordinates, \(1-t\) and \(1-t+t^2\) are units, so \(v(j)=8v(2)-2s\). If this valuation is negative, the integral inverse series for \(1/j(q)=q+O(q^2)\) converges at \(1/j\), giving \(q\) with \(v(q)=-v(j)\). The Tate curve has this \(j\), and since \(v(j)<0\) its geometric automorphism group is \(\{\pm1\}\). The original curve differs from the split Tate curve by a quadratic twist. This proves the assertion over \(K\). Tate's equation (18) and Theorem 1 give the series and uniformization.
 
-At two the remaining case cannot occur: if \(a,b\) were both two-adic
-units, \(a^\ell+b^\ell+1\) would be odd. Thus
-\(v_2(j)=8-2\ell m\) for an integer \(m\geq1\), which is negative because
-\(\ell\geq5\). At an odd prime every non-good case in
-the valuation calculation also has negative \(j\)-valuation. Tate
-uniformization after a quadratic twist gives
-\(v_p(q)=-v_p(j)\), proving all the divisibility and congruence claims. {[}lit:FermatSectionsFermatArchive, Lemma 4.1, p. 7, equation (9).{]}
+For a point of the Fermat curve, \(\lambda=-a^\ell\) and \(1-\lambda=-b^\ell\). When \(v_p(a)>0\), take \(t=\lambda\). When \(v_p(a)<0\), take \(t=1/\lambda\). When \(a\) is a unit and \(\lambda\) reduces to 1, take \(t=1-\lambda\). In each case \(s=\ell m\) for an integer \(m\geq1\). At an odd prime this gives \(v_p(q)=2\ell m\). If both \(\lambda\) and \(1-\lambda\) are units, the given model has unit discriminant there. At two, the latter case would make \(a,b\) units, contradicting \(a^\ell+b^\ell+1=0\) modulo 2. Thus \(v_2(q)=2\ell m-8>0\).
+
+The formal comparison at zero is \(q(t)=t^2F(t)/256\), \(F(t)=1+t+O(t^2)\) over \(\mathbb Z[1/2]\). The preceding inversion in \(1/j\) applies at two throughout the stated range \(s>4v(2)\).
 \end{proof}
 
-\noindent\textit{Source.} From ``Fermat’s theorem for Selmer sections: Grothendieck’s question, after Steklov'', Lemma 4.1, p. 7, equation (9). Check in the integration pass: independent re-proof.
+\noindent\textit{Source.} From ``Fermat’s theorem for Selmer sections: Grothendieck’s question, after Steklov'', Fermat’s theorem for Selmer sections, Lemma 4.1, p. 7, equation (9), local Fermat-curve part. Check in the integration: independent re-proof.
 
-\begin{theorem}[An elliptic curve with rational three-torsion and semistability defect twelve]
-\label{theorem-thm-b-rd8}
-Put
-\[K=\mathbf Q_3(i,\zeta),\qquad i^2=-1,\quad
- \zeta^2+\zeta+1=0,\qquad \pi=\zeta-1,\quad t=1+i\pi.\]
-Then \(K\) has absolute ramification index \(2\) and residue field
-\(\mathbf F_9\). The elliptic curve
-\[E:\quad y^2=x^3-27t(t^3+8)x+54(t^6-20t^3-8)\]
-has full \(3\)-torsion over \(K\) and additive potentially supersingular
-reduction, with semistability defect exactly \(12\). Normalize the valuation by \(v_K(\pi)=1\).
+\section{Picard groups of models}
+\label{section-beside-0caa}
+
+\noindent
+This section stands beside Section~\ref{models-section-picard-groups-models} of the Stacks project.
+
+\begin{proposition}[Four rational elliptic surfaces and their lattices]
+\label{proposition-ser-selmer-ogg-prop-selmer-four-surfaces}
+On the cubic CM fibers, \([\omega](X,Y)=(\omega X,Y)\)
+for \(\omega^2+\omega+1=0\); on the quartic CM fibers,
+\([i](x,y)=(-x,iy)\) for \(i^2=-1\).
+Over \(\mathbb Q\), consider the following relatively minimal elliptic
+surfaces, with the displayed sections:
+\begin{align}
+ \mathcal S_1:&\quad Y^2=X^3+16\lambda^2(\lambda-1)^2,
+ \\
+ \mathcal S_2:&\quad y^2=x^3-\lambda(\lambda-1)x,
+ \\
+ \mathcal S_3:&\quad Y^2=X^3-1728j^2(j-1728)^3,
+ \\
+ \mathcal S_4:&\quad y^2+t^2(t-1)y=x^3-\tfrac34t^3(t-1)x.
+\end{align}
+The sections are
+\[\begin{aligned}
+P_1&=(4\lambda(\lambda-1),4\lambda(\lambda-1)(2\lambda-1)),\\
+P_2&=(\lambda,\lambda),\qquad
+P_3=(j(j-1728),j(j-1728)^2),\qquad P_4=(0,0).
+\end{aligned}\]
+All four surfaces are rational. Their singular fibres, geometric
+root lattices, geometric Mordell--Weil lattices, geometric torsion
+groups, and squared section heights are as follows:
+
+\small
+
+\begin{tabular}{cclccc}
+\hline
+&fibres&$R$&$\operatorname{MW}/\operatorname{MW}_{\rm tors}$&$\operatorname{MW}_{\rm tors}$&$h(P_i)$\\\hline
+$\mathcal S_1$&$\mathrm{IV},\mathrm{IV},\mathrm{IV}$&$A_2^3$&$A_2^*$&$\mathbb Z/3$&$2/3$\\
+$\mathcal S_2$&$\mathrm{III},\mathrm{III},I_0^*$&$A_1^2\oplus D_4$&$(A_1^*)^2$&$\mathbb Z/2$&$1/2$\\
+$\mathcal S_3$&$\mathrm{IV},I_0^*,\mathrm{II}$&$A_2\oplus D_4$&$A_2(2)^*$&$0$&$1/3$\\
+$\mathcal S_4$&$\mathrm{IV}^*,\mathrm{III},I_1$&$E_6\oplus A_1$&$\langle1/6\rangle$&$0$&$1/6$\\
+\hline
+\end{tabular}
+
+The fibre positions are \((0,1,\infty)\) except in the third row,
+where they are \((0,1728,\infty)\).
+For \(\omega^2+\omega+1=0\), the pairs
+\((P_1,[\omega]P_1)\) and \((P_3,[\omega]P_3)\) are full geometric
+free bases. The pair \((P_2,[i]P_2)\) is such a basis on
+\(\mathcal S_2\), and \(P_4\) is a full geometric generator on
+\(\mathcal S_4\). The rational free group in each row is generated
+by \(P_i\).
+
+In each case the integral Néron--Severi lattice is
+\begin{equation}
+ \operatorname{NS}\simeq
+ \begin{pmatrix}-1&1\\1&0\end{pmatrix}
+ \mathbin{\perp}E_8(-1).
+\end{equation}
+In particular it is odd. The first summand is generated by the
+zero section and a fibre; it cannot be replaced by the even
+hyperbolic plane in an integral isometry.
+\end{proposition}
+
+\begin{proof}
+Every displayed point satisfies its equation. The coefficients have
+degree at most their Weierstrass weights, and the discriminants have
+nontrivial zero divisors of total degree twelve. This is the rational
+surface criterion of [SS2010, \S8.4].
+For the first three short equations, use
+\(\Delta=-16(4a_4^3+27a_6^2)\) and at infinity replace
+\((x,y)\) by \((s^2x,s^3y)\), where \(s\) is the reciprocal parameter.
+The finite vanishing orders of \(a_6\) in the first row are two
+and two, with order two also at infinity. In the second row
+\(a_4\) has orders one, one and two. In the third row \(a_6\)
+has orders two, three and one.
+The characteristic-zero Tate table therefore gives precisely
+the first three fibre lists.
+For the fourth row the invariants are
+\begin{equation}
+ c_4=36t^3(t-1),\quad c_6=-216t^4(t-1)^2,
+ \quad\Delta=27t^8(t-1)^3,\quad j=1728t.
+\end{equation}
+The valuations at \(0,1,\infty\) give
+\(\mathrm{IV}^*,\mathrm{III},I_1\). These calculations also
+prove minimality at every place; see
+[SS2010, \S4.5, Table~1] for the local classification.
+
+A rational elliptic surface is the blow-up of a cubic pencil in
+the plane. Its Néron--Severi lattice is unimodular of signature
+\((1,9)\). The zero section \(O\) has \(O^2=-1\), and a fibre \(F\)
+has \(F^2=0\), \(O\cdot F=1\). Their span is unimodular, so it
+splits off integrally. Its orthogonal complement is even:
+\(K=-F\) is characteristic, so \(D^2\equiv D\cdot K=0\pmod2\)
+for \(D\perp F\). The unique even negative definite unimodular
+lattice of rank eight is \(E_8(-1)\). This is also the description
+in [SS2010, \S\S8.6--8.8], and proves
+[eq-selmer-odd-NS].
+
+The root ranks are \(6,6,6,7\), respectively. Shioda--Tate gives
+geometric free ranks \(2,2,2,1\).
+In characteristic zero, torsion injects into the component group
+of an additive fibre: its identity component is additive, and
+the formal group has no nonzero torsion. The component groups
+at types \(\mathrm{III}\) and \(\mathrm{IV}\) have orders two and
+three. The first row contains the section
+\((0,4\lambda(\lambda-1))\) of order three, and the second contains
+\((0,0)\) of order two. The component bounds therefore give
+exactly the torsion in the table. In the last two rows the
+coprime component-group orders force trivial torsion.
+
+The sections \(P_i\) are disjoint from \(O\) in every minimal chart.
+The height formula is
+\[h(P)=2+2(P\cdot O)-\sum_v\operatorname{contr}_v(P).\]
+A section has nonidentity reduction exactly when its coordinates
+reduce to the singular point of the minimal Weierstrass cubic.
+The nonzero contributions for the four displayed sections are,
+in the order of the finite singular fibres,
+\[(2/3,2/3),\quad(1/2,1),\quad(2/3,1),
+ \quad(4/3,1/2),\]
+where in the second row the contribution \(1\) is at infinity,
+and the fibre at \(\lambda=1\) contributes zero.
+The other infinity contributions vanish. This proves all four
+heights from the local inverse Cartan matrices in
+[SS2010, Table~4].
+
+The CM automorphisms preserve the pairing. The identity
+\(1+\omega+\omega^2=0\) gives
+\(\langle P,[\omega]P\rangle=-h(P)/2\);
+\(i^2=-1\) gives \(\langle P,[i]P\rangle=0\).
+Thus the determinants of the displayed free sublattices are
+\(1/3,1/4,1/12,1/6\).
+On the other hand, the discriminant formula gives
+\[\det(\operatorname{MW}/\operatorname{MW}_{\rm tors})
+       =\frac{|\operatorname{MW}_{\rm tors}|^2}{\det R},\]
+because \(|\det\operatorname{NS}|=1\) and the zero-section/fibre summand
+has determinant \(-1\). These are exactly the same four
+determinants. The displayed sections therefore have index one,
+and their Gram matrices identify the lattices in the table.
+Conjugation fixes \(P_i\) and sends \([\omega]P_i\) to
+\(-P_i-[\omega]P_i\), or \([i]P_2\) to \(-[i]P_2\).
+The invariant free sublattice is consequently \(\mathbb ZP_i\).
+\end{proof}
+
+\noindent\textit{Source.} From ``Selmer curves on the three-point line, after Koymans and Smith: primary groups, boundary norms, and ...''. Check in the integration: targeted proof check.
+
+\begin{lemma}[The index-six lattice in the fourth surface]
+\label{lemma-ser-selmer-ogg-cor-selmer-eeight-index}
+Here \(\mathcal S_4:y^2+t^2(t-1)y=x^3-\tfrac34t^3(t-1)x\) is the relatively minimal rational elliptic surface with section \((0,0)\). Its geometric fibre roots are \(E_6\oplus A_1\) and its geometric Mordell--Weil group has no torsion. The lattice \(E_8\) is the positive definite version of the usual root summand in its Néron--Severi lattice, and \(\langle6\rangle\) is rank one generated by a vector of squared norm six.
+
+In the positive definite \(E_8\) lattice associated with \(\mathcal S_4\),
+the orthogonal sum \(E_6\oplus A_1\oplus\langle6\rangle\) has index six.
+\end{lemma}
+
+\begin{proof}
+The fibre root lattice \(E_6\oplus A_1\) is primitive, because the
+geometric Mordell--Weil group has no torsion. Its discriminant is
+six. In the unimodular \(E_8\) lattice its rank-one orthogonal
+complement therefore has norm six. The orthogonal sum has
+discriminant \(3\cdot2\cdot6=36\), so its index in \(E_8\) is six.
+\end{proof}
+
+\noindent\textit{Source.} From ``Selmer curves on the three-point line, after Koymans and Smith: primary groups, boundary norms, and ...''. Check in the integration: targeted proof check.
+
+\begin{lemma}[Unique normalized units on the punctured cubic curve]
+\label{lemma-ser-selmer-ogg-lem-selmer-boundary-units}
+For a nonzero rational parameter \(t\), write
+\[A_t:y^2=x^3+16t^2,\qquad C_t:y^2=x^3-432t^2,
+ \qquad T_t=(0,4t).\]
+Let \(\phi:A_t\to C_t\) be the degree-three isogeny with kernel
+\(\langle T_t\rangle\), given away from the kernel by
+\[\phi(x,y)=\left(x+64t^2/x^2,\ y(1-128t^2/x^3)\right),\]
+and let \(\psi:C_t\to A_t\) be its dual, so that both composites are
+multiplication by three. The identity point is denoted by \(O\).
+For \(\lambda\in\mathbb Q\setminus\{0,1\}\) put
+\(D=\lambda(\lambda-1)\), \(A=A_D\),
+\(P=(4D,4D(2\lambda-1))\), and \(T=T_D\).
+Let \(\mathcal D_0,\mathcal D_1,\mathcal D_\infty\) be the reduced
+degree-nine divisors \([3]^{-1}(-P-T)\), \([3]^{-1}(-P+T)\),
+\([3]^{-1}(-P)\), and let \(K_i\) be their coordinate finite
+étale \(\mathbb Q\)-algebras. Set
+\(Y=A\setminus\operatorname{supp}(\mathcal D_0+\mathcal D_1+
+\mathcal D_\infty)\), pointed at \(O\). Its map to
+\(\mathbb P^1\setminus\{0,1,\infty\}\) is
+\[z_\lambda(R)=\frac{y([3]R+P)+4D}{8D}.\]
+There are unique \(u,v\in\mathbb Q(A)^\times\) with
+\[\operatorname{div}(u)=\mathcal D_0-\mathcal D_\infty,
+ \qquad \operatorname{div}(v)=\mathcal D_1-\mathcal D_\infty,
+ \qquad u(O)=v(O)=1.\]
+They satisfy
+\begin{equation}
+ z_\lambda=\lambda u^3,\qquad
+ 1-z_\lambda=(1-\lambda)v^3.
+\end{equation}
+Moreover \(u(T)=v(T)=1\).
+\end{lemma}
+
+\begin{proof}
+On \(A\), \(y+4D\) has a triple zero at \(-T\) and a triple pole at
+\(O\); \(4D-y\) has the corresponding zero at \(T\). Pulling back by
+\([3]+P\) gives three times the two displayed boundary divisors.
+The degree-zero divisor class of
+\([3]^*((-P-T)-(-P))\) is \(-3T=0\), since pullback by \([3]\)
+acts as multiplication by three on \(\operatorname{Pic}^0(A)\).
+Thus \(\mathcal D_0-\mathcal D_\infty\) is principal over
+\(\overline{\mathbb Q}\), and likewise for the second divisor. Normalizing at
+the rational point \(O\) makes the defining functions Galois invariant,
+so they lie in \(\mathbb Q(A)\). Comparing divisors and values at \(O\) proves
+[eq-selmer-boundary-cubes]. Since \([3]T=O\), the same
+equations give \(u(T)^3=v(T)^3=1\); rationality gives the assertion.
+\end{proof}
+
+\noindent\textit{Source.} From ``Selmer curves on the three-point line, after Koymans and Smith: primary groups, boundary norms, and ...''. Check in the integration: targeted proof check.
+
+\begin{theorem}[The exact geometrically abelian affine image]
+\label{theorem-ser-selmer-ogg-thm-selmer-affine-image}
+For a nonzero rational parameter \(t\), write
+\[A_t:y^2=x^3+16t^2,\qquad C_t:y^2=x^3-432t^2,
+ \qquad T_t=(0,4t).\]
+Let \(\phi:A_t\to C_t\) be the degree-three isogeny with kernel
+\(\langle T_t\rangle\), given away from the kernel by
+\[\phi(x,y)=\left(x+64t^2/x^2,\ y(1-128t^2/x^3)\right),\]
+and let \(\psi:C_t\to A_t\) be its dual, so that both composites are
+multiplication by three. The identity point is denoted by \(O\).
+For an abelian group \(M\), write
+\(M^{\wedge\ell}=\varprojlim_n M/\ell^nM\) in additive notation,
+or \(\varprojlim_n M/M^{\ell^n}\) in multiplicative notation, and
+\(T_\ell M=\varprojlim_n M[\ell^n]\) with transition multiplication
+by \(\ell\). The full power completion uses all positive integers
+ordered by divisibility.
+For \(\lambda\in\mathbb Q\setminus\{0,1\}\) put
+\(D=\lambda(\lambda-1)\), \(A=A_D\),
+\(P=(4D,4D(2\lambda-1))\), and \(T=T_D\).
+Let \(\mathcal D_0,\mathcal D_1,\mathcal D_\infty\) be the reduced
+degree-nine divisors \([3]^{-1}(-P-T)\), \([3]^{-1}(-P+T)\),
+\([3]^{-1}(-P)\), and let \(K_i\) be their coordinate finite
+étale \(\mathbb Q\)-algebras. Set
+\(Y=A\setminus\operatorname{supp}(\mathcal D_0+\mathcal D_1+
+\mathcal D_\infty)\), pointed at \(O\). Its map to
+\(\mathbb P^1\setminus\{0,1,\infty\}\) is
+\[z_\lambda(R)=\frac{y([3]R+P)+4D}{8D}.\]
+Write \(u,v\) for the rational functions with divisors
+\(\mathcal D_0-\mathcal D_\infty\), \(\mathcal D_1-\mathcal D_\infty\)
+and normalization \(u(O)=v(O)=1\).
+Write \(N_i=N_{K_i/\mathbb Q}\),
+\(M_\ell=(\mathbb Q^\times)^{\wedge\ell}\), and
+\[\mathcal N_{\lambda,\ell}=
+ \operatorname{im}\left(\prod_{i=0,1,\infty}(K_i^\times)^{\wedge\ell}
+ \longrightarrow M_\ell^2,\quad
+ (\alpha_i)\longmapsto
+ (N_0\alpha_0/N_\infty\alpha_\infty,
+  N_1\alpha_1/N_\infty\alpha_\infty)\right).\]
+Here a proper elliptic component means the image in
+\(H^1_{\mathrm{cts}}(\mathbb Q,T_\ell A)\) under the map from the
+generalized Jacobian of \(Y\) to \(A\).
+Let \(J\) be the generalized Jacobian of \(Y\), pointed at \(O\).
+The sections of the geometrically abelian arithmetic fundamental
+group whose proper elliptic component is zero have exactly the image
+\begin{equation}
+ \{(\lambda C^3,(1-\lambda)E^3):(C,E)\in\mathcal N_{\lambda,\ell}\}
+\end{equation}
+in the two \(\ell\)-primary Kummer coordinates of
+\(\mathbb P^1\setminus\{0,1,\infty\}\).
+
+Suppose \(\operatorname{rank}A(\mathbb Q)=r>0\) and \(T_3\operatorname{Sha}(A)=0\). Choose
+\(G_1,\ldots,G_r\in Y(\mathbb Q)\) whose free classes form a
+\(\mathbb Z_3\)-basis of \(A(\mathbb Q)^{\wedge3}\) modulo torsion. Then the
+full three-primary image is
+\begin{equation}
+ \left\{\left(
+ \lambda\left(C\prod_j u(G_j)^{a_j}\right)^3,
+ (1-\lambda)\left(E\prod_j v(G_j)^{a_j}\right)^3
+ \right):(C,E)\in\mathcal N_{\lambda,3},\ a_j\in\mathbb Z_3\right\}.
+\end{equation}
+For \(\ell\ne3\), the image in the identity \(\{(\lambda C^3,(1-\lambda)E^3):(C,E)\in\mathcal N_{\lambda,\ell}\}\)
+is all of \(M_\ell^2\).
 \end{theorem}
 
 \begin{proof}
-Write \(a=-27t(t^3+8)\) and \(b=54(t^6-20t^3-8)\).
-Set \(\delta=1+2\zeta=3+2\pi\), so \(\delta^2=-3\).
-The eight nonzero \(3\)-torsion points are
-\[\left(-9t^2,\ \pm12\delta(t^3-1)\right)\]
-and, for \(\epsilon\in\{1,\zeta,\zeta^2\}\),
-\[\left(3t^2+12\epsilon t+12\epsilon^2,
-       \ \pm36(\epsilon t^2+\epsilon^2t+1)\right).\]
-Indeed their four \(x\)-coordinates give the factorization
-\[3x^4+6ax^2+12bx-a^2
- =3(x+9t^2)\prod_{\epsilon^3=1}
-       (x-3t^2-12\epsilon t-12\epsilon^2).\]
-Substitution verifies their \(y\)-coordinates; the points are distinct
-and exhaust the eight nonzero geometric \(3\)-torsion points.
-The exact certificate \texttt{verify\_p3\_defect12.py} performs these
-calculations in
-\(\mathbf Q[i,\pi]/(i^2+1,\pi^2+3\pi+3)\), verifies the curve equation
-and the tripling identity for every point, and verifies independence
-of points with different \(x\)-coordinates. No numerical approximation
-is used.
+A degree-zero line bundle rigidified along the reduced boundary,
+modulo a simultaneous scalar change of rigidification, gives the
+exact sequence
+\begin{equation}
+ 1\longrightarrow\mathcal T_\partial\longrightarrow J
+ \longrightarrow A\longrightarrow0,\qquad
+ \mathcal T_\partial=
+ \left(\prod_i\operatorname{Res}_{K_i/\mathbb Q}\mathbb G_m\right)/\mathbb G_m.
+\end{equation}
+This is the rigidified Picard construction of
+JordanRibetScholl2024 (Proposition~1.6 and (1.4.1), p.~954).
+The generalized Abel map identifies \(T_\ell J\) with the
+geometric abelian pro-\(\ell\) fundamental group of \(Y\):
+Mochizuki2012 (Proposition~A.8(ii)--(iii), pp.~232--234)
+gives the torsion-free abelian quotient, and for a smooth open
+curve the entire geometric abelianization is torsion-free, as follows
+from the Gysin sequence or comparison with the first homology of
+the associated punctured complex curve. The rational base point
+therefore identifies its sections, modulo geometric conjugation,
+with \(H^1_\mathrm{cts}(\mathbb Q,T_\ell J)\).
 
-Normalize \(v_K(\pi)=1\). Direct calculation gives
-\[\Delta=2^{12}3^9(t^3-1)^3,\quad
- v_K(t^3-1)=v_K(t^3+8)=3,\quad v_K(\Delta)=27.\]
-In particular \(E\) is not good over \(K\), since the valuation of a
-Weierstrass discriminant can change only by a multiple of \(12\).
-We next both construct good reduction and prove the required minimality.
+The Tate-module sequence for the quotient torus in
+(eq-selmer-generalized-jacobian) and Kummer theory give
+\begin{equation}
+ H^1_\mathrm{cts}(\mathbb Q,T_\ell\mathcal T_\partial)=
+ \operatorname{coker}\left(M_\ell\longrightarrow
+                    \prod_i(K_i^\times)^{\wedge\ell}\right).
+\end{equation}
+Here surjectivity requires a check. Its obstruction is the kernel
+of restriction from
+\[H^2_\mathrm{cts}(\mathbb Q,\mathbb Z_\ell(1))=T_\ell\operatorname{Br}(\mathbb Q)\]
+to the corresponding groups over all field factors of the \(K_i\).
+The sum of corestrictions followed by restriction multiplies by
+\(27\). A Tate module is torsion-free, so that kernel is zero.
+The inverse-limit identifications have no correction term: the
+multiplicative Kummer quotients have surjective transition maps,
+and the finite roots-of-unity groups satisfy the Mittag--Leffler
+condition.
 
-In the \(2\)-division polynomial \(x^3+ax+b\), substitute
-\(x=3\pi^2 Z\). Dividing by \((3\pi^2)^3\) gives
-\[Z^3+A Z+B,
- \qquad A=4i\pi+3\pi+6,\quad B=-12i+20\pi+30.\]
-Both \(A\) and \(B\) have valuation one. The polynomial is Eisenstein,
-so a root \(z\) generates a totally ramified cubic extension \(K_1/K\),
-and \(v_K(z)=1/3\). Set \(x_0=3\pi^2 z\). Then
-\[v_K(x_0)=13/3,\qquad v_K(3x_0^2+a)=9.\]
-The second equality can also be read from the derivative
-\(3z^2+A\), whose valuation is one. Adjoin \(u\) satisfying
-\[u^4=3x_0^2+a.\]
-In the normalized valuation of \(K_1\), the right side has value \(27\),
-prime to four. Thus this is a totally ramified degree-four extension;
-for \(L=K_1(u)\) we have \(e(L/K)=12\) and \(v_K(u)=9/4\).
-The substitution \(x=x_0+u^2X\), \(y=u^3Y\) gives
-\[Y^2=X^3+\frac{3x_0}{u^2}X^2+X.\]
-The middle coefficient has valuation \(11/6>0\). The special fibre is
-\(Y^2=X^3+X\), smooth and supersingular in characteristic three.
-Therefore good reduction is obtained with ramification degree twelve.
+Since \(H^0(\mathbb Q,T_\ell A)=0\), the group in
+(eq-selmer-boundary-cohomology) injects into
+\(H^1_\mathrm{cts}(\mathbb Q,T_\ell J)\) with image the kernel of its proper
+component. The characters associated with the two divisors in
+Lemma~(lem-selmer-boundary-units) are \(N_0/N_\infty\) and
+\(N_1/N_\infty\). Cubing and restoring the base-point values proves
+(eq-selmer-zero-proper-image).
 
-Conversely, let \(F/K\) be any finite extension over which \(E\) has good
-reduction. Its discriminant valuation implies
-\(12\mid27e(F/K)\), hence \(4\mid e(F/K)\). Since \(2\) is invertible,
-the \(2\)-torsion of a good elliptic scheme is finite etale; all its
-points are defined over the maximal unramified extension of \(F\).
-The Eisenstein \(2\)-division root has \(K\)-valuation \(1/3\) after the
-indicated scaling, so \(3\mid e(F/K)\). Consequently
-\(12\mid e(F/K)\). Together with the constructed extension, this proves
-that the semistability defect is exactly twelve. {[}lit:ResearchSa15Archive, Theorem 4.6 (B-RD8), pp. 473--474, with exact certificate verify\_p3\_defect12.py.{]}
+Proposition~(prop-selmer-absolute-cohomology) identifies the whole proper
+cohomology with \(A(\mathbb Q)^{\wedge3}\) under the stated hypotheses.
+The generalized Abel images of the \(G_j\) lift its free generators.
+Such generators can be chosen off the finite boundary by multiplying
+by suitable integers prime to three. The rational three-primary
+torsion is generated by \(T\), and its lift contributes the unit pair
+by Lemma~(lem-selmer-boundary-units). Every further lift differs
+by a class in (eq-selmer-boundary-cohomology), which proves
+(eq-selmer-full-affine-image). Finally diagonal scalars in the
+first two degree-nine algebras show that
+\((M_\ell^9)^2\subset\mathcal N_{\lambda,\ell}\). If \(\ell\ne3\),
+both ninth and third powers are automorphisms of \(M_\ell\), proving
+the last assertion.
+
+The diagonal restriction kernel on T\ensuremath{\ell}Br(Q) is killed by 27 and is zero by torsion-freeness. This gives surjectivity of the product of completed field units onto the torus H\ensuremath{^{1}}. Scalars have ninth-power norms, so cubing gives the stated 27th-power subgroup even at \ensuremath{\ell}=3. For positive rank and \ensuremath{\ell}=3, local duality at 3 annihilates the nonlocal component as in the separately proved positive-rank lemma. Merely assuming finiteness of Sha without the rank condition would not justify that step.
 \end{proof}
 
-\noindent\textit{Source.} From ``RESEARCH\_SA15 Grothendieck's Cristaux dossier: verified results and active proof obligations'', Theorem 4.6 (B-RD8), pp. 473–474, with exact certificate verify\_p3\_defect12.py. Check in the integration pass: independent re-proof.
+\noindent\textit{Source.} From ``Selmer curves on the three-point line, after Koymans and Smith: primary groups, boundary norms, and ...''. Check in the integration: targeted proof check.
 
 \section{What was learned}
 \label{section-learned}
 
 \noindent
-In the real case the modular invariant determines the complex elliptic curve, while the real structure controls the fixed locus. In the wild example the decisive computation takes place modulo p\ensuremath{^{2}}. A telescoping congruence forces a nonzero term, and the one available quotient can be checked directly at p=3. These are two ways that information about a model can disappear after a change of field or reduction modulo p.
+The valuation of j controls the Tate parameter at a multiplicative cusp. Rationality of torsion at the residue characteristic can coexist with a large semistability defect in the potentially good case.
 
 \noindent
-The chapter follows the Stacks project, ``Grothendieck's conformal surgery, thesis questions, and algebra Verification of cotes 66, 67, and 68'', ``Fermat's theorem for Selmer sections in solvable quotients Grothendieck's programme, after Kummer,...''.
+The chapter follows the Stacks project, Tate (1995), Serre and Tate (1968).
 
 \bibliography{models-additions}
 \bibliographystyle{amsalpha}
