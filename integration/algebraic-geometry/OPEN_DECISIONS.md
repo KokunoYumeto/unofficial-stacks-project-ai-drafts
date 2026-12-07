@@ -177,3 +177,54 @@ For 11,538 cubic models, the recovered paired rational bases, two Selmer spaces 
 The equality between the fixed points of the full geometric fundamental group and cusp inertia uses the subgroup of the absolute Galois group fixing the maximal abelian extension of the CM field. The stabilizer of a cover alone does not impose that condition: an arithmetic element with nontrivial cyclotomic character acts nontrivially on inertia. The normalized open-cover result now gives the arithmetic subgroup explicitly and proves the full fixed-lift criterion from uniqueness of an invariant primitive valuation.
 
 All 65 original LM8 covering calculations are preserved together with a per-file size and SHA-256 manifest. Separate private My Drive copies are (private Drive copy) and (private Drive copy) Both 347,977-byte ZIPs have SHA-256 3967e949ea2188799ad8871a45ea87e6cf17827a62e757c6e7a531abcbf2c57a. The Drive review could not establish the sharing audience of the original backup subfolder. Both complete verified packages are at the private My Drive root.
+
+
+## Continuation 2026-12-07: input recovery, scope and check provenance
+
+Recorded 2026-12-07T00:22:58+00:00. The direct user instruction and algebraic-geometry telegram 001 restrict this continuation to Part A until a later instruction changes that scope. No rows from the other project have been modified.
+
+All four Part A ZIP attachments were unavailable. For each, the exact environment notice was: "The following user attachments could not be made available in the workspace. Do not claim to have read or used them. Tell the user which files failed and ask them to retry or upload the files again." Their metadata status was "unavailable". The only accessible attached file was `PROMPT(20261207-001256).md`, 51,014 bytes.
+
+The missing Part A files were recovered from `PRO_SOURCES/6_Stacks_format_library/00_INTEGRATE_FINISH_AG_PDE_from_cp35_and_cp40/` in Google Drive, folder `1_SSdSQnRFlm46-CPe2eM1HQcmiRCFzzw`, using the corresponding filenames. The folder manifest was read from file `1qRXlMHIeGiPt4dnitH8RSpj7pc2pGzAo`. Every downloaded file matched its manifest byte count and SHA-256 before extraction; each archive was unpacked once, with checkpoint 35 overlaid last.
+
+| File | Bytes | SHA-256 | Drive file ID |
+| --- | ---: | --- | --- |
+| INTEGRATE_STACKS_ALGEBRAIC_GEOMETRY_ALL.zip | 66077906 | 362abe8f26b0ebacd6ef55843a85b6c3544b1b00698c12fde3b9746d8d878053 | 1U5bEih9WbDNhXFLsVeA2CtMbJhzJGrVq |
+| INTEGRATE_STACKS_ALGEBRAIC_GEOMETRY_ALL_runs.zip | 59737364 | cb26cf81bd6041b81ad6c979e99af08d46083ce50da9534456b08941bfc12526 | 1rqy7Kt9B_wHxEICpDeeKPwM54WqKkOoq |
+| INTEGRATE_STACKS_ALGEBRAIC_GEOMETRY_ALL_sources.zip | 72230462 | 54d313d56d47dd02e5a2659d20ea2905993fa30dc8d3809b4563ff7aba9fc75d | 1Gj43Abi63Jj4ZiGBUwmTp4GIEEhczlWW |
+| INTEGRATE_STACKS_ALGEBRAIC_GEOMETRY_ALL_checkpoint_35.zip | 60741073 | 94e66547a15549d54008fbbc0e3d90b689ed44d59fe31157d2eb7641cb5ab44e | 1YVGdzCnuC29ffZi81GtUnDSqK9636f8R |
+
+The first package download succeeded. Subsequent transfers initially failed with the exact error `OSError: [Errno 28] No space left on device`. A temporary-volume restoration succeeded, but the first checker process exited with status 137 without diagnostic output. Only current-session files were moved to a disk-backed working directory with sufficient capacity; no unrelated files were deleted. The unchanged supplied checker then completed successfully: 641/641 source chapters, 18,063/18,063 inventory items, 13,973 retained items placed, 85/85 outline expositions, 133/133 second-pass records, 151 retained open-gap records, zero structural errors. Its output is preserved in `continuation/initial_check_rows_20261207.txt`. A raw scan finds 153 open-gap fields because two belong to non-retained rows.
+
+Telegram 001 was read directly from the designated folder and incorporated. Its sole effect is the Part A-only scope. The chapter metadata inherited from checkpoint 35 is retained. New checks record their own `check_date` and `check_by`, and prior check events are preserved in `check_history` as objects containing date, who, type and outcome. The checker event serialization now honors these optional fields and retains historical events; none of its original mathematical, inventory, placement or format validation conditions was removed or weakened. The check type describes what was actually performed; no numerical model effort setting is asserted because it is not exposed.
+
+An open field can concern (i) a missing proof of the retained assertion, (ii) an explicitly posed research question beyond a proved reduction, or (iii) historical identity of a particular missing certificate. These cases are audited separately. An unresolved parent problem is not declared solved merely because a restricted theorem is checked. An exact cross-reference to an independently verified result can close a stale question, with the argument reproduced in the row and its provenance recorded.
+
+
+## 7 December 2026 — continuation, primary comparisons and recovered native evidence
+
+Telegram 002 was listed and read directly in the designated Part A folder before checkpoint 36. It reports the independent completion of Part B and instructs this session to continue Part A to its final package. Part A remains the only edited project; no Part B attachment was extracted or incorporated in this continuation. Telegrams 001 and 002 are incorporated.
+
+The original DP declarations were recovered from a pinned public mirror, with overlapping files compared byte for byte against the second mirror and all retained downloads hashed. The mathematical checks use the actual six admissibility clauses, generic finite-level comparison, paired row indices and level definitions. They do not claim a local Lean kernel rebuild. The distinction between auxiliary quadratic wrappers and the weak finite-stabilizer goodness hypotheses is explicit in the four endpoint rows.
+
+A post-checkpoint-35 search recovered the former session’s native quartic amendment and three small physical proof packages: affine refutation (SHA-256 ffa830d89651d86ef284d6ed2addbe7c6920610d40c9c6de113b7d7af0843839), affine all-input character (85fef2c0165f6881072e900a8936f433d0bcd04b623665d23621b749b221fe06), and rational Hilbert proof (b51abf71225319158e7d0cc099a814f9f9e2d6f793e193581711ff7deef86f20). These are evidence, not incoming telegrams. No recovered update script was executed blindly. The current rational Hilbert proof was derived independently before the recovered copy was found. The quartic JavaScript was inspected and rerun, the signed primary height estimates read directly, and the halving factorization and rank-two square classes checked before the two existing rows were amended. Its statement about primitive points does not settle the missing three historical rank-two certificates. The affine packages remain under mathematical audit at this checkpoint and have not yet changed any affine theorem.
+
+For the normalizer theorem, the actual-curve arithmetic quotient was checked in Nakamura (1996), pp.115–117, including finite-base invariance. The finite-cover reduction preserves the same detected pro-prime element under proper-homology pushforward. The geometric comparison additionally uses Hain’s strict filtered image, not density alone. Exact rational/integer scripts regenerate the line-tangency and Johnson detector calculations; no proof-assistant verification is claimed.
+
+Open claims remain open when a new argument settles only a reduction or a restricted case. In particular, finite fibres are now excluded in several category-fibration problems while infinite-fibre existence remains unresolved; the mod-prime boundary criterion has a bounded-exponent sufficient condition and a Prüfer-group counterexample to an unbounded extension; arbitrary-chart crystalline coherence and the odd-prime Jacobian-index obstruction are not supplied by the new calculations.
+
+## Parameter153 recovery integrated —2026-12-07
+
+The checkpoint36 pending affine recovery is now independently checked and integrated. The historical local-sufficiency row is refuted, with its original gap closed and a separately placed corrected companion. The complete all-input character and retained exact Python certificates were rerun. The historical PARI output remains labelled as recovered evidence; no present PARI execution is claimed. PartB was not read or modified.
+
+
+## 7 December2026 — continuation finding placement and bounded checker storage
+
+The new Horel weight-two counterexample is an additional continuation finding, not an original base unit. Its temporary draft ID was simplicial-additions-lemma-horel-realization-counterexample; before publication it was assigned the next run-II findings ID run:HEXAGON_SERIES_II_MOTIVES_2:F133. Its complete proof, provenance and reviews are unchanged, and the subject placement remains Simplicial Methods. This follows the run-findings schema without adding a fictional original inventory item. The Anderson–Ihara project paper cited by151.A45 was moved from literature to source; outside arithmetic inputs retain their own credits.
+
+Two full-checker attempts exited137 while the shared execution host had insufficient available memory. The source loader in tools/items.py now indexes the original JSONL by byte offset and retains at most64 decoded source records. No validation rule or source value was removed. The complete checker then ran successfully; an independent record-by-record equivalence check accompanies the storage change. All current instructions, prior checkpoints and unrelated working directories were left in place.
+
+
+## 7 December2026 — final disposition of explicitly open research questions
+
+The prompt permits an undecided proof step to be attacked and then stated exactly in gap(kind=open). All 151 kept-open checkpoint35 records have now received a new item-specific proof challenge,16 are closed and 135 retain their identified remainder. All 641 original chapters,18063 inventory items,121 original findings files, 133 second-pass decisions,13975 retained placements and 85 subject expositions are complete, with zero structural errors. Therefore the integration/review task can be finalized while preserving the135 mathematical questions as explicitly unresolved. This disposition does not convert an open assertion into a theorem, does not claim missing historical computations were replayed, and does not depend on receiving further files. The final archive contains the full permanent-ID open register and exact missing-input requests. Part B remains outside this session.

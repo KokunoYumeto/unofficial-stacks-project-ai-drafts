@@ -1,3 +1,24 @@
+# Final Part A integration and review
+
+07 December 2026, 02:41:28 CET. Telegrams 001 and 002 incorporated; no later telegram was present at final assembly. All 151 checkpoint-35 kept-open records have current checks: 16 closed and 135 precisely open. Two additional retained records supply the corrected affine theorem and the realization counterexample. Independent propagation and source-storage equivalence reviews are complete.
+
+# Ledger
+
+- runs: present chapters complete 12 of 12; items decided 1567 of 1567
+- units: present chapters complete 486 of 486; items decided 9874 of 9874
+- index: present chapters complete 36 of 36; items decided 717 of 717
+- base: present chapters complete 107 of 107; items decided 5905 of 5905
+- rows: keep 13975, merge 1743, drop 133, outside 2080, background 1340; findings extracted 1160; runs' findings files read 121 of 121
+- origin of kept items: known 1045, refines 366, ours 12564
+- gaps closed 1155, open 135; items with hypotheses removed 337; base proofs rewritten 5100
+- works in LITERATURE.tsv: 3561 (own yes 626)
+- STRUCTURE.json: 85 chapters, 85 with exposition, what was learned and their date in this pass; kept items placed 13975 of 13975
+- SECOND_PASS.tsv: 133 of 133 lines
+- errors: 0
+- present chapters not started: none
+
+The original chapter/exposition coverage was already complete at checkpoint 35. This continuation adds no newly completed original chapter; it records mathematical review and corrections. Final packaging follows the prompt’s explicit open-gap rule.
+
 # Progress ledger
 
 ## INTEGRATE_STACKS_ALGEBRAIC_GEOMETRY_ALL_checkpoint_35
@@ -1177,3 +1198,30 @@ Hourly review 19 scheduled for 13:40:45 CET. The checker records 570 complete pr
 - errors: 8
 
 Checkpoint 26 was scheduled for 2026-12-06 14:10:45 CET. The inbound Telegram folder was checked, and no incoming numbered message was found. The supplied checker now records 15,444 of 18,063 inventory decisions, 12 completed run chapters and 486 completed library chapters. Includes reviewed material awaiting the next ordered chapter and all checker records as of this checkpoint. The full checkpoint was assembled at 2026-12-06T13:10:54+00:00.
+
+
+## 2026-12-07T00:22:58+00:00 — continuation restored
+
+Original checker rerun completed with zero errors: 641/641 source chapters; 18,063/18,063 inventory decisions; 13,973/13,973 retained placements; 85/85 outline chapters complete; 151 retained open gaps. Telegram 001 incorporated; Part A only. This is a restoration baseline, not a claim of new mathematical progress.
+
+
+## 7 December 2026 — checkpoint 36
+
+Telegrams 001 and 002 incorporated. Part A only. 10 previously open gap records closed; all original inventory decisions and retained placements preserved. No new source chapters were completed in this continuation: the inherited641/641 completeness was maintained while proofs and sources were audited. The complete supplied checker ran successfully with zero errors.
+
+# Ledger
+
+- runs: present chapters complete 12 of 12; items decided 1567 of 1567
+- units: present chapters complete 486 of 486; items decided 9874 of 9874
+- index: present chapters complete 36 of 36; items decided 717 of 717
+- base: present chapters complete 107 of 107; items decided 5905 of 5905
+- rows: keep 13973, merge 1743, drop 133, outside 2080, background 1340; findings extracted 1159; runs' findings files read 121 of 121
+- origin of kept items: known 1045, refines 366, ours 12562
+- gaps closed 1147, open 141; items with hypotheses removed 336; base proofs rewritten 5100
+- works in LITERATURE.tsv: 3552 (own yes 625)
+- STRUCTURE.json: 85 chapters, 85 with exposition, what was learned and their date in this pass; kept items placed 13973 of 13973
+- SECOND_PASS.tsv: 133 of 133 lines
+- errors: 0
+- present chapters not started: none
+
+The checkpoint contains the full current deliverables, regenerated exact certificates, retained check histories, and the precise open questions. Recovered affine proof packages remain under review and are not yet canonical theorem changes.
