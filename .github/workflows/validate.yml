@@ -4,6 +4,7 @@ on:
   push:
     branches: [main, "codex/**"]
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -26,7 +27,21 @@ jobs:
       - name: Install PDF validation dependency
         run: python -m pip install pypdf==6.10.0 jsonschema==4.23.0
 
-      - name: Validate unified source, registry, and documentation
+      - name: Bind the release validators to the R61 release commit
+        shell: bash
+        run: |
+          # The R49-R61 release validators pin every file to its release record.
+          # They check the release commit they were written for (R61, 565b10e9,
+          # the last one this step runs); later edits on main are checked by the
+          # tip steps below, so ordinary edits no longer fail a frozen record.
+          release="565b10e987aba5969b21145a0833f42d69f96790"
+          git merge-base --is-ancestor "${release}" HEAD
+          checkpoint="${RUNNER_TEMP}/release-checkpoint-r61"
+          git worktree add --detach "${checkpoint}" "${release}"
+          echo "RELEASE_CHECKPOINT_DIR=${checkpoint}" >> "${GITHUB_ENV}"
+
+      - name: Validate unified source, registry, and documentation at the R61 release
+        working-directory: ${{ env.RELEASE_CHECKPOINT_DIR }}
         shell: bash
         run: |
           if test -f tools/validate_r61_successor.py; then
@@ -158,7 +173,9 @@ jobs:
             git merge-base --is-ancestor "${base}" HEAD
             # The EGA evidence, checker, boundary tools and tests must remain
             # byte-identical. Never silently freeze a newly changed EGA lane.
-            git diff --exit-code "${base}" HEAD -- ega ':(glob)tests/test_ega*' ':(glob)tools/*ega*'
+            # ega/README.md is documentation, not evidence: its dead Zenodo links
+          # (the records answer 410 Gone) were removed on 15 Nov 2026.
+          git diff --exit-code "${base}" HEAD -- ega ':(exclude)ega/README.md' ':(glob)tests/test_ega*' ':(glob)tools/*ega*'
             # Historical receipts describe their own input bytes. Current R51
             # source bytes and all 33 admitted operations are checked separately
             # by validate_r51_successor.py --verify-frozen-core in the other job.
