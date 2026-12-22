@@ -26,6 +26,8 @@ this edition's corrections and additions only in its own section, Suggestions (A
 [Sources and history](PROVENANCE.md) ·
 [Validation](VALIDATION.md)
 
+The texts these additions come from (EGA, SGA, FGA, FAC, GAGA), the references and the courses are on [Mathematics, free to read](https://kokunoyumeto.github.io/).
+
 ## How it was made
 
 The Stacks text is the work of the Stacks project authors. Everything added beyond the pinned upstream source is
