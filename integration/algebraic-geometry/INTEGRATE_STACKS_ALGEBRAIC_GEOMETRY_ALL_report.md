@@ -1342,7 +1342,7 @@ This register contains 1,045 retained records. The first equivalent outside sour
 ### [lib-0857](rows/lib-0857.jsonl)
 
 - `E:VOL_I_A_TOWER_papers:prop-app-kostant` — Kostant’s cyclic eigenspace and its Cartans. Bertram Kostant (2010). *Experimental evidence for the occurrence of E₈ in nature and the radii of the Gosset circles*. Proposition 1.1, Theorems 1.2–1.4 pp. 5–6; paragraph following Theorem 1.7, p. 7; Prop. 1.8 and Thm 1.9, p. 8
-- `E:VOL_I_A_TOWER_papers:prop-app-rigidity` — Hua’s rigidity and the principal cyclic intersection. Michel Hua (2026). *Énoncés des notes de travail de Grothendieck démontrés en Lean 4, et questions ouvertes*. Part II, p:kostant, intrinsic cyclic intersection and trivial inner stabilizers
+- `E:VOL_I_A_TOWER_papers:prop-app-rigidity` — Rigidity and the principal cyclic intersection. Michel Hua (2026). *Énoncés des notes de travail de Grothendieck démontrés en Lean 4, et questions ouvertes*. Part II, p:kostant, intrinsic cyclic intersection and trivial inner stabilizers
 - `E:VOL_I_A_TOWER_papers:prop-app-fixed-borel` — Opposition to both defining Borels. Michel Hua (2026). *Kostant’s tori in apposition: the Borel subgroups are opposite*. Theorem 2.1 p. 2, proof using Bălibanu’s negative simple root argument
 - `E:VOL_I_A_TOWER_papers:lem-app-primitive` — Primitive Coxeter eigenvectors and the Coxeter centralizer. T. A. Springer (1974). *Regular elements of finite reflection groups*. Corollary 4.4, p. 171, regular centralizer for a Coxeter element; associated degree h
 ### [lib-0860](rows/lib-0860.jsonl)
